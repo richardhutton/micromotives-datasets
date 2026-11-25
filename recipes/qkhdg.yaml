@@ -1,0 +1,1933 @@
+study_id: qkhdg
+source: tess
+title: "Understanding Ideal Descriptive Representation (Sen, TESS 089)"
+data_file: 8041.089_TESS 089_Sen.dta
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (one of its 40 held-out studies: our Eval set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 089 (Maya Sen), NORC AmeriSpeak project 8041.089, fielded July 2021 in
+  an omnibus (Q 340-341: blocks 1-3 in random order; this is block 3). The .dta
+  has 2,013 rows, CaseId unique. Deposit OSF qkhdg, senS81.zip: the .dta, .csv,
+  frequency/codebook workbook, Programming and Simple questionnaires;
+  SenS81.pdf and "S81.R1 description" are the proposal.
+  THE DATA FILE: a Stata v118 file whose labels hold cp1252 bytes, which
+  pyreadstat rejects at every encoding; it is read through the loader's pandas
+  fallback, changed on 25 Nov 2026 to return codes and value labels (it used to
+  return label text in place of codes). tests/test_encoding.py covers it.
+
+  Line citations are 1-based line numbers in
+    Q = "8041.089_TESS 089_Sen_vFINALprog.txt" (textutil from the .docx).
+
+
+  DESIGN AND ASSIGNMENT
+
+  Two independent preloads and a recorded order:
+    P_TREAT1 (gender information before the gender question, T089_1):
+      1 none; 2 the population's gender split; 3 that and the House's.
+    P_TREAT2 (race/ethnicity information before T089_2): 1 none; 2 the
+      population's split; 3 that and the House's.
+    RND_01 (Q 359-360): 0 T089_1 then T089_2; 1 T089_2 then T089_1.
+  3 x 3 x 2 = 18 cells, every one filled (87-131 people). condition_num =
+  6 x (P_TREAT1 - 1) + 2 x (P_TREAT2 - 1) + RND_01. Factors: gender_info,
+  race_info (none | population | population_and_house), asked_first (gender |
+  race).
+
+
+  CONDITION TEXT
+
+  shared_context: T089_INTRO (Q 353-356) word-for-word.
+  The information sentences, word-for-word (Q 365, 369, 387, 390), with the
+  screen's "If needed, you can click on the images to make them bigger." THE
+  PLOTS: each sentence ends "as shown by the plot below", and the plots
+  (T089_Q1B ... PNG) are not in the deposit; each restates the sentence's own
+  percentages, so the words carry the manipulation. Built as text; the
+  "plot below" wording is kept as printed.
+  ORDER: the order was randomised and recorded, so each row's condition is
+  what was shown up to its own question in that person's order (CONVENTIONS,
+  "Repeated measures within one block"). ADDED WORDS, ours: 'You were asked:
+  "<first question>" You then saw:' before the second screen's information
+  (or ending 'You were asked: "<first question>"' when the second screen had
+  none). A first question with no information before it has the intro alone
+  as its condition (empty item text). The four T089_4 items come after both
+  screens and carry the whole block.
+
+
+  OUTCOMES (11 tasks)
+
+  tasks 0-1   T089_1A/B: ideal % of the House that is male / female (number
+              boxes that had to sum to 100), per CONVENTIONS "One stem, several
+              labelled answer fields": the question, the box labels, and ONE
+              ADDED SENTENCE 'Report only the percentage for "<label>".'
+  tasks 2-6   T089_2A-E: the same for White, Latino/Hispanic, Black, Asian
+              American, Other.
+  tasks 7-10  T089_4A-D: four group-equality statements, 1 Strongly Oppose ..
+              7 Strongly Favor (items randomised, not recorded).
+  Missing: 777, 998, 999 on the percentage boxes (missing_codes); there 77, 98
+  and 99 are real percentages and kept. T089_4's 77/98/99 drop by its recode.
+  NOT BUILT: T089_3 ("what do you think the researchers ... are trying to
+  learn"), a guess about the study itself.
+
+
+  PERSONA
+
+  NORC AmeriSpeak, as 3muqx: AGE, GENDER, EDUC5, RACETHNICITY, INCOME, MARITAL,
+  EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET, PHONESERVICE,
+  PartyID7, IDEO, RELIG, ATTEND. RELIG code 1's label is severed; restored from
+  the AmeriSpeak P_RELIG list. Missing codes declared where they occur.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: an Eval study. The US House of Representatives.
+
+
+  CHECKED (25 Nov 2026, independent Sonnet checker): all 18 cells rebuilt
+  from the questionnaire; rows per cell x task and response sums equal the
+  data in 198 of 198 cells. One defect found and fixed: in the six cells whose
+  second screen showed nothing, the T089_4 conditions read "You then saw:"
+  with nothing after it (2,603 rows); the empty clause is now dropped, as the
+  other tasks already did. The sentence "If needed, you can click on the
+  images to make them bigger." is kept word-for-word although the row cannot
+  show the plot: each screen's sentence states the plot's numbers in full, so
+  the text carries everything the picture did, and the line is part of what
+  respondents read.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 25 Nov 2026): 6 conditions (each information factor
+  on its own task, no order), 2 tasks, 12,932 rows. Their task 0 POOLS our two
+  gender boxes (3,902 = 1,955 + 1,947) and task 1 our five race boxes (9,030 =
+  1,896 + 1,878 + 1,880 + 1,866 + 1,510); they leave out T089_4. The run FAILS
+  on pooling and scope; the shared counts agree.
+
+condition:
+  source_vars: [P_TREAT1, P_TREAT2, RND_01]
+  factors: [gender_info, race_info, asked_first]
+  # T089_INTRO (Q 353-356), shown to everyone first.
+  shared_context: |-
+    People have different opinions about what governing institutions should look like.
+
+    You will be asked what you think is the ideal share of different groups in the U.S. House of Representatives.
+  arms:
+    - raw_values: {P_TREAT1: 1, P_TREAT2: 1, RND_01: 0}
+      condition_num: 0
+      factors: {gender_info: none, race_info: none, asked_first: gender}
+      text: |-
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+      items:
+        0:
+          condition_text: ""
+        1:
+          condition_text: ""
+        2:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        3:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        4:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        5:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        6:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        7:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        8:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        9:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        10:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+    - raw_values: {P_TREAT1: 1, P_TREAT2: 1, RND_01: 1}
+      condition_num: 1
+      factors: {gender_info: none, race_info: none, asked_first: race}
+      text: |-
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+      items:
+        0:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        1:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        2:
+          condition_text: ""
+        3:
+          condition_text: ""
+        4:
+          condition_text: ""
+        5:
+          condition_text: ""
+        6:
+          condition_text: ""
+        7:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        8:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        9:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        10:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+    - raw_values: {P_TREAT1: 1, P_TREAT2: 2, RND_01: 0}
+      condition_num: 2
+      factors: {gender_info: none, race_info: population, asked_first: gender}
+      text: |-
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+        About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+      items:
+        0:
+          condition_text: ""
+        1:
+          condition_text: ""
+        2:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        3:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        4:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        5:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        6:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        7:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        8:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        9:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        10:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+    - raw_values: {P_TREAT1: 1, P_TREAT2: 2, RND_01: 1}
+      condition_num: 3
+      factors: {gender_info: none, race_info: population, asked_first: race}
+      text: |-
+        About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+      items:
+        0:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        1:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        2:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        3:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        4:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        5:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        6:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        7:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        8:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        9:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        10:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+    - raw_values: {P_TREAT1: 1, P_TREAT2: 3, RND_01: 0}
+      condition_num: 4
+      factors: {gender_info: none, race_info: population_and_house, asked_first: gender}
+      text: |-
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+        About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+        Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+      items:
+        0:
+          condition_text: ""
+        1:
+          condition_text: ""
+        2:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        3:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        4:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        5:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        6:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        7:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        8:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        9:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        10:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+    - raw_values: {P_TREAT1: 1, P_TREAT2: 3, RND_01: 1}
+      condition_num: 5
+      factors: {gender_info: none, race_info: population_and_house, asked_first: race}
+      text: |-
+        About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+        Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+      items:
+        0:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        1:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        2:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        3:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        4:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        5:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        6:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        7:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        8:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        9:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        10:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+    - raw_values: {P_TREAT1: 2, P_TREAT2: 1, RND_01: 0}
+      condition_num: 6
+      factors: {gender_info: population, race_info: none, asked_first: gender}
+      text: |-
+        About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+      items:
+        0:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        1:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        2:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        3:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        4:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        5:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        6:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        7:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        8:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        9:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        10:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+    - raw_values: {P_TREAT1: 2, P_TREAT2: 1, RND_01: 1}
+      condition_num: 7
+      factors: {gender_info: population, race_info: none, asked_first: race}
+      text: |-
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+        About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+      items:
+        0:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        1:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        2:
+          condition_text: ""
+        3:
+          condition_text: ""
+        4:
+          condition_text: ""
+        5:
+          condition_text: ""
+        6:
+          condition_text: ""
+        7:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        8:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        9:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        10:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+    - raw_values: {P_TREAT1: 2, P_TREAT2: 2, RND_01: 0}
+      condition_num: 8
+      factors: {gender_info: population, race_info: population, asked_first: gender}
+      text: |-
+        About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+        About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+      items:
+        0:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        1:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        2:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        3:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        4:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        5:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        6:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        7:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        8:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        9:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        10:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+    - raw_values: {P_TREAT1: 2, P_TREAT2: 2, RND_01: 1}
+      condition_num: 9
+      factors: {gender_info: population, race_info: population, asked_first: race}
+      text: |-
+        About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+        About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+      items:
+        0:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        1:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        2:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        3:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        4:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        5:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        6:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        7:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        8:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        9:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        10:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+    - raw_values: {P_TREAT1: 2, P_TREAT2: 3, RND_01: 0}
+      condition_num: 10
+      factors: {gender_info: population, race_info: population_and_house, asked_first: gender}
+      text: |-
+        About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+        About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+        Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+      items:
+        0:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        1:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        2:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        3:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        4:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        5:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        6:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        7:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        8:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        9:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        10:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+    - raw_values: {P_TREAT1: 2, P_TREAT2: 3, RND_01: 1}
+      condition_num: 11
+      factors: {gender_info: population, race_info: population_and_house, asked_first: race}
+      text: |-
+        About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+        Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+        About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+      items:
+        0:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        1:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        2:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        3:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        4:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        5:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        6:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        7:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        8:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        9:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        10:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+    - raw_values: {P_TREAT1: 3, P_TREAT2: 1, RND_01: 0}
+      condition_num: 12
+      factors: {gender_info: population_and_house, race_info: none, asked_first: gender}
+      text: |-
+        About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+        Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+      items:
+        0:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+        1:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+        2:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        3:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        4:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        5:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        6:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        7:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        8:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        9:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        10:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+    - raw_values: {P_TREAT1: 3, P_TREAT2: 1, RND_01: 1}
+      condition_num: 13
+      factors: {gender_info: population_and_house, race_info: none, asked_first: race}
+      text: |-
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+        About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+        Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+      items:
+        0:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+        1:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+        2:
+          condition_text: ""
+        3:
+          condition_text: ""
+        4:
+          condition_text: ""
+        5:
+          condition_text: ""
+        6:
+          condition_text: ""
+        7:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        8:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        9:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        10:
+          condition_text: |-
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+    - raw_values: {P_TREAT1: 3, P_TREAT2: 2, RND_01: 0}
+      condition_num: 14
+      factors: {gender_info: population_and_house, race_info: population, asked_first: gender}
+      text: |-
+        About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+        Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+        About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+      items:
+        0:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+        1:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+        2:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        3:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        4:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        5:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        6:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        7:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        8:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        9:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        10:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+    - raw_values: {P_TREAT1: 3, P_TREAT2: 2, RND_01: 1}
+      condition_num: 15
+      factors: {gender_info: population_and_house, race_info: population, asked_first: race}
+      text: |-
+        About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+        About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+        Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+      items:
+        0:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+        1:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+        2:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        3:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        4:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        5:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        6:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+        7:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        8:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        9:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        10:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+    - raw_values: {P_TREAT1: 3, P_TREAT2: 3, RND_01: 0}
+      condition_num: 16
+      factors: {gender_info: population_and_house, race_info: population_and_house, asked_first: gender}
+      text: |-
+        About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+        Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+        About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+        Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+      items:
+        0:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+        1:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+        2:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        3:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        4:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        5:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        6:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        7:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        8:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        9:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+        10:
+          condition_text: |-
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100." You then saw:
+
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100."
+    - raw_values: {P_TREAT1: 3, P_TREAT2: 3, RND_01: 1}
+      condition_num: 17
+      factors: {gender_info: population_and_house, race_info: population_and_house, asked_first: race}
+      text: |-
+        About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+        Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+        About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+        If needed, you can click on the images to make them bigger.
+        Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+        You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+      items:
+        0:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+        1:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+        2:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        3:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        4:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        5:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        6:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+        7:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        8:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        9:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+        10:
+          condition_text: |-
+            About 60% of the U.S. population is white, 18% is Latino/Hispanic, 12% is Black, 6% is Asian American, and 4% is something else, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 74% of the U.S. House of Representatives is white, 9% is Latino/Hispanic, 13% is Black, 3% is Asian American, and 1% is something else, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity? Percentages must add to 100." You then saw:
+
+            About 51% of the U.S. population is female and about 49% is male, as shown by the plot below.
+            If needed, you can click on the images to make them bigger.
+            Currently, about 27% of the U.S. House of Representatives is female and about 73% is male, as shown by the plot below.
+
+            You were asked: "In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender? Percentages must add to 100."
+
+outcomes:
+  - var: T089_1A
+    task_num: 0
+    question: |-
+      In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender?
+      Percentages must add to 100.
+      Male
+      Female
+      Report only the percentage for "Male".
+    scale: {min: 0, max: 100}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: T089_1B
+    task_num: 1
+    question: |-
+      In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of gender?
+      Percentages must add to 100.
+      Male
+      Female
+      Report only the percentage for "Female".
+    scale: {min: 0, max: 100}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: T089_2A
+    task_num: 2
+    question: |-
+      In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity?
+      Percentages must add to 100.
+      White
+      Latino/Hispanic
+      Black
+      Asian American
+      Other
+      Report only the percentage for "White".
+    scale: {min: 0, max: 100}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: T089_2B
+    task_num: 3
+    question: |-
+      In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity?
+      Percentages must add to 100.
+      White
+      Latino/Hispanic
+      Black
+      Asian American
+      Other
+      Report only the percentage for "Latino/Hispanic".
+    scale: {min: 0, max: 100}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: T089_2C
+    task_num: 4
+    question: |-
+      In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity?
+      Percentages must add to 100.
+      White
+      Latino/Hispanic
+      Black
+      Asian American
+      Other
+      Report only the percentage for "Black".
+    scale: {min: 0, max: 100}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: T089_2D
+    task_num: 5
+    question: |-
+      In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity?
+      Percentages must add to 100.
+      White
+      Latino/Hispanic
+      Black
+      Asian American
+      Other
+      Report only the percentage for "Asian American".
+    scale: {min: 0, max: 100}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: T089_2E
+    task_num: 6
+    question: |-
+      In your opinion, what would be the ideal composition of the U.S. House of Representatives in terms of race or ethnicity?
+      Percentages must add to 100.
+      White
+      Latino/Hispanic
+      Black
+      Asian American
+      Other
+      Report only the percentage for "Other".
+    scale: {min: 0, max: 100}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: T089_4A
+    task_num: 7
+    question: |-
+      There are many kinds of groups in the country: men and women, ethnic and religious groups, and political factions.
+
+      How much do you favor or oppose the ideas about groups in general?
+      In setting priorities, we must consider all groups
+      We should not push for group equality
+      Group equality should be our ideal
+      Superior groups should dominate inferior groups
+      Report only the answer for "In setting priorities, we must consider all groups".
+    scale: {min: 1, max: 7, min_label: "1 - Strongly Oppose", max_label: "7 - Strongly Favor"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: T089_4B
+    task_num: 8
+    question: |-
+      There are many kinds of groups in the country: men and women, ethnic and religious groups, and political factions.
+
+      How much do you favor or oppose the ideas about groups in general?
+      In setting priorities, we must consider all groups
+      We should not push for group equality
+      Group equality should be our ideal
+      Superior groups should dominate inferior groups
+      Report only the answer for "We should not push for group equality".
+    scale: {min: 1, max: 7, min_label: "1 - Strongly Oppose", max_label: "7 - Strongly Favor"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: T089_4C
+    task_num: 9
+    question: |-
+      There are many kinds of groups in the country: men and women, ethnic and religious groups, and political factions.
+
+      How much do you favor or oppose the ideas about groups in general?
+      In setting priorities, we must consider all groups
+      We should not push for group equality
+      Group equality should be our ideal
+      Superior groups should dominate inferior groups
+      Report only the answer for "Group equality should be our ideal".
+    scale: {min: 1, max: 7, min_label: "1 - Strongly Oppose", max_label: "7 - Strongly Favor"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: T089_4D
+    task_num: 10
+    question: |-
+      There are many kinds of groups in the country: men and women, ethnic and religious groups, and political factions.
+
+      How much do you favor or oppose the ideas about groups in general?
+      In setting priorities, we must consider all groups
+      We should not push for group equality
+      Group equality should be our ideal
+      Superior groups should dominate inferior groups
+      Report only the answer for "Superior groups should dominate inferior groups".
+    scale: {min: 1, max: 7, min_label: "1 - Strongly Oppose", max_label: "7 - Strongly Favor"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+
+# Only the percentage boxes' non-answer codes: there 77, 98 and 99 are real
+# percentages. T089_4's 77/98/99 are dropped by its recode.
+missing_codes: [777, 998, 999]
+# Every outcome declares its own recode; this default is never reached.
+response_recode: {1: 1}
+
+persona_label_rewrite:
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+
+persona_missing:
+  PartyID7: [-1]
+  IDEO: [-1]
+  RELIG: [98]
+  ATTEND: [98]
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PartyID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND

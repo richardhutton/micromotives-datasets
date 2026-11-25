@@ -318,7 +318,11 @@ def check(rows: list[Row], recipe: Recipe) -> QCReport:
             # checker, 16 Nov 2026). Replaces the drawn-pair test for template
             # factors, since rendering covers every pair the draw could contain.
             rv = recipe.condition.arms[0].raw_values or {}
-            base = {n: d.levels[int(rv[d.var])] for n, d in template.dimensions.items()}
+            # A template arm is generated with one code per variable, never a list.
+            base = {
+                n: d.levels[int(rv[d.var])]  # type: ignore[arg-type]
+                for n, d in template.dimensions.items()
+            }
             rendered = [
                 (lv.level, template.render(template.text, base | {factor: lv}).split())
                 for lv in template.dimensions[factor].levels.values()

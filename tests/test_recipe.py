@@ -151,6 +151,38 @@ def test_duplicate_composite_key_rejected(fixture_recipe) -> None:
         recipe_mod.Recipe.model_validate(data)
 
 
+def test_a_code_list_matches_every_code_it_names(fixture_recipe) -> None:
+    """b3ve6: 'number of children' codes 1-4 all display "0", so one arm owns all four."""
+    data = fixture_recipe.model_dump()
+    data["condition"]["source_var"] = None
+    data["condition"]["source_vars"] = ["A", "B"]
+    data["condition"]["factors"] = []
+    for i, (arm, b) in enumerate(zip(data["condition"]["arms"], ([1, 2, 3], 4), strict=False)):
+        arm["raw"] = None
+        arm["raw_values"] = {"A": 1, "B": b}
+        arm["condition_num"] = i
+        arm["factors"] = {}
+    rec = recipe_mod.Recipe.model_validate(data)
+    by = rec.condition.by_raw()
+    assert set(by) == {(1, 1), (1, 2), (1, 3), (1, 4)}
+    assert by[(1, 1)] is by[(1, 3)] is not by[(1, 4)]
+
+
+def test_a_code_list_overlapping_another_arm_is_rejected(fixture_recipe) -> None:
+    """Two arms both answering to (1, 2) would silently collapse in by_raw()."""
+    data = fixture_recipe.model_dump()
+    data["condition"]["source_var"] = None
+    data["condition"]["source_vars"] = ["A", "B"]
+    data["condition"]["factors"] = []
+    for i, (arm, b) in enumerate(zip(data["condition"]["arms"], ([1, 2], 2), strict=False)):
+        arm["raw"] = None
+        arm["raw_values"] = {"A": 1, "B": b}
+        arm["condition_num"] = i
+        arm["factors"] = {}
+    with pytest.raises(ValueError, match="duplicate"):
+        recipe_mod.Recipe.model_validate(data)
+
+
 def test_arm_missing_a_source_variable_rejected(fixture_recipe) -> None:
     data = fixture_recipe.model_dump()
     data["condition"]["source_var"] = None

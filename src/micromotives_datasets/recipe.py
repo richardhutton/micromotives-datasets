@@ -20,6 +20,7 @@ Three design rules, each learned from auditing SocSci210's own reconstruction
 from __future__ import annotations
 
 import functools
+import itertools
 import json
 import re
 from pathlib import Path
@@ -184,12 +185,26 @@ class Arm(BaseModel):
         "condition_num, which would leave it ambiguous which arm's text and factors "
         "applied.",
     )
-    raw_values: dict[str, int] | None = Field(
+    raw_values: dict[str, int | list[int]] | None = Field(
         default=None,
         description="Value of EACH source variable, when the assignment is split across "
         "several (a 2x2 held as two separate randomisation variables). Use with "
-        "Condition.source_vars.",
+        "Condition.source_vars. A LIST means any of these codes showed this arm's text: "
+        "b3ve6 draws 'number of children' as codes 1-10 of which 1-4 all display '0' (to "
+        "weight the draw), and one arm per code would put identical text under different "
+        "condition numbers, which QC rightly fails. Every code combination is a key, and "
+        "each is still checked for uniqueness across arms.",
     )
+
+    def keys(self, source_vars: list[str]) -> list[tuple[int, ...]]:
+        """Every assignment key this arm answers to under `source_vars`."""
+        assert self.raw_values is not None
+        parts = [
+            v if isinstance(v, list) else [v]
+            for v in (self.raw_values[name] for name in source_vars)
+        ]
+        return [tuple(k) for k in itertools.product(*parts)]
+
     witness_var: str | None = Field(
         default=None,
         description="Variable whose `Condition.not_asked_code` proves this respondent was "
@@ -745,8 +760,8 @@ class Condition(BaseModel):
         out: dict[tuple[int, ...], Arm] = {}
         for arm in self.arms:
             if self.source_vars:
-                assert arm.raw_values is not None
-                out[tuple(arm.raw_values[v] for v in self.source_vars)] = arm
+                for key in arm.keys(self.source_vars):
+                    out[key] = arm
             elif arm.raws is not None:
                 for code in arm.raws:
                     out[(code,)] = arm
@@ -988,9 +1003,8 @@ class Recipe(BaseModel):
             keys: list[tuple[int, ...]] = []
             for arm in self.condition.arms:
                 if self.condition.source_vars:
-                    keys.append(
-                        tuple(arm.raw_values[v] for v in self.condition.source_vars)  # type: ignore[index]
-                    )
+                    # Every combination separately, as for `raws` below.
+                    keys.extend(arm.keys(self.condition.source_vars))
                 elif arm.raws is not None:
                     # Every code separately, so two arms both claiming code 2 is still
                     # caught — the whole point of this check.

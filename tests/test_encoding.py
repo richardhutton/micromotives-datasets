@@ -99,3 +99,46 @@ def test_the_file_that_broke_it_now_reads_correctly() -> None:
     assert not any(any(0x80 <= ord(c) <= 0x9F for c in v) for v in values), (
         f"C1 control characters survived the read: {values[:3]}"
     )
+
+
+def test_the_pandas_fallback_returns_codes_and_value_labels(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """When pyreadstat cannot read a .dta at any encoding, the pandas fallback must
+    give the CODES and the value labels, as pyreadstat would. It used to return the
+    label text in place of each code and no value labels, so a recipe's arms (keyed
+    on raw codes) matched nothing (qkhdg, 25 Nov 2026)."""
+    import pandas as pd
+
+    path = tmp_path / "f.dta"
+    frame = pd.DataFrame({"ARM": pd.Series([1, 2, 2], dtype="int8"), "X": [0.5, 1.5, 2.5]})
+    frame.to_stata(
+        path,
+        write_index=False,
+        value_labels={"ARM": {1: "Control", 2: "Treatment"}},
+        variable_labels={"ARM": "Assigned arm"},
+    )
+
+    def refuse(*_: object, **__: object) -> None:
+        raise UnicodeDecodeError("utf-8", b"\x92", 0, 1, "invalid start byte")
+
+    monkeypatch.setattr(spss.pyreadstat, "read_dta", refuse)
+    ds = spss.read(path)
+    assert list(ds.df["ARM"]) == [1, 2, 2]
+    assert ds.value_labels["ARM"] == {1.0: "Control", 2.0: "Treatment"}
+    assert "X" not in ds.value_labels
+    assert ds.column_labels["ARM"] == "Assigned arm"
+
+
+A7UK3 = REPO / "data" / "raw" / "a7uk3" / "TESS031_Silverman_STATA.dta"
+
+
+@pytest.mark.skipif(not A7UK3.exists(), reason="a7uk3 deposit not fetched")
+def test_the_pandas_fallback_repairs_cp1252_label_text() -> None:
+    """pandas decodes cp1252 bytes as Latin-1, leaving C1 controls ("Don\\x92t know").
+    The fallback must hand back the characters the file meant, as pyreadstat does."""
+    ds = spss._read_dta_with_pandas(A7UK3)
+    texts = [t for m in ds.value_labels.values() for t in m.values()]
+    texts += list(ds.column_labels.values())
+    assert not [t for t in texts if spss._C1 & set(t)]
+    assert any("Don’t know" in t for t in texts)

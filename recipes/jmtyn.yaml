@@ -1,0 +1,321 @@
+study_id: jmtyn
+source: tess
+title: "Can We Finish the Revolution? Gender, Work-Family Ideals (Pedulla, TESS2 116)"
+data_file: a/TESS2_116_Pedulla_Client.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (one of its 40 held-out studies: our Eval set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS2 116 (David Pedulla; GfK KnowledgePanel), July 2012. The .sav has
+  1,055 rows, CaseID unique. Deposit OSF jmtyn, Pedulla296.zip, which holds two
+  archives (unpacked to a/ and b/): a/ the .sav, .dta and response-rate report;
+  b/ the questionnaire "TESS2 116 -Pedulla Survey.docx" (Q below, from
+  textutil, data/raw/jmtyn/survey.txt) and the panel methodology.
+  Pedulla-0296.pdf is the proposal.
+
+  SAMPLE: S1-S2 screened out anyone married, widowed, divorced or separated and
+  every parent of a child under 18 (Q, [TERMINATE]); the 1,055 are never
+  married or living with a partner, and childless. That is a property of who
+  answered, and it is in their persona (PPMARIT); it is not stated in the
+  condition, which holds only what was shown.
+
+
+  DESIGN
+
+  XTESS116 (1-6): policy context (1/4 supportive policies imagined, 2/5 the
+  lack of policies stated, 3/6 none mentioned) x whether the fourth,
+  equal-sharing option was offered (1-3 yes, 4-6 no). Each arm answered its
+  own item, Q1-Q6 (outcome_var per arm); one task.
+  Factors: policy (supportive | lacking | none), egalitarian_option (yes | no).
+
+
+  CONDITION TEXT
+
+  The arm's screen word-for-word: the opening sentence, the policy paragraph
+  where there is one (its last sentence is the question itself, as Q prints
+  it), the question sentence for arms 3 and 6, then the options, numbered by
+  us in Q's order. The options are part of the condition because arms 3 and 6
+  differ ONLY in them. Typography normalised (double spaces).
+  OPTION ORDER: "[randomize and record order of answer list]"; recorded in
+  ORDER_Qk_1..4. No recipe mechanism renders a recorded answer-list order, so
+  the options are listed in Q's order with "(the options were shown in a
+  random order)" (CONVENTIONS, "Choice sets", ruled 16 Nov 2026 for unrecorded
+  orders; training shuffles and remaps options anyway). The recorded order is
+  not used; flagged for rich.
+  All later questions (Q7-Q11) carry the same condition: they followed it.
+
+
+  OUTCOMES (10 tasks)
+
+  0: the choice (Q1-Q6, by arm), "Which of the following options best
+  describes how you would ideally structure your future work and family life?
+  Answer with the number of the option." (the last sentence ours); nominal,
+  1-4 or 1-3 by arm.
+  1: Q7, wanting children (1 definitely want .. 5 definitely do not).
+  2: Q8, likelihood of finding a partner who shares that vision (1 Very
+  Likely .. 5 Very unlikely).
+  3-4: Q9 and Q10, how most men / women your age would ideally structure their
+  lives (the respondent's own sex first, filled from PPGENDER), the four
+  options listed with the same random-order clause (ORDER_Q9_j, ORDER_Q10_j
+  recorded, not used); nominal.
+  5-9: Q11A-E, gender-role statements, 1 Strongly agree .. 5 Strongly
+  disagree, one row per statement.
+  NOT BUILT: Q12, the manipulation check. Missing: -1 Refused.
+
+
+  PERSONA
+
+  GfK KnowledgePanel profile (PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP,
+  PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET) and the
+  merged public-affairs items DOV_XPARTY7, DOV_IDEO, DOV_REL1, DOV_REL2.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: an Eval study. US policy context.
+
+
+  CHECKED (25 Nov 2026, independent Sonnet checker): all six screens rebuilt
+  from Q, character-for-character equal; all 60 arm x task cells' row counts
+  and response distributions equal the .sav; Q9/Q10 gender fill right in every
+  row; persona missing codes complete. The random-order clause on a RECORDED
+  order judged acceptable but lossy (a later upgrade if a mechanism for
+  recorded answer-list order is built).
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 25 Nov 2026): 6,252 rows in two tasks, Q8 (1,045
+  rows, exactly ours) and Q11A-E pooled into one task (5,207, exactly the sum
+  of our five). They leave out the experiment's own outcome, the choice
+  (Q1-Q6, 1,029 rows), and Q7, Q9 and Q10. The run FAILS on those counts.
+
+condition:
+  source_var: XTESS116
+  factors: [policy, egalitarian_option]
+  considered_and_rejected:
+    ORDER_Q1_1: "ORDER_Qk_j and ORDER_Q9/Q10/Q12_j record each option's position; rendered in Q's order with the random-order clause (see notes)"
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {policy: supportive, egalitarian_option: "yes"}
+      text: |-
+        We are interested in learning about the ways that people hope to structure their future work and family lives.
+
+        Raising children, caring for ill family members, and/or taking care of household responsibilities involves a considerable amount of time and energy. In the United States, the cost of paying others to help with these responsibilities (such as childcare) is also high. However, if policies were in place that guaranteed all employees access to subsidized childcare, paid parental and family medical leave, and flexible scheduling (such as the ability to work from home one day per week), which of the following options best describes how you would ideally structure your future work and family life?
+
+        (1) I would like to maintain my personal independence and focus on my career, even if that means forgoing marriage or a life-long partner.
+        (2) I would like to have a life-long marriage or committed relationship in which I would be primarily responsible for financially supporting the family, whereas my spouse or partner would be primarily responsible for managing the household (which may include housework and/or childcare).
+        (3) I would like to have a life-long marriage or committed relationship in which I would be primarily responsible for managing the household (which may include housework and/or childcare), whereas my spouse or partner would be primarily responsible for financially supporting the family.
+        (4) I would like to have a life-long marriage or committed relationship where financially supporting the family and managing the household (which may include housework and/or childcare) are equally shared between my spouse or partner and I.
+        (the options were shown in a random order)
+      items:
+        0:
+          outcome_var: Q1
+          scale: {min: 1, max: 4, nominal: true}
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+    - raw: 2
+      condition_num: 1
+      factors: {policy: lacking, egalitarian_option: "yes"}
+      text: |-
+        We are interested in learning about the ways that people hope to structure their future work and family lives.
+
+        Raising children, caring for ill family members, and/or taking care of household responsibilities involves a considerable amount of time and energy. In the United States, the cost of paying others to help with these responsibilities (such as childcare) is also high. However, the vast majority of employees in the United States do not have access to subsidized childcare, paid parental or family medical leave, or flexible scheduling at work (such as the ability to work from home one day per week). Given these conditions, which of the following options best describes how you would ideally structure your future work and family life?
+
+        (1) I would like to maintain my personal independence and focus on my career, even if that means forgoing marriage or a life-long partner.
+        (2) I would like to have a life-long marriage or committed relationship in which I would be primarily responsible for financially supporting the family, whereas my spouse or partner would be primarily responsible for managing the household (which may include housework and/or childcare).
+        (3) I would like to have a life-long marriage or committed relationship in which I would be primarily responsible for managing the household (which may include housework and/or childcare), whereas my spouse or partner would be primarily responsible for financially supporting the family.
+        (4) I would like to have a life-long marriage or committed relationship where financially supporting the family and managing the household (which may include housework and/or childcare) are equally shared between my spouse or partner and I.
+        (the options were shown in a random order)
+      items:
+        0:
+          outcome_var: Q2
+          scale: {min: 1, max: 4, nominal: true}
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+    - raw: 3
+      condition_num: 2
+      factors: {policy: none, egalitarian_option: "yes"}
+      text: |-
+        We are interested in learning about the ways that people hope to structure their future work and family lives.
+
+        Which of the following options best describes how you would ideally structure your future work and family life?
+
+        (1) I would like to maintain my personal independence and focus on my career, even if that means forgoing marriage or a life-long partner.
+        (2) I would like to have a life-long marriage or committed relationship in which I would be primarily responsible for financially supporting the family, whereas my spouse or partner would be primarily responsible for managing the household (which may include housework and/or childcare).
+        (3) I would like to have a life-long marriage or committed relationship in which I would be primarily responsible for managing the household (which may include housework and/or childcare), whereas my spouse or partner would be primarily responsible for financially supporting the family.
+        (4) I would like to have a life-long marriage or committed relationship where financially supporting the family and managing the household (which may include housework and/or childcare) are equally shared between my spouse or partner and I.
+        (the options were shown in a random order)
+      items:
+        0:
+          outcome_var: Q3
+          scale: {min: 1, max: 4, nominal: true}
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+    - raw: 4
+      condition_num: 3
+      factors: {policy: supportive, egalitarian_option: "no"}
+      text: |-
+        We are interested in learning about the ways that people hope to structure their future work and family lives.
+
+        Raising children, caring for ill family members, and/or taking care of household responsibilities involves a considerable amount of time and energy. In the United States, the cost of paying others to help with these responsibilities (such as childcare) is also high. However, if policies were in place that guaranteed all employees access to subsidized childcare, paid parental and family medical leave, and flexible scheduling (such as the ability to work from home one day per week), which of the following options best describes how you would ideally structure your future work and family life?
+
+        (1) I would like to maintain my personal independence and focus on my career, even if that means forgoing marriage or a life-long partner.
+        (2) I would like to have a life-long marriage or committed relationship in which I would be primarily responsible for financially supporting the family, whereas my spouse or partner would be primarily responsible for managing the household (which may include housework and/or childcare).
+        (3) I would like to have a life-long marriage or committed relationship in which I would be primarily responsible for managing the household (which may include housework and/or childcare), whereas my spouse or partner would be primarily responsible for financially supporting the family.
+        (the options were shown in a random order)
+      items:
+        0:
+          outcome_var: Q4
+          scale: {min: 1, max: 3, nominal: true}
+          response_recode: {1: 1, 2: 2, 3: 3}
+    - raw: 5
+      condition_num: 4
+      factors: {policy: lacking, egalitarian_option: "no"}
+      text: |-
+        We are interested in learning about the ways that people hope to structure their future work and family lives.
+
+        Raising children, caring for ill family members, and/or taking care of household responsibilities involves a considerable amount of time and energy. In the United States, the cost of paying others to help with these responsibilities (such as childcare) is also high. However, the vast majority of employees in the United States do not have access to subsidized childcare, paid parental or family medical leave, or flexible scheduling at work (such as the ability to work from home one day per week). Given these conditions, which of the following options best describes how you would ideally structure your future work and family life?
+
+        (1) I would like to maintain my personal independence and focus on my career, even if that means forgoing marriage or a life-long partner.
+        (2) I would like to have a life-long marriage or committed relationship in which I would be primarily responsible for financially supporting the family, whereas my spouse or partner would be primarily responsible for managing the household (which may include housework and/or childcare).
+        (3) I would like to have a life-long marriage or committed relationship in which I would be primarily responsible for managing the household (which may include housework and/or childcare), whereas my spouse or partner would be primarily responsible for financially supporting the family.
+        (the options were shown in a random order)
+      items:
+        0:
+          outcome_var: Q5
+          scale: {min: 1, max: 3, nominal: true}
+          response_recode: {1: 1, 2: 2, 3: 3}
+    - raw: 6
+      condition_num: 5
+      factors: {policy: none, egalitarian_option: "no"}
+      text: |-
+        We are interested in learning about the ways that people hope to structure their future work and family lives.
+
+        Which of the following options best describes how you would ideally structure your future work and family life?
+
+        (1) I would like to maintain my personal independence and focus on my career, even if that means forgoing marriage or a life-long partner.
+        (2) I would like to have a life-long marriage or committed relationship in which I would be primarily responsible for financially supporting the family, whereas my spouse or partner would be primarily responsible for managing the household (which may include housework and/or childcare).
+        (3) I would like to have a life-long marriage or committed relationship in which I would be primarily responsible for managing the household (which may include housework and/or childcare), whereas my spouse or partner would be primarily responsible for financially supporting the family.
+        (the options were shown in a random order)
+      items:
+        0:
+          outcome_var: Q6
+          scale: {min: 1, max: 3, nominal: true}
+          response_recode: {1: 1, 2: 2, 3: 3}
+
+outcomes:
+  - var: Q1
+    task_num: 0
+    question: >-
+      Which of the following options best describes how you would ideally structure your future work and family life? Answer with the number of
+      the option.
+    scale: {min: 1, max: 4, nominal: true}
+  - var: Q7
+    task_num: 1
+    question: Do you want to have children?
+    scale: {min: 1, max: 5, min_label: "I definitely want children.", max_label: "I definitely do not want children."}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q8
+    task_num: 2
+    question: >-
+      How likely do you think it is that you will be able to find a spouse or partner who shares your vision for structuring your future work and family life?
+    scale: {min: 1, max: 5, min_label: "Very Likely", max_label: "Very unlikely"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q9
+    task_num: 3
+    question: |-
+      In your opinion, which of the following options best describes the way that most [IF PPGENDER=1, SHOW men; IF PPGENDER=2, SHOW women] your age would ideally like to structure their future work and family life?
+      (1) They would like to maintain their personal independence and focus on their career, even if that means forgoing marriage or a life-long partner.
+      (2) They would like to have a life-long marriage or committed relationship in which they would be primarily responsible for financially supporting the family, whereas their spouse or partner would be primarily responsible for managing the household (which may include housework and/or childcare).
+      (3) They would like to have a life-long marriage or committed relationship in which they would be primarily responsible for managing the household (which may include housework and/or childcare), whereas their spouse or partner would be primarily responsible for financially supporting the family.
+      (4) They would like to have a life-long marriage or committed relationship where financially supporting the family and managing the household (which may include housework and/or childcare) are equally shared between them and their spouse or partner.
+      (the options were shown in a random order)
+    scale: {min: 1, max: 4, nominal: true}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  - var: Q10
+    task_num: 4
+    question: |-
+      In your opinion, which of the following options best describes the way that most [IF PPGENDER=1, SHOW women; IF PPGENDER=2, SHOW men] your age would ideally like to structure their future work and family life?
+      (1) They would like to maintain their personal independence and focus on their career, even if that means forgoing marriage or a life-long partner.
+      (2) They would like to have a life-long marriage or committed relationship in which they would be primarily responsible for financially supporting the family, whereas their spouse or partner would be primarily responsible for managing the household (which may include housework and/or childcare).
+      (3) They would like to have a life-long marriage or committed relationship in which they would be primarily responsible for managing the household (which may include housework and/or childcare), whereas their spouse or partner would be primarily responsible for financially supporting the family.
+      (4) They would like to have a life-long marriage or committed relationship where financially supporting the family and managing the household (which may include housework and/or childcare) are equally shared between them and their spouse or partner.
+      (the options were shown in a random order)
+    scale: {min: 1, max: 4, nominal: true}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  - var: Q11A
+    task_num: 5
+    question: |-
+      Please indicate whether you “strongly agree,” “agree,” “neither agree nor disagree,” “disagree,” or “strongly disagree” with each of the following statements.
+      A man’s job is to earn the money; a woman’s job is to look after the home and family.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly agree", max_label: "Strongly disagree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q11B
+    task_num: 6
+    question: |-
+      Please indicate whether you “strongly agree,” “agree,” “neither agree nor disagree,” “disagree,” or “strongly disagree” with each of the following statements.
+      A job is alright, but what most women want is a home and children.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly agree", max_label: "Strongly disagree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q11C
+    task_num: 7
+    question: |-
+      Please indicate whether you “strongly agree,” “agree,” “neither agree nor disagree,” “disagree,” or “strongly disagree” with each of the following statements.
+      All in all, family life suffers when the wife has a full-time job.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly agree", max_label: "Strongly disagree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q11D
+    task_num: 8
+    question: |-
+      Please indicate whether you “strongly agree,” “agree,” “neither agree nor disagree,” “disagree,” or “strongly disagree” with each of the following statements.
+      A preschool child is likely to suffer if his or her mother works.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly agree", max_label: "Strongly disagree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q11E
+    task_num: 9
+    question: |-
+      Please indicate whether you “strongly agree,” “agree,” “neither agree nor disagree,” “disagree,” or “strongly disagree” with each of the following statements.
+      Being a housewife is just as fulfilling as working for pay.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly agree", max_label: "Strongly disagree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+respondent_vars: [PPGENDER]
+
+missing_codes: [-1]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+
+persona_missing:
+  DOV_IDEO: [-1]
+  DOV_REL1: [-1]
+  DOV_REL2: [-2, -1]
+  PPGENDER: [-2, -1]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: DOV_XPARTY7
+  ideology: DOV_IDEO
+  religion: DOV_REL1
+  religious_attendance: DOV_REL2

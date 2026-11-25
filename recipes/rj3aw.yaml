@@ -1,0 +1,1048 @@
+study_id: rj3aw
+source: tess
+title: "How Candidates Can Signal Sincerity in an Era of Cynicism (Clifford, TESS 058)"
+data_file: 8041.058_TESS 058_Clifford_Data File.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (one of its 40 held-out studies: our Eval set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 058 (Scott Clifford), NORC AmeriSpeak project 8041.058, before the
+  November 2020 election. The .sav has 769 rows, CaseId unique. Deposit OSF
+  rj3aw, Clifford1222.zip: the .sav, codebook, project report, the programmed
+  questionnaire "8041.058_TESS 058_Clifford_v3clean.docx"; Clifford1222.pdf and
+  "TESS-1222.R1 description" are the proposal.
+
+  Line citations are 1-based line numbers in
+    Q = "8041.058_TESS 058_Clifford_v3clean.txt" (textutil from the .docx).
+
+
+  DESIGN: THREE PROFILES PER PERSON, WITHIN SUBJECT
+
+  Each respondent read three U.S. House candidate profiles of THEIR OWN party
+  (P_PARTY: the respondent's party from P_PARTYID; independents assigned one
+  at random, 78 Democratic / 44 Republican) and answered Q1-Q6 after each (Q
+  411-414). Each profile draws an issue (P_ISSUE1-3) and a stance (P_STANCE1-3:
+  1 Pragmatic + Moderate, 2 Moral + Moderate, 3 Pragmatic + Extreme, 4 Moral +
+  Extreme). The issue fixes the profile (A environment, B homelessness/welfare,
+  C taxes/national debt, D immigration, E education/gun rights) and its label
+  depends on the party: Democratic 1 renewable energy, 2 homelessness, 3 taxes,
+  4 immigration, 5 education; Republican 9 the environment, 6 welfare, 7 the
+  national debt, 4 immigration, 8 gun rights (checked: no cross-party
+  combination occurs). So the arm universe is party x issue x stance = 2 x 5 x
+  4 = 40 profiles, declared once and keyed on (P_PARTY, P_ISSUE1, P_STANCE1);
+  each round's six outcomes name their own variables (condition_vars: P_PARTY,
+  P_ISSUEr, P_STANCEr), as b87sm does for its vignette slots.
+  Factors: candidate_party, issue, extremity (moderate | extreme),
+  justification (pragmatic | moral).
+
+
+  CONDITION TEXT
+
+  DISPLAY1 (Q 408, the party filled), shown before the first profile, then the
+  profile screen word-for-word: "<Party> Candidate for the U.S. House", the
+  biography, political experience and issue-position lines as laid out in Q
+  ("+ Economy", "+ Defense" are the collapsed sections; the expanded issue line
+  then the candidate's quoted statement for the party and stance). The
+  statement is the one Q prints for that (party, stance); B's Republican
+  moderate pragmatic statement opens with a doubled quote mark in Q, rendered
+  single. Layout spaces (non-breaking) normalised.
+  Each round's rows carry only that round's profile, as b87sm's slots do; the
+  earlier profiles are not narrated. DISPLAY2 ("Next, please read a different
+  candidate profile ...", shown before rounds 2 and 3) is not rendered: it
+  only says where the screen sat (CONVENTIONS, "Sequence signposting"). This
+  is the judgement the zsekp review questioned for a recorded school order;
+  here the three draws are independent and there is no fixed set to narrate.
+
+
+  OUTCOMES (18 tasks: Q1-Q6 x 3 rounds)
+
+  Q1 does the candidate truly believe in their stance on <issue> (1 Definitely
+  believes .. 4 Definitely just saying what people want to hear); Q2
+  commitment (1 Not committed at all .. 5 Extremely committed); Q3 likely to be
+  a leader on it (1 .. 5); Q4 likely to flip-flop (1 .. 5); Q5 stance due to
+  right and wrong or to costs and benefits (nominal 1-2); Q6 how well the
+  stance represents the average American voter (1 Not at all .. 5 Extremely
+  well). "[P_ISSUE]" is filled per respondent and round from P_ISSUEr's label
+  (respondent_vars). Missing: 77, 98, 99, dropped by the recodes.
+  NOT BUILT: Q7-Q12, the panel's missing-profile re-asks.
+
+
+  PERSONA
+
+  NORC AmeriSpeak: AGE, GENDER, EDUC, RACETHNICITY, INCOME, MARITAL, EMPLOY,
+  REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET, PHONESERVICE, and
+  P_PARTYID (party). No ideology or religion preload is in the file (the Q7-Q8
+  re-asks cover only those missing them), so neither is mapped.
+  P_PARTYID sits in the persona and the profile names the same party; nothing
+  says what that party's voters think, so it is not derivable by substitution.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: an Eval study. US House candidates.
+
+
+  CHECKED (25 Nov 2026, independent Sonnet checker): conditions rebuilt
+  from Q for all 13,779 rows, 0 word differences; each round's profile
+  matches that respondent's P_PARTY, P_ISSUEr, P_STANCEr in every row, and the
+  issue word matches P_ISSUEr; rows per task and response distributions equal
+  the .sav. Rounds carrying only their own profile judged acceptable.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 25 Nov 2026): the same 13,779 rows and response
+  distribution, but their 3 "conditions" are the three ROUNDS (4,588 / 4,593 /
+  4,598 rows) and their 6 tasks pool each question over rounds. The design's
+  actual manipulation (party x issue x stance of the profile shown) is not in
+  their conditions at all. The run FAILS on that structure only.
+
+condition:
+  source_vars: [P_PARTY, P_ISSUE1, P_STANCE1]
+  factors: [candidate_party, issue, extremity, justification]
+  arms:
+    - raw_values: {P_PARTY: 1, P_ISSUE1: 1, P_STANCE1: 1}
+      condition_num: 0
+      factors: {candidate_party: democratic, issue: renewable_energy, extremity: moderate, justification: pragmatic}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Democratic U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Democratic Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 63
+           Family: Wife, 1 child
+           Education: JD, University of Chicago Law School
+        - Political Experience:
+           City council
+           State legislature
+        - Issue Positions
+        + Economy
+        + Defense
+        - Environment
+           "We need to adopt tax incentives to encourage companies to shift to clean, renewable energy. We cannot afford to keep paying to clean up after dirty energy."
+    - raw_values: {P_PARTY: 1, P_ISSUE1: 1, P_STANCE1: 2}
+      condition_num: 1
+      factors: {candidate_party: democratic, issue: renewable_energy, extremity: moderate, justification: moral}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Democratic U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Democratic Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 63
+           Family: Wife, 1 child
+           Education: JD, University of Chicago Law School
+        - Political Experience:
+           City council
+           State legislature
+        - Issue Positions
+        + Economy
+        + Defense
+        - Environment
+           "We need to adopt tax incentives to encourage companies to shift to clean, renewable energy. We have a moral obligation to protect our planet for future generations."
+    - raw_values: {P_PARTY: 1, P_ISSUE1: 1, P_STANCE1: 3}
+      condition_num: 2
+      factors: {candidate_party: democratic, issue: renewable_energy, extremity: extreme, justification: pragmatic}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Democratic U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Democratic Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 63
+           Family: Wife, 1 child
+           Education: JD, University of Chicago Law School
+        - Political Experience:
+           City council
+           State legislature
+        - Issue Positions
+        + Economy
+        + Defense
+        - Environment
+           "We need to adopt a timetable that forces companies to transition to 100% clean, renewable energy. We cannot afford to keep paying to clean up after dirty energy."
+    - raw_values: {P_PARTY: 1, P_ISSUE1: 1, P_STANCE1: 4}
+      condition_num: 3
+      factors: {candidate_party: democratic, issue: renewable_energy, extremity: extreme, justification: moral}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Democratic U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Democratic Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 63
+           Family: Wife, 1 child
+           Education: JD, University of Chicago Law School
+        - Political Experience:
+           City council
+           State legislature
+        - Issue Positions
+        + Economy
+        + Defense
+        - Environment
+           "We need to adopt a timetable that forces companies to transition to 100% clean, renewable energy. We have a moral obligation to protect our planet for future generations."
+    - raw_values: {P_PARTY: 1, P_ISSUE1: 2, P_STANCE1: 1}
+      condition_num: 4
+      factors: {candidate_party: democratic, issue: homelessness, extremity: moderate, justification: pragmatic}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Democratic U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Democratic Candidate for the U.S. House
+        - Biography:
+           Gender: Female
+           Age: 61
+           Family: Divorced, 1 child
+           Education: PhD, Harvard University
+        - Political Experience
+           None
+        - Issue Positions
+        + Economy
+        + Defense
+        - Social Welfare and Homelessness
+           "We need to provide better resources to help homeless people get off the streets. These programs have been shown to reduce the costs of homelessness in the long run."
+    - raw_values: {P_PARTY: 1, P_ISSUE1: 2, P_STANCE1: 2}
+      condition_num: 5
+      factors: {candidate_party: democratic, issue: homelessness, extremity: moderate, justification: moral}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Democratic U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Democratic Candidate for the U.S. House
+        - Biography:
+           Gender: Female
+           Age: 61
+           Family: Divorced, 1 child
+           Education: PhD, Harvard University
+        - Political Experience
+           None
+        - Issue Positions
+        + Economy
+        + Defense
+        - Social Welfare and Homelessness
+           "We need to provide better resources to help homeless people get off the streets. We have a moral responsibility to ensure that people have a safe place to sleep at night."
+    - raw_values: {P_PARTY: 1, P_ISSUE1: 2, P_STANCE1: 3}
+      condition_num: 6
+      factors: {candidate_party: democratic, issue: homelessness, extremity: extreme, justification: pragmatic}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Democratic U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Democratic Candidate for the U.S. House
+        - Biography:
+           Gender: Female
+           Age: 61
+           Family: Divorced, 1 child
+           Education: PhD, Harvard University
+        - Political Experience
+           None
+        - Issue Positions
+        + Economy
+        + Defense
+        - Social Welfare and Homelessness
+           "We need to take every homeless person off the streets and provide them housing. These programs have been shown to reduce the costs of homelessness in the long run."
+    - raw_values: {P_PARTY: 1, P_ISSUE1: 2, P_STANCE1: 4}
+      condition_num: 7
+      factors: {candidate_party: democratic, issue: homelessness, extremity: extreme, justification: moral}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Democratic U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Democratic Candidate for the U.S. House
+        - Biography:
+           Gender: Female
+           Age: 61
+           Family: Divorced, 1 child
+           Education: PhD, Harvard University
+        - Political Experience
+           None
+        - Issue Positions
+        + Economy
+        + Defense
+        - Social Welfare and Homelessness
+           "We need to take every homeless person off the streets and provide them with housing. We have a moral responsibility to ensure that people have a safe place to sleep at night."
+    - raw_values: {P_PARTY: 1, P_ISSUE1: 3, P_STANCE1: 1}
+      condition_num: 8
+      factors: {candidate_party: democratic, issue: taxes, extremity: moderate, justification: pragmatic}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Democratic U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Democratic Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 71
+           Family: Wife, 2 children
+           Education: MA, Georgetown University
+        - Political Experience:
+           City Council
+           Mayor
+        - Issue Positions
+        + Economy
+        + Defense
+        - Taxes and Spending
+           "My tax plan will make sure that this country's millionaires pay their fair share. Our government needs to control its ballooning debt."
+    - raw_values: {P_PARTY: 1, P_ISSUE1: 3, P_STANCE1: 2}
+      condition_num: 9
+      factors: {candidate_party: democratic, issue: taxes, extremity: moderate, justification: moral}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Democratic U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Democratic Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 71
+           Family: Wife, 2 children
+           Education: MA, Georgetown University
+        - Political Experience:
+           City Council
+           Mayor
+        - Issue Positions
+        + Economy
+        + Defense
+        - Taxes and Spending
+           "My tax plan will make sure that this country's millionaires pay their fair share. The extreme inequality in our country is a violation of human decency. "
+    - raw_values: {P_PARTY: 1, P_ISSUE1: 3, P_STANCE1: 3}
+      condition_num: 10
+      factors: {candidate_party: democratic, issue: taxes, extremity: extreme, justification: pragmatic}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Democratic U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Democratic Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 71
+           Family: Wife, 2 children
+           Education: MA, Georgetown University
+        - Political Experience:
+           City Council
+           Mayor
+        - Issue Positions
+        + Economy
+        + Defense
+        - Taxes and Spending
+           "It's simple: anyone making more than $200,000 a year should be paying much higher taxes. Our government needs to control its ballooning debt."
+    - raw_values: {P_PARTY: 1, P_ISSUE1: 3, P_STANCE1: 4}
+      condition_num: 11
+      factors: {candidate_party: democratic, issue: taxes, extremity: extreme, justification: moral}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Democratic U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Democratic Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 71
+           Family: Wife, 2 children
+           Education: MA, Georgetown University
+        - Political Experience:
+           City Council
+           Mayor
+        - Issue Positions
+        + Economy
+        + Defense
+        - Taxes and Spending
+           "It's simple: anyone making more than $200,000 a year should be paying much higher taxes. The extreme inequality in our country is a violation of human decency."
+    - raw_values: {P_PARTY: 1, P_ISSUE1: 4, P_STANCE1: 1}
+      condition_num: 12
+      factors: {candidate_party: democratic, issue: immigration, extremity: moderate, justification: pragmatic}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Democratic U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Democratic Candidate for the U.S. House
+        - Biography:
+           Gender: Female
+           Age: 68
+           Family: Husband, 4 children
+           Education: B.S., Northwestern University
+        - Political Experience:
+           City Council
+           County Commission
+        - Issue Positions
+        + Economy
+        + Defense
+        - Immigration
+           "We need to make changes to Immigration and Customs Enforcement (ICE). We are pouring money into raids that target only minor immigration crimes. This is ineffective and wasteful."
+    - raw_values: {P_PARTY: 1, P_ISSUE1: 4, P_STANCE1: 2}
+      condition_num: 13
+      factors: {candidate_party: democratic, issue: immigration, extremity: moderate, justification: moral}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Democratic U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Democratic Candidate for the U.S. House
+        - Biography:
+           Gender: Female
+           Age: 68
+           Family: Husband, 4 children
+           Education: B.S., Northwestern University
+        - Political Experience:
+           City Council
+           County Commission
+        - Issue Positions
+        + Economy
+        + Defense
+        - Immigration
+           "We need to make changes to Immigration and Customs Enforcement (ICE). ICE is ripping apart families and forcing people out of the only country they have ever known. This is immoral and wrong."
+    - raw_values: {P_PARTY: 1, P_ISSUE1: 4, P_STANCE1: 3}
+      condition_num: 14
+      factors: {candidate_party: democratic, issue: immigration, extremity: extreme, justification: pragmatic}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Democratic U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Democratic Candidate for the U.S. House
+        - Biography:
+           Gender: Female
+           Age: 68
+           Family: Husband, 4 children
+           Education: B.S., Northwestern University
+        - Political Experience:
+           City Council
+           County Commission
+        - Issue Positions
+        + Economy
+        + Defense
+        - Immigration
+           "We need to abolish Immigration and Customs Enforcement (ICE). We are pouring money into raids that target only minor immigration crimes. This is ineffective and wasteful."
+    - raw_values: {P_PARTY: 1, P_ISSUE1: 4, P_STANCE1: 4}
+      condition_num: 15
+      factors: {candidate_party: democratic, issue: immigration, extremity: extreme, justification: moral}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Democratic U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Democratic Candidate for the U.S. House
+        - Biography:
+           Gender: Female
+           Age: 68
+           Family: Husband, 4 children
+           Education: B.S., Northwestern University
+        - Political Experience:
+           City Council
+           County Commission
+        - Issue Positions
+        + Economy
+        + Defense
+        - Immigration
+           "We need to abolish Immigration and Customs Enforcement (ICE). ICE is ripping apart families and forcing people out of the only country they have ever known. This is immoral and wrong."
+    - raw_values: {P_PARTY: 1, P_ISSUE1: 5, P_STANCE1: 1}
+      condition_num: 16
+      factors: {candidate_party: democratic, issue: education, extremity: moderate, justification: pragmatic}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Democratic U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Democratic Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 47
+           Family: Wife, 2 children
+           Education: JD, University of California, Berkeley
+        - Political Experience:
+           State Legislature
+        - Issue Positions
+        + Economy
+        + Defense
+        - Education
+           "We need to reduce the costs of university, college, apprenticeship, and certification programs. We need a well-prepared workforce to ensure America's place as a leader in this competitive economy."
+    - raw_values: {P_PARTY: 1, P_ISSUE1: 5, P_STANCE1: 2}
+      condition_num: 17
+      factors: {candidate_party: democratic, issue: education, extremity: moderate, justification: moral}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Democratic U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Democratic Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 47
+           Family: Wife, 2 children
+           Education: JD, University of California, Berkeley
+        - Political Experience:
+           State Legislature
+        - Issue Positions
+        + Economy
+        + Defense
+        - Education
+           "We need to reduce the costs of university, college, apprenticeship, and certification programs. Education is key to creating a fair and level playing field for all Americans."
+    - raw_values: {P_PARTY: 1, P_ISSUE1: 5, P_STANCE1: 3}
+      condition_num: 18
+      factors: {candidate_party: democratic, issue: education, extremity: extreme, justification: pragmatic}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Democratic U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Democratic Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 47
+           Family: Wife, 2 children
+           Education: JD, University of California, Berkeley
+        - Political Experience:
+           State Legislature
+        - Issue Positions
+        + Economy
+        + Defense
+        - Education
+           "We need to provide every student with free access to university, college, apprenticeship, and certification programs. We need a well-prepared workforce to ensure America's place as a leader in this competitive economy."
+    - raw_values: {P_PARTY: 1, P_ISSUE1: 5, P_STANCE1: 4}
+      condition_num: 19
+      factors: {candidate_party: democratic, issue: education, extremity: extreme, justification: moral}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Democratic U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Democratic Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 47
+           Family: Wife, 2 children
+           Education: JD, University of California, Berkeley
+        - Political Experience:
+           State Legislature
+        - Issue Positions
+        + Economy
+        + Defense
+        - Education
+           "We need to provide every student with free access to university, college, apprenticeship, and certification programs. Education is key to creating a fair and level playing field for all Americans."
+    - raw_values: {P_PARTY: 2, P_ISSUE1: 9, P_STANCE1: 1}
+      condition_num: 20
+      factors: {candidate_party: republican, issue: the_environment, extremity: moderate, justification: pragmatic}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Republican U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Republican Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 63
+           Family: Wife, 1 child
+           Education: JD, University of Chicago Law School
+        - Political Experience:
+           City council
+           State legislature
+        - Issue Positions
+        + Economy
+        + Defense
+        - Environment
+           "We must oppose attempts to place new environmental regulations on our businesses. These regulations will cost us jobs and hurt our economy."
+    - raw_values: {P_PARTY: 2, P_ISSUE1: 9, P_STANCE1: 2}
+      condition_num: 21
+      factors: {candidate_party: republican, issue: the_environment, extremity: moderate, justification: moral}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Republican U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Republican Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 63
+           Family: Wife, 1 child
+           Education: JD, University of Chicago Law School
+        - Political Experience:
+           City council
+           State legislature
+        - Issue Positions
+        + Economy
+        + Defense
+        - Environment
+           "We must oppose attempts to place new environmental regulations on our businesses. We have a responsibility to protect American workers."
+    - raw_values: {P_PARTY: 2, P_ISSUE1: 9, P_STANCE1: 3}
+      condition_num: 22
+      factors: {candidate_party: republican, issue: the_environment, extremity: extreme, justification: pragmatic}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Republican U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Republican Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 63
+           Family: Wife, 1 child
+           Education: JD, University of Chicago Law School
+        - Political Experience:
+           City council
+           State legislature
+        - Issue Positions
+        + Economy
+        + Defense
+        - Environment
+           "We must repeal the environmental regulations placed on our businesses. These regulations will cost us jobs and hurt our economy."
+    - raw_values: {P_PARTY: 2, P_ISSUE1: 9, P_STANCE1: 4}
+      condition_num: 23
+      factors: {candidate_party: republican, issue: the_environment, extremity: extreme, justification: moral}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Republican U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Republican Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 63
+           Family: Wife, 1 child
+           Education: JD, University of Chicago Law School
+        - Political Experience:
+           City council
+           State legislature
+        - Issue Positions
+        + Economy
+        + Defense
+        - Environment
+           "We must repeal the environmental regulations placed on our businesses. We have a responsibility to protect American workers."
+    - raw_values: {P_PARTY: 2, P_ISSUE1: 6, P_STANCE1: 1}
+      condition_num: 24
+      factors: {candidate_party: republican, issue: welfare, extremity: moderate, justification: pragmatic}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Republican U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Republican Candidate for the U.S. House
+        - Biography:
+           Gender: Female
+           Age: 61
+           Family: Divorced, 1 child
+           Education: PhD, Harvard University
+        - Political Experience
+           None
+        - Issue Positions
+        + Economy
+        + Defense
+        - Social Welfare and Homelessness
+           "The costs of our welfare programs are unsustainable. We need to place stricter limits on who can receive welfare."
+    - raw_values: {P_PARTY: 2, P_ISSUE1: 6, P_STANCE1: 2}
+      condition_num: 25
+      factors: {candidate_party: republican, issue: welfare, extremity: moderate, justification: moral}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Republican U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Republican Candidate for the U.S. House
+        - Biography:
+           Gender: Female
+           Age: 61
+           Family: Divorced, 1 child
+           Education: PhD, Harvard University
+        - Political Experience
+           None
+        - Issue Positions
+        + Economy
+        + Defense
+        - Social Welfare and Homelessness
+           "It is morally wrong for the government to give our hard-earned tax dollars to people who aren't willing to work for themselves. We need to place stricter limits on who can receive welfare."
+    - raw_values: {P_PARTY: 2, P_ISSUE1: 6, P_STANCE1: 3}
+      condition_num: 26
+      factors: {candidate_party: republican, issue: welfare, extremity: extreme, justification: pragmatic}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Republican U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Republican Candidate for the U.S. House
+        - Biography:
+           Gender: Female
+           Age: 61
+           Family: Divorced, 1 child
+           Education: PhD, Harvard University
+        - Political Experience
+           None
+        - Issue Positions
+        + Economy
+        + Defense
+        - Social Welfare and Homelessness
+           "The costs of our welfare programs are unsustainable. We need to leave it up to local communities and charities to help those who really need it."
+    - raw_values: {P_PARTY: 2, P_ISSUE1: 6, P_STANCE1: 4}
+      condition_num: 27
+      factors: {candidate_party: republican, issue: welfare, extremity: extreme, justification: moral}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Republican U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Republican Candidate for the U.S. House
+        - Biography:
+           Gender: Female
+           Age: 61
+           Family: Divorced, 1 child
+           Education: PhD, Harvard University
+        - Political Experience
+           None
+        - Issue Positions
+        + Economy
+        + Defense
+        - Social Welfare and Homelessness
+           "It is morally wrong for the government to give our hard-earned tax dollars to people who aren't willing to work for themselves. We need to leave it up to local communities and charities to help those who really need it."
+    - raw_values: {P_PARTY: 2, P_ISSUE1: 7, P_STANCE1: 1}
+      condition_num: 28
+      factors: {candidate_party: republican, issue: the_national_debt, extremity: moderate, justification: pragmatic}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Republican U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Republican Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 71
+           Family: Wife, 2 children
+           Education: MA, Georgetown University
+        - Political Experience:
+           City Council
+           Mayor
+        - Issue Positions
+        + Economy
+        + Defense
+        - Taxes and Spending
+           "We need to limit any increases in government spending to get the national debt under control. If debt continues to climb, it will slow our economy and hurt our businesses. "
+    - raw_values: {P_PARTY: 2, P_ISSUE1: 7, P_STANCE1: 2}
+      condition_num: 29
+      factors: {candidate_party: republican, issue: the_national_debt, extremity: moderate, justification: moral}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Republican U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Republican Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 71
+           Family: Wife, 2 children
+           Education: MA, Georgetown University
+        - Political Experience:
+           City Council
+           Mayor
+        - Issue Positions
+        + Economy
+        + Defense
+        - Taxes and Spending
+           "We need to limit any increases in government spending to get the national debt under control. It would be immoral to saddle future generations with our debt."
+    - raw_values: {P_PARTY: 2, P_ISSUE1: 7, P_STANCE1: 3}
+      condition_num: 30
+      factors: {candidate_party: republican, issue: the_national_debt, extremity: extreme, justification: pragmatic}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Republican U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Republican Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 71
+           Family: Wife, 2 children
+           Education: MA, Georgetown University
+        - Political Experience:
+           City Council
+           Mayor
+        - Issue Positions
+        + Economy
+        + Defense
+        - Taxes and Spending
+           "We need to eliminate all unnecessary government spending to get the national debt under control. If debt continues to climb, it will slow our economy and hurt our businesses."
+    - raw_values: {P_PARTY: 2, P_ISSUE1: 7, P_STANCE1: 4}
+      condition_num: 31
+      factors: {candidate_party: republican, issue: the_national_debt, extremity: extreme, justification: moral}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Republican U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Republican Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 71
+           Family: Wife, 2 children
+           Education: MA, Georgetown University
+        - Political Experience:
+           City Council
+           Mayor
+        - Issue Positions
+        + Economy
+        + Defense
+        - Taxes and Spending
+           "We need to eliminate all unnecessary government spending to get the national debt under control. It would be immoral to saddle future generations with our debt."
+    - raw_values: {P_PARTY: 2, P_ISSUE1: 4, P_STANCE1: 1}
+      condition_num: 32
+      factors: {candidate_party: republican, issue: immigration, extremity: moderate, justification: pragmatic}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Republican U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Republican Candidate for the U.S. House
+        - Biography:
+           Gender: Female
+           Age: 68
+           Family: Husband, 4 children
+           Education: B.S., Northwestern University
+        - Political Experience:
+           City Council
+           County Commission
+        - Issue Positions
+        + Economy
+        + Defense
+        - Immigration
+           "While those who were brought here as children should be allowed to stay, adults who enter the country illegally should be deported. It is too costly to continue to provide services to everyone who crosses the border. "
+    - raw_values: {P_PARTY: 2, P_ISSUE1: 4, P_STANCE1: 2}
+      condition_num: 33
+      factors: {candidate_party: republican, issue: immigration, extremity: moderate, justification: moral}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Republican U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Republican Candidate for the U.S. House
+        - Biography:
+           Gender: Female
+           Age: 68
+           Family: Husband, 4 children
+           Education: B.S., Northwestern University
+        - Political Experience:
+           City Council
+           County Commission
+        - Issue Positions
+        + Economy
+        + Defense
+        - Immigration
+           "While those who were brought here as children should be allowed to stay, adults who enter the country illegally should be deported. It is wrong to offer services and sanctuary to those who enter illegally when so many law-abiding people are waiting to enter the country through the proper channels."
+    - raw_values: {P_PARTY: 2, P_ISSUE1: 4, P_STANCE1: 3}
+      condition_num: 34
+      factors: {candidate_party: republican, issue: immigration, extremity: extreme, justification: pragmatic}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Republican U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Republican Candidate for the U.S. House
+        - Biography:
+           Gender: Female
+           Age: 68
+           Family: Husband, 4 children
+           Education: B.S., Northwestern University
+        - Political Experience:
+           City Council
+           County Commission
+        - Issue Positions
+        + Economy
+        + Defense
+        - Immigration
+           "We need to take a zero-tolerance approach to immigration and immediately deport anyone who comes here illegally. It is too costly to continue to provide services to everyone who crosses the border."
+    - raw_values: {P_PARTY: 2, P_ISSUE1: 4, P_STANCE1: 4}
+      condition_num: 35
+      factors: {candidate_party: republican, issue: immigration, extremity: extreme, justification: moral}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Republican U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Republican Candidate for the U.S. House
+        - Biography:
+           Gender: Female
+           Age: 68
+           Family: Husband, 4 children
+           Education: B.S., Northwestern University
+        - Political Experience:
+           City Council
+           County Commission
+        - Issue Positions
+        + Economy
+        + Defense
+        - Immigration
+           "We need to take a zero-tolerance approach to immigration and immediately deport anyone who comes here illegally. It is wrong to offer services and sanctuary to those who enter illegally when so many law-abiding people are waiting to enter the country through the proper channels."
+    - raw_values: {P_PARTY: 2, P_ISSUE1: 8, P_STANCE1: 1}
+      condition_num: 36
+      factors: {candidate_party: republican, issue: gun_rights, extremity: moderate, justification: pragmatic}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Republican U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Republican Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 47
+           Family: Wife, 2 children
+           Education: JD, University of California, Berkeley
+        - Political Experience:
+           State Legislature
+        - Issue Positions
+        + Economy
+        + Defense
+        - Guns
+           "Restrictions on gun ownership are costly and ineffective. We must block any attempts to make purchasing a gun more difficult than it already is."
+    - raw_values: {P_PARTY: 2, P_ISSUE1: 8, P_STANCE1: 2}
+      condition_num: 37
+      factors: {candidate_party: republican, issue: gun_rights, extremity: moderate, justification: moral}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Republican U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Republican Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 47
+           Family: Wife, 2 children
+           Education: JD, University of California, Berkeley
+        - Political Experience:
+           State Legislature
+        - Issue Positions
+        + Economy
+        + Defense
+        - Guns
+           "Restrictions on gun ownership are immoral and leave innocent lives unprotected. We must block any attempts to make purchasing a gun more difficult than it already is."
+    - raw_values: {P_PARTY: 2, P_ISSUE1: 8, P_STANCE1: 3}
+      condition_num: 38
+      factors: {candidate_party: republican, issue: gun_rights, extremity: extreme, justification: pragmatic}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Republican U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Republican Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 47
+           Family: Wife, 2 children
+           Education: JD, University of California, Berkeley
+        - Political Experience:
+           State Legislature
+        - Issue Positions
+        + Economy
+        + Defense
+        - Guns
+           "Restrictions on gun ownership are costly and ineffective. Instead, we should be pushing for legislation that makes it easier for Americans to purchase and carry their own guns."
+    - raw_values: {P_PARTY: 2, P_ISSUE1: 8, P_STANCE1: 4}
+      condition_num: 39
+      factors: {candidate_party: republican, issue: gun_rights, extremity: extreme, justification: moral}
+      text: |-
+        We are interested in how people evaluate politicians. On the following screens, you will see the profiles of three Republican U.S. House candidates who will appear on the 2020 November General Election Ballot. Please read the information provided and then answer the questions that follow.
+
+        Republican Candidate for the U.S. House
+        - Biography:
+           Gender: Male
+           Age: 47
+           Family: Wife, 2 children
+           Education: JD, University of California, Berkeley
+        - Political Experience:
+           State Legislature
+        - Issue Positions
+        + Economy
+        + Defense
+        - Guns
+           "Restrictions on gun ownership are immoral and leave innocent lives unprotected. Instead, we should be pushing for legislation that makes it easier for Americans to purchase and carry their own guns."
+
+outcomes:
+  - var: Q1R1
+    task_num: 0
+    question: |-
+      Do you think this candidate truly believes in their stance on [IF P_ISSUE1=1, SHOW renewable energy; IF P_ISSUE1=2, SHOW homelessness; IF P_ISSUE1=3, SHOW taxes; IF P_ISSUE1=4, SHOW immigration; IF P_ISSUE1=5, SHOW education; IF P_ISSUE1=6, SHOW welfare; IF P_ISSUE1=7, SHOW the national debt; IF P_ISSUE1=8, SHOW gun rights; IF P_ISSUE1=9, SHOW the environment], or is just saying what some people want to hear?
+    scale: {min: 1, max: 4, min_label: "Definitely believes", max_label: "Definitely just saying what people want to hear"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+    condition_vars: [P_PARTY, P_ISSUE1, P_STANCE1]
+  - var: Q2R1
+    task_num: 1
+    question: |-
+      In your opinion, how committed do you think this candidate is to their stance on [IF P_ISSUE1=1, SHOW renewable energy; IF P_ISSUE1=2, SHOW homelessness; IF P_ISSUE1=3, SHOW taxes; IF P_ISSUE1=4, SHOW immigration; IF P_ISSUE1=5, SHOW education; IF P_ISSUE1=6, SHOW welfare; IF P_ISSUE1=7, SHOW the national debt; IF P_ISSUE1=8, SHOW gun rights; IF P_ISSUE1=9, SHOW the environment]?
+    scale: {min: 1, max: 5, min_label: "Not committed at all", max_label: "Extremely committed"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+    condition_vars: [P_PARTY, P_ISSUE1, P_STANCE1]
+  - var: Q3R1
+    task_num: 2
+    question: |-
+      In your opinion, how likely is it that this candidate will be a leader on [IF P_ISSUE1=1, SHOW renewable energy; IF P_ISSUE1=2, SHOW homelessness; IF P_ISSUE1=3, SHOW taxes; IF P_ISSUE1=4, SHOW immigration; IF P_ISSUE1=5, SHOW education; IF P_ISSUE1=6, SHOW welfare; IF P_ISSUE1=7, SHOW the national debt; IF P_ISSUE1=8, SHOW gun rights; IF P_ISSUE1=9, SHOW the environment]?
+    scale: {min: 1, max: 5, min_label: "Not likely at all", max_label: "Extremely likely"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+    condition_vars: [P_PARTY, P_ISSUE1, P_STANCE1]
+  - var: Q4R1
+    task_num: 3
+    question: |-
+      In your opinion, how likely do you think it is that this candidate will flip-flop on their stance on [IF P_ISSUE1=1, SHOW renewable energy; IF P_ISSUE1=2, SHOW homelessness; IF P_ISSUE1=3, SHOW taxes; IF P_ISSUE1=4, SHOW immigration; IF P_ISSUE1=5, SHOW education; IF P_ISSUE1=6, SHOW welfare; IF P_ISSUE1=7, SHOW the national debt; IF P_ISSUE1=8, SHOW gun rights; IF P_ISSUE1=9, SHOW the environment] in the future?
+    scale: {min: 1, max: 5, min_label: "Not likely at all", max_label: "Extremely likely"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+    condition_vars: [P_PARTY, P_ISSUE1, P_STANCE1]
+  - var: Q5R1
+    task_num: 4
+    question: |-
+      Based on your best impression, is this candidate's stance on [IF P_ISSUE1=1, SHOW renewable energy; IF P_ISSUE1=2, SHOW homelessness; IF P_ISSUE1=3, SHOW taxes; IF P_ISSUE1=4, SHOW immigration; IF P_ISSUE1=5, SHOW education; IF P_ISSUE1=6, SHOW welfare; IF P_ISSUE1=7, SHOW the national debt; IF P_ISSUE1=8, SHOW gun rights; IF P_ISSUE1=9, SHOW the environment] mostly due to their beliefs about right and wrong, or mostly due to their beliefs about costs and benefits?
+      (1) Beliefs about right and wrong; (2) Beliefs about costs and benefits
+    scale: {min: 1, max: 2, nominal: true}
+    response_recode: {1: 1, 2: 2}
+    condition_vars: [P_PARTY, P_ISSUE1, P_STANCE1]
+  - var: Q6R1
+    task_num: 5
+    question: |-
+      How well do you think candidate's stance on [IF P_ISSUE1=1, SHOW renewable energy; IF P_ISSUE1=2, SHOW homelessness; IF P_ISSUE1=3, SHOW taxes; IF P_ISSUE1=4, SHOW immigration; IF P_ISSUE1=5, SHOW education; IF P_ISSUE1=6, SHOW welfare; IF P_ISSUE1=7, SHOW the national debt; IF P_ISSUE1=8, SHOW gun rights; IF P_ISSUE1=9, SHOW the environment] represents the views of the average American voter?
+    scale: {min: 1, max: 5, min_label: "Not at all", max_label: "Extremely well"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+    condition_vars: [P_PARTY, P_ISSUE1, P_STANCE1]
+  - var: Q1R2
+    task_num: 6
+    question: |-
+      Do you think this candidate truly believes in their stance on [IF P_ISSUE2=1, SHOW renewable energy; IF P_ISSUE2=2, SHOW homelessness; IF P_ISSUE2=3, SHOW taxes; IF P_ISSUE2=4, SHOW immigration; IF P_ISSUE2=5, SHOW education; IF P_ISSUE2=6, SHOW welfare; IF P_ISSUE2=7, SHOW the national debt; IF P_ISSUE2=8, SHOW gun rights; IF P_ISSUE2=9, SHOW the environment], or is just saying what some people want to hear?
+    scale: {min: 1, max: 4, min_label: "Definitely believes", max_label: "Definitely just saying what people want to hear"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+    condition_vars: [P_PARTY, P_ISSUE2, P_STANCE2]
+  - var: Q2R2
+    task_num: 7
+    question: |-
+      In your opinion, how committed do you think this candidate is to their stance on [IF P_ISSUE2=1, SHOW renewable energy; IF P_ISSUE2=2, SHOW homelessness; IF P_ISSUE2=3, SHOW taxes; IF P_ISSUE2=4, SHOW immigration; IF P_ISSUE2=5, SHOW education; IF P_ISSUE2=6, SHOW welfare; IF P_ISSUE2=7, SHOW the national debt; IF P_ISSUE2=8, SHOW gun rights; IF P_ISSUE2=9, SHOW the environment]?
+    scale: {min: 1, max: 5, min_label: "Not committed at all", max_label: "Extremely committed"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+    condition_vars: [P_PARTY, P_ISSUE2, P_STANCE2]
+  - var: Q3R2
+    task_num: 8
+    question: |-
+      In your opinion, how likely is it that this candidate will be a leader on [IF P_ISSUE2=1, SHOW renewable energy; IF P_ISSUE2=2, SHOW homelessness; IF P_ISSUE2=3, SHOW taxes; IF P_ISSUE2=4, SHOW immigration; IF P_ISSUE2=5, SHOW education; IF P_ISSUE2=6, SHOW welfare; IF P_ISSUE2=7, SHOW the national debt; IF P_ISSUE2=8, SHOW gun rights; IF P_ISSUE2=9, SHOW the environment]?
+    scale: {min: 1, max: 5, min_label: "Not likely at all", max_label: "Extremely likely"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+    condition_vars: [P_PARTY, P_ISSUE2, P_STANCE2]
+  - var: Q4R2
+    task_num: 9
+    question: |-
+      In your opinion, how likely do you think it is that this candidate will flip-flop on their stance on [IF P_ISSUE2=1, SHOW renewable energy; IF P_ISSUE2=2, SHOW homelessness; IF P_ISSUE2=3, SHOW taxes; IF P_ISSUE2=4, SHOW immigration; IF P_ISSUE2=5, SHOW education; IF P_ISSUE2=6, SHOW welfare; IF P_ISSUE2=7, SHOW the national debt; IF P_ISSUE2=8, SHOW gun rights; IF P_ISSUE2=9, SHOW the environment] in the future?
+    scale: {min: 1, max: 5, min_label: "Not likely at all", max_label: "Extremely likely"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+    condition_vars: [P_PARTY, P_ISSUE2, P_STANCE2]
+  - var: Q5R2
+    task_num: 10
+    question: |-
+      Based on your best impression, is this candidate's stance on [IF P_ISSUE2=1, SHOW renewable energy; IF P_ISSUE2=2, SHOW homelessness; IF P_ISSUE2=3, SHOW taxes; IF P_ISSUE2=4, SHOW immigration; IF P_ISSUE2=5, SHOW education; IF P_ISSUE2=6, SHOW welfare; IF P_ISSUE2=7, SHOW the national debt; IF P_ISSUE2=8, SHOW gun rights; IF P_ISSUE2=9, SHOW the environment] mostly due to their beliefs about right and wrong, or mostly due to their beliefs about costs and benefits?
+      (1) Beliefs about right and wrong; (2) Beliefs about costs and benefits
+    scale: {min: 1, max: 2, nominal: true}
+    response_recode: {1: 1, 2: 2}
+    condition_vars: [P_PARTY, P_ISSUE2, P_STANCE2]
+  - var: Q6R2
+    task_num: 11
+    question: |-
+      How well do you think candidate's stance on [IF P_ISSUE2=1, SHOW renewable energy; IF P_ISSUE2=2, SHOW homelessness; IF P_ISSUE2=3, SHOW taxes; IF P_ISSUE2=4, SHOW immigration; IF P_ISSUE2=5, SHOW education; IF P_ISSUE2=6, SHOW welfare; IF P_ISSUE2=7, SHOW the national debt; IF P_ISSUE2=8, SHOW gun rights; IF P_ISSUE2=9, SHOW the environment] represents the views of the average American voter?
+    scale: {min: 1, max: 5, min_label: "Not at all", max_label: "Extremely well"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+    condition_vars: [P_PARTY, P_ISSUE2, P_STANCE2]
+  - var: Q1R3
+    task_num: 12
+    question: |-
+      Do you think this candidate truly believes in their stance on [IF P_ISSUE3=1, SHOW renewable energy; IF P_ISSUE3=2, SHOW homelessness; IF P_ISSUE3=3, SHOW taxes; IF P_ISSUE3=4, SHOW immigration; IF P_ISSUE3=5, SHOW education; IF P_ISSUE3=6, SHOW welfare; IF P_ISSUE3=7, SHOW the national debt; IF P_ISSUE3=8, SHOW gun rights; IF P_ISSUE3=9, SHOW the environment], or is just saying what some people want to hear?
+    scale: {min: 1, max: 4, min_label: "Definitely believes", max_label: "Definitely just saying what people want to hear"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+    condition_vars: [P_PARTY, P_ISSUE3, P_STANCE3]
+  - var: Q2R3
+    task_num: 13
+    question: |-
+      In your opinion, how committed do you think this candidate is to their stance on [IF P_ISSUE3=1, SHOW renewable energy; IF P_ISSUE3=2, SHOW homelessness; IF P_ISSUE3=3, SHOW taxes; IF P_ISSUE3=4, SHOW immigration; IF P_ISSUE3=5, SHOW education; IF P_ISSUE3=6, SHOW welfare; IF P_ISSUE3=7, SHOW the national debt; IF P_ISSUE3=8, SHOW gun rights; IF P_ISSUE3=9, SHOW the environment]?
+    scale: {min: 1, max: 5, min_label: "Not committed at all", max_label: "Extremely committed"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+    condition_vars: [P_PARTY, P_ISSUE3, P_STANCE3]
+  - var: Q3R3
+    task_num: 14
+    question: |-
+      In your opinion, how likely is it that this candidate will be a leader on [IF P_ISSUE3=1, SHOW renewable energy; IF P_ISSUE3=2, SHOW homelessness; IF P_ISSUE3=3, SHOW taxes; IF P_ISSUE3=4, SHOW immigration; IF P_ISSUE3=5, SHOW education; IF P_ISSUE3=6, SHOW welfare; IF P_ISSUE3=7, SHOW the national debt; IF P_ISSUE3=8, SHOW gun rights; IF P_ISSUE3=9, SHOW the environment]?
+    scale: {min: 1, max: 5, min_label: "Not likely at all", max_label: "Extremely likely"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+    condition_vars: [P_PARTY, P_ISSUE3, P_STANCE3]
+  - var: Q4R3
+    task_num: 15
+    question: |-
+      In your opinion, how likely do you think it is that this candidate will flip-flop on their stance on [IF P_ISSUE3=1, SHOW renewable energy; IF P_ISSUE3=2, SHOW homelessness; IF P_ISSUE3=3, SHOW taxes; IF P_ISSUE3=4, SHOW immigration; IF P_ISSUE3=5, SHOW education; IF P_ISSUE3=6, SHOW welfare; IF P_ISSUE3=7, SHOW the national debt; IF P_ISSUE3=8, SHOW gun rights; IF P_ISSUE3=9, SHOW the environment] in the future?
+    scale: {min: 1, max: 5, min_label: "Not likely at all", max_label: "Extremely likely"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+    condition_vars: [P_PARTY, P_ISSUE3, P_STANCE3]
+  - var: Q5R3
+    task_num: 16
+    question: |-
+      Based on your best impression, is this candidate's stance on [IF P_ISSUE3=1, SHOW renewable energy; IF P_ISSUE3=2, SHOW homelessness; IF P_ISSUE3=3, SHOW taxes; IF P_ISSUE3=4, SHOW immigration; IF P_ISSUE3=5, SHOW education; IF P_ISSUE3=6, SHOW welfare; IF P_ISSUE3=7, SHOW the national debt; IF P_ISSUE3=8, SHOW gun rights; IF P_ISSUE3=9, SHOW the environment] mostly due to their beliefs about right and wrong, or mostly due to their beliefs about costs and benefits?
+      (1) Beliefs about right and wrong; (2) Beliefs about costs and benefits
+    scale: {min: 1, max: 2, nominal: true}
+    response_recode: {1: 1, 2: 2}
+    condition_vars: [P_PARTY, P_ISSUE3, P_STANCE3]
+  - var: Q6R3
+    task_num: 17
+    question: |-
+      How well do you think candidate's stance on [IF P_ISSUE3=1, SHOW renewable energy; IF P_ISSUE3=2, SHOW homelessness; IF P_ISSUE3=3, SHOW taxes; IF P_ISSUE3=4, SHOW immigration; IF P_ISSUE3=5, SHOW education; IF P_ISSUE3=6, SHOW welfare; IF P_ISSUE3=7, SHOW the national debt; IF P_ISSUE3=8, SHOW gun rights; IF P_ISSUE3=9, SHOW the environment] represents the views of the average American voter?
+    scale: {min: 1, max: 5, min_label: "Not at all", max_label: "Extremely well"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+    condition_vars: [P_PARTY, P_ISSUE3, P_STANCE3]
+
+respondent_vars: [P_ISSUE1, P_ISSUE2, P_ISSUE3]
+
+missing_codes: [77, 98, 99]
+# Every outcome declares its own recode; this default is never reached.
+response_recode: {1: 1}
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: P_PARTYID

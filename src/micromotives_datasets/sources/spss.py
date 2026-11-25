@@ -106,9 +106,8 @@ def read(path: str | Path) -> Dataset:
         break
     else:
         # pandas' Stata reader recovers some files pyreadstat cannot decode at
-        # any encoding. It gives variable labels but not value labels, which is
-        # enough to inspect and screen a study; a recipe that needs value labels
-        # will have to declare them itself.
+        # any encoding. It returns the codes with their variable and value
+        # labels (see _read_dta_with_pandas), checked for C1 characters below.
         if suffix == ".dta":
             try:
                 return _read_dta_with_pandas(p)
@@ -126,15 +125,38 @@ def read(path: str | Path) -> Dataset:
 def _read_dta_with_pandas(path: Path) -> Dataset:
     """Last-resort Stata reader for files pyreadstat cannot decode.
 
-    Returns variable labels but no value labels — pandas does not expose them
-    in a comparable form. Enough to inspect and screen a study; a recipe built
-    on such a file must declare its own codings.
+    Returns the numeric CODES (convert_categoricals=False) with each variable's
+    value labels, the same shape pyreadstat gives, so a recipe written against
+    the codes reads this file exactly as it would any other. Until 25 Nov 2026
+    this path returned pandas' converted categoricals (the label text in place
+    of the code) and no value labels at all, so every arm keyed on a raw code
+    silently matched nothing; no committed recipe used it then (checked across
+    every .dta recipe), and qkhdg (TESS 089, a v118 file with cp1252 bytes in its
+    labels, which pyreadstat rejects at every encoding) was the first that had to.
     """
-    with pd.io.stata.StataReader(str(path)) as reader:
+    with pd.io.stata.StataReader(str(path), convert_categoricals=False) as reader:
         df = reader.read()  # type: ignore[attr-defined]  # present at runtime
         labels = reader.variable_labels()
+        by_label_name = reader.value_labels()
+        # Which value-label set each variable uses: pandas keeps the pairing on
+        # the reader (variable list and label-name list, aligned by position).
+        pairs = zip(getattr(reader, "_varlist", []), getattr(reader, "_lbllist", []), strict=False)
+        value_labels = {
+            var: {float(code): str(text) for code, text in by_label_name[name].items()}
+            for var, name in pairs
+            if name and name in by_label_name
+        }
+
+    # The same guard the pyreadstat path applies: pandas decodes a cp1252 byte
+    # as Latin-1, so a "Don\x92t know" here is a mis-decode, not text. Repair the
+    # C1 range through cp1252 rather than refusing the file, which nothing else reads.
+    def _fix(text: str) -> str:
+        if not _C1 & set(text):
+            return text
+        return text.encode("latin1").decode("cp1252", errors="strict")
+
     return Dataset(
         df=df,
-        value_labels={},
-        column_labels={k: v for k, v in labels.items() if v},
+        value_labels={v: {c: _fix(t) for c, t in m.items()} for v, m in value_labels.items()},
+        column_labels={k: _fix(v) for k, v in labels.items() if v},
     )
