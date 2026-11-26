@@ -64,6 +64,27 @@ def test_a_left_out_source_is_dropped_whole_and_nothing_else() -> None:
     assert len(export.without_sources(rows, set())) == 4
 
 
+def test_without_studies_drops_exactly_the_named_held_out_studies() -> None:
+    """--without-socsci210-eval removes the named studies from eval and nothing else."""
+    held = pd.DataFrame({"study": ["3muqx", "ukds_6849:9.10", "3muqx", "ysqex"]})
+    kept = export.without_studies(held, {"3muqx"})
+    assert list(kept["study"]) == ["ukds_6849:9.10", "ysqex"]
+    assert len(export.without_studies(held, set())) == 4
+
+
+def test_socsci210_eval_studies_are_the_forty_held_out() -> None:
+    """The set read from the catalogue is SocSci210's 40 held-out studies, and every one
+    of them is on the unseen side of the split (so leaving them out of eval never moves
+    one into training)."""
+    import json
+
+    studies = export.socsci210_eval_studies()
+    assert len(studies) == 40
+    unseen = set(json.loads((export.SPLITS / "studies_mapping.json").read_text())["unseen"])
+    built = studies & set(json.loads((export.SPLITS / "study_of_recipe.json").read_text()).values())
+    assert built <= unseen
+
+
 def test_rows_with_no_persona_are_left_out():
     """A blank, whitespace-only or missing persona_text is no persona; any text is one."""
     import pandas as pd

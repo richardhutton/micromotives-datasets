@@ -20,6 +20,11 @@ folder name, `participant`. Excluded studies are in neither file. A version is n
 overwritten: a changed row or split makes a new version, so "trained on export vN"
 always names the same rows.
 
+`--without-socsci210-eval` scores only the non-SocSci210 held-out studies: SocSci210's 40
+held-out studies leave eval.parquet (and are never in train). For a run trained on the UK
+dataset, where comparing with Kolluri et al. does not apply; folder suffix `_ukeval`
+(rich, 26 Nov 2026).
+
 `--fraction F` keeps a fraction F of each training study's respondents, with all of
 their rows, drawn with a fixed seed, into its own folder (`..._10pct`). eval.parquet
 is always complete. This follows SocSci210 (Kolluri et al., §5.5), which sampled 10% of
@@ -151,6 +156,21 @@ def without_sources(rows: pd.DataFrame, sources: set[str]) -> pd.DataFrame:
     return rows[~rows["source"].isin(sources)]
 
 
+SOCSCI210_EVAL_SET = ROOT / "data" / "catalog" / "base_set.json"
+
+
+def socsci210_eval_studies() -> set[str]:
+    """SocSci210's 40 held-out studies: the base set's Eval rows (our Eval set)."""
+    rows = json.loads(SOCSCI210_EVAL_SET.read_text())["rows"]
+    return {r["id"] for r in rows if r["set"] == "Eval"}
+
+
+def without_studies(held: pd.DataFrame, studies: set[str]) -> pd.DataFrame:
+    """Held-out rows minus the named studies. Applied to EVAL only: the studies stay
+    held out (never trained on), they are just not scored in this export."""
+    return held[~held["study"].isin(studies)]
+
+
 def has_persona(rows: pd.DataFrame) -> pd.Series:
     """True where a row says something about who answered: a non-blank persona_text.
 
@@ -195,6 +215,14 @@ def main() -> None:
         "that source (rich, 19 Nov 2026)",
     )
     parser.add_argument(
+        "--without-socsci210-eval",
+        action="store_true",
+        help="score only the non-SocSci210 held-out studies: leave SocSci210's 40 "
+        "held-out studies out of eval.parquet (they stay out of train too). For a run "
+        "trained on the UK dataset, where the comparison with Kolluri et al. does not "
+        "apply (rich, 26 Nov 2026)",
+    )
+    parser.add_argument(
         "--fraction",
         type=float,
         default=1.0,
@@ -215,6 +243,8 @@ def main() -> None:
         folder += f"_{round(args.fraction * 100):g}pct"
     if args.quotes:
         folder += "_quotes"
+    if args.without_socsci210_eval:
+        folder += "_ukeval"
     out = EXPORTS / args.version / folder
     if out.exists():
         sys.exit(f"{out} exists: a version is never overwritten; use a new version")
@@ -240,6 +270,8 @@ def main() -> None:
     held = rows[rows["side"] == "eval"].drop(columns="side")
     if args.fraction != 1.0:
         train = sample_respondents(train, args.fraction)
+    if args.without_socsci210_eval:
+        held = without_studies(held, socsci210_eval_studies())
     if overlap := set(train["study"]) & set(held["study"]):
         sys.exit(f"studies on both sides: {sorted(overlap)}")
     quotes_manifest = None
@@ -291,6 +323,7 @@ def main() -> None:
         "quotes": quotes_manifest,
         "includes_ukds": bool((rows.loc[~excluded, "source"] == "innovation_panel").any()),
         "includes_researchbox": bool((rows.loc[~excluded, "source"] == "researchbox").any()),
+        "eval_without_socsci210_held_out": args.without_socsci210_eval,
         "train": summary(train) | {"sha256": _sha256(out / "train.parquet")},
         "eval": summary(held) | {"sha256": _sha256(out / "eval.parquet")},
     }
