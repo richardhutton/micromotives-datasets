@@ -296,7 +296,7 @@ would need. Rules for updating:
   `uv run ruff check . && uv run ruff format . && uv run mypy src/ && uv run pytest -q`.
   Plain `pytest` runs the fast tests only (about 20 s). The tests that read built or
   raw data are marked `slow` automatically (`tests/conftest.py`) and take about 12
-  minutes serially; run them on 4 workers, `uv run pytest -q -m slow -n 4` (about 7
+  minutes serially; run them on 4 workers, `uv run pytest -q -m slow -n 4` (about 5
   minutes; never more than 4: the Mac has 8 cores and must stay usable, rich 26 Nov
   2026), before a commit that changes
   a recipe, a generator (`scripts/gen_*`), shared code in `src/`, the splits or export,
