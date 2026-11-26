@@ -1,0 +1,436 @@
+study_id: 4zwv2
+source: tess
+title: "Do Injustice and Power Determine Anger and Fear toward Terrorist Groups? (Giner-Sorolla, TESS2 DHS 04)"
+data_file: "TESS2 DHS 04 - Giner-Sorolla_client.sav"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). The crosscheck FAILS by design: SocSci210 built a
+# different set of items, one of them not in the fielded questionnaire. See
+# ANSWER KEY in notes.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS2 DHS 04 (Roger Giner-Sorolla, University of Kent; Knowledge Networks
+  panel), "Do injustice and power determine anger and fear toward terrorist
+  groups?", questionnaire dated July 2011. The .sav has 1,072 rows, CaseID
+  unique. Deposit OSF 4zwv2: the .sav, the fielded questionnaire
+  TESS2_DHS_04_Giner-Sorolla_FINAL.doc, the response rate report and the KN
+  methodology; Giner-Sorolla136.zip holds the same four files (byte-identical
+  questionnaire). GinerSerolla136.pdf is the proposal and is not used for
+  wording.
+
+  Line citations are 1-based line numbers in
+    Q = "TESS2_DHS_04_Giner-Sorolla_FINAL.txt" (textutil from the .doc beside
+        it, the only wording authority).
+
+
+  DESIGN
+
+  XDHS04 (1-6), "Experimental Group 1-6": counts 174 / 175 / 184 / 183 / 180 /
+  176, sum 1,072, no blanks. Q 37-60 show one group description per value.
+  3 x 2 between subjects:
+    motive: hatred (1, 4: "driven by hatred, and believe that America is
+            evil"), revenge (2, 5: "driven by revenge ... exploited by American
+            companies and governments"), own_interests (3, 6: "little interest
+            in directly harming American interests ... driven by their own
+            interests");
+    power:  strong (1-3: "Backed by rich and well-connected friends ... large
+            in size ... nearly unlimited/limitless access to money and
+            weapons"), weak (4-6: "few friends ... small in size ... almost no
+            access to money or weapons").
+  raw n -> condition_num n-1, which is SocSci210's numbering (their condition 2
+  is the own-interests strong text, condition 4 the revenge weak text, read
+  from their parquet). Every minimal pair renders different text.
+
+  DOV_GROUP (1-6) is a second, recorded randomisation: the ORDER of the three
+  question blocks (appraisal A1-A12, emotion E1-E6, action C1-C6; Q 66-88).
+  Within each block the item order was randomised (Q 129, 372, 513) and NOT
+  recorded. Not rendered: every item screen re-shows the group description
+  and asks one question (Q 65, 93-127), so the row needs no account of the
+  screens before it, and a row cannot say where it sat (CONVENTIONS, Sequence
+  signposting). DOV_GROUP is in considered_and_rejected.
+
+
+  CONDITION TEXT
+
+  shared_context: the opening screen's paragraph, Q 36, shown to everyone.
+  Arm text, word-for-word: the heading "GROUP TYPE D" (Q 38, identical in all
+  six arms; kept in the arm rather than the shared prefix so that it stays on
+  its own line), the arm's paragraph (Q 40 / 44 / 48 / 52 / 56 / 60), then the
+  sentence shown to everyone after it (Q 63). Words kept as printed,
+  including arm 3's "nearly limitless access" where arms 1 and 2 say "nearly
+  unlimited access" (Q 48 against Q 40, 44). Typography: double spaces
+  collapsed; curly apostrophes kept as in Q. The shared prefix joins the arm
+  text with a space, so "GROUP TYPE D" follows the opening paragraph on the
+  same line.
+  Each item screen repeats the arm's paragraph above "Please answer the
+  following question about the group described above:" (Q 93-127, 336-370,
+  478-511); the paragraph is in the condition once, and the lead-in sentence
+  opens every A, E and C outcome.
+
+
+  OUTCOMES (25 tasks)
+
+  task 0-11  A1-A12, the appraisal block (Q 132-332), 1 Strongly Disagree ..
+             4 Neutral .. 7 Strongly Agree (every point labelled in Q; the
+             scale carries the endpoints and the midpoint).
+  task 12-17 E1-E6, emotions (Q 375-475), 1 Not at all .. 7 Very much.
+  task 18-23 C1-C6, actions (Q 516-613), 1 Not at all .. 7 Very much.
+  The A, E and C stems carry no closing full stop in Q; one is added
+  (typography; the .sav's own label for A1 has it).
+  task 24    Q1, "How important is being an American to you?" (Q 616-632),
+             shown WITHOUT the group paragraph (Q 614) but after it, so it
+             carries the arm's condition like every later question; 1 Not at
+             All Important .. 7 Extremely Important. Q also labels 3 Somewhat
+             Important and 5 Very Important, which the scale cannot carry.
+  The E and C items end in a construct tag in Q, "(Anger 1)", "(Fear 2)",
+  "(Attack 1)", "(Negotiate 2)" and so on. Those are the researchers' labels
+  for the analysis, not respondent text: the .sav's variable labels, which
+  carry the fielded wording otherwise word-for-word, leave them out. Dropped.
+  A4-A9 (justice, provocation) are kept as outcomes (rich, 26 Nov, on 3bzxg
+  Q9): judgements the manipulation is meant to move whose answers the
+  description does not give away.
+  NOT BUILT, manipulation checks (checker, 26 Nov 2026): A1 "strong", A2
+  "influential", A3 "not very powerful" restate the power factor (strong arms
+  read "large in size ... nearly unlimited access to money and weapons", weak
+  arms "small ... almost no access"; A1 means 5.0-5.2 strong vs 3.2-3.8 weak);
+  A10 "clear goals to harm the USA", A11 "not planned" and A12 "deliberate"
+  restate the motive wording ("strong interest in harming ... actively try to
+  harm" vs "little interest in directly harming"). Their answers can be read
+  off the condition, so they are checks, not outcomes. Task numbers keep their
+  gaps (0-2 and 9-11 unused).
+  NOT BUILT: Xpppa002 / Q2 (most important issue), a panel preload re-asked
+  only of those missing it (Q 638); a persona-type item, not an outcome.
+  Missing: -1 Refused (11-26 per item) in missing_codes.
+
+
+  PERSONA
+
+  Knowledge Networks profile (PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP,
+  PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET) and the
+  public-affairs preloads XPARTY7, XIDEO, XREL1, XREL2. No PP* variable has a
+  -1/-2 value in this file. persona_missing from the value labels: XPARTY7 8
+  "Placeholder (empty)", 9 "Missing" (0 occurrences); XIDEO 8, 9 (9: 7
+  occurrences); XREL1 14 "Missing" (5); XREL2 7, 8 "Placeholder (empty)" (0),
+  9 "Missing" (174; 166 of them XREL1 = 13 "None", not asked attendance,
+  Q 815). The in-survey re-asks of missing preloads (PARTY1-4, IDEO, REL1,
+  REL2, Q 659-837) and their DOV_ merges are not in the .sav, so 9 stays
+  missing. XREL1 12 "Other non-Christian, please specify" is a real answer.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Accepted: XDHS04 as the assignment (conf 0.59, flagged REVIEW; runner-up
+  Xpppa002 0.17). Confirmed by reading Q 37-60, which route the six
+  descriptions on XDHS04 = 1-6; Xpppa002 is the most-important-issue preload.
+  Accepted: age PPAGE, gender PPGENDER, income PPINCIMP, ethnicity PPETHM,
+  employment PPWORK, marital PPMARIT, religion XREL1, household size PPHHSIZE
+  (all conf 0.99-1.00).
+  OVERRULED: education. Jev chose PPEDUC (conf 0.97) over PPEDUCAT (0.02).
+  Both measure the same construct; PPEDUCAT is what every TESS/KN recipe here
+  maps (46 recipes) and what the education crosswalk is built on, so the
+  corpus stays on one scheme. The 14-level PPEDUC would be finer, not a
+  different construct; nothing is lost that the crosswalk could keep.
+  REVIEW, accepted: region PPREG4 (conf 0.61, runner-up ppreg9 0.29). Same
+  reason: PPREG4 is the TESS convention across the corpus.
+  Not judged by Jev (16 columns over its cap, listed as such): PPHOUSE,
+  PPRENT, PPMSACAT, PPNET mapped by hand as in jmtyn and de5hx.
+  Non-answers: Jev called "Placeholder (empty)" on XPARTY7, XIDEO, XREL2 a
+  non-answer (conf 0.94-0.97) where the regex did not; agreed, declared in
+  persona_missing. "Other non-Christian, please specify": Jev
+  answer_with_boilerplate (0.97); handled by the religion crosswalk as in
+  de5hx. "Refused" on every A/E/C/Q1 item: non-answer, agreed (-1 in
+  missing_codes).
+  Directive "[IF XPPPA002=16 (MISSING); SP]": Jev routing_only (0.35,
+  REVIEW, runner-up survey_administration 0.31). Agreed: it gates Q2, the
+  issue preload, not stimulus text.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set (stage 1) study. US framing
+  throughout ("As an American", "The USA should ...").
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): the six arms
+  rebuilt from Q word-for-word; grey construct tags confirmed as researcher
+  annotations. One fix applied: A1-A3 and A10-A12 dropped as manipulation
+  checks (their answers can be read off the condition; see NOT BUILT); 19
+  outcomes, 20,014 rows.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): 25,290 rows in 9 tasks; ours 26,351
+  in 25. The run FAILS on structure, not on data. Their tasks are pools of our
+  items, each pool given ONE item's wording for every row:
+    their 0 = E1+E3+E5 (anger, 3,153), 1 = E2+E4+E6 (fear, 3,154),
+    2 = C1+C2 (2,105), 3 = C3+C4 (2,114), 4 = C5+C6 (2,107),
+    5 = A1-A3 (3,166), 6 = A4-A6 (3,162), 7 = A7-A9 (3,158),
+    8 = A10-A12 (3,171).
+  Every pool's response distribution equals the sum of ours exactly (no
+  reverse-coding), and 25,290 + our Q1's 1,061 = 26,351, so the assignment
+  and responses agree. What is wrong is the question: two of every three rows
+  in tasks 0-4 carry another item's wording ("angry" on the "furious" and
+  "outraged" rows; "send troops to attack" rows read "spend money to fight
+  ... influence"), and in tasks 5-8 the wording is attached to the wrong
+  pool: task 5 (the power items) reads "This type of group is morally
+  wrong.", an item that is not in the fielded questionnaire at all; task 6
+  (justice) reads A10's "has clear goals to harm the USA"; task 7
+  (provocation) reads A1's "is strong"; task 8 (intent) reads A4's "acting
+  outside their rights". They leave out Q1.
+  Their stimulus is not the fielded text either: it is headed "Type 3" (Q:
+  "GROUP TYPE D"), says "harm people or organizations with ties to America"
+  (Q: "harm American people or organizations"), and the own-interests arms
+  read "Even though their focus is not on harming Americans, these groups'
+  violent actions have very negative consequences for American people and
+  businesses" (Q 48/60: "However, often their actions harm American people and
+  organizations anyway."). The "TYPE 3" heading and "ties to America" are the
+  proposal's wording (GinerSerolla136.pdf, its six descriptions); "morally
+  wrong" is in neither the questionnaire nor the proposal. Built without
+  --crosscheck.
+
+condition:
+  source_var: XDHS04
+  factors: [motive, power]
+  considered_and_rejected:
+    DOV_GROUP: >-
+      Order of the appraisal, emotion and action blocks (recorded); item order
+      within each block was randomised and not recorded. Every item screen
+      re-shows the description and asks one question, and a row cannot say
+      where it sat (CONVENTIONS, Sequence signposting).
+    Xpppa002: "Most important issue: a panel preload, re-asked only where missing (Q 638). Not an outcome."
+  # Q 36, shown to everyone before the description.
+  shared_context: >-
+    Our research looks at US residents’ reactions to the threat from different
+    organizations around the world. We have prepared a report on different
+    types of groups that may threaten American interests at home and abroad.
+    You will read a short description of one of these group types. Then you
+    will answer some questions about your opinions and judgments.
+  arms:
+    # Q 38-40, 63
+    - raw: 1
+      condition_num: 0
+      factors: {motive: hatred, power: strong}
+      text: |-
+        GROUP TYPE D
+
+        These groups have a strong interest in harming American interests either at home or abroad. They are driven by hatred, and believe that America is evil and should be eliminated from the face of the earth. These groups actively try to harm American people or organizations. Backed by rich and well-connected friends, these groups tend to be large in size. They have nearly unlimited access to money and weapons.
+
+        You will now be answering a series of questions about this type of group. We will keep the description of the group in view as you answer these questions.
+    # Q 42-44, 63
+    - raw: 2
+      condition_num: 1
+      factors: {motive: revenge, power: strong}
+      text: |-
+        GROUP TYPE D
+
+        These groups have a strong interest in harming American interests either at home or abroad. They are driven by revenge, and believe that their country has been exploited by American companies and governments. These groups actively try to harm American people or organizations. Backed by rich and well-connected friends, these groups tend to be large in size. They have nearly unlimited access to money and weapons.
+
+        You will now be answering a series of questions about this type of group. We will keep the description of the group in view as you answer these questions.
+    # Q 46-48, 63
+    - raw: 3
+      condition_num: 2
+      factors: {motive: own_interests, power: strong}
+      text: |-
+        GROUP TYPE D
+
+        These groups have little interest in directly harming American interests either at home or abroad. They are driven by their own interests, and don’t seem to worry about America. However, often their actions harm American people and organizations anyway. Backed by rich and well-connected friends, these groups tend to be large in size. They have nearly limitless access to money and weapons.
+
+        You will now be answering a series of questions about this type of group. We will keep the description of the group in view as you answer these questions.
+    # Q 50-52, 63
+    - raw: 4
+      condition_num: 3
+      factors: {motive: hatred, power: weak}
+      text: |-
+        GROUP TYPE D
+
+        These groups have a strong interest in harming American interests either at home or abroad. They are driven by hatred, and believe that America is evil and should be eliminated from the face of the earth. These groups actively try to harm American people or organizations. These groups have few friends even within their own country, and tend to be small in size. They have almost no access to money or weapons.
+
+        You will now be answering a series of questions about this type of group. We will keep the description of the group in view as you answer these questions.
+    # Q 54-56, 63
+    - raw: 5
+      condition_num: 4
+      factors: {motive: revenge, power: weak}
+      text: |-
+        GROUP TYPE D
+
+        These groups have a strong interest in harming American interests either at home or abroad. They are driven by revenge, and believe that their country has been exploited by American companies and governments. These groups actively try to harm American people or organizations. These groups have few friends even within their own country, and tend to be small in size. They have almost no access to money or weapons.
+
+        You will now be answering a series of questions about this type of group. We will keep the description of the group in view as you answer these questions.
+    # Q 58-60, 63
+    - raw: 6
+      condition_num: 5
+      factors: {motive: own_interests, power: weak}
+      text: |-
+        GROUP TYPE D
+
+        These groups have little interest in directly harming American interests either at home or abroad. They are driven by their own interests, and don’t seem to worry about America. However, often their actions harm American people and organizations anyway. These groups have few friends even within their own country, and tend to be small in size. They have almost no access to money or weapons.
+
+        You will now be answering a series of questions about this type of group. We will keep the description of the group in view as you answer these questions.
+
+outcomes:
+  # Q 183
+  - var: A4
+    task_num: 3
+    question: |-
+      Please answer the following question about the group described above:
+      This type of group is acting outside their rights.
+    scale: {min: 1, max: 7, min_label: "Strongly Disagree", mid_label: "Neutral", max_label: "Strongly Agree"}
+  # Q 200
+  - var: A5
+    task_num: 4
+    question: |-
+      Please answer the following question about the group described above:
+      This type of group is acting fairly.
+    scale: {min: 1, max: 7, min_label: "Strongly Disagree", mid_label: "Neutral", max_label: "Strongly Agree"}
+  # Q 217
+  - var: A6
+    task_num: 5
+    question: |-
+      Please answer the following question about the group described above:
+      This type of group is committing injustice.
+    scale: {min: 1, max: 7, min_label: "Strongly Disagree", mid_label: "Neutral", max_label: "Strongly Agree"}
+  # Q 234
+  - var: A7
+    task_num: 6
+    question: |-
+      Please answer the following question about the group described above:
+      This type of group was provoked into harming the USA.
+    scale: {min: 1, max: 7, min_label: "Strongly Disagree", mid_label: "Neutral", max_label: "Strongly Agree"}
+  # Q 251
+  - var: A8
+    task_num: 7
+    question: |-
+      Please answer the following question about the group described above:
+      This type of group has no reason for acting against the USA.
+    scale: {min: 1, max: 7, min_label: "Strongly Disagree", mid_label: "Neutral", max_label: "Strongly Agree"}
+  # Q 268
+  - var: A9
+    task_num: 8
+    question: |-
+      Please answer the following question about the group described above:
+      This type of group is responding to the actions of the USA.
+    scale: {min: 1, max: 7, min_label: "Strongly Disagree", mid_label: "Neutral", max_label: "Strongly Agree"}
+  # Q 375
+  - var: E1
+    task_num: 12
+    question: |-
+      Please answer the following question about the group described above:
+      As an American, I feel angry at this type of group.
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  # Q 392
+  - var: E2
+    task_num: 13
+    question: |-
+      Please answer the following question about the group described above:
+      As an American, I feel afraid of this type of group.
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  # Q 409
+  - var: E3
+    task_num: 14
+    question: |-
+      Please answer the following question about the group described above:
+      As an American, I feel furious at this type of group.
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  # Q 426
+  - var: E4
+    task_num: 15
+    question: |-
+      Please answer the following question about the group described above:
+      As an American, I feel fearful of this type of group.
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  # Q 444
+  - var: E5
+    task_num: 16
+    question: |-
+      Please answer the following question about the group described above:
+      As an American, I feel outraged at this type of group.
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  # Q 461
+  - var: E6
+    task_num: 17
+    question: |-
+      Please answer the following question about the group described above:
+      As an American, I feel worried about this type of group.
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  # Q 516
+  - var: C1
+    task_num: 18
+    question: |-
+      Please answer the following question about the group described above:
+      The USA should spend money to fight this type of group’s influence.
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  # Q 533
+  - var: C2
+    task_num: 19
+    question: |-
+      Please answer the following question about the group described above:
+      The USA should send troops to attack this type of group.
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  # Q 550
+  - var: C3
+    task_num: 20
+    question: |-
+      Please answer the following question about the group described above:
+      The USA should spend money to increase security against this type of group.
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  # Q 566
+  - var: C4
+    task_num: 21
+    question: |-
+      Please answer the following question about the group described above:
+      The USA should deport anyone who supports this type of group from America.
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  # Q 583
+  - var: C5
+    task_num: 22
+    question: |-
+      Please answer the following question about the group described above:
+      The USA should make a deal with this type of group.
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  # Q 599
+  - var: C6
+    task_num: 23
+    question: |-
+      Please answer the following question about the group described above:
+      The USA should try to talk this group type out of harming America.
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  # Q 616-632; shown without the group paragraph (Q 614)
+  - var: Q1
+    task_num: 24
+    question: "How important is being an American to you?"
+    scale: {min: 1, max: 7, min_label: "Not at All Important", max_label: "Extremely Important"}
+
+missing_codes: [-1]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+
+persona_missing:
+  XPARTY7: [8, 9]
+  XIDEO: [8, 9]
+  XREL1: [14]
+  XREL2: [7, 8, 9]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: XPARTY7
+  ideology: XIDEO
+  religion: XREL1
+  religious_attendance: XREL2

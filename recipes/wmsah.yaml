@@ -1,0 +1,523 @@
+study_id: wmsah
+source: tess
+title: "Problem and policy framing: negative versus positive statistics on four public problems (Stoker, TESS 053)"
+data_file: TESS0053_Stoker_STATA.dta
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set, stage 1). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 053 (Laura Stoker; NORC AmeriSpeak, web), fielded 10-21 January 2020
+  (STARTDT range). Deposit OSF wmsah, Stoker1063.zip. Two data files hold the
+  same 3,576 respondents in the same CaseId order: the .sav (66 columns) and
+  TESS0053_Stoker_STATA.dta (97 columns), which adds the randomisation
+  records RND_00-RND_02 and the display-order split of every item (ANGER_0 /
+  ANGER_1 etc.). The .dta is used because PRIORITY's rendering needs RND_00.
+  The fielded questionnaire is 8041.053_Stoker_v7clean.txt (Q below, from
+  textutil); its .docx embeds two pictures, the NORC and AmeriSpeak logos
+  (word/media, inspected): no picture stimulus. TESS-1063.R1 description is
+  the proposal (not used for wording).
+
+  SAMPLE: QUAL 1 (3,510 completes) and 3 ("In progress", 66 break-offs, no
+  weight). The break-offs are kept for whatever they answered (9 of them
+  answered at least one outcome), as b87sm keeps its QUAL 9; a row is one
+  answer a person gave.
+
+
+  DESIGN
+
+  DOV_COND (1-16), randomly assigned (Q: "RANDOMLY ASSIGN DOV 1 - 16"): one
+  of four public problems (access to a hospital, marine debris in fish,
+  unsafe drinking water, high-school completion) x the frame of the
+  statistic (negative: 20% bad outcome | positive: 80% good outcome) x what
+  followed (problem statement only, codes 1-8 | problem statement plus a
+  policy proposal, codes 9-16). condition_num = DOV_COND - 1, which is also
+  SocSci210's numbering. Factors: issue, frame, stage (problem | policy).
+  Arms 1-8 were asked ANGER, WORRY, SERIOUS, PRIORITY; arms 9-16 OPINION,
+  PETITION, VOLUNTEER ([SHOW IF DOV_COND = 1- 8] / [= 9- 16]; the data
+  agree: no problem-arm respondent has an OPINION answer and no policy-arm
+  respondent an ANGER answer).
+
+
+  CONDITION TEXT
+
+  shared_context: the INSTRUCT screen shown to everyone just before the
+  stimulus, "Next, we will show you some information about an important
+  issue that impacts many Americans." Each arm's text is its own [SHOW IF
+  DOV_COND = k] block, PARSED from Q by a script rather than retyped (block
+  label line such as "HospDes_Pr_N." dropped, [SPACE] read as a paragraph
+  break). Typography normalised: curly apostrophes, the em dash in
+  "residents-water" (Q: "residents—water"), doubled spaces after full stops,
+  trailing spaces. Not included: the opening INSTRUCT screen ("Responses
+  from this survey will be used to help educate policymakers ..."), shown
+  before Q1 and Q2 and well before the stimulus.
+
+
+  OUTCOMES (7 tasks)
+
+  Problem arms: 0 ANGER, 1 WORRY, 2 SERIOUS (7-point, ends labelled as Q:
+  "Not angry" .. "Extremely angry" etc.), 3 PRIORITY. Policy arms: 4
+  OPINION ("Strongly disapprove" .. "Strongly approve"), 5 PETITION and 6
+  VOLUNTEER ("Definitely would not" .. "Definitely would"). Wording
+  word-for-word from Q. The four (or three) questions were asked in a
+  random order ("RANDOMIZE ORDER OF PRESENTATION ... AND RECOR ORDER"; no
+  order variable is in either file); a row holds one question, so no order
+  is rendered.
+  RESPONSE ORDER: RND_00 showed every item's options top-down either way
+  (recorded). The answers are coded by meaning in both directions (ANGER is
+  ANGER_0 or ANGER_1 in every row; the two halves carry the same value
+  labels), so the 7-point items use one scale whose instruction names its
+  ends and implies no screen order.
+  PRIORITY: Q offers the seven priority levels and, set apart below them,
+  "Government should not be involved in this area" (code 8, chosen by 121).
+  That is a real answer, not a non-response (Jev agrees: it did not flag
+  it), and it does not sit on the priority scale, so PRIORITY is built as
+  NOMINAL 1-8 with every option listed, in THIS respondent's on-screen order
+  from RND_00 (RND_00=0: Lowest .. Highest; RND_00=1: Highest .. Lowest;
+  code 8 last in both, as in Q), resolved per row through
+  `respondent_vars`. The option numbers are the data's codes, so the
+  reversed list reads (7) .. (1), (8). Dropping code 8 and keeping a 1-7
+  ordinal scale was the alternative; it would discard 121 real answers.
+  Not built: Q1 (risk tolerance) and Q2 (need for cognition), asked of
+  everyone BEFORE the stimulus, so not outcomes of it. Missing: 77 / 98 /
+  99 (98 "SKIPPED ON WEB" occurs: 2-8 per item).
+
+
+  PERSONA
+
+  AmeriSpeak profile, as 9xw67 and v3bfk: AGE, GENDER, INCOME (18 bands),
+  EDUC (the 14-level item, Jev's choice), RACETHNICITY, EMPLOY, MARITAL,
+  REGION4, RELIG, ATTEND, PARTYID, IDEO, METRO, INTERNET, HOME_TYPE, HOUSING,
+  PHONESERVICE, HHSIZE. RELIG's labels in this file are wrapped in
+  curly quotes (“Roman Catholic (Catholic)”) and code 1's is cut by the
+  label limit; all fourteen are rewritten from Q's P_RELIG list without the
+  quote marks (typography) and with code 1 complete, as 9xw67 does. IDEO 8
+  "Haven't thought much about it" is an offered answer and is kept (as
+  3muqx, zx5b8, xtvu5, v3bfk). GENDER 0 "Unknown" declared missing (0
+  occurrences). RELIG, ATTEND and IDEO are blank for 21, 17 and 7
+  respondents; blank stays blank.
+
+
+  JEV (scripts/recipe_prep.py wmsah --source tess, 2026-11-26)
+
+  The first run stopped: two data files, no --file. Re-run on each. Both
+  runs report "questionnaires: NONE FOUND": the script's file pattern does
+  not match "8041.053_Stoker_v7clean.txt", so section 4 (directives) scanned
+  nothing. Q was read by hand instead; its only stimulus directives are the
+  sixteen "[SHOW IF DOV_COND = k]" blocks and the two outcome gates, all
+  parsed above.
+  Accepted: DOV_COND as the assignment (conf 0.86, runner-up NONE_OF_THESE
+  0.07, RND_00 0.04: RND_00 is a response-order switch, not the
+  experiment); AGE, GENDER, INCOME, EDUC (0.99, runner-up EDUC4 0.01),
+  RACETHNICITY, EMPLOY, MARITAL, RELIG, HHSIZE; every 77/98/99 as a
+  non-answer; GENDER 0 "Unknown" as a non-answer.
+  OVERRULED:
+  - region: Jev chose REGION9 (0.45 on the .dta, 0.41 on the .sav; REVIEW),
+    runner-up REGION4 (0.44). Used REGION4, as every AmeriSpeak recipe here
+    does and the region crosswalk expects.
+  - QUAL "Invalid Complete" (REVIEW, non_answer 0.35): QUAL is not a persona
+    field, and no respondent here has that code.
+  Not judged by Jev (its label cap): the outcome items and most persona
+  columns (EDUC, MARITAL, EMPLOY, INCOME, REGION4, IDEO, ATTEND, RELIG,
+  PARTYID and the rest). Read by hand: PRIORITY 8 is an answer (above);
+  IDEO 8 is an answer; no persona label is a missing code except GENDER 0.
+
+
+  UK CHECK
+
+  Not a UK-fit study: US framing ("many Americans", "Representatives in
+  Congress", "the 50 states", "the U.S. government"). Built for the
+  SocSci210 Base set (stage 1), not the UK set.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all 16 arms
+  re-parsed from Q independently, 0 diffs; PRIORITY's per-respondent option
+  order matches RND_00 in all 1,787 rows and every answer code maps to its own
+  option; the .sav and .dta hold the same 3,576 respondents; 12,296 rows equal
+  the raw valid answers.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): 12,175 rows against our 12,296; same
+  16 conditions in the same order. The difference is exactly PRIORITY code
+  8: 121 rows, all in problem arms. Their response distribution over 1-7
+  equals ours code for code (1,220 / 1,108 / 1,825 / 2,617 / 2,252 / 1,802 /
+  1,351), and their policy arms' counts (8-15) equal ours exactly. What
+  differs is structure, and in two places it is wrong: (1) they dropped
+  "Government should not be involved in this area", a real answer; (2)
+  their 4 tasks pool DIFFERENT questions into one task across arms: task 0
+  = ANGER (1,786) + OPINION (1,721) = 3,507, task 1 = WORRY + PETITION =
+  3,503, task 2 = SERIOUS + VOLUNTEER = 3,499, task 3 = PRIORITY without
+  code 8 (1,666). Their outcome wordings are rewritten ("Does this
+  situation make you angry?", where Q asks "How angry does this situation
+  make you?") and one stimulus too ("80% of fresh-caught fish sold at
+  market are uncontaminated by debris", where Q reads "free of
+  contamination by debris"). The run FAILS on n_rows (by the 121); built
+  without --crosscheck. Our per-task counts equal the deposit's valid
+  answers (ANGER 1,786; WORRY 1,788; SERIOUS 1,787; PRIORITY 1,787 with
+  code 8; OPINION 1,721; PETITION 1,715; VOLUNTEER 1,712). 3,518 of 3,576
+  respondents answered at least one outcome (the rest are break-offs or
+  skipped every item).
+
+condition:
+  source_var: DOV_COND
+  shared_context: Next, we will show you some information about an important issue that impacts many Americans.
+  factors:
+  - issue
+  - stage
+  - frame
+  considered_and_rejected:
+    RND_00: reverses the on-screen order of every outcome's response options (recorded); the 7-point outcomes are coded by meaning in ANGER..VOLUNTEER whichever order was shown, and the instruction names the ends, not an order; PRIORITY renders the respondent's own order from it (see notes)
+    RND_01: response-option order of Q2, a pre-treatment item that is not built
+    RND_02: wording and scale direction of Q1, a pre-treatment item that is not built
+  arms:
+  - raw: 1
+    condition_num: 0
+    factors:
+      issue: hospital_access
+      stage: problem
+      frame: negative
+    text: The chance of surviving a life-threatening medical emergency can depend on how long it takes to get to a hospital. According to a recent report, 20% of Americans live too far from a hospital to get adequate care in case of an emergency.
+  - raw: 2
+    condition_num: 1
+    factors:
+      issue: hospital_access
+      stage: problem
+      frame: positive
+    text: The chance of surviving a life-threatening medical emergency can depend on how long it takes to get to a hospital. According to a recent report, 80% of Americans live close enough to a hospital to get adequate care in case of an emergency.
+  - raw: 3
+    condition_num: 2
+    factors:
+      issue: marine_debris
+      stage: problem
+      frame: negative
+    text: Marine organisms can mistake plastic and bits of trash for food, which can cause harm to ocean ecosystems and to humans who eat the fish. According to recent estimates, 20% of fresh-caught fish sold at market are contaminated by debris.
+  - raw: 4
+    condition_num: 3
+    factors:
+      issue: marine_debris
+      stage: problem
+      frame: positive
+    text: Marine organisms can mistake plastic and bits of trash for food, which can cause harm to ocean ecosystems and to humans who eat the fish. According to recent estimates, 80% of fresh-caught fish sold at market are free of contamination by debris.
+  - raw: 5
+    condition_num: 4
+    factors:
+      issue: drinking_water
+      stage: problem
+      frame: negative
+    text: People can experience health problems from drinking water that contains unsafe concentrations of bacteria from sewage or chemicals like arsenic and lead. One five-year study found that 20% of the nation's water treatment systems had delivered unsafe water to residents-water contaminated by sewage or chemicals.
+  - raw: 6
+    condition_num: 5
+    factors:
+      issue: drinking_water
+      stage: problem
+      frame: positive
+    text: People can experience health problems from drinking water that contains unsafe concentrations of bacteria from sewage or chemicals like arsenic and lead. One five-year study found that 80% of the nation's water treatment systems had delivered safe water to residents-water free of contamination by sewage or chemicals.
+  - raw: 7
+    condition_num: 6
+    factors:
+      issue: high_school
+      stage: problem
+      frame: negative
+    text: Obtaining a high school degree can make a great difference to a person's job prospects and quality of life. In the U.S., 20% of students who start high school drop out and do not obtain a high school diploma.
+  - raw: 8
+    condition_num: 7
+    factors:
+      issue: high_school
+      stage: problem
+      frame: positive
+    text: Obtaining a high school degree can make a great difference to a person's job prospects and quality of life. In the U.S., 80% of students who start high school finish and obtain a high school diploma.
+  - raw: 9
+    condition_num: 8
+    factors:
+      issue: hospital_access
+      stage: policy
+      frame: negative
+    text: |-
+      The chance of surviving a life-threatening medical emergency can depend on how long it takes to get to a hospital. According to a recent report, 20% of Americans live too far from a hospital to get adequate care in case of an emergency.
+
+      Representatives in Congress have proposed a policy that would decrease the number of Americans who live too far from a hospital to get adequate care.
+
+      The policy proposal calls for a coordinated effort across the 50 states, the creation of public-private partnerships, and a combination of tax incentives, regulatory reforms and outreach initiatives. The price tag is estimated to be $10 billion/year.
+
+      The policy is expected to decrease the percentage of Americans living too far from hospitals from 20% to 10% by 2025.
+  - raw: 10
+    condition_num: 9
+    factors:
+      issue: hospital_access
+      stage: policy
+      frame: positive
+    text: |-
+      The chance of surviving a life-threatening medical emergency can depend on how long it takes to get to a hospital. According to a recent report, 80% of Americans live close enough to a hospital to get adequate care in case of an emergency.
+
+      Representatives in Congress have proposed a policy that would increase the number of Americans who live close enough to a hospital to get adequate care.
+
+      The policy proposal calls for a coordinated effort across the 50 states, the creation of public-private partnerships, and a combination of tax incentives, regulatory reforms and outreach initiatives. The price tag is estimated to be $10 billion/year.
+
+      The policy is expected to increase the percentage of Americans living close enough to hospitals from 80% to 90% by 2025.
+  - raw: 11
+    condition_num: 10
+    factors:
+      issue: marine_debris
+      stage: policy
+      frame: negative
+    text: |-
+      Marine organisms can mistake plastic and bits of trash for food, which can cause harm to ocean ecosystems and to humans who eat the fish. According to recent estimates, 20% of fresh-caught fish sold at market are contaminated by debris.
+
+      Representatives in Congress have proposed a policy that would decrease the number of fish contaminated by marine debris.
+
+      The policy proposal calls for a coordinated effort across the 50 states, the creation of public-private partnerships, and a combination of tax incentives, regulatory reforms and outreach initiatives. The price tag is estimated to be $10 billion/year.
+
+      The policy is expected to decrease the percentage of fish that are contaminated from 20% to 10% by 2025.
+  - raw: 12
+    condition_num: 11
+    factors:
+      issue: marine_debris
+      stage: policy
+      frame: positive
+    text: |-
+      Marine organisms can mistake plastic and bits of trash for food, which can cause harm to ocean ecosystems and to humans who eat the fish. According to recent estimates, 80% of fresh-caught fish sold at market are free of contamination by debris.
+
+      Representatives in Congress have proposed a policy that would increase the number of fish free of contamination by marine debris.
+
+      The policy proposal calls for a coordinated effort across the 50 states, the creation of public-private partnerships, and a combination of tax incentives, regulatory reforms and outreach initiatives. The price tag is estimated to be $10 billion/year.
+
+      The policy is expected to increase the percentage of fish that are free of contamination from 80% to 90% by 2025.
+  - raw: 13
+    condition_num: 12
+    factors:
+      issue: drinking_water
+      stage: policy
+      frame: negative
+    text: |-
+      People can experience health problems from drinking water that contains unsafe concentrations of bacteria from sewage or chemicals like arsenic and lead. One five-year study found that 20% of the nation's water treatment systems had delivered unsafe water to residents-water contaminated by sewage or chemicals.
+
+      Representatives in Congress have proposed a policy that would decrease the prevalence of unsafe drinking water.
+
+      The policy proposal calls for a coordinated effort across the 50 states, the creation of public-private partnerships, and a combination of tax incentives, regulatory reforms and outreach initiatives. The price tag is estimated to be $10 billion/year.
+
+      The policy is expected to decrease the percentage of water treatment systems delivering unsafe drinking water from 20% to 10% by 2025.
+  - raw: 14
+    condition_num: 13
+    factors:
+      issue: drinking_water
+      stage: policy
+      frame: positive
+    text: |-
+      People can experience health problems from drinking water that contains unsafe concentrations of bacteria from sewage or chemicals like arsenic and lead. One five-year study found that 80% of the nation's water treatment systems had delivered safe water to residents-water free of contamination by sewage or chemicals.
+
+      Representatives in Congress have proposed a policy that would increase the prevalence of safe drinking water.
+
+      The policy proposal calls for a coordinated effort across the 50 states, the creation of public-private partnerships, and a combination of tax incentives, regulatory reforms and outreach initiatives. The price tag is estimated to be $10 billion/year.
+
+      The policy is expected to increase the percentage of water treatment systems delivering safe drinking water from 80% to 90% by 2025.
+  - raw: 15
+    condition_num: 14
+    factors:
+      issue: high_school
+      stage: policy
+      frame: negative
+    text: |-
+      Obtaining a high school degree can make a great difference to a person's job prospects and quality of life. In the U.S., 20% of students who start high school drop out and do not obtain a high school diploma.
+
+      Representatives in Congress have proposed a policy that would decrease the number of students who drop out of high school.
+
+      The policy proposal calls for a coordinated effort across the 50 states, the creation of public-private partnerships, and a combination of tax incentives, regulatory reforms and outreach initiatives. The price tag is estimated to be $10 billion/year.
+
+      The policy is expected to decrease the percentage of students dropping out of high school from 20% to 10% by 2025.
+  - raw: 16
+    condition_num: 15
+    factors:
+      issue: high_school
+      stage: policy
+      frame: positive
+    text: |-
+      Obtaining a high school degree can make a great difference to a person's job prospects and quality of life. In the U.S., 80% of students who start high school finish and obtain a high school diploma.
+
+      Representatives in Congress have proposed a policy that would increase the number of students who complete high school.
+
+      The policy proposal calls for a coordinated effort across the 50 states, the creation of public-private partnerships, and a combination of tax incentives, regulatory reforms and outreach initiatives. The price tag is estimated to be $10 billion/year.
+
+      The policy is expected to increase the percentage of students completing high school from 80% to 90% by 2025.
+outcomes:
+- var: ANGER
+  task_num: 0
+  question: How angry does this situation make you?
+  scale:
+    min: 1
+    max: 7
+    min_label: Not angry
+    max_label: Extremely angry
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+- var: WORRY
+  task_num: 1
+  question: How worried are you about this problem?
+  scale:
+    min: 1
+    max: 7
+    min_label: Not worried
+    max_label: Extremely worried
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+- var: SERIOUS
+  task_num: 2
+  question: In your opinion, how serious of a problem is this situation?
+  scale:
+    min: 1
+    max: 7
+    min_label: Not serious
+    max_label: Extremely serious
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+- var: PRIORITY
+  task_num: 3
+  question: |-
+    How much priority should the U.S. government give to improving this situation?
+    [IF RND_00=0 INSERT: (1) Lowest priority
+    (2) Low priority
+    (3) Moderate priority
+    (4) Moderately high priority
+    (5) High priority
+    (6) Very high priority
+    (7) Highest priority
+    (8) Government should not be involved in this area; IF RND_00=1 INSERT: (7) Highest priority
+    (6) Very high priority
+    (5) High priority
+    (4) Moderately high priority
+    (3) Moderate priority
+    (2) Low priority
+    (1) Lowest priority
+    (8) Government should not be involved in this area]
+  scale:
+    min: 1
+    max: 8
+    nominal: true
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+    8: 8
+- var: OPINION
+  task_num: 4
+  question: What is your view of this policy proposal?
+  scale:
+    min: 1
+    max: 7
+    min_label: Strongly disapprove
+    max_label: Strongly approve
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+- var: PETITION
+  task_num: 5
+  question: Would you be willing to sign a petition in support of this policy?
+  scale:
+    min: 1
+    max: 7
+    min_label: Definitely would not
+    max_label: Definitely would
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+- var: VOLUNTEER
+  task_num: 6
+  question: One element of the outreach is to engage citizen volunteers in efforts to solve the problem. Would you be willing to lend your time and energy to this effort?
+  scale:
+    min: 1
+    max: 7
+    min_label: Definitely would not
+    max_label: Definitely would
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+
+
+respondent_vars: [RND_00]
+
+missing_codes: [77, 98, 99]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+
+persona_missing:
+  GENDER: [0]
+
+persona_label_rewrite:
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+    2: "Roman Catholic (Catholic)"
+    3: "Mormon (Church of Jesus Christ of Latter-day Saints/LDS)"
+    4: "Orthodox (Greek, Russian, or some other orthodox church)"
+    5: "Jewish (Judaism)"
+    6: "Muslim (Islam)"
+    7: "Buddhist"
+    8: "Hindu"
+    9: "Atheist (do not believe in God)"
+    10: "Agnostic (not sure if there is a God)"
+    11: "Nothing in particular"
+    12: "Just Christian"
+    13: "Unitarian (Universalist)"
+    14: "Something else"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  income: INCOME
+  education: EDUC
+  ethnicity: RACETHNICITY
+  employment: EMPLOY
+  marital_status: MARITAL
+  region: REGION4
+  religion: RELIG
+  religious_attendance: ATTEND
+  party_id: PARTYID
+  ideology: IDEO
+  urban_rural: METRO
+  internet_access: INTERNET
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  phone_service: PHONESERVICE
+  household_size: HHSIZE

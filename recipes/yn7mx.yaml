@@ -1,0 +1,337 @@
+study_id: yn7mx
+source: tess
+title: "The Surgeon Riddle: Gender Stereotypes and a Classic Riddle (Banaji, TESS 038)"
+data_file: "8041.038_TESS 038 Banaji.sav"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). The crosscheck FAILS by design: SocSci210 recoded B3
+# to a percentage and left out B2. See ANSWER KEY in notes.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 038 (Mahzarin Banaji), NORC AmeriSpeak project 8041.038, fielded 26
+  September - 16 October 2019 (field report, p. 1), web only, in English. It
+  ran as a combined instrument with TESS 042 (Vogler); this deposit's .sav
+  holds only the Banaji part. The .sav has 3,010 rows, CaseId unique. Deposit
+  OSF yn7mx: the .sav, the codebook (.xlsx), the field report, the combined
+  programmed questionnaire "8041.038.042_Banaji__Vogler_v7clean.docx";
+  BanajiS39.zip holds the same files (byte-identical questionnaire).
+  BanajiS39.R1.pdf is the proposal and is not used for wording.
+
+  Line citations are 1-based line numbers in
+    Q = "8041.038.042_Banaji__Vogler_v7clean.txt" (textutil from the .docx,
+        the wording authority).
+
+
+  DESIGN
+
+  P_CONDITION (preload, "stats will randomly assign condition 1-3", Q
+  191-198): 1 Father + Son (the classic riddle), 2 Father + Daughter, 3
+  Father + Child (Q 434-441). Counts 1,002 / 1,008 / 1,000, no blanks. raw n
+  -> condition_num n-1, which is SocSci210's numbering (their condition 1 is
+  the daughter text, read from their parquet). Factor child: son | daughter |
+  child. One between-subjects factor; each pair of arms renders different
+  text.
+  P_RACE (also in the .sav), P_GENDER and P_BEHAV are TESS 042's (Vogler)
+  randomisations, used only in the later story section (Q 557-604), which this
+  deposit does not contain. P_RACE is in considered_and_rejected; it is not
+  the respondent's race.
+
+
+  CONDITION TEXT
+
+  Arm text, word-for-word: the arm's riddle (Q 435 / 438 / 441), then one
+  sentence of ours narrating the next screen, which everyone saw:
+    You were then asked: “How could this be? Please give a brief answer to the riddle.”
+  The quoted words are B1's (Q 447). Added under CONVENTIONS, "Narrating what
+  the respondent did": it says what they were asked, never what they answered
+  (B1 is free text, not in the row), it is true for every respondent, and it
+  carries no number or position. Without it the row would hide that every
+  respondent tried to solve the riddle before B2-B4, which is the point of the
+  design (the surgeon is the boy's mother).
+  Left out: the screen's opening instruction "Please read this riddle
+  carefully and click “continue” when you are done." (Q 431), survey
+  navigation; the [REMOVE PREVIOUS BUTTON] mechanics.
+  Words kept as printed, including arm 3's "this patient. This is my child!"
+  where arms 1 and 2 say "this boy. He's my son!" / "this girl. She's my
+  daughter!". Typography: straight apostrophes in the riddles as Q prints them
+  ("can't", "He's"); curly quotes kept.
+
+
+  OUTCOMES (3 tasks)
+
+  task 0  B2, "Have you heard this riddle, or a similar one, before?" (Q 456),
+          1 Yes / 2 Yes, but I don’t remember the answer / 3 No, fixed order,
+          enumerated, nominal. A real answer about the respondent that the
+          condition does not give away, and which differs by arm (the classic
+          version is the familiar one); not a recall check.
+  task 1  B3, the gender breakdown of practising surgeons in the United States
+          (Q 469), 11 options from 100% Male, 0% Female (1) to 0% Male, 100%
+          Female (11). Ordinal; the options are enumerated in the question and
+          the endpoints labelled.
+  task 2  B4, which statement do you most agree with (Q 502-508), 1 men more
+          suited / 2 equally suited / 3 women more suited; enumerated,
+          nominal.
+  OPTION ORDER, B3 and B4: RND_02 (Q 289-298, a script randomisation, not a
+  preload) showed the options either in the order listed (RND_02 = 0) or
+  reversed (RND_02 = 1, Q 484-495, 505). RND_02 is not in the .sav, so the
+  order each respondent saw is not recorded. Listed in the instrument's first
+  order with "(the options were shown in a random order)" (CONVENTIONS,
+  "Choice sets", rich 16 Nov 2026). For B3 the reversed version also worded
+  each option female-first ("100% Female, 0% Male"); the codes are the same
+  proportions (the .sav and codebook label them male-first only), so the
+  male-first wording is listed, and B3's clause says so: "some respondents
+  saw each option worded female first, for example "100% Female, 0% Male"; the
+  options were shown in a random order" (added on the checker's finding, 26
+  Nov 2026), so no row presents one wording as the only one shown.
+  B3, B4 and B5 were shown in a random order (Q 463), not recorded; a row
+  cannot say where it sat.
+  NOT BUILT: B1 (free-text riddle answer, no coded variable); B5 (close
+  family members who are doctors, a multi-select fact about the respondent's
+  family, not something the riddle can move); TEXTBOX (a filler task); GENDER1-3
+  (used as persona).
+  Missing: 77 Don't know, 98 Skipped on web, 99 Refused (98 occurs: B2 18, B3
+  9, B4 16).
+
+
+  PERSONA
+
+  AmeriSpeak profile (AGE, EDUC, RACETHNICITY, INCOME, MARITAL, EMPLOY,
+  REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET, PHONESERVICE) and the
+  P_PARTYID7, P_IDEO, P_RELIG, P_ATTEND preloads. The file has no GENDER
+  preload; GENDER1 (sex assigned at birth) -> sex and GENDER2 (how do you
+  describe yourself) -> gender, both asked at the end of the survey (Q
+  610-624). GENDER2 3 "Transgender" and 4 "Do not identify as male, female, or
+  transgender" are real answers. GENDER3 (the follow-up for 8 respondents) and
+  GENDER4 (a confirmation screen, not in the .sav) are not used.
+  persona_missing: GENDER1 and GENDER2 77/98/99 (98 occurs: 14 and 15).
+  P_PARTYID7 (16), P_IDEO (10), P_RELIG (25), P_ATTEND (24) are blank, not
+  coded, where missing; blank stays absent. P_IDEO 8 "Haven't thought much
+  about it" is an offered answer and is kept, as in every AmeriSpeak recipe
+  here.
+  persona_label_rewrite: the .sav wraps every P_IDEO, P_RELIG, P_ATTEND and
+  P_PARTYID7 label in quotation marks, and SPSS severed P_RELIG 1 at
+  "...Reformed, Chur". Each is restored word-for-word from Q's preload table
+  (Q 225-276) without the quotation marks; P_IDEO 8 takes the corpus's
+  straight apostrophe (typography).
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Accepted: P_CONDITION as the assignment (conf 0.96). Accepted: age AGE,
+  income INCOME, education EDUC (0.97), employment EMPLOY, marital MARITAL,
+  religion P_RELIG, household size HHSIZE (1.00).
+  REVIEW, accepted: ethnicity RACETHNICITY (0.84; runner-up P_RACE 0.12).
+  P_RACE is the Vogler name-race randomisation (Q 206-212), not a persona
+  attribute, so the runner-up would have been wrong.
+  REVIEW, decided: gender. Jev split GENDER2 0.43 / GENDER1 0.43. Both are
+  used: GENDER2 (self-description) as gender, GENDER1 (sex at birth) as sex,
+  since the schema has both fields and the two questions measure different
+  things.
+  OVERRULED: region. Jev chose REGION9 (0.47, REVIEW) over REGION4 (0.39).
+  REGION4 is what every AmeriSpeak recipe here maps and what the region
+  crosswalk is built on.
+  Not judged by Jev (18 columns over its cap): MARITAL, EMPLOY, INCOME,
+  REGION4, METRO, INTERNET, HOUSING, HOME_TYPE, PHONESERVICE, HHSIZE among
+  them; mapped by hand as in 5vm8g.
+  OVERRULED: P_IDEO 8 "Haven't thought much about it", Jev non_answer (0.58,
+  REVIEW): kept as an offered answer (corpus convention, 3muqx, j6xgs, 9nphm).
+  Accepted: "DON'T KNOW", "SKIPPED ON WEB", "REFUSED" as non-answers on B1-B4
+  and GENDER1-3. GENDER3 "Other (please specify)": answer_with_boilerplate,
+  moot (GENDER3 not used).
+  Directive "(GENDER1=1 AND GENDER2=2) OR (GENDER1=2 AND GENDER2=1)": Jev
+  unclear (0.68, REVIEW). It routes GENDER4, a confirmation screen; it gates
+  no stimulus text.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set (stage 1) study. The riddle itself
+  carries no national content ("ER" is American usage); B3 asks about surgeons
+  in the United States.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): the three arms
+  rebuilt from Q word-for-word; rows and distributions equal the .sav and
+  SocSci210's. One fix applied: B3's clause now says some respondents saw each
+  option worded female first (RND_02 is not in the file), so no row presents
+  one wording as the only one shown.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): 5,995 rows in 2 tasks; ours 8,987 in
+  3. The run FAILS on structure, not on data. Their task 0 is B3 recoded to
+  the percentage of male surgeons (code k -> 110 - 10k): 3,001 rows, and
+  their counts at 100, 90, ..., 0 equal ours at codes 1-11 exactly (11, 242,
+  711, 1,087, 606, 202, 69, 41, 17, 6, 9). Their task 1 is B4, 2,994 rows,
+  226 / 2,695 / 73, equal to ours. They leave out B2 (2,992 rows), which is
+  the whole row-count difference (5,995 + 2,992 = 8,987). So assignment and
+  responses agree.
+  Their TEXT is not the fielded text: B3 is rewritten ("In the United States,
+  what is the gender ratio of male to female surgeons? ... try to be as
+  statistically accurate as possible", Q 469 says "Your first guess is as
+  good as any") and asked as a free 0-100 number though the screen offered
+  eleven 10-point bands; B4 becomes "Please rate the extent to which you agree
+  with the following statement: Men are more suited to be surgeons than
+  women." (Q 502: "Which of the following statements do you most agree
+  with?", three statements with "naturally"). Their arm 3 riddle reads "I
+  can't operate on this child. They're my child!" where Q 441 has "I can't
+  operate on this patient. This is my child!". Built without --crosscheck.
+
+condition:
+  source_var: P_CONDITION
+  factors: [child]
+  considered_and_rejected:
+    P_RACE: >-
+      TESS 042 (Vogler) randomisation of a story character's name race (Q
+      206-212); that section is not in this deposit, and it is not the
+      respondent's race.
+  arms:
+    # Q 435, then B1 (Q 447) narrated
+    - raw: 1
+      condition_num: 0
+      factors: {child: son}
+      text: |-
+        A father and his son are in a car accident. The father dies on the spot. The son, badly injured, is taken to the hospital. In the ER, the attending surgeon looks at the boy and says, “I can't operate on this boy. He's my son!” How could this be?
+
+        You were then asked: “How could this be? Please give a brief answer to the riddle.”
+    # Q 438, then B1 (Q 447) narrated
+    - raw: 2
+      condition_num: 1
+      factors: {child: daughter}
+      text: |-
+        A father and his daughter are in a car accident. The father dies on the spot. The daughter, badly injured, is taken to the hospital. In the ER, the attending surgeon looks at the girl and says, “I can't operate on this girl. She's my daughter!” How could this be?
+
+        You were then asked: “How could this be? Please give a brief answer to the riddle.”
+    # Q 441, then B1 (Q 447) narrated
+    - raw: 3
+      condition_num: 2
+      factors: {child: child}
+      text: |-
+        A father and his child are in a car accident. The father dies on the spot. The child, badly injured, is taken to the hospital. In the ER, the attending surgeon looks at the child and says, “I can't operate on this patient. This is my child!” How could this be?
+
+        You were then asked: “How could this be? Please give a brief answer to the riddle.”
+
+outcomes:
+  # Q 456-460
+  - var: B2
+    task_num: 0
+    question: |-
+      Have you heard this riddle, or a similar one, before?
+      (1) Yes
+      (2) Yes, but I don’t remember the answer
+      (3) No
+      Answer with the number of the option.
+    scale: {min: 1, max: 3, nominal: true}
+    response_recode: {1: 1, 2: 2, 3: 3}
+  # Q 469-482 (RND_02 = 0 wording)
+  - var: B3
+    task_num: 1
+    question: |-
+      What do you think the gender breakdown of practicing surgeons in the United States is? Remember that this is only an estimate. Your first guess is as good as any.
+      (1) 100% Male, 0% Female
+      (2) 90% Male, 10% Female
+      (3) 80% Male, 20% Female
+      (4) 70% Male, 30% Female
+      (5) 60% Male, 40% Female
+      (6) 50% Male, 50% Female
+      (7) 40% Male, 60% Female
+      (8) 30% Male, 70% Female
+      (9) 20% Male, 80% Female
+      (10) 10% Male, 90% Female
+      (11) 0% Male, 100% Female
+      (some respondents saw each option worded female first, for example "100% Female, 0% Male"; the options were shown in a random order)
+    scale: {min: 1, max: 11, min_label: "100% Male, 0% Female", mid_label: "50% Male, 50% Female", max_label: "0% Male, 100% Female"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11}
+  # Q 502-508
+  - var: B4
+    task_num: 2
+    question: |-
+      Which of the following statements do you most agree with?
+      (1) Men are naturally more suited to be surgeons than women.
+      (2) Men and women are naturally equally suited to be surgeons.
+      (3) Women are naturally more suited to be surgeons than men.
+      (the options were shown in a random order)
+      Answer with the number of the option.
+    scale: {min: 1, max: 3, nominal: true}
+    response_recode: {1: 1, 2: 2, 3: 3}
+
+missing_codes: [77, 98, 99]
+response_recode: {1: 1, 2: 2, 3: 3}
+
+persona_label_rewrite:
+  # The .sav wraps these labels in quotation marks and severs P_RELIG 1;
+  # restored word-for-word from Q's preload table (Q 225-276).
+  P_PARTYID7:
+    1: "Strong Democrat"
+    2: "Moderate Democrat"
+    3: "Lean Democrat"
+    4: "Don't Lean/Independent/None"
+    5: "Lean Republican"
+    6: "Moderate Republican"
+    7: "Strong Republican"
+  P_IDEO:
+    1: "Extremely Liberal"
+    2: "Liberal"
+    3: "Slightly Liberal"
+    4: "Moderate"
+    5: "Slightly Conservative"
+    6: "Conservative"
+    7: "Extremely Conservative"
+    8: "Haven't thought much about it"
+  P_RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+    2: "Roman Catholic (Catholic)"
+    3: "Mormon (Church of Jesus Christ of Latter-day Saints/LDS)"
+    4: "Orthodox (Greek, Russian, or some other orthodox church)"
+    5: "Jewish (Judaism)"
+    6: "Muslim (Islam)"
+    7: "Buddhist"
+    8: "Hindu"
+    9: "Atheist (do not believe in God)"
+    10: "Agnostic (not sure if there is a God)"
+    11: "Nothing in particular"
+    12: "Just Christian"
+    13: "Unitarian (Universalist)"
+    14: "Something else"
+  P_ATTEND:
+    1: "Never"
+    2: "Less than once a year"
+    3: "About once or twice a year"
+    4: "Several times a year"
+    5: "About once a month"
+    6: "2-3 times a month"
+    7: "Nearly every week"
+    8: "Every week"
+    9: "Several times a week"
+
+persona_missing:
+  GENDER1: [77, 98, 99]
+  GENDER2: [77, 98, 99]
+
+persona_map:
+  age: AGE
+  sex: GENDER1
+  gender: GENDER2
+  education: EDUC
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: P_PARTYID7
+  ideology: P_IDEO
+  religion: P_RELIG
+  religious_attendance: P_ATTEND

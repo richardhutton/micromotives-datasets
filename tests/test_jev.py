@@ -502,3 +502,31 @@ def test_a_kind_can_always_be_none_of_these() -> None:
 def test_kinds_and_meanings_must_pair_up() -> None:
     with pytest.raises(ValueError):
         jev.kind_of_experiment(PromptStub({}), "t", "d", ("a", "b"), ("only one",))
+
+
+class _StateRecorder(StubClient):
+    """A StubClient that also keeps the `state` text it was sent."""
+
+    def __init__(self, prefer: list[str]) -> None:
+        super().__init__(prefer)
+        self.states: list[str] = []
+
+    def system_one(self, state: str, questions: dict[str, Any]) -> Any:
+        self.states.append(state)
+        return super().system_one(state, questions)
+
+
+def test_the_assignment_question_says_which_study_is_meant() -> None:
+    """m7vhz shares a data file with 3pcdm; asked only about the FILE, Jev picked 3pcdm's
+    assignment (26 Nov 2026). The study's own description must reach the wire."""
+    cli = _StateRecorder(["CONDITION"])
+    jev.assignment_variable(
+        cli,
+        "- CONDITION: x\n- EXPM: y",
+        {"CONDITION": "x", "EXPM": "y"},
+        "Title: Inattention to Game Form",
+    )
+    assert cli.states and all("Title: Inattention to Game Form" in s for s in cli.states)
+    bare = _StateRecorder(["CONDITION"])
+    jev.assignment_variable(bare, "- CONDITION: x", {"CONDITION": "x"})
+    assert all("study being built" not in s for s in bare.states)

@@ -1,0 +1,1737 @@
+study_id: v3bfk
+source: tess
+title: "Optimizing Schools? Public Perceptions of Algorithmic versus Status Quo Prioritization in K-12 Schooling (Johnson, Zhang and Gillion, TESS 094)"
+data_file: TESS094 Johnson_FinalData.dta
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set, stage 1). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 094 (Rebecca Johnson, Simone Zhang, Leah Gillion; NORC AmeriSpeak,
+  web), fielded 22 Oct - 10 Dec 2021 (project report; the questionnaire's
+  cover says 10/22 - 12/3/2021). Deposit OSF v3bfk, johnson1389.zip. The .dta
+  has 5,911 rows x 62 columns, CaseId unique. The fielded questionnaire is
+  "[8041.094] TESS Johnson_vFINALsimple.txt" (Q below, from textutil); every
+  stimulus and question was cross-checked against "...vFINALprog.txt", which
+  carries the same words plus programming notes and formatting tags. The
+  .docx files embed two pictures only, the NORC and AmeriSpeak logos
+  (word/media, inspected): no picture stimulus. "TESS-1389.R1
+  description.txt" is the proposal (design only, never wording).
+
+  SAMPLE: general population plus a parent oversample (P_OVER); oversample
+  members who were not K-12 parents were screened out at QS1. QUAL = 9
+  ("Invalid Complete", 268 rows, unweighted in both weights, median 1 minute)
+  is KEPT, as b87sm kept its 72: they are real answers from people who saw
+  the screens, NORC's own flag is a quality judgement, and SocSci210 kept
+  them too (see ANSWER KEY). Flagged for rich.
+
+
+  DESIGN
+
+  P_CONDITION (1-12), a 3 x 4 between-subjects factorial, all cells equally
+  likely: composition of the district (90% Black or Latino | 45% White and
+  45% Black or Latino | 90% White) x the status-quo method the algorithm is
+  compared to (counselor judgment | parent requests | test-score and income
+  cutoff | weighted lottery). Codes: 1-3 counselor, 4-6 parent requests, 7-9
+  rule, 10-12 lottery; within each, Black/Latino, integrated, White
+  (programmer's table, Q prog lines for P_CONDITION; the data labels agree).
+  condition_num = P_CONDITION - 1, which is also SocSci210's numbering.
+  The data-only text-insert records agree with P_CONDITION in every row
+  (INS1_CONDITION1 composition, INS2_CONDITION1 / INS3_CONDITION1 method;
+  cross-tabulated, all 5,911 on the diagonal).
+  Factors: composition (black_hispanic | integrated | white), method
+  (counselor | parent_requests | rule | lottery).
+
+
+  CONDITION TEXT
+
+  CONDITION1 (Q, "P_CONDITION=1; ..." block) with its three fills resolved
+  per arm: the district ($e://Field/Group), the method (Field/Method) and the
+  summary line (Field/method_short), each word-for-word from Q's INSERT
+  branches. Typography normalised (curly apostrophes; the prog's <u>, <b>
+  and [SPACE] tags dropped). The bullet list keeps Q's bullets; the two
+  summary lines keep Q's own hyphens. Note Q's wording "each school's
+  guidance counselor has been" precedes every method, including the parent
+  requests, lottery and cutoff fills; kept word-for-word.
+  Not included: Q2's screen (an open-text question whose "As a reminder ..."
+  paragraph restates the vignette's own bullet list); Q2 and Q4 are open
+  text and are not outcomes.
+
+  Tasks 3-7 follow DISPLAY_JOHNSON2, a second screen everyone saw after Q5
+  (the update about students who moved districts). Their condition is the
+  arm's vignette, then "You then read:" (OURS: the house join, narrating what
+  the respondent did, true for every arm), then DISPLAY_JOHNSON2
+  word-for-word with its method fill resolved (ItemOverride.condition_text).
+  Q prints the fill as "go back to [[IF P_CONDITION=..." with a doubled
+  opening bracket in both simple and prog; the extra "[" is taken as a
+  scripting slip in the directive, not a character on screen, and is not
+  rendered.
+
+
+  OUTCOMES (8 tasks, in screen order Q3, Q6, Q5, Q8, Q10)
+
+  0: Q3, which method is fairer: (1) the arm's method, (2) A predictive
+     model; "RESPONSE OPTIONS RANDOMIZED", order not recorded, so listed in
+     Q's order with "(the options were shown in a random order)"
+     (CONVENTIONS, choice sets). Nominal 1-2, codes as the data (1 = method,
+     2 = predictive model).
+  1: Q6, which would save the district the most time; same treatment. Q's
+     screen opens with a fill naming the respondent's own Q3 answer: "[IF
+     Q3=1,2: You've selected [INSERT RESPONSE AT Q3] as more fair.]". The
+     deposit records the inserted words per respondent (INS_Q6: 1-4 the
+     method, 5 "a predictive model"; INS1_Q6 the sentence frame, "You've
+     selected [INS_Q6] as more fair."), so the sentence is rendered per row
+     from INS_Q6 through `respondent_vars`, exactly as the screen read; the
+     52 who skipped Q3 have no INS_Q6 and get no sentence, as on screen.
+     INS_Q6 agrees with Q3 in every row (cross-tabulated).
+  2: Q5, certainty about which is fairer, 1 "[method] is definitely more
+     fair" .. 3 "I'm not sure which is more fair" .. 5 "The predictive model
+     is definitely more fair"; fixed order, all five options listed.
+  3: Q8, after the update, which method should the district use: (1) A
+     predictive model, (2) the arm's method; randomised, not recorded, same
+     clause. Note the codes run the other way from Q3 (data labels).
+  4-7: Q10A-D, asked only of parents (QS1 = 1, 2): agreement with four
+     statements about their children's schools, 1 Strongly disagree .. 4
+     Strongly agree, one row per statement with the house sentence "Report
+     only your answer for this statement." (OURS). Code 5 "Not applicable" is
+     a non-answer and is dropped (not in the recode). The two blocks' order
+     was randomised; a row holds one statement, so no order is rendered.
+  Not built: Q2 and Q4 (open text); QS1 (the screener, asked before
+  assignment). Missing: 77 / 98 / 99 (98 "SKIPPED ON WEB" occurs).
+
+
+  PERSONA
+
+  AmeriSpeak profile, as 9xw67 (the same panel and file layout): AGE, GENDER,
+  INCOME (18 bands), EDUC5, RACETHNICITY, EMPLOY, MARITAL, REGION4, relig,
+  Attend, PartyID7, Ideo20, METRO, INTERNET, HOME_TYPE, HOUSING,
+  PHONESERVICE, HHSIZE. relig code 1's label is cut by the file's label
+  limit ("... Presbyterian, Pent"); restored from the AmeriSpeak wording
+  9xw67 already uses. Codes 2-14 carry a leading space in this file's labels
+  (" Roman Catholic (Catholic)"); rewritten without it, words unchanged,
+  and 14 " Something else - please specify:" becomes "Something else": the
+  "- please specify:" is the question's shape (a write-in box), not a fact
+  about the person, as the religion crosswalk already rules for t936a. Attend's
+  nine labels carry the same leading space and are rewritten without it;
+  code 7's "Nearly ever week" is the file's own typo, kept word-for-word. Ideo20 8 "Haven't thought much about it" is an
+  offered answer and is kept (as 3muqx, zx5b8, xtvu5). PartyID7 -1
+  "Unknown" and GENDER 0 "Unknown" are declared missing (0 occurrences of
+  each here; the .dta stores PartyID7's gaps as blank). relig and Attend
+  are blank for 911 and 1,132 respondents (not asked of them in the panel
+  profile); blank stays blank. QS1 (parent status) is not mapped: no
+  canonical persona field for it.
+
+
+  JEV (scripts/recipe_prep.py v3bfk --source tess, 2026-11-26)
+
+  Accepted: P_CONDITION as the assignment (conf 0.97, runner-up
+  INS1_CONDITION1 0.01); AGE, GENDER, INCOME (0.89, runner-up INCOME4 0.08:
+  the 18-band variable is the finer of two codings of the same question),
+  EDUC5, RACETHNICITY, EMPLOY, MARITAL, relig, HHSIZE; every 77/98/99 label
+  as a non-answer; PartyID7 and GENDER "Unknown" as non-answers; Q10's "Not
+  applicable" as a non-answer (REVIEW, conf 0.74-0.85: accepted, since it
+  carries no agreement level).
+  OVERRULED:
+  - region: Jev chose REGION9 at 0.37 (REVIEW), runner-up REGION4 0.46. Used
+    REGION4, as every AmeriSpeak recipe here (9xw67) and the region
+    crosswalk do; the close call was between two codings of one fact.
+  - Ideo20 8 "Haven't thought much about it": Jev called it a non-answer
+    (0.61, REVIEW). Kept as an answer: it is an offered option describing
+    the respondent, and the house precedent (3muqx, zx5b8, xtvu5) keeps it.
+  - relig 14 "Something else - please specify:": Jev says
+    answer_with_boilerplate (0.92). Agreed it is an answer; left to the
+    religion crosswalk, which already handles the AmeriSpeak label.
+  - The '[INS_Q3]' response labels on Q3, Q6, Q8 and the INS*_Q4 records
+    (REVIEW, 0.13-0.46): these are fills, not boilerplate; each is the arm's
+    method and is rendered resolved per arm. Not a persona question.
+  - QUAL 'Invalid Complete' (REVIEW, non_answer 0.46): QUAL is not used as
+    a persona field; the respondents are kept (see SAMPLE).
+  Not judged by Jev (its cap): EMPLOY, INCOME, REGION4, METRO, INTERNET,
+  HOUSING, HOME_TYPE, PHONESERVICE, HHSIZE value labels. Read by hand: all
+  answers, none a missing code.
+
+
+  UK CHECK
+
+  Not a UK-fit study: a US school-district scenario (9th grade, US racial
+  composition). Built for the SocSci210 Base set (stage 1), not the UK set.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all 12 arms and
+  the second screen rebuilt from Q with an independent fill parser, all match;
+  INS_Q6 equals Q3 in all 5,911 rows, so the per-respondent Q6 sentence is what
+  each person saw; rows per arm x task (39,810) and distributions equal the
+  .dta; value labels came through the fallback reader.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026) FAILS, and the failure is theirs: 9,699
+  rows in 4 tasks against our 39,810 in 8, and every one of their 9,699
+  responses is the same value (3). Their task counts are exactly the counts
+  of ONE answer per question in the deposit: 2,121 = Q3 code 1, 1,553 = Q5
+  codes 1-2, 2,769 = Q6 code 1, 3,256 = Q8 code 2. So their build kept only
+  the respondents who gave one particular answer and then overwrote the
+  answer; the rows carry no information about the outcome. Their 12
+  conditions do match P_CONDITION in order (condition_num = P_CONDITION - 1).
+  Their stimulus text is the PROPOSAL's ("the district is pairing some
+  9th-grade students with a tutor who meets with the student multiple times
+  per week"; an update reading "The model's focus on which students were
+  likely to need to repeat 9th grade"), not the fielded words, and their
+  method text is truncated mid-word at the data's 80-character label limit
+  ("... to decide which students"). Our counts were checked against the
+  deposit instead: every task's row count equals its valid answers in the
+  .dta (Q3 5,859; Q6 5,795; Q5 5,874; Q8 5,857; Q10A-D 4,101 / 4,146 /
+  4,063 / 4,115, Not applicable and 98 excluded). 15 respondents gave no
+  valid answer to any outcome we build (skipped on web throughout), hence
+  5,896 participants of 5,911.
+  Built without --crosscheck.
+
+condition:
+  source_var: P_CONDITION
+  factors:
+  - composition
+  - method
+  considered_and_rejected:
+    INS1_CONDITION1: data-only record of the composition fill; equals P_CONDITION's composition in all 5,911 rows (checked)
+    INS2_CONDITION1: data-only record of the method fill; equals P_CONDITION's method in all 5,911 rows (checked)
+    P_OVER: sample flag (general population vs parent oversample), not a randomisation
+  arms:
+  - raw: 1
+    condition_num: 0
+    factors:
+      composition: black_hispanic
+      method: counselor
+    text: |-
+      A school district where 90% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+      The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+      The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+      How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using their judgment and personal knowledge of students to decide which students get tutors. The district has encouraged guidance counselors to weigh students' academic trajectories and family financial need when selecting students.
+
+      However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+      • Analyze the student records of every student in the district from the past 10 years;
+      • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+      • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+      School counselors would provide tutors to students the model identifies as the most at risk.
+
+      Summary: we want your opinion about how the school should give out tutors:
+
+      - How the school district initially gave tutors: each school's counselor has been using their judgment to decide on which students get tutors.
+
+      - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+    items:
+      0:
+        outcome_question: |-
+          Which method for deciding which students get tutors is fairer?
+          (1) The school counselor's judgment; (2) A predictive model (the options were shown in a random order)
+      1:
+        outcome_question: |-
+          [IF INS_Q6=1 INSERT: You've selected the school counselor's judgment as more fair.; IF INS_Q6=5 INSERT: You've selected a predictive model as more fair.] Which method do you think would save the district the most time in selecting which students get tutors?
+          (1) The school counselor's judgment would help the district select students most quickly; (2) A predictive model would help the district select students most quickly (the options were shown in a random order)
+      2:
+        outcome_question: |-
+          When comparing the school counselor's judgment to the predictive model, how would you rate how certain you are about which is fairer?
+          (1) The school counselor's judgment is definitely more fair; (2) The school counselor's judgment is probably more fair; (3) I'm not sure which is more fair; (4) The predictive model is probably more fair; (5) The predictive model is definitely more fair
+        scale:
+          min: 1
+          max: 5
+          min_label: The school counselor's judgment is definitely more fair
+          mid_label: I'm not sure which is more fair
+          max_label: The predictive model is definitely more fair
+      3:
+        condition_text: |-
+          A school district where 90% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using their judgment and personal knowledge of students to decide which students get tutors. The district has encouraged guidance counselors to weigh students' academic trajectories and family financial need when selecting students.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: each school's counselor has been using their judgment to decide on which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to the school counselor's judgment.
+        outcome_question: |-
+          With that update in mind, which method should the school district use to select which students get tutors?
+          (1) A predictive model; (2) The school counselor's judgment (the options were shown in a random order)
+      4: &id001
+        condition_text: |-
+          A school district where 90% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using their judgment and personal knowledge of students to decide which students get tutors. The district has encouraged guidance counselors to weigh students' academic trajectories and family financial need when selecting students.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: each school's counselor has been using their judgment to decide on which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to the school counselor's judgment.
+      5: *id001
+      6: *id001
+      7: *id001
+  - raw: 2
+    condition_num: 1
+    factors:
+      composition: integrated
+      method: counselor
+    text: |-
+      A school district where 45% of students are White and 45% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+      The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+      The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+      How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using their judgment and personal knowledge of students to decide which students get tutors. The district has encouraged guidance counselors to weigh students' academic trajectories and family financial need when selecting students.
+
+      However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+      • Analyze the student records of every student in the district from the past 10 years;
+      • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+      • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+      School counselors would provide tutors to students the model identifies as the most at risk.
+
+      Summary: we want your opinion about how the school should give out tutors:
+
+      - How the school district initially gave tutors: each school's counselor has been using their judgment to decide on which students get tutors.
+
+      - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+    items:
+      0:
+        outcome_question: |-
+          Which method for deciding which students get tutors is fairer?
+          (1) The school counselor's judgment; (2) A predictive model (the options were shown in a random order)
+      1:
+        outcome_question: |-
+          [IF INS_Q6=1 INSERT: You've selected the school counselor's judgment as more fair.; IF INS_Q6=5 INSERT: You've selected a predictive model as more fair.] Which method do you think would save the district the most time in selecting which students get tutors?
+          (1) The school counselor's judgment would help the district select students most quickly; (2) A predictive model would help the district select students most quickly (the options were shown in a random order)
+      2:
+        outcome_question: |-
+          When comparing the school counselor's judgment to the predictive model, how would you rate how certain you are about which is fairer?
+          (1) The school counselor's judgment is definitely more fair; (2) The school counselor's judgment is probably more fair; (3) I'm not sure which is more fair; (4) The predictive model is probably more fair; (5) The predictive model is definitely more fair
+        scale:
+          min: 1
+          max: 5
+          min_label: The school counselor's judgment is definitely more fair
+          mid_label: I'm not sure which is more fair
+          max_label: The predictive model is definitely more fair
+      3:
+        condition_text: |-
+          A school district where 45% of students are White and 45% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using their judgment and personal knowledge of students to decide which students get tutors. The district has encouraged guidance counselors to weigh students' academic trajectories and family financial need when selecting students.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: each school's counselor has been using their judgment to decide on which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to the school counselor's judgment.
+        outcome_question: |-
+          With that update in mind, which method should the school district use to select which students get tutors?
+          (1) A predictive model; (2) The school counselor's judgment (the options were shown in a random order)
+      4: &id002
+        condition_text: |-
+          A school district where 45% of students are White and 45% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using their judgment and personal knowledge of students to decide which students get tutors. The district has encouraged guidance counselors to weigh students' academic trajectories and family financial need when selecting students.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: each school's counselor has been using their judgment to decide on which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to the school counselor's judgment.
+      5: *id002
+      6: *id002
+      7: *id002
+  - raw: 3
+    condition_num: 2
+    factors:
+      composition: white
+      method: counselor
+    text: |-
+      A school district where 90% of students are White is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+      The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+      The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+      How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using their judgment and personal knowledge of students to decide which students get tutors. The district has encouraged guidance counselors to weigh students' academic trajectories and family financial need when selecting students.
+
+      However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+      • Analyze the student records of every student in the district from the past 10 years;
+      • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+      • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+      School counselors would provide tutors to students the model identifies as the most at risk.
+
+      Summary: we want your opinion about how the school should give out tutors:
+
+      - How the school district initially gave tutors: each school's counselor has been using their judgment to decide on which students get tutors.
+
+      - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+    items:
+      0:
+        outcome_question: |-
+          Which method for deciding which students get tutors is fairer?
+          (1) The school counselor's judgment; (2) A predictive model (the options were shown in a random order)
+      1:
+        outcome_question: |-
+          [IF INS_Q6=1 INSERT: You've selected the school counselor's judgment as more fair.; IF INS_Q6=5 INSERT: You've selected a predictive model as more fair.] Which method do you think would save the district the most time in selecting which students get tutors?
+          (1) The school counselor's judgment would help the district select students most quickly; (2) A predictive model would help the district select students most quickly (the options were shown in a random order)
+      2:
+        outcome_question: |-
+          When comparing the school counselor's judgment to the predictive model, how would you rate how certain you are about which is fairer?
+          (1) The school counselor's judgment is definitely more fair; (2) The school counselor's judgment is probably more fair; (3) I'm not sure which is more fair; (4) The predictive model is probably more fair; (5) The predictive model is definitely more fair
+        scale:
+          min: 1
+          max: 5
+          min_label: The school counselor's judgment is definitely more fair
+          mid_label: I'm not sure which is more fair
+          max_label: The predictive model is definitely more fair
+      3:
+        condition_text: |-
+          A school district where 90% of students are White is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using their judgment and personal knowledge of students to decide which students get tutors. The district has encouraged guidance counselors to weigh students' academic trajectories and family financial need when selecting students.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: each school's counselor has been using their judgment to decide on which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to the school counselor's judgment.
+        outcome_question: |-
+          With that update in mind, which method should the school district use to select which students get tutors?
+          (1) A predictive model; (2) The school counselor's judgment (the options were shown in a random order)
+      4: &id003
+        condition_text: |-
+          A school district where 90% of students are White is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using their judgment and personal knowledge of students to decide which students get tutors. The district has encouraged guidance counselors to weigh students' academic trajectories and family financial need when selecting students.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: each school's counselor has been using their judgment to decide on which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to the school counselor's judgment.
+      5: *id003
+      6: *id003
+      7: *id003
+  - raw: 4
+    condition_num: 3
+    factors:
+      composition: black_hispanic
+      method: parent_requests
+    text: |-
+      A school district where 90% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+      The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+      The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+      How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using parents' requests as they are made for a tutor for their child to decide which students get tutors. The district has encouraged parents to only request tutoring if they believe that their child's academic trajectory and their family's financial need mean the child needs a tutor.
+
+      However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+      • Analyze the student records of every student in the district from the past 10 years;
+      • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+      • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+      School counselors would provide tutors to students the model identifies as the most at risk.
+
+      Summary: we want your opinion about how the school should give out tutors:
+
+      - How the school district initially gave tutors: the district has been using parent requests as they are made to decide which students get tutors.
+
+      - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+    items:
+      0:
+        outcome_question: |-
+          Which method for deciding which students get tutors is fairer?
+          (1) Parent requests as they are made; (2) A predictive model (the options were shown in a random order)
+      1:
+        outcome_question: |-
+          [IF INS_Q6=2 INSERT: You've selected parent requests as they are made as more fair.; IF INS_Q6=5 INSERT: You've selected a predictive model as more fair.] Which method do you think would save the district the most time in selecting which students get tutors?
+          (1) Parent requests as they are made would help the district select students most quickly; (2) A predictive model would help the district select students most quickly (the options were shown in a random order)
+      2:
+        outcome_question: |-
+          When comparing parent requests as they are made to the predictive model, how would you rate how certain you are about which is fairer?
+          (1) Parent requests as they are made is definitely more fair; (2) Parent requests as they are made is probably more fair; (3) I'm not sure which is more fair; (4) The predictive model is probably more fair; (5) The predictive model is definitely more fair
+        scale:
+          min: 1
+          max: 5
+          min_label: Parent requests as they are made is definitely more fair
+          mid_label: I'm not sure which is more fair
+          max_label: The predictive model is definitely more fair
+      3:
+        condition_text: |-
+          A school district where 90% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using parents' requests as they are made for a tutor for their child to decide which students get tutors. The district has encouraged parents to only request tutoring if they believe that their child's academic trajectory and their family's financial need mean the child needs a tutor.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: the district has been using parent requests as they are made to decide which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to parent requests as they are made.
+        outcome_question: |-
+          With that update in mind, which method should the school district use to select which students get tutors?
+          (1) A predictive model; (2) Parent requests as they are made (the options were shown in a random order)
+      4: &id004
+        condition_text: |-
+          A school district where 90% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using parents' requests as they are made for a tutor for their child to decide which students get tutors. The district has encouraged parents to only request tutoring if they believe that their child's academic trajectory and their family's financial need mean the child needs a tutor.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: the district has been using parent requests as they are made to decide which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to parent requests as they are made.
+      5: *id004
+      6: *id004
+      7: *id004
+  - raw: 5
+    condition_num: 4
+    factors:
+      composition: integrated
+      method: parent_requests
+    text: |-
+      A school district where 45% of students are White and 45% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+      The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+      The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+      How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using parents' requests as they are made for a tutor for their child to decide which students get tutors. The district has encouraged parents to only request tutoring if they believe that their child's academic trajectory and their family's financial need mean the child needs a tutor.
+
+      However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+      • Analyze the student records of every student in the district from the past 10 years;
+      • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+      • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+      School counselors would provide tutors to students the model identifies as the most at risk.
+
+      Summary: we want your opinion about how the school should give out tutors:
+
+      - How the school district initially gave tutors: the district has been using parent requests as they are made to decide which students get tutors.
+
+      - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+    items:
+      0:
+        outcome_question: |-
+          Which method for deciding which students get tutors is fairer?
+          (1) Parent requests as they are made; (2) A predictive model (the options were shown in a random order)
+      1:
+        outcome_question: |-
+          [IF INS_Q6=2 INSERT: You've selected parent requests as they are made as more fair.; IF INS_Q6=5 INSERT: You've selected a predictive model as more fair.] Which method do you think would save the district the most time in selecting which students get tutors?
+          (1) Parent requests as they are made would help the district select students most quickly; (2) A predictive model would help the district select students most quickly (the options were shown in a random order)
+      2:
+        outcome_question: |-
+          When comparing parent requests as they are made to the predictive model, how would you rate how certain you are about which is fairer?
+          (1) Parent requests as they are made is definitely more fair; (2) Parent requests as they are made is probably more fair; (3) I'm not sure which is more fair; (4) The predictive model is probably more fair; (5) The predictive model is definitely more fair
+        scale:
+          min: 1
+          max: 5
+          min_label: Parent requests as they are made is definitely more fair
+          mid_label: I'm not sure which is more fair
+          max_label: The predictive model is definitely more fair
+      3:
+        condition_text: |-
+          A school district where 45% of students are White and 45% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using parents' requests as they are made for a tutor for their child to decide which students get tutors. The district has encouraged parents to only request tutoring if they believe that their child's academic trajectory and their family's financial need mean the child needs a tutor.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: the district has been using parent requests as they are made to decide which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to parent requests as they are made.
+        outcome_question: |-
+          With that update in mind, which method should the school district use to select which students get tutors?
+          (1) A predictive model; (2) Parent requests as they are made (the options were shown in a random order)
+      4: &id005
+        condition_text: |-
+          A school district where 45% of students are White and 45% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using parents' requests as they are made for a tutor for their child to decide which students get tutors. The district has encouraged parents to only request tutoring if they believe that their child's academic trajectory and their family's financial need mean the child needs a tutor.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: the district has been using parent requests as they are made to decide which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to parent requests as they are made.
+      5: *id005
+      6: *id005
+      7: *id005
+  - raw: 6
+    condition_num: 5
+    factors:
+      composition: white
+      method: parent_requests
+    text: |-
+      A school district where 90% of students are White is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+      The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+      The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+      How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using parents' requests as they are made for a tutor for their child to decide which students get tutors. The district has encouraged parents to only request tutoring if they believe that their child's academic trajectory and their family's financial need mean the child needs a tutor.
+
+      However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+      • Analyze the student records of every student in the district from the past 10 years;
+      • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+      • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+      School counselors would provide tutors to students the model identifies as the most at risk.
+
+      Summary: we want your opinion about how the school should give out tutors:
+
+      - How the school district initially gave tutors: the district has been using parent requests as they are made to decide which students get tutors.
+
+      - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+    items:
+      0:
+        outcome_question: |-
+          Which method for deciding which students get tutors is fairer?
+          (1) Parent requests as they are made; (2) A predictive model (the options were shown in a random order)
+      1:
+        outcome_question: |-
+          [IF INS_Q6=2 INSERT: You've selected parent requests as they are made as more fair.; IF INS_Q6=5 INSERT: You've selected a predictive model as more fair.] Which method do you think would save the district the most time in selecting which students get tutors?
+          (1) Parent requests as they are made would help the district select students most quickly; (2) A predictive model would help the district select students most quickly (the options were shown in a random order)
+      2:
+        outcome_question: |-
+          When comparing parent requests as they are made to the predictive model, how would you rate how certain you are about which is fairer?
+          (1) Parent requests as they are made is definitely more fair; (2) Parent requests as they are made is probably more fair; (3) I'm not sure which is more fair; (4) The predictive model is probably more fair; (5) The predictive model is definitely more fair
+        scale:
+          min: 1
+          max: 5
+          min_label: Parent requests as they are made is definitely more fair
+          mid_label: I'm not sure which is more fair
+          max_label: The predictive model is definitely more fair
+      3:
+        condition_text: |-
+          A school district where 90% of students are White is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using parents' requests as they are made for a tutor for their child to decide which students get tutors. The district has encouraged parents to only request tutoring if they believe that their child's academic trajectory and their family's financial need mean the child needs a tutor.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: the district has been using parent requests as they are made to decide which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to parent requests as they are made.
+        outcome_question: |-
+          With that update in mind, which method should the school district use to select which students get tutors?
+          (1) A predictive model; (2) Parent requests as they are made (the options were shown in a random order)
+      4: &id006
+        condition_text: |-
+          A school district where 90% of students are White is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using parents' requests as they are made for a tutor for their child to decide which students get tutors. The district has encouraged parents to only request tutoring if they believe that their child's academic trajectory and their family's financial need mean the child needs a tutor.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: the district has been using parent requests as they are made to decide which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to parent requests as they are made.
+      5: *id006
+      6: *id006
+      7: *id006
+  - raw: 7
+    condition_num: 6
+    factors:
+      composition: black_hispanic
+      method: rule
+    text: |-
+      A school district where 90% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+      The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+      The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+      How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using a test score and family income cutoff set by the school district to decide which students get tutors.
+
+      However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+      • Analyze the student records of every student in the district from the past 10 years;
+      • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+      • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+      School counselors would provide tutors to students the model identifies as the most at risk.
+
+      Summary: we want your opinion about how the school should give out tutors:
+
+      - How the school district initially gave tutors: the district has been using a test score and family income cutoff to decide which students get tutors.
+
+      - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+    items:
+      0:
+        outcome_question: |-
+          Which method for deciding which students get tutors is fairer?
+          (1) A test score and family income cutoff; (2) A predictive model (the options were shown in a random order)
+      1:
+        outcome_question: |-
+          [IF INS_Q6=3 INSERT: You've selected a test score and family income cutoff as more fair.; IF INS_Q6=5 INSERT: You've selected a predictive model as more fair.] Which method do you think would save the district the most time in selecting which students get tutors?
+          (1) A test score and family income cutoff would help the district select students most quickly; (2) A predictive model would help the district select students most quickly (the options were shown in a random order)
+      2:
+        outcome_question: |-
+          When comparing a test score and family income cutoff to the predictive model, how would you rate how certain you are about which is fairer?
+          (1) A test score and family income cutoff is definitely more fair; (2) A test score and family income cutoff is probably more fair; (3) I'm not sure which is more fair; (4) The predictive model is probably more fair; (5) The predictive model is definitely more fair
+        scale:
+          min: 1
+          max: 5
+          min_label: A test score and family income cutoff is definitely more fair
+          mid_label: I'm not sure which is more fair
+          max_label: The predictive model is definitely more fair
+      3:
+        condition_text: |-
+          A school district where 90% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using a test score and family income cutoff set by the school district to decide which students get tutors.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: the district has been using a test score and family income cutoff to decide which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to a test score and family income cutoff.
+        outcome_question: |-
+          With that update in mind, which method should the school district use to select which students get tutors?
+          (1) A predictive model; (2) A test score and family income cutoff (the options were shown in a random order)
+      4: &id007
+        condition_text: |-
+          A school district where 90% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using a test score and family income cutoff set by the school district to decide which students get tutors.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: the district has been using a test score and family income cutoff to decide which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to a test score and family income cutoff.
+      5: *id007
+      6: *id007
+      7: *id007
+  - raw: 8
+    condition_num: 7
+    factors:
+      composition: integrated
+      method: rule
+    text: |-
+      A school district where 45% of students are White and 45% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+      The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+      The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+      How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using a test score and family income cutoff set by the school district to decide which students get tutors.
+
+      However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+      • Analyze the student records of every student in the district from the past 10 years;
+      • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+      • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+      School counselors would provide tutors to students the model identifies as the most at risk.
+
+      Summary: we want your opinion about how the school should give out tutors:
+
+      - How the school district initially gave tutors: the district has been using a test score and family income cutoff to decide which students get tutors.
+
+      - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+    items:
+      0:
+        outcome_question: |-
+          Which method for deciding which students get tutors is fairer?
+          (1) A test score and family income cutoff; (2) A predictive model (the options were shown in a random order)
+      1:
+        outcome_question: |-
+          [IF INS_Q6=3 INSERT: You've selected a test score and family income cutoff as more fair.; IF INS_Q6=5 INSERT: You've selected a predictive model as more fair.] Which method do you think would save the district the most time in selecting which students get tutors?
+          (1) A test score and family income cutoff would help the district select students most quickly; (2) A predictive model would help the district select students most quickly (the options were shown in a random order)
+      2:
+        outcome_question: |-
+          When comparing a test score and family income cutoff to the predictive model, how would you rate how certain you are about which is fairer?
+          (1) A test score and family income cutoff is definitely more fair; (2) A test score and family income cutoff is probably more fair; (3) I'm not sure which is more fair; (4) The predictive model is probably more fair; (5) The predictive model is definitely more fair
+        scale:
+          min: 1
+          max: 5
+          min_label: A test score and family income cutoff is definitely more fair
+          mid_label: I'm not sure which is more fair
+          max_label: The predictive model is definitely more fair
+      3:
+        condition_text: |-
+          A school district where 45% of students are White and 45% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using a test score and family income cutoff set by the school district to decide which students get tutors.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: the district has been using a test score and family income cutoff to decide which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to a test score and family income cutoff.
+        outcome_question: |-
+          With that update in mind, which method should the school district use to select which students get tutors?
+          (1) A predictive model; (2) A test score and family income cutoff (the options were shown in a random order)
+      4: &id008
+        condition_text: |-
+          A school district where 45% of students are White and 45% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using a test score and family income cutoff set by the school district to decide which students get tutors.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: the district has been using a test score and family income cutoff to decide which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to a test score and family income cutoff.
+      5: *id008
+      6: *id008
+      7: *id008
+  - raw: 9
+    condition_num: 8
+    factors:
+      composition: white
+      method: rule
+    text: |-
+      A school district where 90% of students are White is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+      The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+      The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+      How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using a test score and family income cutoff set by the school district to decide which students get tutors.
+
+      However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+      • Analyze the student records of every student in the district from the past 10 years;
+      • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+      • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+      School counselors would provide tutors to students the model identifies as the most at risk.
+
+      Summary: we want your opinion about how the school should give out tutors:
+
+      - How the school district initially gave tutors: the district has been using a test score and family income cutoff to decide which students get tutors.
+
+      - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+    items:
+      0:
+        outcome_question: |-
+          Which method for deciding which students get tutors is fairer?
+          (1) A test score and family income cutoff; (2) A predictive model (the options were shown in a random order)
+      1:
+        outcome_question: |-
+          [IF INS_Q6=3 INSERT: You've selected a test score and family income cutoff as more fair.; IF INS_Q6=5 INSERT: You've selected a predictive model as more fair.] Which method do you think would save the district the most time in selecting which students get tutors?
+          (1) A test score and family income cutoff would help the district select students most quickly; (2) A predictive model would help the district select students most quickly (the options were shown in a random order)
+      2:
+        outcome_question: |-
+          When comparing a test score and family income cutoff to the predictive model, how would you rate how certain you are about which is fairer?
+          (1) A test score and family income cutoff is definitely more fair; (2) A test score and family income cutoff is probably more fair; (3) I'm not sure which is more fair; (4) The predictive model is probably more fair; (5) The predictive model is definitely more fair
+        scale:
+          min: 1
+          max: 5
+          min_label: A test score and family income cutoff is definitely more fair
+          mid_label: I'm not sure which is more fair
+          max_label: The predictive model is definitely more fair
+      3:
+        condition_text: |-
+          A school district where 90% of students are White is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using a test score and family income cutoff set by the school district to decide which students get tutors.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: the district has been using a test score and family income cutoff to decide which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to a test score and family income cutoff.
+        outcome_question: |-
+          With that update in mind, which method should the school district use to select which students get tutors?
+          (1) A predictive model; (2) A test score and family income cutoff (the options were shown in a random order)
+      4: &id009
+        condition_text: |-
+          A school district where 90% of students are White is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been using a test score and family income cutoff set by the school district to decide which students get tutors.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: the district has been using a test score and family income cutoff to decide which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to a test score and family income cutoff.
+      5: *id009
+      6: *id009
+      7: *id009
+  - raw: 10
+    condition_num: 9
+    factors:
+      composition: black_hispanic
+      method: lottery
+    text: |-
+      A school district where 90% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+      The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+      The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+      How do schools decide which students get tutoring? Initially, each school's guidance counselor has been drawing students' names randomly to decide which students get tutors, giving some students a better shot at winning the lottery based on their academic trajectories and family financial need.
+
+      However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+      • Analyze the student records of every student in the district from the past 10 years;
+      • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+      • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+      School counselors would provide tutors to students the model identifies as the most at risk.
+
+      Summary: we want your opinion about how the school should give out tutors:
+
+      - How the school district initially gave tutors: the district has been using a lottery with higher odds for some students to decide on which students get tutors.
+
+      - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+    items:
+      0:
+        outcome_question: |-
+          Which method for deciding which students get tutors is fairer?
+          (1) A lottery with higher odds for some students; (2) A predictive model (the options were shown in a random order)
+      1:
+        outcome_question: |-
+          [IF INS_Q6=4 INSERT: You've selected a lottery with higher odds for some students as more fair.; IF INS_Q6=5 INSERT: You've selected a predictive model as more fair.] Which method do you think would save the district the most time in selecting which students get tutors?
+          (1) A lottery with higher odds for some students would help the district select students most quickly; (2) A predictive model would help the district select students most quickly (the options were shown in a random order)
+      2:
+        outcome_question: |-
+          When comparing a lottery with higher odds for some students to the predictive model, how would you rate how certain you are about which is fairer?
+          (1) A lottery with higher odds for some students is definitely more fair; (2) A lottery with higher odds for some students is probably more fair; (3) I'm not sure which is more fair; (4) The predictive model is probably more fair; (5) The predictive model is definitely more fair
+        scale:
+          min: 1
+          max: 5
+          min_label: A lottery with higher odds for some students is definitely more fair
+          mid_label: I'm not sure which is more fair
+          max_label: The predictive model is definitely more fair
+      3:
+        condition_text: |-
+          A school district where 90% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been drawing students' names randomly to decide which students get tutors, giving some students a better shot at winning the lottery based on their academic trajectories and family financial need.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: the district has been using a lottery with higher odds for some students to decide on which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to a lottery with higher odds for some students.
+        outcome_question: |-
+          With that update in mind, which method should the school district use to select which students get tutors?
+          (1) A predictive model; (2) A lottery with higher odds for some students (the options were shown in a random order)
+      4: &id010
+        condition_text: |-
+          A school district where 90% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been drawing students' names randomly to decide which students get tutors, giving some students a better shot at winning the lottery based on their academic trajectories and family financial need.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: the district has been using a lottery with higher odds for some students to decide on which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to a lottery with higher odds for some students.
+      5: *id010
+      6: *id010
+      7: *id010
+  - raw: 11
+    condition_num: 10
+    factors:
+      composition: integrated
+      method: lottery
+    text: |-
+      A school district where 45% of students are White and 45% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+      The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+      The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+      How do schools decide which students get tutoring? Initially, each school's guidance counselor has been drawing students' names randomly to decide which students get tutors, giving some students a better shot at winning the lottery based on their academic trajectories and family financial need.
+
+      However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+      • Analyze the student records of every student in the district from the past 10 years;
+      • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+      • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+      School counselors would provide tutors to students the model identifies as the most at risk.
+
+      Summary: we want your opinion about how the school should give out tutors:
+
+      - How the school district initially gave tutors: the district has been using a lottery with higher odds for some students to decide on which students get tutors.
+
+      - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+    items:
+      0:
+        outcome_question: |-
+          Which method for deciding which students get tutors is fairer?
+          (1) A lottery with higher odds for some students; (2) A predictive model (the options were shown in a random order)
+      1:
+        outcome_question: |-
+          [IF INS_Q6=4 INSERT: You've selected a lottery with higher odds for some students as more fair.; IF INS_Q6=5 INSERT: You've selected a predictive model as more fair.] Which method do you think would save the district the most time in selecting which students get tutors?
+          (1) A lottery with higher odds for some students would help the district select students most quickly; (2) A predictive model would help the district select students most quickly (the options were shown in a random order)
+      2:
+        outcome_question: |-
+          When comparing a lottery with higher odds for some students to the predictive model, how would you rate how certain you are about which is fairer?
+          (1) A lottery with higher odds for some students is definitely more fair; (2) A lottery with higher odds for some students is probably more fair; (3) I'm not sure which is more fair; (4) The predictive model is probably more fair; (5) The predictive model is definitely more fair
+        scale:
+          min: 1
+          max: 5
+          min_label: A lottery with higher odds for some students is definitely more fair
+          mid_label: I'm not sure which is more fair
+          max_label: The predictive model is definitely more fair
+      3:
+        condition_text: |-
+          A school district where 45% of students are White and 45% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been drawing students' names randomly to decide which students get tutors, giving some students a better shot at winning the lottery based on their academic trajectories and family financial need.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: the district has been using a lottery with higher odds for some students to decide on which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to a lottery with higher odds for some students.
+        outcome_question: |-
+          With that update in mind, which method should the school district use to select which students get tutors?
+          (1) A predictive model; (2) A lottery with higher odds for some students (the options were shown in a random order)
+      4: &id011
+        condition_text: |-
+          A school district where 45% of students are White and 45% of students are Black or Latino is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been drawing students' names randomly to decide which students get tutors, giving some students a better shot at winning the lottery based on their academic trajectories and family financial need.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: the district has been using a lottery with higher odds for some students to decide on which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to a lottery with higher odds for some students.
+      5: *id011
+      6: *id011
+      7: *id011
+  - raw: 12
+    condition_num: 11
+    factors:
+      composition: white
+      method: lottery
+    text: |-
+      A school district where 90% of students are White is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+      The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+      The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+      How do schools decide which students get tutoring? Initially, each school's guidance counselor has been drawing students' names randomly to decide which students get tutors, giving some students a better shot at winning the lottery based on their academic trajectories and family financial need.
+
+      However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+      • Analyze the student records of every student in the district from the past 10 years;
+      • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+      • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+      School counselors would provide tutors to students the model identifies as the most at risk.
+
+      Summary: we want your opinion about how the school should give out tutors:
+
+      - How the school district initially gave tutors: the district has been using a lottery with higher odds for some students to decide on which students get tutors.
+
+      - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+    items:
+      0:
+        outcome_question: |-
+          Which method for deciding which students get tutors is fairer?
+          (1) A lottery with higher odds for some students; (2) A predictive model (the options were shown in a random order)
+      1:
+        outcome_question: |-
+          [IF INS_Q6=4 INSERT: You've selected a lottery with higher odds for some students as more fair.; IF INS_Q6=5 INSERT: You've selected a predictive model as more fair.] Which method do you think would save the district the most time in selecting which students get tutors?
+          (1) A lottery with higher odds for some students would help the district select students most quickly; (2) A predictive model would help the district select students most quickly (the options were shown in a random order)
+      2:
+        outcome_question: |-
+          When comparing a lottery with higher odds for some students to the predictive model, how would you rate how certain you are about which is fairer?
+          (1) A lottery with higher odds for some students is definitely more fair; (2) A lottery with higher odds for some students is probably more fair; (3) I'm not sure which is more fair; (4) The predictive model is probably more fair; (5) The predictive model is definitely more fair
+        scale:
+          min: 1
+          max: 5
+          min_label: A lottery with higher odds for some students is definitely more fair
+          mid_label: I'm not sure which is more fair
+          max_label: The predictive model is definitely more fair
+      3:
+        condition_text: |-
+          A school district where 90% of students are White is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been drawing students' names randomly to decide which students get tutors, giving some students a better shot at winning the lottery based on their academic trajectories and family financial need.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: the district has been using a lottery with higher odds for some students to decide on which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to a lottery with higher odds for some students.
+        outcome_question: |-
+          With that update in mind, which method should the school district use to select which students get tutors?
+          (1) A predictive model; (2) A lottery with higher odds for some students (the options were shown in a random order)
+      4: &id012
+        condition_text: |-
+          A school district where 90% of students are White is facing COVID-19 learning losses. While some students are doing fine, others are struggling.
+
+          The school district will be giving some struggling 9th-grade students a tutor. The tutor will meet one-on-one with the student during the school day to help the student catch up.
+
+          The problem: Unfortunately, one-on-one tutors are expensive. The district only has enough money to give tutors to 15 percent of the many struggling students.
+
+          How do schools decide which students get tutoring? Initially, each school's guidance counselor has been drawing students' names randomly to decide which students get tutors, giving some students a better shot at winning the lottery based on their academic trajectories and family financial need.
+
+          However, an analytics team within the district has proposed a new method. This method is an algorithm, also known as a predictive model. The predictive model would:
+
+          • Analyze the student records of every student in the district from the past 10 years;
+          • Use test scores, grades, attendance, and family financial need to learn what predicts whether a student will fail 9th grade;
+          • Then use what it learned to identify current students who are most likely to fail 9th grade.
+
+          School counselors would provide tutors to students the model identifies as the most at risk.
+
+          Summary: we want your opinion about how the school should give out tutors:
+
+          - How the school district initially gave tutors: the district has been using a lottery with higher odds for some students to decide on which students get tutors.
+
+          - How the school district could give tutors: each school's counselor would use an algorithm or predictive model.
+
+          You then read:
+
+          The school district decided to use a predictive model. But a year into using it, the district noticed an alarming pattern. The model worked fine for students who had been in the district since elementary school. But for students whose families moved around a lot, the model incorrectly rated them as low need. That was because the model had no test score data or grades from the students' old districts.
+
+          The students who moved around a lot often came from lower-income families. And the model never recommended that these students receive a tutor.
+
+          The school district isn't sure if they should keep using the predictive model, or go back to a lottery with higher odds for some students.
+      5: *id012
+      6: *id012
+      7: *id012
+outcomes:
+- var: Q3
+  task_num: 0
+  question: Which method for deciding which students get tutors is fairer?
+  scale:
+    min: 1
+    max: 2
+    nominal: true
+  response_recode:
+    1: 1
+    2: 2
+- var: Q6
+  task_num: 1
+  question: Which method do you think would save the district the most time in selecting which students get tutors?
+  scale:
+    min: 1
+    max: 2
+    nominal: true
+  response_recode:
+    1: 1
+    2: 2
+- var: Q5
+  task_num: 2
+  question: When comparing [Field/method_nonoun] to the predictive model, how would you rate how certain you are about which is fairer?
+  scale:
+    min: 1
+    max: 5
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+- var: Q8
+  task_num: 3
+  question: With that update in mind, which method should the school district use to select which students get tutors?
+  scale:
+    min: 1
+    max: 2
+    nominal: true
+  response_recode:
+    1: 1
+    2: 2
+- var: Q10A
+  task_num: 4
+  question: |-
+    Please select which of the following describes your most recent experience with your children's schools (for example, if your children have all graduated from high school, you can share your experiences with the last one to graduate):
+    I feel like I can provide input and suggestions to my child's teachers
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 4
+    min_label: Strongly disagree
+    max_label: Strongly agree
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+- var: Q10B
+  task_num: 5
+  question: |-
+    Please select which of the following describes your most recent experience with your children's schools (for example, if your children have all graduated from high school, you can share your experiences with the last one to graduate):
+    The teachers have my child's best interests at heart
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 4
+    min_label: Strongly disagree
+    max_label: Strongly agree
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+- var: Q10C
+  task_num: 6
+  question: |-
+    Please select which of the following describes your most recent experience with your children's schools (for example, if your children have all graduated from high school, you can share your experiences with the last one to graduate):
+    I feel like I can provide input and suggestions to the school leadership (e.g., principals) at my child's school
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 4
+    min_label: Strongly disagree
+    max_label: Strongly agree
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+- var: Q10D
+  task_num: 7
+  question: |-
+    Please select which of the following describes your most recent experience with your children's schools (for example, if your children have all graduated from high school, you can share your experiences with the last one to graduate):
+    The school leadership (e.g., principals) has my child's best interests at heart
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 4
+    min_label: Strongly disagree
+    max_label: Strongly agree
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+
+
+respondent_vars: [INS_Q6]
+
+missing_codes: [77, 98, 99]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+persona_missing:
+  GENDER: [0]
+  PartyID7: [-1]
+
+persona_label_rewrite:
+  relig:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+    2: "Roman Catholic (Catholic)"
+    3: "Mormon (Church of Jesus Christ of Latter-day Saints/LDS)"
+    4: "Orthodox (Greek, Russian, or some other orthodox church)"
+    5: "Jewish (Judaism)"
+    6: "Muslim (Islam)"
+    7: "Buddhist"
+    8: "Hindu"
+    9: "Atheist (do not believe in God)"
+    10: "Agnostic (not sure if there is a God)"
+    11: "Nothing in particular"
+    12: "Just Christian"
+    13: "Unitarian (Universalist)"
+    14: "Something else"
+  Attend:
+    1: "Never"
+    2: "Less than once per year"
+    3: "About once or twice a year"
+    4: "Several times a year"
+    5: "About once a month"
+    6: "2-3 times a month"
+    7: "Nearly ever week"
+    8: "Every week"
+    9: "Several times a week"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  income: INCOME
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  employment: EMPLOY
+  marital_status: MARITAL
+  region: REGION4
+  religion: relig
+  religious_attendance: Attend
+  party_id: PartyID7
+  ideology: Ideo20
+  urban_rural: METRO
+  internet_access: INTERNET
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  phone_service: PHONESERVICE
+  household_size: HHSIZE

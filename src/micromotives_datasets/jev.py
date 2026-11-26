@@ -306,7 +306,9 @@ def choose(
     return final
 
 
-def assignment_variable(cli: Any, listing: str, candidates: dict[str, str]) -> Verdict:
+def assignment_variable(
+    cli: Any, listing: str, candidates: dict[str, str], study: str = ""
+) -> Verdict:
     """Which column records the randomised condition?
 
     `candidates` is a DENYLIST result, not an allowlist: offer every plausible
@@ -316,16 +318,25 @@ def assignment_variable(cli: Any, listing: str, candidates: dict[str, str]) -> V
     arm-count heuristic then filled the list with low-cardinality demographics.
     Narrowing the options is the caller quietly making the decision it is asking
     the model to make.
+
+    `study` says WHICH study is being built (its title and the opening of its
+    questionnaire). Without it the question is about the file, and a file can hold
+    several studies: m7vhz shares an omnibus data file with 3pcdm, and Jev picked
+    3pcdm's assignment (EXPM, 0.85) over m7vhz's own (CONDITION), a fair answer to
+    the question it was asked (26 Nov 2026).
     """
+    about = f"The study being built:\n{study.strip()}\n\n" if study.strip() else ""
     return choose(
         cli,
-        state=f"A survey experiment data file. Variables and labels:\n\n{listing}",
+        state=f"{about}A survey experiment data file. Variables and labels:\n\n{listing}",
         instructions=(
             "Which variable records which randomly assigned experimental condition "
             "each respondent was placed in? Judge the construct, not the variable's "
             "name: a variable labelled 'Experimental condition' whose values describe "
             "the ORDER two items were shown in is a counterbalancing variable, not the "
-            "manipulation. If several are genuine assignments, choose the primary one."
+            "manipulation. If the file holds several studies, choose the assignment of "
+            "the study being built. If several are genuine assignments for that study, "
+            "choose the primary one."
         ),
         candidates=candidates,
         none_means="None of these is the experimental assignment variable",

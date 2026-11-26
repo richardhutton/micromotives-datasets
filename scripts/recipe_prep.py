@@ -32,6 +32,7 @@ Never respondent rows — `jev.describe_variable` takes labels, not data.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -151,7 +152,37 @@ def section(title: str) -> None:
     print(f"\n{'=' * 78}\n{title}\n{'=' * 78}")
 
 
-def report_assignment(cli: object, ds: spss.Dataset) -> None:
+def study_context(study_id: str, only: str | None = None, chars: int = 1500) -> str:
+    """Which study this is: its catalogued title and the opening of its questionnaire.
+
+    Sent with the assignment question, because a data file can hold several studies
+    (m7vhz and 3pcdm share one) and a question about the FILE cannot tell which one
+    is meant. Instrument text only, never rows.
+    """
+    title = ""
+    for name in ("base_set.json", "experiment_list.json"):
+        path = REPO / "data" / "catalog" / name
+        if path.exists():
+            for row in json.loads(path.read_text())["rows"]:
+                if row.get("id") == study_id and row.get("title"):
+                    title = row["title"]
+                    break
+        if title:
+            break
+    opening = ""
+    for q in questionnaires(study_id, only):
+        text = " ".join(q.read_text(errors="replace").split())
+        if text:
+            opening = text[:chars]
+            break
+    parts = [
+        f"Title: {title}" if title else "",
+        f"Questionnaire opens: {opening}" if opening else "",
+    ]
+    return "\n".join(p for p in parts if p)
+
+
+def report_assignment(cli: object, ds: spss.Dataset, study: str = "") -> None:
     section("1. WHICH COLUMN IS THE RANDOMISED ASSIGNMENT?")
     cols = [c for c in ds.df.columns if plausible(str(c))]
     listing = "\n".join(
@@ -159,7 +190,7 @@ def report_assignment(cli: object, ds: spss.Dataset) -> None:
         for c in cols
     )
     candidates = {str(c): (ds.column_labels.get(c) or "")[:90] for c in cols}
-    v = jev.assignment_variable(cli, listing, candidates)
+    v = jev.assignment_variable(cli, listing, candidates, study)
     print(v.render())
     if v.value in ds.df.columns:
         counts = ds.df[v.value].value_counts().sort_index()
@@ -445,7 +476,7 @@ def main() -> int:
 
     want = args.only
     if want in (None, "assignment"):
-        report_assignment(cli, ds)
+        report_assignment(cli, ds, study_context(args.study_id))
     if want in (None, "persona"):
         report_persona(cli, ds)
     if want == "labels" or (want is None and not args.skip_labels):

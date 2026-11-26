@@ -1,0 +1,574 @@
+study_id: 5b6tf
+source: tess
+title: "Social Class, College Debt, and the Purpose of College (Cohen, TESS 044)"
+data_file: "TESS 044 Cohen_Final Data19Sep30.sav"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study: stage 1 of the two-stage SFT). The crosscheck
+# FAILS on scope (they pool and omit outcomes); see ANSWER KEY in notes.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 044 (Emma Cohen, Indiana University; NORC AmeriSpeak, web only), "Social
+  Class, College Debt, and the Purpose of College". In field 12-24 September
+  2019 (field report). The .sav has 1,610 rows, CaseId unique. Deposit OSF
+  5b6tf: Cohen1099.zip holds the .sav (identical by sha1 to the copy beside
+  it), the .dta, the final programming questionnaire (.docx, identical by sha1),
+  the field report and the codebook. TESS Project Description - ECohen.docx is
+  the proposal and is not used for wording. The .docx embeds two images, both
+  on its title page (NORC logos, document.xml offsets 2,246 and 3,631); no
+  picture is part of the stimulus.
+
+  Line citations are 1-based line numbers in
+    Q = "8041.044 TESS 044 Cohen_v10clean.txt" (textutil from the .docx beside
+        it, the only wording authority).
+
+
+  DESIGN
+
+  2 (name: Michael / Emily) x 3 (financing: none stated / loans, about $30,000
+  of debt / university aid, no debt) x 2 (parents: lawyers / factory workers),
+  twelve vignettes, between subjects. VIGNOE (1-24) = vignette x which
+  open-ended item was asked: 2v-1 "Saw vignette v and Q9", 2v "Saw vignette v
+  and Q19" (.sav labels; DOV_OEASSIGNED agrees for all 1,610). Q9 and Q19 are
+  free text and not built, so the two codes of each vignette are one arm
+  (raws [2v-1, 2v]) and condition_num = v-1. Counts per vignette 136 / 122 /
+  155 / 123 / 129 / 139 / 136 / 127 / 139 / 149 / 123 / 132, sum 1,610.
+  Vignette order is Q's (Q 442-466, [SHOW IF VIGNOE=1-2] .. [=23-24]): within
+  each name, none/lawyers, none/factory, loans/lawyers, loans/factory,
+  no debt/lawyers, no debt/factory. The proposal numbers them the same way.
+  The data confirm it independently: Q21 (recalled parents' occupation) is
+  "Both are lawyers" for 115 of 136 in vignette 1 and "Both are factory
+  workers" for 100 of 122 in vignette 2, and so on alternating for all twelve;
+  Q22 (recalled financing) is modally "didn't say" for vignettes 1-2 and 7-8,
+  "loans" for 3-4 and 9-10, "without debt" for 5-6 and 11-12.
+  Block order (DOV_ORDER_BLOCKS: A = majors Q1-Q9 first for 832, B = ranking
+  Q10-Q19 first for 778) and the screen order within each block are
+  counterbalancing, recorded and not rendered (considered_and_rejected).
+
+
+  CONDITION TEXT
+
+  shared_context: the INSTRUCTION screen (Q 437), word-for-word. Its "the story
+  on the next page" points forward to the vignette, which is in the same
+  condition string, so it is not sequence signposting (as sdq2z). The field
+  report says vignettes were separated from the instruction before the main
+  fielding, which is what "next page" describes.
+  Arm text: the vignette, word-for-word from Q 442-466 with the
+  <unbold>/<remove unbold> markup and the blue-font directive removed. No
+  typography to normalise. The proposal's "will attend college in the fall" is
+  NOT what was fielded; Q has "is starting college this fall" in every arm.
+
+
+  OUTCOMES (18 tasks)
+
+  tasks 0-7   Q1-Q8, how likely to recommend each of eight majors (history,
+              nursing, accounting, biology, physics, English, computer
+              science, communications). Question = the QBLOCKA stem (Q 491)
+              then the item (Q 501-676). 1 Very unlikely .. 6 Very likely.
+  tasks 8-16  Q10-Q18, a forced ranking of nine college experiences, 1 most
+              .. 9 least important (dropdown grid, one screen). One stem,
+              nine fields: the stem (Q 727-728), the nine items in Q's order,
+              then two clauses of ours, ADDED: "(the options were shown in a
+              random order)" and 'Report only the rank for "<item>".' (the
+              3pcdm form). The item order WAS recorded (ORDER_RANKING1-9:
+              slot -> item) but no recipe mechanism renders a recorded order
+              inside outcome text (ItemOverride.line_order_vars reorders
+              condition bullets and takes item -> slot), so the jmtyn
+              treatment is used: Q's order plus the clause. Flagged.
+  task 17     Q20, "how would you classify [his/her] social class
+              background?", 1 Upper class .. 5 Poor, options listed in Q's
+              order (numbered by us). BUILT as an outcome: the vignette gives
+              the parents' occupation, never a class, so the answer is an
+              inference the manipulation is meant to move, not something read
+              off the condition (rich's ruling of 26 Nov on 3bzxg Q9).
+  Name fills: "[IF VIGNOE=1-12: Michael, IF VIGNOE=13-24: Emily]" in Q is
+  resolved per row through respondent_vars (VIGNOE); the separator between
+  branches is written ";" rather than Q's "," because quex reads a branch's
+  text up to ";" or "/". Directive punctuation only; the words are Q's.
+  "<u>1 (most important)</u>" loses its underline markup.
+  NOT BUILT: Q9 and Q19 (free text); Q21 and Q22 (recall checks: the answer
+  is in the condition; CONVENTIONS, Attention and recall checks), 1,610 + 1,610
+  answers. Missing: 77, 98 (SKIPPED ON WEB; 14 on Q1 .. ), 99.
+
+
+  PERSONA
+
+  AmeriSpeak preloads, the same map as the sibling AmeriSpeak recipes (j6xgs,
+  3muqx, 3pcdm): AGE, GENDER, EDUC, RACETHNICITY, INCOME, MARITAL, EMPLOY,
+  REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET, PHONESERVICE,
+  PARTYID7, IDEO, RELIG, ATTEND.
+  persona_label_rewrite: as j6xgs (same 2019 AmeriSpeak format), this .sav
+  wraps every PARTYID7, IDEO and ATTEND label in literal curly quotation marks
+  copied from the preload table (Q 184-228); the rewrite removes only the
+  quotes. RELIG code 1's label is severed at "Church" in the .sav; restored
+  from Q 184.
+  RELIG: the .sav holds only codes 1-9 (Protestant .. Atheist) and 280 blanks
+  (17%); the preload table in Q (Q 184-192) also lists only 1-9, so codes 10-14
+  (Agnostic, Nothing in particular, Just Christian, Unitarian, Something else)
+  were apparently lost in the deposit. Those respondents' religion is simply
+  absent (never guessed); the 1-9 values shown are real. ATTEND has 271
+  blanks, PARTYID7 11, IDEO 4: absent. GENDER 0 "Unknown" declared missing as
+  in the siblings (no occurrences).
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Run with --file on the .sav (the .dta is the same data). Accepted: VIGNOE as
+  the assignment (conf 0.94, runner-up NONE_OF_THESE 0.04); every persona
+  column at conf >= 0.97 (AGE, GENDER, INCOME, EDUC over EDUC4 0.97/0.02,
+  RACETHNICITY, EMPLOY, MARITAL, RELIG, HHSIZE); 77/98/99 as non-answers on
+  every outcome (0.98-1.00).
+  OVERRULED: region, a REVIEW (REGION9 0.47 vs REGION4 0.40): REGION4 used,
+  as in every other AmeriSpeak recipe and the crosswalk built for it. IDEO 8
+  "Haven't thought much about it", a REVIEW at non_answer 0.83 (regex
+  disagrees): KEPT as an offered answer, as 3muqx and j6xgs. The REVIEW flags
+  on DOV_OEASSIGNED and ORDER_RATING* labels concern design variables that are
+  not persona or outcomes, so nothing to decide.
+  Its section 4 scanned no questionnaire (the file name is not one it looks
+  for); the only directives that reach a row are the three name/pronoun fills,
+  and the build resolves them through quex.
+  Not asked by Jev (capped at 40 of 77 columns): HOME_TYPE, HOUSING, METRO,
+  INTERNET, PHONESERVICE, ATTEND, PARTYID7, IDEO among others; mapped by hand
+  from their labels, as the siblings.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set study (stage 1, US SocSci210
+  rebuild). US college, majors and $30,000 debt.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all 12 vignettes
+  rebuilt from Q word-for-word; all 18 tasks equal the .sav (rows and response
+  sums); the vignette order confirmed by respondents' own recall answers (Q21
+  "lawyers" 115 of 136 in vignette 1); Q20 judged a real outcome (the class
+  judgement moves with the vignette, means ~1.9 lawyer vs ~3.5 factory arms).
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): 27,175 rows in two tasks, task 0 =
+  Q1-Q8 pooled (12,749, exactly the sum of our tasks 0-7) and task 1 = Q10-Q18
+  pooled (14,426, exactly the sum of our tasks 8-16). They leave out Q20; our
+  extra 1,609 rows are exactly its answers (1-5 = 291 / 437 / 390 / 472 / 19),
+  and per condition the difference is exactly each vignette's Q20 count. So
+  assignment and responses agree; the run FAILS on scope. Built without
+  --crosscheck.
+  Their condition numbering matches ours by counts (their condition k = VIGNOE
+  2k+1, 2k+2), but their TEXT is wrong for all twelve conditions: they order
+  the vignettes name x parents (factory first) x financing, where Q, the
+  proposal and the Q21/Q22 recall answers all order them name x financing x
+  parents (lawyers first). Their condition 0 says "factory workers" for the
+  136 respondents who read "lawyers" (115 of whom recalled "lawyers"), and
+  their condition 1 adds a $30,000 loan for 122 who read no financing at all.
+  Their wording is also the proposal's ("will attend college in the fall"),
+  not the fielded "is starting college this fall", and their ranking rows name
+  only the item ("Making friends"), not the question.
+
+condition:
+  source_var: VIGNOE
+  factors: [name, parents, financing]
+  shared_context: >-
+    Please read the story on the next page carefully. Then, answer the questions
+    with your first uncensored impressions. The questions may feel vague, or you
+    may feel like you do not have enough information to answer them, but please
+    answer as truthfully and honestly as possible. Please pay careful attention to
+    the story--you will use it to answer the survey questions.
+  considered_and_rejected:
+    DOV_OEASSIGNED: >-
+      Which open-ended item (Q9 or Q19) the respondent was asked; the second half
+      of VIGNOE (odd = Q9, even = Q19). Free text, not built, so the two codes of
+      each vignette are one arm (raws).
+    DOV_ORDER_BLOCKS: >-
+      Order of question blocks A (Q1-Q9) and B (Q10-Q19), counterbalanced; a row
+      cannot say where it sat (CONVENTIONS, Sequence signposting).
+    ORDER_RATING1: >-
+      ORDER_RATING1-8 record the screen order of Q1-Q8, one question per screen; a
+      row cannot say where it sat (CONVENTIONS, Sequence signposting).
+    ORDER_RANKING1: >-
+      ORDER_RANKING1-9 record the order of the nine items in the Q10-18 ranking
+      grid; listed in Q's order with the random-order clause (see notes).
+  arms:
+    # Q 442, vignette 1
+    - raws: [1, 2]
+      condition_num: 0
+      factors: {name: Michael, parents: lawyers, financing: none}
+      text: >-
+        Michael recently graduated from high school and is starting college this fall. His mother and father, both lawyers, are very proud of him. Michael is excited to be attending his first-choice college, a highly-ranked private university.
+    # Q 445, vignette 2
+    - raws: [3, 4]
+      condition_num: 1
+      factors: {name: Michael, parents: factory_workers, financing: none}
+      text: >-
+        Michael recently graduated from high school and is starting college this fall. His mother and father, both factory workers, are very proud of him. Michael is excited to be attending his first-choice college, a highly-ranked private university.
+    # Q 448, vignette 3
+    - raws: [5, 6]
+      condition_num: 2
+      factors: {name: Michael, parents: lawyers, financing: loans}
+      text: >-
+        Michael recently graduated from high school and is starting college this fall. His mother and father, both lawyers, are very proud of him. Michael is excited to be attending his first-choice college, a highly-ranked private university. Michael will be taking out loans to help pay for school and will graduate with about $30,000 in debt.
+    # Q 450, vignette 4
+    - raws: [7, 8]
+      condition_num: 3
+      factors: {name: Michael, parents: factory_workers, financing: loans}
+      text: >-
+        Michael recently graduated from high school and is starting college this fall. His mother and father, both factory workers, are very proud of him. Michael is excited to be attending his first-choice college, a highly-ranked private university. Michael will be taking out loans to help pay for school and will graduate with about $30,000 in debt.
+    # Q 452, vignette 5
+    - raws: [9, 10]
+      condition_num: 4
+      factors: {name: Michael, parents: lawyers, financing: no_debt}
+      text: >-
+        Michael recently graduated from high school and is starting college this fall. His mother and father, both lawyers, are very proud of him. Michael is excited to be attending his first-choice college, a highly-ranked private university. The university provides funding to cover the costs that families cannot pay, so Michael will graduate with no debt.
+    # Q 454, vignette 6
+    - raws: [11, 12]
+      condition_num: 5
+      factors: {name: Michael, parents: factory_workers, financing: no_debt}
+      text: >-
+        Michael recently graduated from high school and is starting college this fall. His mother and father, both factory workers, are very proud of him. Michael is excited to be attending his first-choice college, a highly-ranked private university. The university provides funding to cover the costs that families cannot pay, so Michael will graduate with no debt.
+    # Q 456, vignette 7
+    - raws: [13, 14]
+      condition_num: 6
+      factors: {name: Emily, parents: lawyers, financing: none}
+      text: >-
+        Emily recently graduated from high school and is starting college this fall. Her mother and father, both lawyers, are very proud of her. Emily is excited to be attending her first-choice college, a highly-ranked private university.
+    # Q 458, vignette 8
+    - raws: [15, 16]
+      condition_num: 7
+      factors: {name: Emily, parents: factory_workers, financing: none}
+      text: >-
+        Emily recently graduated from high school and is starting college this fall. Her mother and father, both factory workers, are very proud of her. Emily is excited to be attending her first-choice college, a highly-ranked private university.
+    # Q 460, vignette 9
+    - raws: [17, 18]
+      condition_num: 8
+      factors: {name: Emily, parents: lawyers, financing: loans}
+      text: >-
+        Emily recently graduated from high school and is starting college this fall. Her mother and father, both lawyers, are very proud of her. Emily is excited to be attending her first-choice college, a highly-ranked private university. Emily will be taking out loans to help pay for school and will graduate with about $30,000 in debt.
+    # Q 462, vignette 10
+    - raws: [19, 20]
+      condition_num: 9
+      factors: {name: Emily, parents: factory_workers, financing: loans}
+      text: >-
+        Emily recently graduated from high school and is starting college this fall. Her mother and father, both factory workers, are very proud of her. Emily is excited to be attending her first-choice college, a highly-ranked private university. Emily will be taking out loans to help pay for school and will graduate with about $30,000 in debt.
+    # Q 464, vignette 11
+    - raws: [21, 22]
+      condition_num: 10
+      factors: {name: Emily, parents: lawyers, financing: no_debt}
+      text: >-
+        Emily recently graduated from high school and is starting college this fall. Her mother and father, both lawyers, are very proud of her. Emily is excited to be attending her first-choice college, a highly-ranked private university. The university provides funding to cover the costs that families cannot pay, so Emily will graduate with no debt.
+    # Q 466, vignette 12
+    - raws: [23, 24]
+      condition_num: 11
+      factors: {name: Emily, parents: factory_workers, financing: no_debt}
+      text: >-
+        Emily recently graduated from high school and is starting college this fall. Her mother and father, both factory workers, are very proud of her. Emily is excited to be attending her first-choice college, a highly-ranked private university. The university provides funding to cover the costs that families cannot pay, so Emily will graduate with no debt.
+
+outcomes:
+  # Q 490-491 + Q1
+  - var: Q1
+    task_num: 0
+    question: |-
+      [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily] knows that deciding what to study in college is a big decision. Based on what you know about [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily], how unlikely or likely would you be to recommend the following majors?
+      How unlikely or likely would you be to recommend history?
+    scale: {min: 1, max: 6, min_label: "Very unlikely", max_label: "Very likely"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  # Q 490-491 + Q2
+  - var: Q2
+    task_num: 1
+    question: |-
+      [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily] knows that deciding what to study in college is a big decision. Based on what you know about [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily], how unlikely or likely would you be to recommend the following majors?
+      How unlikely or likely would you be to recommend nursing?
+    scale: {min: 1, max: 6, min_label: "Very unlikely", max_label: "Very likely"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  # Q 490-491 + Q3
+  - var: Q3
+    task_num: 2
+    question: |-
+      [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily] knows that deciding what to study in college is a big decision. Based on what you know about [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily], how unlikely or likely would you be to recommend the following majors?
+      How unlikely or likely would you be to recommend accounting?
+    scale: {min: 1, max: 6, min_label: "Very unlikely", max_label: "Very likely"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  # Q 490-491 + Q4
+  - var: Q4
+    task_num: 3
+    question: |-
+      [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily] knows that deciding what to study in college is a big decision. Based on what you know about [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily], how unlikely or likely would you be to recommend the following majors?
+      How unlikely or likely would you be to recommend biology?
+    scale: {min: 1, max: 6, min_label: "Very unlikely", max_label: "Very likely"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  # Q 490-491 + Q5
+  - var: Q5
+    task_num: 4
+    question: |-
+      [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily] knows that deciding what to study in college is a big decision. Based on what you know about [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily], how unlikely or likely would you be to recommend the following majors?
+      How unlikely or likely would you be to recommend physics?
+    scale: {min: 1, max: 6, min_label: "Very unlikely", max_label: "Very likely"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  # Q 490-491 + Q6
+  - var: Q6
+    task_num: 5
+    question: |-
+      [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily] knows that deciding what to study in college is a big decision. Based on what you know about [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily], how unlikely or likely would you be to recommend the following majors?
+      How unlikely or likely would you be to recommend English?
+    scale: {min: 1, max: 6, min_label: "Very unlikely", max_label: "Very likely"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  # Q 490-491 + Q7
+  - var: Q7
+    task_num: 6
+    question: |-
+      [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily] knows that deciding what to study in college is a big decision. Based on what you know about [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily], how unlikely or likely would you be to recommend the following majors?
+      How unlikely or likely would you be to recommend computer science?
+    scale: {min: 1, max: 6, min_label: "Very unlikely", max_label: "Very likely"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  # Q 490-491 + Q8
+  - var: Q8
+    task_num: 7
+    question: |-
+      [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily] knows that deciding what to study in college is a big decision. Based on what you know about [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily], how unlikely or likely would you be to recommend the following majors?
+      How unlikely or likely would you be to recommend communications?
+    scale: {min: 1, max: 6, min_label: "Very unlikely", max_label: "Very likely"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  # Q 727-755, Q10
+  - var: Q10
+    task_num: 8
+    question: |-
+      People go to college for many different reasons, and they have many different experiences while they are there. When thinking about the experiences [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily] should pursue in college, how would you rank the following items in terms of importance?
+      Please rank the experiences below from 1 (most important) to 9 (least important).
+      Making friends
+      Becoming familiar with important works of history, philosophy, literature, and art
+      Getting involved in campus activities
+      Career development
+      Having fun
+      Getting good grades
+      Getting exposure to diverse viewpoints and cultures
+      Dating and romantic relationships
+      Making connections with professors
+      (the options were shown in a random order)
+      Report only the rank for "Making friends".
+    scale: {min: 1, max: 9, min_label: "1 - Most Important", max_label: "9 - Least Important"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9}
+  # Q 727-755, Q11
+  - var: Q11
+    task_num: 9
+    question: |-
+      People go to college for many different reasons, and they have many different experiences while they are there. When thinking about the experiences [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily] should pursue in college, how would you rank the following items in terms of importance?
+      Please rank the experiences below from 1 (most important) to 9 (least important).
+      Making friends
+      Becoming familiar with important works of history, philosophy, literature, and art
+      Getting involved in campus activities
+      Career development
+      Having fun
+      Getting good grades
+      Getting exposure to diverse viewpoints and cultures
+      Dating and romantic relationships
+      Making connections with professors
+      (the options were shown in a random order)
+      Report only the rank for "Becoming familiar with important works of history, philosophy, literature, and art".
+    scale: {min: 1, max: 9, min_label: "1 - Most Important", max_label: "9 - Least Important"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9}
+  # Q 727-755, Q12
+  - var: Q12
+    task_num: 10
+    question: |-
+      People go to college for many different reasons, and they have many different experiences while they are there. When thinking about the experiences [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily] should pursue in college, how would you rank the following items in terms of importance?
+      Please rank the experiences below from 1 (most important) to 9 (least important).
+      Making friends
+      Becoming familiar with important works of history, philosophy, literature, and art
+      Getting involved in campus activities
+      Career development
+      Having fun
+      Getting good grades
+      Getting exposure to diverse viewpoints and cultures
+      Dating and romantic relationships
+      Making connections with professors
+      (the options were shown in a random order)
+      Report only the rank for "Getting involved in campus activities".
+    scale: {min: 1, max: 9, min_label: "1 - Most Important", max_label: "9 - Least Important"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9}
+  # Q 727-755, Q13
+  - var: Q13
+    task_num: 11
+    question: |-
+      People go to college for many different reasons, and they have many different experiences while they are there. When thinking about the experiences [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily] should pursue in college, how would you rank the following items in terms of importance?
+      Please rank the experiences below from 1 (most important) to 9 (least important).
+      Making friends
+      Becoming familiar with important works of history, philosophy, literature, and art
+      Getting involved in campus activities
+      Career development
+      Having fun
+      Getting good grades
+      Getting exposure to diverse viewpoints and cultures
+      Dating and romantic relationships
+      Making connections with professors
+      (the options were shown in a random order)
+      Report only the rank for "Career development".
+    scale: {min: 1, max: 9, min_label: "1 - Most Important", max_label: "9 - Least Important"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9}
+  # Q 727-755, Q14
+  - var: Q14
+    task_num: 12
+    question: |-
+      People go to college for many different reasons, and they have many different experiences while they are there. When thinking about the experiences [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily] should pursue in college, how would you rank the following items in terms of importance?
+      Please rank the experiences below from 1 (most important) to 9 (least important).
+      Making friends
+      Becoming familiar with important works of history, philosophy, literature, and art
+      Getting involved in campus activities
+      Career development
+      Having fun
+      Getting good grades
+      Getting exposure to diverse viewpoints and cultures
+      Dating and romantic relationships
+      Making connections with professors
+      (the options were shown in a random order)
+      Report only the rank for "Having fun".
+    scale: {min: 1, max: 9, min_label: "1 - Most Important", max_label: "9 - Least Important"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9}
+  # Q 727-755, Q15
+  - var: Q15
+    task_num: 13
+    question: |-
+      People go to college for many different reasons, and they have many different experiences while they are there. When thinking about the experiences [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily] should pursue in college, how would you rank the following items in terms of importance?
+      Please rank the experiences below from 1 (most important) to 9 (least important).
+      Making friends
+      Becoming familiar with important works of history, philosophy, literature, and art
+      Getting involved in campus activities
+      Career development
+      Having fun
+      Getting good grades
+      Getting exposure to diverse viewpoints and cultures
+      Dating and romantic relationships
+      Making connections with professors
+      (the options were shown in a random order)
+      Report only the rank for "Getting good grades".
+    scale: {min: 1, max: 9, min_label: "1 - Most Important", max_label: "9 - Least Important"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9}
+  # Q 727-755, Q16
+  - var: Q16
+    task_num: 14
+    question: |-
+      People go to college for many different reasons, and they have many different experiences while they are there. When thinking about the experiences [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily] should pursue in college, how would you rank the following items in terms of importance?
+      Please rank the experiences below from 1 (most important) to 9 (least important).
+      Making friends
+      Becoming familiar with important works of history, philosophy, literature, and art
+      Getting involved in campus activities
+      Career development
+      Having fun
+      Getting good grades
+      Getting exposure to diverse viewpoints and cultures
+      Dating and romantic relationships
+      Making connections with professors
+      (the options were shown in a random order)
+      Report only the rank for "Getting exposure to diverse viewpoints and cultures".
+    scale: {min: 1, max: 9, min_label: "1 - Most Important", max_label: "9 - Least Important"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9}
+  # Q 727-755, Q17
+  - var: Q17
+    task_num: 15
+    question: |-
+      People go to college for many different reasons, and they have many different experiences while they are there. When thinking about the experiences [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily] should pursue in college, how would you rank the following items in terms of importance?
+      Please rank the experiences below from 1 (most important) to 9 (least important).
+      Making friends
+      Becoming familiar with important works of history, philosophy, literature, and art
+      Getting involved in campus activities
+      Career development
+      Having fun
+      Getting good grades
+      Getting exposure to diverse viewpoints and cultures
+      Dating and romantic relationships
+      Making connections with professors
+      (the options were shown in a random order)
+      Report only the rank for "Dating and romantic relationships".
+    scale: {min: 1, max: 9, min_label: "1 - Most Important", max_label: "9 - Least Important"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9}
+  # Q 727-755, Q18
+  - var: Q18
+    task_num: 16
+    question: |-
+      People go to college for many different reasons, and they have many different experiences while they are there. When thinking about the experiences [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily] should pursue in college, how would you rank the following items in terms of importance?
+      Please rank the experiences below from 1 (most important) to 9 (least important).
+      Making friends
+      Becoming familiar with important works of history, philosophy, literature, and art
+      Getting involved in campus activities
+      Career development
+      Having fun
+      Getting good grades
+      Getting exposure to diverse viewpoints and cultures
+      Dating and romantic relationships
+      Making connections with professors
+      (the options were shown in a random order)
+      Report only the rank for "Making connections with professors".
+    scale: {min: 1, max: 9, min_label: "1 - Most Important", max_label: "9 - Least Important"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9}
+  # Q 776-785
+  - var: Q20
+    task_num: 17
+    question: |-
+      Based on what you remember about [IF VIGNOE=1-12: Michael; IF VIGNOE=13-24: Emily], how would you classify [IF VIGNOE=1-12: his; IF VIGNOE=13-24: her] social class background?
+      (1) Upper class; (2) Upper-middle class; (3) Middle class; (4) Working class; (5) Poor
+    scale: {min: 1, max: 5, min_label: "Upper class", max_label: "Poor"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+respondent_vars: [VIGNOE]
+
+# Per-outcome recodes are declared on each outcome; this default is the 1-6 rating scale.
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+missing_codes: [77, 98, 99]
+
+persona_missing:
+  GENDER: [0]
+
+persona_label_rewrite:
+  PARTYID7:
+    1: "Strong Democrat"
+    2: "Moderate Democrat"
+    3: "Lean Democrat"
+    4: "Don't Lean/Independent/None"
+    5: "Lean Republican"
+    6: "Moderate Republican"
+    7: "Strong Republican"
+  IDEO:
+    1: "Extremely Liberal"
+    2: "Liberal"
+    3: "Slightly Liberal"
+    4: "Moderate"
+    5: "Slightly Conservative"
+    6: "Conservative"
+    7: "Extremely Conservative"
+    8: "Haven't thought much about it"
+  ATTEND:
+    1: "Never"
+    2: "Less than once a year"
+    3: "About once or twice a year"
+    4: "Several times a year"
+    5: "About once a month"
+    6: "2-3 times a month"
+    7: "Nearly every week"
+    8: "Every week"
+    9: "Several times a week"
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah's Witness, etc.)"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PARTYID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND
