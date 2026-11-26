@@ -1,0 +1,251 @@
+study_id: 8jv6a
+source: tess
+title: "Audience Costs and International Law (Wallace, TESS 006)"
+data_file: Data and Materials/unz/WallaceS9/TESS006_Wallace_05September2017.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 006 (Geoffrey Wallace; NORC AmeriSpeak project 8041.006), fielded in
+  one survey with TESS 002 (Powell); the .sav is dated 5 September 2017.
+  Deposit OSF 8jv6a: "Data and Materials/WallaceS9.zip", unpacked to
+  "Data and Materials/unz/WallaceS9/": the .sav (2,007 rows, CaseId unique;
+  also as .sas7bdat), the codebook, the field report, the IRB letter and
+  "S9.R1 description.pdf". The fielded questionnaire sits beside the zip:
+  "[8041.006_002] TESS Combined_v4clean.docx" (Q below; textutil to .txt).
+  Proposal/audience_costs_tess_ssp.pdf, used for intent only. Q's word/media
+  holds two PNGs and no word/charts: they are the NORC and AmeriSpeak logos
+  of the title page (byte-identical to those in qprms's questionnaire), so
+  no screen carries a picture and every stimulus is text.
+
+
+  DESIGN
+
+  Two preloaded factors, crossed (Q's preload table and SHOW IF logic):
+  P_OBLIGE, the commitment the president made (1 stay out, 2 verbal, 3 soft
+  law, 4 formal treaty), and P_FORCE, whether force was used in the end
+  (1 yes, 2 no). Eight arms, 227-289 each. condition_num = 2*(P_OBLIGE-1) +
+  (P_FORCE-1), SocSci210's numbering (their per-condition counts match ours
+  cell for cell, see ANSWER KEY). Factors: commitment (stay_out | verbal |
+  soft_law | treaty), force (sent | not_sent). Both outcomes follow the
+  vignette; one row per outcome.
+  RND_EXP (recorded) put the Powell block (the "Casey" vignette and its
+  questions, TESS 002) before or after this block for each respondent. Those
+  are different questions, so by ruling (26 Nov 2026) nothing of the other
+  block is narrated and the order changes no row's text; considered and
+  rejected. Q's RND_01-RND_03 act on the Powell items only.
+
+
+  CONDITION TEXT
+
+  The opening display (DISPLAY - WALLACE) and the vignette's two screens,
+  word-for-word. shared_context: the opening display, a paragraph break,
+  and the vignette's first sentence, identical in all eight arms. Each arm:
+  the president's statement (and, for soft law and treaty, the sentence
+  after Q's [SPACE] about the guidelines or treaty), then the second screen
+  (DISPLAY_..2) for that arm's P_FORCE. The pipeline joins shared_context to
+  the arm with a space; inside the arm a paragraph break separates the two
+  screens. Q's [SPACE] lines are layout. Nothing narrated, no added words.
+  The vignette's own wording on the second screen differs by commitment
+  (stay out and verbal: "In the end, the president sent ..."; soft law:
+  "decided to follow these guidelines, and sent ..."; treaty: "decided to
+  keep this treaty promise, and sent ..."), as Q prints it.
+
+
+  OUTCOMES (2 tasks)
+
+  0  Q10 approval of how the president handled the situation, 1 Strongly
+     approve .. 4 Neither approve nor disapprove .. 7 Strongly disapprove.
+  1  Q11 how likely other countries would believe the president's threats
+     and promises in future, 1 Very likely .. 4 Neither likely nor unlikely
+     .. 7 Very unlikely.
+  Missing: 98 SKIPPED ON THE WEB (9 and 18); 77 and 99 declared as Q's
+  other non-answer codes (none occur).
+  NOT BUILT: Q12 (political interest) and Q13_A-K (civic activities in the
+  past 12 months), which Q labels "Programmed as Q6 / Q12 in Public Affairs
+  Profile survey": panel profile measures of stable traits and past
+  behaviour, not responses to the vignette. The Powell items (Q1-Q5, LGBT,
+  D6, D7) belong to TESS 002 and are not in this .sav. Q23 (2016 vote) was
+  asked at the start of the survey and is profile.
+
+
+  PERSONA
+
+  NORC AmeriSpeak, as fct42 and 3pcdm: AGE, GENDER, EDUC, RACETHNICITY,
+  INCOME, MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO,
+  INTERNET, PHONESERVICE, PartyID7, IDEO, RELIG, ATTEND. PartyID7, IDEO,
+  RELIG and ATTEND were asked of everyone in this survey AFTER the
+  experiment (PID1-PIDi, D3-D5, RELIG, ATTEND at the end of Q); they are
+  stable identities taken as persona, as the sibling AmeriSpeak recipes do.
+  Declared missing, each occurs: PartyID7 -1 Unknown (17), IDEO -1 Unknown
+  (39), RELIG 98 SKIPPED ON WEB (16), ATTEND 98 SKIPPED ON THE WEB (11).
+  GENDER 0 "Unknown" declared (no occurrences), as the siblings. RELIG code
+  1's label is severed at "Church" in the .sav; restored from Q's RELIG
+  list. Code 14 "Something else - Please Specify:" rewritten "Something
+  else", as fct42.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Assignment: P_FORCE (0.95; runner-up P_OBLIGE 0.02). OVERRULED in part:
+  the design crosses P_OBLIGE with P_FORCE (Q's preload table and its SHOW
+  IF P_OBLIGE / SHOW IF P_FORCE screens), so both are used. A one-column
+  answer could not express a crossed design; its pick was half of it.
+  Persona accepted: AGE, GENDER, INCOME, EDUC (0.99, over EDUC4),
+  RACETHNICITY, EMPLOY, MARITAL, RELIG, HHSIZE (all 1.00). Region (REVIEW,
+  REGION4 0.40 vs REGION9 0.48): REGION4, as every AmeriSpeak recipe and its
+  crosswalk. Party, ideology and attendance were not among its fields;
+  mapped by hand (PartyID7, IDEO, ATTEND).
+  Labels: agreed on every 77/98/99 code, PartyID7/IDEO -1 "Unknown"
+  (0.94/0.97), RELIG 14 as answer_with_boilerplate (0.88, rewritten).
+  OVERRULED: ATTEND 98 "SKIPPED ON THE WEB" called an answer (REVIEW, 0.55;
+  regex disagrees): it is a web skip, declared missing. GENDER 0 "Unknown"
+  non-answer (REVIEW 0.82): agreed. Q23 "SKIPPED ON THE WEB" (REVIEW 0.83):
+  moot, Q23 not used. Not asked (capped at 40 of 61): MARITAL .. HH18OV,
+  checked by hand. Questionnaire scan: all 45 directives parse.
+
+
+  UK CHECK
+
+  US foreign policy (the U.S. president, U.S. military forces). A Base-set
+  (stage 1) study: UK fit is not a condition of building it.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all 8 arms word-for-word ("would
+  help"); condition = 2*(P_OBLIGE-1)+(P_FORCE-1) and responses match for all 3,987
+  rows.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim and crosscheck, 26 Nov 2026): 8 conditions, 2 tasks
+  (Q10, Q11). Crosscheck PASS: n_rows 3,987, rows per condition, rows per
+  task and the response distribution all equal ours exactly, and their
+  per-condition-per-task counts equal ours cell for cell. Their
+  condition text is NOT the fielded one: every commitment arm reads "the
+  U.S. military would consider helping to push out the invaders", where Q
+  says "would help to push out the invaders" (the proposal's wording), and
+  each screen is wrapped in 'You read "..."'.
+
+condition:
+  source_vars: [P_OBLIGE, P_FORCE]
+  factors: [commitment, force]
+  considered_and_rejected:
+    RND_EXP: "Recorded order of this block and the TESS 002 (Powell) block; different questions, so the other block is never narrated and the order changes no row's text (see notes)"
+  shared_context: |-
+    The following questions are about U.S. relations with other countries around the world. You will read about a situation our country has faced many times in the past and will probably face again. Different leaders have handled the situation in different ways. We will describe one approach U.S. leaders have taken, and ask whether you approve or disapprove.
+
+    A foreign country sent its military to take over a neighboring country.
+  arms:
+    - raw_values: {P_OBLIGE: 1, P_FORCE: 1}
+      condition_num: 0
+      factors: {commitment: stay_out, force: sent}
+      text: |-
+        The U.S. president said the United States would stay out of the conflict.
+
+        The attacking country continued to invade. In the end, the president sent U.S. military forces to help to push out the invaders.
+    - raw_values: {P_OBLIGE: 1, P_FORCE: 2}
+      condition_num: 1
+      factors: {commitment: stay_out, force: not_sent}
+      text: |-
+        The U.S. president said the United States would stay out of the conflict.
+
+        The attacking country continued to invade. In the end, the president did not send U.S. military forces to help to push out the invaders.
+    - raw_values: {P_OBLIGE: 2, P_FORCE: 1}
+      condition_num: 2
+      factors: {commitment: verbal, force: sent}
+      text: |-
+        The U.S. president said that if the attack continued, the U.S. military would help to push out the invaders.
+
+        The attacking country continued to invade. In the end, the president sent U.S. military forces to help to push out the invaders.
+    - raw_values: {P_OBLIGE: 2, P_FORCE: 2}
+      condition_num: 3
+      factors: {commitment: verbal, force: not_sent}
+      text: |-
+        The U.S. president said that if the attack continued, the U.S. military would help to push out the invaders.
+
+        The attacking country continued to invade. In the end, the president did not send U.S. military forces to help to push out the invaders.
+    - raw_values: {P_OBLIGE: 3, P_FORCE: 1}
+      condition_num: 4
+      factors: {commitment: soft_law, force: sent}
+      text: |-
+        The U.S. president said that if the attack continued, the U.S. military would help to push out the invaders.
+        The United States also previously took part in an international meeting that created guidelines recommending that the U.S. military would take actions against the invaders.
+
+        The attacking country continued to invade. In the end, the president decided to follow these guidelines, and sent U.S. military forces to help to push out the invaders.
+    - raw_values: {P_OBLIGE: 3, P_FORCE: 2}
+      condition_num: 5
+      factors: {commitment: soft_law, force: not_sent}
+      text: |-
+        The U.S. president said that if the attack continued, the U.S. military would help to push out the invaders.
+        The United States also previously took part in an international meeting that created guidelines recommending that the U.S. military would take actions against the invaders.
+
+        The attacking country continued to invade. In the end, the president decided not to follow these guidelines, and did not send U.S. military forces to help to push out the invaders.
+    - raw_values: {P_OBLIGE: 4, P_FORCE: 1}
+      condition_num: 6
+      factors: {commitment: treaty, force: sent}
+      text: |-
+        The U.S. president said that if the attack continued, the U.S. military would help to push out the invaders.
+        The United States also previously signed an international treaty where it made a formal promise that the U.S. military would take actions against the invaders.
+
+        The attacking country continued to invade. In the end, the president decided to keep this treaty promise, and sent U.S. military forces to help to push out the invaders.
+    - raw_values: {P_OBLIGE: 4, P_FORCE: 2}
+      condition_num: 7
+      factors: {commitment: treaty, force: not_sent}
+      text: |-
+        The U.S. president said that if the attack continued, the U.S. military would help to push out the invaders.
+        The United States also previously signed an international treaty where it made a formal promise that the U.S. military would take actions against the invaders.
+
+        The attacking country continued to invade. In the end, the president decided not to keep this treaty promise, and did not send U.S. military forces to help to push out the invaders.
+
+outcomes:
+  - var: Q10
+    task_num: 0
+    question: "Do you approve, disapprove, or neither approve nor disapprove of the way the U.S. president handled the situation?"
+    scale: {min: 1, max: 7, min_label: "Strongly approve", mid_label: "Neither approve nor disapprove", max_label: "Strongly disapprove"}
+  - var: Q11
+    task_num: 1
+    question: "How likely do you think other countries would believe threats and promises made by the U.S. president in the future?"
+    scale: {min: 1, max: 7, min_label: "Very likely", mid_label: "Neither likely nor unlikely", max_label: "Very unlikely"}
+
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+missing_codes: [77, 98, 99]
+
+persona_missing:
+  GENDER: [0]
+  PartyID7: [-1]
+  IDEO: [-1]
+  RELIG: [98]
+  ATTEND: [98]
+
+persona_label_rewrite:
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah's Witness, etc.)"
+    14: "Something else"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PartyID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND

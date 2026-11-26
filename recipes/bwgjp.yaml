@@ -1,0 +1,417 @@
+study_id: bwgjp
+source: tess
+title: "Correcting Inflated Fears of Terrorism, With and Without Elite Endorsement (Silverman, TESS 031)"
+data_file: "Data/Silverman1035/Silverman1035/PN8041.031_T031_Silverman_Main.sav"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 031 (Silverman), NORC AmeriSpeak project 8041.031, fielded early 2019
+  (questionnaire v2, dated 6 December 2018). The .sav has 1,340 rows, CaseId
+  unique, all assigned. Deposit OSF bwgjp, Data/Silverman1035.zip, unpacked
+  to Data/Silverman1035/ (the __MACOSX resource-fork copies removed): the
+  .sav, .sas7bdat and .sas, codebook, field report, the programmed
+  questionnaire "[8041.031] TESS_031_Silverman_v2clean.docx"; "TESS-1035.R1
+  description" and Proposal/Silverman1035.pdf are the proposal.
+
+  Line citations are 1-based line numbers in
+    Q = "Data/Silverman1035/Silverman1035/[8041.031] TESS_031_Silverman_v2clean.txt"
+        (textutil from the .docx).
+  PICTURES: word/media/ holds image1.png (the NORC at the University of
+  Chicago logo) and image2.png (the AmeriSpeak logo), the letterhead; no
+  word/charts/. The risk "figure" on the correction screen (Q 423-461) is a
+  Word table of text (11 w:tbl in the document), not a picture, so it is
+  transcribed. Green text (researcher notes, Q) occurs only in the draft
+  header and the heading "Posttreatment Questions"; none in any stimulus.
+
+
+  DESIGN
+
+  P_TESS031 (Q 162-168): 1 control (262), 2 correction, no endorsement (263),
+  3 correction endorsed by a Democratic congressman (278), 4 by a Republican
+  congressman (277), 5 by a four-star Army general (260). raw n ->
+  condition_num n - 1. Factors: correction (absent | present), endorser
+  (none | democratic | republican | military).
+
+
+  CONDITION TEXT
+
+  Every arm, the control included, first read the article "New Poll Finds
+  Rising Fears of Terrorism Nationwide" (TREAT1-TREAT5, Q 399-401 and its
+  copies; identical in every arm, checked). Arms 2-5 then read a second
+  screen, "Taking a Closer Look at the Terror Threat" (TREAT2A-5A): the
+  question and invitation to study the figure, the table word-for-word as
+  rows of " | "-separated cells (Threat | Period | Annual Deaths | Annual
+  Risk, eight rows), "Source: Mueller and Stewart 2015", the paragraph on
+  what the numbers mean, and in arms 3-5 the endorsement paragraph
+  ("Democratic Congressman John Baker", "Republican Congressman John Baker",
+  "four-star Army General John Baker"). The two screens are joined by a
+  blank line, nothing added: the second screen opens with its own headline.
+  Underline tags (<u>) and [SPACE] removed; spaces normalised. Not
+  rendered: INTRO_TREAT ("The next screens contain some important
+  information ... There will be a slight delay ...", Q 390), survey
+  mechanics. No shared_context: the first screen is shared, but the control
+  arm has no remainder to hang after it.
+  Asked BEFORE the article and not built or narrated: Q1 (seriousness of
+  four national-security threats, the same four items Q6 repeats after the
+  article) and Q2 (child-rearing pairs). Q6's rows therefore do not say the
+  respondent had rated the same four threats a few screens earlier; true of
+  every arm alike, so it shifts no contrast, but the rows do not record it.
+
+
+  OUTCOMES (12 tasks)
+
+  0   Q4 worry about becoming a victim of terrorism (1 Very worried .. 4 Not
+      worried at all).
+  1   Q5 likelihood of another mass-casualty attack in the near future (1
+      Very likely .. 4 Not likely at all).
+  2-5 Q6A-D seriousness of China, North Korea, terrorism, climate change as
+      threats to the country's national security (1 Very serious .. 4 Not a
+      threat at all). Q's "<u>country’s national security</u>" rendered
+      without tags.
+  6-9 Q7A-D the same for car accidents, plane crashes, terrorist attacks,
+      cancer as threats to your own personal safety.
+  10-11 Q8A-B importance of preventing terrorism on U.S. soil and of dealing
+      with great power rivals like China (1 Very important .. 4 Not
+      important at all).
+  Grids: one stem, several fields; ADDED "Report only your answer for this
+  item." Missing: 77 Don't know (Q4, Q5) and 98 SKIPPED ON WEB.
+  NOT BUILT: Q3 "About how many Americans are killed each year by terrorism
+  on U.S. soil?" (87 / 8,700 / 87,000), the recall check: its answer is
+  printed on the correction screen ("around 90 ... 1 in 3.5 million", the
+  table's 87). It is not built for the control arm either, so the item does
+  not appear for one arm only. 1,333 answers.
+
+
+  PERSONA
+
+  NORC AmeriSpeak in the 2019 quoted-label format, as 5b6tf: AGE, GENDER,
+  EDUC, RACETHNICITY, INCOME, MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE,
+  HOUSING, METRO, INTERNET, PHONESERVICE, PARTYID7, IDEO, RELIG, ATTEND.
+  persona_label_rewrite removes the literal quotation marks the .sav copies
+  from the preload table (Q 169-216) on PARTYID7, IDEO, ATTEND and RELIG
+  (codes 2-13 carry a straight opening and a curly closing mark), and
+  restores RELIG code 1, severed by SPSS at "Reformed, Church", from Q 192
+  (same words). RELIG 14 is "Something else" in the .sav (Q prints it inside
+  quotes); kept as those words. No missing code occurs in any persona variable (GENDER 0
+  "Unknown" does not occur), so none is declared.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  First run found no data (the deposit was still zipped); re-run after
+  unpacking. Accepted: P_TESS031 as the assignment (0.96); persona AGE,
+  GENDER, INCOME, RACETHNICITY, EMPLOY, MARITAL, RELIG, HHSIZE (1.00), EDUC
+  (0.97); "SKIPPED ON WEB" and "Don't know" on Q1-Q7B non_answer (0.96-1.00),
+  in missing_codes.
+  OVERRULED or REVIEW:
+  - region: Jev REGION9 (0.47, REVIEW). REGION4 used, as every AmeriSpeak
+    sibling; the crosswalk maps the 4-region scheme.
+  - IDEO 8 "Haven’t thought much about it": Jev non_answer (0.68, REVIEW),
+    disagreeing with the regex. Overruled: a real answer (no ideological
+    self-placement is a position, offered as an option on the preload, Q
+    188), kept as 5b6tf keeps it. 84 respondents.
+  - CAPPED: 32 columns not asked in the labels pass (Q7C-Q8B and the profile
+    variables); read by hand: Q7C-Q8B carry only 98, the profile variables
+    no missing code that occurs.
+  - Directives: Jev saw one (survey administration, ignorable); the [SHOW IF
+    P_TESS031=n] gates were read by hand and are the arms above.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set (SocSci210) study. US terrorism
+  statistics and US politicians.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all 5 arms word-for-word including the
+  risk table rows; counts equal SocSci210's per condition; Q1 (the pre-treatment
+  version of Q6) left out of the condition, as bvkfc and 345ms do.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): 17,250 rows, the same 5 conditions, 6
+  tasks. Their task 0 is Q3, the recall check (1,333 rows, coded as the
+  printed numbers 87 / 8,700 / 87,000), which we do not build. Their tasks
+  1 (Q4, 1,321) and 2 (Q5, 1,295) equal ours exactly; their task 3 pools
+  Q6A-D (5,325), task 4 Q7A-D (5,310) and task 5 Q8A-B (2,666), each equal to
+  the sum of our items, with identical response distributions and identical
+  rows per condition (e.g. Q6: 1,044 / 1,037 / 1,107 / 1,106 / 1,031). Their
+  stimuli are summaries ("Same poll text... then a table of risk
+  statistics"), not the screens. FAILS only on Q3 and the pooling; built
+  without --crosscheck.
+
+condition:
+  source_var: P_TESS031
+  factors: [correction, endorser]
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {correction: absent, endorser: none}
+      text: |-
+        New Poll Finds Rising Fears of Terrorism Nationwide
+
+        The number of people who say that acts of terrorism against Americans are imminent is up 3% from last year, according to a new poll released this week. In the wake of attacks in San Bernardino, Orlando, Paris, and London, the Pew Research Center found that 63% of Americans think major terrorist attacks are likely to occur soon on American soil. Government officials have echoed these concerns. “We are issuing a new advisory that the terror threat is now elevated across the country,” said Undersecretary for Homeland Security Stephen Krause. “We have to remain vigilant and we have to stay alert. Terrorists can strike anytime, anywhere.”
+    - raw: 2
+      condition_num: 1
+      factors: {correction: present, endorser: none}
+      text: |-
+        New Poll Finds Rising Fears of Terrorism Nationwide
+
+        The number of people who say that acts of terrorism against Americans are imminent is up 3% from last year, according to a new poll released this week. In the wake of attacks in San Bernardino, Orlando, Paris, and London, the Pew Research Center found that 63% of Americans think major terrorist attacks are likely to occur soon on American soil. Government officials have echoed these concerns. “We are issuing a new advisory that the terror threat is now elevated across the country,” said Undersecretary for Homeland Security Stephen Krause. “We have to remain vigilant and we have to stay alert. Terrorists can strike anytime, anywhere.”
+
+        Taking a Closer Look at the Terror Threat
+
+        Does terrorism really pose a critical threat to us? Below is a figure showing the average American’s risk of death from different sources. Please take a minute to study it closely.
+
+        Threat | Period | Annual Deaths | Annual Risk
+        Cancer | 2009 | 560,000 | 1 in 540
+        Traffic Accidents | 2008 | 34,017 | 1 in 8,000
+        Homicide | 2006 | 14,180 | 1 in 22,000
+        Natural Disasters | 1999-2008 | 629 | 1 in 480,000
+        Home Appliances | Yearly Average | 200 | 1 in 1,500,000
+        Commercial Aviation | 1989-2007 | 103 | 1 in 2,900,000
+        Terrorism | 1970-2007 | 87 | 1 in 3,500,000
+        Lightning | 2008 | 42 | 1 in 7,000,000
+
+        Source: Mueller and Stewart 2015
+
+        As can be seen, around 90 Americans are killed each year by terrorism on U.S. soil. This means the risk of being a victim of terrorism in a given year is about 1 in 3.5 million. In comparison, the risk of being killed by cancer is 1 in 540, the risk of being killed in a car accident is 1 in 8,000, and the chance of being killed by your own home appliances is 1 in 1.5 million. These numbers provide some essential context when thinking about the different threats to our public safety.
+    - raw: 3
+      condition_num: 2
+      factors: {correction: present, endorser: democratic}
+      text: |-
+        New Poll Finds Rising Fears of Terrorism Nationwide
+
+        The number of people who say that acts of terrorism against Americans are imminent is up 3% from last year, according to a new poll released this week. In the wake of attacks in San Bernardino, Orlando, Paris, and London, the Pew Research Center found that 63% of Americans think major terrorist attacks are likely to occur soon on American soil. Government officials have echoed these concerns. “We are issuing a new advisory that the terror threat is now elevated across the country,” said Undersecretary for Homeland Security Stephen Krause. “We have to remain vigilant and we have to stay alert. Terrorists can strike anytime, anywhere.”
+
+        Taking a Closer Look at the Terror Threat
+
+        Does terrorism really pose a critical threat to us? Below is a figure showing the average American’s risk of death from different sources. Please take a minute to study it closely.
+
+        Threat | Period | Annual Deaths | Annual Risk
+        Cancer | 2009 | 560,000 | 1 in 540
+        Traffic Accidents | 2008 | 34,017 | 1 in 8,000
+        Homicide | 2006 | 14,180 | 1 in 22,000
+        Natural Disasters | 1999-2008 | 629 | 1 in 480,000
+        Home Appliances | Yearly Average | 200 | 1 in 1,500,000
+        Commercial Aviation | 1989-2007 | 103 | 1 in 2,900,000
+        Terrorism | 1970-2007 | 87 | 1 in 3,500,000
+        Lightning | 2008 | 42 | 1 in 7,000,000
+
+        Source: Mueller and Stewart 2015
+
+        As can be seen, around 90 Americans are killed each year by terrorism on U.S. soil. This means the risk of being a victim of terrorism in a given year is about 1 in 3.5 million. In comparison, the risk of being killed by cancer is 1 in 540, the risk of being killed in a car accident is 1 in 8,000, and the chance of being killed by your own home appliances is 1 in 1.5 million. These numbers provide some essential context when thinking about the different threats to our public safety.
+
+        Indeed, these facts have been noted by officials. For example, Democratic Congressman John Baker stated recently: “The truth is that you are far more likely to be killed by routine, mundane dangers than you are by a terrorist attack. We as Americans need to take a closer look at the risks and choices we face.”
+    - raw: 4
+      condition_num: 3
+      factors: {correction: present, endorser: republican}
+      text: |-
+        New Poll Finds Rising Fears of Terrorism Nationwide
+
+        The number of people who say that acts of terrorism against Americans are imminent is up 3% from last year, according to a new poll released this week. In the wake of attacks in San Bernardino, Orlando, Paris, and London, the Pew Research Center found that 63% of Americans think major terrorist attacks are likely to occur soon on American soil. Government officials have echoed these concerns. “We are issuing a new advisory that the terror threat is now elevated across the country,” said Undersecretary for Homeland Security Stephen Krause. “We have to remain vigilant and we have to stay alert. Terrorists can strike anytime, anywhere.”
+
+        Taking a Closer Look at the Terror Threat
+
+        Does terrorism really pose a critical threat to us? Below is a figure showing the average American’s risk of death from different sources. Please take a minute to study it closely.
+
+        Threat | Period | Annual Deaths | Annual Risk
+        Cancer | 2009 | 560,000 | 1 in 540
+        Traffic Accidents | 2008 | 34,017 | 1 in 8,000
+        Homicide | 2006 | 14,180 | 1 in 22,000
+        Natural Disasters | 1999-2008 | 629 | 1 in 480,000
+        Home Appliances | Yearly Average | 200 | 1 in 1,500,000
+        Commercial Aviation | 1989-2007 | 103 | 1 in 2,900,000
+        Terrorism | 1970-2007 | 87 | 1 in 3,500,000
+        Lightning | 2008 | 42 | 1 in 7,000,000
+
+        Source: Mueller and Stewart 2015
+
+        As can be seen, around 90 Americans are killed each year by terrorism on U.S. soil. This means the risk of being a victim of terrorism in a given year is about 1 in 3.5 million. In comparison, the risk of being killed by cancer is 1 in 540, the risk of being killed in a car accident is 1 in 8,000, and the chance of being killed by your own home appliances is 1 in 1.5 million. These numbers provide some essential context when thinking about the different threats to our public safety.
+
+        Indeed, these facts have been noted by officials. For example, Republican Congressman John Baker stated recently: “The truth is that you are far more likely to be killed by routine, mundane dangers than you are by a terrorist attack. We as Americans need to take a closer look at the risks and choices we face.”
+    - raw: 5
+      condition_num: 4
+      factors: {correction: present, endorser: military}
+      text: |-
+        New Poll Finds Rising Fears of Terrorism Nationwide
+
+        The number of people who say that acts of terrorism against Americans are imminent is up 3% from last year, according to a new poll released this week. In the wake of attacks in San Bernardino, Orlando, Paris, and London, the Pew Research Center found that 63% of Americans think major terrorist attacks are likely to occur soon on American soil. Government officials have echoed these concerns. “We are issuing a new advisory that the terror threat is now elevated across the country,” said Undersecretary for Homeland Security Stephen Krause. “We have to remain vigilant and we have to stay alert. Terrorists can strike anytime, anywhere.”
+
+        Taking a Closer Look at the Terror Threat
+
+        Does terrorism really pose a critical threat to us? Below is a figure showing the average American’s risk of death from different sources. Please take a minute to study it closely.
+
+        Threat | Period | Annual Deaths | Annual Risk
+        Cancer | 2009 | 560,000 | 1 in 540
+        Traffic Accidents | 2008 | 34,017 | 1 in 8,000
+        Homicide | 2006 | 14,180 | 1 in 22,000
+        Natural Disasters | 1999-2008 | 629 | 1 in 480,000
+        Home Appliances | Yearly Average | 200 | 1 in 1,500,000
+        Commercial Aviation | 1989-2007 | 103 | 1 in 2,900,000
+        Terrorism | 1970-2007 | 87 | 1 in 3,500,000
+        Lightning | 2008 | 42 | 1 in 7,000,000
+
+        Source: Mueller and Stewart 2015
+
+        As can be seen, around 90 Americans are killed each year by terrorism on U.S. soil. This means the risk of being a victim of terrorism in a given year is about 1 in 3.5 million. In comparison, the risk of being killed by cancer is 1 in 540, the risk of being killed in a car accident is 1 in 8,000, and the chance of being killed by your own home appliances is 1 in 1.5 million. These numbers provide some essential context when thinking about the different threats to our public safety.
+
+        Indeed, these facts have been noted by officials. For example, four-star Army General John Baker stated recently: “The truth is that you are far more likely to be killed by routine, mundane dangers than you are by a terrorist attack. We as Americans need to take a closer look at the risks and choices we face.”
+
+outcomes:
+  - var: Q4
+    task_num: 0
+    question: |-
+      How worried are you that you will become a victim of terrorism?
+    scale: {min: 1, max: 4, min_label: "Very worried", max_label: "Not worried at all"}
+  - var: Q5
+    task_num: 1
+    question: |-
+      How likely do you think it is that another terrorist attack causing large numbers of American lives to be lost will happen in the near future?
+    scale: {min: 1, max: 4, min_label: "Very likely", max_label: "Not likely at all"}
+  - var: Q6A
+    task_num: 2
+    question: |-
+      Here is a list of potential threats to our country’s national security over the next 10 years. In your view, how serious is each of these potential threats?
+      China
+      Report only your answer for this item.
+    scale: {min: 1, max: 4, min_label: "Very serious", max_label: "Not a threat at all"}
+  - var: Q6B
+    task_num: 3
+    question: |-
+      Here is a list of potential threats to our country’s national security over the next 10 years. In your view, how serious is each of these potential threats?
+      North Korea
+      Report only your answer for this item.
+    scale: {min: 1, max: 4, min_label: "Very serious", max_label: "Not a threat at all"}
+  - var: Q6C
+    task_num: 4
+    question: |-
+      Here is a list of potential threats to our country’s national security over the next 10 years. In your view, how serious is each of these potential threats?
+      Terrorism
+      Report only your answer for this item.
+    scale: {min: 1, max: 4, min_label: "Very serious", max_label: "Not a threat at all"}
+  - var: Q6D
+    task_num: 5
+    question: |-
+      Here is a list of potential threats to our country’s national security over the next 10 years. In your view, how serious is each of these potential threats?
+      Climate change
+      Report only your answer for this item.
+    scale: {min: 1, max: 4, min_label: "Very serious", max_label: "Not a threat at all"}
+  - var: Q7A
+    task_num: 6
+    question: |-
+      Here is a list of potential threats to your own personal safety over the next 10 years. In your view, how serious is each of these potential threats?
+      Car accidents
+      Report only your answer for this item.
+    scale: {min: 1, max: 4, min_label: "Very serious", max_label: "Not a threat at all"}
+  - var: Q7B
+    task_num: 7
+    question: |-
+      Here is a list of potential threats to your own personal safety over the next 10 years. In your view, how serious is each of these potential threats?
+      Plane crashes
+      Report only your answer for this item.
+    scale: {min: 1, max: 4, min_label: "Very serious", max_label: "Not a threat at all"}
+  - var: Q7C
+    task_num: 8
+    question: |-
+      Here is a list of potential threats to your own personal safety over the next 10 years. In your view, how serious is each of these potential threats?
+      Terrorist attacks
+      Report only your answer for this item.
+    scale: {min: 1, max: 4, min_label: "Very serious", max_label: "Not a threat at all"}
+  - var: Q7D
+    task_num: 9
+    question: |-
+      Here is a list of potential threats to your own personal safety over the next 10 years. In your view, how serious is each of these potential threats?
+      Cancer
+      Report only your answer for this item.
+    scale: {min: 1, max: 4, min_label: "Very serious", max_label: "Not a threat at all"}
+  - var: Q8A
+    task_num: 10
+    question: |-
+      Here is a pair of potential goals that the U.S. can pursue in its foreign policy. In your view, how important is each of these potential goals?
+      Preventing future acts of terrorism on U.S. soil
+      Report only your answer for this item.
+    scale: {min: 1, max: 4, min_label: "Very important", max_label: "Not important at all"}
+  - var: Q8B
+    task_num: 11
+    question: |-
+      Here is a pair of potential goals that the U.S. can pursue in its foreign policy. In your view, how important is each of these potential goals?
+      Dealing with great power rivals like China
+      Report only your answer for this item.
+    scale: {min: 1, max: 4, min_label: "Very important", max_label: "Not important at all"}
+
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+missing_codes: [77, 98]
+
+persona_label_rewrite:
+  PARTYID7:
+    1: "Strong Democrat"
+    2: "Moderate Democrat"
+    3: "Lean Democrat"
+    4: "Don't Lean/Independent/None"
+    5: "Lean Republican"
+    6: "Moderate Republican"
+    7: "Strong Republican"
+  IDEO:
+    1: "Extremely Liberal"
+    2: "Liberal"
+    3: "Slightly Liberal"
+    4: "Moderate"
+    5: "Slightly Conservative"
+    6: "Conservative"
+    7: "Extremely Conservative"
+    8: "Haven't thought much about it"
+  ATTEND:
+    1: "Never"
+    2: "Less than once a year"
+    3: "About once or twice a year"
+    4: "Several times a year"
+    5: "About once a month"
+    6: "2-3 times a month"
+    7: "Nearly every week"
+    8: "Every week"
+    9: "Several times a week"
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+    2: "Roman Catholic (Catholic)"
+    3: "Mormon (Church of Jesus Christ of Latter-day Saints/LDS)"
+    4: "Orthodox (Greek, Russian, or some other orthodox church)"
+    5: "Jewish (Judaism)"
+    6: "Muslim (Islam)"
+    7: "Buddhist"
+    8: "Hindu"
+    9: "Atheist (do not believe in God)"
+    10: "Agnostic (not sure if there is a God)"
+    11: "Nothing in particular"
+    12: "Just Christian"
+    13: "Unitarian (Universalist)"
+    14: "Something else"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PARTYID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND

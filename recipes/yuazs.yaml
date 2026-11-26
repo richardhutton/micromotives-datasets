@@ -1,0 +1,1547 @@
+study_id: yuazs
+source: tess
+title: "Priming, Projection, or Both? (Middleton and Hart, TESS2 088)"
+data_file: Data/unz/TESS2_088_Middleton_Client.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+comparable_to_socsci210: true
+participant_id_var: CaseID
+
+notes: |-
+  TESS2 088 (Joel Middleton and Austin Hart; Knowledge Networks
+  KnowledgePanel), fielded 27 September to 11 October 2011 (tm_start, GMT;
+  Q's header says September 2011). The .sav has 2,085 rows, CaseID unique;
+  all are built, and 2,069 answered at least one outcome.
+  Deposit OSF yuazs: Proposal/Middleton115.pdf (the proposal) and
+  Data/Middleton115.zip, unpacked to Data/unz/ (the .sav, the fielded
+  questionnaire "TESS2 088 Middleton_FINAL.doc", the response-rate report and
+  the panel methodology).
+
+  Line citations are 1-based line numbers in
+    Q = Data/unz/TESS2 088 Middleton_FINAL.txt (textutil from the .doc).
+
+  PICTURES. The .doc is the old binary format, so it cannot be opened as a
+  zip; its bytes were searched for embedded images instead. It holds exactly
+  one (PNG, 386x99): the Knowledge Networks logo in the page header, which
+  respondents never saw. Q's own study details say "Multi-Media N". No chart,
+  no picture in any article.
+
+
+  DESIGN
+
+  Q 65, 74-89: a 2x3. XTESS088 (1-3) assigns one of three newspaper stories:
+    1 education  (699): "International test score data show U.S. firmly
+                  mid-pack" (Q 124-139)
+    2 energy     (700): "E.P.A. Says It Will Press on With Greenhouse Gas
+                  Regulation" (Q 145-161)
+    3 control    (686): "Male pattern baldness: What causes it?" (Q 166-176)
+  Then everyone answered block A (two open-ended items about the story),
+  then blocks B (Obama approval on five issues) and C (overall Obama
+  approval) in a random order recorded in DOV_Order_First/DOV_Order_Second
+  (B first 1,066, C first 1,019), then block D. Two factors: `article`
+  (XTESS088) and `block_order` (DOV_Order_First: 1 b_first, 2 c_first), six
+  arms keyed on both (source_vars).
+  BLOCK ORDER IS RENDERED. Q 65 (the design statement) calls the random
+  ordering of question blocks the study's "second treatment" of a 2x3
+  media-priming design, so it is a manipulation, not the incidental order of
+  52ymc or fct42 (coordinator's ruling, 26 Nov 2026, after the checker
+  failed a first build that left it out). Only the LATER block's rows narrate
+  the earlier block. Mechanics: each arm's `text` is its LATER block's
+  condition (so QC rule 5 sees block_order expressed), and every other task
+  declares items[task].condition_text = story + block A only. In b_first arms,
+  QC's row adds "You were then asked:" and B's stem and five issues in Q's
+  order, followed by the ADDED clause "(the issues were shown in a random
+  order)" (Q 205 [RANDOMIZE], row order not recorded); in c_first arms, each
+  QB_k row adds "You were then asked:" and C's question word-for-word (Q
+  229). Asked, never answered. The earlier block's rows and block D's rows
+  (QD_1-QD_3, after both blocks) carry the story and block A only.
+
+
+  CONDITION TEXT
+
+  Every arm opens with Q's introductory screen (Q 116) and the first
+  sentences of the story screen, word-for-word, repeated per arm rather than
+  held in shared_context, which the melt joins with a space and would run the
+  headline into the sentence before it. DROPPED from the story screen (survey
+  mechanics): "Once you have finished reading, click “Next.”" and "The “Next”
+  button will appear in 45 seconds, after you’ve had a chance to review this
+  information." Each arm: its story word-for-word, Word's HYPERLINK field
+  codes removed (the link text kept), line breaks inside Q's paragraphs
+  (U+2028) rendered as paragraph breaks. Then block A's two prompts (Q 179,
+  184), word-for-word, each introduced by "You were then asked:" (ADDED words,
+  ours, narrating what the respondent was asked; CONVENTIONS "Narrating what
+  the respondent did"). Block A is identical in every arm and is repeated in
+  each. Its answers are free text and
+  are not outcomes (A_1 is a recall item).
+
+
+  OUTCOMES (9 tasks)
+
+  0-4: block B, QB_1..QB_5, one row per issue (Education, Energy, Healthcare,
+       Situation in Afghanistan, Jobs), the grid's stem, the issue, and the
+       ADDED sentence "Report only your answer for this issue." (CONVENTIONS,
+       "One stem, several labelled answer fields"). 1 Strongly approve .. 5
+       Strongly disapprove. Row order randomised ([RANDOMIZE], Q 205), not
+       recorded and not needed: each row names one issue.
+  5:   block C, QC, overall approval, same scale.
+  6:   block D, QD_1, most important issue, nominal. Q numbers the options
+       1-5, 7-15 (no 6); the .sav codes them 1-14 in the same order with the
+       same labels, so the options are listed (1)-(14) in Q's order and the
+       code is the data's. "Answer with the number of the option." is ours.
+       "Other (please specify)" is a real answer and kept.
+  7-8: QD_2, QD_3, how often the respondent watches network / cable news,
+       the stem, the item, and the ADDED sentence "Report only your answer
+       for this item."; 1 Three times a week or more .. 5 Never. Q prints this
+       grid straight after block A (Q 188-198) although it is labelled D and
+       Q's running order puts D last; which is true does not change any
+       row, since block D rows narrate nothing after block A.
+  Missing: -1 Refused, dropped per item.
+
+
+  PERSONA
+
+  KnowledgePanel profile (PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP,
+  PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET) and
+  XPARTY7, XIDEO, XREL1, XREL2. No negative code occurs on any of them (XIDEO,
+  XREL1 and XREL2 are blank, not coded, where unknown), so nothing is
+  declared in persona_missing. XREL1 is the us_knowledgepanel religion scheme
+  the crosswalk covers. NOT mapped: the profile's public-affairs items
+  pppa0002-pppa0054 (pre-survey Obama approval, most important issue, news
+  habits): they are earlier answers to this study's own outcomes and have no
+  persona field.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Accepted: XTESS088 as the assignment (conf 0.99). Accepted PPAGE,
+  PPGENDER, PPINCIMP, PPETHM, PPWORK, PPMARIT, XREL1, PPHHSIZE. Region PPREG4
+  flagged REVIEW (0.53): kept, the field every KnowledgePanel recipe maps.
+  OVERRULED: education PPEDUC (0.99) in favour of PPEDUCAT, which the persona
+  crosswalk harmonises and every KN-era recipe uses. Non-answers: the "Dummy"
+  labels on XPARTY7, XIDEO, XREL2 were flagged REVIEW as non-answers; none
+  occurs in the file, so none is declared. XREL1 12 "Other non-Christian,
+  please specify" and QD_1 14 "Other (please specify)" were called answers
+  with boilerplate (0.98, 0.88), agreed: the crosswalk strips the first, and
+  the second is kept as the option the screen showed. The labels pass was
+  capped (13 columns not asked about, mostly PPT* and pppa*, none mapped
+  except PPWORK and PPNET, checked by hand). Directives: quex recognised none
+  of Q's, and a loose scan saw 6; read by hand, they are the three
+  "[DISPLAY IF XTESS088=n]" gates on the stories (the assignment itself) and
+  the profile re-asks (SHOW PARTY1 IF XPARTY7 = 9 ...), none of which gates
+  stimulus text. Jev changed no decision.
+
+
+  UK CHECK
+
+  Base set (stage 1), uk_fit "out": US politics (Obama approval).
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): a first build left out the B/C block
+  order, the proposal's second treatment, and FAILED; rebuilt with block_order as a
+  factor. Re-check: narration matches DOV_Order_First in every row, word-for-word,
+  no answers narrated; responses and arms match the .sav in all 18,492 rows.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): 6,255 rows, 3 conditions (the same
+  three arms, 686 / 699 / 700 per task), 3 tasks of 2,085 rows each, i.e.
+  every respondent with no missing answer. Their three outcomes are NOT this
+  survey's questions: their response distributions match, code for code, the
+  KnowledgePanel public-affairs PROFILE items carried in the file, pppa0017
+  (overall Obama approval: 204 / 517 / 478 / 446 / 440) and pppa0022 /
+  pppa0030 (approve or disapprove on education / energy, 1,092 / 993 and
+  1,045 / 1,040, recoded to 2 and 4). Those were answered in the panel
+  profile BEFORE this study was fielded, so none of their 6,255 rows is a
+  response to the article it is paired with. The post-treatment answers are
+  QB_1..QB_5, QC and QD_1..QD_3, which they leave out. Their conditions are
+  one-line summaries of each story ("You read a newspaper article titled
+  ..."), not the text. The run FAILS on n_rows and rows_per_condition for
+  those reasons; the build was rerun without --crosscheck. No independent
+  numeric reference for our outcomes exists in the deposit.
+
+condition:
+  source_vars: [XTESS088, DOV_Order_First]
+  factors: [article, block_order]
+  considered_and_rejected:
+    DOV_Order_Second: "the complement of DOV_Order_First (checked: never equal)"
+    Time_spent_1: "seconds on the story screen (also _2, _3), one per arm; a measurement, not an assignment"
+  arms:
+    - raw_values: {XTESS088: 1, DOV_Order_First: 1}
+      condition_num: 0
+      factors: {article: education, block_order: b_first}
+      text: |-
+        Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+        To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+        International test score data show U.S. firmly mid-pack
+
+        After a decade of intensive efforts to improve its schools, the United States posted these results in a new global survey of 15-year-old student achievement: average in reading, average in science and slightly below average in math. Those middling scores lagged significantly behind results from several countries in Europe and Asia in Tuesday’s report from the Organization for Economic Cooperation and Development.
+
+        U.S. officials said the results show that the nation is slipping further behind its competitors despite years spent seeking to raise performance in reading and math through the 2002 No Child Left Behind law and a host of other reforms.
+
+        "For me, it's a massive wake-up call," Education Secretary Arne Duncan said Monday. "Have we ever been satisfied as Americans being average in anything? Is that our aspiration? Our goal should be absolutely to lead the world in education."
+
+        The Obama administration is likely to use the results to press Congress to rewrite the federal education law to prod states to do more to help the lowest-performing schools. On Monday, President Obama warned that the United States faces a "Sputnik moment," needing innovations akin to the effort to put a man on the moon after the Soviet Union launched the first satellite into orbit in 1957.
+
+        The report released Tuesday focused on reading ability and found that more than a dozen countries, from Korea to Poland, performed significantly better than the organization's statistical average in that area. The United States did not.
+
+        The U.S. scores of 500 in reading and 502 in science, on a 1,000-point scale, were about the organization's average, according to the report. The U.S. math score of 487 was below the average of 496.
+
+        Among the other key findings of the study:
+
+        -- Countries with similar levels of economic prosperity can yield widely varying academic results. Korea, the strongest performer among the group's member nations, has a lower gross domestic product per capita than the organization's average. So does Shanghai.
+
+        -- U.S. math results were up since 2006 but not measurably different than scores in 2003, the earliest year in which comparisons were possible. U.S. science scores were up since 2006, a bright spot in the results.
+
+        You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+        You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+
+        You were then asked: Do you approve or disapprove of the way Barack Obama is handling each of these issues?
+        Education
+        Energy
+        Healthcare
+        Situation in Afghanistan
+        Jobs
+        (the issues were shown in a random order)
+      items:
+        0:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            International test score data show U.S. firmly mid-pack
+
+            After a decade of intensive efforts to improve its schools, the United States posted these results in a new global survey of 15-year-old student achievement: average in reading, average in science and slightly below average in math. Those middling scores lagged significantly behind results from several countries in Europe and Asia in Tuesday’s report from the Organization for Economic Cooperation and Development.
+
+            U.S. officials said the results show that the nation is slipping further behind its competitors despite years spent seeking to raise performance in reading and math through the 2002 No Child Left Behind law and a host of other reforms.
+
+            "For me, it's a massive wake-up call," Education Secretary Arne Duncan said Monday. "Have we ever been satisfied as Americans being average in anything? Is that our aspiration? Our goal should be absolutely to lead the world in education."
+
+            The Obama administration is likely to use the results to press Congress to rewrite the federal education law to prod states to do more to help the lowest-performing schools. On Monday, President Obama warned that the United States faces a "Sputnik moment," needing innovations akin to the effort to put a man on the moon after the Soviet Union launched the first satellite into orbit in 1957.
+
+            The report released Tuesday focused on reading ability and found that more than a dozen countries, from Korea to Poland, performed significantly better than the organization's statistical average in that area. The United States did not.
+
+            The U.S. scores of 500 in reading and 502 in science, on a 1,000-point scale, were about the organization's average, according to the report. The U.S. math score of 487 was below the average of 496.
+
+            Among the other key findings of the study:
+
+            -- Countries with similar levels of economic prosperity can yield widely varying academic results. Korea, the strongest performer among the group's member nations, has a lower gross domestic product per capita than the organization's average. So does Shanghai.
+
+            -- U.S. math results were up since 2006 but not measurably different than scores in 2003, the earliest year in which comparisons were possible. U.S. science scores were up since 2006, a bright spot in the results.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        1:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            International test score data show U.S. firmly mid-pack
+
+            After a decade of intensive efforts to improve its schools, the United States posted these results in a new global survey of 15-year-old student achievement: average in reading, average in science and slightly below average in math. Those middling scores lagged significantly behind results from several countries in Europe and Asia in Tuesday’s report from the Organization for Economic Cooperation and Development.
+
+            U.S. officials said the results show that the nation is slipping further behind its competitors despite years spent seeking to raise performance in reading and math through the 2002 No Child Left Behind law and a host of other reforms.
+
+            "For me, it's a massive wake-up call," Education Secretary Arne Duncan said Monday. "Have we ever been satisfied as Americans being average in anything? Is that our aspiration? Our goal should be absolutely to lead the world in education."
+
+            The Obama administration is likely to use the results to press Congress to rewrite the federal education law to prod states to do more to help the lowest-performing schools. On Monday, President Obama warned that the United States faces a "Sputnik moment," needing innovations akin to the effort to put a man on the moon after the Soviet Union launched the first satellite into orbit in 1957.
+
+            The report released Tuesday focused on reading ability and found that more than a dozen countries, from Korea to Poland, performed significantly better than the organization's statistical average in that area. The United States did not.
+
+            The U.S. scores of 500 in reading and 502 in science, on a 1,000-point scale, were about the organization's average, according to the report. The U.S. math score of 487 was below the average of 496.
+
+            Among the other key findings of the study:
+
+            -- Countries with similar levels of economic prosperity can yield widely varying academic results. Korea, the strongest performer among the group's member nations, has a lower gross domestic product per capita than the organization's average. So does Shanghai.
+
+            -- U.S. math results were up since 2006 but not measurably different than scores in 2003, the earliest year in which comparisons were possible. U.S. science scores were up since 2006, a bright spot in the results.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        2:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            International test score data show U.S. firmly mid-pack
+
+            After a decade of intensive efforts to improve its schools, the United States posted these results in a new global survey of 15-year-old student achievement: average in reading, average in science and slightly below average in math. Those middling scores lagged significantly behind results from several countries in Europe and Asia in Tuesday’s report from the Organization for Economic Cooperation and Development.
+
+            U.S. officials said the results show that the nation is slipping further behind its competitors despite years spent seeking to raise performance in reading and math through the 2002 No Child Left Behind law and a host of other reforms.
+
+            "For me, it's a massive wake-up call," Education Secretary Arne Duncan said Monday. "Have we ever been satisfied as Americans being average in anything? Is that our aspiration? Our goal should be absolutely to lead the world in education."
+
+            The Obama administration is likely to use the results to press Congress to rewrite the federal education law to prod states to do more to help the lowest-performing schools. On Monday, President Obama warned that the United States faces a "Sputnik moment," needing innovations akin to the effort to put a man on the moon after the Soviet Union launched the first satellite into orbit in 1957.
+
+            The report released Tuesday focused on reading ability and found that more than a dozen countries, from Korea to Poland, performed significantly better than the organization's statistical average in that area. The United States did not.
+
+            The U.S. scores of 500 in reading and 502 in science, on a 1,000-point scale, were about the organization's average, according to the report. The U.S. math score of 487 was below the average of 496.
+
+            Among the other key findings of the study:
+
+            -- Countries with similar levels of economic prosperity can yield widely varying academic results. Korea, the strongest performer among the group's member nations, has a lower gross domestic product per capita than the organization's average. So does Shanghai.
+
+            -- U.S. math results were up since 2006 but not measurably different than scores in 2003, the earliest year in which comparisons were possible. U.S. science scores were up since 2006, a bright spot in the results.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        3:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            International test score data show U.S. firmly mid-pack
+
+            After a decade of intensive efforts to improve its schools, the United States posted these results in a new global survey of 15-year-old student achievement: average in reading, average in science and slightly below average in math. Those middling scores lagged significantly behind results from several countries in Europe and Asia in Tuesday’s report from the Organization for Economic Cooperation and Development.
+
+            U.S. officials said the results show that the nation is slipping further behind its competitors despite years spent seeking to raise performance in reading and math through the 2002 No Child Left Behind law and a host of other reforms.
+
+            "For me, it's a massive wake-up call," Education Secretary Arne Duncan said Monday. "Have we ever been satisfied as Americans being average in anything? Is that our aspiration? Our goal should be absolutely to lead the world in education."
+
+            The Obama administration is likely to use the results to press Congress to rewrite the federal education law to prod states to do more to help the lowest-performing schools. On Monday, President Obama warned that the United States faces a "Sputnik moment," needing innovations akin to the effort to put a man on the moon after the Soviet Union launched the first satellite into orbit in 1957.
+
+            The report released Tuesday focused on reading ability and found that more than a dozen countries, from Korea to Poland, performed significantly better than the organization's statistical average in that area. The United States did not.
+
+            The U.S. scores of 500 in reading and 502 in science, on a 1,000-point scale, were about the organization's average, according to the report. The U.S. math score of 487 was below the average of 496.
+
+            Among the other key findings of the study:
+
+            -- Countries with similar levels of economic prosperity can yield widely varying academic results. Korea, the strongest performer among the group's member nations, has a lower gross domestic product per capita than the organization's average. So does Shanghai.
+
+            -- U.S. math results were up since 2006 but not measurably different than scores in 2003, the earliest year in which comparisons were possible. U.S. science scores were up since 2006, a bright spot in the results.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        4:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            International test score data show U.S. firmly mid-pack
+
+            After a decade of intensive efforts to improve its schools, the United States posted these results in a new global survey of 15-year-old student achievement: average in reading, average in science and slightly below average in math. Those middling scores lagged significantly behind results from several countries in Europe and Asia in Tuesday’s report from the Organization for Economic Cooperation and Development.
+
+            U.S. officials said the results show that the nation is slipping further behind its competitors despite years spent seeking to raise performance in reading and math through the 2002 No Child Left Behind law and a host of other reforms.
+
+            "For me, it's a massive wake-up call," Education Secretary Arne Duncan said Monday. "Have we ever been satisfied as Americans being average in anything? Is that our aspiration? Our goal should be absolutely to lead the world in education."
+
+            The Obama administration is likely to use the results to press Congress to rewrite the federal education law to prod states to do more to help the lowest-performing schools. On Monday, President Obama warned that the United States faces a "Sputnik moment," needing innovations akin to the effort to put a man on the moon after the Soviet Union launched the first satellite into orbit in 1957.
+
+            The report released Tuesday focused on reading ability and found that more than a dozen countries, from Korea to Poland, performed significantly better than the organization's statistical average in that area. The United States did not.
+
+            The U.S. scores of 500 in reading and 502 in science, on a 1,000-point scale, were about the organization's average, according to the report. The U.S. math score of 487 was below the average of 496.
+
+            Among the other key findings of the study:
+
+            -- Countries with similar levels of economic prosperity can yield widely varying academic results. Korea, the strongest performer among the group's member nations, has a lower gross domestic product per capita than the organization's average. So does Shanghai.
+
+            -- U.S. math results were up since 2006 but not measurably different than scores in 2003, the earliest year in which comparisons were possible. U.S. science scores were up since 2006, a bright spot in the results.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        6:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            International test score data show U.S. firmly mid-pack
+
+            After a decade of intensive efforts to improve its schools, the United States posted these results in a new global survey of 15-year-old student achievement: average in reading, average in science and slightly below average in math. Those middling scores lagged significantly behind results from several countries in Europe and Asia in Tuesday’s report from the Organization for Economic Cooperation and Development.
+
+            U.S. officials said the results show that the nation is slipping further behind its competitors despite years spent seeking to raise performance in reading and math through the 2002 No Child Left Behind law and a host of other reforms.
+
+            "For me, it's a massive wake-up call," Education Secretary Arne Duncan said Monday. "Have we ever been satisfied as Americans being average in anything? Is that our aspiration? Our goal should be absolutely to lead the world in education."
+
+            The Obama administration is likely to use the results to press Congress to rewrite the federal education law to prod states to do more to help the lowest-performing schools. On Monday, President Obama warned that the United States faces a "Sputnik moment," needing innovations akin to the effort to put a man on the moon after the Soviet Union launched the first satellite into orbit in 1957.
+
+            The report released Tuesday focused on reading ability and found that more than a dozen countries, from Korea to Poland, performed significantly better than the organization's statistical average in that area. The United States did not.
+
+            The U.S. scores of 500 in reading and 502 in science, on a 1,000-point scale, were about the organization's average, according to the report. The U.S. math score of 487 was below the average of 496.
+
+            Among the other key findings of the study:
+
+            -- Countries with similar levels of economic prosperity can yield widely varying academic results. Korea, the strongest performer among the group's member nations, has a lower gross domestic product per capita than the organization's average. So does Shanghai.
+
+            -- U.S. math results were up since 2006 but not measurably different than scores in 2003, the earliest year in which comparisons were possible. U.S. science scores were up since 2006, a bright spot in the results.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        7:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            International test score data show U.S. firmly mid-pack
+
+            After a decade of intensive efforts to improve its schools, the United States posted these results in a new global survey of 15-year-old student achievement: average in reading, average in science and slightly below average in math. Those middling scores lagged significantly behind results from several countries in Europe and Asia in Tuesday’s report from the Organization for Economic Cooperation and Development.
+
+            U.S. officials said the results show that the nation is slipping further behind its competitors despite years spent seeking to raise performance in reading and math through the 2002 No Child Left Behind law and a host of other reforms.
+
+            "For me, it's a massive wake-up call," Education Secretary Arne Duncan said Monday. "Have we ever been satisfied as Americans being average in anything? Is that our aspiration? Our goal should be absolutely to lead the world in education."
+
+            The Obama administration is likely to use the results to press Congress to rewrite the federal education law to prod states to do more to help the lowest-performing schools. On Monday, President Obama warned that the United States faces a "Sputnik moment," needing innovations akin to the effort to put a man on the moon after the Soviet Union launched the first satellite into orbit in 1957.
+
+            The report released Tuesday focused on reading ability and found that more than a dozen countries, from Korea to Poland, performed significantly better than the organization's statistical average in that area. The United States did not.
+
+            The U.S. scores of 500 in reading and 502 in science, on a 1,000-point scale, were about the organization's average, according to the report. The U.S. math score of 487 was below the average of 496.
+
+            Among the other key findings of the study:
+
+            -- Countries with similar levels of economic prosperity can yield widely varying academic results. Korea, the strongest performer among the group's member nations, has a lower gross domestic product per capita than the organization's average. So does Shanghai.
+
+            -- U.S. math results were up since 2006 but not measurably different than scores in 2003, the earliest year in which comparisons were possible. U.S. science scores were up since 2006, a bright spot in the results.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        8:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            International test score data show U.S. firmly mid-pack
+
+            After a decade of intensive efforts to improve its schools, the United States posted these results in a new global survey of 15-year-old student achievement: average in reading, average in science and slightly below average in math. Those middling scores lagged significantly behind results from several countries in Europe and Asia in Tuesday’s report from the Organization for Economic Cooperation and Development.
+
+            U.S. officials said the results show that the nation is slipping further behind its competitors despite years spent seeking to raise performance in reading and math through the 2002 No Child Left Behind law and a host of other reforms.
+
+            "For me, it's a massive wake-up call," Education Secretary Arne Duncan said Monday. "Have we ever been satisfied as Americans being average in anything? Is that our aspiration? Our goal should be absolutely to lead the world in education."
+
+            The Obama administration is likely to use the results to press Congress to rewrite the federal education law to prod states to do more to help the lowest-performing schools. On Monday, President Obama warned that the United States faces a "Sputnik moment," needing innovations akin to the effort to put a man on the moon after the Soviet Union launched the first satellite into orbit in 1957.
+
+            The report released Tuesday focused on reading ability and found that more than a dozen countries, from Korea to Poland, performed significantly better than the organization's statistical average in that area. The United States did not.
+
+            The U.S. scores of 500 in reading and 502 in science, on a 1,000-point scale, were about the organization's average, according to the report. The U.S. math score of 487 was below the average of 496.
+
+            Among the other key findings of the study:
+
+            -- Countries with similar levels of economic prosperity can yield widely varying academic results. Korea, the strongest performer among the group's member nations, has a lower gross domestic product per capita than the organization's average. So does Shanghai.
+
+            -- U.S. math results were up since 2006 but not measurably different than scores in 2003, the earliest year in which comparisons were possible. U.S. science scores were up since 2006, a bright spot in the results.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+    - raw_values: {XTESS088: 1, DOV_Order_First: 2}
+      condition_num: 1
+      factors: {article: education, block_order: c_first}
+      text: |-
+        Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+        To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+        International test score data show U.S. firmly mid-pack
+
+        After a decade of intensive efforts to improve its schools, the United States posted these results in a new global survey of 15-year-old student achievement: average in reading, average in science and slightly below average in math. Those middling scores lagged significantly behind results from several countries in Europe and Asia in Tuesday’s report from the Organization for Economic Cooperation and Development.
+
+        U.S. officials said the results show that the nation is slipping further behind its competitors despite years spent seeking to raise performance in reading and math through the 2002 No Child Left Behind law and a host of other reforms.
+
+        "For me, it's a massive wake-up call," Education Secretary Arne Duncan said Monday. "Have we ever been satisfied as Americans being average in anything? Is that our aspiration? Our goal should be absolutely to lead the world in education."
+
+        The Obama administration is likely to use the results to press Congress to rewrite the federal education law to prod states to do more to help the lowest-performing schools. On Monday, President Obama warned that the United States faces a "Sputnik moment," needing innovations akin to the effort to put a man on the moon after the Soviet Union launched the first satellite into orbit in 1957.
+
+        The report released Tuesday focused on reading ability and found that more than a dozen countries, from Korea to Poland, performed significantly better than the organization's statistical average in that area. The United States did not.
+
+        The U.S. scores of 500 in reading and 502 in science, on a 1,000-point scale, were about the organization's average, according to the report. The U.S. math score of 487 was below the average of 496.
+
+        Among the other key findings of the study:
+
+        -- Countries with similar levels of economic prosperity can yield widely varying academic results. Korea, the strongest performer among the group's member nations, has a lower gross domestic product per capita than the organization's average. So does Shanghai.
+
+        -- U.S. math results were up since 2006 but not measurably different than scores in 2003, the earliest year in which comparisons were possible. U.S. science scores were up since 2006, a bright spot in the results.
+
+        You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+        You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+
+        You were then asked: Do you approve or disapprove of the way Barack Obama is handling his job as President?
+      items:
+        5:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            International test score data show U.S. firmly mid-pack
+
+            After a decade of intensive efforts to improve its schools, the United States posted these results in a new global survey of 15-year-old student achievement: average in reading, average in science and slightly below average in math. Those middling scores lagged significantly behind results from several countries in Europe and Asia in Tuesday’s report from the Organization for Economic Cooperation and Development.
+
+            U.S. officials said the results show that the nation is slipping further behind its competitors despite years spent seeking to raise performance in reading and math through the 2002 No Child Left Behind law and a host of other reforms.
+
+            "For me, it's a massive wake-up call," Education Secretary Arne Duncan said Monday. "Have we ever been satisfied as Americans being average in anything? Is that our aspiration? Our goal should be absolutely to lead the world in education."
+
+            The Obama administration is likely to use the results to press Congress to rewrite the federal education law to prod states to do more to help the lowest-performing schools. On Monday, President Obama warned that the United States faces a "Sputnik moment," needing innovations akin to the effort to put a man on the moon after the Soviet Union launched the first satellite into orbit in 1957.
+
+            The report released Tuesday focused on reading ability and found that more than a dozen countries, from Korea to Poland, performed significantly better than the organization's statistical average in that area. The United States did not.
+
+            The U.S. scores of 500 in reading and 502 in science, on a 1,000-point scale, were about the organization's average, according to the report. The U.S. math score of 487 was below the average of 496.
+
+            Among the other key findings of the study:
+
+            -- Countries with similar levels of economic prosperity can yield widely varying academic results. Korea, the strongest performer among the group's member nations, has a lower gross domestic product per capita than the organization's average. So does Shanghai.
+
+            -- U.S. math results were up since 2006 but not measurably different than scores in 2003, the earliest year in which comparisons were possible. U.S. science scores were up since 2006, a bright spot in the results.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        6:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            International test score data show U.S. firmly mid-pack
+
+            After a decade of intensive efforts to improve its schools, the United States posted these results in a new global survey of 15-year-old student achievement: average in reading, average in science and slightly below average in math. Those middling scores lagged significantly behind results from several countries in Europe and Asia in Tuesday’s report from the Organization for Economic Cooperation and Development.
+
+            U.S. officials said the results show that the nation is slipping further behind its competitors despite years spent seeking to raise performance in reading and math through the 2002 No Child Left Behind law and a host of other reforms.
+
+            "For me, it's a massive wake-up call," Education Secretary Arne Duncan said Monday. "Have we ever been satisfied as Americans being average in anything? Is that our aspiration? Our goal should be absolutely to lead the world in education."
+
+            The Obama administration is likely to use the results to press Congress to rewrite the federal education law to prod states to do more to help the lowest-performing schools. On Monday, President Obama warned that the United States faces a "Sputnik moment," needing innovations akin to the effort to put a man on the moon after the Soviet Union launched the first satellite into orbit in 1957.
+
+            The report released Tuesday focused on reading ability and found that more than a dozen countries, from Korea to Poland, performed significantly better than the organization's statistical average in that area. The United States did not.
+
+            The U.S. scores of 500 in reading and 502 in science, on a 1,000-point scale, were about the organization's average, according to the report. The U.S. math score of 487 was below the average of 496.
+
+            Among the other key findings of the study:
+
+            -- Countries with similar levels of economic prosperity can yield widely varying academic results. Korea, the strongest performer among the group's member nations, has a lower gross domestic product per capita than the organization's average. So does Shanghai.
+
+            -- U.S. math results were up since 2006 but not measurably different than scores in 2003, the earliest year in which comparisons were possible. U.S. science scores were up since 2006, a bright spot in the results.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        7:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            International test score data show U.S. firmly mid-pack
+
+            After a decade of intensive efforts to improve its schools, the United States posted these results in a new global survey of 15-year-old student achievement: average in reading, average in science and slightly below average in math. Those middling scores lagged significantly behind results from several countries in Europe and Asia in Tuesday’s report from the Organization for Economic Cooperation and Development.
+
+            U.S. officials said the results show that the nation is slipping further behind its competitors despite years spent seeking to raise performance in reading and math through the 2002 No Child Left Behind law and a host of other reforms.
+
+            "For me, it's a massive wake-up call," Education Secretary Arne Duncan said Monday. "Have we ever been satisfied as Americans being average in anything? Is that our aspiration? Our goal should be absolutely to lead the world in education."
+
+            The Obama administration is likely to use the results to press Congress to rewrite the federal education law to prod states to do more to help the lowest-performing schools. On Monday, President Obama warned that the United States faces a "Sputnik moment," needing innovations akin to the effort to put a man on the moon after the Soviet Union launched the first satellite into orbit in 1957.
+
+            The report released Tuesday focused on reading ability and found that more than a dozen countries, from Korea to Poland, performed significantly better than the organization's statistical average in that area. The United States did not.
+
+            The U.S. scores of 500 in reading and 502 in science, on a 1,000-point scale, were about the organization's average, according to the report. The U.S. math score of 487 was below the average of 496.
+
+            Among the other key findings of the study:
+
+            -- Countries with similar levels of economic prosperity can yield widely varying academic results. Korea, the strongest performer among the group's member nations, has a lower gross domestic product per capita than the organization's average. So does Shanghai.
+
+            -- U.S. math results were up since 2006 but not measurably different than scores in 2003, the earliest year in which comparisons were possible. U.S. science scores were up since 2006, a bright spot in the results.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        8:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            International test score data show U.S. firmly mid-pack
+
+            After a decade of intensive efforts to improve its schools, the United States posted these results in a new global survey of 15-year-old student achievement: average in reading, average in science and slightly below average in math. Those middling scores lagged significantly behind results from several countries in Europe and Asia in Tuesday’s report from the Organization for Economic Cooperation and Development.
+
+            U.S. officials said the results show that the nation is slipping further behind its competitors despite years spent seeking to raise performance in reading and math through the 2002 No Child Left Behind law and a host of other reforms.
+
+            "For me, it's a massive wake-up call," Education Secretary Arne Duncan said Monday. "Have we ever been satisfied as Americans being average in anything? Is that our aspiration? Our goal should be absolutely to lead the world in education."
+
+            The Obama administration is likely to use the results to press Congress to rewrite the federal education law to prod states to do more to help the lowest-performing schools. On Monday, President Obama warned that the United States faces a "Sputnik moment," needing innovations akin to the effort to put a man on the moon after the Soviet Union launched the first satellite into orbit in 1957.
+
+            The report released Tuesday focused on reading ability and found that more than a dozen countries, from Korea to Poland, performed significantly better than the organization's statistical average in that area. The United States did not.
+
+            The U.S. scores of 500 in reading and 502 in science, on a 1,000-point scale, were about the organization's average, according to the report. The U.S. math score of 487 was below the average of 496.
+
+            Among the other key findings of the study:
+
+            -- Countries with similar levels of economic prosperity can yield widely varying academic results. Korea, the strongest performer among the group's member nations, has a lower gross domestic product per capita than the organization's average. So does Shanghai.
+
+            -- U.S. math results were up since 2006 but not measurably different than scores in 2003, the earliest year in which comparisons were possible. U.S. science scores were up since 2006, a bright spot in the results.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+    - raw_values: {XTESS088: 2, DOV_Order_First: 1}
+      condition_num: 2
+      factors: {article: energy, block_order: b_first}
+      text: |-
+        Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+        To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+        E.P.A. Says It Will Press on With Greenhouse Gas Regulation
+
+        The Environmental Protection Agency announced a timetable on Thursday for issuing rules limiting greenhouse gas emissions from power plants and oil refineries, signaling a resolve to press ahead on such regulation even as it faces stiffening opposition in Congress.
+
+        The agency said it would propose performance standards for new and refurbished power plants and oil refineries in the coming year. But the E.P.A. was vague on how stringent the rules would be and how deep a reduction in carbon dioxide emissions would result. Gina McCarthy, the assistant administrator for air and radiation, said the rules would be “cost-effective” but the agency declined to be more specific, saying only that the agency would consider the costs and benefits of available control technologies.
+
+        Power plants and refineries are the nation’s top emitters of carbon dioxide, a greenhouse gas that has been linked to global warming. Having declared greenhouse gases to be a threat to public health last year, the agency began regulating those emissions on Jan. 2 under the Clean Air Act.
+
+        The rules for new power plants and refineries are certain to be challenged by industry, some states, and many in the House of Representatives who have vowed to limit the agency’s regulatory powers.
+
+        On one level, the E.P.A. seemed to be flexing its muscle after drawing criticism from environmental groups for recently deciding to delay issuing standards on conventional pollutants from industrial boilers. But by isolating only power plants and refineries, the agency also seemed to signal that for now, at least, it will go after only big industrial sources.
+
+        Coal-fired power plants already face a cascade of new regulations scheduled to take effect in coming months covering their emissions of sulfur dioxide and nitrogen oxides, mercury and other pollutants. By putting utilities on notice that it is adding carbon dioxide to the pollutant list, the E.P.A. is increasing pressure on utilities to shut down older coal-fired plants.
+
+        Jeffrey R. Holmstead, who held Ms. McCarthy’s post under President George W. Bush, noted that the agency was “studious in avoiding” a definition of “cost-effective.”
+
+        “I think it’s just their way of saying, what we intend to do will be reasonable,” he said. The E.P.A., he said, has intermittently talked about reductions in carbon dioxide emissions that would pay for themselves because they resulted from improvements in energy efficiency, for example.
+
+        But unless the agency demands a fairly high expenditure on the kind of the technology that would be needed to avoid a ton of emissions, reductions will not be achieved, Mr. Holmstead said. “They’re not going to have it both ways for much longer,” he said.
+
+        You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+        You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+
+        You were then asked: Do you approve or disapprove of the way Barack Obama is handling each of these issues?
+        Education
+        Energy
+        Healthcare
+        Situation in Afghanistan
+        Jobs
+        (the issues were shown in a random order)
+      items:
+        0:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            E.P.A. Says It Will Press on With Greenhouse Gas Regulation
+
+            The Environmental Protection Agency announced a timetable on Thursday for issuing rules limiting greenhouse gas emissions from power plants and oil refineries, signaling a resolve to press ahead on such regulation even as it faces stiffening opposition in Congress.
+
+            The agency said it would propose performance standards for new and refurbished power plants and oil refineries in the coming year. But the E.P.A. was vague on how stringent the rules would be and how deep a reduction in carbon dioxide emissions would result. Gina McCarthy, the assistant administrator for air and radiation, said the rules would be “cost-effective” but the agency declined to be more specific, saying only that the agency would consider the costs and benefits of available control technologies.
+
+            Power plants and refineries are the nation’s top emitters of carbon dioxide, a greenhouse gas that has been linked to global warming. Having declared greenhouse gases to be a threat to public health last year, the agency began regulating those emissions on Jan. 2 under the Clean Air Act.
+
+            The rules for new power plants and refineries are certain to be challenged by industry, some states, and many in the House of Representatives who have vowed to limit the agency’s regulatory powers.
+
+            On one level, the E.P.A. seemed to be flexing its muscle after drawing criticism from environmental groups for recently deciding to delay issuing standards on conventional pollutants from industrial boilers. But by isolating only power plants and refineries, the agency also seemed to signal that for now, at least, it will go after only big industrial sources.
+
+            Coal-fired power plants already face a cascade of new regulations scheduled to take effect in coming months covering their emissions of sulfur dioxide and nitrogen oxides, mercury and other pollutants. By putting utilities on notice that it is adding carbon dioxide to the pollutant list, the E.P.A. is increasing pressure on utilities to shut down older coal-fired plants.
+
+            Jeffrey R. Holmstead, who held Ms. McCarthy’s post under President George W. Bush, noted that the agency was “studious in avoiding” a definition of “cost-effective.”
+
+            “I think it’s just their way of saying, what we intend to do will be reasonable,” he said. The E.P.A., he said, has intermittently talked about reductions in carbon dioxide emissions that would pay for themselves because they resulted from improvements in energy efficiency, for example.
+
+            But unless the agency demands a fairly high expenditure on the kind of the technology that would be needed to avoid a ton of emissions, reductions will not be achieved, Mr. Holmstead said. “They’re not going to have it both ways for much longer,” he said.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        1:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            E.P.A. Says It Will Press on With Greenhouse Gas Regulation
+
+            The Environmental Protection Agency announced a timetable on Thursday for issuing rules limiting greenhouse gas emissions from power plants and oil refineries, signaling a resolve to press ahead on such regulation even as it faces stiffening opposition in Congress.
+
+            The agency said it would propose performance standards for new and refurbished power plants and oil refineries in the coming year. But the E.P.A. was vague on how stringent the rules would be and how deep a reduction in carbon dioxide emissions would result. Gina McCarthy, the assistant administrator for air and radiation, said the rules would be “cost-effective” but the agency declined to be more specific, saying only that the agency would consider the costs and benefits of available control technologies.
+
+            Power plants and refineries are the nation’s top emitters of carbon dioxide, a greenhouse gas that has been linked to global warming. Having declared greenhouse gases to be a threat to public health last year, the agency began regulating those emissions on Jan. 2 under the Clean Air Act.
+
+            The rules for new power plants and refineries are certain to be challenged by industry, some states, and many in the House of Representatives who have vowed to limit the agency’s regulatory powers.
+
+            On one level, the E.P.A. seemed to be flexing its muscle after drawing criticism from environmental groups for recently deciding to delay issuing standards on conventional pollutants from industrial boilers. But by isolating only power plants and refineries, the agency also seemed to signal that for now, at least, it will go after only big industrial sources.
+
+            Coal-fired power plants already face a cascade of new regulations scheduled to take effect in coming months covering their emissions of sulfur dioxide and nitrogen oxides, mercury and other pollutants. By putting utilities on notice that it is adding carbon dioxide to the pollutant list, the E.P.A. is increasing pressure on utilities to shut down older coal-fired plants.
+
+            Jeffrey R. Holmstead, who held Ms. McCarthy’s post under President George W. Bush, noted that the agency was “studious in avoiding” a definition of “cost-effective.”
+
+            “I think it’s just their way of saying, what we intend to do will be reasonable,” he said. The E.P.A., he said, has intermittently talked about reductions in carbon dioxide emissions that would pay for themselves because they resulted from improvements in energy efficiency, for example.
+
+            But unless the agency demands a fairly high expenditure on the kind of the technology that would be needed to avoid a ton of emissions, reductions will not be achieved, Mr. Holmstead said. “They’re not going to have it both ways for much longer,” he said.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        2:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            E.P.A. Says It Will Press on With Greenhouse Gas Regulation
+
+            The Environmental Protection Agency announced a timetable on Thursday for issuing rules limiting greenhouse gas emissions from power plants and oil refineries, signaling a resolve to press ahead on such regulation even as it faces stiffening opposition in Congress.
+
+            The agency said it would propose performance standards for new and refurbished power plants and oil refineries in the coming year. But the E.P.A. was vague on how stringent the rules would be and how deep a reduction in carbon dioxide emissions would result. Gina McCarthy, the assistant administrator for air and radiation, said the rules would be “cost-effective” but the agency declined to be more specific, saying only that the agency would consider the costs and benefits of available control technologies.
+
+            Power plants and refineries are the nation’s top emitters of carbon dioxide, a greenhouse gas that has been linked to global warming. Having declared greenhouse gases to be a threat to public health last year, the agency began regulating those emissions on Jan. 2 under the Clean Air Act.
+
+            The rules for new power plants and refineries are certain to be challenged by industry, some states, and many in the House of Representatives who have vowed to limit the agency’s regulatory powers.
+
+            On one level, the E.P.A. seemed to be flexing its muscle after drawing criticism from environmental groups for recently deciding to delay issuing standards on conventional pollutants from industrial boilers. But by isolating only power plants and refineries, the agency also seemed to signal that for now, at least, it will go after only big industrial sources.
+
+            Coal-fired power plants already face a cascade of new regulations scheduled to take effect in coming months covering their emissions of sulfur dioxide and nitrogen oxides, mercury and other pollutants. By putting utilities on notice that it is adding carbon dioxide to the pollutant list, the E.P.A. is increasing pressure on utilities to shut down older coal-fired plants.
+
+            Jeffrey R. Holmstead, who held Ms. McCarthy’s post under President George W. Bush, noted that the agency was “studious in avoiding” a definition of “cost-effective.”
+
+            “I think it’s just their way of saying, what we intend to do will be reasonable,” he said. The E.P.A., he said, has intermittently talked about reductions in carbon dioxide emissions that would pay for themselves because they resulted from improvements in energy efficiency, for example.
+
+            But unless the agency demands a fairly high expenditure on the kind of the technology that would be needed to avoid a ton of emissions, reductions will not be achieved, Mr. Holmstead said. “They’re not going to have it both ways for much longer,” he said.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        3:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            E.P.A. Says It Will Press on With Greenhouse Gas Regulation
+
+            The Environmental Protection Agency announced a timetable on Thursday for issuing rules limiting greenhouse gas emissions from power plants and oil refineries, signaling a resolve to press ahead on such regulation even as it faces stiffening opposition in Congress.
+
+            The agency said it would propose performance standards for new and refurbished power plants and oil refineries in the coming year. But the E.P.A. was vague on how stringent the rules would be and how deep a reduction in carbon dioxide emissions would result. Gina McCarthy, the assistant administrator for air and radiation, said the rules would be “cost-effective” but the agency declined to be more specific, saying only that the agency would consider the costs and benefits of available control technologies.
+
+            Power plants and refineries are the nation’s top emitters of carbon dioxide, a greenhouse gas that has been linked to global warming. Having declared greenhouse gases to be a threat to public health last year, the agency began regulating those emissions on Jan. 2 under the Clean Air Act.
+
+            The rules for new power plants and refineries are certain to be challenged by industry, some states, and many in the House of Representatives who have vowed to limit the agency’s regulatory powers.
+
+            On one level, the E.P.A. seemed to be flexing its muscle after drawing criticism from environmental groups for recently deciding to delay issuing standards on conventional pollutants from industrial boilers. But by isolating only power plants and refineries, the agency also seemed to signal that for now, at least, it will go after only big industrial sources.
+
+            Coal-fired power plants already face a cascade of new regulations scheduled to take effect in coming months covering their emissions of sulfur dioxide and nitrogen oxides, mercury and other pollutants. By putting utilities on notice that it is adding carbon dioxide to the pollutant list, the E.P.A. is increasing pressure on utilities to shut down older coal-fired plants.
+
+            Jeffrey R. Holmstead, who held Ms. McCarthy’s post under President George W. Bush, noted that the agency was “studious in avoiding” a definition of “cost-effective.”
+
+            “I think it’s just their way of saying, what we intend to do will be reasonable,” he said. The E.P.A., he said, has intermittently talked about reductions in carbon dioxide emissions that would pay for themselves because they resulted from improvements in energy efficiency, for example.
+
+            But unless the agency demands a fairly high expenditure on the kind of the technology that would be needed to avoid a ton of emissions, reductions will not be achieved, Mr. Holmstead said. “They’re not going to have it both ways for much longer,” he said.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        4:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            E.P.A. Says It Will Press on With Greenhouse Gas Regulation
+
+            The Environmental Protection Agency announced a timetable on Thursday for issuing rules limiting greenhouse gas emissions from power plants and oil refineries, signaling a resolve to press ahead on such regulation even as it faces stiffening opposition in Congress.
+
+            The agency said it would propose performance standards for new and refurbished power plants and oil refineries in the coming year. But the E.P.A. was vague on how stringent the rules would be and how deep a reduction in carbon dioxide emissions would result. Gina McCarthy, the assistant administrator for air and radiation, said the rules would be “cost-effective” but the agency declined to be more specific, saying only that the agency would consider the costs and benefits of available control technologies.
+
+            Power plants and refineries are the nation’s top emitters of carbon dioxide, a greenhouse gas that has been linked to global warming. Having declared greenhouse gases to be a threat to public health last year, the agency began regulating those emissions on Jan. 2 under the Clean Air Act.
+
+            The rules for new power plants and refineries are certain to be challenged by industry, some states, and many in the House of Representatives who have vowed to limit the agency’s regulatory powers.
+
+            On one level, the E.P.A. seemed to be flexing its muscle after drawing criticism from environmental groups for recently deciding to delay issuing standards on conventional pollutants from industrial boilers. But by isolating only power plants and refineries, the agency also seemed to signal that for now, at least, it will go after only big industrial sources.
+
+            Coal-fired power plants already face a cascade of new regulations scheduled to take effect in coming months covering their emissions of sulfur dioxide and nitrogen oxides, mercury and other pollutants. By putting utilities on notice that it is adding carbon dioxide to the pollutant list, the E.P.A. is increasing pressure on utilities to shut down older coal-fired plants.
+
+            Jeffrey R. Holmstead, who held Ms. McCarthy’s post under President George W. Bush, noted that the agency was “studious in avoiding” a definition of “cost-effective.”
+
+            “I think it’s just their way of saying, what we intend to do will be reasonable,” he said. The E.P.A., he said, has intermittently talked about reductions in carbon dioxide emissions that would pay for themselves because they resulted from improvements in energy efficiency, for example.
+
+            But unless the agency demands a fairly high expenditure on the kind of the technology that would be needed to avoid a ton of emissions, reductions will not be achieved, Mr. Holmstead said. “They’re not going to have it both ways for much longer,” he said.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        6:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            E.P.A. Says It Will Press on With Greenhouse Gas Regulation
+
+            The Environmental Protection Agency announced a timetable on Thursday for issuing rules limiting greenhouse gas emissions from power plants and oil refineries, signaling a resolve to press ahead on such regulation even as it faces stiffening opposition in Congress.
+
+            The agency said it would propose performance standards for new and refurbished power plants and oil refineries in the coming year. But the E.P.A. was vague on how stringent the rules would be and how deep a reduction in carbon dioxide emissions would result. Gina McCarthy, the assistant administrator for air and radiation, said the rules would be “cost-effective” but the agency declined to be more specific, saying only that the agency would consider the costs and benefits of available control technologies.
+
+            Power plants and refineries are the nation’s top emitters of carbon dioxide, a greenhouse gas that has been linked to global warming. Having declared greenhouse gases to be a threat to public health last year, the agency began regulating those emissions on Jan. 2 under the Clean Air Act.
+
+            The rules for new power plants and refineries are certain to be challenged by industry, some states, and many in the House of Representatives who have vowed to limit the agency’s regulatory powers.
+
+            On one level, the E.P.A. seemed to be flexing its muscle after drawing criticism from environmental groups for recently deciding to delay issuing standards on conventional pollutants from industrial boilers. But by isolating only power plants and refineries, the agency also seemed to signal that for now, at least, it will go after only big industrial sources.
+
+            Coal-fired power plants already face a cascade of new regulations scheduled to take effect in coming months covering their emissions of sulfur dioxide and nitrogen oxides, mercury and other pollutants. By putting utilities on notice that it is adding carbon dioxide to the pollutant list, the E.P.A. is increasing pressure on utilities to shut down older coal-fired plants.
+
+            Jeffrey R. Holmstead, who held Ms. McCarthy’s post under President George W. Bush, noted that the agency was “studious in avoiding” a definition of “cost-effective.”
+
+            “I think it’s just their way of saying, what we intend to do will be reasonable,” he said. The E.P.A., he said, has intermittently talked about reductions in carbon dioxide emissions that would pay for themselves because they resulted from improvements in energy efficiency, for example.
+
+            But unless the agency demands a fairly high expenditure on the kind of the technology that would be needed to avoid a ton of emissions, reductions will not be achieved, Mr. Holmstead said. “They’re not going to have it both ways for much longer,” he said.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        7:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            E.P.A. Says It Will Press on With Greenhouse Gas Regulation
+
+            The Environmental Protection Agency announced a timetable on Thursday for issuing rules limiting greenhouse gas emissions from power plants and oil refineries, signaling a resolve to press ahead on such regulation even as it faces stiffening opposition in Congress.
+
+            The agency said it would propose performance standards for new and refurbished power plants and oil refineries in the coming year. But the E.P.A. was vague on how stringent the rules would be and how deep a reduction in carbon dioxide emissions would result. Gina McCarthy, the assistant administrator for air and radiation, said the rules would be “cost-effective” but the agency declined to be more specific, saying only that the agency would consider the costs and benefits of available control technologies.
+
+            Power plants and refineries are the nation’s top emitters of carbon dioxide, a greenhouse gas that has been linked to global warming. Having declared greenhouse gases to be a threat to public health last year, the agency began regulating those emissions on Jan. 2 under the Clean Air Act.
+
+            The rules for new power plants and refineries are certain to be challenged by industry, some states, and many in the House of Representatives who have vowed to limit the agency’s regulatory powers.
+
+            On one level, the E.P.A. seemed to be flexing its muscle after drawing criticism from environmental groups for recently deciding to delay issuing standards on conventional pollutants from industrial boilers. But by isolating only power plants and refineries, the agency also seemed to signal that for now, at least, it will go after only big industrial sources.
+
+            Coal-fired power plants already face a cascade of new regulations scheduled to take effect in coming months covering their emissions of sulfur dioxide and nitrogen oxides, mercury and other pollutants. By putting utilities on notice that it is adding carbon dioxide to the pollutant list, the E.P.A. is increasing pressure on utilities to shut down older coal-fired plants.
+
+            Jeffrey R. Holmstead, who held Ms. McCarthy’s post under President George W. Bush, noted that the agency was “studious in avoiding” a definition of “cost-effective.”
+
+            “I think it’s just their way of saying, what we intend to do will be reasonable,” he said. The E.P.A., he said, has intermittently talked about reductions in carbon dioxide emissions that would pay for themselves because they resulted from improvements in energy efficiency, for example.
+
+            But unless the agency demands a fairly high expenditure on the kind of the technology that would be needed to avoid a ton of emissions, reductions will not be achieved, Mr. Holmstead said. “They’re not going to have it both ways for much longer,” he said.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        8:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            E.P.A. Says It Will Press on With Greenhouse Gas Regulation
+
+            The Environmental Protection Agency announced a timetable on Thursday for issuing rules limiting greenhouse gas emissions from power plants and oil refineries, signaling a resolve to press ahead on such regulation even as it faces stiffening opposition in Congress.
+
+            The agency said it would propose performance standards for new and refurbished power plants and oil refineries in the coming year. But the E.P.A. was vague on how stringent the rules would be and how deep a reduction in carbon dioxide emissions would result. Gina McCarthy, the assistant administrator for air and radiation, said the rules would be “cost-effective” but the agency declined to be more specific, saying only that the agency would consider the costs and benefits of available control technologies.
+
+            Power plants and refineries are the nation’s top emitters of carbon dioxide, a greenhouse gas that has been linked to global warming. Having declared greenhouse gases to be a threat to public health last year, the agency began regulating those emissions on Jan. 2 under the Clean Air Act.
+
+            The rules for new power plants and refineries are certain to be challenged by industry, some states, and many in the House of Representatives who have vowed to limit the agency’s regulatory powers.
+
+            On one level, the E.P.A. seemed to be flexing its muscle after drawing criticism from environmental groups for recently deciding to delay issuing standards on conventional pollutants from industrial boilers. But by isolating only power plants and refineries, the agency also seemed to signal that for now, at least, it will go after only big industrial sources.
+
+            Coal-fired power plants already face a cascade of new regulations scheduled to take effect in coming months covering their emissions of sulfur dioxide and nitrogen oxides, mercury and other pollutants. By putting utilities on notice that it is adding carbon dioxide to the pollutant list, the E.P.A. is increasing pressure on utilities to shut down older coal-fired plants.
+
+            Jeffrey R. Holmstead, who held Ms. McCarthy’s post under President George W. Bush, noted that the agency was “studious in avoiding” a definition of “cost-effective.”
+
+            “I think it’s just their way of saying, what we intend to do will be reasonable,” he said. The E.P.A., he said, has intermittently talked about reductions in carbon dioxide emissions that would pay for themselves because they resulted from improvements in energy efficiency, for example.
+
+            But unless the agency demands a fairly high expenditure on the kind of the technology that would be needed to avoid a ton of emissions, reductions will not be achieved, Mr. Holmstead said. “They’re not going to have it both ways for much longer,” he said.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+    - raw_values: {XTESS088: 2, DOV_Order_First: 2}
+      condition_num: 3
+      factors: {article: energy, block_order: c_first}
+      text: |-
+        Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+        To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+        E.P.A. Says It Will Press on With Greenhouse Gas Regulation
+
+        The Environmental Protection Agency announced a timetable on Thursday for issuing rules limiting greenhouse gas emissions from power plants and oil refineries, signaling a resolve to press ahead on such regulation even as it faces stiffening opposition in Congress.
+
+        The agency said it would propose performance standards for new and refurbished power plants and oil refineries in the coming year. But the E.P.A. was vague on how stringent the rules would be and how deep a reduction in carbon dioxide emissions would result. Gina McCarthy, the assistant administrator for air and radiation, said the rules would be “cost-effective” but the agency declined to be more specific, saying only that the agency would consider the costs and benefits of available control technologies.
+
+        Power plants and refineries are the nation’s top emitters of carbon dioxide, a greenhouse gas that has been linked to global warming. Having declared greenhouse gases to be a threat to public health last year, the agency began regulating those emissions on Jan. 2 under the Clean Air Act.
+
+        The rules for new power plants and refineries are certain to be challenged by industry, some states, and many in the House of Representatives who have vowed to limit the agency’s regulatory powers.
+
+        On one level, the E.P.A. seemed to be flexing its muscle after drawing criticism from environmental groups for recently deciding to delay issuing standards on conventional pollutants from industrial boilers. But by isolating only power plants and refineries, the agency also seemed to signal that for now, at least, it will go after only big industrial sources.
+
+        Coal-fired power plants already face a cascade of new regulations scheduled to take effect in coming months covering their emissions of sulfur dioxide and nitrogen oxides, mercury and other pollutants. By putting utilities on notice that it is adding carbon dioxide to the pollutant list, the E.P.A. is increasing pressure on utilities to shut down older coal-fired plants.
+
+        Jeffrey R. Holmstead, who held Ms. McCarthy’s post under President George W. Bush, noted that the agency was “studious in avoiding” a definition of “cost-effective.”
+
+        “I think it’s just their way of saying, what we intend to do will be reasonable,” he said. The E.P.A., he said, has intermittently talked about reductions in carbon dioxide emissions that would pay for themselves because they resulted from improvements in energy efficiency, for example.
+
+        But unless the agency demands a fairly high expenditure on the kind of the technology that would be needed to avoid a ton of emissions, reductions will not be achieved, Mr. Holmstead said. “They’re not going to have it both ways for much longer,” he said.
+
+        You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+        You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+
+        You were then asked: Do you approve or disapprove of the way Barack Obama is handling his job as President?
+      items:
+        5:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            E.P.A. Says It Will Press on With Greenhouse Gas Regulation
+
+            The Environmental Protection Agency announced a timetable on Thursday for issuing rules limiting greenhouse gas emissions from power plants and oil refineries, signaling a resolve to press ahead on such regulation even as it faces stiffening opposition in Congress.
+
+            The agency said it would propose performance standards for new and refurbished power plants and oil refineries in the coming year. But the E.P.A. was vague on how stringent the rules would be and how deep a reduction in carbon dioxide emissions would result. Gina McCarthy, the assistant administrator for air and radiation, said the rules would be “cost-effective” but the agency declined to be more specific, saying only that the agency would consider the costs and benefits of available control technologies.
+
+            Power plants and refineries are the nation’s top emitters of carbon dioxide, a greenhouse gas that has been linked to global warming. Having declared greenhouse gases to be a threat to public health last year, the agency began regulating those emissions on Jan. 2 under the Clean Air Act.
+
+            The rules for new power plants and refineries are certain to be challenged by industry, some states, and many in the House of Representatives who have vowed to limit the agency’s regulatory powers.
+
+            On one level, the E.P.A. seemed to be flexing its muscle after drawing criticism from environmental groups for recently deciding to delay issuing standards on conventional pollutants from industrial boilers. But by isolating only power plants and refineries, the agency also seemed to signal that for now, at least, it will go after only big industrial sources.
+
+            Coal-fired power plants already face a cascade of new regulations scheduled to take effect in coming months covering their emissions of sulfur dioxide and nitrogen oxides, mercury and other pollutants. By putting utilities on notice that it is adding carbon dioxide to the pollutant list, the E.P.A. is increasing pressure on utilities to shut down older coal-fired plants.
+
+            Jeffrey R. Holmstead, who held Ms. McCarthy’s post under President George W. Bush, noted that the agency was “studious in avoiding” a definition of “cost-effective.”
+
+            “I think it’s just their way of saying, what we intend to do will be reasonable,” he said. The E.P.A., he said, has intermittently talked about reductions in carbon dioxide emissions that would pay for themselves because they resulted from improvements in energy efficiency, for example.
+
+            But unless the agency demands a fairly high expenditure on the kind of the technology that would be needed to avoid a ton of emissions, reductions will not be achieved, Mr. Holmstead said. “They’re not going to have it both ways for much longer,” he said.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        6:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            E.P.A. Says It Will Press on With Greenhouse Gas Regulation
+
+            The Environmental Protection Agency announced a timetable on Thursday for issuing rules limiting greenhouse gas emissions from power plants and oil refineries, signaling a resolve to press ahead on such regulation even as it faces stiffening opposition in Congress.
+
+            The agency said it would propose performance standards for new and refurbished power plants and oil refineries in the coming year. But the E.P.A. was vague on how stringent the rules would be and how deep a reduction in carbon dioxide emissions would result. Gina McCarthy, the assistant administrator for air and radiation, said the rules would be “cost-effective” but the agency declined to be more specific, saying only that the agency would consider the costs and benefits of available control technologies.
+
+            Power plants and refineries are the nation’s top emitters of carbon dioxide, a greenhouse gas that has been linked to global warming. Having declared greenhouse gases to be a threat to public health last year, the agency began regulating those emissions on Jan. 2 under the Clean Air Act.
+
+            The rules for new power plants and refineries are certain to be challenged by industry, some states, and many in the House of Representatives who have vowed to limit the agency’s regulatory powers.
+
+            On one level, the E.P.A. seemed to be flexing its muscle after drawing criticism from environmental groups for recently deciding to delay issuing standards on conventional pollutants from industrial boilers. But by isolating only power plants and refineries, the agency also seemed to signal that for now, at least, it will go after only big industrial sources.
+
+            Coal-fired power plants already face a cascade of new regulations scheduled to take effect in coming months covering their emissions of sulfur dioxide and nitrogen oxides, mercury and other pollutants. By putting utilities on notice that it is adding carbon dioxide to the pollutant list, the E.P.A. is increasing pressure on utilities to shut down older coal-fired plants.
+
+            Jeffrey R. Holmstead, who held Ms. McCarthy’s post under President George W. Bush, noted that the agency was “studious in avoiding” a definition of “cost-effective.”
+
+            “I think it’s just their way of saying, what we intend to do will be reasonable,” he said. The E.P.A., he said, has intermittently talked about reductions in carbon dioxide emissions that would pay for themselves because they resulted from improvements in energy efficiency, for example.
+
+            But unless the agency demands a fairly high expenditure on the kind of the technology that would be needed to avoid a ton of emissions, reductions will not be achieved, Mr. Holmstead said. “They’re not going to have it both ways for much longer,” he said.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        7:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            E.P.A. Says It Will Press on With Greenhouse Gas Regulation
+
+            The Environmental Protection Agency announced a timetable on Thursday for issuing rules limiting greenhouse gas emissions from power plants and oil refineries, signaling a resolve to press ahead on such regulation even as it faces stiffening opposition in Congress.
+
+            The agency said it would propose performance standards for new and refurbished power plants and oil refineries in the coming year. But the E.P.A. was vague on how stringent the rules would be and how deep a reduction in carbon dioxide emissions would result. Gina McCarthy, the assistant administrator for air and radiation, said the rules would be “cost-effective” but the agency declined to be more specific, saying only that the agency would consider the costs and benefits of available control technologies.
+
+            Power plants and refineries are the nation’s top emitters of carbon dioxide, a greenhouse gas that has been linked to global warming. Having declared greenhouse gases to be a threat to public health last year, the agency began regulating those emissions on Jan. 2 under the Clean Air Act.
+
+            The rules for new power plants and refineries are certain to be challenged by industry, some states, and many in the House of Representatives who have vowed to limit the agency’s regulatory powers.
+
+            On one level, the E.P.A. seemed to be flexing its muscle after drawing criticism from environmental groups for recently deciding to delay issuing standards on conventional pollutants from industrial boilers. But by isolating only power plants and refineries, the agency also seemed to signal that for now, at least, it will go after only big industrial sources.
+
+            Coal-fired power plants already face a cascade of new regulations scheduled to take effect in coming months covering their emissions of sulfur dioxide and nitrogen oxides, mercury and other pollutants. By putting utilities on notice that it is adding carbon dioxide to the pollutant list, the E.P.A. is increasing pressure on utilities to shut down older coal-fired plants.
+
+            Jeffrey R. Holmstead, who held Ms. McCarthy’s post under President George W. Bush, noted that the agency was “studious in avoiding” a definition of “cost-effective.”
+
+            “I think it’s just their way of saying, what we intend to do will be reasonable,” he said. The E.P.A., he said, has intermittently talked about reductions in carbon dioxide emissions that would pay for themselves because they resulted from improvements in energy efficiency, for example.
+
+            But unless the agency demands a fairly high expenditure on the kind of the technology that would be needed to avoid a ton of emissions, reductions will not be achieved, Mr. Holmstead said. “They’re not going to have it both ways for much longer,” he said.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        8:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            E.P.A. Says It Will Press on With Greenhouse Gas Regulation
+
+            The Environmental Protection Agency announced a timetable on Thursday for issuing rules limiting greenhouse gas emissions from power plants and oil refineries, signaling a resolve to press ahead on such regulation even as it faces stiffening opposition in Congress.
+
+            The agency said it would propose performance standards for new and refurbished power plants and oil refineries in the coming year. But the E.P.A. was vague on how stringent the rules would be and how deep a reduction in carbon dioxide emissions would result. Gina McCarthy, the assistant administrator for air and radiation, said the rules would be “cost-effective” but the agency declined to be more specific, saying only that the agency would consider the costs and benefits of available control technologies.
+
+            Power plants and refineries are the nation’s top emitters of carbon dioxide, a greenhouse gas that has been linked to global warming. Having declared greenhouse gases to be a threat to public health last year, the agency began regulating those emissions on Jan. 2 under the Clean Air Act.
+
+            The rules for new power plants and refineries are certain to be challenged by industry, some states, and many in the House of Representatives who have vowed to limit the agency’s regulatory powers.
+
+            On one level, the E.P.A. seemed to be flexing its muscle after drawing criticism from environmental groups for recently deciding to delay issuing standards on conventional pollutants from industrial boilers. But by isolating only power plants and refineries, the agency also seemed to signal that for now, at least, it will go after only big industrial sources.
+
+            Coal-fired power plants already face a cascade of new regulations scheduled to take effect in coming months covering their emissions of sulfur dioxide and nitrogen oxides, mercury and other pollutants. By putting utilities on notice that it is adding carbon dioxide to the pollutant list, the E.P.A. is increasing pressure on utilities to shut down older coal-fired plants.
+
+            Jeffrey R. Holmstead, who held Ms. McCarthy’s post under President George W. Bush, noted that the agency was “studious in avoiding” a definition of “cost-effective.”
+
+            “I think it’s just their way of saying, what we intend to do will be reasonable,” he said. The E.P.A., he said, has intermittently talked about reductions in carbon dioxide emissions that would pay for themselves because they resulted from improvements in energy efficiency, for example.
+
+            But unless the agency demands a fairly high expenditure on the kind of the technology that would be needed to avoid a ton of emissions, reductions will not be achieved, Mr. Holmstead said. “They’re not going to have it both ways for much longer,” he said.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+    - raw_values: {XTESS088: 3, DOV_Order_First: 1}
+      condition_num: 4
+      factors: {article: control, block_order: b_first}
+      text: |-
+        Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+        To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+        Male pattern baldness: What causes it?
+
+        By Rosie Mestel, Los Angeles Times
+
+        January 5, 2011, 6:39 a.m.
+
+        Why do so many men go bald? What exactly changes on their heads? Hot off the lab bench: Men go bald because the follicles from which their hairs sprout run out of special progenitor cells with which to make the hair.
+
+        Normally, inside hair follicles a region called “the bulge” contains a packet of adult stem cells from which the hair is replenished. Scientists have theorized that these stem cells might simply run out in those prone to male-pattern baldness.
+
+        To test this, a team of researchers at the University of Pennsylvania (and, it seems, a few other places) looked at hair follicles from discarded bits of scalp from 54 men seeking hair transplants. Comparing the follicles from still-hairy samples of these scalps with non-hairy samples, the researchers found:
+
+        1) The hair follicle stem cells were still there
+
+        2) Another set of cells — known as hair progenitor stem cells — were depleted.
+
+        The scientists concluded that somehow, for some reason, the stem cells don’t transform into progenitor cells anymore. That makes male-pattern baldness similar to alopecia areata, a reversible kind of hair loss.
+
+        All well and good, but what does that mean for a person who has lost his hair and wants it back? Maybe nothing right now, but the scientists do note that the results suggest “potential reversibility of this condition.” And, they add, these and their other findings suggest the hair follicle is a fairly complicated place. The new info should help them develop therapies down the road for a range of hair and skin disorders.
+
+        You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+        You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+
+        You were then asked: Do you approve or disapprove of the way Barack Obama is handling each of these issues?
+        Education
+        Energy
+        Healthcare
+        Situation in Afghanistan
+        Jobs
+        (the issues were shown in a random order)
+      items:
+        0:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            Male pattern baldness: What causes it?
+
+            By Rosie Mestel, Los Angeles Times
+
+            January 5, 2011, 6:39 a.m.
+
+            Why do so many men go bald? What exactly changes on their heads? Hot off the lab bench: Men go bald because the follicles from which their hairs sprout run out of special progenitor cells with which to make the hair.
+
+            Normally, inside hair follicles a region called “the bulge” contains a packet of adult stem cells from which the hair is replenished. Scientists have theorized that these stem cells might simply run out in those prone to male-pattern baldness.
+
+            To test this, a team of researchers at the University of Pennsylvania (and, it seems, a few other places) looked at hair follicles from discarded bits of scalp from 54 men seeking hair transplants. Comparing the follicles from still-hairy samples of these scalps with non-hairy samples, the researchers found:
+
+            1) The hair follicle stem cells were still there
+
+            2) Another set of cells — known as hair progenitor stem cells — were depleted.
+
+            The scientists concluded that somehow, for some reason, the stem cells don’t transform into progenitor cells anymore. That makes male-pattern baldness similar to alopecia areata, a reversible kind of hair loss.
+
+            All well and good, but what does that mean for a person who has lost his hair and wants it back? Maybe nothing right now, but the scientists do note that the results suggest “potential reversibility of this condition.” And, they add, these and their other findings suggest the hair follicle is a fairly complicated place. The new info should help them develop therapies down the road for a range of hair and skin disorders.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        1:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            Male pattern baldness: What causes it?
+
+            By Rosie Mestel, Los Angeles Times
+
+            January 5, 2011, 6:39 a.m.
+
+            Why do so many men go bald? What exactly changes on their heads? Hot off the lab bench: Men go bald because the follicles from which their hairs sprout run out of special progenitor cells with which to make the hair.
+
+            Normally, inside hair follicles a region called “the bulge” contains a packet of adult stem cells from which the hair is replenished. Scientists have theorized that these stem cells might simply run out in those prone to male-pattern baldness.
+
+            To test this, a team of researchers at the University of Pennsylvania (and, it seems, a few other places) looked at hair follicles from discarded bits of scalp from 54 men seeking hair transplants. Comparing the follicles from still-hairy samples of these scalps with non-hairy samples, the researchers found:
+
+            1) The hair follicle stem cells were still there
+
+            2) Another set of cells — known as hair progenitor stem cells — were depleted.
+
+            The scientists concluded that somehow, for some reason, the stem cells don’t transform into progenitor cells anymore. That makes male-pattern baldness similar to alopecia areata, a reversible kind of hair loss.
+
+            All well and good, but what does that mean for a person who has lost his hair and wants it back? Maybe nothing right now, but the scientists do note that the results suggest “potential reversibility of this condition.” And, they add, these and their other findings suggest the hair follicle is a fairly complicated place. The new info should help them develop therapies down the road for a range of hair and skin disorders.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        2:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            Male pattern baldness: What causes it?
+
+            By Rosie Mestel, Los Angeles Times
+
+            January 5, 2011, 6:39 a.m.
+
+            Why do so many men go bald? What exactly changes on their heads? Hot off the lab bench: Men go bald because the follicles from which their hairs sprout run out of special progenitor cells with which to make the hair.
+
+            Normally, inside hair follicles a region called “the bulge” contains a packet of adult stem cells from which the hair is replenished. Scientists have theorized that these stem cells might simply run out in those prone to male-pattern baldness.
+
+            To test this, a team of researchers at the University of Pennsylvania (and, it seems, a few other places) looked at hair follicles from discarded bits of scalp from 54 men seeking hair transplants. Comparing the follicles from still-hairy samples of these scalps with non-hairy samples, the researchers found:
+
+            1) The hair follicle stem cells were still there
+
+            2) Another set of cells — known as hair progenitor stem cells — were depleted.
+
+            The scientists concluded that somehow, for some reason, the stem cells don’t transform into progenitor cells anymore. That makes male-pattern baldness similar to alopecia areata, a reversible kind of hair loss.
+
+            All well and good, but what does that mean for a person who has lost his hair and wants it back? Maybe nothing right now, but the scientists do note that the results suggest “potential reversibility of this condition.” And, they add, these and their other findings suggest the hair follicle is a fairly complicated place. The new info should help them develop therapies down the road for a range of hair and skin disorders.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        3:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            Male pattern baldness: What causes it?
+
+            By Rosie Mestel, Los Angeles Times
+
+            January 5, 2011, 6:39 a.m.
+
+            Why do so many men go bald? What exactly changes on their heads? Hot off the lab bench: Men go bald because the follicles from which their hairs sprout run out of special progenitor cells with which to make the hair.
+
+            Normally, inside hair follicles a region called “the bulge” contains a packet of adult stem cells from which the hair is replenished. Scientists have theorized that these stem cells might simply run out in those prone to male-pattern baldness.
+
+            To test this, a team of researchers at the University of Pennsylvania (and, it seems, a few other places) looked at hair follicles from discarded bits of scalp from 54 men seeking hair transplants. Comparing the follicles from still-hairy samples of these scalps with non-hairy samples, the researchers found:
+
+            1) The hair follicle stem cells were still there
+
+            2) Another set of cells — known as hair progenitor stem cells — were depleted.
+
+            The scientists concluded that somehow, for some reason, the stem cells don’t transform into progenitor cells anymore. That makes male-pattern baldness similar to alopecia areata, a reversible kind of hair loss.
+
+            All well and good, but what does that mean for a person who has lost his hair and wants it back? Maybe nothing right now, but the scientists do note that the results suggest “potential reversibility of this condition.” And, they add, these and their other findings suggest the hair follicle is a fairly complicated place. The new info should help them develop therapies down the road for a range of hair and skin disorders.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        4:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            Male pattern baldness: What causes it?
+
+            By Rosie Mestel, Los Angeles Times
+
+            January 5, 2011, 6:39 a.m.
+
+            Why do so many men go bald? What exactly changes on their heads? Hot off the lab bench: Men go bald because the follicles from which their hairs sprout run out of special progenitor cells with which to make the hair.
+
+            Normally, inside hair follicles a region called “the bulge” contains a packet of adult stem cells from which the hair is replenished. Scientists have theorized that these stem cells might simply run out in those prone to male-pattern baldness.
+
+            To test this, a team of researchers at the University of Pennsylvania (and, it seems, a few other places) looked at hair follicles from discarded bits of scalp from 54 men seeking hair transplants. Comparing the follicles from still-hairy samples of these scalps with non-hairy samples, the researchers found:
+
+            1) The hair follicle stem cells were still there
+
+            2) Another set of cells — known as hair progenitor stem cells — were depleted.
+
+            The scientists concluded that somehow, for some reason, the stem cells don’t transform into progenitor cells anymore. That makes male-pattern baldness similar to alopecia areata, a reversible kind of hair loss.
+
+            All well and good, but what does that mean for a person who has lost his hair and wants it back? Maybe nothing right now, but the scientists do note that the results suggest “potential reversibility of this condition.” And, they add, these and their other findings suggest the hair follicle is a fairly complicated place. The new info should help them develop therapies down the road for a range of hair and skin disorders.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        6:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            Male pattern baldness: What causes it?
+
+            By Rosie Mestel, Los Angeles Times
+
+            January 5, 2011, 6:39 a.m.
+
+            Why do so many men go bald? What exactly changes on their heads? Hot off the lab bench: Men go bald because the follicles from which their hairs sprout run out of special progenitor cells with which to make the hair.
+
+            Normally, inside hair follicles a region called “the bulge” contains a packet of adult stem cells from which the hair is replenished. Scientists have theorized that these stem cells might simply run out in those prone to male-pattern baldness.
+
+            To test this, a team of researchers at the University of Pennsylvania (and, it seems, a few other places) looked at hair follicles from discarded bits of scalp from 54 men seeking hair transplants. Comparing the follicles from still-hairy samples of these scalps with non-hairy samples, the researchers found:
+
+            1) The hair follicle stem cells were still there
+
+            2) Another set of cells — known as hair progenitor stem cells — were depleted.
+
+            The scientists concluded that somehow, for some reason, the stem cells don’t transform into progenitor cells anymore. That makes male-pattern baldness similar to alopecia areata, a reversible kind of hair loss.
+
+            All well and good, but what does that mean for a person who has lost his hair and wants it back? Maybe nothing right now, but the scientists do note that the results suggest “potential reversibility of this condition.” And, they add, these and their other findings suggest the hair follicle is a fairly complicated place. The new info should help them develop therapies down the road for a range of hair and skin disorders.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        7:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            Male pattern baldness: What causes it?
+
+            By Rosie Mestel, Los Angeles Times
+
+            January 5, 2011, 6:39 a.m.
+
+            Why do so many men go bald? What exactly changes on their heads? Hot off the lab bench: Men go bald because the follicles from which their hairs sprout run out of special progenitor cells with which to make the hair.
+
+            Normally, inside hair follicles a region called “the bulge” contains a packet of adult stem cells from which the hair is replenished. Scientists have theorized that these stem cells might simply run out in those prone to male-pattern baldness.
+
+            To test this, a team of researchers at the University of Pennsylvania (and, it seems, a few other places) looked at hair follicles from discarded bits of scalp from 54 men seeking hair transplants. Comparing the follicles from still-hairy samples of these scalps with non-hairy samples, the researchers found:
+
+            1) The hair follicle stem cells were still there
+
+            2) Another set of cells — known as hair progenitor stem cells — were depleted.
+
+            The scientists concluded that somehow, for some reason, the stem cells don’t transform into progenitor cells anymore. That makes male-pattern baldness similar to alopecia areata, a reversible kind of hair loss.
+
+            All well and good, but what does that mean for a person who has lost his hair and wants it back? Maybe nothing right now, but the scientists do note that the results suggest “potential reversibility of this condition.” And, they add, these and their other findings suggest the hair follicle is a fairly complicated place. The new info should help them develop therapies down the road for a range of hair and skin disorders.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        8:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            Male pattern baldness: What causes it?
+
+            By Rosie Mestel, Los Angeles Times
+
+            January 5, 2011, 6:39 a.m.
+
+            Why do so many men go bald? What exactly changes on their heads? Hot off the lab bench: Men go bald because the follicles from which their hairs sprout run out of special progenitor cells with which to make the hair.
+
+            Normally, inside hair follicles a region called “the bulge” contains a packet of adult stem cells from which the hair is replenished. Scientists have theorized that these stem cells might simply run out in those prone to male-pattern baldness.
+
+            To test this, a team of researchers at the University of Pennsylvania (and, it seems, a few other places) looked at hair follicles from discarded bits of scalp from 54 men seeking hair transplants. Comparing the follicles from still-hairy samples of these scalps with non-hairy samples, the researchers found:
+
+            1) The hair follicle stem cells were still there
+
+            2) Another set of cells — known as hair progenitor stem cells — were depleted.
+
+            The scientists concluded that somehow, for some reason, the stem cells don’t transform into progenitor cells anymore. That makes male-pattern baldness similar to alopecia areata, a reversible kind of hair loss.
+
+            All well and good, but what does that mean for a person who has lost his hair and wants it back? Maybe nothing right now, but the scientists do note that the results suggest “potential reversibility of this condition.” And, they add, these and their other findings suggest the hair follicle is a fairly complicated place. The new info should help them develop therapies down the road for a range of hair and skin disorders.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+    - raw_values: {XTESS088: 3, DOV_Order_First: 2}
+      condition_num: 5
+      factors: {article: control, block_order: c_first}
+      text: |-
+        Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+        To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+        Male pattern baldness: What causes it?
+
+        By Rosie Mestel, Los Angeles Times
+
+        January 5, 2011, 6:39 a.m.
+
+        Why do so many men go bald? What exactly changes on their heads? Hot off the lab bench: Men go bald because the follicles from which their hairs sprout run out of special progenitor cells with which to make the hair.
+
+        Normally, inside hair follicles a region called “the bulge” contains a packet of adult stem cells from which the hair is replenished. Scientists have theorized that these stem cells might simply run out in those prone to male-pattern baldness.
+
+        To test this, a team of researchers at the University of Pennsylvania (and, it seems, a few other places) looked at hair follicles from discarded bits of scalp from 54 men seeking hair transplants. Comparing the follicles from still-hairy samples of these scalps with non-hairy samples, the researchers found:
+
+        1) The hair follicle stem cells were still there
+
+        2) Another set of cells — known as hair progenitor stem cells — were depleted.
+
+        The scientists concluded that somehow, for some reason, the stem cells don’t transform into progenitor cells anymore. That makes male-pattern baldness similar to alopecia areata, a reversible kind of hair loss.
+
+        All well and good, but what does that mean for a person who has lost his hair and wants it back? Maybe nothing right now, but the scientists do note that the results suggest “potential reversibility of this condition.” And, they add, these and their other findings suggest the hair follicle is a fairly complicated place. The new info should help them develop therapies down the road for a range of hair and skin disorders.
+
+        You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+        You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+
+        You were then asked: Do you approve or disapprove of the way Barack Obama is handling his job as President?
+      items:
+        5:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            Male pattern baldness: What causes it?
+
+            By Rosie Mestel, Los Angeles Times
+
+            January 5, 2011, 6:39 a.m.
+
+            Why do so many men go bald? What exactly changes on their heads? Hot off the lab bench: Men go bald because the follicles from which their hairs sprout run out of special progenitor cells with which to make the hair.
+
+            Normally, inside hair follicles a region called “the bulge” contains a packet of adult stem cells from which the hair is replenished. Scientists have theorized that these stem cells might simply run out in those prone to male-pattern baldness.
+
+            To test this, a team of researchers at the University of Pennsylvania (and, it seems, a few other places) looked at hair follicles from discarded bits of scalp from 54 men seeking hair transplants. Comparing the follicles from still-hairy samples of these scalps with non-hairy samples, the researchers found:
+
+            1) The hair follicle stem cells were still there
+
+            2) Another set of cells — known as hair progenitor stem cells — were depleted.
+
+            The scientists concluded that somehow, for some reason, the stem cells don’t transform into progenitor cells anymore. That makes male-pattern baldness similar to alopecia areata, a reversible kind of hair loss.
+
+            All well and good, but what does that mean for a person who has lost his hair and wants it back? Maybe nothing right now, but the scientists do note that the results suggest “potential reversibility of this condition.” And, they add, these and their other findings suggest the hair follicle is a fairly complicated place. The new info should help them develop therapies down the road for a range of hair and skin disorders.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        6:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            Male pattern baldness: What causes it?
+
+            By Rosie Mestel, Los Angeles Times
+
+            January 5, 2011, 6:39 a.m.
+
+            Why do so many men go bald? What exactly changes on their heads? Hot off the lab bench: Men go bald because the follicles from which their hairs sprout run out of special progenitor cells with which to make the hair.
+
+            Normally, inside hair follicles a region called “the bulge” contains a packet of adult stem cells from which the hair is replenished. Scientists have theorized that these stem cells might simply run out in those prone to male-pattern baldness.
+
+            To test this, a team of researchers at the University of Pennsylvania (and, it seems, a few other places) looked at hair follicles from discarded bits of scalp from 54 men seeking hair transplants. Comparing the follicles from still-hairy samples of these scalps with non-hairy samples, the researchers found:
+
+            1) The hair follicle stem cells were still there
+
+            2) Another set of cells — known as hair progenitor stem cells — were depleted.
+
+            The scientists concluded that somehow, for some reason, the stem cells don’t transform into progenitor cells anymore. That makes male-pattern baldness similar to alopecia areata, a reversible kind of hair loss.
+
+            All well and good, but what does that mean for a person who has lost his hair and wants it back? Maybe nothing right now, but the scientists do note that the results suggest “potential reversibility of this condition.” And, they add, these and their other findings suggest the hair follicle is a fairly complicated place. The new info should help them develop therapies down the road for a range of hair and skin disorders.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        7:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            Male pattern baldness: What causes it?
+
+            By Rosie Mestel, Los Angeles Times
+
+            January 5, 2011, 6:39 a.m.
+
+            Why do so many men go bald? What exactly changes on their heads? Hot off the lab bench: Men go bald because the follicles from which their hairs sprout run out of special progenitor cells with which to make the hair.
+
+            Normally, inside hair follicles a region called “the bulge” contains a packet of adult stem cells from which the hair is replenished. Scientists have theorized that these stem cells might simply run out in those prone to male-pattern baldness.
+
+            To test this, a team of researchers at the University of Pennsylvania (and, it seems, a few other places) looked at hair follicles from discarded bits of scalp from 54 men seeking hair transplants. Comparing the follicles from still-hairy samples of these scalps with non-hairy samples, the researchers found:
+
+            1) The hair follicle stem cells were still there
+
+            2) Another set of cells — known as hair progenitor stem cells — were depleted.
+
+            The scientists concluded that somehow, for some reason, the stem cells don’t transform into progenitor cells anymore. That makes male-pattern baldness similar to alopecia areata, a reversible kind of hair loss.
+
+            All well and good, but what does that mean for a person who has lost his hair and wants it back? Maybe nothing right now, but the scientists do note that the results suggest “potential reversibility of this condition.” And, they add, these and their other findings suggest the hair follicle is a fairly complicated place. The new info should help them develop therapies down the road for a range of hair and skin disorders.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+        8:
+          condition_text: |-
+            Thank you for agreeing to participate in our study. Our aim is to learn more about how individuals read newspaper articles and what kinds of information they remember.
+
+            To begin, please read the following story that appeared recently in a national newspaper. After you complete the story, we will ask you a couple of questions about what you’ve read.
+
+            Male pattern baldness: What causes it?
+
+            By Rosie Mestel, Los Angeles Times
+
+            January 5, 2011, 6:39 a.m.
+
+            Why do so many men go bald? What exactly changes on their heads? Hot off the lab bench: Men go bald because the follicles from which their hairs sprout run out of special progenitor cells with which to make the hair.
+
+            Normally, inside hair follicles a region called “the bulge” contains a packet of adult stem cells from which the hair is replenished. Scientists have theorized that these stem cells might simply run out in those prone to male-pattern baldness.
+
+            To test this, a team of researchers at the University of Pennsylvania (and, it seems, a few other places) looked at hair follicles from discarded bits of scalp from 54 men seeking hair transplants. Comparing the follicles from still-hairy samples of these scalps with non-hairy samples, the researchers found:
+
+            1) The hair follicle stem cells were still there
+
+            2) Another set of cells — known as hair progenitor stem cells — were depleted.
+
+            The scientists concluded that somehow, for some reason, the stem cells don’t transform into progenitor cells anymore. That makes male-pattern baldness similar to alopecia areata, a reversible kind of hair loss.
+
+            All well and good, but what does that mean for a person who has lost his hair and wants it back? Maybe nothing right now, but the scientists do note that the results suggest “potential reversibility of this condition.” And, they add, these and their other findings suggest the hair follicle is a fairly complicated place. The new info should help them develop therapies down the road for a range of hair and skin disorders.
+
+            You were then asked: We want to know what you recall from what you just read. Take a few minutes and write down what the story was about. This would include any information the story gave and anything else you recall from the story. Don’t be concerned about spelling or grammar.
+
+            You were then asked: Next, we want you to list any reactions and feelings you had while reading the story. We do not want you to tell us more about the story itself, but rather to tell us about your subjective reactions, thoughts, and feelings to the story as you read it. Don’t be concerned about spelling or grammar.
+
+outcomes:
+  - var: QB_1
+    task_num: 0
+    question: |-
+      Do you approve or disapprove of the way Barack Obama is handling each of these issues?
+      Education
+      Report only your answer for this issue.
+    scale: {min: 1, max: 5, min_label: "Strongly approve", mid_label: "Neither approve nor disapprove", max_label: "Strongly disapprove"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: QB_2
+    task_num: 1
+    question: |-
+      Do you approve or disapprove of the way Barack Obama is handling each of these issues?
+      Energy
+      Report only your answer for this issue.
+    scale: {min: 1, max: 5, min_label: "Strongly approve", mid_label: "Neither approve nor disapprove", max_label: "Strongly disapprove"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: QB_3
+    task_num: 2
+    question: |-
+      Do you approve or disapprove of the way Barack Obama is handling each of these issues?
+      Healthcare
+      Report only your answer for this issue.
+    scale: {min: 1, max: 5, min_label: "Strongly approve", mid_label: "Neither approve nor disapprove", max_label: "Strongly disapprove"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: QB_4
+    task_num: 3
+    question: |-
+      Do you approve or disapprove of the way Barack Obama is handling each of these issues?
+      Situation in Afghanistan
+      Report only your answer for this issue.
+    scale: {min: 1, max: 5, min_label: "Strongly approve", mid_label: "Neither approve nor disapprove", max_label: "Strongly disapprove"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: QB_5
+    task_num: 4
+    question: |-
+      Do you approve or disapprove of the way Barack Obama is handling each of these issues?
+      Jobs
+      Report only your answer for this issue.
+    scale: {min: 1, max: 5, min_label: "Strongly approve", mid_label: "Neither approve nor disapprove", max_label: "Strongly disapprove"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: QC
+    task_num: 5
+    question: Do you approve or disapprove of the way Barack Obama is handling his job as President?
+    scale: {min: 1, max: 5, min_label: "Strongly approve", mid_label: "Neither approve nor disapprove", max_label: "Strongly disapprove"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: QD_1
+    task_num: 6
+    question: |-
+      In your opinion, what is the most important issue facing the U.S. today?
+      (1) Taxes
+      (2) Education
+      (3) War on terrorism
+      (4) Situation in Iraq
+      (5) Economy
+      (6) Healthcare
+      (7) Jobs
+      (8) Foreign policy
+      (9) Race relations
+      (10) Environment
+      (11) Immigration
+      (12) Situation in Afghanistan
+      (13) Energy
+      (14) Other (please specify)
+      Answer with the number of the option.
+    scale: {min: 1, max: 14, nominal: true}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14}
+  - var: QD_2
+    task_num: 7
+    question: |-
+      How often do you watch each of the following on television or on the Internet?
+      National network news programs such as NBC Nightly News, ABC World News Tonight, or The CBS Evening News
+      Report only your answer for this item.
+    scale: {min: 1, max: 5, min_label: "Three times a week or more", mid_label: "One to three times a month", max_label: "Never"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: QD_3
+    task_num: 8
+    question: |-
+      How often do you watch each of the following on television or on the Internet?
+      Cable news networks such as CNN, MSNBC, or Fox News
+      Report only your answer for this item.
+    scale: {min: 1, max: 5, min_label: "Three times a week or more", mid_label: "One to three times a month", max_label: "Never"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+missing_codes: [-1]
+# Every outcome declares its own recode; this default is never reached.
+response_recode: {1: 1}
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: XPARTY7
+  ideology: XIDEO
+  religion: XREL1
+  religious_attendance: XREL2

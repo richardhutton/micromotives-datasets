@@ -1,0 +1,303 @@
+study_id: nk9jd
+source: tess
+title: "Can We Reduce Affective Polarization in the Mass Public? (Levendusky, TESS3 205)"
+data_file: Data and Materials/unz/TESS205_Levendusky_Client.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+comparable_to_socsci210: true
+participant_id_var: CaseID
+
+notes: |-
+  TESS3 205 (Matthew Levendusky; GfK KnowledgePanel), fielded 15 to 23 April
+  2016 (response-rate report). The .sav has 2,823 rows, CaseID unique (the
+  report says 2,821 completes; all 2,823 rows in the file are built, and
+  2,808 of them answered at least one outcome). participant_id is CaseID. Deposit
+  OSF nk9jd: Proposal/Levendusky741.pdf (the proposal, TESS-0741) and
+  Data and Materials/Levendusky741.zip, unpacked to Data and Materials/unz/
+  (the .sav, the fielded questionnaire TESS205_Levendusky_v3.00.docx, the
+  panel methodology and the response-rate report). The questionnaire .docx,
+  opened as a zip, has no word/media/ and no word/charts/: no picture or chart
+  anywhere in the instrument.
+
+  Line citations are 1-based line numbers in
+    Q = Data and Materials/unz/TESS205_Levendusky_v3.00.txt (textutil from the .docx).
+
+
+  DESIGN
+
+  XTESS205 (Q 18; .sav labels A-D): four arms, each a short task, then the
+  same outcomes for everyone. One factor, `exercise`:
+    1 A  american_identity  (728): Q3A, pick from a list why most people are
+         proud to be Americans; Q4A, write your own reason (Q 81-99).
+    2 B  party_reflection   (682): Q3B, write two things you DISLIKE about
+         your own party; Q4B, two things you LIKE about the other party
+         (Q 117-134).
+    3 C  self_affirmation   (698): Q3C, pick the characteristic or value MOST
+         important to you; Q4C, write about a time it made you feel good
+         (Q 136-156).
+    4 D  control            (715): Q3D, how important is a characteristic
+         drawn at random; Q4D, write about the next place you would like to
+         go on vacation (Q 168-198).
+  Before the arms everyone answered Q1/Q2A-C, party identification (Q 52-79),
+  which is not an outcome (nothing had been shown yet) and feeds the party
+  fills below.
+
+
+  CONDITION TEXT
+
+  Each arm's screens word-for-word, joined by words of ours that narrate what
+  the respondent was asked to do (CONVENTIONS, "Narrating what the respondent
+  did"). ADDED words, all of them: "You were first asked:", "You were then
+  asked to write an answer to:", "You were asked to write two answers to:",
+  "You were then asked to write two answers to:", and in arm D the clause
+  "(here the screen named one characteristic, drawn at random from: athletic
+  ability, artistic ability, intelligence/getting good grades, creativity,
+  musical talent, sense of humor, physical attractiveness, business skills)".
+  Earlier answers are never stated, only what was asked.
+  DROPPED from every arm (survey mechanics, as "on the following pages"): "To
+  help with that, the next screen arrow will not appear for a few moments to
+  give you time to write out your answer." The sentence before it, "Please
+  take your time and do not rush.", is kept. Q3A's "[O: small text box]" and
+  the text-box directives are layout.
+
+  FILLS (respondent_vars). Arm B's party names: Q's directive, first true
+  branch, in Q's order: Q1=1 Democrat, Q1=2 Republican, Q2C=1 Democrat, Q2C=2
+  Republican, Dov_party=1 Democrat, Dov_party=2 Republican (other party
+  swapped). Rewritten into quex's `[IF X=n: word; ...]` spelling (Q writes
+  "If Q1=1, insert: Democrat", which quex parses but would render with a
+  leading colon); the words are Q's. Every respondent resolves: Dov_party is
+  set for all 57 who refused both Q1 and Q2C, and the 4 who refused Q1 but
+  answered Q2C take Q2C (checked in the data). Q3B's "a Democrat quite often"
+  (no comma) and Q4B's "a Democrat, quite often" are each kept as Q prints.
+  Arm C's Q4C reads "your [Q3C Response]"; the fill is taken from the
+  lower-case insert list Q itself gives for the same response at Q4C2 (Q 160),
+  which is a JUDGEMENT about case only. Q4C was asked only if Q3C=1-8 (Q 148):
+  the 13 arm-C respondents who refused Q3C saw no writing task, so the Q4C
+  paragraph is wrapped in `[IF Q3C=1-8 DISPLAY]` and their condition is the
+  Q3C screen alone.
+  Arm D's Q3D fill (dov_assign, Q 169-184) is NOT in the deposit, so the
+  characteristic cannot be named; the clause above stands in for it
+  (CONVENTIONS, "A per-respondent fill the deposit does not hold"): it is true
+  for every arm-D row and claims only what Q's directive says.
+
+
+  OUTCOMES (6 tasks)
+
+  0: How important is your identity as an American to you? Q4A2 (arm A) /
+     Q4D2 (arm D), asked straight after the writing task; not asked in B or C,
+     so those arms have no task-0 rows. 1 Very important .. 4 Not at all
+     important. An attitude the identity prime is meant to move, not a recall
+     check (rich, 26 Nov).
+  1: Q5, Democratic Party thermometer 0-100.
+  2: Q6, Republican Party thermometer 0-100. Q5/Q6 order randomised and
+     recorded (Dov_order); outcome order is not rendered in any recipe here,
+     and each is asked in its own row.
+  3: Q7, the other party's policies a threat (fill), 1 Strongly agree .. 5
+     Strongly disagree.
+  4: Q8, preferred discussion group, 1 all Democrats .. 7 all Republicans
+     (ordered; not nominal).
+  5: Q10, comfortable with close friends of the other party (fill), 1
+     Extremely .. 4 Not at all comfortable. The .sav label reads
+     "[insert Republican/Democrat]s" (plural); Q reads "who are [fill]?", and
+     Q is followed.
+  NOT BUILT: Q4C2 (importance of the chosen characteristic, arm C only, no
+  comparison arm) and Q3D (arm D, before its writing task; its fill is not in
+  the deposit). Both are part of an arm's task, not outcomes. Missing: -1
+  Refused, dropped per item. The thermometer's slider instruction "Please
+  click on the scale below" is layout.
+
+
+  PERSONA
+
+  GfK KnowledgePanel profile (PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP,
+  PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET) and the
+  panel's xParty7, xIdeo, xRel1, xRel2, as in 345ms. Missing codes that occur:
+  -1 on xIdeo, xRel1, xRel2. xRel1 code 2's label is cut by the .sav limit and
+  restored from Q's XREL1 line (Q 14). Note the condition (arm B) and the
+  outcome fills (Q7, Q10) name the respondent's OWN party as they gave it at
+  Q1/Q2C; they say nothing about what a party's members think, so this is not
+  the X08IVC failure, and party_id stays in the persona.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Accepted: XTESS205 as the assignment (0.83, REVIEW only because the
+  runner-up Dov_party scored 0.08; Dov_party is the fallback party draw for
+  refusers, not an assignment of stimulus). Accepted PPAGE, PPGENDER,
+  PPINCIMP, PPETHM, PPWORK, PPMARIT, xRel1, PPHHSIZE. Region PPREG4 was
+  flagged REVIEW (0.56 against ppreg9 0.33): kept PPREG4, the field every
+  KnowledgePanel recipe here maps. OVERRULED: education PPEDUC (0.97) in
+  favour of PPEDUCAT, the 4-category field the persona crosswalk and every
+  other TESS recipe use. Non-answers: every "Refused"/"Missing"/"Not asked"
+  label accepted as a non-answer; xRel2's "dum7"/"dum8" flagged REVIEW
+  (Jev non-answer, regex disagrees): neither code occurs in the file, so
+  neither is declared. Jev's report was capped on 21 PP* columns, which were
+  checked by hand. No directive refused. Jev changed no decision.
+
+
+  UK CHECK
+
+  Base set (stage 1), uk_fit "out": US parties throughout.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): the arm-D clause lists the eight
+  characteristics word-for-word and claims only that one was drawn at random; no
+  respondent text narrated; every fill matches the data for all 2,808.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): 13,803 rows, 2 conditions, 5 tasks.
+  Their condition 0 (3,544 rows) is exactly our arm A without task 0; their
+  condition 1 (10,259) is exactly arms B, C and D pooled (3,347 + 3,402 +
+  3,510), all carrying arm B's description, so 7,000 rows of the
+  self-affirmation and control arms tell the model they listed things they
+  disliked about their own party. Arm A is described as reading an article,
+  "America: What Makes It Great", which is the proposal's design; the fielded
+  arm was a pick-a-reason question and a writing task. Their tasks are our
+  1-5 with identical counts and identical response distributions (all
+  thermometer values agree to the row); task 0 (Q4A2/Q4D2) is not in theirs.
+  Q8 is described as "1 (a group of all your party) to 7 (a group of all the
+  opposing party)", but the codes run all Democrats .. all Republicans for
+  everyone, so for Republicans their scale is reversed. The run FAILS on
+  n_rows, n_conditions, rows_per_condition and the response distribution
+  (our task 0), all for those reasons; the build was rerun without
+  --crosscheck.
+
+  QC: PASS with one warning, rule 14 on religion: this US religion list
+  (1 Catholic, 2 Evangelical or Protestant ...) has no crosswalk scheme yet,
+  exactly as on zv3wc, a42yg, nhgxf, ztwqy and dehmv (pending; catalogue not
+  edited by a maker).
+
+condition:
+  source_var: XTESS205
+  factors: [exercise]
+  considered_and_rejected:
+    Dov_party: "fallback party for respondents who refused Q1 and Q2C; resolves the party fills (respondent_vars), not an assignment of stimulus"
+    Dov_order: "order of the two thermometers Q5/Q6; outcome order is not rendered, each is its own row"
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {exercise: american_identity}
+      text: |-
+        You were first asked: There are many different reasons why people like America and are proud to be Americans. Below there is a list of reasons why some people are proud to be Americans. Which reason do you think is why most people are proud to be Americans?
+        • America’s record of innovation
+        • The diversity of Americans
+        • Americans’ spirit of individualism
+        • American democracy and the constitution
+        • America’s economic success
+        • America’s natural beauty
+        • America’s system of higher education
+        • Something else not on this list
+
+        You were then asked to write an answer to: In the last question, we asked you why most people are proud to be Americans. Now we want to know what you think. What do you think is the most important reason people like America and are proud to be Americans? You should try your best to be as thorough and convincing, because we want to use these answers to explain to people who have never been to America why Americans are proud of their country and proud to be Americans. Please take your time and do not rush.
+    - raw: 2
+      condition_num: 1
+      factors: {exercise: party_reflection}
+      text: |-
+        You were asked to write two answers to: Even though you think of yourself as a [IF Q1=1: Democrat; IF Q1=2: Republican; IF Q2C=1: Democrat; IF Q2C=2: Republican; IF DOV_PARTY=1: Democrat; IF DOV_PARTY=2: Republican] quite often you find some things that you DISLIKE about the [IF Q1=1: Democrat; IF Q1=2: Republican; IF Q2C=1: Democrat; IF Q2C=2: Republican; IF DOV_PARTY=1: Democrat; IF DOV_PARTY=2: Republican] party. Please tell me two things IMPORTANT TO YOU that you DISLIKE about your own party. Please take your time and do not rush.
+
+        You were then asked to write two answers to: Even though you think of yourself as a [IF Q1=1: Democrat; IF Q1=2: Republican; IF Q2C=1: Democrat; IF Q2C=2: Republican; IF DOV_PARTY=1: Democrat; IF DOV_PARTY=2: Republican], quite often you find some things that you LIKE about the [IF Q1=1: Republican; IF Q1=2: Democrat; IF Q2C=1: Republican; IF Q2C=2: Democrat; IF DOV_PARTY=1: Republican; IF DOV_PARTY=2: Democrat] party. Please tell me two things IMPORTANT TO YOU that you LIKE about the other party. Please take your time and do not rush.
+    - raw: 3
+      condition_num: 2
+      factors: {exercise: self_affirmation}
+      text: |-
+        You were first asked: Below is a list of characteristics and values, some of which may be important to you, some of which may be unimportant. Looking at this list, please select the characteristic or value that is MOST important to you.
+        • Athletic ability
+        • Artistic ability
+        • Intelligence/getting good grades
+        • Creativity
+        • Musical talent
+        • Sense of humor
+        • Physical attractiveness
+        • Business skills
+
+        [IF Q3C=1-8 DISPLAY] You were then asked to write an answer to: Please describe a time in your life when your [IF Q3C=1: athletic ability; IF Q3C=2: artistic ability; IF Q3C=3: intelligence/getting good grades; IF Q3C=4: creativity; IF Q3C=5: musical talent; IF Q3C=6: sense of humor; IF Q3C=7: physical attractiveness; IF Q3C=8: business skills] was important to you and made you feel good about yourself. Focus on your thoughts and feelings, and don’t worry about making spelling or grammar mistakes. We will not share your answers with anyone. Please take your time and do not rush.
+    - raw: 4
+      condition_num: 3
+      factors: {exercise: control}
+      text: |-
+        You were first asked: How important is your (here the screen named one characteristic, drawn at random from: athletic ability, artistic ability, intelligence/getting good grades, creativity, musical talent, sense of humor, physical attractiveness, business skills) to you?
+
+        You were then asked to write an answer to: Think about the next place you would like to go on vacation. Where would you like to go and why? Please take your time and do not rush.
+      items:
+        0:
+          outcome_var: Q4D2
+
+outcomes:
+  - var: Q4A2
+    task_num: 0
+    question: How important is your identity as an American to you?
+    scale: {min: 1, max: 4, min_label: "Very important", max_label: "Not at all important"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  - var: Q5
+    task_num: 1
+    question: >-
+      We’d like you to rate how you feel towards the Democratic Party on a scale of 0 to 100. Zero means very unfavorable and 100 means very favorable. Fifty means you do not feel favorable or unfavorable. How would you rate your feeling toward the Democratic Party?
+    scale: {min: 0, max: 100, min_label: "very unfavorable", max_label: "very favorable"}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: Q6
+    task_num: 2
+    question: >-
+      We’d like you to rate how you feel towards the Republican Party on a scale of 0 to 100. Zero means very unfavorable and 100 means very favorable. Fifty means you do not feel favorable or unfavorable. How would you rate your feeling toward the Republican Party?
+    scale: {min: 0, max: 100, min_label: "very unfavorable", max_label: "very favorable"}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: Q7
+    task_num: 3
+    question: |-
+      Some people say that the [IF Q1=1: Republican; IF Q1=2: Democrat; IF Q2C=1: Republican; IF Q2C=2: Democrat; IF DOV_PARTY=1: Republican; IF DOV_PARTY=2: Democrat] party’s policies are so misguided that they constitute a threat to the nation.
+      Do you strongly agree, somewhat agree, neither agree nor disagree, somewhat disagree, or strongly disagree with that statement?
+    scale: {min: 1, max: 5, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q8
+    task_num: 4
+    question: >-
+      In the future, if you were to discuss politics in a group with other people, what kind of group would you be most interested in joining: one with mostly Democrats, one with mostly Republicans, or one where there is an equal mix of Democrats and Republicans?
+    scale: {min: 1, max: 7, min_label: "A group of all Democrats", mid_label: "A group with an equal number of Democrats and Republicans", max_label: "A group of all Republicans"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: Q10
+    task_num: 5
+    question: >-
+      How comfortable are you having close personal friends who are [IF Q1=1: Republican; IF Q1=2: Democrat; IF Q2C=1: Republican; IF Q2C=2: Democrat; IF DOV_PARTY=1: Republican; IF DOV_PARTY=2: Democrat]?
+    scale: {min: 1, max: 4, min_label: "Extremely comfortable", max_label: "Not at all comfortable"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+
+respondent_vars: [Q1, Q2C, Dov_party, Q3C]
+
+missing_codes: [-1]
+# Every outcome declares its own recode; this default is never reached.
+response_recode: {1: 1}
+
+persona_label_rewrite:
+  # Cut by the .sav label limit; restored word-for-word from Q's XREL1 sample-variable line (Q 14).
+  xRel1:
+    2: "Evangelical or Protestant Christian (Baptist, Lutheran, Methodist, Presbyterian, Episcopalian, Pentecostal, Church of Christ, etc.)"
+
+persona_missing:
+  xIdeo: [-1]
+  xRel1: [-1]
+  xRel2: [-1]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: xParty7
+  ideology: xIdeo
+  religion: xRel1
+  religious_attendance: xRel2

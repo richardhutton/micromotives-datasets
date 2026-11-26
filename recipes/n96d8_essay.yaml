@@ -1,0 +1,483 @@
+study_id: n96d8
+experiment: essay
+source: tess
+title: Counter-attitudinal essays and attitudes toward gun control, wave 1 (Coppock and Guess, TESS3 213)
+data_file: Data and Materials/TESS3_213_Coppock_Guess_Client_Combined_Waves_Profile_Data_Added.sav
+licence: none stated on the OSF deposit, as for every TESS deposit built here (TESS archived its projects without reuse terms and has since suspended operations). Not re-checked against the OSF API for this node in this build. So there is no explicit grant of redistribution rights for this deposit, and none should be assumed.
+comparable_to_socsci210: true
+notes: |
+  TESS3 213 (Alexander Coppock and Andrew Guess; GfK KnowledgePanel), a
+  two-wave study of gun-control attitudes. Wave 1 fielded 24 May - 15 July
+  2016 (Q1 header). The .sav (combined waves, profile data added) has 2,689
+  rows, CaseID unique; 2,131 also answered wave 2. Deposit OSF n96d8, "Data and
+  Materials": the .sav, the two fielded questionnaires (Q1 = "..._Wave1_FINAL.docx",
+  document name v3.01; Q2 = "..._Wave2_FINAL.docx", v2.01; read through
+  textutil), the response-rate report and GfK methodology. Proposal/Guess742.pdf
+  is the proposal, used only for the wave gap ("2-4 days"), never for wording.
+  The recipe was written by a one-off script in the session scratchpad, not
+  kept in the repo; this file is the source of truth.
+
+  THIS RECIPE IS WAVE 1 ONLY (experiment: essay).
+
+  PICTURES: both .docx files hold one image, word/media/image1.jpeg, the GfK
+  logo, referenced only from word/header1.xml (the page header); it is not in
+  the questionnaire body and no respondent saw it. No word/charts.
+  WAVE 2 IS NOT BUILT. Its randomised factor XTESS213I (1 No Information, 2 Pro
+  Information, 3 Con Information) shows the two information arms a paragraph
+  about Kramer and Perry (2015) and then "The figure below displays their main
+  findings:" with "[INSERT FIGURE1_pro_gunplot.pdf]" / "FIGURE2_con_gunplot.pdf"
+  (Q2 52-70). The paragraph states the direction of the finding but no number,
+  so the plot carries content the text does not (ruling (b): a chart may be
+  left out only when the screen text already states its numbers). Neither PDF
+  is in the deposit. Wave 2 therefore goes to the image list (it needs both
+  figures); its no-information arm is not built alone either, since it is one
+  arm of that experiment.
+
+
+  DESIGN (wave 1)
+
+  Q1 order: A01 (support or oppose stricter gun control) and the A02 importance
+  grid for everyone; then the essay for the treated; then A04-A07 and the PIN
+  grid for everyone.
+  XTESS213E (Samvar "1 No essay; 2 Yes, see essay"): 1,359 / 1,330. XTESS213A
+  (1-6) is the six-cell wave-1 x wave-2 assignment; its wave-1 half equals
+  XTESS213E exactly (crosstab: A 2/4/6 = E 1, A 1/3/5 = E 2), so it is not used.
+  The essay screen's wording depends on the respondent's own A01 answer
+  (Q1 80, 91: "Base: R's with A01=1 'Support' and XTESS213E=2" shows A03_Pro;
+  A01=2 shows A03_Con). So the condition is keyed on source_vars [XTESS213E,
+  A01], with ONE factor, essay:
+    0 none          XTESS213E 1, any A01 (1,359)
+    1 as_supporter  XTESS213E 2, A01 1 (889)
+    2 as_opponent   XTESS213E 2, A01 2 (436)
+  The randomised contrast is essay vs none; which essay a treated person saw
+  was fixed by their own earlier answer. A01 is therefore NOT built as an
+  outcome: on arms 1 and 2 the row's own condition_num and factors would state
+  its answer. EXCLUDED: the 5 respondents with XTESS213E 2 and A01 -1 Refused;
+  the base excludes them from both essay screens, so they were assigned an
+  essay and saw none, and no arm describes them truthfully (no row built).
+  The data agree with the routing: A03_Pro has text only from XTESS213E 2 &
+  A01 1 (875 of 889; 14 left it empty), A03_Con only from XTESS213E 2 & A01 2
+  (430 of 436).
+
+
+  CONDITION TEXT
+
+  Arm 0, the control, saw nothing between A02 and A04: the no-stimulus
+  sentinel. Arms 1-2: the essay screen word-for-word (A03_Pro / A03_Con, the
+  question and the line "Please take your time and write 2-3 sentences. The
+  “next” button will appear after 60 seconds."). ADDED WORDS, ours, true for
+  everyone in the arm: "You were given a writing task. It said:". "Was given",
+  not "wrote": 20 treated people left the box empty. "[SPACE]" and "[LARGE TEXT
+  BOX]" are layout, not rendered.
+  Pre-treatment A02_1-3 (tasks 0-2) carry the sentinel on every arm as an
+  item-level condition_text (g59sr / de5hx mechanism).
+
+
+  OUTCOMES (13 tasks)
+
+  0-2   A02_1-3, importance of gun control / capital punishment / marijuana
+        legalization, 1 Not at all .. 3 Moderately .. 5 Extremely important.
+        Pre-treatment. Grid rows randomised and recorded (A02_k_Order); each
+        row is its own outcome, so the order is not rendered.
+  3     A04 protect gun rights (1) or regulate gun ownership (2); nominal, both
+        options listed as Q prints them.
+  4-5   A05 assault-weapons sale ban, A06 handgun possession ban; 1 Support,
+        2 Oppose.
+  6     A07 concealed carry: safer (1) / less safe (2); nominal. "Randomize and
+        record order of statements": the two options' positions are recorded
+        (A07_1_Order, A07_2_Order) but no recipe mechanism renders a recorded
+        answer-option order inside an outcome question, so they are listed in
+        Q's order with "(the options were shown in a random order)" (jmtyn
+        precedent, CONVENTIONS "Choice sets").
+  7-12  PIN_1-6, how often politics comes up at work / at church / with friends
+        / with family / on message boards / on social media. Q1's options are
+        1 Does not apply, 2 Never, 3 Hardly ever, 4 Some, 5 A lot. "Does not
+        apply" is dropped (no workplace, no church: it is not a frequency, and
+        leaving it as code 1 would put it below "Never" on the scale). 2-5 are
+        recoded to 1-4, labelled 1 Never .. 4 A lot. Answers lost: 3,943 "Does
+        not apply" in the .sav across the six items (work 871, church 1,078,
+        friends 91, family 110, message boards 1,042, social media 751).
+        "At your church or place or worship" is Q's own typo, kept.
+  Grid rows: the stem word-for-word, the row, and ONE ADDED SENTENCE, "Report
+  only your answer for this issue." / "... for this setting.". Nominal items
+  end "Answer with the number of the option." (ours). Missing: -1 Refused.
+  NOT BUILT: A01 (see DESIGN); A03_Pro / A03_Con (the essays, free text). No
+  recall or attention check in wave 1.
+
+
+  PERSONA
+
+  GfK KnowledgePanel profile: PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP,
+  PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET, plus the
+  merged XPARTY7, IDEO, REL1, REL2. No PP* -1/-2 and no XPARTY7 -1 occurs.
+  Declared missing, each occurs: IDEO -1 (22), REL1 -1 (14), REL2 -1 (16).
+  REL1 uses the newer GfK list (1 Catholic, 2 Evangelical or Protestant
+  Christian ...), as ztwqy: code 2's label is severed by SPSS and restored from
+  Q1 line 203; codes 11/12 drop "please specify". QC WARNS that three of these
+  labels ("Evangelical or Protestant Christian (...)", "Islam/Muslim",
+  "Jehovah’s Witness") are outside the religion crosswalk: the same pending gap
+  as ztwqy, a42yg, cug34, sdq2z and yv2ta, fixable only in data/catalog, which
+  a maker may not edit. The ppp* profile items (gun in home, media use, 2012
+  and 2014 votes) are not mapped.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  OVERRULED: assignment XTESS213A (REVIEW, 0.48; runner-up XTESS213I 0.38).
+  XTESS213A is the six-cell combined assignment and XTESS213I the wave-2 arm;
+  the wave-1 experiment is XTESS213E, which Jev never named, keyed together
+  with A01 (see DESIGN). Persona accepted: PPAGE (0.97), PPGENDER, PPINCIMP,
+  PPETHM, PPWORK, PPMARIT, REL1 (1.00), PPHHSIZE (0.99). Overruled: education
+  PPEDUC (0.97) -> PPEDUCAT, as every KnowledgePanel recipe. REVIEW, accepted:
+  region PPREG4 (0.60; runner-up ppreg9 0.30). Capped: 41 of 81 columns not
+  asked about for labels (the profile columns); checked by hand above.
+  Labels: "Does not apply" on PIN_1-6 called non_answer (0.82-0.91, PIN_4
+  REVIEW); agreed, dropped. "Yes, see essay" on XTESS213E called
+  answer_with_boilerplate (REVIEW, 0.34): an assignment label, moot.
+  "No Information" on XTESS213I called non_answer (0.91): wrong (it is the
+  control arm), moot since wave 2 is not built. Section 4: no directives
+  recognised or seen; the "Base:" lines were read by hand.
+  Jev changed no decision.
+
+
+  UK CHECK
+
+  Base set (stage 1, SocSci210 rebuild), not a UK-fit candidate. US gun policy.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): XTESS213E is the wave-1 factor;
+  essay text per (arm, A01) matches the screens and A01 is in neither persona nor
+  outcomes; PIN "Does not apply" dropped and 2-5 recoded 1-4 in order; all 13 tasks'
+  counts equal the raw data.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): 3 conditions, 4 tasks, 5,357 rows
+  against our 3 conditions, 13 tasks and 30,579. Their conditions carry only
+  two distinct strings: condition 0 (5,169 rows) "You were asked to write a
+  persuasive argument.", conditions 1 and 2 (28 and 160 rows) both "You viewed a
+  set of statistical graphs about state gun regulations and gun-related
+  events." So they describe wave 2's figure in words (ledger 158), cannot tell
+  the pro from the con information, and give the control arm an essay it never
+  wrote. Their 4 tasks are A04-A07 (or their wave-2 repeats) with the answers
+  recoded (1 "Controlling gun ownership"); 1,352 / 1,336 / 1,343 / 1,326 rows,
+  about half the sample, which reconciles with no single cell of ours (our
+  A04 rows: 1,349 control, 1,325 essay). They omit A02 and PIN.
+  Built without --crosscheck: the structures differ and theirs is not a
+  usable key for this experiment.
+condition:
+  source_vars:
+  - XTESS213E
+  - A01
+  factors:
+  - essay
+  considered_and_rejected:
+    XTESS213A: the six-cell combined assignment (wave-1 essay x wave-2 information); its wave-1 half equals XTESS213E exactly (crosstab), and the wave-2 information arms show a figure (see notes)
+    XTESS213I: wave-2 information arms, each ending in a figure that is not in the deposit; to the image list, not built here
+    A07_1_Order: A07_1_Order / A07_2_Order record the two options' positions; listed in Q's order with the random-order clause (see notes)
+    A02_1_Order: A02_k_Order / PIN_k_Order record grid-row positions; each row is its own outcome, so the order is not rendered (different questions, ruling (a))
+    A02_3_Order: grid-row position of the marijuana item in the pre-treatment A02 grid, randomised and recorded; not an arm (see A02_1_Order)
+    A04: an outcome (task 3), not an arm; A01 is in source_vars only because the essay prompt quotes the respondent's own A01 side
+    A05: an outcome (task 4), not an arm
+    A06: an outcome (task 5), not an arm
+    A07: an outcome (task 6), not an arm
+  arms:
+  - raw_values:
+      XTESS213E: 1
+      A01:
+      - -1
+      - 1
+      - 2
+    condition_num: 0
+    factors:
+      essay: none
+    items:
+      0:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      1:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      2:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+    text: No stimulus was shown; the question was asked of everyone.
+  - raw_values:
+      XTESS213E: 2
+      A01: 1
+    condition_num: 1
+    factors:
+      essay: as_supporter
+    items:
+      0:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      1:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      2:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+    text: |-
+      You were given a writing task. It said:
+
+      You said that you support stricter gun laws. Nationally, public opinion on gun control is split about 50/50 on this topic. We're looking for arguments that you think would persuade the other side. What would you say to those who oppose stricter gun control laws to try and convince them of your position?
+
+      Please take your time and write 2-3 sentences. The “next” button will appear after 60 seconds.
+  - raw_values:
+      XTESS213E: 2
+      A01: 2
+    condition_num: 2
+    factors:
+      essay: as_opponent
+    items:
+      0:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      1:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      2:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+    text: |-
+      You were given a writing task. It said:
+
+      You said that you oppose stricter gun laws. Nationally, public opinion on gun control is split about 50/50 on this topic. We're looking for arguments that you think would persuade the other side. What would you say to those who support stricter gun control laws to try and convince them of your position?
+
+      Please take your time and write 2-3 sentences. The “next” button will appear after 60 seconds.
+outcomes:
+- var: A02_1
+  task_num: 0
+  question: |-
+    How important are the following issues to you personally:
+    Gun control
+    Report only your answer for this issue.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all important
+    mid_label: Moderately important
+    max_label: Extremely important
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+- var: A02_2
+  task_num: 1
+  question: |-
+    How important are the following issues to you personally:
+    Capital punishment
+    Report only your answer for this issue.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all important
+    mid_label: Moderately important
+    max_label: Extremely important
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+- var: A02_3
+  task_num: 2
+  question: |-
+    How important are the following issues to you personally:
+    Marijuana legalization
+    Report only your answer for this issue.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all important
+    mid_label: Moderately important
+    max_label: Extremely important
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+- var: A04
+  task_num: 3
+  question: |-
+    What do you think is more important: protecting the rights of Americans to own guns, or regulating gun ownership?
+    (1) Protecting the rights of Americans to own guns is more important
+    (2) Regulating gun ownership is more important
+    Answer with the number of the option.
+  scale:
+    min: 1
+    max: 2
+    nominal: true
+  response_recode:
+    1: 1
+    2: 2
+- var: A05
+  task_num: 4
+  question: Do you support or oppose a nationwide ban on the sale of assault weapons?
+  scale:
+    min: 1
+    max: 2
+    min_label: Support
+    max_label: Oppose
+  response_recode:
+    1: 1
+    2: 2
+- var: A06
+  task_num: 5
+  question: Do you support or oppose a nationwide ban on the possession of handguns, except by the police and other authorized persons?
+  scale:
+    min: 1
+    max: 2
+    min_label: Support
+    max_label: Oppose
+  response_recode:
+    1: 1
+    2: 2
+- var: A07
+  task_num: 6
+  question: |-
+    Suppose more Americans were allowed to carry concealed weapons if they passed a criminal background check and training course. If more Americans carried concealed weapons, would the United States be safer or less safe?
+    (1) The United States would be safer if more Americans carried concealed weapons.
+    (2) The United States would be less safe if more Americans carried concealed weapons.
+    (the options were shown in a random order)
+    Answer with the number of the option.
+  scale:
+    min: 1
+    max: 2
+    nominal: true
+  response_recode:
+    1: 1
+    2: 2
+- var: PIN_1
+  task_num: 7
+  question: |-
+    We’re interested in different ways people hear about or talk about politics.
+    How often does the subject of politics come up in each of the following?
+    At work
+    Report only your answer for this setting.
+  scale:
+    min: 1
+    max: 4
+    min_label: Never
+    max_label: A lot
+  response_recode:
+    2: 1
+    3: 2
+    4: 3
+    5: 4
+- var: PIN_2
+  task_num: 8
+  question: |-
+    We’re interested in different ways people hear about or talk about politics.
+    How often does the subject of politics come up in each of the following?
+    At your church or place or worship
+    Report only your answer for this setting.
+  scale:
+    min: 1
+    max: 4
+    min_label: Never
+    max_label: A lot
+  response_recode:
+    2: 1
+    3: 2
+    4: 3
+    5: 4
+- var: PIN_3
+  task_num: 9
+  question: |-
+    We’re interested in different ways people hear about or talk about politics.
+    How often does the subject of politics come up in each of the following?
+    In conversations with friends
+    Report only your answer for this setting.
+  scale:
+    min: 1
+    max: 4
+    min_label: Never
+    max_label: A lot
+  response_recode:
+    2: 1
+    3: 2
+    4: 3
+    5: 4
+- var: PIN_4
+  task_num: 10
+  question: |-
+    We’re interested in different ways people hear about or talk about politics.
+    How often does the subject of politics come up in each of the following?
+    In conversations with family
+    Report only your answer for this setting.
+  scale:
+    min: 1
+    max: 4
+    min_label: Never
+    max_label: A lot
+  response_recode:
+    2: 1
+    3: 2
+    4: 3
+    5: 4
+- var: PIN_5
+  task_num: 11
+  question: |-
+    We’re interested in different ways people hear about or talk about politics.
+    How often does the subject of politics come up in each of the following?
+    In conversations on an Internet message board or blog
+    Report only your answer for this setting.
+  scale:
+    min: 1
+    max: 4
+    min_label: Never
+    max_label: A lot
+  response_recode:
+    2: 1
+    3: 2
+    4: 3
+    5: 4
+- var: PIN_6
+  task_num: 12
+  question: |-
+    We’re interested in different ways people hear about or talk about politics.
+    How often does the subject of politics come up in each of the following?
+    In conversations on social media websites like Facebook or Twitter
+    Report only your answer for this setting.
+  scale:
+    min: 1
+    max: 4
+    min_label: Never
+    max_label: A lot
+  response_recode:
+    2: 1
+    3: 2
+    4: 3
+    5: 4
+missing_codes:
+- -1
+response_recode:
+  1: 1
+  2: 2
+persona_missing:
+  IDEO:
+  - -1
+  REL1:
+  - -1
+  REL2:
+  - -1
+persona_label_rewrite:
+  REL1:
+    2: Evangelical or Protestant Christian (Baptist, Lutheran, Methodist, Presbyterian, Episcopalian, Pentecostal, Church of Christ, etc.)
+    11: Other Christian religion
+    12: Other non-Christian religion
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: XPARTY7
+  ideology: IDEO
+  religion: REL1
+  religious_attendance: REL2

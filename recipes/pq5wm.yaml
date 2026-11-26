@@ -1,0 +1,775 @@
+study_id: pq5wm
+source: tess
+title: 'Big Trouble from Not-So-Little China: The Culture of Honor and Aggressive Opposition to China (Barnes, TESS2 061)'
+data_file: Data/unzipped/TESS2_061_Barnes_Client.sav
+licence: none stated on the OSF deposit, as for every TESS deposit built here (TESS archived its projects without reuse terms and has since suspended operations). Not re-checked against the OSF API for this node in this build. So there is no explicit grant of redistribution rights for this deposit, and none should be assumed.
+comparable_to_socsci210: true
+notes: |
+  TESS2 061 (Collin Barnes, University of Oklahoma; Knowledge Networks
+  KnowledgePanel), "Big Trouble from Not-So-Little China: The Culture of Honor and
+  Aggressive Opposition to China's Emergence as a World Power". Questionnaire
+  dated November 2010. The .sav has 316 rows, CaseID unique. Deposit OSF pq5wm:
+  Data/Barnes081.zip, unpacked to Data/unzipped/ (the .sav, the fielded
+  questionnaire tess2_061_barnes_vfinal.doc, response-rate report, KN
+  methodology); Proposal/Barnes081.pdf is the proposal and was not used for
+  wording. Q below = the .doc through textutil (Q is the only authority).
+  The recipe was written by a one-off script in the session scratchpad, not
+  kept in the repo; this file is the source of truth.
+
+  SAMPLE: white men aged 18-40 from the Northern and Southern US (Q, "SAMPLE"),
+  half from each region. That is who answered, and it is in their persona
+  (PPGENDER, PPETHM, PPAGE 18-40, PPREG4); it is not stated in the condition.
+
+  PICTURES: none. The .doc holds no PNG or JPEG signature, and a .docx
+  conversion of it has no word/media or word/charts. The stimulus is text.
+
+
+  DESIGN
+
+  XTESS061 (Q: "[ASK IF XTESS061=1]" / "=2"): 1 Honor Threat writing task
+  (157), 2 Control writing task (159). Factor writing_task (honor_threat |
+  food_control). Q calls the study a 2 x 2, but the second factor, REGION
+  (North / South, a data-only variable derived from PPSTATEN), is a sampling
+  stratum and was not assigned; it is recorded in considered_and_rejected and
+  reaches the row through the persona's PPREG4 (Northeast and Midwest are
+  Region 1 and South is Region 2 in every case in the .sav).
+  Order of the instrument: HIM scale (8 items) and the RWA/SDO/GA "CONTROL"
+  scale (18 items) for everyone; then the arm's writing task; then the Time
+  magazine excerpt (EMO_INTRO, the same for both arms); then EMO (4 items) and
+  THREAT (6 items). Item order fixed throughout ("[DO NOT RANDOMIZE ORDER]").
+
+
+  CONDITION TEXT
+
+  The arm's writing-task prompt word-for-word (Q, HONOR_WRITE / CONTROL_WRITE,
+  the honour prompt with its five examples), then EMO_INTRO and the excerpt
+  word-for-word, including its title line and the two ellipses the magazine
+  excerpt prints. ADDED WORDS, ours, true for everyone in the arm (CONVENTIONS,
+  "Narrating what the respondent did"):
+    "You were given a writing task. It said:"   before the prompt;
+    "You then read:"                            before the excerpt.
+  "was given", not "completed": the box could be left empty, and "first" is not
+  used because the two scales were asked before it. The blank answer lines
+  under each prompt are layout and are not rendered. No shared_context: the two
+  arms differ from their first word, and the shared excerpt follows the
+  difference (and shared_context would also be prepended to the pre-treatment
+  rows' sentinel).
+  The 26 pre-treatment items (tasks 0-25) were asked of everyone BEFORE the
+  writing task. Their condition is the no-stimulus sentinel, declared as an
+  item-level condition_text on both arms (the g59sr / de5hx / a2nbf mechanism);
+  the rows keep their respondent's condition_num, but no such row carries any
+  arm text.
+  EMO and THREAT rows all carry the same arm condition: the screens they
+  followed. The THREAT items are different questions on one grid; earlier grid
+  screens are not narrated (ruling (a): different questions, not a repeated
+  block).
+
+
+  OUTCOMES (36 tasks)
+
+  0-7    HIM_1..8, honour ideology for manhood, 1 Strongly Disagree .. 5 Neutral
+         .. 9 Strongly Agree. Pre-treatment.
+  8-25   CONTROL_1..18, RWA (1-8), SDO (9-16), general aggressiveness (17-18),
+         same 9-point scale. Pre-treatment. Q's researcher tags "(RWA)", "(SDO)",
+         "(GA)" are not rendered.
+  26-29  EMO_1..4: how much "China's emergence as a rival to America's
+         preeminence in the world" makes you feel Angry / Mad / Happy / Furious,
+         1 Not at all .. 5 Moderately .. 9 Extremely.
+  30-35  THREAT_1..6, agreement 1-9. Q prints item "4." (aggressive military
+         action) before item "3." (peaceful dialogue); the .sav's THREAT_3 label
+         is the peaceful-dialogue item and THREAT_4 the military one, and each is
+         built from its own label's wording as Q prints it.
+  Each grid item is one row: the grid's stem word-for-word, the item, and ONE
+  ADDED SENTENCE, "Report only your answer for this statement." ("... for this
+  emotion." on EMO), as jmtyn.
+  Missing: -1 Refused (Jev non_answer 1.00 on every outcome); the only code.
+  NOT BUILT: HONOR_WRITE / CONTROL_WRITE (free text). No recall or attention
+  check exists in this instrument.
+
+
+  PERSONA
+
+  Knowledge Networks profile, as sffyb: PPAGE, PPGENDER, PPEDUCAT, PPETHM,
+  PPINCIMP, PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET,
+  plus the Samvar preloads XPARTY7, XIDEO, XREL1, XREL2. The .sav carries no
+  DOV_ merged versions and no re-ask (IDEO, REL1, REL2) columns, so a preload
+  "Missing" stays missing. No PP* -1/-2 occurs. Declared missing, each occurs:
+  XIDEO 9 "Missing" (1), XREL1 14 (1; unlabelled in the .sav, "14 Missing" in
+  Q's Samvar line), XREL2 9 "Missing" (67: the 64 with no religion, whom REL2's
+  routing skips, and 3 others).
+  XREL1 13 is UNLABELLED in the .sav (its labels stop at 12) and held by 64
+  people; Q's Samvar line gives "13 None", so persona_label_rewrite supplies
+  "None" from Q (without it the persona would say "Religion: 13"). XREL1 12
+  "Other non-Christian, please specify" -> "Other non-Christian", as sffyb.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Assignment XTESS061 (0.99; runner-up NONE_OF_THESE 0.01, Region 0.00):
+  accepted. Persona accepted: PPAGE, PPGENDER, PPINCIMP, PPETHM, PPWORK,
+  PPMARIT, PPHHSIZE, religion XREL1 (all 1.00). Overruled: education PPEDUC
+  (0.97) -> PPEDUCAT, the categorical version every KnowledgePanel recipe maps.
+  REVIEW, accepted: region PPREG4 (0.23; runner-up ppreg9 0.40, Region 0.18).
+  PPREG4 is kept as in every KnowledgePanel recipe (the crosswalk holds its
+  four labels); Region is the sampling stratum and is not a persona field.
+  Capped: Jev was asked about 40 of 68 columns for labels and never saw the
+  PP* / X* profile columns; their missing codes were checked by hand (above).
+  Labels: every "Refused" on the 36 outcomes a non_answer (1.00); 0 Jev-regex
+  disagreements over 364 labels. Section 4: quex recognised none of the two
+  "[ASK IF XTESS061=...]" directives; read by hand, they route the writing
+  tasks and match the data (HONOR_WRITE answered only in arm 1, CONTROL_WRITE
+  only in arm 2). Jev changed no decision.
+
+
+  UK CHECK
+
+  Base set (stage 1, SocSci210 rebuild), not a UK-fit candidate. For the
+  record: US regions, "America's preeminence", US-China policy.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): tasks 0-25 asked before the writing task
+  for everyone and carry the sentinel in both arms; prompts and the Time excerpt
+  word-for-word; XREL1 13 = "None" per the questionnaire; tasks 26-35 equal
+  SocSci210's counts and distribution.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): 2 conditions, 3 tasks, 3,099 rows
+  against our 36 tasks and 11,225. Their task 0 (1,246) is exactly our EMO
+  tasks 26-29 pooled; their task 1 (616) is THREAT_1-2 (tasks 30-31) pooled;
+  their task 2 (1,237) is THREAT_3-6 (tasks 32-35) pooled, the peaceful-
+  dialogue item among the three hostile ones. Over our tasks 26-35 the row
+  count (3,099), the per-condition counts (1,552 control / 1,547 honour; their
+  condition 0 is our 1) and the whole response distribution are identical to
+  theirs. They leave out the 26 pre-treatment items (8,126 rows). Their
+  condition text paraphrases the writing task ("You were asked to recall and
+  describe a time ...") instead of giving the prompt, and drops the honour
+  prompt's five examples. Built without --crosscheck: the shared cells agree
+  exactly, the rest is scope.
+condition:
+  source_var: XTESS061
+  factors:
+  - writing_task
+  considered_and_rejected:
+    Region: sampling stratum (North/South from PPSTATEN), not randomised; the respondent's region is in the persona (PPREG4)
+  arms:
+  - raw: 1
+    condition_num: 0
+    factors:
+      writing_task: honor_threat
+    items:
+      0:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      1:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      2:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      3:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      4:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      5:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      6:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      7:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      8:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      9:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      10:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      11:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      12:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      13:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      14:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      15:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      16:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      17:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      18:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      19:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      20:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      21:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      22:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      23:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      24:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      25:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+    text: |-
+      You were given a writing task. It said:
+
+      Think back on an example from your life when you felt that your sense of manhood or masculine pride (i.e., your strength, prowess, or toughness as a male) was DISRESPECTED (i.e., insulted, humiliated, disgraced, or called into question). Briefly describe the experience and what you thought and felt about it in the space below.
+      Example incidences include, but are not limited to:
+
+      1) Losing a physical fight or verbal argument.
+      2) Discovering that your significant other has cheated on you.
+      3) Being made fun of or bullied by a peer/friend, family member, coach/teacher.
+      4) Not being chosen for (or being cut from) a sports team.
+      5) Having difficulty holding down a job or providing for yourself or your family.
+
+      You then read:
+
+      Please read the excerpt from Time magazine below and then proceed to the questions that follow.
+
+      China at 60: The Road to Prosperity – By: David Shambaugh – September 28, 2009
+
+      “As the People's Republic of China commemorates its 60th anniversary, it seemingly has much to celebrate. China is the world's most populous and industrious nation, is the world's third largest economy and trading nation, has become a global innovator in science and technology, and is building a world-class university system. It has an increasingly modern military and commands diplomatic respect. It is at peace with its neighbors and all major powers. Its hybrid model of quasi-state capitalism and semidemocratic authoritarianism … has attracted attention across the developing world … China is the first major economy to recover from the global recession and, indeed, is leading the world out of it.”
+  - raw: 2
+    condition_num: 1
+    factors:
+      writing_task: food_control
+    items:
+      0:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      1:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      2:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      3:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      4:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      5:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      6:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      7:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      8:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      9:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      10:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      11:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      12:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      13:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      14:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      15:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      16:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      17:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      18:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      19:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      20:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      21:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      22:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      23:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      24:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+      25:
+        condition_text: No stimulus was shown; the question was asked of everyone.
+    text: |-
+      You were given a writing task. It said:
+
+      Please take a moment to think back on the food you have eaten over the last week. In the space below, briefly describe what you have eaten and why, and what you have thought and felt about the food you have consumed during this particular time period.
+
+      You then read:
+
+      Please read the excerpt from Time magazine below and then proceed to the questions that follow.
+
+      China at 60: The Road to Prosperity – By: David Shambaugh – September 28, 2009
+
+      “As the People's Republic of China commemorates its 60th anniversary, it seemingly has much to celebrate. China is the world's most populous and industrious nation, is the world's third largest economy and trading nation, has become a global innovator in science and technology, and is building a world-class university system. It has an increasingly modern military and commands diplomatic respect. It is at peace with its neighbors and all major powers. Its hybrid model of quasi-state capitalism and semidemocratic authoritarianism … has attracted attention across the developing world … China is the first major economy to recover from the global recession and, indeed, is leading the world out of it.”
+outcomes:
+- var: HIM_1
+  task_num: 0
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    A man has the right to use physical aggression toward another man who slanders his family.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: HIM_2
+  task_num: 1
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    A real man will never back down from a fight.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: HIM_3
+  task_num: 2
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    A man has the right to use physical aggression toward another man who steals from him.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: HIM_4
+  task_num: 3
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    A real man never leaves a score unsettled.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: HIM_5
+  task_num: 4
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    A man has the right to use physical aggression toward another man who vandalizes his home.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: HIM_6
+  task_num: 5
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    A real man doesn’t take any crap from anybody.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: HIM_7
+  task_num: 6
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    A man has the right to use physical aggression toward another man who calls his mother an insulting name.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: HIM_8
+  task_num: 7
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    A real man is seen as tough in the eyes of his peers.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: CONTROL_1
+  task_num: 8
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    Our country desperately needs a mighty leader who will do what has to be done to destroy the radical new ways and sinfulness that are ruining us.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: CONTROL_2
+  task_num: 9
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    Our country would be better off if we showed tolerance and understanding for untraditional values and opinions.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: CONTROL_3
+  task_num: 10
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    God's laws about abortion, pornography, and marriage must be strictly followed before it is too late, and those who break them must be strongly punished.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: CONTROL_4
+  task_num: 11
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    It would be best for everyone if the proper authorities censored magazines so that people could not get their hands on trashy and disgusting material.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: CONTROL_5
+  task_num: 12
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    Our country will be great if we honor the ways of our forefathers, do what the authorities tell us to do, and get rid of the "rotten apples" who are ruining everything.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: CONTROL_6
+  task_num: 13
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    There are many radical, immoral people in our country today, who are trying to ruin it for their own godless purposes, whom the authorities should put out of action.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: CONTROL_7
+  task_num: 14
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    The facts on crime, sexual immorality, and the recent public disorders all show we have to crack down harder on deviant groups and troublemakers if we are going to save our moral standards and preserve law and order.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: CONTROL_8
+  task_num: 15
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    Once our government leaders give us the "go ahead," it will be the duty of every patriotic citizen to help stomp out the rot that is poisoning our country from within.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: CONTROL_9
+  task_num: 16
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    Some groups of people are simply not the equals of others.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: CONTROL_10
+  task_num: 17
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    Some people are just more worthy than others.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: CONTROL_11
+  task_num: 18
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    This country would be better off if we cared less about how equal all people were.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: CONTROL_12
+  task_num: 19
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    Some people are just more deserving than others.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: CONTROL_13
+  task_num: 20
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    Some people are just inferior to others.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: CONTROL_14
+  task_num: 21
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    If people were treated more equally we would have fewer problems in this country.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: CONTROL_15
+  task_num: 22
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    We should try to treat one another as equals as much as possible.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: CONTROL_16
+  task_num: 23
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    It is important that we treat other countries as equals.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: CONTROL_17
+  task_num: 24
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    I have a short fuse.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: CONTROL_18
+  task_num: 25
+  question: |-
+    Please rate your level of agreement with each of the following statements using the provided scale.
+    I am an aggressive person.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: EMO_1
+  task_num: 26
+  question: |-
+    Please rate the extent to which China’s emergence as a rival to America’s preeminence in the world makes you feel each of the following emotions.
+    Angry
+    Report only your answer for this emotion.
+  scale:
+    min: 1
+    max: 9
+    min_label: Not at all
+    mid_label: Moderately
+    max_label: Extremely
+- var: EMO_2
+  task_num: 27
+  question: |-
+    Please rate the extent to which China’s emergence as a rival to America’s preeminence in the world makes you feel each of the following emotions.
+    Mad
+    Report only your answer for this emotion.
+  scale:
+    min: 1
+    max: 9
+    min_label: Not at all
+    mid_label: Moderately
+    max_label: Extremely
+- var: EMO_3
+  task_num: 28
+  question: |-
+    Please rate the extent to which China’s emergence as a rival to America’s preeminence in the world makes you feel each of the following emotions.
+    Happy
+    Report only your answer for this emotion.
+  scale:
+    min: 1
+    max: 9
+    min_label: Not at all
+    mid_label: Moderately
+    max_label: Extremely
+- var: EMO_4
+  task_num: 29
+  question: |-
+    Please rate the extent to which China’s emergence as a rival to America’s preeminence in the world makes you feel each of the following emotions.
+    Furious
+    Report only your answer for this emotion.
+  scale:
+    min: 1
+    max: 9
+    min_label: Not at all
+    mid_label: Moderately
+    max_label: Extremely
+- var: THREAT_1
+  task_num: 30
+  question: |-
+    Please indicate your level of agreement with each of the following statements using the provided rating scale.
+    China poses a major threat to the wellbeing of the United States.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: THREAT_2
+  task_num: 31
+  question: |-
+    Please indicate your level of agreement with each of the following statements using the provided rating scale.
+    China is an enemy of the United States.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: THREAT_3
+  task_num: 32
+  question: |-
+    Please indicate your level of agreement with each of the following statements using the provided rating scale.
+    If China’s development directly threatens the interests of the United States, the U.S. should resolve the conflict by engaging China in peaceful diplomatic dialogues.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: THREAT_4
+  task_num: 33
+  question: |-
+    Please indicate your level of agreement with each of the following statements using the provided rating scale.
+    If China’s development directly threatens the interests of the United States, the U.S. should take aggressive military action against China to nullify the threat.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: THREAT_5
+  task_num: 34
+  question: |-
+    Please indicate your level of agreement with each of the following statements using the provided rating scale.
+    If China’s development directly threatens the interests of the United States, the U.S. should form a military blockade around China to prevent needed goods from going into and out of the country.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+- var: THREAT_6
+  task_num: 35
+  question: |-
+    Please indicate your level of agreement with each of the following statements using the provided rating scale.
+    If China’s development directly threatens the interests of the United States, the U.S. should enact rigid trade sanctions against China to stifle the country’s growth.
+    Report only your answer for this statement.
+  scale:
+    min: 1
+    max: 9
+    min_label: Strongly Disagree
+    mid_label: Neutral
+    max_label: Strongly Agree
+missing_codes:
+- -1
+response_recode:
+  1: 1
+  2: 2
+  3: 3
+  4: 4
+  5: 5
+  6: 6
+  7: 7
+  8: 8
+  9: 9
+persona_missing:
+  XIDEO:
+  - 9
+  XREL1:
+  - 14
+  XREL2:
+  - 9
+persona_label_rewrite:
+  XREL1:
+    12: Other non-Christian
+    13: None
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: XPARTY7
+  ideology: XIDEO
+  religion: XREL1
+  religious_attendance: XREL2

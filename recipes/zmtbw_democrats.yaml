@@ -1,0 +1,271 @@
+study_id: zmtbw
+experiment: democrats
+source: tess
+title: "Group Threat, Elite Incivility and Partisan Affect, Democrats (Gervais, TESS 098)"
+data_file: "Data and Materials/gervais1424/8041.098_TESS 098 Gervais Data.sav"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 098 (Gervais), NORC AmeriSpeak project 8041.098, 2021 (the articles
+  look ahead to the 2022 midterms). The .sav has 2,475 rows, CaseId unique:
+  2,275 QUAL 1 "Qualified Complete" and 200 QUAL 2 "Not Qualified" (screened
+  out as non-leaning independents, Q 462; no assignment, never built).
+  Deposit OSF zmtbw, gervais1424.zip, unpacked to "Data and
+  Materials/gervais1424/": the .sav and .dta (same data), codebook, project
+  report, the programmed questionnaire "8041.098_TESS_098_Gervais_vFINALprog"
+  and a "vFINALsimple" copy; "TESS-1424.R1 description" and
+  Proposal/Gervais1424.pdf are the proposal.
+
+  Line citations are 1-based line numbers in
+    Q = "Data and Materials/gervais1424/8041.098_TESS_098_Gervais_vFINALprog.txt"
+        (textutil from the .docx).
+  The simple version's stimulus and outcome text was compared line by line:
+  identical apart from the programming tags ([SPACE], [UNBOLD], <i>).
+  PICTURES: word/media/ holds image1.jpeg (the NORC logo) and image2.png (the
+  AmeriSpeak logo), the questionnaire's letterhead; no word/charts/. No
+  picture is part of any stimulus; built as text. Coloured text: Q says green
+  marks researcher notes (Q 392); no green run occurs in any stimulus or
+  outcome (only the word "green" in that sentence); the blue runs are
+  programming directives, none inside the article text. No tracked changes.
+
+
+  DESIGN: TWO RECIPES, ONE PER PARTY
+
+  Respondents are split by their own party (S_PARTYID7 1-3 or PID1/PIDI
+  Democrat -> DOV_CONDITION_D; 5-7 or Republican -> DOV_CONDITION_R, Q
+  550-568), and each party's arms name the respondent's own party as the
+  in-party. The two assignment variables are mutually exclusive (checked: D
+  has 1,381 respondents, all PartyID7 1-3; R has 894, all 5-7). One recipe
+  melts one variable, so zmtbw_democrats builds DOV_CONDITION_D and
+  zmtbw_republicans DOV_CONDITION_R; each skips the other party's respondents
+  (blank assignment). This recipe: Democrats.
+  Arms (raw -> condition_num raw - 1): 1 control, no article; 2 no group
+  threat + civil negativity; 3 no group threat + incivility; 4 group threat +
+  civil negativity; 5 group threat + incivility. Factors: group_threat
+  (absent | present), leader_statement (none | civil | uncivil).
+
+
+  CONDITION TEXT
+
+  The arm's DISPLAY screen word-for-word (Q 661-765 for its party): "Below is
+  an excerpt from a news article. We will ask you to read the excerpt and
+  then answer questions about what you read." then the three paragraphs.
+  Programming tags ([SPACE], [UNBOLD]) removed; spaces normalised. In the
+  Republican incivility arms (R3, R5) Q closes the leader's quotation
+  without a closing quote mark ("... LUNATICS!!!"); kept as printed, not
+  supplied. The control arm saw no display and carries the sentinel.
+  Asked BEFORE the article and therefore not outcomes: IMPORTANT,
+  DESCRIBE_YOU, WE_THEY, EXTENT_PARTY (strength of party identity), VOTE20,
+  CANDI20. Nothing before the article is narrated.
+
+
+  OUTCOMES (3 tasks)
+
+  0  THERMOMETERA, the Republican Party, 0-100 (Q 771-781).
+  1  THERMOMETERB, the Democratic Party, 0-100. One stem, two sliders on one
+     screen in random order (not recorded): ADDED "Report only your rating
+     for this party." Q's "<i>feeling thermometer</i>" rendered without the
+     tags. Missing 777/998/999 (998 occurs), in missing_codes; 77, 98 and 99
+     are real ratings on this scale and are kept.
+  2  THREAT, "<party>' status in Congress is under threat" (1 Strongly agree
+     .. 7 Strongly disagree), asked of the four article arms only (Q 786).
+     Kept as an outcome under rich's 26 Nov ruling: a belief the threat
+     manipulation is meant to move whose answer the article does not give
+     away; the article reports the other party's boasts and the no-threat
+     arms say nothing on it (means barely move by arm: Democrats 2.88-3.27,
+     Republicans 3.04-4.49). Its 98 "SKIPPED ON WEB" (6) is not in the
+     item's 1-7 recode and is dropped; it is not in missing_codes because 98
+     is a real thermometer rating.
+  NOT BUILT: LEADER_DESC A/B, "The <party> leader's statement was
+  negative / uncivil", the manipulation checks: they describe the quoted
+  statement, which is in the condition, so their answer is read off it
+  (as 4zwv2's A1-A3).
+
+
+  PERSONA
+
+  NORC AmeriSpeak, as 3jwnf_harm: AGE, GENDER, EDUC5, RACETHNICITY, INCOME,
+  MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET,
+  PHONESERVICE, PartyID7 (party_id), IDEO (ideology), RELIG (religion),
+  LATEST_ATTEND (religious_attendance). Among qualified respondents only
+  IDEO -1 "Unknown" occurs (11), declared; PartyID7 -1 (4) occurs only among
+  the 200 screened out; RELIG and LATEST_ATTEND carry no 77/98/99 here.
+  RELIG code 1's label is severed by SPSS at "Reformed, Church"; restored
+  from Q 516 (same words). PartyID7 names the respondent's party and the
+  article names that party as theirs ("Democratic leaders ..."); the article
+  says what party leaders and sources SAID, not what the respondent's group
+  thinks, so the answer is not derivable by substitution (as rj3aw).
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  First run found no data (the deposit was still zipped); re-run after
+  unpacking, with --file on the .sav (the .dta is the same data). It found no
+  questionnaire (the .txt sits in the unpacked folder), so section 4 scanned
+  nothing; every directive was read by hand.
+  Accepted: persona AGE, GENDER, RACETHNICITY, EMPLOY, MARITAL, HHSIZE
+  (1.00), EDUC5 (1.00), INCOME (0.91, runner-up INCOME4 0.07), RELIG (0.96).
+  OVERRULED or REVIEW:
+  - assignment: DOV_CONDITION_D (0.33, REVIEW; runner-up NONE_OF_THESE 0.35,
+    then DOV_CONDITION_R 0.15). Both are the assignment, one per party (Q
+    550-568); hence two recipes. Jev could not express "two variables split
+    by a third"; the call is Q's, not Jev's.
+  - region: REGION4 (0.57, REVIEW, runner-up REGION9 0.32). REGION4 used, as
+    every AmeriSpeak sibling; the crosswalk maps the 4-region scheme.
+  - LATEST_ATTEND "SKIPPED ON WEB": Jev answer (0.82, REVIEW), disagreeing
+    with the regex. Overruled: it is the web non-response code (Q 388). It
+    does not occur among qualified respondents, so nothing turns on it.
+  - QUAL "Invalid Complete": Jev non_answer 0.35 vs answer 0.42, REVIEW. Not
+    a persona or outcome variable; QUAL 9 does not occur.
+  - CAPPED: 27 profile columns not asked about in the labels pass; their
+    labels were read by hand above.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set (SocSci210) study. US parties,
+  Congress and the 2022 midterms.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all 8 arms across the two
+  recipes word-for-word (missing closing quote kept as printed); every person in the
+  right recipe and arm; THREAT kept as an attitude the manipulation moves (3bzxg
+  ruling); thermometer 98 kept, THREAT 98 dropped.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026; pooled over both parties): 9,934 rows,
+  5 conditions and 5 tasks: THERMOMETERA (2,202), THERMOMETERB (2,229),
+  THREAT (1,841), LEADER_DESCA (1,834), LEADER_DESCB (1,828). Our two
+  recipes together (democrats 3,779 + republicans 2,493 = 6,272 rows) give
+  exactly 2,202, 2,229 and 1,841 on the first three, and their control
+  (838) = ours 549 + 289 (LEADER_DESC not built, above). Their conditions POOL the two
+  parties, and their stimulus is a paraphrase ("You read an excerpt from a
+  news article about how both parties are preparing ...") followed by one
+  party's leader quote, with the party words mangled ("Democratic policies
+  will not deliver"; "Democratic are proposing"). For their conditions 1, 3
+  and 4 that quote is the Republican leader's, and for 2 the Democratic
+  leader's, whichever party the respondent belonged to: every Democrat's
+  row in their conditions 1, 3 and 4, and every Republican's in 2, quotes
+  the other party's leader as if their own. Fails on structure;
+  built without --crosscheck.
+
+condition:
+  source_var: DOV_CONDITION_D
+  factors: [group_threat, leader_statement]
+  considered_and_rejected:
+    DOV_CONDITION_R: "The other party's assignment; built in its own recipe (zmtbw_republicans)"
+    RND_09: "Order of the candidate names in the CANDI20 profile re-ask, asked before the article; not part of this design"
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {group_threat: absent, leader_statement: none}
+      text: "No stimulus was shown; the question was asked of everyone."
+    - raw: 2
+      condition_num: 1
+      factors: {group_threat: absent, leader_statement: civil}
+      text: |-
+        Below is an excerpt from a news article. We will ask you to read the excerpt and then answer questions about what you read.
+
+        Although it is early, both political parties are thinking ahead to the 2022 midterm elections with a number of potential candidates laying the groundwork for their campaigns. Asked for comment, a source close to one candidate noted, “We are in the planning stages right now. We are thinking about ways to raise money, and get people excited about our campaign. We want to earn voters’ trust.”
+
+        The source pointed to several events the candidate recently held to listen to voters, learn about their concerns, and hone the messages that the campaign will emphasize in 2022. “I think Americans will like a lot of what we’ll have to say,” the source added, “and we’re excited to share our ideas with them.”
+
+        In another sign midterm campaigning is ramping up, Democratic leaders met this week to talk about their strategy on the campaign trail in 2022. When asked to comment, one top Democrat replied with this statement: “Republicans’ policies will not deliver for America. They will not help hardworking Americans. Republicans are proposing unworkable solutions at this point.”
+    - raw: 3
+      condition_num: 2
+      factors: {group_threat: absent, leader_statement: uncivil}
+      text: |-
+        Below is an excerpt from a news article. We will ask you to read the excerpt and then answer questions about what you read.
+
+        Although it is early, both political parties are thinking ahead to the 2022 midterm elections with a number of potential candidates laying the groundwork for their campaigns. Asked for comment, a source close to one candidate noted, “We are in the planning stages right now. We are thinking about ways to raise money, and get people excited about our campaign. We want to earn voters’ trust.”
+
+        The source pointed to several events the candidate recently held to listen to voters, learn about their concerns, and hone the messages that the campaign will emphasize in 2022. “I think Americans will like a lot of what we’ll have to say,” the source added, “and we’re excited to share our ideas with them.”
+
+        In another sign midterm campaigning is ramping up, Democratic leaders met this week to talk about their strategy on the campaign trail in 2022. When asked to comment, one top Democrat replied with this statement: “Republicans’ DANGEROUS policies will not deliver for America. They will NOT help hardworking Americans. Republicans only propose deranged “solutions” at this point. Look at their party—it’s full of LUNATICS!!!”
+    - raw: 4
+      condition_num: 3
+      factors: {group_threat: present, leader_statement: civil}
+      text: |-
+        Below is an excerpt from a news article. We will ask you to read the excerpt and then answer questions about what you read.
+
+        Although it is early, both political parties are thinking ahead to the 2022 midterm elections with a number of potential candidates laying the groundwork for their campaigns. However, it has been Republicans who have been projecting confidence about their party’s chances of victory. Asked for comment, a source close to one Republican candidate stated, “We know Democrats are sweating already, and things are going to get worse for them. Republicans are already raising more money than Democrats, we are more excited about our candidates than they are, and they are running in circles desperately trying to convince themselves that Americans trust them.”
+
+        The source pointed to recent internal polling from both parties that indicates that Democrats will likely lose a significant number of congressional seats in the midterm elections, putting Republicans in position to dominate the legislative branch—and leaving Democrats helpless to stop them. “The American people know Democrats are losers and they’re going to lose big time in the midterms,” the Republican source added, “and I almost pity them. They’re pretty pathetic.”
+
+        Increasingly concerned about finding themselves powerless on Capitol Hill, Democratic leaders met this week to talk about their strategy on the campaign trail in 2022. When asked to comment, one top Democrat replied with this statement: “Republicans’ policies will not deliver for America. They will not help hardworking Americans. Republicans are proposing unworkable solutions at this point.”
+    - raw: 5
+      condition_num: 4
+      factors: {group_threat: present, leader_statement: uncivil}
+      text: |-
+        Below is an excerpt from a news article. We will ask you to read the excerpt and then answer questions about what you read.
+
+        Although it is early, both political parties are thinking ahead to the 2022 midterm elections with a number of potential candidates laying the groundwork for their campaigns. However, it has been Republicans who have been projecting confidence about their party’s chances of victory. Asked for comment, a source close to one Republican candidate stated, “We know Democrats are sweating already, and things are going to get worse for them. Republicans are already raising more money than Democrats, we are more excited about our candidates than they are, and they are running in circles desperately trying to convince themselves that Americans trust them.”
+
+        The source pointed to recent internal polling from both parties that indicates that Democrats will likely lose a significant number of congressional seats in the midterm elections, putting Republicans in position to dominate the legislative branch—and leaving Democrats helpless to stop them. “The American people know Democrats are losers and they’re going to lose big time in the midterms,” the Republican source added, “and I almost pity them. They’re pretty pathetic.”
+
+        Increasingly concerned about finding themselves powerless on Capitol Hill, top Democratic leaders met this week to talk about their strategy on the campaign trail in 2022. When asked to comment, one top Democrat replied with this statement: “Republicans’ DANGEROUS policies will not deliver for America. They will NOT help hardworking Americans. Republicans only propose deranged “solutions” at this point. Look at their party—it’s full of LUNATICS!!!”
+
+outcomes:
+  - var: THERMOMETERA
+    task_num: 0
+    question: |-
+      We’d like to get a sense of your feelings towards the two major political parties in the United States, using something called a feeling thermometer. Ratings between 50 and 100 degrees mean that you feel favorable and warm toward the party. Ratings between 0 and 50 mean you don’t feel favorable toward the party. You would rate the party at the 50-degree mark if you felt neither warm nor cold towards the party. Please indicate your response by clicking on the bar below each political party.
+      The Republican Party
+      Report only your rating for this party.
+    scale: {min: 0, max: 100, min_label: "Cold", max_label: "Warm"}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: THERMOMETERB
+    task_num: 1
+    question: |-
+      We’d like to get a sense of your feelings towards the two major political parties in the United States, using something called a feeling thermometer. Ratings between 50 and 100 degrees mean that you feel favorable and warm toward the party. Ratings between 0 and 50 mean you don’t feel favorable toward the party. You would rate the party at the 50-degree mark if you felt neither warm nor cold towards the party. Please indicate your response by clicking on the bar below each political party.
+      The Democratic Party
+      Report only your rating for this party.
+    scale: {min: 0, max: 100, min_label: "Cold", max_label: "Warm"}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: THREAT
+    task_num: 2
+    question: |-
+      Please report how much you agree or disagree with the following statement.
+      Democrats’ status in Congress is under threat.
+    scale: {min: 1, max: 7, min_label: "Strongly agree", max_label: "Strongly disagree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+missing_codes: [777, 998, 999]
+
+persona_missing:
+  IDEO: [-1]
+
+persona_label_rewrite:
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PartyID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: LATEST_ATTEND

@@ -1,0 +1,556 @@
+study_id: qprms
+source: tess
+title: "Lotteries: A Behavioral Welfare Evaluation (Allcott, TESS 059 / TESS-1051)"
+data_file: Data and Materials/unz/PN8041.059_TESS059_Allcott_20200520_STATA.dta
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 059 (Hunt Allcott; NORC AmeriSpeak project 8041.059), "TESS Allcott",
+  questionnaire dated 9 April 2020; the .dta is dated 20 May 2020. Deposit
+  OSF qprms: "Data and Materials/Blundell1051.zip" (named for the TESS-1051
+  proposal), unpacked to "Data and Materials/unz/": the .dta (3,013 rows,
+  CaseId unique), the same data as .csv, the codebook (.xlsx), the field
+  report, the IRB letter, the project description (.docx) and the fielded
+  questionnaire "8041.059_TESS 059_Allcott_v5clean.docx" (Q below; textutil to
+  .txt). Proposal/Blundell1051.pdf is the TESS-1051 proposal, used for intent
+  only. Q's word/media holds two PNGs and there is no word/charts: opened,
+  they are the NORC and AmeriSpeak logos, embedded at the very start of
+  document.xml before the project table (the title page), so no screen
+  carries a picture and every stimulus is text.
+
+
+  DESIGN
+
+  There is no manipulation. The proposal describes an "Expected Value
+  Treatment" (a debiasing tutorial randomised before or after two sets of
+  lottery choices) and a multiple price list; neither was fielded. The
+  project description says so itself: "The experiment is a survey with text
+  questions and straightforward randomizations of question order", and Q
+  contains no treatment screen and no preload assignment (ledger 161: the
+  fielded instrument governs). Jev found no assignment column either.
+  The only recorded randomisation: "RANDOMIZE AND RECORD ORDER OF VARIABLES
+  Q8, Q9, Q10" (ORDER1-3, the question shown first/second/third). They are
+  three DIFFERENT questions, so by ruling (26 Nov 2026) the earlier ones are
+  not narrated, and the order changes no row's text. ORDER1 is used only as
+  the source_var of the single arm (raws 1, 2, 3, every respondent; one
+  respondent has ORDER2 = ORDER3 = 2, which does not matter as nothing is
+  rendered from them). Q19's first two options were randomised and not
+  recorded.
+
+
+  CONDITION TEXT
+
+  Every row carries the fixed sentinel "No stimulus was shown; the question
+  was asked of everyone.", except Q16 and Q17 (tasks 16-21), whose condition
+  is the DISPLAY_STAT screen that introduced them, word-for-word: "For the
+  next few questions, imagine flipping a coin that has a 50% chance of
+  landing heads and a 50% chance of landing tails." Q16 and Q17 cannot be
+  read without it ("the next flip", "the coin"). It is shared by everyone,
+  so it is not a manipulation; it is simply what was on screen before those
+  questions. Q18 followed the same screen but is about lotteries, not the
+  coin, and keeps the sentinel (earlier screens are not narrated before
+  different questions). DISPLAY_FIN ("Now, we'd like to ask a few financial
+  questions.") and the welcome screen are survey mechanics, left out.
+  Section headings in Q ("Background information", "Lottery spending", ...)
+  are not screen text in AmeriSpeak's CAWI and are left out.
+
+
+  OUTCOMES (27 tasks)
+
+  Each question word-for-word from Q ("…" normalised to "...", underlining
+  dropped). Banded answers have their options listed, numbered with the
+  .dta's codes, and the scale ends labelled; codes run in the instrument's
+  order.
+  0     Q1 income in 2019 compared to 2018, 1 Less than half as much .. 11
+        Over 50% more (6 The exact same amount).
+  1     Q2A willingness to take risks, 1 Very unwilling .. 7 Very willing.
+  2     Q3 dollars spent on lottery tickets in an average month in 2019, an
+        open number box (range 0-10,000,000; observed 0-1,900).
+  3     Q4 lottery spending 2019 vs 2018, the 11 bands as Q1.
+  4     Q5 lottery spending if income doubled, the 11 bands as Q1.
+  5-6   Q6A/Q6B, lottery feelings grid (-3 Strongly Disagree .. 0 Neutral ..
+        3 Strongly Agree), one row per statement with ADDED sentence
+        'Report only your answer for "<statement>".' ("One stem, several
+        labelled answer fields").
+  7     Q7A playing too little / too much (-3 Far too little .. 0 The right
+        amount .. 3 Far too much). The grid's single row "I play the
+        lottery..." is given as the line under the stem.
+  8-9   Q8 (you) and Q9 (average player) expected winnings per $1000, 14 bands.
+  10    Q10 percent of national lottery spending given out in prizes, 10 bands.
+  11    Q11 which asset fluctuates most, nominal (Savings accounts, Bonds,
+        Stocks).
+  12    Q12 diversification and risk, nominal (Increase, Decrease, Stay the
+        same).
+  13-15 Q13 car price, Q14 shared lottery prize, Q15 compound interest, each
+        an open dollar box (range 0-100,000,000).
+  16-18 Q16A-C gambler's-fallacy table (percent 0-100), the whole table shown
+        with the ADDED sentence 'Report only your answer for "<sequence>".'
+  19-21 Q17A-C chance the heads count lies in a range (percent 0-100), same.
+  22-25 Q18A-D percent of revenue returned to winners for four lotteries
+        (percent 0-100), same.
+  26    Q19 effect of lottery winnings on life satisfaction (its Swedish
+        study preamble is in the question, as on the screen), nominal; the
+        options in Q's order with ADDED clause "(the first two options were
+        shown in a random order)": "RESPONSE OPTIONS, RANDOMIZE" with "Had
+        exactly zero effect [ANCHOR]", so the standard clause "(the options
+        were shown in a random order)" would be false for the third option.
+  Q11-Q18 are knowledge and numeracy items whose correct answer follows from
+  the question. They are kept as outcomes: they are not recall or attention
+  checks on a stimulus (there is none), and how people err on them (the
+  gambler's fallacy in Q16, the payout beliefs in Q18) is the behaviour the
+  study measures. Riskiest judgement in this recipe; see the report.
+  NOT BUILT: Q20A/Q20B (by how much winnings raised / lowered life
+  satisfaction, asked only after Q19 = 1 / 2): the box allowed three decimal
+  places and 81 of 1,645 Q20A answers and 9 of 533 Q20B answers are
+  fractional; an integer scale cannot carry them without rounding, and
+  keeping only the integer answers would select respondents by their answer.
+  FI006-FI0029, the AmeriSpeak financial profile block (asked to refresh
+  panel profile items; FI006-FI008 and FI0025 only of panelists whose preload
+  was missing): profile, not outcomes, and not used as persona either.
+  QFINAL1-3: survey feedback.
+  Non-answers: the CAWI skip codes that occur are 98 (banded items), 998
+  (percent boxes), 99999998 (Q3) and 999999998 (Q13-Q15). 98 is a real
+  answer on the percent boxes (Q16-Q18: 0-100) and on Q15 (one person
+  answered $98), and 77 and 99 are real percents there too, so 77/98/99
+  cannot go in the study-wide missing_codes. Instead each banded item's own
+  response_recode lists only its answer codes, so 77/98/99 there fall outside
+  it and are dropped (no 77 or 99 occurs on any banded item). The study-wide
+  map is the identity on 0-100 (the percent boxes, where every integer is an
+  answer). Q3 and Q13-Q15 map the identity on the integer answers that occur
+  (an enumerated map, since the boxes run to 100 million); their skip codes
+  are declared missing. No fractional answer occurs on any built item.
+
+
+  PERSONA
+
+  NORC AmeriSpeak preloads, the same map as the sibling AmeriSpeak recipes
+  (j986z, 5b6tf, 3pcdm): AGE, GENDER, EDUC, RACETHNICITY, INCOME, MARITAL,
+  EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET, PHONESERVICE,
+  and the profile items P_PARTYID, P_IDEO, P_RELIG, P_ATTEND. Their
+  non-answers are already blank in the .dta (P_PARTYID 18, P_IDEO 1, P_RELIG
+  17, P_ATTEND 15; absent, never guessed). P_RELIG code 1's label is severed
+  at "Pent" in the .dta; restored from Q's preload table. GENDER 0 "Unknown"
+  declared missing (no occurrences), as the siblings. P_IDEO 8 "Haven't
+  thought much about it" kept as an offered answer, as the siblings.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Assignment: NONE_OF_THESE (0.82; runner-up Q8 0.11). Agreed: there is no
+  assignment; ORDER1 is a question-order record, used only as the source_var
+  of the one arm.
+  Persona accepted: AGE, GENDER, INCOME, EDUC (0.96, over EDUC4), RACETHNICITY,
+  EMPLOY, MARITAL, P_RELIG, HHSIZE (all 1.00).
+  OVERRULED: income_personal = Q1 (REVIEW, 0.76). Q1 asks how 2019 income
+  compared to 2018, an outcome of this survey (and SocSci210's task 0), not
+  personal income; no personal-income field is mapped. Region (REVIEW,
+  REGION9 0.36 vs REGION4 0.48): REGION4, as every AmeriSpeak recipe and its
+  crosswalk. P_IDEO 8 "Haven't thought much about it" (REVIEW, non_answer
+  0.61, regex disagrees): KEPT as an offered answer, as j986z, 5b6tf, 3muqx.
+  Agreed: 77/98/99 non-answers on every banded outcome; 998 on the percent
+  boxes. Its label pass covered Q1-FI0011A (and would have dropped 77/98/99
+  as labelled codes; on Q16-Q18 only 998 is labelled, and 77/98/99 there are
+  answers, see OUTCOMES). Not asked (capped at 40 of 86 columns): the
+  demographics from GENDER to HH18OV, mapped by hand as the siblings.
+  Party, ideology and attendance were not among its fields; mapped by hand.
+  Section 4's four directives are the FI006-FI0025 profile routing
+  (REVIEW, routing_only 0.29-0.37): agreed, none gates stimulus text.
+
+
+  UK CHECK
+
+  US content (state lotteries, MegaMillions and Powerball, dollars). A
+  Base-set (stage 1) study: UK fit is not a condition of building it.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): no treatment variable in the data or
+  the fielded questionnaire; 77/98/99 on Q15-Q18 are real answers (only 998 is a
+  non-answer there) and every banded item drops only labelled non-answers; all 27
+  tasks recomputed from the .dta, no difference.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 26 Nov 2026): one condition, 12 tasks: Q1, Q4, Q6A,
+  Q7A, Q8, Q11, Q13, Q16A, Q17A, Q18A, Q19 and Q20A. Their wording is
+  paraphrased ("For every $1000 you spend on lottery tickets...", "In 1000
+  flips, what is the chance heads between 481 and 519?") and leaves out the
+  coin-flip screen. Crosscheck (26 Nov 2026) FAILS on structure: they POOL
+  items into tasks. Their tasks 1-10 equal our sums exactly: Q4+Q5 (5,952),
+  Q6A+Q6B (6,000), Q7A (2,993), Q8+Q9+Q10 (8,991), Q11+Q12 (5,994),
+  Q13-Q15 (8,866), Q16A-C (8,939), Q17A-C (8,881), Q18A-D (11,702), Q19
+  (2,978). Their task 0 (8,724) pools Q1, Q2A and Q3, 288 rows fewer than
+  our 9,012 (not traced). Their task 11 (2,171) pools Q20A and Q20B on an integer 0-10 scale,
+  although 90 of those answers are fractional; we do not build Q20 (see
+  OUTCOMES). n_rows 82,191 theirs vs 80,308 ours: -2,171 (Q20) + 288 (Q3).
+
+condition:
+  source_var: ORDER1
+  factors: []
+  considered_and_rejected:
+    ORDER2: "Records which of Q8, Q9, Q10 was shown second; three different questions, so the order is not narrated (see notes)"
+    ORDER3: "Records which of Q8, Q9, Q10 was shown third; as ORDER2"
+  arms:
+    # ORDER1 1/2/3: Q8, Q9 or Q10 shown first. Different questions, so every
+    # order renders alike: one arm, no factor.
+    - raws: [1, 2, 3]
+      condition_num: 0
+      factors: {}
+      text: "No stimulus was shown; the question was asked of everyone."
+      items:
+        16:
+          condition_text: "For the next few questions, imagine flipping a coin that has a 50% chance of landing heads and a 50% chance of landing tails."
+        17:
+          condition_text: "For the next few questions, imagine flipping a coin that has a 50% chance of landing heads and a 50% chance of landing tails."
+        18:
+          condition_text: "For the next few questions, imagine flipping a coin that has a 50% chance of landing heads and a 50% chance of landing tails."
+        19:
+          condition_text: "For the next few questions, imagine flipping a coin that has a 50% chance of landing heads and a 50% chance of landing tails."
+        20:
+          condition_text: "For the next few questions, imagine flipping a coin that has a 50% chance of landing heads and a 50% chance of landing tails."
+        21:
+          condition_text: "For the next few questions, imagine flipping a coin that has a 50% chance of landing heads and a 50% chance of landing tails."
+
+outcomes:
+  - var: Q1
+    task_num: 0
+    question: |-
+      How much income did you earn in 2019 compared to 2018?
+      In 2019, I earned ...
+      (1) Less than half as much
+      (2) 25% to 50% less
+      (3) 10% to 25% less
+      (4) 5% to 10% less
+      (5) 1% to 5% less
+      (6) The exact same amount
+      (7) 1% to 5% more
+      (8) 5% to 10% more
+      (9) 10% to 25% more
+      (10) 25% to 50% more
+      (11) Over 50% more
+    scale: {min: 1, max: 11, min_label: "Less than half as much", mid_label: "The exact same amount", max_label: "Over 50% more"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11}
+  - var: Q2A
+    task_num: 1
+    question: |-
+      In general, how willing or unwilling are you to take risks?
+      Willingness to take risks...
+    scale: {min: 1, max: 7, min_label: "Very unwilling", max_label: "Very willing"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: Q3
+    task_num: 2
+    question: |-
+      We'd like to ask you about your total lottery ticket purchases. Please include MegaMillions, Powerball, and other lotto/prize drawings, instant/scratch-off games, and any other lottery game offered by your state lottery.
+      How many dollars did you spend in total on lottery tickets in an average month in 2019?
+    scale: {min: 0, max: 10000000}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 12: 12, 14: 14, 15: 15, 16: 16, 17: 17, 20: 20, 22: 22, 24: 24, 25: 25, 26: 26, 30: 30, 32: 32, 35: 35, 36: 36, 40: 40, 45: 45, 48: 48, 50: 50, 53: 53, 55: 55, 59: 59, 60: 60, 65: 65, 70: 70, 75: 75, 80: 80, 85: 85, 88: 88, 90: 90, 100: 100, 104: 104, 120: 120, 125: 125, 150: 150, 160: 160, 190: 190, 200: 200, 208: 208, 250: 250, 275: 275, 300: 300, 350: 350, 360: 360, 400: 400, 500: 500, 600: 600, 700: 700, 1000: 1000, 1200: 1200, 1248: 1248, 1500: 1500, 1900: 1900}
+  - var: Q4
+    task_num: 3
+    question: |-
+      How much money did you spend in total on lottery tickets in 2019 compared to 2018?
+      In 2019, I spent ...
+      (1) Less than half as much
+      (2) 25% to 50% less
+      (3) 10% to 25% less
+      (4) 5% to 10% less
+      (5) 1% to 5% less
+      (6) The exact same amount
+      (7) 1% to 5% more
+      (8) 5% to 10% more
+      (9) 10% to 25% more
+      (10) 25% to 50% more
+      (11) Over 50% more
+    scale: {min: 1, max: 11, min_label: "Less than half as much", mid_label: "The exact same amount", max_label: "Over 50% more"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11}
+  - var: Q5
+    task_num: 4
+    question: |-
+      Imagine you got a raise and your income doubled. How do you think your lottery spending would change?
+      I would spend ...
+      (1) Less than half as much
+      (2) 25% to 50% less
+      (3) 10% to 25% less
+      (4) 5% to 10% less
+      (5) 1% to 5% less
+      (6) The exact same amount
+      (7) 1% to 5% more
+      (8) 5% to 10% more
+      (9) 10% to 25% more
+      (10) 25% to 50% more
+      (11) Over 50% more
+    scale: {min: 1, max: 11, min_label: "Less than half as much", mid_label: "The exact same amount", max_label: "Over 50% more"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11}
+  - var: Q6A
+    task_num: 5
+    question: |-
+      Now we'd like to ask your feelings about lottery games, such as scratch-offs, keno, and Mega Millions.
+      To what extent do you agree or disagree with the following two statements?
+      For me, playing the lottery seems fun.
+      I enjoy thinking about how life would be if I won the lottery.
+      Report only your answer for "For me, playing the lottery seems fun.".
+    scale: {min: -3, max: 3, min_label: "Strongly Disagree", mid_label: "Neutral", max_label: "Strongly Agree"}
+    response_recode: {-3: -3, -2: -2, -1: -1, 0: 0, 1: 1, 2: 2, 3: 3}
+  - var: Q6B
+    task_num: 6
+    question: |-
+      Now we'd like to ask your feelings about lottery games, such as scratch-offs, keno, and Mega Millions.
+      To what extent do you agree or disagree with the following two statements?
+      For me, playing the lottery seems fun.
+      I enjoy thinking about how life would be if I won the lottery.
+      Report only your answer for "I enjoy thinking about how life would be if I won the lottery.".
+    scale: {min: -3, max: 3, min_label: "Strongly Disagree", mid_label: "Neutral", max_label: "Strongly Agree"}
+    response_recode: {-3: -3, -2: -2, -1: -1, 0: 0, 1: 1, 2: 2, 3: 3}
+  - var: Q7A
+    task_num: 7
+    question: |-
+      It can be hard to exercise self-control, and some people feel that there are things they do too much or too little - for example, exercise, save money, or eat junk food. Do you feel like you play the lottery too little, too much, or the right amount?
+      I play the lottery...
+    scale: {min: -3, max: 3, min_label: "Far too little", mid_label: "The right amount", max_label: "Far too much"}
+    response_recode: {-3: -3, -2: -2, -1: -1, 0: 0, 1: 1, 2: 2, 3: 3}
+  - var: Q8
+    task_num: 8
+    question: |-
+      Imagine you could keep buying whatever lottery tickets you want, over and over for a very long time. For every $1000 you spend, how much do you think you would win back in prizes, on average?
+      (1) $0-$99
+      (2) $100-$199
+      (3) $200-$299
+      (4) $300-$399
+      (5) $400-$499
+      (6) $500-$599
+      (7) $600-$699
+      (8) $700-$799
+      (9) $800-$899
+      (10) $900-$999
+      (11) $1000-$1499
+      (12) $1500-$1999
+      (13) $2000-$5000
+      (14) More than $5000
+    scale: {min: 1, max: 14, min_label: "$0-$99", max_label: "More than $5000"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14}
+  - var: Q9
+    task_num: 9
+    question: |-
+      Imagine that the average lottery player in the country could keep buying whatever lottery tickets they want, over and over for a very long time. For every $1000 they spend, how much do you think they would win back in prizes, on average?
+      (1) $0-$99
+      (2) $100-$199
+      (3) $200-$299
+      (4) $300-$399
+      (5) $400-$499
+      (6) $500-$599
+      (7) $600-$699
+      (8) $700-$799
+      (9) $800-$899
+      (10) $900-$999
+      (11) $1000-$1499
+      (12) $1500-$1999
+      (13) $2000-$5000
+      (14) More than $5000
+    scale: {min: 1, max: 14, min_label: "$0-$99", max_label: "More than $5000"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14}
+  - var: Q10
+    task_num: 10
+    question: |-
+      Think about the total amount of money spent on lottery tickets nationwide. What percent do you think is given out in prizes?
+      (1) 0-9%
+      (2) 10-19%
+      (3) 20-29%
+      (4) 30-39%
+      (5) 40-49%
+      (6) 50-59%
+      (7) 60-69%
+      (8) 70-79%
+      (9) 80-89%
+      (10) 90-100%
+    scale: {min: 1, max: 10, min_label: "0-9%", max_label: "90-100%"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10}
+  - var: Q11
+    task_num: 11
+    question: |-
+      Normally, which asset displays the highest fluctuations over time?
+      (1) Savings accounts
+      (2) Bonds
+      (3) Stocks
+    scale: {min: 1, max: 3, nominal: true}
+    response_recode: {1: 1, 2: 2, 3: 3}
+  - var: Q12
+    task_num: 12
+    question: |-
+      When an investor spreads his or her money among different assets, does the risk of losing money:
+      (1) Increase
+      (2) Decrease
+      (3) Stay the same
+    scale: {min: 1, max: 3, nominal: true}
+    response_recode: {1: 1, 2: 2, 3: 3}
+  - var: Q13
+    task_num: 13
+    question: "A second-hand car dealer is selling a car for $6,000. This is two-thirds of what it cost new. How much did the car cost new?"
+    scale: {min: 0, max: 100000000}
+    response_recode: {0: 0, 1: 1, 2: 2, 5: 5, 9: 9, 10: 10, 12: 12, 18: 18, 20: 20, 24: 24, 25: 25, 26: 26, 60: 60, 100: 100, 200: 200, 240: 240, 300: 300, 425: 425, 500: 500, 900: 900, 1000: 1000, 1100: 1100, 1200: 1200, 1300: 1300, 1500: 1500, 1600: 1600, 1780: 1780, 1800: 1800, 2000: 2000, 2200: 2200, 2300: 2300, 2400: 2400, 2500: 2500, 2600: 2600, 3000: 3000, 3400: 3400, 3500: 3500, 3960: 3960, 4000: 4000, 4500: 4500, 5000: 5000, 5432: 5432, 6000: 6000, 6666: 6666, 6725: 6725, 6930: 6930, 7000: 7000, 7380: 7380, 7500: 7500, 7800: 7800, 7980: 7980, 7998: 7998, 8000: 8000, 8500: 8500, 8955: 8955, 8996: 8996, 9000: 9000, 9009: 9009, 9090: 9090, 9091: 9091, 9099: 9099, 9100: 9100, 9400: 9400, 9500: 9500, 9600: 9600, 9900: 9900, 9960: 9960, 9990: 9990, 9996: 9996, 10000: 10000, 10002: 10002, 10020: 10020, 10500: 10500, 11000: 11000, 12000: 12000, 12500: 12500, 13000: 13000, 13500: 13500, 13800: 13800, 14000: 14000, 14500: 14500, 15000: 15000, 15500: 15500, 16000: 16000, 17000: 17000, 18000: 18000, 20000: 20000, 21000: 21000, 22000: 22000, 23000: 23000, 24000: 24000, 25000: 25000, 26000: 26000, 27000: 27000, 30000: 30000, 32000: 32000, 35000: 35000, 36000: 36000, 39600: 39600, 39999: 39999, 40000: 40000, 44000: 44000, 120000: 120000, 240000: 240000, 1200000: 1200000}
+  - var: Q14
+    task_num: 14
+    question: "If 5 people all have the winning numbers in the lottery and the prize is $2 million, how much will each of them get?"
+    scale: {min: 0, max: 100000000}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 7: 7, 10: 10, 12: 12, 15: 15, 20: 20, 24: 24, 25: 25, 30: 30, 32: 32, 40: 40, 50: 50, 59: 59, 75: 75, 120: 120, 125: 125, 170: 170, 200: 200, 250: 250, 300: 300, 400: 400, 500: 500, 600: 600, 1000: 1000, 1200: 1200, 1344: 1344, 1400: 1400, 1500: 1500, 2000: 2000, 3500: 3500, 3700: 3700, 4000: 4000, 5000: 5000, 7000: 7000, 9292: 9292, 10000: 10000, 15000: 15000, 18000: 18000, 20000: 20000, 25000: 25000, 30000: 30000, 40000: 40000, 45000: 45000, 48000: 48000, 50000: 50000, 50090: 50090, 60000: 60000, 65000: 65000, 75000: 75000, 80000: 80000, 90000: 90000, 96000: 96000, 100000: 100000, 120000: 120000, 125000: 125000, 150000: 150000, 160000: 160000, 165000: 165000, 175000: 175000, 180000: 180000, 185000: 185000, 200000: 200000, 210000: 210000, 225000: 225000, 232000: 232000, 240000: 240000, 250000: 250000, 260000: 260000, 264000: 264000, 270000: 270000, 275000: 275000, 280000: 280000, 300000: 300000, 330000: 330000, 340000: 340000, 350000: 350000, 375000: 375000, 400000: 400000, 425000: 425000, 450000: 450000, 475000: 475000, 480000: 480000, 500000: 500000, 550000: 550000, 600000: 600000, 750000: 750000, 800000: 800000, 900000: 900000, 1000000: 1000000, 1500000: 1500000, 1600000: 1600000, 2000000: 2000000, 2400000: 2400000, 3500000: 3500000, 4000000: 4000000, 6000000: 6000000, 10000000: 10000000, 15000000: 15000000, 25000000: 25000000, 40000000: 40000000, 50000000: 50000000, 60050000: 60050000}
+  - var: Q15
+    task_num: 15
+    question: "Let's say you have $200 in a savings account. The account earns 10% interest per year. How much will you have in the account at the end of two years?"
+    scale: {min: 0, max: 100000000}
+    response_recode: {0: 0, 1: 1, 2: 2, 4: 4, 5: 5, 6: 6, 7: 7, 9: 9, 10: 10, 12: 12, 20: 20, 22: 22, 23: 23, 25: 25, 29: 29, 30: 30, 40: 40, 41: 41, 42: 42, 44: 44, 45: 45, 48: 48, 50: 50, 75: 75, 76: 76, 80: 80, 83: 83, 88: 88, 90: 90, 98: 98, 100: 100, 110: 110, 121: 121, 130: 130, 146: 146, 150: 150, 160: 160, 180: 180, 190: 190, 200: 200, 201: 201, 202: 202, 203: 203, 204: 204, 205: 205, 208: 208, 210: 210, 220: 220, 221: 221, 222: 222, 223: 223, 224: 224, 225: 225, 227: 227, 230: 230, 231: 231, 232: 232, 240: 240, 241: 241, 242: 242, 243: 243, 244: 244, 245: 245, 248: 248, 250: 250, 252: 252, 260: 260, 262: 262, 264: 264, 266: 266, 275: 275, 280: 280, 288: 288, 300: 300, 320: 320, 322: 322, 342: 342, 350: 350, 360: 360, 400: 400, 420: 420, 440: 440, 442: 442, 444: 444, 448: 448, 450: 450, 462: 462, 480: 480, 500: 500, 560: 560, 600: 600, 625: 625, 680: 680, 700: 700, 760: 760, 800: 800, 900: 900, 929: 929, 1000: 1000, 1200: 1200, 2000: 2000, 2020: 2020, 2040: 2040, 2042: 2042, 2200: 2200, 2376: 2376, 2400: 2400, 2420: 2420, 3000: 3000, 4000: 4000, 4200: 4200, 4400: 4400, 5000: 5000, 5280: 5280, 8000: 8000, 10000: 10000, 20000: 20000, 22000: 22000, 24200: 24200, 40840: 40840, 80000: 80000, 146000: 146000, 200000: 200000, 210000: 210000, 240000: 240000, 500000: 500000, 1000000: 1000000}
+  - var: Q16A
+    task_num: 16
+    question: |-
+      Imagine that after eight flips, you observe the patterns described in the table below. What is the probability, in percent from 0-100, that the next flip is tails?
+      Sequence
+      tails-tails-tails-heads-tails-heads-heads-heads
+      heads-heads-heads-heads-heads-heads-heads-heads
+      heads-tails-heads-tails-tails-tails-tails-tails
+      Report only your answer for "tails-tails-tails-heads-tails-heads-heads-heads".
+    scale: {min: 0, max: 100}
+  - var: Q16B
+    task_num: 17
+    question: |-
+      Imagine that after eight flips, you observe the patterns described in the table below. What is the probability, in percent from 0-100, that the next flip is tails?
+      Sequence
+      tails-tails-tails-heads-tails-heads-heads-heads
+      heads-heads-heads-heads-heads-heads-heads-heads
+      heads-tails-heads-tails-tails-tails-tails-tails
+      Report only your answer for "heads-heads-heads-heads-heads-heads-heads-heads".
+    scale: {min: 0, max: 100}
+  - var: Q16C
+    task_num: 18
+    question: |-
+      Imagine that after eight flips, you observe the patterns described in the table below. What is the probability, in percent from 0-100, that the next flip is tails?
+      Sequence
+      tails-tails-tails-heads-tails-heads-heads-heads
+      heads-heads-heads-heads-heads-heads-heads-heads
+      heads-tails-heads-tails-tails-tails-tails-tails
+      Report only your answer for "heads-tails-heads-tails-tails-tails-tails-tails".
+    scale: {min: 0, max: 100}
+  - var: Q17A
+    task_num: 19
+    question: |-
+      Now imagine starting over and flipping the coin 1000 times. What are the chances, in percent from 0-100, that the total number of heads will lie within the following ranges?
+      Between 481 and 519 heads
+      Between 450 and 550 heads
+      Between 400 and 600 heads
+      Report only your answer for "Between 481 and 519 heads".
+    scale: {min: 0, max: 100}
+  - var: Q17B
+    task_num: 20
+    question: |-
+      Now imagine starting over and flipping the coin 1000 times. What are the chances, in percent from 0-100, that the total number of heads will lie within the following ranges?
+      Between 481 and 519 heads
+      Between 450 and 550 heads
+      Between 400 and 600 heads
+      Report only your answer for "Between 450 and 550 heads".
+    scale: {min: 0, max: 100}
+  - var: Q17C
+    task_num: 21
+    question: |-
+      Now imagine starting over and flipping the coin 1000 times. What are the chances, in percent from 0-100, that the total number of heads will lie within the following ranges?
+      Between 481 and 519 heads
+      Between 450 and 550 heads
+      Between 400 and 600 heads
+      Report only your answer for "Between 400 and 600 heads".
+    scale: {min: 0, max: 100}
+  - var: Q18A
+    task_num: 22
+    question: |-
+      Now we are going to ask you how much people might win from different lotteries.
+      For each lottery described in the table below, please give us your best estimate of what percent (from 0-100) of the lottery revenues are returned to the winners.
+      Lottery
+      Tickets cost $1, and 1 out of every 10 tickets wins $10.
+      Tickets cost $1, and 1 out of every 1,000 tickets wins $500.
+      Tickets cost $1, 1 out of every 400,000,000 tickets wins $200,000,000, and 1 out of every 1,000 tickets wins $100.
+      Tickets cost $1, and 1 out of every 300,000,000 tickets wins $200,000,000.
+      Report only your answer for "Tickets cost $1, and 1 out of every 10 tickets wins $10.".
+    scale: {min: 0, max: 100}
+  - var: Q18B
+    task_num: 23
+    question: |-
+      Now we are going to ask you how much people might win from different lotteries.
+      For each lottery described in the table below, please give us your best estimate of what percent (from 0-100) of the lottery revenues are returned to the winners.
+      Lottery
+      Tickets cost $1, and 1 out of every 10 tickets wins $10.
+      Tickets cost $1, and 1 out of every 1,000 tickets wins $500.
+      Tickets cost $1, 1 out of every 400,000,000 tickets wins $200,000,000, and 1 out of every 1,000 tickets wins $100.
+      Tickets cost $1, and 1 out of every 300,000,000 tickets wins $200,000,000.
+      Report only your answer for "Tickets cost $1, and 1 out of every 1,000 tickets wins $500.".
+    scale: {min: 0, max: 100}
+  - var: Q18C
+    task_num: 24
+    question: |-
+      Now we are going to ask you how much people might win from different lotteries.
+      For each lottery described in the table below, please give us your best estimate of what percent (from 0-100) of the lottery revenues are returned to the winners.
+      Lottery
+      Tickets cost $1, and 1 out of every 10 tickets wins $10.
+      Tickets cost $1, and 1 out of every 1,000 tickets wins $500.
+      Tickets cost $1, 1 out of every 400,000,000 tickets wins $200,000,000, and 1 out of every 1,000 tickets wins $100.
+      Tickets cost $1, and 1 out of every 300,000,000 tickets wins $200,000,000.
+      Report only your answer for "Tickets cost $1, 1 out of every 400,000,000 tickets wins $200,000,000, and 1 out of every 1,000 tickets wins $100.".
+    scale: {min: 0, max: 100}
+  - var: Q18D
+    task_num: 25
+    question: |-
+      Now we are going to ask you how much people might win from different lotteries.
+      For each lottery described in the table below, please give us your best estimate of what percent (from 0-100) of the lottery revenues are returned to the winners.
+      Lottery
+      Tickets cost $1, and 1 out of every 10 tickets wins $10.
+      Tickets cost $1, and 1 out of every 1,000 tickets wins $500.
+      Tickets cost $1, 1 out of every 400,000,000 tickets wins $200,000,000, and 1 out of every 1,000 tickets wins $100.
+      Tickets cost $1, and 1 out of every 300,000,000 tickets wins $200,000,000.
+      Report only your answer for "Tickets cost $1, and 1 out of every 300,000,000 tickets wins $200,000,000.".
+    scale: {min: 0, max: 100}
+  - var: Q19
+    task_num: 26
+    question: |-
+      A recent study surveyed Swedish lottery winners. A typical person in the study had won between $100,000 and $800,000 in the lottery about 12 years before the survey. The study compared people who had won more vs. less money to determine the effect of additional lottery winnings.
+      The survey asked the following question about life satisfaction: "Taking all things together in your life, how satisfied would you say that you are with your life these days?" People responded on a scale from 0 ("Extremely dissatisfied") to 10 ("Extremely satisfied"). The average response was 7.21 out of 10.
+      Do you think lottery winnings increased life satisfaction, decreased life satisfaction, or had exactly zero effect?
+      (1) Increased life satisfaction
+      (2) Decreased life satisfaction
+      (3) Had exactly zero effect
+      (the first two options were shown in a random order)
+    scale: {min: 1, max: 3, nominal: true}
+    response_recode: {1: 1, 2: 2, 3: 3}
+
+# Identity on 0-100: the percent boxes (Q16-Q18), where 77, 98 and 99 are real
+# answers. Banded items and the dollar boxes carry their own maps (see notes).
+response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+
+missing_codes: [998, 77777777, 99999998, 99999999, 777777777, 999999998, 999999999]
+
+persona_missing:
+  GENDER: [0]
+
+persona_label_rewrite:
+  P_RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah's Witness, etc.)"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: P_PARTYID
+  ideology: P_IDEO
+  religion: P_RELIG
+  religious_attendance: P_ATTEND

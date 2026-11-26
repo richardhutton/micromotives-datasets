@@ -1,0 +1,286 @@
+study_id: q9w6s
+source: tess
+title: "Asian American Identity and Descriptive Representation (Wu, TESS 092 / TESS-1435)"
+data_file: Data and Materials/unz/PN8041.092_TESS092_Wu_Final_20210901.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 092 (Wu; Northwestern University; NORC AmeriSpeak project 8041.092),
+  fielded 12 August 2021 (simple questionnaire). Deposit OSF q9w6s:
+  "Data and Materials/Wu1435.zip", unpacked to "Data and Materials/unz/":
+  the .sav (3,180 rows, CaseId unique; the .dta is the same data), the
+  codebook, the project report, the IRB letter, the proposal
+  (TESS-1435.R1.docx) and the fielded questionnaire in two forms,
+  "8041.092_TESS_092_Wu_vFINALsimple.docx" (Q below) and
+  "8041.092_TESS_092_Wu_v3clean.docx" (prog), both textutil to .txt. Derived
+  from both and asserted equal (CONVENTIONS, "Source authority"): the
+  article's four lines, all five DOV insert tables, Q1_INTRO, Q3, Q4_A-D and
+  Q5 agree word-for-word (whitespace and the prog's <UNBOLD>/<SPACE> tags
+  apart). word/media in both holds the NORC logo (image1.jpeg) and the
+  AmeriSpeak logo (image2.png), both embedded at the start of document.xml,
+  on the title page; no word/charts. The article is text only.
+
+
+  DESIGN
+
+  P_T092EXP (preload; .sav labels 1 Indian Prime, 2 Chinese Prime, 3
+  Vietnamese Prime, 4 Black Prime, 5 Control), 620-660 each. Every DOV insert
+  (DOV_NAME, DOV_TITLE, DOV_PRIME1-3) is computed from it (Q: "COMPUTE:
+  DOV_NAME=P_T092EXP"), and DOV_NAME equals P_T092EXP in all 3,180 rows.
+  Arms raw k -> condition_num k-1. Factor candidate: indian | chinese |
+  vietnamese | black | control (the candidate's surname and the stated
+  identity change together; one factor).
+  Q4_A-D were shown in a random order ("[RANDOMIZE ITEMS Q4_A THROUGH
+  Q4_D]"), not recorded. They are four different statements, so nothing is
+  narrated (ruling of 26 Nov 2026).
+
+
+  CONDITION TEXT
+
+  shared_context: Q1_INTRO, the display screen before the article,
+  word-for-word. Each arm: the article (Q2_EXPPRIME) with that arm's five
+  fills, headline, date and two paragraphs as Q lays them out, generated
+  from Q's own insert tables rather than typed (a scratch script, not kept;
+  the YAML is the record). Curly quotes straightened.
+  ONE PUNCTUATION CHANGE: the article twice reads "[city name redacted]",
+  which is what respondents saw (Q1_INTRO tells them "We have redacted the
+  name of the city", and it is not a DOV fill). Square brackets cannot reach
+  a row (QC rule 21 treats any bracket pair as an unresolved fill), so it is
+  rendered "(city name redacted)": the same three words, round brackets.
+  Q1_INTRO's "on the next page" and "in the next section" point at the
+  article and questions within the same row, not at a numbered position.
+  The headline of the control arm reads "Local Government Sees Its First
+  Female Mayor" (DOV_TITLE 5 = "First"); the other arms "First Indian and
+  Female Mayor" and so on, as Q's inserts give them.
+
+
+  OUTCOMES (6 tasks)
+
+  0    Q3 how "Asian" Michelle <surname> is, 1 Not at all Asian .. 3
+       Somewhat Asian .. 5 Who I think of when I think of "Asian".
+  1-4  Q4_A-D whether Michelle <surname> would represent the interests of
+       the Asian American community / the Black community / my interests /
+       the interests of my community, 1 Strongly disagree .. 3 Neither
+       agree nor disagree .. 5 Strongly agree.
+  5    Q5 favourability towards Michelle <surname>, 1 Extremely unfavorable
+       .. 3 Neither favorable nor unfavorable .. 5 Extremely favorable.
+  The surname is the DOV_NAME fill, resolved per respondent from
+  P_T092EXP (respondent_vars). Q3 is an outcome, not a manipulation check:
+  the article states the candidate's background, never how Asian she is,
+  and how far each group is seen as "Asian" is what the study measures.
+  Missing: 98 SKIPPED ON WEB (12-46 per item); 77 and 99 declared as Q's
+  other non-answer codes (none occur). NOT BUILT: Section B (PID1-PIDi,
+  D3-D5, RELIG, ATTEND, PAC1-PAC4), asked only of panelists whose profile
+  value was missing: profile. QFINAL1-3: survey feedback.
+
+
+  PERSONA
+
+  NORC AmeriSpeak, as fct42: AGE, GENDER, EDUC5, RACETHNICITY, INCOME,
+  MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET,
+  PHONESERVICE, PartyID7, IDEO, RELIG, ATTEND. Declared missing, each
+  occurs: PartyID7 -1 Unknown (9), IDEO -1 Unknown (40), RELIG 98 SKIPPED ON
+  WEB (1). GENDER 0 "Unknown" declared (no occurrences), as the siblings.
+  RELIG code 1's label is severed at "Church" in the .sav; restored from Q's
+  RELIG list. Code 14 "Something else – please be specific:" rewritten
+  "Something else". The fine race variables (RACE_I, RACE_01-15) and birth
+  and citizenship (PAC1-PAC4) have no canonical persona field and are not
+  mapped. The condition names an ethnicity (Indian American, Black, ...)
+  and the persona carries the respondent's own; the condition states
+  nothing about what any group thinks, so ethnicity stays (CONVENTIONS,
+  "The condition must not name the respondent's own persona category",
+  rich's ruling on IP 9.16).
+
+
+  JEV (recipe_prep, 26 Nov 2026; run with --file PN8041.092_TESS092_Wu_Final_20210901.sav)
+
+  Assignment: P_T092EXP (1.00). Accepted. DOV_NAME (0.00) is its copy.
+  Persona accepted: AGE, GENDER, EDUC5, EMPLOY, MARITAL, HHSIZE (1.00),
+  INCOME (0.89, over INCOME9 0.08), RACETHNICITY (0.87, over RACE_I 0.10),
+  RELIG (0.97). Region (REVIEW, REGION4 0.40 vs REGION9 0.45): REGION4, as
+  every AmeriSpeak recipe and its crosswalk. Party, ideology and attendance
+  were not among its fields; mapped by hand (PartyID7, IDEO, ATTEND).
+  Labels: agreed on every 77/98/99 code, RELIG 14 as answer_with_boilerplate
+  (0.88, rewritten), RELIG 98 "WEB SKIP" non-answer (0.94). ATTEND 98
+  "SKIPPED ON WEB" (REVIEW, answer 0.37 vs non_answer 0.40): treated as a
+  non-answer, but moot, as no ATTEND 98 occurs. GENDER 0 "Unknown" (REVIEW,
+  0.83): agreed, declared. Not asked (capped at 40 of 69): EDUC5 .. HH18OV,
+  checked by hand.
+  Section 4 scanned NOTHING ("no instrument found": the .docx are inside the
+  zip, which it did not read). Q was read by hand; its only directives are
+  the DOV fills (from P_T092EXP), the Q4 randomisation and the Section B
+  profile routing, all handled above.
+
+
+  UK CHECK
+
+  US content (Asian American, Indian American, Chinese American and
+  Vietnamese American identity; a US mayoral election). A Base-set (stage 1)
+  study: UK fit is not a condition of building it.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all 5 articles equal an independent
+  rebuild from the insert tables; respondents saw the redaction text (Q1_INTRO says
+  the city was redacted), so only the bracket shape changes; surname right in all
+  18,957 rows.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 26 Nov 2026): 5 conditions, 6 tasks in our order.
+  Their Q3 (task 0) has no response 5 at all ("Who I think of when I think
+  of 'Asian'", 187 answers in the .sav), so 2,947 rows against our 3,134;
+  tasks 1-5 match the .sav's counts. Their article is not the fielded one:
+  "a registered voter" for Q's "a registered Democrat", "In 2013" for Q's
+  "In 2010", the Board of Education sentence missing, "first Indian
+  American woman" for Q's "first Indian American and first woman", and a
+  doubled "First First" in the headline.
+  Crosscheck (26 Nov 2026) FAILS on that alone: n_rows 18,770 vs our 18,957
+  (exactly the 187 Q3 answers of 5), response 5 count 2,954 vs 3,141, and
+  rows per condition short by those answers; tasks 1-5 and responses 1-4
+  equal ours exactly. Built without --crosscheck.
+
+condition:
+  source_var: P_T092EXP
+  factors: [candidate]
+  considered_and_rejected:
+    DOV_NAME: "Data-only copy of P_T092EXP (equal in every row) that drives the surname fill; not a second randomisation"
+    DOV_TITLE: "Data-only copy of P_T092EXP driving the headline fill"
+    DOV_PRIME1: "Data-only copy of P_T092EXP driving a fill"
+    DOV_PRIME2: "Data-only copy of P_T092EXP driving a fill"
+    DOV_PRIME3: "Data-only copy of P_T092EXP driving a fill"
+  shared_context: "Please read the news article on the next page about a hypothetical local mayoral election. We have redacted the name of the city. Please read the article carefully, as you will be asked questions about it in the next section."
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {candidate: indian}
+      text: |-
+        Local Government Sees Its First Indian and Female Mayor
+
+        August 27, 2016
+
+        Mayoral candidate Michelle Jayapal makes local history as the first Indian American and first woman elected to the mayor's office in (city name redacted). Born in Michigan and a registered Democrat, Jayapal beat out longtime incumbent John Harrison, winning nearly 62% of the vote. She was previously elected to the Board of Education for her local school district. In 2010, Jayapal was the first woman elected to city council, on which she has served since. As the first Indian American woman from (city name redacted) to serve as mayor, Jayapal hopes this marks a moment in history, encouraging other Indian Americans and women to enter into politics.
+
+        Speaking on her mayoral win, Jayapal comments, "We have the resources, we have the activism, we have the ideas to be a city that is welcoming to everyone. We see communities really walled off from each other by geography and by neighborhood as well. So, I come with a drive to make sure that we are building a city that everybody feels reflected in and welcome in."
+    - raw: 2
+      condition_num: 1
+      factors: {candidate: chinese}
+      text: |-
+        Local Government Sees Its First Chinese and Female Mayor
+
+        August 27, 2016
+
+        Mayoral candidate Michelle Wong makes local history as the first Chinese American and first woman elected to the mayor's office in (city name redacted). Born in Michigan and a registered Democrat, Wong beat out longtime incumbent John Harrison, winning nearly 62% of the vote. She was previously elected to the Board of Education for her local school district. In 2010, Wong was the first woman elected to city council, on which she has served since. As the first Chinese American woman from (city name redacted) to serve as mayor, Wong hopes this marks a moment in history, encouraging other Chinese Americans and women to enter into politics.
+
+        Speaking on her mayoral win, Wong comments, "We have the resources, we have the activism, we have the ideas to be a city that is welcoming to everyone. We see communities really walled off from each other by geography and by neighborhood as well. So, I come with a drive to make sure that we are building a city that everybody feels reflected in and welcome in."
+    - raw: 3
+      condition_num: 2
+      factors: {candidate: vietnamese}
+      text: |-
+        Local Government Sees Its First Vietnamese and Female Mayor
+
+        August 27, 2016
+
+        Mayoral candidate Michelle Nguyen makes local history as the first Vietnamese American and first woman elected to the mayor's office in (city name redacted). Born in Michigan and a registered Democrat, Nguyen beat out longtime incumbent John Harrison, winning nearly 62% of the vote. She was previously elected to the Board of Education for her local school district. In 2010, Nguyen was the first woman elected to city council, on which she has served since. As the first Vietnamese American woman from (city name redacted) to serve as mayor, Nguyen hopes this marks a moment in history, encouraging other Vietnamese Americans and women to enter into politics.
+
+        Speaking on her mayoral win, Nguyen comments, "We have the resources, we have the activism, we have the ideas to be a city that is welcoming to everyone. We see communities really walled off from each other by geography and by neighborhood as well. So, I come with a drive to make sure that we are building a city that everybody feels reflected in and welcome in."
+    - raw: 4
+      condition_num: 3
+      factors: {candidate: black}
+      text: |-
+        Local Government Sees Its First Black and Female Mayor
+
+        August 27, 2016
+
+        Mayoral candidate Michelle Davenport makes local history as the first Black woman elected to the mayor's office in (city name redacted). Born in Michigan and a registered Democrat, Davenport beat out longtime incumbent John Harrison, winning nearly 62% of the vote. She was previously elected to the Board of Education for her local school district. In 2010, Davenport was the first woman elected to city council, on which she has served since. As the first Black woman from (city name redacted) to serve as mayor, Davenport hopes this marks a moment in history, encouraging other Black Americans and women to enter into politics.
+
+        Speaking on her mayoral win, Davenport comments, "We have the resources, we have the activism, we have the ideas to be a city that is welcoming to everyone. We see communities really walled off from each other by geography and by neighborhood as well. So, I come with a drive to make sure that we are building a city that everybody feels reflected in and welcome in."
+    - raw: 5
+      condition_num: 4
+      factors: {candidate: control}
+      text: |-
+        Local Government Sees Its First Female Mayor
+
+        August 27, 2016
+
+        Mayoral candidate Michelle Miller makes local history as the first woman elected to the mayor's office in (city name redacted). Born in Michigan and a registered Democrat, Miller beat out longtime incumbent John Harrison, winning nearly 62% of the vote. She was previously elected to the Board of Education for her local school district. In 2010, Miller was the first woman elected to city council, on which she has served since. As the first woman from (city name redacted) to serve as mayor, Miller hopes this marks a moment in history, encouraging other women to enter into politics.
+
+        Speaking on her mayoral win, Miller comments, "We have the resources, we have the activism, we have the ideas to be a city that is welcoming to everyone. We see communities really walled off from each other by geography and by neighborhood as well. So, I come with a drive to make sure that we are building a city that everybody feels reflected in and welcome in."
+
+outcomes:
+  - var: Q3
+    task_num: 0
+    question: 'How "Asian" would you say Michelle [IF P_T092EXP=1, SHOW Jayapal; IF P_T092EXP=2, SHOW Wong; IF P_T092EXP=3, SHOW Nguyen; IF P_T092EXP=4, SHOW Davenport; IF P_T092EXP=5, SHOW Miller] is on a scale from 1 (not at all Asian) to 5 (who I think of when I think of "Asian")?'
+    scale: {min: 1, max: 5, min_label: "Not at all Asian", mid_label: "Somewhat Asian", max_label: "Who I think of when I think of \"Asian\""}
+  - var: Q4_A
+    task_num: 1
+    question: |-
+      To what extent do you agree with the following statement:
+      Michelle [IF P_T092EXP=1, SHOW Jayapal; IF P_T092EXP=2, SHOW Wong; IF P_T092EXP=3, SHOW Nguyen; IF P_T092EXP=4, SHOW Davenport; IF P_T092EXP=5, SHOW Miller] would represent the interests of the Asian American community
+    scale: {min: 1, max: 5, min_label: "Strongly disagree", mid_label: "Neither agree nor disagree", max_label: "Strongly agree"}
+  - var: Q4_B
+    task_num: 2
+    question: |-
+      To what extent do you agree with the following statement:
+      Michelle [IF P_T092EXP=1, SHOW Jayapal; IF P_T092EXP=2, SHOW Wong; IF P_T092EXP=3, SHOW Nguyen; IF P_T092EXP=4, SHOW Davenport; IF P_T092EXP=5, SHOW Miller] would represent the interests of the Black community
+    scale: {min: 1, max: 5, min_label: "Strongly disagree", mid_label: "Neither agree nor disagree", max_label: "Strongly agree"}
+  - var: Q4_C
+    task_num: 3
+    question: |-
+      To what extent do you agree with the following statement:
+      Michelle [IF P_T092EXP=1, SHOW Jayapal; IF P_T092EXP=2, SHOW Wong; IF P_T092EXP=3, SHOW Nguyen; IF P_T092EXP=4, SHOW Davenport; IF P_T092EXP=5, SHOW Miller] would represent my interests
+    scale: {min: 1, max: 5, min_label: "Strongly disagree", mid_label: "Neither agree nor disagree", max_label: "Strongly agree"}
+  - var: Q4_D
+    task_num: 4
+    question: |-
+      To what extent do you agree with the following statement:
+      Michelle [IF P_T092EXP=1, SHOW Jayapal; IF P_T092EXP=2, SHOW Wong; IF P_T092EXP=3, SHOW Nguyen; IF P_T092EXP=4, SHOW Davenport; IF P_T092EXP=5, SHOW Miller] would represent the interests of my community
+    scale: {min: 1, max: 5, min_label: "Strongly disagree", mid_label: "Neither agree nor disagree", max_label: "Strongly agree"}
+  - var: Q5
+    task_num: 5
+    question: 'On a scale from 1 to 5, with 1 being "extremely unfavorable" and 5 being "extremely favorable", how favorable do you feel towards Michelle [IF P_T092EXP=1, SHOW Jayapal; IF P_T092EXP=2, SHOW Wong; IF P_T092EXP=3, SHOW Nguyen; IF P_T092EXP=4, SHOW Davenport; IF P_T092EXP=5, SHOW Miller]?'
+    scale: {min: 1, max: 5, min_label: "Extremely unfavorable", mid_label: "Neither favorable nor unfavorable", max_label: "Extremely favorable"}
+
+respondent_vars: [P_T092EXP]
+
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+missing_codes: [77, 98, 99]
+
+persona_missing:
+  GENDER: [0]
+  PartyID7: [-1]
+  IDEO: [-1]
+  RELIG: [98]
+
+persona_label_rewrite:
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah's Witness, etc.)"
+    14: "Something else"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PartyID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND
