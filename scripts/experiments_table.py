@@ -174,7 +174,7 @@ def _built_name(study_id: str, experiment: str | None) -> str:
     `pipeline.build` names its output from `study_id` plus `experiment`, so
     `recipes/8ctbk.yaml` (experiment: desirability) lands at
     `8ctbk_desirability.parquet` and `recipes/py9q3_vignette1.yaml` at
-    `py9q3_vignette1_married_mother.parquet`. Keying on the recipe filename
+    `py9q3_vignette1.parquet` (until 26 Nov 2026 py9q3_vignette1_married_mother). Keying on the recipe filename
     looked right for 31 of 35 recipes and silently reported the other four as
     unbuilt — which is exactly the failure this whole file exists to avoid, so
     it is derived the same way the build derives it rather than guessed from
