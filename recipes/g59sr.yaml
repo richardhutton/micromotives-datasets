@@ -1,0 +1,287 @@
+study_id: g59sr
+source: tess
+title: "Testing the Effects of Message Framing on Support for Poverty Relief (Willer, TESS2 060)"
+data_file: a/TESS2_060_Willer_Client.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study: stage 1 of the two-stage SFT). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS2 060 (Robb Willer; Knowledge Networks KnowledgePanel), in field 11-23
+  November 2010 (response rate report). The .sav has 2,204 rows, CaseID
+  unique. Deposit OSF g59sr: Willer025.zip (unpacked to a/) holds the .sav,
+  the questionnaire "TESS2 060 Willer Questionnaire Vfinal.doc" (Q below, from
+  textutil, data/raw/g59sr/survey.txt), the response rate report and the panel
+  methodology. Willer25.pdf is the proposal and is not used for wording.
+  Q has no pictures ("Multi-Media: No", Q 29-30).
+
+  Line citations are 1-based line numbers in Q.
+
+
+  DESIGN
+
+  xtess060 (1-5), five arms between subjects: 1 control (no further message,
+  n=518), 2 conformity / social proof (435), 3 efficacy (405), 4 injustice
+  (431), 5 shared fate (415). Mapping from Q's own routing: "Condition 1: No
+  Further Message (Control)" (Q 123) and [SHOW IF XTESS060=2..5] on CONFORM,
+  EFFICACY, INJUSTICE, FATE (Q 125-157), confirmed by the .sav's labels
+  ("Condition 1 (Control)", "Condition 2 (Trt 1)" ..). Q's preamble (Q 80,
+  copied from the proposal) calls the control "Condition 5"; that is stale,
+  contradicted by Q's routing, the .sav labels and the arm sizes (the
+  preamble asks for 500 in the control; xtess060=1 holds 518, the others
+  405-435). Factor: message (control | conformity | efficacy | injustice |
+  shared_fate).
+
+
+  CONDITION TEXT
+
+  Every arm saw the INTRO display (Q 115-120, "To Be Presented In All
+  Conditions"); the control saw only that. Each treatment arm then saw its
+  display word-for-word: "Below is an excerpt from CRP's recent call for
+  contributions:" and the quoted message (Q 130-131, 139-140, 148-149,
+  156-157). FATE's message has no quotation marks in Q, unlike the other
+  three; transcribed as Q has it (no marks added). "$2 million dollars" is
+  Q's. Screen names (INTRO., CONFORM. ..) and condition headings are
+  researcher labels, not rendered.
+  The INTRO is NOT in shared_context, deliberately: it was shown after Q1-Q4,
+  and shared_context is prepended to every row including the pre-treatment
+  items' override (recipe.condition_text_for), which would tell those rows
+  about a display they had not yet seen. It is repeated in each arm instead
+  (the de5hx precedent).
+  Nothing is added by us.
+
+
+  OUTCOMES (11 tasks)
+
+  0-3: Q1-Q4, asked of everyone BEFORE assignment ("Pre-manipulation
+  Questions", Q 86). Their condition is the no-stimulus sentinel, declared as
+  an item-level condition_text on all five arms (the de5hx / a2nbf
+  mechanism); the rows keep their respondent's condition_num. Q1-Q3 agree
+  1 Strongly Disagree .. 7 Strongly Agree with a statement (Q 88-107); Q4,
+  charitable giving in the past year, seven bands $0 .. $2,000 or more, the
+  bands listed in the question as Q prints them (Q 109-111).
+  4-10: Q5-Q11, after the message (Q 164-200): Q5 give $10 if contacted,
+  Q6 volunteer 2 hours, Q7 concern about poverty, Q8 support for a
+  large-scale government effort, Q9 and Q10 agreement with two statements
+  about the poor, all 1-7 with Q's end labels; Q11 contact details to CRP,
+  1 Yes, 2 No.
+  <CENTER> markup dropped; the statements keep Q's quotation marks (Q9's
+  opening mark is a closing curly quote in Q; normalised to an opening one,
+  typography only).
+  Missing: -1 Refused (5-25 per item), dropped. The .sav's value labels also
+  list codes 8 "7" and 9 "Strongly Agree" on the 1-7 items; neither occurs.
+
+
+  PERSONA
+
+  KnowledgePanel profile, the same map as the other TESS2 recipes (jmtyn,
+  7tzpe): PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP, PPMARIT, PPWORK,
+  PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET, and the sample
+  variables XPARTY7, XIDEO, XREL1, XREL2 (this deposit has no DOV_ merges).
+  persona_missing, declared from the labels: XPARTY7 8 Dummy, 9 Missing
+  (neither occurs); XIDEO 8 Dummy (none), 9 Missing (7); XREL1 14 Missing
+  (5); XREL2 7, 8 Dummy (none), 9 Missing (362, mostly respondents whose
+  religion is None and who were not asked attendance). The PP variables'
+  -2 Not asked / -1 REFUSED occur nowhere in this file.
+  PPINCIMP carries no value labels in this .sav (codes 1-19 only); left to
+  the crosswalk as in the other TESS2 recipes.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Accepted: xtess060 as the assignment (conf 1.00); PPAGE (0.99), PPGENDER,
+  PPINCIMP, PPETHM, PPWORK, PPMARIT, XREL1 (1.00), PPHHSIZE (0.99); Refused
+  as the non-answer on every outcome (1.00); "Missing" and "Not asked" /
+  "REFUSED" as non-answers on the profile variables (1.00).
+  OVERRULED: education, PPEDUC (0.97) over PPEDUCAT (0.03): PPEDUCAT used,
+  as jmtyn and 7tzpe and the crosswalk built for KnowledgePanel's four-level
+  scheme; PPEDUC is the same respondents' finer ladder, so nothing is lost
+  that the siblings keep. Region, a REVIEW (PPREG4 0.56 vs ppreg9 0.43):
+  PPREG4 used, as every TESS2 recipe.
+  REVIEW "Dummy" (XPARTY7 0.58, XIDEO 0.52, XREL2 0.43, all non_answer):
+  agreed, declared missing as 7tzpe does; no respondent carries one.
+  REVIEW PPSTATEN "ID" (non_answer 0.40 vs answer 0.39): Idaho; moot,
+  PPSTATEN is not mapped.
+  Party, ideology and attendance were not among its fields; mapped by hand
+  (XPARTY7, XIDEO, XREL2).
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set study (stage 1, US SocSci210
+  rebuild). US charity, US government poverty effort.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all 5 arms rebuilt
+  from Q, identical to the built conditions; Q1-Q4 (pre-manipulation) carry the
+  no-stimulus sentinel as in de5hx, which is true for every row; the control is
+  condition 1 (Q routing and .sav labels agree, n=518; the preamble's
+  "Condition 5" is stale); rows per task equal the .sav's valid answers; Q5's
+  $10 confirmed (SocSci210 says $25).
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): FAILS on scope only. 15,358 rows in
+  5 conditions x 7 tasks; their tasks 0-6 are our tasks 4-10 (Q5-Q11), rows
+  per task identical (2,194 / 2,191 / 2,199 / 2,189 / 2,193 / 2,195 /
+  2,197, summing to exactly their 15,358). They leave out Q1-Q4
+  (pre-treatment, 8,755 rows), which is the whole difference; built without
+  --crosscheck so the parquet is written. Their text has the CRP
+  abbreviation spelled out throughout, drops "$" from "$2 million", gives the
+  treatment arms only the quoted message (no INTRO, no "Below is an
+  excerpt" line), and asks Q5 about "a $25 donation" where Q says $10
+  (Q 164).
+
+condition:
+  source_var: xtess060
+  factors: [message]
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {message: control}
+      items: &pre_treatment
+        0: {condition_text: "No stimulus was shown; the question was asked of everyone."}
+        1: {condition_text: "No stimulus was shown; the question was asked of everyone."}
+        2: {condition_text: "No stimulus was shown; the question was asked of everyone."}
+        3: {condition_text: "No stimulus was shown; the question was asked of everyone."}
+      text: |-
+        The Coalition to Reduce Poverty (CRP) today announced the launch of a fundraising drive to raise $2 million dollars through small donations. CRP provides direct assistance and services to help low-income families escape poverty.
+    - raw: 2
+      condition_num: 1
+      factors: {message: conformity}
+      items: *pre_treatment
+      text: |-
+        The Coalition to Reduce Poverty (CRP) today announced the launch of a fundraising drive to raise $2 million dollars through small donations. CRP provides direct assistance and services to help low-income families escape poverty.
+
+        Below is an excerpt from CRP’s recent call for contributions:
+        “When you give to CRP, you join your fellow citizens in helping to fight poverty. The poor are now being helped by record numbers of charitable givers across the country. You can join the movement to eliminate poverty with your contribution to CRP.”
+    - raw: 3
+      condition_num: 2
+      factors: {message: efficacy}
+      items: *pre_treatment
+      text: |-
+        The Coalition to Reduce Poverty (CRP) today announced the launch of a fundraising drive to raise $2 million dollars through small donations. CRP provides direct assistance and services to help low-income families escape poverty.
+
+        Below is an excerpt from CRP’s recent call for contributions:
+        “When you give to CRP, your donation counts. Multiple external audits confirm that more than 98% of donations to CRP go on to directly benefit the poor. You can be assured CRP will put your contribution to work by using your donation to fight poverty effectively.”
+    - raw: 4
+      condition_num: 3
+      factors: {message: injustice}
+      items: *pre_treatment
+      text: |-
+        The Coalition to Reduce Poverty (CRP) today announced the launch of a fundraising drive to raise $2 million dollars through small donations. CRP provides direct assistance and services to help low-income families escape poverty.
+
+        Below is an excerpt from CRP’s recent call for contributions:
+        “When you give to CRP, you help fight the injustice of poverty today. Of the millions of people who fall below the poverty line, many of them were born into poverty and never had the opportunities that other Americans did. You can help address the injustice of poverty through your donation to CRP.”
+    - raw: 5
+      condition_num: 4
+      factors: {message: shared_fate}
+      items: *pre_treatment
+      text: |-
+        The Coalition to Reduce Poverty (CRP) today announced the launch of a fundraising drive to raise $2 million dollars through small donations. CRP provides direct assistance and services to help low-income families escape poverty.
+
+        Below is an excerpt from CRP’s recent call for contributions:
+        When you give to CRP, your donation addresses a problem that hurts us all. Research shows that poverty weighs down our interconnected economy, leading to greater government spending, and exacerbating many social problems like crime. You can benefit everyone, and help make the economy strong and productive for us all through your donation to CRP.
+
+outcomes:
+  - var: Q1
+    task_num: 0
+    question: |-
+      How much do you agree or disagree with the following statement?
+      “I think the world is basically a just place.”
+    scale: &agree {min: 1, max: 7, min_label: "Strongly Disagree", max_label: "Strongly Agree"}
+  - var: Q2
+    task_num: 1
+    question: |-
+      How much do you agree or disagree with the following statement?
+      “I have faith in the government's ability to solve social problems.”
+    scale: *agree
+  - var: Q3
+    task_num: 2
+    question: |-
+      How much do you agree or disagree with the following statement?
+      “I am often quite touched by things that I see happen.”
+    scale: *agree
+  - var: Q4
+    task_num: 3
+    question: |-
+      In total, approximately how much money, if any, have you personally contributed to charitable causes (excluding churches and alumni organizations) over the past year?
+      (1) $0
+      (2) $1-$99
+      (3) $100-$199
+      (4) $200-$499
+      (5) $500-$999
+      (6) $1,000-$1,999
+      (7) $2,000 or more
+    scale: {min: 1, max: 7, min_label: "$0", max_label: "$2,000 or more"}
+  - var: Q5
+    task_num: 4
+    question: If contacted by CRP, how likely would you be to give a $10 donation to this group?
+    scale: &likely {min: 1, max: 7, min_label: "Not Likely At All", max_label: "Extremely Likely"}
+  - var: Q6
+    task_num: 5
+    question: How likely would you be to volunteer 2 hours of your time on a weekend afternoon with CRP?
+    scale: *likely
+  - var: Q7
+    task_num: 6
+    question: How concerned are you about poverty relative to other major issues like national security or the environment?
+    scale: {min: 1, max: 7, min_label: "Not Concerned At All", max_label: "Extremely Concerned"}
+  - var: Q8
+    task_num: 7
+    question: How much would you support a large-scale effort by the U.S. government to reduce poverty?
+    scale: {min: 1, max: 7, min_label: "Strongly Oppose", max_label: "Strongly Support"}
+  - var: Q9
+    task_num: 8
+    question: |-
+      How much do you agree with the following statement?
+      “The poor are not doing enough to help themselves out of poverty.”
+    scale: *agree
+  - var: Q10
+    task_num: 9
+    question: |-
+      How much do you agree with the following statement?
+      “People are poor because of circumstances beyond their control.”
+    scale: *agree
+  - var: Q11
+    task_num: 10
+    question: >-
+      Would you like your contact information to be sent to CRP so that they may contact you for a donation or to volunteer
+      some of your time?
+    scale: {min: 1, max: 2, min_label: "Yes", max_label: "No"}
+    response_recode: {1: 1, 2: 2}
+
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+
+missing_codes: [-1]
+
+persona_missing:
+  XPARTY7: [8, 9]
+  XIDEO: [8, 9]
+  XREL1: [14]
+  XREL2: [7, 8, 9]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: XPARTY7
+  ideology: XIDEO
+  religion: XREL1
+  religious_attendance: XREL2

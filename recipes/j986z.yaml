@@ -1,0 +1,305 @@
+study_id: j986z
+source: tess
+title: "Race, Gender and Advice to Job Applicants (Weisshaar, TESS 054)"
+data_file: a/PN8041.054_TESS054_Weisshaar_20200226.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study: stage 1 of the two-stage SFT). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 054 (Katherine Weisshaar; NORC AmeriSpeak, web only), questionnaire
+  "TESS 054 - Weisshaar v3", dated 27 January 2020. The .sav has 1,814 rows,
+  CaseId unique. Deposit OSF j986z: Weisshaar1206.zip (unpacked to a/) holds
+  the .sav, a SAS copy, the programming questionnaire
+  "8041.054_TESS 054_Weisshaar_v3clean.docx" (Q below, from textutil,
+  data/raw/j986z/survey.txt), the codebook, the field report, the IRB letter
+  and "TESS-1206.R1 description.docx" (the proposal summary; not used for
+  wording). The .docx embeds two images, both NORC logos on its title page;
+  no picture is part of the stimulus.
+
+  SAMPLE: EMPLOY1 screened out everyone but paid employees (Q, TERMINATE);
+  all 1,814 are EMPLOY1 = 1. A property of who answered, in their persona
+  (EMPLOY); not stated in the condition.
+
+
+  DESIGN
+
+  Two preloaded random assignments, crossed (4 x 2 = 8 cells, 209-237 each):
+  P_NAME_TREAT, the applicant's name (1 DeAndre Washington, 2 Ebony
+  Washington, 3 Jake Walsh, 4 Katelyn Walsh; race and gender signalled only
+  by the name), and P_QUALIF_TREAT, what recruiters had determined (1 meets,
+  2 does not meet the job requirements). Q copies them to DOV_NAME and
+  DOV_QUALIF and fills the text from those (Q 400-408). Built as a template;
+  condition_num is the odometer over name then qualification.
+  Factors: name, qualification.
+
+
+  CONDITION TEXT
+
+  Four display screens, in Q's fixed order, joined as one condition:
+  INSTRUCTIONS1 (Q 413-424), INSTRUCTIONS2 (Q 429-434), COVER_LETTER
+  (Q 440-451) and RESUME (Q 457-483), word-for-word. The on-screen headings
+  ("INSTRUCTIONS:", "COVER LETTER", "RESUME") are kept as they were shown;
+  the HTML markup (<u>, <b>), [SPACE] and programming notes are dropped.
+  Fills: [DOV_QUALIF] is Q's lower-case insert ("meets the job requirements"
+  / "does not meet the job requirements", Q 407-408; the .sav's value label
+  is capitalised, Q's insert is not); [DOV_NAME] appears three times (letter
+  opening, signature, resume header), placed by the template's `name.full`
+  part so all three always agree. Q's own wording keeps "HSBC" and "Apex
+  Solutions"; they are the instrument's.
+  Nothing is added by us.
+
+
+  OUTCOMES (7 tasks)
+
+  0: HIRE, hireability 1 Not at all hireable .. 7 Extremely hireable, Q's
+  wording including its own scale sentence.
+  1-6: COM, CAP, LEAD, RESP, ASSERT, FIT, "how much does the applicant need
+  more emphasis on his or her <X>?", 1 Not at all .. 7 Much more. Q
+  randomised their order ([RANDOMIZE]) and asked for it to be recorded as
+  IMPROVE_ORDER, which is not in the .sav; each row carries one item alone,
+  so no order is stated or needed. The IMPROVE display before them ("Next,
+  you will suggest areas ...") is survey mechanics describing the sequence
+  and is left out (CONVENTIONS, Sequence signposting).
+  NOT BUILT: STRENGTHS_WEAKNESSES (free text); MANIPULATION ("what would you
+  guess was the applicant's race and gender?"), a manipulation check whose
+  answer is read off the name in the condition (CONVENTIONS, Attention and
+  recall checks), 1,814 answers. C1, INDUSTRY, OCCUPY_NEW are profile
+  top-ups, not outcomes.
+  Missing: 98 SKIPPED ON WEB (2-8 per item); 77 and 99 declared, none occur.
+
+
+  PERSONA
+
+  AmeriSpeak preloads, the same map as the sibling AmeriSpeak recipes
+  (5b6tf, 3pcdm): AGE, GENDER, EDUC, RACETHNICITY, INCOME, MARITAL, EMPLOY,
+  REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET, PHONESERVICE, and the
+  P_-prefixed profile items P_PARTYID, P_IDEO, P_RELIG, P_ATTEND.
+  persona_label_rewrite: every P_RELIG label in the .sav is wrapped in the
+  curly quotation marks copied from the preload table (Q 275-292), and code
+  13's closing mark is a straight one; the rewrite removes only the quotes.
+  Code 1's label is severed at "Chur" in the .sav; restored from Q 279.
+  Blanks (absent, never guessed): P_PARTYID 9, P_ATTEND 11, P_RELIG 16.
+  GENDER 0 "Unknown" declared missing (no occurrences). P_IDEO 8 "Haven't
+  thought much about it" kept as an offered answer, as the siblings.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Assignment: a REVIEW, P_NAME_TREAT 0.31 against P_QUALIF_TREAT 0.32 (and
+  NONE_OF_THESE 0.20). Both are right: the design crosses them, and both are
+  used (Q 400-408 names both as the experimental preloads). Nothing to
+  overrule, but a single-column answer could not express it.
+  Accepted: AGE, GENDER, INCOME, MARITAL, P_RELIG, HHSIZE (1.00); EDUC over
+  EDUC4 (0.97/0.02); RACETHNICITY (0.97); 77/98/99 as non-answers on every
+  outcome (0.94-1.00).
+  OVERRULED: employment, a REVIEW (EMPLOY1 0.35 vs EMPLOY 0.49): EMPLOY used,
+  the profile variable, as the siblings; EMPLOY1 is the screener (constant
+  1 here, so the same information). Region, a REVIEW (REGION4 0.36 vs
+  REGION9 0.48): REGION4 used, as in every AmeriSpeak recipe and the
+  crosswalk built for it. P_IDEO 8 "Haven't thought much about it", a REVIEW
+  at non_answer 0.66 (regex disagrees): KEPT as an offered answer, as 5b6tf,
+  3muqx, j6xgs. GENDER 0 "Unknown" (non_answer 0.82, REVIEW): agreed, and
+  declared missing. MANIPULATION's labels are moot (not built).
+  Not asked by Jev (capped at 40 of 52 columns): REGION9, METRO, INTERNET,
+  HOUSING, HOME_TYPE, PHONESERVICE, HHSIZE, HH01-HH18OV; mapped by hand from
+  their labels, as the siblings. Party, ideology and attendance were not
+  among its fields; mapped by hand (P_PARTYID, P_IDEO, P_ATTEND).
+  Section 4's three directives are profile-question routing; none gates
+  stimulus text.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set study (stage 1, US SocSci210
+  rebuild). US firm, US names chosen to signal race.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all 8 conditions
+  rebuilt from Q (four screens, name and qualification fills) and each matches
+  one built condition; the docx's two images are title-page logos, the resume
+  is text; MANIPULATION dropped as a recall check (race and gender readable off
+  the name); rows per task equal SocSci210's.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): PASS. 12,660 rows, 8 conditions x 7
+  tasks, the same cells and outcomes as ours (HIRE and the six emphasis
+  items); rows per task and the response distribution equal, rows per
+  condition a permutation (their index orders the cells differently). Our
+  own check: every row's arm equals the .sav's (P_NAME_TREAT,
+  P_QUALIF_TREAT) and every HIRE and LEAD response equals the .sav. Their condition text is a paraphrase: "You were told
+  that recruiters ... determined that this job applicant meets the job
+  requirements the job requirements based on ..." (the fill duplicated),
+  the resume reworded and abbreviated ("Feb 2017-present, Charlotte, NC"),
+  and the two instruction screens left out.
+
+condition:
+  considered_and_rejected:
+    DOV_NAME: "not in the .sav; Q sets it equal to P_NAME_TREAT (Q 400), which is used"
+    DOV_QUALIF: "not in the .sav; Q sets it equal to P_QUALIF_TREAT (Q 406), which is used"
+  template:
+    text: |-
+      INSTRUCTIONS:
+
+      At Apex Solutions, the position of “Expert Accountant Level II” is the highest accountant position at the firm. Expert Accountants are in charge of major accounting projects, have technical expertise in several software programs, and manage a team of junior accountants.
+
+      Apex Solutions has very high hiring standards for Expert Accountant Level II positions.
+
+      You will see information about a job applicant for an Expert Accountant Level II position at Apex Solutions.
+
+      Recruiters at the firm have determined that this job applicant {qualification} based on the cover letter and resume.
+
+      We want your help in finding ways to improve the cover letter and resume so that the applicant has a better chance of getting hired.
+
+      INSTRUCTIONS:
+
+      1. View the applicant's cover letter and resume.
+
+      2. Propose ways to improve the applicant's cover letter and resume to increase his or her chances to be hired.
+
+      COVER LETTER
+
+      Hello,
+      My name is {name}. I was excited to see this job opening for an Expert Accountant Level II and I believe I am a great fit for the job. I am currently employed at HSBC, but I am moving to New York so I am searching for a new job.
+
+      As you will see from my resume, I am hard-working. For example, in my current position I manage a large operating budget. I have over 5 years of work experience, as well as specialized skills that make me well-suited for this job opening.
+
+      I very much appreciate you considering my application.
+
+      Sincerely,
+      {name.full}
+
+      RESUME
+
+      {name.full}
+
+      Summary and Skills
+      • I am organized, hardworking, and self-motivated. I have strong problem solving skills.
+      • I am familiar with software packages including Excel and QuickBooks.
+      • In my current position, I have developed a long-term financial plan to generate profits and reduce expenditures over the next several years.
+
+      Work Experience
+      HSBC – Accountant Level II
+      February 2017 to present. Charlotte, North Carolina
+      • Responsible for preparing various financial reports for internal and external customers.
+
+      HSBC – Accountant Level I
+      May 2013 to February 2017.
+      • Participated in the budget process and data entry.
+
+      Education
+      East Carolina University – Accounting
+      May 2013, Greenville, North Carolina
+      • B.A., 3.69 GPA.
+
+      Other
+      Volunteer at Charlotte Mecklenburg Library
+      2013-present
+    dimensions:
+      name:
+        var: P_NAME_TREAT
+        levels:
+          1: {level: DeAndre_Washington, text: DeAndre Washington, parts: {full: DeAndre Washington}}
+          2: {level: Ebony_Washington, text: Ebony Washington, parts: {full: Ebony Washington}}
+          3: {level: Jake_Walsh, text: Jake Walsh, parts: {full: Jake Walsh}}
+          4: {level: Katelyn_Walsh, text: Katelyn Walsh, parts: {full: Katelyn Walsh}}
+      qualification:
+        var: P_QUALIF_TREAT
+        levels:
+          1: {level: meets, text: meets the job requirements}
+          2: {level: does_not_meet, text: does not meet the job requirements}
+
+outcomes:
+  - var: HIRE
+    task_num: 0
+    question: >-
+      How hireable do you think the applicant is with his or her current cover letter and resume? 7 means the candidate is
+      extremely hireable, 1 means that the candidate is not at all hireable.
+    scale: {min: 1, max: 7, min_label: "Not at all hireable", max_label: "Extremely hireable"}
+  - var: COM
+    task_num: 1
+    question: >-
+      On a scale from 1 (not at all) to 7 (much more), how much does the applicant need more emphasis on his or her commitment
+      to working at Apex Solutions?
+    scale: &more {min: 1, max: 7, min_label: "Not at all", max_label: "Much more"}
+  - var: CAP
+    task_num: 2
+    question: >-
+      On a scale from 1 (not at all) to 7 (much more), how much does the applicant need more emphasis on his or her capability?
+    scale: *more
+  - var: LEAD
+    task_num: 3
+    question: >-
+      On a scale from 1 (not at all) to 7 (much more), how much does the applicant need more emphasis on his or her leadership
+      ability?
+    scale: *more
+  - var: RESP
+    task_num: 4
+    question: >-
+      On a scale from 1 (not at all) to 7 (much more), how much does the applicant need more emphasis on his or her
+      responsibility?
+    scale: *more
+  - var: ASSERT
+    task_num: 5
+    question: >-
+      On a scale from 1 (not at all) to 7 (much more), how much does the applicant need more emphasis on his or her
+      assertiveness?
+    scale: *more
+  - var: FIT
+    task_num: 6
+    question: >-
+      On a scale from 1 (not at all) to 7 (much more), how much does the applicant need more emphasis on his or her fit with
+      other accountants at the firm?
+    scale: *more
+
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+
+missing_codes: [77, 98, 99]
+
+persona_missing:
+  GENDER: [0]
+
+persona_label_rewrite:
+  P_RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+    2: "Roman Catholic (Catholic)"
+    3: "Mormon (Church of Jesus Christ of Latter-day Saints/LDS)"
+    4: "Orthodox (Greek, Russian, or some other orthodox church)"
+    5: "Jewish (Judaism)"
+    6: "Muslim (Islam)"
+    7: "Buddhist"
+    8: "Hindu"
+    9: "Atheist (do not believe in God)"
+    10: "Agnostic (not sure if there is a God)"
+    11: "Nothing in particular"
+    12: "Just Christian"
+    13: "Unitarian (Universalist)"
+    14: "Something else"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: P_PARTYID
+  ideology: P_IDEO
+  religion: P_RELIG
+  religious_attendance: P_ATTEND

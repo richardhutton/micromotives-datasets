@@ -1,0 +1,560 @@
+study_id: xweq8
+source: tess
+title: "Taking the perspective of most people, White men, White women, Black men or Black women on GSS social issues (Quadlin, TESS 131)"
+data_file: TESS 131 Quadlin_Final Data23Oct13.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set, stage 1). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 131 (Natasha Quadlin), NORC AmeriSpeak project 9089.131, general
+  population 18+ with a Black oversample, questionnaire dated August 2023,
+  data October 2023. The .sav has 2,089 rows, CaseId unique; the .dta holds
+  the same 2,089 respondents in the same CaseId order (135 columns each), and
+  the .sav is used. Deposit OSF xweq8, quadlin1688.zip: data, codebook,
+  methods report, the programmed questionnaire "9089.131 TESS 131
+  Quadlin_vFINALprog.docx" and a "simple" version of it; Quadlin1688.pdf and
+  "Quadlin-1688.R1 description" are the proposal.
+
+  Line citations are 1-based line numbers in
+    Q = "9089.131 TESS 131 Quadlin_vFINALprog.txt" (textutil from the .docx).
+  The "simple" version differs only in its cover page.
+
+
+  DESIGN
+
+  RND_01 (Q 304, "randomly assign 1,2,3,4,5 only"): whose answers the
+  respondent was asked to predict. 1 most people (399), 2 most White men
+  (424), 3 most White women (450), 4 most Black men (414), 5 most Black women
+  (402); no blanks. Between subjects. raw k -> condition_num k-1. Every
+  respondent then answered the same nine modules of General Social Survey
+  items (Q 381-797), as they thought that group would.
+
+
+  CONDITION TEXT
+
+  shared_context: the INTRODUCTION screen's first two paragraphs (Q 358-360),
+  word-for-word ("<i>not</i>" untagged). Each arm: the screen's remaining two
+  paragraphs (Q 362-364) with the RND_01 fill resolved, then the reminder Q
+  369-371 prints "CENTERED AT THE TOP OF EACH SCREEN FOR ALL QUESTIONS IN
+  MODULES GENDER TO MARIJUANA", so it sat on the screen of every module
+  outcome: "(Remember, please indicate how you think <group> would respond to
+  each question.)", fill resolved. Underline / italic tags dropped. "Starting
+  on the next screen" is kept: it is the instrument's own sentence, true for
+  every row, and names no position in a sequence.
+  The pipeline joins shared_context and arm text with one space, so the
+  screen's paragraph break before "Rather," renders as a space (5vm8g's
+  shared_context does the same); no word changes.
+  For CLOSEDEND (task 64, asked after the modules, where the reminder was NOT
+  on screen and the respondent is asked about their own opinion) each arm
+  carries an item-level condition_text: the introduction alone (shared
+  context plus the two filled paragraphs), without the reminder line.
+
+
+  OUTCOMES (65 tasks, Q order)
+
+  Every module item, word-for-word, each grid item as its grid stem, a blank
+  line, then the item (the .sav's own variable labels pair them the same
+  way): FEPOL (0), FECHLD FEPRESCH FEFAM FEHIRE (1-4), FEJOB (5), RACEDIF1-4
+  (6-9), ABDEFECT .. ABANY (10-16), NATSPAC .. NATENERGY (17-34), HELPPOOR
+  HELPNOT HELPSICK HELPBLK (35-38), SPKATH .. SPKMSLM (39-44), CONBUS ..
+  CONFINAID (45-57), GRNPROG GRNECON (58-59), GRNPRICE GRNTAXES GRNSOL
+  (60-62), GRASS (63). The grid variables are renamed in the data as Q's
+  "Data Processing Note"s say (FEGRIDA -> FECHLD etc.); each mapping checked
+  against the .sav variable label. Q's typos are kept ("or haven't you have up
+  your mind on this?", HELPPOOR, Q 571); HELPBLK's line break inside a
+  sentence (Q 607-608) is a space.
+  Scales: two-option items (Agree/Disagree, Yes/No, "Yes, allowed"/"Not
+  allowed", Should/Should not) are nominal with their options listed; the
+  ordered ones name their ends and, where Q labels one, the middle (NAT* "About
+  right", CON* "Only some confidence", HELP* "I agree with both answers", GRN*
+  "Neither ..."). HELP* option labels are Q's with the leading "1 - " / "3 - "
+  / "5 - " dropped, as the scale states the code.
+  CLOSEDEND (64): "We asked you in this survey to take the perspective of
+  <group>, but ... To what extent did you consider your own opinion in
+  answering this survey?" 1 "Not at all" .. 10 "A great deal". The fill is the
+  arm's group, resolved per row from RND_01 (respondent_vars). Built as an
+  outcome: its answer cannot be read off the condition, and the
+  manipulation (which group) can move it (rich, 26 Nov, 3bzxg Q9).
+  Missing: 77 / 98 / 99 (only 98 SKIPPED ON WEB occurs), dropped.
+  NOT BUILT: OPENEND (open text); PID1/PIDA/PIDB/PIDi, D3-D5, RELIG, ATTEND
+  (profile questions asked only of those with no profile value; they feed
+  the persona); Q9 (household income sources, asked of everyone after the
+  experiment; a profile item, not a reaction to the condition); PAC2,
+  LANG_OTHER1/2 (profile items).
+  Module order: "RANDOMIZE THE ORDER OF THE MODULES GENDER THROUGH MARIJUANA
+  ... RECORD ... IN DOV_MODULE_ORDER" (Q 376-380), recorded as ORDERA-ORDERI.
+  Not narrated: a row holds one question, the condition is identical on
+  every screen, and a row cannot say where it sat (4fsg5's treatment of a
+  recorded block order).
+
+
+  PERSONA
+
+  AmeriSpeak profile: AGE, GENDER, EDUC5, RACETHNICITY, INCOME, MARITAL,
+  EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET, PHONESERVICE,
+  PARTYID7, IDEO, RELIG, ATTEND (religious_attendance, extra).
+  Declared missing where they occur: PARTYID7 -1 "Unknown" (4), IDEO -1
+  "Unknown" (27), RELIG 98 (4). GENDER 0 "Unknown" does not occur.
+  RELIG code 1's label is cut by the .sav label limit ("... Reformed,
+  Church") and is restored word-for-word from Q's P_RELIG list (Q 239-253);
+  code 14 "Something else, please specify:" is rewritten to "Something else",
+  the instrument's own option (Q's RELIG list) without its instruction.
+  HHSIZE labels are words ("Two persons"), which the integer field cannot
+  hold, so codes 1-5 are rewritten to their own digits and code 6 "Six or
+  more persons" is left unrendered (196 respondents), as 8972k does.
+
+
+  JEV (scripts/recipe_prep.py xweq8 --source tess, 2026-11-26)
+
+  The first run stopped: two data files, no --file; re-run on the .sav. It
+  reports "questionnaires: NONE FOUND" (its pattern does not match
+  "...vFINALprog.txt"), so section 4 (directives) scanned nothing. Q was read
+  by hand: its only stimulus fills are the five-way RND_01 fill in
+  INTRODUCTION, the reminder, OPENEND and CLOSEDEND, all resolved above.
+  Accepted: RND_01 as the assignment (conf 0.88, runner-up NONE_OF_THESE
+  0.07); AGE, GENDER, EDUC5, RACETHNICITY, EMPLOY, MARITAL, HHSIZE (1.00),
+  INCOME (0.98, runner-up INCOME4 0.02), RELIG (0.99); every 77/98/99 as a
+  non-answer.
+  OVERRULED: none. region was flagged REVIEW (REGION4 0.60, REGION9 0.32);
+  REGION4 accepted, as every AmeriSpeak recipe here.
+  Not judged by Jev (its label cap, 91 of 131 columns, including NATAID
+  onwards, every HELP/SPK/CON/GRN item, CLOSEDEND, PARTYID7, IDEO, RELIG,
+  ATTEND and the persona columns): read by hand. No outcome label other than
+  77/98/99 is a non-answer; PARTYID7 / IDEO -1 "Unknown" and RELIG 98 are;
+  PARTYID7 4 "Don't Lean/Independent/None" is an answer.
+
+
+  UK CHECK
+
+  Not a UK-fit study: US race categories as the manipulation, "the government
+  in Washington", the U.S. Supreme Court, Congress. Built for the SocSci210
+  Base set (stage 1), not the UK set.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): the 5 arms match
+  Q with the RND_01 fills; all 325 cells (65 tasks x 5 arms) match the .sav in
+  rows and responses; the reminder is in every module item's condition and not
+  in CLOSEDEND's, as on screen; 10+ items checked word-for-word with scales.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck and ss_stim, 26 Nov 2026): the same 5 conditions by
+  group (n_conditions agrees), but only 2 tasks and 20,715 rows. Their task 1
+  (8,261) is exactly our RACEDIF1-4 (tasks 6-9: 2,072 + 2,068 + 2,064 +
+  2,057); their task 0 (12,454) is exactly our gender module, FEPOL + the four
+  FEGRID items + FEJOB (tasks 0-5), pooled under one code range although
+  FEPOL is a two-option item and the rest are 4-point. The other seven
+  modules (abortion, spending, assistance, free speech, institutions,
+  environment, marijuana) and CLOSEDEND are not in SocSci210 at all. Their
+  condition is a paraphrase ("You were asked to think about most White
+  men."), not the screen's words. The crosscheck FAILS on that structure
+  only; this build is written without --crosscheck.
+
+condition:
+  source_var: RND_01
+  factors: [perspective]
+  considered_and_rejected:
+    ORDERA: >-
+      ORDERA-ORDERI record the random order of the nine modules (Q 376-380);
+      a row holds one question and cannot say where it sat, and the condition
+      is the same on every screen.
+    ORDERB: "Position 2 of the same module order; see ORDERA."
+    ORDERC: "Position 3 of the same module order; see ORDERA."
+    ORDERD: "Position 4 of the same module order; see ORDERA."
+    ORDERE: "Position 5 of the same module order; see ORDERA."
+    ORDERF: "Position 6 of the same module order; see ORDERA."
+    ORDERG: "Position 7 of the same module order; see ORDERA."
+    ORDERH: "Position 8 of the same module order; see ORDERA."
+    ORDERI: "Position 9 of the same module order; see ORDERA."
+  shared_context: |-
+    Starting on the next screen, we’re going to show you a series of questions about social issues in the United States.
+
+    We are not interested in your personal beliefs.
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {perspective: most people}
+      text: |-
+        Rather, please indicate how you think most people would respond to these questions.
+
+        Although this may seem like an odd request, as humans, we often find ourselves in situations where we must try to think from the perspective of other people or groups. In this case, we are interested in how you think most people would respond.
+
+        (Remember, please indicate how you think most people would respond to each question.)
+      items:
+        64:
+          condition_text: |-
+            Rather, please indicate how you think most people would respond to these questions.
+
+            Although this may seem like an odd request, as humans, we often find ourselves in situations where we must try to think from the perspective of other people or groups. In this case, we are interested in how you think most people would respond.
+    - raw: 2
+      condition_num: 1
+      factors: {perspective: most White men}
+      text: |-
+        Rather, please indicate how you think most White men would respond to these questions.
+
+        Although this may seem like an odd request, as humans, we often find ourselves in situations where we must try to think from the perspective of other people or groups. In this case, we are interested in how you think most White men would respond.
+
+        (Remember, please indicate how you think most White men would respond to each question.)
+      items:
+        64:
+          condition_text: |-
+            Rather, please indicate how you think most White men would respond to these questions.
+
+            Although this may seem like an odd request, as humans, we often find ourselves in situations where we must try to think from the perspective of other people or groups. In this case, we are interested in how you think most White men would respond.
+    - raw: 3
+      condition_num: 2
+      factors: {perspective: most White women}
+      text: |-
+        Rather, please indicate how you think most White women would respond to these questions.
+
+        Although this may seem like an odd request, as humans, we often find ourselves in situations where we must try to think from the perspective of other people or groups. In this case, we are interested in how you think most White women would respond.
+
+        (Remember, please indicate how you think most White women would respond to each question.)
+      items:
+        64:
+          condition_text: |-
+            Rather, please indicate how you think most White women would respond to these questions.
+
+            Although this may seem like an odd request, as humans, we often find ourselves in situations where we must try to think from the perspective of other people or groups. In this case, we are interested in how you think most White women would respond.
+    - raw: 4
+      condition_num: 3
+      factors: {perspective: most Black men}
+      text: |-
+        Rather, please indicate how you think most Black men would respond to these questions.
+
+        Although this may seem like an odd request, as humans, we often find ourselves in situations where we must try to think from the perspective of other people or groups. In this case, we are interested in how you think most Black men would respond.
+
+        (Remember, please indicate how you think most Black men would respond to each question.)
+      items:
+        64:
+          condition_text: |-
+            Rather, please indicate how you think most Black men would respond to these questions.
+
+            Although this may seem like an odd request, as humans, we often find ourselves in situations where we must try to think from the perspective of other people or groups. In this case, we are interested in how you think most Black men would respond.
+    - raw: 5
+      condition_num: 4
+      factors: {perspective: most Black women}
+      text: |-
+        Rather, please indicate how you think most Black women would respond to these questions.
+
+        Although this may seem like an odd request, as humans, we often find ourselves in situations where we must try to think from the perspective of other people or groups. In this case, we are interested in how you think most Black women would respond.
+
+        (Remember, please indicate how you think most Black women would respond to each question.)
+      items:
+        64:
+          condition_text: |-
+            Rather, please indicate how you think most Black women would respond to these questions.
+
+            Although this may seem like an odd request, as humans, we often find ourselves in situations where we must try to think from the perspective of other people or groups. In this case, we are interested in how you think most Black women would respond.
+
+outcomes:
+  - var: FEPOL
+    task_num: 0
+    question: "Please indicate whether you agree or disagree with the following statement.\n\nMost men are better suited emotionally for politics than are most women.\n(1) Agree; (2) Disagree"
+    scale: {min: 1, max: 2, nominal: true}
+  - var: FECHLD
+    task_num: 1
+    question: "Please indicate how much you agree or disagree with the following statements.\n\nA working mother can establish just as warm and secure a relationship with her children as a mother who does not work."
+    scale: {min: 1, max: 4, min_label: "Strongly agree", max_label: "Strongly disagree"}
+  - var: FEPRESCH
+    task_num: 2
+    question: "Please indicate how much you agree or disagree with the following statements.\n\nA preschool child is likely to suffer if his or her mother works."
+    scale: {min: 1, max: 4, min_label: "Strongly agree", max_label: "Strongly disagree"}
+  - var: FEFAM
+    task_num: 3
+    question: "Please indicate how much you agree or disagree with the following statements.\n\nIt is much better for everyone involved if the man is the achiever outside the home and the woman takes care of the home and family."
+    scale: {min: 1, max: 4, min_label: "Strongly agree", max_label: "Strongly disagree"}
+  - var: FEHIRE
+    task_num: 4
+    question: "Please indicate how much you agree or disagree with the following statements.\n\nBecause of past discrimination, employers should make special efforts to hire and promote qualified women."
+    scale: {min: 1, max: 4, min_label: "Strongly agree", max_label: "Strongly disagree"}
+  - var: FEJOB
+    task_num: 5
+    question: "Some people say that because of past discrimination, women should be given preference in hiring and promotion. Others say that such preference in hiring and promotion of women is wrong because it discriminates against men.\n\nWhat about your opinion - are you for or against preferential hiring and promotion of women?"
+    scale: {min: 1, max: 4, min_label: "Strongly favor", max_label: "Strongly oppose"}
+  - var: RACEDIF1
+    task_num: 6
+    question: "On the average, Black people have worse jobs, income, and housing than White people. Do you think these differences are…\n\nMainly due to discrimination?\n(1) Yes; (2) No"
+    scale: {min: 1, max: 2, nominal: true}
+  - var: RACEDIF2
+    task_num: 7
+    question: "On the average, Black people have worse jobs, income, and housing than White people. Do you think these differences are…\n\nBecause most Black people have less in-born ability to learn?\n(1) Yes; (2) No"
+    scale: {min: 1, max: 2, nominal: true}
+  - var: RACEDIF3
+    task_num: 8
+    question: "On the average, Black people have worse jobs, income, and housing than White people. Do you think these differences are…\n\nBecause most Black people don't have the chance for education that it takes to rise out of poverty?\n(1) Yes; (2) No"
+    scale: {min: 1, max: 2, nominal: true}
+  - var: RACEDIF4
+    task_num: 9
+    question: "On the average, Black people have worse jobs, income, and housing than White people. Do you think these differences are…\n\nBecause most Black people just don't have the motivation or will power to pull themselves up out of poverty?\n(1) Yes; (2) No"
+    scale: {min: 1, max: 2, nominal: true}
+  - var: ABDEFECT
+    task_num: 10
+    question: "Do you think it should be possible for a pregnant woman to obtain a legal abortion…\n\nIf there is a strong chance of serious defect in the baby?\n(1) Yes; (2) No"
+    scale: {min: 1, max: 2, nominal: true}
+  - var: ABNOMORE
+    task_num: 11
+    question: "Do you think it should be possible for a pregnant woman to obtain a legal abortion…\n\nIf she is married and does not want any more children?\n(1) Yes; (2) No"
+    scale: {min: 1, max: 2, nominal: true}
+  - var: ABHLTH
+    task_num: 12
+    question: "Do you think it should be possible for a pregnant woman to obtain a legal abortion…\n\nIf the woman’s own health is seriously endangered by the pregnancy?\n(1) Yes; (2) No"
+    scale: {min: 1, max: 2, nominal: true}
+  - var: ABPOOR
+    task_num: 13
+    question: "Do you think it should be possible for a pregnant woman to obtain a legal abortion…\n\nIf the family has a very low income and cannot afford any more children?\n(1) Yes; (2) No"
+    scale: {min: 1, max: 2, nominal: true}
+  - var: ABRAPE
+    task_num: 14
+    question: "Do you think it should be possible for a pregnant woman to obtain a legal abortion…\n\nIf she became pregnant as a result of rape?\n(1) Yes; (2) No"
+    scale: {min: 1, max: 2, nominal: true}
+  - var: ABSINGLE
+    task_num: 15
+    question: "Do you think it should be possible for a pregnant woman to obtain a legal abortion…\n\nIf she is not married and does not want to marry the man?\n(1) Yes; (2) No"
+    scale: {min: 1, max: 2, nominal: true}
+  - var: ABANY
+    task_num: 16
+    question: "Do you think it should be possible for a pregnant woman to obtain a legal abortion…\n\nIf the woman wants it for any reason?\n(1) Yes; (2) No"
+    scale: {min: 1, max: 2, nominal: true}
+  - var: NATSPAC
+    task_num: 17
+    question: "We are faced with many problems in this country, none of which can be solved easily or inexpensively. For each of the following problems, please indicate whether you think we’re spending too much money on it, too little money, or about the right amount.\n\nThe space exploration program"
+    scale: {min: 1, max: 3, min_label: "Too little", max_label: "Too much", mid_label: "About right"}
+  - var: NATENVIR
+    task_num: 18
+    question: "We are faced with many problems in this country, none of which can be solved easily or inexpensively. For each of the following problems, please indicate whether you think we’re spending too much money on it, too little money, or about the right amount.\n\nImproving and protecting the environment"
+    scale: {min: 1, max: 3, min_label: "Too little", max_label: "Too much", mid_label: "About right"}
+  - var: NATHEAL
+    task_num: 19
+    question: "We are faced with many problems in this country, none of which can be solved easily or inexpensively. For each of the following problems, please indicate whether you think we’re spending too much money on it, too little money, or about the right amount.\n\nImproving and protecting the nation's health"
+    scale: {min: 1, max: 3, min_label: "Too little", max_label: "Too much", mid_label: "About right"}
+  - var: NATCITY
+    task_num: 20
+    question: "We are faced with many problems in this country, none of which can be solved easily or inexpensively. For each of the following problems, please indicate whether you think we’re spending too much money on it, too little money, or about the right amount.\n\nSolving the problems of the big cities"
+    scale: {min: 1, max: 3, min_label: "Too little", max_label: "Too much", mid_label: "About right"}
+  - var: NATCRIME
+    task_num: 21
+    question: "We are faced with many problems in this country, none of which can be solved easily or inexpensively. For each of the following problems, please indicate whether you think we’re spending too much money on it, too little money, or about the right amount.\n\nHalting the rising crime rate"
+    scale: {min: 1, max: 3, min_label: "Too little", max_label: "Too much", mid_label: "About right"}
+  - var: NATDRUG
+    task_num: 22
+    question: "We are faced with many problems in this country, none of which can be solved easily or inexpensively. For each of the following problems, please indicate whether you think we’re spending too much money on it, too little money, or about the right amount.\n\nDealing with drug addiction"
+    scale: {min: 1, max: 3, min_label: "Too little", max_label: "Too much", mid_label: "About right"}
+  - var: NATEDUC
+    task_num: 23
+    question: "We are faced with many problems in this country, none of which can be solved easily or inexpensively. For each of the following problems, please indicate whether you think we’re spending too much money on it, too little money, or about the right amount.\n\nImproving the nation's education system"
+    scale: {min: 1, max: 3, min_label: "Too little", max_label: "Too much", mid_label: "About right"}
+  - var: NATRACE
+    task_num: 24
+    question: "We are faced with many problems in this country, none of which can be solved easily or inexpensively. For each of the following problems, please indicate whether you think we’re spending too much money on it, too little money, or about the right amount.\n\nImproving the conditions of Black people"
+    scale: {min: 1, max: 3, min_label: "Too little", max_label: "Too much", mid_label: "About right"}
+  - var: NATARMS
+    task_num: 25
+    question: "We are faced with many problems in this country, none of which can be solved easily or inexpensively. For each of the following problems, please indicate whether you think we’re spending too much money on it, too little money, or about the right amount.\n\nThe military, armaments and defense"
+    scale: {min: 1, max: 3, min_label: "Too little", max_label: "Too much", mid_label: "About right"}
+  - var: NATAID
+    task_num: 26
+    question: "We are faced with many problems in this country, none of which can be solved easily or inexpensively. For each of the following problems, please indicate whether you think we’re spending too much money on it, too little money, or about the right amount.\n\nForeign aid"
+    scale: {min: 1, max: 3, min_label: "Too little", max_label: "Too much", mid_label: "About right"}
+  - var: NATFARE
+    task_num: 27
+    question: "We are faced with many problems in this country, none of which can be solved easily or inexpensively. For each of the following problems, please indicate whether you think we’re spending too much money on it, too little money, or about the right amount.\n\nWelfare"
+    scale: {min: 1, max: 3, min_label: "Too little", max_label: "Too much", mid_label: "About right"}
+  - var: NATROAD
+    task_num: 28
+    question: "We are faced with many problems in this country, none of which can be solved easily or inexpensively. For each of the following problems, please indicate whether you think we’re spending too much money on it, too little money, or about the right amount.\n\nHighways and bridges"
+    scale: {min: 1, max: 3, min_label: "Too little", max_label: "Too much", mid_label: "About right"}
+  - var: NATSOC
+    task_num: 29
+    question: "We are faced with many problems in this country, none of which can be solved easily or inexpensively. For each of the following problems, please indicate whether you think we’re spending too much money on it, too little money, or about the right amount.\n\nSocial security"
+    scale: {min: 1, max: 3, min_label: "Too little", max_label: "Too much", mid_label: "About right"}
+  - var: NATMASS
+    task_num: 30
+    question: "We are faced with many problems in this country, none of which can be solved easily or inexpensively. For each of the following problems, please indicate whether you think we’re spending too much money on it, too little money, or about the right amount.\n\nMass transportation"
+    scale: {min: 1, max: 3, min_label: "Too little", max_label: "Too much", mid_label: "About right"}
+  - var: NATPARK
+    task_num: 31
+    question: "We are faced with many problems in this country, none of which can be solved easily or inexpensively. For each of the following problems, please indicate whether you think we’re spending too much money on it, too little money, or about the right amount.\n\nParks and recreation"
+    scale: {min: 1, max: 3, min_label: "Too little", max_label: "Too much", mid_label: "About right"}
+  - var: NATCHLD
+    task_num: 32
+    question: "We are faced with many problems in this country, none of which can be solved easily or inexpensively. For each of the following problems, please indicate whether you think we’re spending too much money on it, too little money, or about the right amount.\n\nAssistance for childcare"
+    scale: {min: 1, max: 3, min_label: "Too little", max_label: "Too much", mid_label: "About right"}
+  - var: NATSCI
+    task_num: 33
+    question: "We are faced with many problems in this country, none of which can be solved easily or inexpensively. For each of the following problems, please indicate whether you think we’re spending too much money on it, too little money, or about the right amount.\n\nSupporting scientific research"
+    scale: {min: 1, max: 3, min_label: "Too little", max_label: "Too much", mid_label: "About right"}
+  - var: NATENERGY
+    task_num: 34
+    question: "We are faced with many problems in this country, none of which can be solved easily or inexpensively. For each of the following problems, please indicate whether you think we’re spending too much money on it, too little money, or about the right amount.\n\nDeveloping alternative energy sources"
+    scale: {min: 1, max: 3, min_label: "Too little", max_label: "Too much", mid_label: "About right"}
+  - var: HELPPOOR
+    task_num: 35
+    question: "Some people think that the government in Washington should do everything possible to improve the standard of living of all poor Americans. Other people think it is not the government's responsibility, and that each person should take care of himself. Where would you place yourself on this scale, or haven't you have up your mind on this?"
+    scale: {min: 1, max: 5, min_label: "I strongly agree the government should improve living standards", max_label: "I strongly agree that people should take care of themselves", mid_label: "I agree with both answers"}
+  - var: HELPNOT
+    task_num: 36
+    question: "Some people think that the government in Washington is trying to do too many things that should be left to individuals and private businesses. Others disagree and think that the government should do even more to solve our country's problems. Still others have opinions somewhere in between. Where would you place yourself on this scale, or haven't you made up your mind on this?"
+    scale: {min: 1, max: 5, min_label: "I strongly agree that the government should do more", max_label: "I strongly agree that the government is doing too much", mid_label: "I agree with both answers"}
+  - var: HELPSICK
+    task_num: 37
+    question: "In general, some people think that it is the responsibility of the government in Washington to see to it that people have help in paying for doctors and hospital bills. Others think that these matters are not the responsibility of the federal government and that people should take care of these things themselves. Where would you place yourself on this scale, or haven't you made up your mind on this?"
+    scale: {min: 1, max: 5, min_label: "I strongly agree it is the responsibility of the government to help", max_label: "I strongly agree that people should take care of themselves", mid_label: "I agree with both answers"}
+  - var: HELPBLK
+    task_num: 38
+    question: "Some people think that Black people have been discriminated against for so long that the government has a special obligation to help improve their living standards. Others believe that the government should not be giving special treatment to Black people. Where would you place yourself on this scale, or haven't you made up your mind on this?"
+    scale: {min: 1, max: 5, min_label: "I strongly agree the government is obligated to help Black people", max_label: "I strongly agree that government shouldn’t give special treatment", mid_label: "I agree with both answers"}
+  - var: SPKATH
+    task_num: 39
+    question: "There are always some people whose ideas are considered bad or dangerous by other people. For instance, somebody who is against all churches and religion. If such a person wanted to make a speech in your community against churches and religion, should this person be allowed to speak, or not?\n(1) Yes, allowed; (2) Not allowed"
+    scale: {min: 1, max: 2, nominal: true}
+  - var: SPKRAC
+    task_num: 40
+    question: "Or, consider a person who believes that Black people are genetically inferior. If such a person wanted to make a speech in your community claiming that Black people are inferior, should this person be allowed to speak, or not?\n(1) Yes, allowed; (2) Not allowed"
+    scale: {min: 1, max: 2, nominal: true}
+  - var: SPKCOM
+    task_num: 41
+    question: "Or, consider a person who is a self-identified Communist. Suppose this admitted Communist wanted to make a speech in your community. Should this person be allowed to speak, or not?\n(1) Yes, allowed; (2) Not allowed"
+    scale: {min: 1, max: 2, nominal: true}
+  - var: SPKMIL
+    task_num: 42
+    question: "Consider a person who advocates doing away with elections and letting the military run the country. If such a person wanted to make a speech in your community, should he be allowed to speak, or not?\n(1) Yes, allowed; (2) Not allowed"
+    scale: {min: 1, max: 2, nominal: true}
+  - var: SPKHOMO
+    task_num: 43
+    question: "And what about a man who admits that he is a homosexual? Suppose this admitted homosexual wanted to make a speech in your community. Should he be allowed to speak, or not?\n(1) Yes, allowed; (2) Not allowed"
+    scale: {min: 1, max: 2, nominal: true}
+  - var: SPKMSLM
+    task_num: 44
+    question: "Now consider a Muslim clergyman who preaches hatred of the United States. If such a person wanted to make a speech in your community preaching hatred of the United States, should he be allowed to speak, or not?\n(1) Yes, allowed; (2) Not allowed"
+    scale: {min: 1, max: 2, nominal: true}
+  - var: CONBUS
+    task_num: 45
+    question: "We are going to list some institutions in this country. As far as the people running these institutions are concerned, would you say you have a great deal of confidence, only some confidence, or hardly any confidence at all in them?\n\nMajor companies"
+    scale: {min: 1, max: 3, min_label: "A great deal of confidence", max_label: "Hardly any confidence at all", mid_label: "Only some confidence"}
+  - var: CONCLERG
+    task_num: 46
+    question: "We are going to list some institutions in this country. As far as the people running these institutions are concerned, would you say you have a great deal of confidence, only some confidence, or hardly any confidence at all in them?\n\nOrganized religion"
+    scale: {min: 1, max: 3, min_label: "A great deal of confidence", max_label: "Hardly any confidence at all", mid_label: "Only some confidence"}
+  - var: CONEDUC
+    task_num: 47
+    question: "We are going to list some institutions in this country. As far as the people running these institutions are concerned, would you say you have a great deal of confidence, only some confidence, or hardly any confidence at all in them?\n\nEducation"
+    scale: {min: 1, max: 3, min_label: "A great deal of confidence", max_label: "Hardly any confidence at all", mid_label: "Only some confidence"}
+  - var: CONFED
+    task_num: 48
+    question: "We are going to list some institutions in this country. As far as the people running these institutions are concerned, would you say you have a great deal of confidence, only some confidence, or hardly any confidence at all in them?\n\nExecutive branch of the federal government"
+    scale: {min: 1, max: 3, min_label: "A great deal of confidence", max_label: "Hardly any confidence at all", mid_label: "Only some confidence"}
+  - var: CONLABOR
+    task_num: 49
+    question: "We are going to list some institutions in this country. As far as the people running these institutions are concerned, would you say you have a great deal of confidence, only some confidence, or hardly any confidence at all in them?\n\nOrganized labor"
+    scale: {min: 1, max: 3, min_label: "A great deal of confidence", max_label: "Hardly any confidence at all", mid_label: "Only some confidence"}
+  - var: CONPRESS
+    task_num: 50
+    question: "We are going to list some institutions in this country. As far as the people running these institutions are concerned, would you say you have a great deal of confidence, only some confidence, or hardly any confidence at all in them?\n\nPress"
+    scale: {min: 1, max: 3, min_label: "A great deal of confidence", max_label: "Hardly any confidence at all", mid_label: "Only some confidence"}
+  - var: CONMEDIC
+    task_num: 51
+    question: "We are going to list some institutions in this country. As far as the people running these institutions are concerned, would you say you have a great deal of confidence, only some confidence, or hardly any confidence at all in them?\n\nMedicine"
+    scale: {min: 1, max: 3, min_label: "A great deal of confidence", max_label: "Hardly any confidence at all", mid_label: "Only some confidence"}
+  - var: CONTV
+    task_num: 52
+    question: "We are going to list some institutions in this country. As far as the people running these institutions are concerned, would you say you have a great deal of confidence, only some confidence, or hardly any confidence at all in them?\n\nTV"
+    scale: {min: 1, max: 3, min_label: "A great deal of confidence", max_label: "Hardly any confidence at all", mid_label: "Only some confidence"}
+  - var: CONJUDGE
+    task_num: 53
+    question: "We are going to list some institutions in this country. As far as the people running these institutions are concerned, would you say you have a great deal of confidence, only some confidence, or hardly any confidence at all in them?\n\nU.S. Supreme Court"
+    scale: {min: 1, max: 3, min_label: "A great deal of confidence", max_label: "Hardly any confidence at all", mid_label: "Only some confidence"}
+  - var: CONSCI
+    task_num: 54
+    question: "We are going to list some institutions in this country. As far as the people running these institutions are concerned, would you say you have a great deal of confidence, only some confidence, or hardly any confidence at all in them?\n\nScientific community"
+    scale: {min: 1, max: 3, min_label: "A great deal of confidence", max_label: "Hardly any confidence at all", mid_label: "Only some confidence"}
+  - var: CONLEGIS
+    task_num: 55
+    question: "We are going to list some institutions in this country. As far as the people running these institutions are concerned, would you say you have a great deal of confidence, only some confidence, or hardly any confidence at all in them?\n\nCongress"
+    scale: {min: 1, max: 3, min_label: "A great deal of confidence", max_label: "Hardly any confidence at all", mid_label: "Only some confidence"}
+  - var: CONARMY
+    task_num: 56
+    question: "We are going to list some institutions in this country. As far as the people running these institutions are concerned, would you say you have a great deal of confidence, only some confidence, or hardly any confidence at all in them?\n\nMilitary"
+    scale: {min: 1, max: 3, min_label: "A great deal of confidence", max_label: "Hardly any confidence at all", mid_label: "Only some confidence"}
+  - var: CONFINAID
+    task_num: 57
+    question: "We are going to list some institutions in this country. As far as the people running these institutions are concerned, would you say you have a great deal of confidence, only some confidence, or hardly any confidence at all in them?\n\nBanks and financial institutions"
+    scale: {min: 1, max: 3, min_label: "A great deal of confidence", max_label: "Hardly any confidence at all", mid_label: "Only some confidence"}
+  - var: GRNPROG
+    task_num: 58
+    question: "How much do you agree or disagree with each of the following statements?\n\nPeople worry too much about human progress harming the environment."
+    scale: {min: 1, max: 5, min_label: "Strongly agree", max_label: "Strongly disagree", mid_label: "Neither agree nor disagree"}
+  - var: GRNECON
+    task_num: 59
+    question: "How much do you agree or disagree with each of the following statements?\n\nWe worry too much about the future of the environment, and not enough about prices and jobs today."
+    scale: {min: 1, max: 5, min_label: "Strongly agree", max_label: "Strongly disagree", mid_label: "Neither agree nor disagree"}
+  - var: GRNPRICE
+    task_num: 60
+    question: "How willing would you be to:\n\nPay much higher prices in order to protect the environment?"
+    scale: {min: 1, max: 5, min_label: "Very willing", max_label: "Not at all willing", mid_label: "Neither willing nor unwilling"}
+  - var: GRNTAXES
+    task_num: 61
+    question: "How willing would you be to:\n\nPay much higher taxes in order to protect the environment?"
+    scale: {min: 1, max: 5, min_label: "Very willing", max_label: "Not at all willing", mid_label: "Neither willing nor unwilling"}
+  - var: GRNSOL
+    task_num: 62
+    question: "How willing would you be to:\n\nAccept cuts in your standard of living in order to protect the environment?"
+    scale: {min: 1, max: 5, min_label: "Very willing", max_label: "Not at all willing", mid_label: "Neither willing nor unwilling"}
+  - var: GRASS
+    task_num: 63
+    question: "Do you think the use of marijuana should be made legal or not?\n(1) Should; (2) Should not"
+    scale: {min: 1, max: 2, nominal: true}
+  - var: CLOSEDEND
+    task_num: 64
+    question: "We asked you in this survey to take the perspective of [IF RND_01=1, SHOW most people; IF RND_01=2, SHOW most White men; IF RND_01=3, SHOW most White women; IF RND_01=4, SHOW most Black men; IF RND_01=5, SHOW most Black women], but we are interested in whether your own opinion also influenced your answers. To what extent did you consider your own opinion in answering this survey?"
+    scale: {min: 1, max: 10, min_label: "Not at all", max_label: "A great deal"}
+
+respondent_vars: [RND_01]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10}
+missing_codes: [77, 98, 99]
+
+persona_label_rewrite:
+  # Cut by the .sav label limit; restored word-for-word from Q's P_RELIG list (Q 243).
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+    14: "Something else"
+  # Words the integer field cannot hold; 6 "Six or more persons" left unrendered.
+  HHSIZE:
+    1: "1"
+    2: "2"
+    3: "3"
+    4: "4"
+    5: "5"
+
+persona_missing:
+  PARTYID7: [-1]
+  IDEO: [-1]
+  RELIG: [98]
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PARTYID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND
