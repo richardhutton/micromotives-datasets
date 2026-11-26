@@ -77,6 +77,18 @@ def test_values_outside_the_declared_scale_are_dropped(
     assert [r.task_num for r in rows] == [1]  # A1=99 dropped, A2=5 kept
 
 
+def test_a_fractional_answer_is_dropped_not_rounded(fixture_sav, fixture_recipe, tmp_path) -> None:
+    """5.5 must not become 5, a real code nobody gave (3ydty Q11B, 26 Nov 2026)."""
+    import pandas as pd
+    import pyreadstat
+
+    df = pd.DataFrame({"COND": [1.0], "A1": [5.5], "A2": [5.0], "AGE": [30.0], "SEX": [1.0]})
+    p = tmp_path / "frac.sav"
+    pyreadstat.write_sav(df, str(p))
+    rows = list(build_rows(spss.read(p), fixture_recipe))
+    assert [r.task_num for r in rows] == [1]  # A1=5.5 dropped, A2=5 kept
+
+
 def test_undeclared_arm_is_skipped(fixture_sav, fixture_recipe, tmp_path) -> None:
     import pandas as pd
     import pyreadstat

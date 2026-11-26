@@ -1,0 +1,303 @@
+study_id: 4fsg5
+source: tess
+title: "Accounting for the Correlation between Perceived Risks and Rewards to Crime (Bucci, TESS 103): risk vignettes"
+data_file: "TESS103 Bucci_FinalData_5Apr22.sav"
+experiment: risk
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). Sibling of 4fsg5_reward.yaml: each respondent saw one
+# risk vignette (this file) and one reward vignette (the sibling). The crosscheck
+# FAILS on scope only (SocSci210 files both halves under one study); see ANSWER
+# KEY. Build without --crosscheck.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 103 (Rebecca Bucci, Harvard; NORC AmeriSpeak, US adults 18-64, web
+  only, fielded 23 Feb - 16 Mar 2022), "Accounting for the Correlation between
+  Perceived Risks and Rewards to Crime". The .sav has 4,348 rows, CaseId
+  unique. Deposit OSF 4fsg5, bucci1408.zip (its files sit unpacked beside it
+  in data/raw/4fsg5/): the .sav/.dta, the fielded questionnaire in two
+  renderings, the codebook, NORC's project report and TESS approval mails.
+  "TESS-1408.R1 description" is the proposal and is not used for wording.
+
+  Line citations are 1-based line numbers in
+    Q = "[8041.103] TESS 103 Bucci_vFINALprog.txt" (textutil from the .docx
+        beside it, the fielded programming questionnaire and the only wording
+        authority). The "vFINALsimple" rendering agrees on every vignette and
+        question line. The .docx holds two pictures, both the NORC and
+        AmeriSpeak logos on its cover page; no stimulus is a picture.
+
+
+  DESIGN
+
+  P_VERSION (1-16, a preload, Q 224-284 and the .sav's value labels) crosses
+  two vignettes per respondent: one RISK vignette (A drunk driving, codes 1-8;
+  B theft of cash from a parked car, 9-16), high or low risk, and one REWARD
+  vignette (C fight, D tax fraud), high or low reward. Counts per code 244-305,
+  sum 4,348, no blanks. The data agree with the routing: QA1-QA5 are non-blank
+  for exactly P_VERSION 1-8 and QB1-QB5 for exactly 9-16.
+
+  The pipeline resolves ONE arm per respondent per assignment variable, and
+  P_VERSION codes two arms at once, so the two halves are two recipes, as
+  py9q3's vignettes are: this file builds the risk vignettes (arms 0-3) and
+  4fsg5_reward.yaml the reward vignettes (arms 4-7). The same 4,348 people
+  appear in both; participant ids are the same CaseId in both.
+
+  This file's arms (raws on P_VERSION):
+    0 A, high risk  (1-4)   "Saturday over a holiday weekend"     1,091
+    1 A, low risk   (5-8)   "Tuesday"                              1,112
+    2 B, high risk  (9-12)  security camera and police up ahead   1,053
+    3 B, low risk   (13-16) "You haven't seen anybody else around" 1,092
+  condition_num follows SocSci210's numbering (read from their parquet: their
+  conditions 0-3 carry these four texts in this order; 4-7 are the sibling's).
+  Factors: scenario (drunk_driving | theft_from_car), risk (high | low).
+
+  ORDER. RND_01 (0/1, recorded) put the risk section first or second (Q
+  424-426). A row cannot say where it sat (CONVENTIONS, Sequence signposting),
+  and the other vignette is a separate scenario with its own questions, so it
+  is not narrated: half the respondents had read the reward vignette and
+  answered its five questions before this one. Recorded in
+  considered_and_rejected, as py9q3 does for its vignette order.
+
+
+  CONDITION TEXT
+
+  The arm's DISPLAY screen word-for-word with its fill resolved: A = Q 439, B
+  = Q 527. The fill sits mid-paragraph, so there is no shared_context, and A
+  and B share nothing as a prefix. The fill's closing period sits after the
+  bracket in Q and is kept. Typography as printed (curly apostrophes).
+
+  LEFT OUT: the PREAMBLE screen (Q 419-420), shown once before both sections:
+  "In the following section you will be presented with two different
+  hypothetical scenarios regarding potentially illegal or immoral acts. All
+  scenarios are hypothetical and your responses will not be linked to any
+  identifying information about you outside of NORC's secure system. As part
+  of this research design, you may not be told about the purpose or procedures
+  of this research." Its first sentence counts the screens to come (survey
+  mechanics, which a one-vignette row cannot carry truthfully), the second is
+  the confidentiality notice naming the survey house (background, which lives
+  in backgrounds.json), the third is talk about the study's own construction.
+  Vignettes A, B and C state that they are imagined ("Imagine", "Suppose");
+  D (tax fraud, "It is almost April...") does not, so its rows lose the
+  preamble's "hypothetical" (a known gap; checker, 26 Nov 2026). The
+  AmeriSpeak welcome ("This survey is about social behaviors.") is left out
+  for the same reason.
+
+
+  OUTCOMES (each question asked on its own screen after the vignette)
+
+  task 0  QA1 / QB1  percent chance of being caught by the police (Q 445 / 533),
+          numbox 0-100. The question keeps "Please provide a percentage from
+          0-100." 998 SKIPPED ON WEB is the only non-answer; 98 and 99 are real
+          percentages and kept (the recode lists 0-100).
+  task 1  QA2 / QB2  how rewarding, 0-100 (Q 453 / 541). Same coding.
+  task 2  QA3 (A only) lose respect from family and friends (Q 461), five
+          points Extremely Unlikely .. Extremely Likely, middle "Equally Likely
+          and Unlikely" (mid_label). 98 skipped is dropped.
+  task 3  QB3 (B only) how much money on the seat (Q 549): six bands, listed
+          in the question with our "(1) .. (6)" numbering, ordered, endpoints
+          in the scale. 98 skipped (96 rows) dropped.
+  task 4  QA4 / QB4  thrill or rush (Q 474 / 563), 0 "No thrill or rush at all"
+          .. 10 "A lot of thrill or rush".
+  task 5  QA5 / QB5  how likely to drive home / take the money (Q 507 / 594),
+          five points as task 2.
+  Task numbers are SocSci210's (task 2 = respect, task 3 = money). The A
+  wording is each outcome's default; B arms override question and variable per
+  item. Task 2 is read from QA3, blank for B arms, and task 3 from QB3, blank
+  for A arms, so neither builds a row where it was not asked. The CATI codes
+  77/99 never occur (web only).
+
+  Rows (from the build): 21,509 from 4,345 participants (3 skipped every
+  item); by task 4,310 / 4,299 / 2,196 / 2,049 / 4,325 / 4,330; by condition
+  5,410 / 5,527 / 5,196 / 5,376. The only drops are 998 / 98 skips.
+
+
+  PERSONA
+
+  NORC AmeriSpeak standard preloads, as 3rvgz without its custom items: AGE,
+  GENDER, EDUC5 (the only education variable in this file), RACETHNICITY,
+  INCOME, MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO,
+  INTERNET, PHONESERVICE. The file has no party, ideology or religion items.
+  No persona variable carries a missing or refused code here (checked: no
+  blanks, no negative or 77+ codes), so none is declared. Not mapped: AGE4,
+  AGE7, INCOME4, INCOME9, STATE, REGION9 (coarser or finer duplicates), the
+  HH* household counts, Device, WEIGHT, timings.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a SocSci210 Base-set study, built for stage 1
+  on its own terms. US throughout (police patrols on holiday weekends, cash on
+  a car seat in dollars).
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): risk and reward
+  arms rebuilt from Q's P_VERSION fills word-for-word; condition sets per
+  P_VERSION verified; every arm x task cell equals the .sav, 0 response
+  mismatches; 98/99 kept as real percentages, 998 and ordinal 98 dropped,
+  per the value labels. RND_01 not narrated and the PREAMBLE left out: both
+  judged acceptable (different scenarios, different outcomes).
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): one study, 8 conditions x 6 tasks,
+  43,105 rows; their conditions 0-3 are this file's arms, 4-7 the sibling's.
+  The crosscheck FAILS on that scope only. On this file's half every one of
+  the 24 (condition, task) cells is IDENTICAL to theirs (e.g. condition 0:
+  1,079 / 1,074 / 1,086 / - / 1,085 / 1,086; condition 3 task 3: 1,045), so
+  rows_per_condition 5,410 / 5,527 / 5,196 / 5,376 agree, as does task 3
+  (2,049). Assignment, task numbering and the kept codes (98/99 percentages
+  kept, 998 dropped) agree. Built without --crosscheck.
+  What SocSci210 got wrong, in its TEXT: every task-1 row's question reads
+  "would it be if you {action_map[letter]}?", an unfilled template
+  placeholder where the action ("drove home", "took this money") should be,
+  and "0-100" is rewritten "0 to 100". Their stimulus never carries the
+  vignette: it quotes its first words, "...", and its last sentence (You read
+  "Imagine you drove ... It is a Saturday over a holiday weekend."), so
+  everything the scenario said between is missing from every row. (In the
+  sibling half, their fight conditions 4 and 5 carry the same stimulus string, so the reward
+  manipulation is missing there; see 4fsg5_reward.yaml.)
+condition:
+  source_var: P_VERSION
+  factors: [scenario, risk]
+  considered_and_rejected:
+    RND_01: >-
+      Whether the risk section (A/B) or the reward section (C/D) came first
+      (Q 424-426). A row cannot say where it sat, and the other section is a
+      separate scenario built by 4fsg5_reward.yaml.
+  arms:
+    # Q 439, P_VERSION 1-4
+    - raws: [1, 2, 3, 4]
+      condition_num: 0
+      factors: {scenario: drunk_driving, risk: high}
+      text: >-
+        Imagine you drove to meet up with some friends at a bar about 20 minutes
+        from your house. You and your friends had a great evening singing,
+        dancing, and drinking all night. It’s 2am and the bar is shutting down.
+        You are pretty certain your blood alcohol is over the legal limit to
+        drive, but you promised your friends you would drive them home. This is
+        a new group of friends, and you really want to be invited out with them
+        again in the future. You know from talking to a colleague, who is a
+        retired police officer, that police typically are not out during the
+        week. Instead, he mentioned they are usually out on the weekends, and
+        they are almost always out with extra patrols on holiday weekends. It is
+        a Saturday over a holiday weekend.
+    # Q 439, P_VERSION 5-8
+    - raws: [5, 6, 7, 8]
+      condition_num: 1
+      factors: {scenario: drunk_driving, risk: low}
+      text: >-
+        Imagine you drove to meet up with some friends at a bar about 20 minutes
+        from your house. You and your friends had a great evening singing,
+        dancing, and drinking all night. It’s 2am and the bar is shutting down.
+        You are pretty certain your blood alcohol is over the legal limit to
+        drive, but you promised your friends you would drive them home. This is
+        a new group of friends, and you really want to be invited out with them
+        again in the future. You know from talking to a colleague, who is a
+        retired police officer, that police typically are not out during the
+        week. Instead, he mentioned they are usually out on the weekends, and
+        they are almost always out with extra patrols on holiday weekends. It is
+        a Tuesday.
+    # Q 527, P_VERSION 9-12
+    - raws: [9, 10, 11, 12]
+      condition_num: 2
+      factors: {scenario: theft_from_car, risk: high}
+      text: >-
+        Suppose you are walking down the street one evening on your way to hang
+        out with some friends. You pass a nice-looking parked car and slow down
+        to admire it. When you do, you notice that the passenger window is
+        rolled down and that there appears to be some cash just sitting on the
+        front seat. You noticed a security camera a few feet back and you can
+        see some police officers up ahead.
+      items: &b_items
+        0:
+          outcome_var: QB1
+          outcome_question: "What is the percent chance (or chances out of 100) that you would get caught by the police if you took this money? Please provide a percentage from 0-100."
+        1:
+          outcome_var: QB2
+          outcome_question: "How rewarding on a scale of 0-100, with 100 being the most rewarding, would it be if you took this money?"
+        4:
+          outcome_var: QB4
+          outcome_question: "How much thrill or rush would it be if you took this money?"
+        5:
+          outcome_var: QB5
+          outcome_question: "How likely is it that you would take the money in this scenario?"
+    # Q 527, P_VERSION 13-16
+    - raws: [13, 14, 15, 16]
+      condition_num: 3
+      factors: {scenario: theft_from_car, risk: low}
+      text: >-
+        Suppose you are walking down the street one evening on your way to hang
+        out with some friends. You pass a nice-looking parked car and slow down
+        to admire it. When you do, you notice that the passenger window is
+        rolled down and that there appears to be some cash just sitting on the
+        front seat. You haven’t seen anybody else around.
+      items: *b_items
+
+outcomes:
+  # Q 445 (A); B overrides with Q 533
+  - var: QA1
+    task_num: 0
+    question: "What is the percent chance (or chances out of 100) that you would get caught by the police if you drove home? Please provide a percentage from 0-100."
+    scale: {min: 0, max: 100}
+    response_recode: &pct {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  # Q 453 (A); B overrides with Q 541
+  - var: QA2
+    task_num: 1
+    question: "How rewarding on a scale of 0-100, with 100 being the most rewarding, would it be if you drove home?"
+    scale: {min: 0, max: 100}
+    response_recode: *pct
+  # Q 461, A only
+  - var: QA3
+    task_num: 2
+    question: "How likely is it that you would lose respect from your family and friends if they found out that you drove home?"
+    scale: &likely {min: 1, max: 5, min_label: "Extremely Unlikely", mid_label: "Equally Likely and Unlikely", max_label: "Extremely Likely"}
+    response_recode: &five {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  # Q 549-557, B only
+  - var: QB3
+    task_num: 3
+    question: |-
+      How much money do you believe you would get from the seat of the car if you took this money?
+      (1) $1-$10; (2) $11-$25; (3) $26-$50; (4) $51-$100; (5) $101-$500; (6) $501 or more
+    scale: {min: 1, max: 6, min_label: "$1-$10", max_label: "$501 or more"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  # Q 474 (A); B overrides with Q 563
+  - var: QA4
+    task_num: 4
+    question: "How much thrill or rush would it be if you drove home?"
+    scale: {min: 0, max: 10, min_label: "No thrill or rush at all", max_label: "A lot of thrill or rush"}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10}
+  # Q 507 (A); B overrides with Q 594
+  - var: QA5
+    task_num: 5
+    question: "How likely is it that you would drive home in this scenario?"
+    scale: *likely
+    response_recode: *five
+
+# Every outcome carries its own recode; codes left out (998, 98 on the
+# ordinal items, 77/99/777/999 which never occur) are dropped.
+# Required at study level; every outcome above declares its own, which wins.
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+missing_codes: [777, 998, 999]
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE

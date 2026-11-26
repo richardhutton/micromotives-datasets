@@ -60,7 +60,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .note{color:var(--muted);font-size:12.5px}
 .err{color:var(--no)}
 .set-Base{color:var(--ready)} .set-UK{color:var(--yes)} .set-Eval{color:var(--sent)} .set-Review{color:var(--todo)}
-.st-Built{color:var(--yes)} .st-To{color:var(--ready)} .st-Materials{color:var(--sent)} .st-Unlikely{color:var(--no)}
+.st-Built{color:var(--yes)} .st-To{color:var(--ready)} .st-Materials{color:var(--sent)} .st-Unlikely{color:var(--no)} .st-Image{color:var(--ready)}
 </style>
 
 <div class="wrap">
@@ -89,7 +89,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 <script id="data" type="application/json">__DATA__</script>
 <script>
 const SETS=[["Base","Stage 1: not UK-compatible; rebuilt by us from the original materials."],["UK","Stage 2: UK-compatible; trained from our clean build."],["Eval","SocSci210's 40 held-out studies; never trained on."],["Review","UK fit not decided yet."]];
-const STATUSES=[["Built","Built by us, QC passed and checked."],["To build","Materials found; ready for a maker."],["To map","Original materials not yet located."],["Materials needed","Located, but the fielded questionnaire or data is missing."],["Unlikely","Cannot be built; the reason is in the notes."]];
+const STATUSES=[["Built","Built by us, QC passed and checked."],["To build","Materials found; ready for a maker."],["To map","Original materials not yet located."],["Materials needed","Located, but the fielded questionnaire or data is missing."],["Image list","The manipulation is a picture: moved to the image list, to be built with the real pictures, never described in words."],["Unlikely","Cannot be built; the reason is in the notes."]];
 const $=id=>document.getElementById(id);
 const rows=JSON.parse($("data").textContent).rows;
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

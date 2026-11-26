@@ -25,7 +25,7 @@ HTML = ROOT / "docs" / "trackers" / "base_set.html"
 TEMPLATE = ROOT / "scripts" / "base_set_template.html"
 
 SETS = {"Base", "UK", "Eval", "Review"}
-STATUSES = {"Built", "To build", "To map", "Materials needed", "Unlikely"}
+STATUSES = {"Built", "To build", "To map", "Materials needed", "Image list", "Unlikely"}
 
 
 def main() -> None:

@@ -34,7 +34,7 @@ td.num,th.num{text-align:right}
 .sum tr.total td{font-weight:700;border-bottom:none}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;white-space:nowrap;border:1px solid currentColor}
 .set-Eval{color:var(--eval)} .set-Base{color:var(--base)} .set-UK{color:var(--yes)} .set-Review{color:var(--muted)}
-.st-Built{color:var(--yes)} .st-To{color:var(--muted)} .st-Materials{color:var(--eval)} .st-Unlikely{color:var(--no)}
+.st-Built{color:var(--yes)} .st-To{color:var(--muted)} .st-Materials{color:var(--eval)} .st-Unlikely{color:var(--no)} .st-Image{color:var(--base)}
 .controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center}
 input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:6px 8px}
 input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
@@ -114,7 +114,7 @@ function render(){
   const q=$("q").value.trim().toLowerCase(), fset=$("fset").value, fs=$("fs").value;
   const vis=rows.filter(r=>(!fset||r.set===fset)&&(!fs||r.status===fs)&&(!q||JSON.stringify(r).toLowerCase().includes(q)));
   $("count").textContent=`${vis.length} of ${rows.length} studies`;
-  const order={"Built":0,"To build":1,"Materials needed":2,"Unlikely":3};
+  const order={"Built":0,"To build":1,"Image list":2,"Materials needed":3,"Unlikely":4};
   $("rows").innerHTML=[...vis].sort((a,b)=>SETS.indexOf(a.set)-SETS.indexOf(b.set)||(order[a.status]??9)-(order[b.status]??9)||a.id.localeCompare(b.id)).map(r=>{
     const d=r.ours&&r.theirs?r.ours-r.theirs:null;
     const exps=r.experiments.length?`<ul class="exps">${r.experiments.map(e=>`<li><span class="r">${esc(e.recipe)}</span>${e.kind?` · ${esc(e.kind)}`:""}${e.rows!=null?` · ${n(e.rows)} rows`:""}</li>`).join("")}</ul>`:(r.image?`<ul class="exps"><li>Built in the image set</li></ul>`:"");

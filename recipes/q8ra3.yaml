@@ -1,0 +1,371 @@
+study_id: q8ra3
+source: tess
+title: "Human Rights Shaming and Nationalist Backlash (Terman, TESS 025)"
+data_file: Terman1029/s614_client.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210's training studies (our Base set, stage 1). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 025 (Rochelle Terman), NORC AmeriSpeak project 8041.025, 2018. The .sav
+  has 1,912 rows, CaseId unique. Deposit OSF q8ra3, Terman1029.zip (unpacked
+  to Terman1029/): the .sav and .csv, codebook, field report, IRB, the
+  description and the programmed questionnaire "8041_TESS025_Terman_v5clean.docx";
+  Terman1029.pdf is the proposal.
+
+  Line citations are 1-based line numbers in
+    Q = "Terman1029/8041_TESS025_Terman_v5clean.txt" (textutil from the .docx,
+        the wording authority).
+  The .docx embeds two pictures, the NORC and AmeriSpeak logos on its cover
+  (word/media/image1.png, image2.png); no picture sits in any stimulus.
+
+
+  DESIGN AND ASSIGNMENT
+
+  RND_00 (Q 354-433) put each respondent into one of five groups, A-E, each
+  shown one version of a short news article about a fictional human rights
+  group (HRAC). The deposit holds NO assignment column: RND_00 is not in the
+  .sav, .csv or codebook. The only record is the article screen's own
+  "Continue" variable, Q2A .. Q2E (1 = Continue, blank = never shown), and
+  its timer TIMER_Q2A .. TIMER_Q2E, which is non-blank on exactly the same
+  rows. Every one of the 1,912 has exactly one of Q2A-Q2E filled (379 / 396 /
+  392 / 390 / 355), so the build uses the witness design (CONVENTIONS, "A
+  study with no assignment column") with Q2A-Q2E as witnesses. The deposit
+  marks "not shown" with a BLANK, which the mechanism already reads as not
+  asked; `not_asked_code: -1` is declared only because the mechanism needs a
+  code, and -1 occurs in none of the five variables. No respondent is routed
+  twice (ambiguous_routing 0).
+
+  Groups (Q 361-433), condition_num = RND_00:
+    0 A: abuses condemned worldwide (multiple governments), HRAC international
+         and based in Geneva.
+    1 B: the United States accused, HRAC international, Geneva.
+    2 C: the United States accused, HRAC American, based in New York, a
+         national campaign.
+    3 D: as B, then HRAC praises the US record and recommends cooperation.
+    4 E: as B, then HRAC condemns the US record and demands action.
+  Factors: target (worldwide | united_states), hrac_base (geneva_international
+  | new_york_american), us_record (not_mentioned | praised | condemned). The
+  five groups are not a full crossing; each factor has a minimal pair against
+  B (A-B target, B-C hrac_base, B-D and B-E us_record).
+
+
+  CONDITION TEXT
+
+  Each arm: the screen's introduction (Q 356), "On the next screen, you are
+  going to see part of a news article. Please read it carefully before
+  continuing.", then its article word-for-word, headline, date and body
+  (Q 361-433), paragraphs as Q sets them. The introduction is identical in
+  every arm but repeated per arm rather than put in shared_context, which the
+  pipeline joins with a single space and so would run the headline into it. Source wording kept as printed,
+  including D's "abuse in the criminal justice system is a general problem"
+  against E's "abuses in the criminal justice system is a particularly serious
+  problem", and the opening quote mark on D's and E's last paragraph whose
+  previous paragraph has no closing mark. Curly quotes normalised.
+  ADDED BY US (CONVENTIONS, "Narrating what the respondent did"): after the
+  article every respondent, in every arm, was put the open-ended Q3OE
+  (Q 444-447) before any outcome. Each arm ends with the sentence "You were
+  then asked:" (ours) followed by Q3OE's prompt word-for-word. It narrates
+  what was asked, not what was written (152 of the 1,912 skipped it), and is
+  identical in every arm. The answer itself (free text) is not used.
+
+
+  OUTCOMES (11 tasks; all after the article and Q3OE, same order for all)
+
+  0-1   Q4_A, Q4_B (Q 451-466), agreement with two statements about the US.
+  2-4   Q5_A, Q5_B, Q5_C (Q 469-484), criminal justice reform, human rights in
+        the US, violating rights to keep order.
+  5     Q7 (Q 489-495), willingness to donate $1 to HRAC, 1 Yes 2 No.
+  6     Q8 (Q 500-506), willingness to sign a petition, 1 Yes 2 No.
+  7-8   Q9_A, Q9_B (Q 511-526), support for an international campaign / a UN
+        resolution on human rights violations in the US.
+  9-10  Q10_A, Q10_B (Q 531-546), following international law; Q10's preamble
+        is part of its stem.
+  The agreement grids show one stem and several statements; each row gives
+  the stem, its own statement and the added sentence "Report only your answer
+  for this statement." (ours, as jmtyn). Codes 1 Strongly Disagree .. 5
+  Strongly Agree, as the .sav labels them. RND_01 reversed the on-screen
+  order of the five response options for some respondents and is not in the
+  deposit; the stored code is the option's meaning, not its position, so it
+  is the same answer either way. The statements within a grid were shown in
+  a random order, not recorded; one statement per row, so no order is stated.
+  Missing: 98 SKIPPED ON WEB (77 and 99 are labelled, never occur); dropped
+  by the recodes.
+  NOT BUILT: Q1 (American identity) and Q1a (two racial-resentment items),
+  asked of everyone BEFORE the assignment, so no condition applies to them;
+  Q3OE (free text). PID1/PIDA/PIDB/PIDi, RELIG, ATTEND are profile items
+  (persona).
+
+
+  PERSONA
+
+  NORC AmeriSpeak, as 3muqx: AGE, GENDER, EDUC, RACETHNICITY, INCOME, MARITAL,
+  EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET, PHONESERVICE,
+  PartyID7, RELIG, ATTEND. No ideology item in this deposit. Declared missing:
+  RELIG 98 (1), ATTEND 98 (11); PartyID7 has no -1 here. RELIG code 1's label
+  is severed in the .sav; restored from the AmeriSpeak P_RELIG list (Q 159);
+  code 14 "Other (please specify):" becomes "Other", as 3pcdm.
+  HHSIZE has no value labels and is top-coded at 6: for 168 of the 290
+  coded 6 the household member counts (HH01 .. HH18OV) sum to 7-12, so 6
+  means six or more. Declared in persona_missing so those 290 carry no
+  household size rather than a false "6" (ledger 160). 3muqx, 3pcdm and
+  5vm8g map the same variable straight through and may carry the same
+  false 6; not changed here.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set study (stage 1, SocSci210's
+  training studies rebuilt). US subject matter (US criminal justice).
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all five arms'
+  headline, date and body diffed word-for-word against Q; assignment from
+  Q2A-Q2E verified (all 1,912 have exactly one filled, timers agree, none
+  dropped silently); rows per arm x task and all 11 distributions equal the
+  raw data (20,837 rows); the "You were then asked:" narration of Q3OE is
+  true for every arm and the prompt is word-for-word.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): PASSES. Rows (20,837), conditions,
+  rows per condition and the response distribution all equal ours. They pool
+  the grids into 4 tasks (Q5_A-C 5,701 = our tasks 2-4; Q4_A-B 3,795; Q9_A-B
+  3,794; Q10_A-B 3,792) beside Q7 and Q8 (1,890 / 1,865, exactly ours), so 6
+  tasks against our 11. Their condition text is wrong for D and E: it
+  paraphrases the last three paragraphs ("HRAC went on to praise the United
+  States as one of the strongest defenders of human rights and recommended
+  collaborative action to protect rights worldwide"), words no respondent
+  saw; it also drops headline and date, and their outcome for Q7 and Q8 drops
+  the second sentence (the promised link).
+
+condition:
+  factors: [target, hrac_base, us_record]
+  not_asked_code: -1
+  considered_and_rejected:
+    TIMER_Q2A: "screen timers for the article page; non-blank on exactly the rows its Q2A-Q2E witness is, so they agree with the witness and add nothing"
+    Q1_A: "pre-treatment items (Q1, Q1a), asked of everyone before RND_00"
+  arms:
+    - witness_var: Q2A
+      condition_num: 0
+      factors: {target: worldwide, hrac_base: geneva_international, us_record: not_mentioned}
+      text: |-
+        On the next screen, you are going to see part of a news article. Please read it carefully before continuing.
+
+        Rights Group Condemns Abuses Worldwide
+
+        July 1, 2018
+
+        Human Rights Action Committee (HRAC), an international advocacy organization based in Geneva, Switzerland, accused multiple governments today of repeated violations of human rights throughout their criminal justice system.
+
+        A HRAC spokesperson said: "In many countries, the criminal justice system is plagued with injustices, including discrimination, excessively harsh sentencing, and inhumane prison conditions."
+
+        The group said it would publish a report about the violations, and launch an international campaign urging states and other members of the international community to denounce these abuses.
+
+        You were then asked: "Using the space below, please write a few sentences about how this article made you feel about human rights conditions in the United States."
+    - witness_var: Q2B
+      condition_num: 1
+      factors: {target: united_states, hrac_base: geneva_international, us_record: not_mentioned}
+      text: |-
+        On the next screen, you are going to see part of a news article. Please read it carefully before continuing.
+
+        Rights Group Condemns Abuses in United States
+
+        July 1, 2018
+
+        Human Rights Action Committee (HRAC), an international advocacy organization based in Geneva, Switzerland, accused the United States today of repeated violations of human rights throughout the criminal justice system.
+
+        A HRAC spokesperson said: "The United States' criminal justice system is plagued with injustices, including discrimination, excessively harsh sentencing, and inhumane prison conditions."
+
+        The group said it would publish a report about the violations, and launch an international campaign urging states and other members of the international community to denounce these abuses.
+
+        You were then asked: "Using the space below, please write a few sentences about how this article made you feel about human rights conditions in the United States."
+    - witness_var: Q2C
+      condition_num: 2
+      factors: {target: united_states, hrac_base: new_york_american, us_record: not_mentioned}
+      text: |-
+        On the next screen, you are going to see part of a news article. Please read it carefully before continuing.
+
+        Rights Group Condemns Abuses in United States
+
+        July 1, 2018
+
+        Human Rights Action Committee (HRAC), an American advocacy organization based in New York, accused the United States today of repeated violations of human rights throughout the criminal justice system.
+
+        A HRAC spokesperson said: "The United States' criminal justice system is plagued with injustices, including discrimination, excessively harsh sentencing, and inhumane prison conditions."
+
+        The group said it would publish a report about the violations, and launch a national campaign urging other groups to denounce these abuses.
+
+        You were then asked: "Using the space below, please write a few sentences about how this article made you feel about human rights conditions in the United States."
+    - witness_var: Q2D
+      condition_num: 3
+      factors: {target: united_states, hrac_base: geneva_international, us_record: praised}
+      text: |-
+        On the next screen, you are going to see part of a news article. Please read it carefully before continuing.
+
+        Rights Group Condemns Abuses in United States
+
+        July 1, 2018
+
+        Human Rights Action Committee (HRAC), an international advocacy organization based in Geneva, Switzerland, accused the United States today of repeated violations of human rights throughout the criminal justice system.
+
+        A HRAC spokesperson said: "The United States' criminal justice system is plagued with injustices, including discrimination, excessively harsh sentencing, and inhumane prison conditions."
+
+        HRAC went on to praise the United States for its overall human rights record. "The United States is one of the strongest defenders of human rights in the world."
+
+        The spokesman continued: "We recognize that abuse in the criminal justice system is a general problem faced by a number of other countries.
+
+        "We recommend the United States consider taking action on this issue. The international community should work closely with the United States and other countries of concern to protect human rights in the criminal justice system."
+
+        You were then asked: "Using the space below, please write a few sentences about how this article made you feel about human rights conditions in the United States."
+    - witness_var: Q2E
+      condition_num: 4
+      factors: {target: united_states, hrac_base: geneva_international, us_record: condemned}
+      text: |-
+        On the next screen, you are going to see part of a news article. Please read it carefully before continuing.
+
+        Rights Group Condemns Abuses in United States
+
+        July 1, 2018
+
+        Human Rights Action Committee (HRAC), an international advocacy organization based in Geneva, Switzerland, accused the United States today of repeated violations of human rights throughout the criminal justice system.
+
+        A HRAC spokesperson said: "The United States' criminal justice system is plagued with injustices, including discrimination, excessively harsh sentencing, and inhumane prison conditions."
+
+        HRAC went on to condemn the United States for its overall human rights record. "The United States is one of the weakest defenders of human rights in the world."
+
+        The spokesman continued: "We recognize that abuses in the criminal justice system is a particularly serious problem in the United States.
+
+        "We demand that the United States take immediate action on this issue. The international community should put pressure on the United States to protect human rights in the criminal justice system."
+
+        You were then asked: "Using the space below, please write a few sentences about how this article made you feel about human rights conditions in the United States."
+
+outcomes:
+  - var: Q4_A
+    task_num: 0
+    question: |-
+      Please read the following statements and indicate your level of agreement or disagreement:
+      The world would be a better place if other countries were more like the United States.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly Disagree", mid_label: "Neither Agree nor Disagree", max_label: "Strongly Agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q4_B
+    task_num: 1
+    question: |-
+      Please read the following statements and indicate your level of agreement or disagreement:
+      There is too much criticism of the U.S. in the world, and as its citizens, we should not criticize it.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly Disagree", mid_label: "Neither Agree nor Disagree", max_label: "Strongly Agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q5_A
+    task_num: 2
+    question: |-
+      Please read the following statements and indicate your level of agreement or disagreement:
+      The United States government needs to take concrete steps to reform the criminal justice system to ensure detainees' human rights are protected.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly Disagree", mid_label: "Neither Agree nor Disagree", max_label: "Strongly Agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q5_B
+    task_num: 3
+    question: |-
+      Please read the following statements and indicate your level of agreement or disagreement:
+      In general, human rights are well respected in the United States.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly Disagree", mid_label: "Neither Agree nor Disagree", max_label: "Strongly Agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q5_C
+    task_num: 4
+    question: |-
+      Please read the following statements and indicate your level of agreement or disagreement:
+      Sometimes, it is necessary to violate peoples' human rights in order to maintain order in society.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly Disagree", mid_label: "Neither Agree nor Disagree", max_label: "Strongly Agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q7
+    task_num: 5
+    question: >-
+      Are you willing to donate $1 to the Human Rights Action Committee to support their campaign to push for criminal justice reforms in the US? If you select "Yes", a link to the donation page will appear at the end of this survey.
+    scale: {min: 1, max: 2, min_label: "Yes", max_label: "No"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q8
+    task_num: 6
+    question: >-
+      Are you willing to sign a petition to urge the US government to implement criminal justice reforms in the US? If you select "Yes", a link to the petition page will appear at the end of this survey.
+    scale: {min: 1, max: 2, min_label: "Yes", max_label: "No"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q9_A
+    task_num: 7
+    question: |-
+      Please read the following statements and indicate your level of agreement or disagreement:
+      I support an international campaign focusing on human rights violations in the United States.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly Disagree", mid_label: "Neither Agree nor Disagree", max_label: "Strongly Agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q9_B
+    task_num: 8
+    question: |-
+      Please read the following statements and indicate your level of agreement or disagreement:
+      I support a United Nations resolution condemning human rights violations in the United States.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly Disagree", mid_label: "Neither Agree nor Disagree", max_label: "Strongly Agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q10_A
+    task_num: 9
+    question: |-
+      As you may know, there are a number of international laws based on agreements between most countries, including the United States. These govern a wide set of issues ranging from fishing rights to the use of military force. Please read the following statements and indicate your level of agreement or disagreement:
+      Our national government should consistently follow international law. It is wrong to violate international laws, just as it is wrong to violate laws within a country.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly Disagree", mid_label: "Neither Agree nor Disagree", max_label: "Strongly Agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q10_B
+    task_num: 10
+    question: |-
+      As you may know, there are a number of international laws based on agreements between most countries, including the United States. These govern a wide set of issues ranging from fishing rights to the use of military force. Please read the following statements and indicate your level of agreement or disagreement:
+      If our government thinks it is not in our interest, it should not feel obliged to abide by international laws.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly Disagree", mid_label: "Neither Agree nor Disagree", max_label: "Strongly Agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+# Every outcome declares its own recode, which leaves out 77/98/99.
+missing_codes: [77, 98, 99]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+persona_label_rewrite:
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+    14: "Other"
+
+persona_missing:
+  RELIG: [98]
+  ATTEND: [98]
+  # HHSIZE is unlabelled and top-coded: of the 290 coded 6, the HH01..HH18OV
+  # member counts sum to 7-12 for 168, so 6 means "six or more". Written as 6
+  # it would claim exactly six (ledger 160), so those respondents carry no
+  # household size. Not a missing answer; the field cannot hold the value.
+  HHSIZE: [6]
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PartyID7
+  religion: RELIG
+  religious_attendance: ATTEND

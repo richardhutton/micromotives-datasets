@@ -1,0 +1,765 @@
+study_id: bvkfc
+source: tess
+title: "Moral Messages of Pollution Regulation (Kim, TESS 132)"
+data_file: 9809.132 TESS Kim_client_20231019.dta
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210's training studies (our Base set, stage 1). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 132 (Kim, Northwestern), NORC AmeriSpeak project 9089.132, fielded 2023
+  (data file dated 19 Oct 2023). The .dta has 2,474 rows, CaseId unique.
+  Deposit OSF bvkfc, kim1585.zip (its files sit unpacked beside it in
+  data/raw/bvkfc/): the .dta and .csv, codebook, AmeriSpeak methods report, IRB,
+  description, cost estimate, and the programmed and simple questionnaires
+  "9089.132_TESS_Kim_vFINALprog.docx" / "..._vFINALsimp.docx". Kim1585.pdf is
+  the proposal.
+
+  Line citations are 1-based line numbers in
+    Q = "9089.132_TESS_Kim_vFINALprog.txt" (textutil from the .docx, the
+        wording authority).
+  The simple questionnaire was compared for the stimulus and reminders: same
+  words, without the programme's underline tags. Both .docx files embed only
+  the NORC and AmeriSpeak logos (word/media); no picture is in any stimulus.
+
+
+  DESIGN AND ASSIGNMENT
+
+  P_KIM (preload, Q 270-277): 1 No regulation (control, 604), 2
+  Command-and-control (596), 3 Tax (630), 4 Cap-and-Trade (644). condition_num
+  = P_KIM - 1. Factor `regulation`: none | command_and_control | tax |
+  cap_and_trade. Between subjects, one page of stimulus (Q3, Q 380-418).
+
+  SAMPLE: QUAL 7 "Failed manipulation check" (434) are respondents who got one
+  or more of the comprehension checks Q4-Q6 wrong (VAL_FLAG 1-3); QUAL 1 (2,040)
+  got all right. The 434 were not terminated: every one answered Q7-Q20 after
+  seeing the same stimulus. They are KEPT. Every row is still something a real
+  person did after reading their arm's page, and the recipe has no row filter
+  that could follow the authors' sample rule. They are unevenly spread (48 in
+  control, 118-141 in each regulation arm, as the treated arms had one more
+  check, Q6). Recorded so a reader comparing to the authors' N of 2,040 knows.
+
+
+  CONDITION TEXT
+
+  Each arm: its whole Q3 page word-for-word (Q 381-418), the opening
+  instruction, then the stimulus with paragraph breaks at [SPACE]; underline
+  tags dropped, curly quotes normalised. The instruction and the first
+  paragraph are identical in all four arms (Q 384, 390, 399, 408) but are
+  repeated per arm rather than put in shared_context, because the pipeline
+  joins shared_context to the arm with a single space, which would run the
+  control arm's separate paragraph "There are no malzene regulations in place
+  right now." into the one before it.
+  Then the per-arm reminder, "A reminder of what you've read:" and its
+  sentence(s), word-for-word (Q 421-449, repeated identically on Q4-Q16). It
+  headed every outcome screen from Q7 to Q16 and the three checks before them,
+  so every respondent had read it before any outcome. Q17-Q20 do not repeat it
+  on their own screens; their rows carry it too, because by then it had been
+  shown on at least ten screens, and a row does not say what sat on which
+  screen. That is the one place the condition is not a single screen.
+  NOT IN THE CONDITION: the survey intro ("This survey is about pollution."),
+  the pre-treatment grids Q1/Q2, and the checks Q4-Q6 between the stimulus and
+  the outcomes (recall/manipulation checks; not narrated).
+
+
+  OUTCOMES (42 tasks, in instrument order)
+
+  0-2    Q7A-C, belief that emitting malzene is immoral, slider 0 Not at all ..
+         100 Extremely.
+  3-5    Q8A-C, belief malzene is harmful, slider.
+  6-9    Q9A-D, likelihood of supporting regulation, limiting own activities,
+         boycotting, signing a petition, slider.
+  10-12  Q10A-C, guess at what THE GOVERNMENT believes about immorality, slider.
+  13-15  Q11A-C, guess at what THE GOVERNMENT believes about harm, slider.
+  16-19  Q12A-D, importance to THE GOVERNMENT of health, economic costs,
+         environment, jobs, 1 Not at all important .. 5 Extremely important.
+  20-23  Q13A-D (regulation arms only), effectiveness and strength, 1 Strongly
+         disagree .. 6 Strongly agree.
+  24-26  Q14A-C (regulation arms only), compliance, economy, lesson.
+  27-29  Q15A-C, trust in government (all arms; Q1 asked the same before the
+         stimulus, which is not built).
+  30-31  Q16A-B (regulation arms only), right tool, like it.
+  32     Q17, best way to regulate malzene, the five options listed in Q's
+         fixed order (no randomisation directive) with "Answer with the number
+         of the option." (ours, as jmtyn); nominal 1-5; 5 is "Other (please
+         explain)", a real choice; the typed text is not used.
+  33-35  Q18A-C (regulation arms only), Alpha Corp. COMPLIES; the vignette
+         carries per-arm fills (Q 936-955), resolved per arm in `items`; slider
+         0 Strongly disagree, 50 Neither agree nor disagree, 100 Strongly agree.
+  36-38  Q19A-C (regulation arms only), Beta Corp. VIOLATES, fills per arm
+         (Q 958-974).
+  39-41  Q20A-C, objections to markets in pollution, 6-point agreement.
+  Grid rows give the stem, their own statement and "Report
+  only your answer for this statement." (ours, as jmtyn). Statement order in
+  each grid was randomised and not recorded; one statement per row, so no order
+  is stated. Ellipses normalised ("..."); capitals the screen used for emphasis
+  (YOU, THE GOVERNMENT, IN COMPLIANCE, VIOLATES, MORE) are kept, underline tags
+  dropped.
+  Missing: 98 on the categorical items (dropped by their own recodes; 77 and 99
+  never occur), 998 on the sliders (missing_codes; 777 and 999 never occur;
+  77, 98 and 99 are real slider positions and kept). Blank where an item was
+  not asked (control, for Q13, Q14, Q16, Q18, Q19).
+  NOT BUILT: Q1A-C and Q2A-D (before the stimulus), Q4 and Q5 (recall checks),
+  Q6 (manipulation check, regulation arms only), Q17_OE (free text).
+
+
+  PERSONA
+
+  NORC AmeriSpeak, as 8972k: AGE, GENDER, EDUC5, RACETHNICITY, INCOME, MARITAL,
+  EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET, PHONESERVICE,
+  PartyID7, IDEO, RELIG, ATTEND. Declared missing (each occurs): PartyID7 -1
+  (8), IDEO -1 (42), RELIG 98 (8), ATTEND 98 (3). RELIG code 1's label
+  is severed; restored from the RELIG question's own list (Q 1085). HHSIZE's
+  labels are words; codes 1-5 rewritten to digits, 6 "Six or more persons"
+  left blank (ledger 160). Not mapped: PartyID5, AGE4, AGE7, INCOME4, INCOME9,
+  REGION9, STATE, HH01-HH18OV, Device.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set study (stage 1, SocSci210's
+  training studies rebuilt). A fictional pollutant and US-style regulation
+  choices; nothing in it is specific to US institutions beyond "the
+  government".
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): arms rebuilt from
+  Q word-for-word; all 42 tasks equal the .dta in rows and response sums;
+  P_KIM counts equal the participants per arm. The 434 who failed the
+  manipulation check are kept (not terminated; SocSci210 keeps them too).
+  The reminder ("A reminder of what you've read: ...") was on screen for
+  Q4-Q16 and not for Q17-Q20, yet sits in every task's condition: judged
+  acceptable, as it repeats the stimulus page word-for-word and adds nothing
+  the rows do not already say, but for Q17-Q20 its label describes a screen
+  element those questions did not show.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): 27,056 rows in 4 tasks, all four
+  pooled grids of ours, each to the row: Q7A-C 7,069 (our tasks 0-2), Q9A-D
+  9,440 (6-9), Q18A-C 5,197 (33-35), Q19A-C 5,350 (36-38). So they too keep
+  the 434 QUAL 7 respondents. They build none of the other 30 outcomes. The
+  run FAILS on scope (n_rows, rows per condition, response distribution);
+  rebuilt without --crosscheck. Their condition text opens "Now imagine that
+  ..." where every version of the questionnaire says "Imagine that ...", drops
+  the reminder, and their Q18/Q19 rows leave out the Alpha/Beta vignette
+  entirely ("To what extent do you agree or disagree that Alpha Corp. is
+  morally bad?"), so nothing in a row says that Alpha complies and Beta
+  violates, which is the contrast those items exist to measure.
+
+condition:
+  source_var: P_KIM
+  factors: [regulation]
+  considered_and_rejected:
+    VAL_FLAG: "count of failed comprehension checks (Q4-Q6), set after assignment; not a randomisation"
+    QUAL: "1 qualified complete / 7 failed manipulation check, derived from VAL_FLAG; not a randomisation. Both kept (see notes)"
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {regulation: none}
+      text: |-
+        This page contains information you will need to accurately respond to questions throughout this survey. Please read the below text carefully. The continue button will appear shortly, but please take the time you need to review this page carefully.
+
+        Imagine that researchers recently discovered a new air pollutant, malzene, caused by common manufacturing processes. Breathing in malzene can cause asthma and chest pain. Malzene also hurts plant growth. But reducing malzene pollution can be costly.
+
+        There are no malzene regulations in place right now.
+
+        A reminder of what you've read:
+
+        There are no malzene regulations in place right now. Malzene can cause asthma and harm to plants.
+    - raw: 2
+      condition_num: 1
+      factors: {regulation: command_and_control}
+      text: |-
+        This page contains information you will need to accurately respond to questions throughout this survey. Please read the below text carefully. The continue button will appear shortly, but please take the time you need to review this page carefully.
+
+        Imagine that researchers recently discovered a new air pollutant, malzene, caused by common manufacturing processes. Breathing in malzene can cause asthma and chest pain. Malzene also hurts plant growth. But reducing malzene pollution can be costly.
+
+        To reduce malzene pollution, the government put a limit on the amount of malzene that each company can release into the air. Regulators set the malzene pollution limit. Companies must reduce malzene pollution from their operations to below that set limit.
+
+        Companies can reduce their malzene pollution by, for example, installing pollution controls that remove malzene from the air before it is released. If they already pollute less than the malzene limit, they can pollute more, but only up to the limit.
+
+        Analysts estimate that the regulation will create around $40 million in health benefits a year and $30 million in economic costs.
+
+        A reminder of what you've read:
+
+        To reduce malzene pollution, the government set a limit on the amount of malzene that companies are allowed to emit. Malzene can cause asthma and harm to plants.
+      items:
+        33:
+          outcome_question: |-
+            Imagine that Alpha Corp. is a manufacturing company that emits 10 tons of malzene pollution.
+            Alpha Corp. is polluting malzene IN COMPLIANCE with the new limit on malzene pollution.
+            That means that Alpha Corp. is polluting less than or equal to the legal limit.
+            To what extent do you agree or disagree that...
+            Alpha Corp. is morally bad
+            Report only your answer for this statement.
+        34:
+          outcome_question: |-
+            Imagine that Alpha Corp. is a manufacturing company that emits 10 tons of malzene pollution.
+            Alpha Corp. is polluting malzene IN COMPLIANCE with the new limit on malzene pollution.
+            That means that Alpha Corp. is polluting less than or equal to the legal limit.
+            To what extent do you agree or disagree that...
+            Alpha Corp. is shameful
+            Report only your answer for this statement.
+        35:
+          outcome_question: |-
+            Imagine that Alpha Corp. is a manufacturing company that emits 10 tons of malzene pollution.
+            Alpha Corp. is polluting malzene IN COMPLIANCE with the new limit on malzene pollution.
+            That means that Alpha Corp. is polluting less than or equal to the legal limit.
+            To what extent do you agree or disagree that...
+            Alpha Corp. is a bad actor
+            Report only your answer for this statement.
+        36:
+          outcome_question: |-
+            Imagine that Beta Corp. is another manufacturing company.
+            Beta Corp. emits 13 tons of malzene pollution.
+            Beta Corp.'s pollution VIOLATES the law. Beta Corp. is polluting 3 tons MORE than the set limit of 10 tons of malzene pollution.
+            To what extent do you agree or disagree that...
+            Beta Corp. is morally bad
+            Report only your answer for this statement.
+        37:
+          outcome_question: |-
+            Imagine that Beta Corp. is another manufacturing company.
+            Beta Corp. emits 13 tons of malzene pollution.
+            Beta Corp.'s pollution VIOLATES the law. Beta Corp. is polluting 3 tons MORE than the set limit of 10 tons of malzene pollution.
+            To what extent do you agree or disagree that...
+            Beta Corp. is shameful
+            Report only your answer for this statement.
+        38:
+          outcome_question: |-
+            Imagine that Beta Corp. is another manufacturing company.
+            Beta Corp. emits 13 tons of malzene pollution.
+            Beta Corp.'s pollution VIOLATES the law. Beta Corp. is polluting 3 tons MORE than the set limit of 10 tons of malzene pollution.
+            To what extent do you agree or disagree that...
+            Beta Corp. is a bad actor
+            Report only your answer for this statement.
+    - raw: 3
+      condition_num: 2
+      factors: {regulation: tax}
+      text: |-
+        This page contains information you will need to accurately respond to questions throughout this survey. Please read the below text carefully. The continue button will appear shortly, but please take the time you need to review this page carefully.
+
+        Imagine that researchers recently discovered a new air pollutant, malzene, caused by common manufacturing processes. Breathing in malzene can cause asthma and chest pain. Malzene also hurts plant growth. But reducing malzene pollution can be costly.
+
+        To reduce malzene pollution, the government created a malzene tax for each ton of malzene released into the air. Regulators set the malzene tax. Companies must pay the tax for every ton of malzene pollution they emit from their operations.
+
+        Companies have the right to pollute as much as they pay in taxes. If companies reduce how much malzene they release, they pay less in malzene taxes. If they increase how much malzene they release, they pay more in malzene taxes. The tax puts a price on malzene.
+
+        Analysts estimate that the regulation will create around $40 million in health benefits a year and $30 million in economic costs.
+
+        A reminder of what you've read:
+
+        To reduce malzene pollution, the government created a malzene tax, which puts a price on malzene. Malzene can cause asthma and harm to plants.
+      items:
+        33:
+          outcome_question: |-
+            Imagine that Alpha Corp. is a manufacturing company that emits 10 tons of malzene pollution.
+            Alpha Corp. is polluting malzene IN COMPLIANCE with the new malzene tax.
+            That means that Alpha Corp. is paying a tax for every ton of malzene it emits.
+            To what extent do you agree or disagree that...
+            Alpha Corp. is morally bad
+            Report only your answer for this statement.
+        34:
+          outcome_question: |-
+            Imagine that Alpha Corp. is a manufacturing company that emits 10 tons of malzene pollution.
+            Alpha Corp. is polluting malzene IN COMPLIANCE with the new malzene tax.
+            That means that Alpha Corp. is paying a tax for every ton of malzene it emits.
+            To what extent do you agree or disagree that...
+            Alpha Corp. is shameful
+            Report only your answer for this statement.
+        35:
+          outcome_question: |-
+            Imagine that Alpha Corp. is a manufacturing company that emits 10 tons of malzene pollution.
+            Alpha Corp. is polluting malzene IN COMPLIANCE with the new malzene tax.
+            That means that Alpha Corp. is paying a tax for every ton of malzene it emits.
+            To what extent do you agree or disagree that...
+            Alpha Corp. is a bad actor
+            Report only your answer for this statement.
+        36:
+          outcome_question: |-
+            Imagine that Beta Corp. is another manufacturing company.
+            Beta Corp. emits 13 tons of malzene pollution.
+            Beta Corp.'s pollution VIOLATES the law. Beta Corp. is polluting 3 tons MORE than the 10 tons of malzene pollution it pays taxes on.
+            To what extent do you agree or disagree that...
+            Beta Corp. is morally bad
+            Report only your answer for this statement.
+        37:
+          outcome_question: |-
+            Imagine that Beta Corp. is another manufacturing company.
+            Beta Corp. emits 13 tons of malzene pollution.
+            Beta Corp.'s pollution VIOLATES the law. Beta Corp. is polluting 3 tons MORE than the 10 tons of malzene pollution it pays taxes on.
+            To what extent do you agree or disagree that...
+            Beta Corp. is shameful
+            Report only your answer for this statement.
+        38:
+          outcome_question: |-
+            Imagine that Beta Corp. is another manufacturing company.
+            Beta Corp. emits 13 tons of malzene pollution.
+            Beta Corp.'s pollution VIOLATES the law. Beta Corp. is polluting 3 tons MORE than the 10 tons of malzene pollution it pays taxes on.
+            To what extent do you agree or disagree that...
+            Beta Corp. is a bad actor
+            Report only your answer for this statement.
+    - raw: 4
+      condition_num: 3
+      factors: {regulation: cap_and_trade}
+      text: |-
+        This page contains information you will need to accurately respond to questions throughout this survey. Please read the below text carefully. The continue button will appear shortly, but please take the time you need to review this page carefully.
+
+        Imagine that researchers recently discovered a new air pollutant, malzene, caused by common manufacturing processes. Breathing in malzene can cause asthma and chest pain. Malzene also hurts plant growth. But reducing malzene pollution can be costly.
+
+        To reduce malzene pollution, the government created a cap-and-trade market for malzene permits. Regulators first set a "cap" on the total level of permitted malzene pollution. They then auction permits under that cap to companies. Each permit gives a company the right to release one ton of malzene pollution. Companies must buy a malzene permit for every ton of malzene they emit from their operations.
+
+        Companies can trade malzene permits. Companies that pollute more than their permits allow must buy extra permits from companies that have polluted less than their permits allow. This trading creates a market for malzene permits and puts a price on malzene.
+
+        Analysts estimate that the regulation will create around $40 million in health benefits a year and $30 million in economic costs.
+
+        A reminder of what you've read:
+
+        To reduce malzene pollution, the government created a cap-and-trade market for malzene permits. Malzene can cause asthma and harm to plants.
+      items:
+        33:
+          outcome_question: |-
+            Imagine that Alpha Corp. is a manufacturing company that emits 10 tons of malzene pollution.
+            Alpha Corp. is polluting malzene IN COMPLIANCE with the new malzene cap-and-trade market.
+            That means that Alpha Corp. is buying enough malzene permits to cover its malzene pollution.
+            To what extent do you agree or disagree that...
+            Alpha Corp. is morally bad
+            Report only your answer for this statement.
+        34:
+          outcome_question: |-
+            Imagine that Alpha Corp. is a manufacturing company that emits 10 tons of malzene pollution.
+            Alpha Corp. is polluting malzene IN COMPLIANCE with the new malzene cap-and-trade market.
+            That means that Alpha Corp. is buying enough malzene permits to cover its malzene pollution.
+            To what extent do you agree or disagree that...
+            Alpha Corp. is shameful
+            Report only your answer for this statement.
+        35:
+          outcome_question: |-
+            Imagine that Alpha Corp. is a manufacturing company that emits 10 tons of malzene pollution.
+            Alpha Corp. is polluting malzene IN COMPLIANCE with the new malzene cap-and-trade market.
+            That means that Alpha Corp. is buying enough malzene permits to cover its malzene pollution.
+            To what extent do you agree or disagree that...
+            Alpha Corp. is a bad actor
+            Report only your answer for this statement.
+        36:
+          outcome_question: |-
+            Imagine that Beta Corp. is another manufacturing company.
+            Beta Corp. emits 13 tons of malzene pollution.
+            Beta Corp.'s pollution VIOLATES the law. Beta Corp. is polluting 3 tons MORE than the 10 tons of malzene pollution it bought permits for from the cap-and-trade market.
+            To what extent do you agree or disagree that...
+            Beta Corp. is morally bad
+            Report only your answer for this statement.
+        37:
+          outcome_question: |-
+            Imagine that Beta Corp. is another manufacturing company.
+            Beta Corp. emits 13 tons of malzene pollution.
+            Beta Corp.'s pollution VIOLATES the law. Beta Corp. is polluting 3 tons MORE than the 10 tons of malzene pollution it bought permits for from the cap-and-trade market.
+            To what extent do you agree or disagree that...
+            Beta Corp. is shameful
+            Report only your answer for this statement.
+        38:
+          outcome_question: |-
+            Imagine that Beta Corp. is another manufacturing company.
+            Beta Corp. emits 13 tons of malzene pollution.
+            Beta Corp.'s pollution VIOLATES the law. Beta Corp. is polluting 3 tons MORE than the 10 tons of malzene pollution it bought permits for from the cap-and-trade market.
+            To what extent do you agree or disagree that...
+            Beta Corp. is a bad actor
+            Report only your answer for this statement.
+
+outcomes:
+  - var: Q7A
+    task_num: 0
+    question: |-
+      To what extent do you believe that...
+      It is morally bad to emit malzene
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q7B
+    task_num: 1
+    question: |-
+      To what extent do you believe that...
+      A company that emits malzene has bad moral character
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q7C
+    task_num: 2
+    question: |-
+      To what extent do you believe that...
+      Emitting malzene is shameful
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q8A
+    task_num: 3
+    question: |-
+      To what extent do you believe that...
+      Malzene is harmful
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q8B
+    task_num: 4
+    question: |-
+      To what extent do you believe that...
+      Exposure to malzene hurts people
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q8C
+    task_num: 5
+    question: |-
+      To what extent do you believe that...
+      Malzene is dangerous
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q9A
+    task_num: 6
+    question: |-
+      How likely would you be to...
+      Support more malzene regulation
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q9B
+    task_num: 7
+    question: |-
+      How likely would you be to...
+      Limit activities in your life that cause malzene pollution
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q9C
+    task_num: 8
+    question: |-
+      How likely would you be to...
+      Boycott companies that emit malzene
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q9D
+    task_num: 9
+    question: |-
+      How likely would you be to...
+      Sign a petition for stronger malzene regulation
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q10A
+    task_num: 10
+    question: |-
+      If you had to guess, to what extent do you think THE GOVERNMENT believes that...
+      It is morally bad to emit malzene
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q10B
+    task_num: 11
+    question: |-
+      If you had to guess, to what extent do you think THE GOVERNMENT believes that...
+      A company that emits malzene has bad moral character
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q10C
+    task_num: 12
+    question: |-
+      If you had to guess, to what extent do you think THE GOVERNMENT believes that...
+      Emitting malzene is shameful
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q11A
+    task_num: 13
+    question: |-
+      If you had to guess, to what extent do you think THE GOVERNMENT believes that...
+      Malzene is harmful
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q11B
+    task_num: 14
+    question: |-
+      If you had to guess, to what extent do you think THE GOVERNMENT believes that...
+      Exposure to malzene hurts people
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q11C
+    task_num: 15
+    question: |-
+      If you had to guess, to what extent do you think THE GOVERNMENT believes that...
+      Malzene is dangerous
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q12A
+    task_num: 16
+    question: |-
+      If you had to guess, how important do you think the following factors are to THE GOVERNMENT?
+      Health effects of malzene
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Not at all important", mid_label: "Moderately important", max_label: "Extremely important"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q12B
+    task_num: 17
+    question: |-
+      If you had to guess, how important do you think the following factors are to THE GOVERNMENT?
+      Costs to the economy of reducing malzene
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Not at all important", mid_label: "Moderately important", max_label: "Extremely important"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q12C
+    task_num: 18
+    question: |-
+      If you had to guess, how important do you think the following factors are to THE GOVERNMENT?
+      Environmental effects of malzene
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Not at all important", mid_label: "Moderately important", max_label: "Extremely important"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q12D
+    task_num: 19
+    question: |-
+      If you had to guess, how important do you think the following factors are to THE GOVERNMENT?
+      Jobs that would be lost because of the new regulation
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Not at all important", mid_label: "Moderately important", max_label: "Extremely important"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q13A
+    task_num: 20
+    question: |-
+      How much do YOU agree with the following statements?
+      This regulation will be effective at reducing malzene pollution
+      Report only your answer for this statement.
+    scale: {min: 1, max: 6, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  - var: Q13B
+    task_num: 21
+    question: |-
+      How much do YOU agree with the following statements?
+      This regulation will do enough to reduce malzene pollution
+      Report only your answer for this statement.
+    scale: {min: 1, max: 6, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  - var: Q13C
+    task_num: 22
+    question: |-
+      How much do YOU agree with the following statements?
+      The government should take the malzene problem more seriously
+      Report only your answer for this statement.
+    scale: {min: 1, max: 6, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  - var: Q13D
+    task_num: 23
+    question: |-
+      How much do YOU agree with the following statements?
+      The malzene regulation should be stronger
+      Report only your answer for this statement.
+    scale: {min: 1, max: 6, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  - var: Q14A
+    task_num: 24
+    question: |-
+      How much do YOU agree with the following statements?
+      It will be hard for companies to comply with this regulation
+      Report only your answer for this statement.
+    scale: {min: 1, max: 6, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  - var: Q14B
+    task_num: 25
+    question: |-
+      How much do YOU agree with the following statements?
+      This regulation will hurt the economy
+      Report only your answer for this statement.
+    scale: {min: 1, max: 6, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  - var: Q14C
+    task_num: 26
+    question: |-
+      How much do YOU agree with the following statements?
+      This regulation teaches a lesson: Pollution is bad
+      Report only your answer for this statement.
+    scale: {min: 1, max: 6, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  - var: Q15A
+    task_num: 27
+    question: |-
+      How much do YOU agree with the following statements?
+      I trust the government to appropriately regulate pollution
+      Report only your answer for this statement.
+    scale: {min: 1, max: 6, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  - var: Q15B
+    task_num: 28
+    question: |-
+      How much do YOU agree with the following statements?
+      I believe the government is competent at its job
+      Report only your answer for this statement.
+    scale: {min: 1, max: 6, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  - var: Q15C
+    task_num: 29
+    question: |-
+      How much do YOU agree with the following statements?
+      I feel that the government has the best interests of its constituents at heart
+      Report only your answer for this statement.
+    scale: {min: 1, max: 6, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  - var: Q16A
+    task_num: 30
+    question: |-
+      How much do YOU agree with the following statements?
+      This regulation is the right type of tool to regulate malzene pollution
+      Report only your answer for this statement.
+    scale: {min: 1, max: 6, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  - var: Q16B
+    task_num: 31
+    question: |-
+      How much do YOU agree with the following statements?
+      I like this regulation
+      Report only your answer for this statement.
+    scale: {min: 1, max: 6, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  - var: Q17
+    task_num: 32
+    question: |-
+      In YOUR view, what would be the best way to regulate malzene pollution?
+      (1) No regulation
+      (2) A law requiring manufacturers to reduce their malzene pollution below a set limit
+      (3) A malzene tax that manufacturers must pay for every ton of malzene emitted
+      (4) A malzene cap-and-trade market under which manufacturers must buy (and can trade) permits to emit malzene
+      (5) Other (please explain)
+      Answer with the number of the option.
+    scale: {min: 1, max: 5, nominal: true}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q18A
+    task_num: 33
+    # Fallback only: every arm that was asked this item overrides it in its own items.
+    question: |-
+      Imagine that Alpha Corp. is a manufacturing company that emits 10 tons of malzene pollution.
+      Alpha Corp. is polluting malzene IN COMPLIANCE with the new [INSERT BY P_KIM].
+      That means that Alpha Corp. is [INSERT BY P_KIM].
+      To what extent do you agree or disagree that...
+      Alpha Corp. is morally bad
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Strongly disagree", mid_label: "Neither agree nor disagree", max_label: "Strongly agree"}
+  - var: Q18B
+    task_num: 34
+    # Fallback only: every arm that was asked this item overrides it in its own items.
+    question: |-
+      Imagine that Alpha Corp. is a manufacturing company that emits 10 tons of malzene pollution.
+      Alpha Corp. is polluting malzene IN COMPLIANCE with the new [INSERT BY P_KIM].
+      That means that Alpha Corp. is [INSERT BY P_KIM].
+      To what extent do you agree or disagree that...
+      Alpha Corp. is shameful
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Strongly disagree", mid_label: "Neither agree nor disagree", max_label: "Strongly agree"}
+  - var: Q18C
+    task_num: 35
+    # Fallback only: every arm that was asked this item overrides it in its own items.
+    question: |-
+      Imagine that Alpha Corp. is a manufacturing company that emits 10 tons of malzene pollution.
+      Alpha Corp. is polluting malzene IN COMPLIANCE with the new [INSERT BY P_KIM].
+      That means that Alpha Corp. is [INSERT BY P_KIM].
+      To what extent do you agree or disagree that...
+      Alpha Corp. is a bad actor
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Strongly disagree", mid_label: "Neither agree nor disagree", max_label: "Strongly agree"}
+  - var: Q19A
+    task_num: 36
+    # Fallback only: every arm that was asked this item overrides it in its own items.
+    question: |-
+      Imagine that Beta Corp. is another manufacturing company.
+      Beta Corp. emits 13 tons of malzene pollution.
+      Beta Corp.'s pollution VIOLATES the law. Beta Corp. is polluting 3 tons MORE than [INSERT BY P_KIM].
+      To what extent do you agree or disagree that...
+      Beta Corp. is morally bad
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Strongly disagree", mid_label: "Neither agree nor disagree", max_label: "Strongly agree"}
+  - var: Q19B
+    task_num: 37
+    # Fallback only: every arm that was asked this item overrides it in its own items.
+    question: |-
+      Imagine that Beta Corp. is another manufacturing company.
+      Beta Corp. emits 13 tons of malzene pollution.
+      Beta Corp.'s pollution VIOLATES the law. Beta Corp. is polluting 3 tons MORE than [INSERT BY P_KIM].
+      To what extent do you agree or disagree that...
+      Beta Corp. is shameful
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Strongly disagree", mid_label: "Neither agree nor disagree", max_label: "Strongly agree"}
+  - var: Q19C
+    task_num: 38
+    # Fallback only: every arm that was asked this item overrides it in its own items.
+    question: |-
+      Imagine that Beta Corp. is another manufacturing company.
+      Beta Corp. emits 13 tons of malzene pollution.
+      Beta Corp.'s pollution VIOLATES the law. Beta Corp. is polluting 3 tons MORE than [INSERT BY P_KIM].
+      To what extent do you agree or disagree that...
+      Beta Corp. is a bad actor
+      Report only your answer for this statement.
+    scale: {min: 0, max: 100, min_label: "Strongly disagree", mid_label: "Neither agree nor disagree", max_label: "Strongly agree"}
+  - var: Q20A
+    task_num: 39
+    question: |-
+      How much do you agree with the following statements?
+      It is wrong to have a market in pollution.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 6, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  - var: Q20B
+    task_num: 40
+    question: |-
+      How much do you agree with the following statements?
+      The government should not sell the right to pollute.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 6, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  - var: Q20C
+    task_num: 41
+    question: |-
+      How much do you agree with the following statements?
+      Companies should not be able to pay to pollute.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 6, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+
+# The sliders (0-100) use this identity map; 77/98/99 are REAL slider values there.
+# Every categorical item declares its own recode, which leaves out 77/98/99.
+missing_codes: [777, 998, 999]
+response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+
+persona_label_rewrite:
+  # The .dta severs code 1's label; restored word-for-word from this deposit's
+  # RELIG question (Q 1085).
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+  # HHSIZE's labels are words ("Two persons"), which the integer field cannot
+  # hold (ledger 160). Each label is its own number written as a digit. Code 6
+  # "Six or more persons" is NOT rewritten: "6" would claim exactly six, so
+  # those respondents carry no household size.
+  HHSIZE:
+    1: "1"
+    2: "2"
+    3: "3"
+    4: "4"
+    5: "5"
+
+persona_missing:
+  PartyID7: [-1]
+  IDEO: [-1]
+  RELIG: [98]
+  ATTEND: [98]
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PartyID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND

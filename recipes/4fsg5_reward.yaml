@@ -1,0 +1,225 @@
+study_id: 4fsg5
+source: tess
+title: "Accounting for the Correlation between Perceived Risks and Rewards to Crime (Bucci, TESS 103): reward vignettes"
+data_file: "TESS103 Bucci_FinalData_5Apr22.sav"
+experiment: reward
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). Sibling of 4fsg5_risk.yaml, which holds the shared
+# design notes. The crosscheck FAILS on scope only; see ANSWER KEY. Build
+# without --crosscheck.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 103 (Rebecca Bucci; NORC AmeriSpeak, US adults 18-64, web only,
+  23 Feb - 16 Mar 2022). Deposit, files, questionnaire (Q, the same .txt and
+  line numbering), the reasons for two recipes, the order variable RND_01, the
+  left-out PREAMBLE and the persona are all as 4fsg5_risk.yaml; this file
+  builds the REWARD half.
+
+
+  DESIGN
+
+  P_VERSION codes the reward vignette alongside the risk one (Q 224-284, the
+  .sav's value labels): C fight, codes 1,2,5,6,9,10,13,14; D tax fraud, the
+  other eight. The data agree with the routing: QC1-QC5 are non-blank for
+  exactly the C codes and QD1-QD5 for exactly the D codes.
+    4 C, high reward (1,5,9,13)  friends would be impressed      1,070
+    5 C, low reward  (2,6,10,14) friends would be upset          1,113
+    6 D, high reward (3,7,11,15) "save you about $1250"          1,083
+    7 D, low reward  (4,8,12,16) "save you about $250"           1,082
+  Q's C fill misspells its condition ("IF P_VERISON=2,6,10,14"); the codes
+  and the .sav's labels settle it. condition_num follows SocSci210's
+  numbering (4-7; matched by cell counts, since their C stimuli are
+  identical, see ANSWER KEY). Factors: scenario (fight | tax_fraud), reward
+  (high | low).
+
+
+  CONDITION TEXT
+
+  The arm's DISPLAY screen word-for-word with its fill resolved: C = Q 613,
+  D = Q 700. Mid-paragraph fills, so no shared_context. C's fill closes with
+  the period after the bracket; D's fill is "$1250" / "$250" as printed (no
+  comma). Typography as printed.
+
+
+  OUTCOMES (each on its own screen after the vignette)
+
+  task 0  QC1 / QD1  percent chance of being caught "by the police" (C, Q 619)
+          or "by the IRS" (D, Q 706), 0-100; 998 skipped dropped, 98/99 kept.
+  task 1  QC2 / QD2  how rewarding, 0-100 (Q 627 / 714).
+  task 2  QC3 / QD3  lose respect from family and friends (Q 635 / 722), five
+          points with mid_label.
+  task 4  QC4 / QD4  thrill or rush, 0-10 (Q 648 / 735).
+  task 5  QC5 / QD5  how likely to fight / lie (Q 680 / 766), five points.
+  No task 3: that number is the B vignette's money question in the sibling,
+  kept so task numbers mean the same item in both files and in SocSci210.
+  C wording is the default; D arms override variable and question per item.
+
+  Rows (from the build): 21,596 from 4,341 participants; by task 4,308 /
+  4,292 / 4,335 / 4,331 / 4,330; by condition 5,321 / 5,530 / 5,375 / 5,370.
+  The only drops are 998 / 98 skips.
+
+
+  PERSONA
+
+  As 4fsg5_risk.yaml (AmeriSpeak preloads; nothing declared missing).
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a SocSci210 Base-set study. US throughout
+  (the IRS, taxes due in April, dollars).
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): see
+  4fsg5_risk.yaml; same check, both files.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): one study, 8 conditions x 6 tasks,
+  43,105 rows; their conditions 4-7 are this file's arms. FAILS on scope only.
+  Every one of this file's 20 (condition, task) cells is IDENTICAL to theirs
+  (condition 4: 1,063 / 1,060 / 1,068 / 1,064 / 1,066, and so on), and the
+  two siblings together reproduce theirs exactly: 43,105 rows, 4,348
+  participants, the whole response distribution equal code for code.
+  Built without --crosscheck.
+  What SocSci210 got wrong, in its TEXT: their conditions 4 and 5 carry ONE
+  stimulus string ("Suppose that you and some friends ... if you were to fight
+  this guy."), so the reward manipulation (friends impressed vs friends upset)
+  is absent from every fight row; their excerpts elide every vignette's body;
+  task 1 reads "if you {action_map[letter]}?", an unfilled placeholder.
+condition:
+  source_var: P_VERSION
+  factors: [scenario, reward]
+  considered_and_rejected:
+    RND_01: >-
+      Whether the risk section (A/B) or the reward section (C/D) came first
+      (Q 424-426). A row cannot say where it sat, and the other section is a
+      separate scenario built by 4fsg5_risk.yaml.
+  arms:
+    # Q 613, P_VERSION 1,5,9,13
+    - raws: [1, 5, 9, 13]
+      condition_num: 4
+      factors: {scenario: fight, reward: high}
+      text: >-
+        Suppose that you and some friends are at a party at the home of two of
+        your closest friends. The evening is going great and everyone seems to
+        be having a good time. All of a sudden, someone you have never met
+        before gets in your face and starts yelling and shoving you. You have no
+        idea what he is upset about, but he is not letting up and seems to be
+        getting more upset by the minute. You look over at your friends and they
+        are all staring and watching to see what you will do. You know that your
+        friends would be impressed and think it was really cool if you were to
+        fight this guy.
+    # Q 613, P_VERSION 2,6,10,14
+    - raws: [2, 6, 10, 14]
+      condition_num: 5
+      factors: {scenario: fight, reward: low}
+      text: >-
+        Suppose that you and some friends are at a party at the home of two of
+        your closest friends. The evening is going great and everyone seems to
+        be having a good time. All of a sudden, someone you have never met
+        before gets in your face and starts yelling and shoving you. You have no
+        idea what he is upset about, but he is not letting up and seems to be
+        getting more upset by the minute. You look over at your friends and they
+        are all staring and watching to see what you will do. You know that your
+        friends, including those who threw the party, would be extremely upset
+        and angry at you if you were to fight this guy.
+    # Q 700, P_VERSION 3,7,11,15
+    - raws: [3, 7, 11, 15]
+      condition_num: 6
+      factors: {scenario: tax_fraud, reward: high}
+      text: >-
+        It is almost April and it is time to complete your income taxes. You
+        have a close friend who has been a tax accountant for 20 years. They
+        mention that they can help you with your taxes and manipulate some
+        numbers to help save you money. After they go over your taxes, they tell
+        you that they can save you about $1250, but you will have to lie on your
+        tax forms. This is illegal and referred to as tax fraud.
+      items: &d_items
+        0:
+          outcome_var: QD1
+          outcome_question: "What is the percent chance (or chances out of 100) that you would get caught by the IRS if you lied on your taxes? Please provide a percentage from 0-100."
+        1:
+          outcome_var: QD2
+          outcome_question: "How rewarding on a scale of 0-100, with 100 being the most rewarding, would it be if you lied on your taxes?"
+        2:
+          outcome_var: QD3
+          outcome_question: "How likely is it that you would lose respect from your family and friends if they found out that you lied on your taxes?"
+        4:
+          outcome_var: QD4
+          outcome_question: "How much thrill or rush would it be if you lied on your taxes?"
+        5:
+          outcome_var: QD5
+          outcome_question: "How likely is it that you would lie on your taxes in this scenario?"
+    # Q 700, P_VERSION 4,8,12,16
+    - raws: [4, 8, 12, 16]
+      condition_num: 7
+      factors: {scenario: tax_fraud, reward: low}
+      text: >-
+        It is almost April and it is time to complete your income taxes. You
+        have a close friend who has been a tax accountant for 20 years. They
+        mention that they can help you with your taxes and manipulate some
+        numbers to help save you money. After they go over your taxes, they tell
+        you that they can save you about $250, but you will have to lie on your
+        tax forms. This is illegal and referred to as tax fraud.
+      items: *d_items
+
+outcomes:
+  # Q 619 (C); D overrides with Q 706
+  - var: QC1
+    task_num: 0
+    question: "What is the percent chance (or chances out of 100) that you would get caught by the police if you fought the guy? Please provide a percentage from 0-100."
+    scale: {min: 0, max: 100}
+    response_recode: &pct {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  # Q 627 (C); D overrides with Q 714
+  - var: QC2
+    task_num: 1
+    question: "How rewarding on a scale of 0-100, with 100 being the most rewarding, would it be if you fought the guy?"
+    scale: {min: 0, max: 100}
+    response_recode: *pct
+  # Q 635 (C); D overrides with Q 722
+  - var: QC3
+    task_num: 2
+    question: "How likely is it that you would lose respect from your family and friends if they found out that you fought the guy?"
+    scale: &likely {min: 1, max: 5, min_label: "Extremely Unlikely", mid_label: "Equally Likely and Unlikely", max_label: "Extremely Likely"}
+    response_recode: &five {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  # Q 648 (C); D overrides with Q 735
+  - var: QC4
+    task_num: 4
+    question: "How much thrill or rush would it be if you fought the guy?"
+    scale: {min: 0, max: 10, min_label: "No thrill or rush at all", max_label: "A lot of thrill or rush"}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10}
+  # Q 680 (C); D overrides with Q 766
+  - var: QC5
+    task_num: 5
+    question: "How likely is it that you would fight the guy in this scenario?"
+    scale: *likely
+    response_recode: *five
+
+# Required at study level; every outcome above declares its own, which wins.
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+missing_codes: [777, 998, 999]
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE

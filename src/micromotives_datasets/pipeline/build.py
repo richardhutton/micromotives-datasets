@@ -371,7 +371,7 @@ def _melt(ds: Dataset, recipe: Recipe) -> Iterator[Row]:
                     if (
                         answer is not None
                         and not _is_blank(answer)
-                        and (int(float(answer)) not in missing)
+                        and (_as_code(answer) not in missing)
                     ):
                         raise ValueError(
                             f"{recipe.study_id}: row {idx} answered task {outcome.task_num} "
@@ -393,7 +393,12 @@ def _melt(ds: Dataset, recipe: Recipe) -> Iterator[Row]:
             raw = row[var]
             if _is_blank(raw):
                 continue
-            ivalue = int(float(raw))
+            # A fractional answer (10.5 hours) is not a code: int() would turn it into
+            # 10, a real code nobody gave, and keep the row. Drop it instead (3ydty Q11B,
+            # 26 Nov 2026; a corpus scan found no built row affected yet).
+            ivalue = _as_code(raw)
+            if ivalue is None:
+                continue
             if ivalue in missing:
                 continue
             if ivalue not in recode:
