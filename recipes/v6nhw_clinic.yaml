@@ -1,0 +1,177 @@
+study_id: v6nhw
+experiment: clinic
+source: tess
+title: "Burden sharing and opioid treatment funding, experiment 2: a clinic near or far (Hankinson and de Benedictis-Kessner, TESS 024)"
+data_file: "Data and Materials/unz/HankinsonS22/TESS 024 Hankinson_NW.dta"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 024 (Michael Hankinson, Justin de Benedictis-Kessner; NORC AmeriSpeak
+  project 8041.024), August 2018. Deposit, files, Q (the fielded .docx, via
+  textutil) and P (the project description) exactly as v6nhw_cost. Q's only
+  pictures are the NORC and AmeriSpeak title-page logos: every stimulus is
+  text.
+
+  ONE OF TWO. Every respondent took two independent experiments, Q1 (who pays
+  for treatment, P_BASED, v6nhw_cost) and Q2 (this recipe), in an order RND_01
+  recorded. P calls the order counterbalancing, not a treatment ("The
+  randomization will be completely separate from that of the first
+  experiment"; "The order of the first and second experiment will be evenly
+  randomized"), and the screens ask different questions, so by ruling (26 Nov
+  2026) neither is narrated in the other's rows.
+
+
+  DESIGN
+
+  P_DISTANCE: 1 near, a ¼ mile (5 minute walk) from your home (984); 2 far, 2
+  miles (40 minute walk) (1,024). condition_num = raw - 1, near first as Q
+  prints them. Factor: distance (near | far). P: "The
+  treatments will not contain any respondent-specific text."
+
+
+  CONDITION TEXT
+
+  Q2's screen, word-for-word: the paragraph on medication-assisted treatment
+  clinics (identical in both arms, written out in each so that the paragraph
+  break before the question survives), then the arm's question, which is
+  where the manipulation sits. "¼" kept as Q prints it. Nothing added.
+
+  The outcome is that same question, per arm (`items[0].outcome_question`),
+  because the distance is in its wording: the condition carries it so that the
+  factor expresses in the condition (QC rule 5), and the outcome carries it
+  because it is what was asked, as jmtyn does with its choice question.
+
+
+  OUTCOMES (1 task)
+
+  0  Q2 support for opening the clinic at the arm's distance, 1 Strongly
+     support .. 3 Neither support nor oppose .. 5 Strongly oppose, as coded.
+  Missing: 98 SKIPPED ON WEB (6); 77 and 99 declared (none occur); 2 blank.
+  NOT BUILT: Q3 (personal exposure to opioid addiction), as v6nhw_cost.
+
+
+  PERSONA
+
+  As v6nhw_cost (NORC AmeriSpeak standard set, panel party and ideology,
+  merged religion and attendance; HHSIZE 6 top code left empty; P_IDEO 8
+  kept; DOV_RELIG 1 restored and 14 rewritten "Other").
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  One run for the deposit; see v6nhw_cost for the full account. Assignment:
+  P_BASED (0.97) with P_DISTANCE the runner-up (0.02). The deposit holds two
+  experiments; P_DISTANCE is this one's, read from Q ("[IF P_DISTANCE=1
+  INSERT]") and the .dta's own label ("Controls experimental assignment for
+  Q2"). Persona and labels as v6nhw_cost (region REGION9 overruled for
+  REGION4; P_IDEO 8 non-answer overruled, kept).
+
+
+  UK CHECK
+
+  A US treatment clinic, distances in miles. A Base-set (stage 1) study: UK
+  fit is not a condition of building it.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): arms word-for-word; the
+  above/below sentence was on screen, filled per person (it is the treatment);
+  response distributions equal the raw data in every arm. Open: the state name was
+  on screen and the deposit holds it as a two-letter string, which fills cannot
+  read yet, so rows carry a placeholder; it waits on the per-person value fill
+  pipeline change (w7mnc, m7vhz).
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 26 Nov 2026): 4 conditions crossing P_BASED with
+  P_DISTANCE, 2 tasks. For Q2 their stimulus is the question alone, "a quarter
+  mile" for Q's "a ¼ mile", without the paragraph on what the clinics do that
+  Q puts above it. Their Q2 response counts equal ours (381 / 533 / 431 / 285
+  / 370). They cross the two experiments into one condition, so the
+  crosscheck FAILS on structure; built without it.
+
+condition:
+  source_var: P_DISTANCE
+  factors: [distance]
+  considered_and_rejected:
+    P_BASED: "the other experiment of this deposit (Q1, who pays), its own recipe v6nhw_cost; a different question, not narrated"
+    P_ZIPREF: "fills Q1's text (v6nhw_cost) only; Q2 has no respondent-specific text"
+    P_INCREF: "fills Q1's text (v6nhw_cost) only; Q2 has no respondent-specific text"
+    RND_01: "recorded order of Q1 and Q2, counterbalancing per the project description; different questions, so neither is narrated in the other's rows"
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {distance: near}
+      text: |-
+        Medication-assisted treatment clinics provide help for people with substance abuse problems. They do this by providing needed medication (such as methadone) and follow-up that can keep them off dangerous opioids and prevent deadly overdoses.
+
+        Would you support the opening of a new medication-assisted treatment clinic for opioid addiction a ¼ mile (5 minute walk) from your home?
+      items:
+        0:
+          outcome_var: Q2
+          outcome_question: Would you support the opening of a new medication-assisted treatment clinic for opioid addiction a ¼ mile (5 minute walk) from your home?
+    - raw: 2
+      condition_num: 1
+      factors: {distance: far}
+      text: |-
+        Medication-assisted treatment clinics provide help for people with substance abuse problems. They do this by providing needed medication (such as methadone) and follow-up that can keep them off dangerous opioids and prevent deadly overdoses.
+
+        Would you support the opening of a new medication-assisted treatment clinic for opioid addiction 2 miles (40 minute walk) from your home?
+      items:
+        0:
+          outcome_var: Q2
+          outcome_question: Would you support the opening of a new medication-assisted treatment clinic for opioid addiction 2 miles (40 minute walk) from your home?
+
+outcomes:
+  - var: Q2
+    task_num: 0
+    # Q's near wording; each arm overrides it with its own (items[0].outcome_question).
+    question: Would you support the opening of a new medication-assisted treatment clinic for opioid addiction a ¼ mile (5 minute walk) from your home?
+    scale: {min: 1, max: 5, min_label: "Strongly support", mid_label: "Neither support nor oppose", max_label: "Strongly oppose"}
+
+missing_codes: [77, 98, 99]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+persona_missing:
+  GENDER: [0]
+  P_PARTYID7: [-1]
+  P_IDEO: [-1]
+  DOV_RELIG: [77, 98, 99]
+  DOV_ATTEND: [77, 98, 99]
+  # 6 is a top code (no value label; holds households of 6-11 by the HH member
+  # counts), so it is left empty rather than rendered as an exact size.
+  HHSIZE: [6]
+
+persona_label_rewrite:
+  # Stata severed this value label; restored word-for-word from Q's RELIG list.
+  DOV_RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+    14: "Other"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: P_PARTYID7
+  ideology: P_IDEO
+  religion: DOV_RELIG
+  religious_attendance: DOV_ATTEND

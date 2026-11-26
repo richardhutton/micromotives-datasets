@@ -1,0 +1,311 @@
+study_id: hz5rt
+source: tess
+title: "Partisan cues and information on Egypt and trade (Lauderdale, TESS2 076)"
+data_file: Data/unz/tess2_076_lauderdale_client.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+comparable_to_socsci210: true
+participant_id_var: CaseID
+
+notes: |-
+  TESS2 076 (Benjamin Lauderdale; Knowledge Networks KnowledgePanel), fielded
+  23 June to 7 July 2011 (response-rate report). The .sav has 3,600 rows,
+  CaseID unique. Deposit OSF hz5rt: Proposal/Lauderdale028.pdf (the proposal,
+  TESS-0028) and Data/Lauderdale028.zip, unpacked to Data/unz/ (the .sav, the
+  fielded questionnaire "TESS2 076 - Lauderdale_v1.rtf", the response-rate
+  report and the panel methodology). The questionnaire is an .rtf, not a
+  .docx, so there is no word/media/ to list; its \pict groups were read
+  instead. There is one: a 3-inch rectangle shape (shapeType 1) holding a
+  276-byte metafile with no drawing records, placed after Q2.3 and before the
+  public-affairs block, i.e. an empty box after the last question, seen by no
+  arm as content. Q's study details say "Multi-Media N". No picture or chart
+  carries any part of the manipulation.
+
+  Line citations are 1-based line numbers in
+    Q = Data/unz/Q.txt (textutil from the .rtf).
+
+  THE PROPOSAL IS NOT THE FIELDED STUDY. TESS-0028 proposes six 2009 House
+  bills (Lilly Ledbetter, SCHIP, ARRA, ACES, Stupak-Pitts, unemployment
+  extension), each with a description, arguments and a party vote split. The
+  fielded questionnaire (Q) asks about the Egyptian revolution and
+  international trade, with a substantive fact and a quotation from President
+  Obama as the two treatments. The .sav's items are Q's (Q1_1..Q2_3, labels
+  word-for-word Q's questions). Q is followed throughout; nothing from the
+  proposal's bills is used.
+
+
+  DESIGN
+
+  XTESS076 (Q 26, 138-145): 2x2, 1 No Treatment, 2 Treatment A, 3 Treatment
+  B, 4 Treatment A & Treatment B (889 / 905 / 911 / 895). Factors:
+    information (yes in 2 and 4): Treatment A, a fact (Mubarak a US ally whom
+      Egyptians disapproved of; manufacturing job losses 2000-2008);
+    obama_quote (yes in 3 and 4): Treatment B, a quotation from Obama.
+  Two question groups, Group 1 (Egypt, Q 180-212) and Group 2 (trade, Q
+  221-256), each an intro, then the arm's treatment paragraphs, then three
+  questions; intro and treatments "remain visible on the screen" while the
+  three are asked (Q 134, 155). Each arm received the same treatment type in
+  both groups. GROUP ORDER was randomised (Q 134, 153) and is NOT recorded:
+  no order variable in the .sav. The two groups ask different questions, so
+  per ruling (a) (incidental order of different questions) the order is not
+  narrated and each item's condition is its own group's screen only. The
+  proposal does not name group order as a treatment.
+
+
+  CONDITION TEXT
+
+  Each item's condition is its group's screen word-for-word: the intro, then
+  Treatment A and/or Treatment B in Q's order (A above B, Q 184-192 and
+  226-235). The arm's `text` is Group 1 (tasks 0-2); tasks 3-5 carry Group 2
+  as an item-level `condition_text`. The arm-1 condition is the intro alone
+  (that arm saw an intro, so it is not the no-stimulus sentinel). The labels
+  "(Group 1 Intro)", "(Treatment A)", "(Treatment B)" and the [Display]
+  directives are scripting, not screen text. The Obama quotation's "....",
+  inside the quotation marks, is Q's and is kept. No words of ours are added.
+
+
+  OUTCOMES (6 tasks)
+
+  0: Q1_1, new Egyptian government less favorable towards the US (1 Yes, 2 No).
+  1: Q1_2, did Obama support or oppose the revolution (1 Supported, 2 Opposed).
+     ARMS 1 AND 2 ONLY (see below).
+  2: Q1_3, did you support or oppose the revolution (1 Support, 2 Oppose).
+  3: Q2_1, does increasing trade lead to job losses in US manufacturing
+     (1 Yes, 2 No). Q's "2.1" numbering is layout, dropped.
+  4: Q2_2, does Obama support or oppose increasing trade (1 Supports,
+     2 Opposes). ARMS 1 AND 2 ONLY.
+  5: Q2_3, do you support or oppose increasing trade (1 Support, 2 Oppose).
+  Every item offered "Don't Know" (code 3) on screen; dropped as a non-answer
+  with -1 Refused (CLAUDE.md, "Drop missing/don't-know codes"). Binary items,
+  not declared nominal (two options have no order to lose).
+
+  TASK 4 IN ARMS 3 AND 4 IS NOT BUILT (recall check, CONVENTIONS "Attention
+  and recall checks are not outcomes"). In those arms the trade screen quotes
+  Obama: "I believe that expanding trade and breaking down barriers between
+  countries is good for our economy", which answers "did Obama support or
+  oppose" outright. Implemented as an empty item-level `response_recode` on
+  those two cells, which drops every answer there (guarded by a test in
+  tests/test_recipe.py).
+  TASK 1 IS BUILT IN ALL ARMS (ruled 26 Nov 2026 after the checker's flag). The
+  Egypt quotation ("responded to the Egyptian people's hunger for change") only
+  implies a position, and 33% of arm 3 still answered Don't Know, so the item
+  is a belief the quotation can move, not a check that it was read.
+
+
+  PERSONA
+
+  Knowledge Networks KnowledgePanel profile (PPAGE, PPGENDER, PPEDUCAT,
+  PPETHM, PPINCIMP, PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT,
+  PPMSACAT, PPNET) and the sample variables XPARTY7, XIDEO, XREL1, XREL2 (Q
+  27-30). The questionnaire's DOV_* merges (Q 299-445) are not in the .sav;
+  XPARTY7 code 9 "Missing" occurs and is declared missing. Code 8 "Dummy" and
+  XREL1 14 "Missing" do not occur. pppa0001/0006/0017 (right track, 2008 vote,
+  Obama approval) are profile items not mapped, as in the other TESS recipes.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Accepted: XTESS076 as the assignment (1.00); PPAGE, PPGENDER, PPINCIMP,
+  PPETHM, PPWORK, PPMARIT, XREL1, PPHHSIZE. Region PPREG4 was flagged REVIEW
+  (0.61 against ppreg9 0.38): kept PPREG4, the field every KnowledgePanel
+  recipe here maps. OVERRULED: education PPEDUC (0.98) in favour of PPEDUCAT,
+  the 4-category field the persona crosswalk and every other TESS recipe use.
+  Non-answers: every Refused / Missing / Not asked / Don't Know label accepted
+  (Don't Know is in missing_codes). "Dummy" on XPARTY7, XIDEO, XREL2 flagged
+  REVIEW (non-answer 0.46-0.62): no Dummy code occurs in the file, so none is
+  declared. PPSTATEN's "ID" (Idaho) flagged as a regex disagreement: PPSTATEN
+  is not mapped. quex found no directives (the .rtf writes "IF XTESS076 =2 OR
+  XTESS076 =4", read by hand above). Jev changed no decision.
+
+
+  UK CHECK
+
+  Base set (stage 1). US subject matter (Obama, US government, US
+  manufacturing); not a UK-fit candidate.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all arms and the trade screen
+  word-for-word; the empty item map drops exactly the task-4 cells in arms 3 and 4;
+  the Egypt item kept in every arm on the checker's flag (see above).
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 26 Nov 2026): 14,062 rows, 4 conditions, ONE task. The
+  counts per condition (3,309 / 3,455 / 3,622 / 3,676) and the response split
+  (10,334 code 1, 3,728 code 2) are EXACTLY all six of this .sav's items
+  pooled per arm after dropping Don't Know and Refused. But every one of those
+  rows carries the PROPOSAL's text, a 2009 House bill (Lilly Ledbetter,
+  Stupak-Pitts, ...) and "Would you have voted for or against this bill",
+  which no respondent ever saw: all 14,062 rows teach a question about
+  Congressional votes with answers given about Egypt and trade.
+  Ours (26 Nov 2026): 4 conditions, 6 tasks. The difference is exactly task 4
+  in arms 3 and 4 (the recall-check cells, not built: 1,427 rows); arms 1 and 2 equal theirs to the row (3,309, 3,455). The
+  crosscheck FAILS on n_rows, rows_per_condition and the response
+  distribution for that reason; the build was rerun without --crosscheck.
+  QC: PASS, no warnings.
+
+condition:
+  source_var: XTESS076
+  factors: [information, obama_quote]
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {information: "no", obama_quote: "no"}
+      text: |-
+        We have a few questions about your views on the recent revolution in Egypt. A few months ago, the President of Egypt, Hosni Mubarak, was removed from power after three decades of authoritarian rule by several weeks of mostly peaceful protests.
+      items:
+        3:
+          condition_text: |-
+            We have a few questions about your views on international trade and U.S. manufacturing. Trade of manufactured goods between the U.S. and other countries increased by more than 50% between 2000 and 2008.
+        4:
+          condition_text: |-
+            We have a few questions about your views on international trade and U.S. manufacturing. Trade of manufactured goods between the U.S. and other countries increased by more than 50% between 2000 and 2008.
+        5:
+          condition_text: |-
+            We have a few questions about your views on international trade and U.S. manufacturing. Trade of manufactured goods between the U.S. and other countries increased by more than 50% between 2000 and 2008.
+    - raw: 2
+      condition_num: 1
+      factors: {information: "yes", obama_quote: "no"}
+      text: |-
+        We have a few questions about your views on the recent revolution in Egypt. A few months ago, the President of Egypt, Hosni Mubarak, was removed from power after three decades of authoritarian rule by several weeks of mostly peaceful protests.
+
+        President Mubarak was a close ally of the U.S. government; however, Gallup polls of Egyptian citizens before the revolution indicated that over 70% disapproved of the U.S. government.
+      items:
+        3:
+          condition_text: |-
+            We have a few questions about your views on international trade and U.S. manufacturing. Trade of manufactured goods between the U.S. and other countries increased by more than 50% between 2000 and 2008.
+
+            From 2000 to 2008, the number of jobs in U.S. manufacturing declined by 3.8 million (22%).
+        4:
+          condition_text: |-
+            We have a few questions about your views on international trade and U.S. manufacturing. Trade of manufactured goods between the U.S. and other countries increased by more than 50% between 2000 and 2008.
+
+            From 2000 to 2008, the number of jobs in U.S. manufacturing declined by 3.8 million (22%).
+        5:
+          condition_text: |-
+            We have a few questions about your views on international trade and U.S. manufacturing. Trade of manufactured goods between the U.S. and other countries increased by more than 50% between 2000 and 2008.
+
+            From 2000 to 2008, the number of jobs in U.S. manufacturing declined by 3.8 million (22%).
+    - raw: 3
+      condition_num: 2
+      factors: {information: "no", obama_quote: "yes"}
+      text: |-
+        We have a few questions about your views on the recent revolution in Egypt. A few months ago, the President of Egypt, Hosni Mubarak, was removed from power after three decades of authoritarian rule by several weeks of mostly peaceful protests.
+
+        President Obama said “By stepping down, President Mubarak responded to the Egyptian people’s hunger for change.... I’m sure there will be difficult days ahead, and many questions remain unanswered. But I am confident that the people of Egypt can find the answers, and do so peacefully, constructively, and in the spirit of unity that has defined these last few weeks.”
+      items:
+        3:
+          condition_text: |-
+            We have a few questions about your views on international trade and U.S. manufacturing. Trade of manufactured goods between the U.S. and other countries increased by more than 50% between 2000 and 2008.
+
+            President Obama has said “I believe that expanding trade and breaking down barriers between countries is good for our economy and for our security.”
+        4:
+          condition_text: |-
+            We have a few questions about your views on international trade and U.S. manufacturing. Trade of manufactured goods between the U.S. and other countries increased by more than 50% between 2000 and 2008.
+
+            President Obama has said “I believe that expanding trade and breaking down barriers between countries is good for our economy and for our security.”
+          # recall check in this arm: the Obama quotation answers it (notes, OUTCOMES)
+          response_recode: {}
+        5:
+          condition_text: |-
+            We have a few questions about your views on international trade and U.S. manufacturing. Trade of manufactured goods between the U.S. and other countries increased by more than 50% between 2000 and 2008.
+
+            President Obama has said “I believe that expanding trade and breaking down barriers between countries is good for our economy and for our security.”
+    - raw: 4
+      condition_num: 3
+      factors: {information: "yes", obama_quote: "yes"}
+      text: |-
+        We have a few questions about your views on the recent revolution in Egypt. A few months ago, the President of Egypt, Hosni Mubarak, was removed from power after three decades of authoritarian rule by several weeks of mostly peaceful protests.
+
+        President Mubarak was a close ally of the U.S. government; however, Gallup polls of Egyptian citizens before the revolution indicated that over 70% disapproved of the U.S. government.
+
+        President Obama said “By stepping down, President Mubarak responded to the Egyptian people’s hunger for change.... I’m sure there will be difficult days ahead, and many questions remain unanswered. But I am confident that the people of Egypt can find the answers, and do so peacefully, constructively, and in the spirit of unity that has defined these last few weeks.”
+      items:
+        3:
+          condition_text: |-
+            We have a few questions about your views on international trade and U.S. manufacturing. Trade of manufactured goods between the U.S. and other countries increased by more than 50% between 2000 and 2008.
+
+            From 2000 to 2008, the number of jobs in U.S. manufacturing declined by 3.8 million (22%).
+
+            President Obama has said “I believe that expanding trade and breaking down barriers between countries is good for our economy and for our security.”
+        4:
+          condition_text: |-
+            We have a few questions about your views on international trade and U.S. manufacturing. Trade of manufactured goods between the U.S. and other countries increased by more than 50% between 2000 and 2008.
+
+            From 2000 to 2008, the number of jobs in U.S. manufacturing declined by 3.8 million (22%).
+
+            President Obama has said “I believe that expanding trade and breaking down barriers between countries is good for our economy and for our security.”
+          # recall check in this arm: the Obama quotation answers it (notes, OUTCOMES)
+          response_recode: {}
+        5:
+          condition_text: |-
+            We have a few questions about your views on international trade and U.S. manufacturing. Trade of manufactured goods between the U.S. and other countries increased by more than 50% between 2000 and 2008.
+
+            From 2000 to 2008, the number of jobs in U.S. manufacturing declined by 3.8 million (22%).
+
+            President Obama has said “I believe that expanding trade and breaking down barriers between countries is good for our economy and for our security.”
+
+outcomes:
+  - var: Q1_1
+    task_num: 0
+    question: "Do you believe that the new government of Egypt is going to be less favorable towards the U.S. than the old government?"
+    scale: {min: 1, max: 2, min_label: "Yes", max_label: "No"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q1_2
+    task_num: 1
+    question: "Do you believe President Obama supported or opposed the revolution in Egypt?"
+    scale: {min: 1, max: 2, min_label: "Supported", max_label: "Opposed"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q1_3
+    task_num: 2
+    question: "In general, did you support or oppose the revolution in Egypt?"
+    scale: {min: 1, max: 2, min_label: "Support", max_label: "Oppose"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q2_1
+    task_num: 3
+    question: "Do you believe that increasing international trade leads to job losses in U.S. manufacturing?"
+    scale: {min: 1, max: 2, min_label: "Yes", max_label: "No"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q2_2
+    task_num: 4
+    question: "Do you believe President Obama supports or opposes increasing trade with other countries?"
+    scale: {min: 1, max: 2, min_label: "Supports", max_label: "Opposes"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q2_3
+    task_num: 5
+    question: "In general, do you support or oppose increasing trade with other countries?"
+    scale: {min: 1, max: 2, min_label: "Support", max_label: "Oppose"}
+    response_recode: {1: 1, 2: 2}
+
+# 3 Don't Know (offered on screen) and -1 Refused are non-answers.
+missing_codes: [-1, 3]
+# Every outcome declares its own recode; this default is never reached.
+response_recode: {1: 1, 2: 2}
+
+persona_missing:
+  XPARTY7: [9]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: XPARTY7
+  ideology: XIDEO
+  religion: XREL1
+  religious_attendance: XREL2

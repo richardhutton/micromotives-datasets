@@ -1,4 +1,4 @@
-"""Base-set generators (batches 6 and 7): each recipe must stay exactly what its generator writes.
+"""Base-set generators: each recipe must stay exactly what its generator writes.
 
 Runs each generator in check mode (it exits non-zero on any difference). Needs the
 gitignored deposits and skips without them.
@@ -20,6 +20,7 @@ GENERATORS = {
     "gen_prf7d": "prf7d",
     "gen_dehmv": "dehmv",
     "gen_hjn6m": "hjn6m",
+    "gen_4gczb": "4gczb",
 }
 
 

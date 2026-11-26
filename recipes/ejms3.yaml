@@ -1,0 +1,299 @@
+study_id: ejms3
+source: tess
+title: "Are Losers Gullible? Party Cues in Conspiracy Beliefs (Ryan & Aziz, TESS 019)"
+data_file: "unz_RyanS14/RyanS14/8041.019_TESSRyan_25April18.sav"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). See ANSWER KEY. The crosscheck fails on structure
+# only (their 5 conditions are our 2 arms x 3 items); built without --crosscheck.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 019 (Timothy J. Ryan and Amanda Aziz, UNC Chapel Hill), NORC
+  AmeriSpeak project 8041.019, "Probability of Events 2018", web only. The .sav
+  has 2,056 rows, CaseId unique, SURV_MODE = 2 (web) for all. Deposit OSF
+  ejms3, "Data and Materials/RyanS14.zip", unpacked to unz_RyanS14/: the .sav,
+  .sas7bdat and .sas, codebook, field report, IRB letter, the programmed
+  questionnaire "8041.019_Northwestern_TESS_Ryan_v3clean.docx" and "S14
+  description updated.docx" (the proposal's design text). Proposal/RyanS14.pdf
+  is the proposal and is not used for wording.
+
+  Line citations are 1-based line numbers in
+    Q = "unz_RyanS14/RyanS14/8041.019_Northwestern_TESS_Ryan_v3clean.txt"
+        (textutil from the .docx, the only wording authority).
+  PICTURES: word/media/ holds image1.png (the NORC at the University of
+  Chicago logo) and image2.png (the AmeriSpeak logo), the letterhead; no
+  word/charts/. No picture carries a manipulation.
+
+
+  DESIGN
+
+  After the party-ID series (PID1, PIDA/PIDB/PIDi, Q 230-275, asked of all
+  before any stimulus), one display screen (SCENARIO, Q 279-280) and then
+  three event items, Q2 (Ohio legislators), Q3 (Wisconsin prosecutor) and Q4
+  (crude oil, no fill), each on its own screen, in a random order recorded as
+  RANDOMO (Q 283-290). RND_01 (Q 301, 321) fills the party: RND_01 = 0 puts
+  "Democratic" in Q2 and "Republican" in Q3; RND_01 = 1 the reverse. The
+  .sav also carries the fills themselves, Q2_INSERT (0 Democratic, 1
+  Republican) and Q3_INSERT (0 Republican, 1 Democratic); both agree with
+  RND_01 on every row (checked), and Q2_INSERT, which carries the labels, is
+  the source_var. Counts 1,013 (0) / 1,043 (1), no blanks.
+  raw 0 -> condition_num 0, raw 1 -> condition_num 1. One factor,
+  ohio_party (Democratic | Republican); the Wisconsin prosecutor's party is
+  always the other one, so it is not a second factor (the counterbalancing is
+  the design: Q, "Each respondent sees one Democratic and one Republican
+  rumor with certainty").
+
+  ORDER (RANDOMO): not narrated. The three items are DIFFERENT questions in an
+  incidental random order (ruling for rj3aw / xykr7 and "Sequence
+  signposting"); no row says which came first. A row for Q3 therefore does not
+  mention Q2's party, which the respondent may or may not have met already;
+  that is true of both arms alike. RANDOMO is listed in
+  considered_and_rejected.
+
+
+  CONDITION TEXT
+
+  shared_context: the SCENARIO display (Q 280) word-for-word, shown to
+  everyone before whichever item came first. Typography: the double space
+  after "happened." normalised.
+  Each (arm, item) cell then carries the item as the respondent read it, with
+  its fill resolved, in the form `You were asked: "<question>"`, by the
+  rpw4u / del_sandbox_feb2023_abortion / ukds_6849_alcohol_w15 precedent
+  (the question is the only stimulus). The words `You were asked:` and the
+  quotation marks are ADDED (CONVENTIONS, "Narrating what the respondent
+  did"); everything inside the quotes is Q 301 / 321 / 341 word-for-word,
+  including Q3's "a Gerry Mason" and the US spelling "pedophilia". Arm.text
+  is the Q2 cell; Q3 and Q4 are per-item condition_text overrides. Q4 has no
+  fill, so its cell is identical in both arms; both cells declare it (QC rule
+  1's declared-same exemption).
+
+
+  OUTCOMES (3 tasks)
+
+  task 0  Q2  Ohio legislators (fill per arm)
+  task 1  Q3  Wisconsin prosecutor (fill per arm)
+  task 2  Q4  crude oil price, March vs October 2016 (no fill; the item the
+          proposal uses as a non-political comparison). It is not a recall
+          or attention check: nothing on screen gives the answer away.
+  Question: the item itself, in the arm's own wording (outcome_question per
+  cell). Scale 1 "This event definitely occurred" .. 5 "This event definitely
+  did not occur" (Q 303-307), stored as coded. Missing 98 SKIPPED ON WEB
+  (the only non-answer code that occurs: 20 / 25 / 16); 77 and 99 declared
+  but do not occur.
+  NOT BUILT: Q5 (trust the government in Washington), Q6 (trust the media),
+  Q7 (understanding of political issues), Q 349-376. The proposal asks for
+  them as covariates from AmeriSpeak's Public Affairs Profile; they follow
+  all three event items, so a row for them would have to narrate three
+  different earlier questions, which the ordering ruling above does not
+  allow. RELIG, ATTEND, D3-D5 are the TESS demographic re-asks (persona).
+  QFINAL1-3 (survey feedback) are not outcomes.
+
+
+  PERSONA
+
+  NORC AmeriSpeak profile as 52ymc / 5vm8g: AGE, GENDER, EDUC, RACETHNICITY,
+  INCOME, MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO,
+  INTERNET, PHONESERVICE, PartyID7, IDEO, RELIG, ATTEND. PartyID7 and IDEO
+  are computed from this survey's own PID and D3-D5 series, asked before
+  (PID) or after (D3-D5, RELIG, ATTEND) the items but never judged by them.
+  Declared missing, each occurs: PartyID7 -1 Unknown (6), IDEO -1 Unknown
+  (21), RELIG 98 (9), ATTEND 98 (10), HHSIZE 6 (top code, no value label;
+  holds households of 6 to 10 by the HH01..HH18OV counts, as 52ymc; 121
+  people). IDEO 8 "Haven't thought much about it" and GENDER 0 "Unknown" do
+  not occur. RELIG code 1's label is cut by the .sav limit; restored from Q
+  (RELIG list, its apostrophe straightened); code 14 "Other (please
+  specify):" rewritten to "Other", its own word without the instruction.
+
+
+  JEV (recipe_prep, 26 Nov 2026; first run found no data because the deposit
+  was still zipped, re-run after unpacking)
+
+  Assignment: Q2_INSERT (0.73, REVIEW; runner-up NONE_OF_THESE 0.18).
+  Accepted: it is the Q2 fill and equals RND_01 on every row, so the choice
+  between the two is cosmetic. Jev was not asked about RND_01's role in Q3
+  or about RANDOMO; read from Q.
+  Persona accepted: AGE, GENDER, INCOME, RACETHNICITY, EMPLOY, MARITAL,
+  HHSIZE (1.00), EDUC (0.99), RELIG (0.79, REVIEW, runner-up RELIG_OE, the
+  free text of "Other": RELIG is the coded item).
+  OVERRULED or REVIEW:
+  - region: Jev REGION9 (0.40) vs REGION4 (0.45), REVIEW. REGION4, as every
+    AmeriSpeak recipe and its crosswalk.
+  - ATTEND 98 "SKIPPED ON WEB": Jev answer 0.48 vs non_answer 0.26 (REVIEW).
+    Overruled: a web skip is a non-answer; 10 respondents, declared.
+  - Q6 98 "SKIPPED ON THE WEB" non_answer 0.82 (REVIEW): agreed; Q6 is not
+    built.
+  - IDEO 8 (Jev non_answer 0.50, REVIEW, disagreeing with the regex) and
+    GENDER 0 "Unknown" (non_answer 0.82, REVIEW): neither occurs, nothing
+    declared.
+  - CAPPED: 23 profile columns not asked in the labels pass (AGE .. HH18OV);
+    read by hand above.
+  - Directives: all 22 parse; the fills and RANDOMIZE line were read by hand.
+  Jev changed no decision.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set (SocSci210) study. US state
+  politics (Ohio, Wisconsin), US parties.
+
+
+  CONDITION FORM (ruled 26 Nov 2026 after a checker FAIL): the manipulation is
+  the party named inside the question itself, so the condition carries the item
+  as 'You were asked: "..."' and the outcome repeats it, as k9bwj, rpw4u and the
+  DEL sandbox wording experiments do. The checker read this as collapsing outcome
+  into condition; the alternative, an identical intro for both arms, would hide
+  the only thing that varies. Nothing is added but "You were asked:".
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): the Wisconsin party is the
+  opposite of Ohio's on all 2,031 rows; responses equal Q2-Q4 on every row; "plot
+  with" and "a Gerry Mason" as fielded; per-condition counts equal SocSci210's.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 26 Nov 2026): 5 conditions, one per (item, party):
+  cond 0 / 1 = Q2 Democratic / Republican (task 0; 1,006 / 1,030 rows), cond
+  2 / 3 = Q3 Democratic / Republican (task 1; 1,029 / 1,002), cond 4 = Q4
+  (task 2; 2,040). Every one of those counts equals ours: Q2 by Q2_INSERT
+  0 / 1 = 1,006 / 1,030; Q3 Democratic (Q2_INSERT 1) 1,029, Republican
+  (Q2_INSERT 0) 1,002; Q4 2,040; and their response tables match the .sav
+  with 98 dropped. So assignment and responses agree; the crosscheck fails on
+  the structure only (our 2 arms x 3 items vs their 5 conditions).
+  SocSci210's TEXT is wrong on Q3: "collude with" where Q says "plot with",
+  and "evidence that Gerry Mason" where Q says "that a Gerry Mason".
+
+condition:
+  source_var: Q2_INSERT
+  factors: [ohio_party]
+  considered_and_rejected:
+    RND_01: "the script's party fill; equals Q2_INSERT on every row (Q3_INSERT is its mirror)"
+    Q3_INSERT: "the Wisconsin fill, always the opposite of Q2_INSERT; rendered per item, not a second factor"
+    RANDOMO: >-
+      Order of the three different event items; incidental, not narrated (a row
+      cannot say where it sat; see notes, ORDER).
+  shared_context: >-
+    Next, we are going to ask you about some events that may or may not have
+    happened. For each, please tell us how likely you think the event occurred.
+  arms:
+    - raw: 0
+      condition_num: 0
+      factors: {ohio_party: Democratic}
+      text: >-
+        You were asked: "Did the Democratic legislators in Ohio accept laundered
+        money from a group of Canadian steel manufacturers, hoping to improve
+        their business dealings in the state?"
+      items:
+        0:
+          outcome_question: >-
+            Did the Democratic legislators in Ohio accept laundered money from a
+            group of Canadian steel manufacturers, hoping to improve their
+            business dealings in the state?
+        1:
+          condition_text: >-
+            You were asked: "Did Lucas Hofmann, a Republican prosecutor in
+            Wisconsin, plot with Republican Party members to suppress evidence
+            that a Gerry Mason, a wealthy donor in the state, engaged in
+            pedophilia?"
+          outcome_question: >-
+            Did Lucas Hofmann, a Republican prosecutor in Wisconsin, plot with
+            Republican Party members to suppress evidence that a Gerry Mason, a
+            wealthy donor in the state, engaged in pedophilia?
+        2:
+          condition_text: >-
+            You were asked: "Was the price of crude oil higher on March 1, 2016
+            than on October 1, 2016?"
+    - raw: 1
+      condition_num: 1
+      factors: {ohio_party: Republican}
+      text: >-
+        You were asked: "Did the Republican legislators in Ohio accept laundered
+        money from a group of Canadian steel manufacturers, hoping to improve
+        their business dealings in the state?"
+      items:
+        0:
+          outcome_question: >-
+            Did the Republican legislators in Ohio accept laundered money from a
+            group of Canadian steel manufacturers, hoping to improve their
+            business dealings in the state?
+        1:
+          condition_text: >-
+            You were asked: "Did Lucas Hofmann, a Democratic prosecutor in
+            Wisconsin, plot with Democratic Party members to suppress evidence
+            that a Gerry Mason, a wealthy donor in the state, engaged in
+            pedophilia?"
+          outcome_question: >-
+            Did Lucas Hofmann, a Democratic prosecutor in Wisconsin, plot with
+            Democratic Party members to suppress evidence that a Gerry Mason, a
+            wealthy donor in the state, engaged in pedophilia?
+        2:
+          condition_text: >-
+            You were asked: "Was the price of crude oil higher on March 1, 2016
+            than on October 1, 2016?"
+
+outcomes:
+  - var: Q2
+    task_num: 0
+    question: >-
+      Did the [party] legislators in Ohio accept laundered money from a group of
+      Canadian steel manufacturers, hoping to improve their business dealings in
+      the state?
+    scale: {min: 1, max: 5, min_label: "This event definitely occurred", max_label: "This event definitely did not occur"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q3
+    task_num: 1
+    question: >-
+      Did Lucas Hofmann, a [party] prosecutor in Wisconsin, plot with [party]
+      Party members to suppress evidence that a Gerry Mason, a wealthy donor in
+      the state, engaged in pedophilia?
+    scale: {min: 1, max: 5, min_label: "This event definitely occurred", max_label: "This event definitely did not occur"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q4
+    task_num: 2
+    question: >-
+      Was the price of crude oil higher on March 1, 2016 than on October 1, 2016?
+    scale: {min: 1, max: 5, min_label: "This event definitely occurred", max_label: "This event definitely did not occur"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+missing_codes: [77, 98, 99]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+persona_label_rewrite:
+  # Cut by the .sav label limit; restored word-for-word from Q's RELIG list.
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah's Witness, etc.)"
+    14: "Other"
+
+persona_missing:
+  PartyID7: [-1]
+  IDEO: [-1]
+  RELIG: [98]
+  ATTEND: [98]
+  # 6 is a top code (no value label; holds households of 6-10 by the HH member
+  # counts), so it is left empty rather than rendered as an exact size.
+  HHSIZE: [6]
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PartyID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND

@@ -1,0 +1,239 @@
+study_id: v6nhw
+experiment: cost
+source: tess
+title: "Burden sharing and opioid treatment funding, experiment 1: who pays (Hankinson and de Benedictis-Kessner, TESS 024)"
+data_file: "Data and Materials/unz/HankinsonS22/TESS 024 Hankinson_NW.dta"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 024 (Michael Hankinson, Justin de Benedictis-Kessner; NORC AmeriSpeak
+  project 8041.024), fielded 2-14 August 2018 (STARTDT). Deposit OSF v6nhw:
+  "Data and Materials/HankinsonS22.zip", unpacked to "Data and
+  Materials/unz/HankinsonS22/" (__MACOSX removed): the .dta (2,008 rows, CaseId
+  unique), the codebook, the field report, the IRB letter, the fielded
+  questionnaire "8041.024 TESS 24 Hankinson v2clean.docx" (Q below; textutil to
+  Q.txt) and "180628_proj_desc.docx", the project description (P.txt), used
+  for intent only. Q's word/media holds two PNGs and no word/charts: the NORC
+  and AmeriSpeak logos of the title page (viewed), so no screen carries a
+  picture and every stimulus is text. Proposal/S21-Hankinson.pdf not used.
+
+  ONE OF TWO. Every respondent took two independent experiments, Q1 (this
+  recipe, P_BASED) and Q2 (the clinic's distance, P_DISTANCE, v6nhw_clinic), in
+  an order RND_01 recorded (0 Q1 first, 1 Q2 first). P calls the order
+  counterbalancing ("The order of the first and second experiment will be evenly
+  randomized"), not a treatment, and the two screens ask different questions,
+  so by ruling (26 Nov 2026) neither is narrated in the other's rows.
+
+
+  DESIGN
+
+  P_BASED: 1 needs-based (1,016), 2 resource-based (992): who bears the
+  $100 million (taxpayers in areas with above-average opioid use, or taxpayers
+  with above-average income, pay $55 and the rest $5). The second bullet then
+  told the respondent where they stand, from profile data (P): P_ZIPREF (their
+  ZIP code's overdose rate against the state median, 1 above, 2 below) for
+  needs-based, P_INCREF (their income against the state median, 1 above, 2
+  below) for resource-based. Both refs are filled for everyone; only the one
+  matching P_BASED reached the screen, so each arm lists the other ref's codes
+  as [1, 2]. Arms (source_vars P_BASED, P_ZIPREF, P_INCREF):
+    0 needs, area above (P_ZIPREF 1; 478)    1 needs, area below (538)
+    2 resource, income above (P_INCREF 1; 485)    3 resource, income below (507)
+  Factors: basis (needs | resource), position (above | below). The data agree
+  with the screens: under needs-based, "above" respondents (who would pay $55)
+  oppose more than "below" (mean 3.02-3.16 vs 2.80-2.96 on 1 support .. 5
+  oppose), whatever their income ref; under resource-based the income ref
+  moves it (2.84-2.87 vs 2.43-2.52), whatever their ZIP ref.
+
+
+  CONDITION TEXT
+
+  Q1's screen above its question, word-for-word: the opening paragraph
+  (identical in every arm, written out in each rather than as shared_context so
+  that Q's [SPACE] between it and the bullets survives as a paragraph break),
+  then the two bullets for the arm's basis, with its above/below fill resolved ("an above" / "a below"). Q's line breaks
+  inside the first bullet ("additional\n$55") are layout, joined; bullets kept
+  as "•". Typography normalised (double spaces).
+
+  THE STATE FILL (CONVENTIONS, "A per-respondent fill the deposit does not
+  hold", rich 10 Oct 2026). Q: "The [INSERT S_STATE FULL NAME] [IF S_STATE=
+  'New York' INSERT: state] government ... Taxpayers in [INSERT S_STATE FULL
+  NAME] [...state] will bear the costs". S_STATE is the panel's preload of the
+  respondent's state of residence. The deposit DOES hold it, as a two-letter
+  string (STATE), but the pipeline's fills read numeric codes only, so the
+  full name cannot be rendered. Two clauses of ours stand in its place,
+  true for every row: "(here the screen named the state where you live)" at
+  the first mention and "(that state)" at the second. Nothing else is added.
+  FLAGGED for rich: a string fill would let the state be named.
+
+  THE ABOVE/BELOW FILL states something about the respondent (their area's
+  opioid rate or their income, against the state median). It is the
+  treatment, read from the recorded preloads; it is not an earlier answer in
+  this survey (ruling c), and it states no group's attitude, so the persona
+  rule ("The condition must not name the respondent's own persona category")
+  does not bite. Income stays in the persona: P_INCREF is computed against the
+  state median and is not derivable from the national income band alone.
+
+
+  OUTCOMES (1 task)
+
+  0  Q1 "Would you support or oppose this policy?", 1 Strongly support .. 3
+     Neither support nor oppose .. 5 Strongly oppose, as coded.
+  Missing: 98 SKIPPED ON WEB (3); 77 and 99 declared as Q's other non-answer
+  codes (none occur); 2 blank.
+  NOT BUILT: Q3 (do you personally know anyone addicted to opioids), asked of
+  everyone after both experiments: P calls it "descriptive/non-experimental",
+  a fact about the respondent, not a response to either screen.
+
+
+  PERSONA
+
+  NORC AmeriSpeak, as 8jv6a and 3muqx: AGE, GENDER, EDUC, RACETHNICITY,
+  INCOME, MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO,
+  INTERNET, PHONESERVICE, and the panel's P_PARTYID7, P_IDEO and the merged
+  DOV_RELIG, DOV_ATTEND (panel value or a re-ask at the end of Q). Declared
+  missing: P_PARTYID7 -1 Unknown (3), P_IDEO -1 Unknown (3); GENDER 0, and
+  DOV_RELIG / DOV_ATTEND 77, 98, 99, declared as the instrument's non-answer
+  codes (none occur). HHSIZE 6 is a top code (no value label; those 149 homes
+  hold 1-11 people by the HH member counts, mostly 6-11), left empty as 52ymc
+  and ejms3 do. P_IDEO 8 "Haven’t thought much about it" kept as an offered
+  answer (as 3muqx, 5b6tf). DOV_RELIG code 1's label is severed in the .dta;
+  restored from Q's RELIG list. Code 14 "Other (please specify):" rewritten
+  "Other".
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Assignment: P_BASED (0.97; runner-up P_DISTANCE 0.02), accepted for this
+  recipe, with P_ZIPREF and P_INCREF added: they fill the arm's text and were
+  not among its candidates as assignment, being preloads computed from the
+  profile. P_DISTANCE is the other experiment's (v6nhw_clinic).
+  Persona accepted: AGE, GENDER, INCOME, EDUC (0.99), RACETHNICITY, EMPLOY,
+  MARITAL, DOV_RELIG, HHSIZE (all 1.00). OVERRULED: region REGION9 (REVIEW,
+  0.53 vs REGION4 0.45): REGION4, as every AmeriSpeak recipe and its
+  crosswalk. Party, ideology, attendance mapped by hand.
+  Labels: agreed on every 77/98/99 code and on -1 "Unknown"; DOV_RELIG 14 as
+  answer_with_boilerplate (0.88), rewritten. OVERRULED: P_IDEO 8 "Haven’t
+  thought much about it" called a non-answer (REVIEW 0.43, regex disagrees):
+  it is an offered answer, kept, as 3muqx and 5b6tf. Not asked: HH18OV (not
+  mapped). Questionnaire scan: the one unparsed directive ("S_STATE= 'New York'
+  INSERT", REVIEW unclear 0.20) is the state fill, which does gate stimulus
+  text; handled by the clause above.
+
+
+  UK CHECK
+
+  A US state's opioid policy. A Base-set (stage 1) study: UK fit is not a
+  condition of building it.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): arms word-for-word; the
+  above/below sentence was on screen, filled per person (it is the treatment);
+  response distributions equal the raw data in every arm. Open: the state name was
+  on screen and the deposit holds it as a two-letter string, which fills cannot
+  read yet, so rows carry a placeholder; it waits on the per-person value fill
+  pipeline change (w7mnc, m7vhz).
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 26 Nov 2026): 4 conditions (P_BASED x P_DISTANCE: 476,
+  536, 504, 487 = the cells less non-answers), 2 tasks (Q1, Q2). Their Q1
+  stimulus is NOT the fielded one: a different policy entirely ("contributed by
+  local governments", cities paying "4% of their budget" or "3%"), every row
+  given the needs-based "Based on your ZIP code" sentence, the state as a
+  two-letter code ("The MI government"). Their response counts for Q1 equal
+  ours exactly (414 / 586 / 318 / 325 / 360). They cross the two experiments
+  into one condition, so the crosscheck FAILS on structure; built without it.
+
+condition:
+  source_vars: [P_BASED, P_ZIPREF, P_INCREF]
+  factors: [basis, position]
+  considered_and_rejected:
+    P_DISTANCE: "the other experiment of this deposit (Q2, the clinic's distance), its own recipe v6nhw_clinic; a different question, not narrated"
+    RND_01: "recorded order of Q1 and Q2, counterbalancing per the project description; different questions, so neither is narrated in the other's rows"
+  arms:
+    - raw_values: {P_BASED: 1, P_ZIPREF: 1, P_INCREF: [1, 2]}
+      condition_num: 0
+      factors: {basis: needs, position: above}
+      text: |-
+        The (here the screen named the state where you live) government is considering a policy to fund medication-assisted treatment programs for people with substance abuse problems across the state. The cost would be $100 million total. These programs would help people affected by the opioid crisis. It would do this by providing needed medication and follow-up that can keep them off dangerous opioids and prevent deadly overdoses. Taxpayers in (that state) will bear the costs of this policy, divided up in the following way.
+
+        • Taxpayers in areas with above average rates of opioid use will pay an additional $55 in taxes. In contrast, taxpayers in areas with below average rates of opioid use will pay an additional $5 in taxes.
+        • Based on your ZIP code, you live in an area with an above average rate of opioid use.
+    - raw_values: {P_BASED: 1, P_ZIPREF: 2, P_INCREF: [1, 2]}
+      condition_num: 1
+      factors: {basis: needs, position: below}
+      text: |-
+        The (here the screen named the state where you live) government is considering a policy to fund medication-assisted treatment programs for people with substance abuse problems across the state. The cost would be $100 million total. These programs would help people affected by the opioid crisis. It would do this by providing needed medication and follow-up that can keep them off dangerous opioids and prevent deadly overdoses. Taxpayers in (that state) will bear the costs of this policy, divided up in the following way.
+
+        • Taxpayers in areas with above average rates of opioid use will pay an additional $55 in taxes. In contrast, taxpayers in areas with below average rates of opioid use will pay an additional $5 in taxes.
+        • Based on your ZIP code, you live in an area with a below average rate of opioid use.
+    - raw_values: {P_BASED: 2, P_ZIPREF: [1, 2], P_INCREF: 1}
+      condition_num: 2
+      factors: {basis: resource, position: above}
+      text: |-
+        The (here the screen named the state where you live) government is considering a policy to fund medication-assisted treatment programs for people with substance abuse problems across the state. The cost would be $100 million total. These programs would help people affected by the opioid crisis. It would do this by providing needed medication and follow-up that can keep them off dangerous opioids and prevent deadly overdoses. Taxpayers in (that state) will bear the costs of this policy, divided up in the following way.
+
+        • Taxpayers with an above average income will pay an additional $55 in taxes. In contrast, taxpayers with a below average income will pay an additional $5 in taxes.
+        • Based on your income, you have an above average level of income.
+    - raw_values: {P_BASED: 2, P_ZIPREF: [1, 2], P_INCREF: 2}
+      condition_num: 3
+      factors: {basis: resource, position: below}
+      text: |-
+        The (here the screen named the state where you live) government is considering a policy to fund medication-assisted treatment programs for people with substance abuse problems across the state. The cost would be $100 million total. These programs would help people affected by the opioid crisis. It would do this by providing needed medication and follow-up that can keep them off dangerous opioids and prevent deadly overdoses. Taxpayers in (that state) will bear the costs of this policy, divided up in the following way.
+
+        • Taxpayers with an above average income will pay an additional $55 in taxes. In contrast, taxpayers with a below average income will pay an additional $5 in taxes.
+        • Based on your income, you have a below average level of income.
+
+outcomes:
+  - var: Q1
+    task_num: 0
+    question: Would you support or oppose this policy?
+    scale: {min: 1, max: 5, min_label: "Strongly support", mid_label: "Neither support nor oppose", max_label: "Strongly oppose"}
+
+missing_codes: [77, 98, 99]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+persona_missing:
+  GENDER: [0]
+  P_PARTYID7: [-1]
+  P_IDEO: [-1]
+  DOV_RELIG: [77, 98, 99]
+  DOV_ATTEND: [77, 98, 99]
+  # 6 is a top code (no value label; holds households of 6-11 by the HH member
+  # counts), so it is left empty rather than rendered as an exact size.
+  HHSIZE: [6]
+
+persona_label_rewrite:
+  # Stata severed this value label; restored word-for-word from Q's RELIG list.
+  DOV_RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+    14: "Other"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: P_PARTYID7
+  ideology: P_IDEO
+  religion: DOV_RELIG
+  religious_attendance: DOV_ATTEND

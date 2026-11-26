@@ -1,0 +1,348 @@
+study_id: 8tcj2
+source: tess
+title: "Race, Names and Issue Opinion (Goren, TESS2 055)"
+data_file: Goren054/TESS2 055_Goren_Client.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS2 055 (Paul Goren, University of Minnesota; Knowledge Networks),
+  questionnaire "TESS2 055 - Goren (Main)", September 2010, last saved
+  10/11/2010. Deposit OSF 8tcj2: Data/Goren054.zip, unpacked to Goren054/:
+  the main .sav (4,245 rows, CaseID unique), a pretest .sav (not used: the
+  pretest, not the fielded study), the fielded questionnaire
+  tess2_055_goren_main_FINAL.doc, the response rate report and KN's
+  methodology PDF. Proposal/Goren054.pdf is the proposal, not used for
+  wording. The questionnaire is a binary .doc, so word/media cannot be listed;
+  a byte scan finds no JFIF or PNG image in it, and every screen in the text
+  is words and scale points. No screen carries a picture.
+
+  Line citations are 1-based line numbers in
+    Q = textutil -convert txt of tess2_055_goren_main_FINAL.doc.
+
+
+  DESIGN
+
+  XTESS055 (Q 141-264): twelve split-ballot conditions, 4 issues x 3 name
+  versions. 1-3 poor people, 4-6 welfare, 7-9 health care, 10-12 abortion;
+  within each issue, no names / two white congressmen's names / a black and
+  a white congressman's names. The .sav's value labels are just "1".."12";
+  the mapping is Q's headings ("POOR PEOPLE NO NAMES (XTESS055 = 1)" etc.),
+  and the data agree: Q3a is answered by exactly the 367 respondents with
+  XTESS055 = 1, and likewise Q3b..Q3l for 2..12 (crosstab, no off-diagonal
+  cell). Counts 367 / 346 / 336 / 359 / 349 / 348 / 366 / 359 / 343 / 352 /
+  341 / 379, sum 4,245, no blanks. raw n -> condition_num n-1, SocSci210's
+  numbering (their per-condition counts equal ours, see ANSWER KEY).
+  Factors: issue (poor_people | welfare | health_care | abortion), names
+  (none | white_white | black_white). Fully crossed; every minimal pair
+  renders different text.
+
+
+  CONDITION TEXT
+
+  shared_context: Q3's lead-in (Q 139), shown above every version, with its
+  opening "Finally, " DROPPED and "here" capitalised: "Finally" cites the
+  screen's position in the survey, which a row cannot express (CONVENTIONS,
+  Sequence signposting; the same edit as ukds_6849_reqol_w14). No other word
+  changed, and the lead-in's "tell me" is Q's. Each arm: its paragraph
+  word-for-word (Q 142, 153, 164, 175, 186, 197, 208, 219, 230, 242, 253,
+  264), up to and not including the closing "Where would you place yourself
+  on this scale?", which is the outcome. Nothing narrated, no words added.
+  The .sav's variable labels differ from Q in places ("which could cover",
+  "which should cover", "Brad. Sullivan", "another congressman feels"); Q is
+  the authority and is followed.
+
+
+  OUTCOMES (4 tasks, one per issue; each respondent answers exactly one)
+
+  The question is the closing sentence of the arm's screen, "Where would you
+  place yourself on this scale?", the same for all twelve. The scale's end
+  labels are the issue's (Q 144-150, 177-183, 210-216, 244-250); points 2-6
+  carry no label. Codes 1-7 stored as coded; -1 Refused dropped (missing).
+  Task numbering is SocSci210's: 0 poor people, 1 welfare, 2 health care,
+  3 abortion. Each outcome names the no-names version's variable (Q3a, Q3d,
+  Q3g, Q3j) and the two named versions override it in `items` (Q3b/Q3c,
+  Q3e/Q3f, Q3h/Q3i, Q3k/Q3l). For an arm of another issue the named
+  variable is structurally empty (the routing above), so no row is made
+  there; the row counts below confirm it.
+  NOT BUILT: Q1a/Q1b (hard-working/lazy ratings of blacks and whites, order
+  randomised and recorded in Order_Q1_First/Order_Q1b_First) and Q2a-c
+  (three Schwartz value portraits), all asked BEFORE Q3 and identical in
+  every arm, so they carry no contrast; SocSci210 leaves them out too.
+  PARTY1-4, IDEO, REL1, REL2 are the panel's missing-profile re-asks; not in
+  this .sav.
+
+
+  PERSONA
+
+  Knowledge Networks profile, as ervm8 (also TESS2, 2010): PPAGE, PPGENDER,
+  PPEDUCAT, PPETHM, PPINCIMP, PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE,
+  PPRENT, PPMSACAT, PPNET, plus the panel's xparty7, xideo, xrel1, xrel2, NOT
+  merged with the re-asks in this file, so their "Missing" codes survive and
+  are declared, each occurring: xparty7 9 (27), xideo 9 (84), xrel1 14 (52),
+  xrel2 9 (701). Their "Dummy" codes (xparty7/xideo 8, xrel2 7/8) do not
+  occur. No PP* variable has a negative code in this file.
+
+
+  JEV (recipe_prep, 26 Nov 2026; run with --file "TESS2 055_Goren_Client.sav")
+
+  Assignment: XTESS055 (REVIEW, conf 0.62, its value labels being bare
+  numbers). Accepted: Q's headings and the one-to-one crosstab with Q3a-Q3l
+  settle it. Persona accepted: PPAGE, PPGENDER, PPINCIMP, PPETHM, PPWORK,
+  PPMARIT, PPHHSIZE (0.97-1.00), xrel1 (1.00). OVERRULED: education PPEDUC
+  (0.97) -> PPEDUCAT, and region (REVIEW, PPREG4 0.52) kept as PPREG4, as
+  every KnowledgePanel recipe and the crosswalk built for them. Party,
+  ideology and attendance were not among its fields; mapped by hand
+  (xparty7, xideo, xrel2). Labels: agreed that every -1 Refused and every
+  PP* -2 "Not asked" / -1 "REFUSED" is a non-answer. One disagreement with
+  the regex (REVIEW 0.34, "ID" on a non-persona variable): moot. Capped at
+  40 of 48 columns; not asked about PPT1317, PPT18OV, PPWORK, PPNET,
+  xparty7, xideo, xrel1, xrel2: checked by hand above. Questionnaire scan:
+  NOTHING SCANNED (the .doc is not read by quex); Q was read in full by eye
+  and no directive gates stimulus text other than the XTESS055 headings.
+  Jev changed no decision.
+
+
+  UK CHECK
+
+  US federal policy and US congressmen. A Base-set (stage 1) study: UK fit is
+  not a condition of building it.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all 12 arms word-for-word (Todd Baker,
+  Jermaine Washington); arm, task and response right on all 4,169 rows; dropping
+  "Finally, " is the only change.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 26 Nov 2026): 12 conditions, 4 tasks (one per issue,
+  as ours), per-condition counts 361 / 338 / 331 / 354 / 342 / 345 / 359 /
+  353 / 335 / 347 / 330 / 374, each equal to our arm's count less its -1
+  refusals. Crosscheck PASS (26 Nov 2026): n_rows 4,169, rows per condition,
+  rows per task (1,030 / 1,041 / 1,047 / 1,051) and the response
+  distribution all equal ours. Their TEXT is not the fielded one: the white-names arms read
+  "Greg O'Brien, a congressman" and the black-white arms "Darnell Jackson, a
+  congressman", where Q (and the .sav's own labels) say Todd Baker and
+  Jermaine Washington; their health-care paragraph says "or some other
+  company paid plans" where Q says "or other company paid plans"; and their
+  question is a paraphrase with the scale ends folded in.
+condition:
+  source_var: XTESS055
+  factors: [issue, names]
+  considered_and_rejected:
+    Order_Q1_First: >-
+      Order of Q1a and Q1b (stereotype ratings of blacks and whites), asked
+      before assignment shows anything; Q1 is not built.
+    Order_Q1b_First: The companion of Order_Q1_First; as that.
+  # Q 139, "Finally, " dropped (sequence position; see notes)
+  shared_context: >-
+    Here is a 7-point scale on which the political views that people might
+    hold are arranged. Some people take positions at one end of the scale at
+    point 1. Other people take positions at the other end of the scale, at
+    point 7. And, of course, some other people have opinions somewhere in
+    between, at points 2, 3, 4, 5, or 6. Please read the question and tell me
+    where you would place yourself on this scale.
+  arms:
+    # Q 142
+    - raw: 1
+      condition_num: 0
+      factors: {issue: poor_people, names: none}
+      text: >-
+        Some people feel the federal government should make every effort to
+        improve the economic and social conditions of poor people. Other people
+        feel the government should not make any special effort to help poor
+        people because they should help themselves.
+    # Q 153
+    - raw: 2
+      condition_num: 1
+      factors: {issue: poor_people, names: white_white}
+      items:
+        0: {outcome_var: Q3b}
+      text: >-
+        Todd Baker, a congressman, feels the federal government should make
+        every effort to improve the economic and social conditions of poor
+        people. Brad Sullivan, another congressman, feels the government should
+        not make any special effort to help poor people because they should
+        help themselves.
+    # Q 164
+    - raw: 3
+      condition_num: 2
+      factors: {issue: poor_people, names: black_white}
+      items:
+        0: {outcome_var: Q3c}
+      text: >-
+        Jermaine Washington, a congressman, feels the federal government should
+        make every effort to improve the economic and social conditions of poor
+        people. Brad Sullivan, another congressman, feels the government should
+        not make any special effort to help poor people because they should
+        help themselves.
+    # Q 175
+    - raw: 4
+      condition_num: 3
+      factors: {issue: welfare, names: none}
+      text: >-
+        Some people feel the federal government should make every effort to
+        improve the economic and social conditions of people on welfare. Other
+        people feel the government should not make any special effort to help
+        people on welfare because they should help themselves.
+    # Q 186
+    - raw: 5
+      condition_num: 4
+      factors: {issue: welfare, names: white_white}
+      items:
+        1: {outcome_var: Q3e}
+      text: >-
+        Todd Baker, a congressman, feels the federal government should make
+        every effort to improve the economic and social conditions of people on
+        welfare. Brad Sullivan, another congressman, feels the government
+        should not make any special effort to help people on welfare because
+        they should help themselves.
+    # Q 197
+    - raw: 6
+      condition_num: 5
+      factors: {issue: welfare, names: black_white}
+      items:
+        1: {outcome_var: Q3f}
+      text: >-
+        Jermaine Washington, a congressman, feels the federal government should
+        make every effort to improve the economic and social conditions of
+        people on welfare. Brad Sullivan, another congressman, feels the
+        government should not make any special effort to help people on welfare
+        because they should help themselves.
+    # Q 208
+    - raw: 7
+      condition_num: 6
+      factors: {issue: health_care, names: none}
+      text: >-
+        Some people favor a government insurance plan which would cover all
+        medical and hospital expenses for everyone. Other people think that all
+        medical expenses should be paid by individuals and through private
+        insurance plans like Blue Cross or other company paid plans.
+    # Q 219
+    - raw: 8
+      condition_num: 7
+      factors: {issue: health_care, names: white_white}
+      items:
+        2: {outcome_var: Q3h}
+      text: >-
+        Todd Baker, a congressman, favors a government insurance plan which
+        would cover all medical and hospital expenses for everyone. Brad
+        Sullivan, another congressman, thinks that all medical expenses should
+        be paid by individuals and through private insurance plans like Blue
+        Cross or other company paid plans.
+    # Q 230
+    - raw: 9
+      condition_num: 8
+      factors: {issue: health_care, names: black_white}
+      items:
+        2: {outcome_var: Q3i}
+      text: >-
+        Jermaine Washington, a congressman, favors a government insurance plan
+        which would cover all medical and hospital expenses for everyone. Brad
+        Sullivan, another congressman, thinks that all medical expenses should
+        be paid by individuals and through private insurance plans like Blue
+        Cross or other company paid plans.
+    # Q 242
+    - raw: 10
+      condition_num: 9
+      factors: {issue: abortion, names: none}
+      text: >-
+        Some people feel that the federal government should ensure that women
+        can always obtain an abortion as a matter of personal choice. Other
+        people feel that by federal law, abortion should never be permitted.
+    # Q 253
+    - raw: 11
+      condition_num: 10
+      factors: {issue: abortion, names: white_white}
+      items:
+        3: {outcome_var: Q3k}
+      text: >-
+        Todd Baker, a congressman, feels that the federal government should
+        ensure that women can always obtain an abortion as a matter of personal
+        choice. Brad Sullivan, another congressman, feels that by federal law,
+        abortion should never be permitted.
+    # Q 264
+    - raw: 12
+      condition_num: 11
+      factors: {issue: abortion, names: black_white}
+      items:
+        3: {outcome_var: Q3l}
+      text: >-
+        Jermaine Washington, a congressman, feels that the federal government
+        should ensure that women can always obtain an abortion as a matter of
+        personal choice. Brad Sullivan, another congressman, feels that by
+        federal law, abortion should never be permitted.
+
+outcomes:
+  # Q 142-150 (poor people)
+  - var: Q3a
+    task_num: 0
+    question: "Where would you place yourself on this scale?"
+    scale:
+      min: 1
+      max: 7
+      min_label: "Government should help poor people"
+      max_label: "Poor people should help themselves"
+  # Q 175-183 (welfare)
+  - var: Q3d
+    task_num: 1
+    question: "Where would you place yourself on this scale?"
+    scale:
+      min: 1
+      max: 7
+      min_label: "Government should help people on welfare"
+      max_label: "People on welfare should help themselves"
+  # Q 208-216 (health care)
+  - var: Q3g
+    task_num: 2
+    question: "Where would you place yourself on this scale?"
+    scale:
+      min: 1
+      max: 7
+      min_label: "Government insurance plan"
+      max_label: "Private insurance plan"
+  # Q 242-250 (abortion)
+  - var: Q3j
+    task_num: 3
+    question: "Where would you place yourself on this scale?"
+    scale:
+      min: 1
+      max: 7
+      min_label: "Government should ensure abortion as a matter of personal choice"
+      max_label: "By federal law, abortion should never be permitted"
+
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+missing_codes: [-1]
+
+persona_missing:
+  xparty7: [9]
+  xideo: [9]
+  xrel1: [14]
+  xrel2: [9]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: xparty7
+  ideology: xideo
+  religion: xrel1
+  religious_attendance: xrel2

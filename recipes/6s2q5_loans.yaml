@@ -1,0 +1,185 @@
+study_id: 6s2q5
+experiment: loans
+source: tess
+title: "Parallel experiments, study 1: student loan forgiveness (Leeper, Mullinix, Druckman and Freese, TESS3 131)"
+data_file: "TESS3 131_Leeper_Client.sav"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS3 131 (Thomas Leeper, Kevin Mullinix, James Druckman, Jeremy Freese; GfK
+  KnowledgePanel), January 2013 (questionnaire header). Deposit OSF 6s2q5,
+  Leeper354.zip; its four files sit loose beside it and are the same: the .sav
+  (593 rows, CaseID unique), the fielded questionnaire "TESS3 131 Leeper
+  Survey.docx" (Q below, from textutil, "TESS3 131 Leeper Survey.txt"), the
+  response-rate report and the GfK methodology. Leeper354.pdf is the proposal
+  ("Are Population-Based Survey Experiments Truly Unparalleled?"), used for intent
+  only. Q's word/ has no media and no charts: every stimulus is text.
+
+  ONE OF THREE. Every respondent took three independent experiments in a fixed
+  order: study 1 student loans (STUDY1_ASSIGN, this recipe), study 2 the DREAM Act
+  (STUDY2_ASSIGN, 6s2q5_dream), study 3 a hate-group rally (STUDY3_ASSIGN,
+  6s2q5_rally). Each is its own recipe because each has its own assignment
+  variable. The three blocks ask different questions in a fixed order, so by
+  ruling (26 Nov 2026) no block narrates another.
+
+
+  DESIGN
+
+  STUDY1_ASSIGN: 1 (301) shows the baseline paragraph plus the individual-
+  responsibility argument against forgiveness; 2 (292) the baseline paragraph
+  only (Q's [DISPLAY IF STUDY1_ASSIGN = 1/2]). The .sav's value labels are the
+  other way round in spirit (1 "Student loan forgiveness", 2 "Individual
+  responsibility"), but Q prints the long text under 1 and the data agree with
+  Q: the screen timing DISPLAY_STUDY1_ASSIGN1_t is present for exactly the 301
+  code-1 people and DISPLAY_STUDY1_ASSIGN2_t for exactly the 292 code-2 people,
+  and code 1 supports forgiveness less (Q2 mean 3.03 vs 3.98), as the argument
+  against it would predict. Arms: raw 2 -> condition 0 (baseline), raw 1 ->
+  condition 1 (argument), SocSci210's numbering. Factor: argument (none |
+  responsibility).
+
+
+  CONDITION TEXT
+
+  The arm's display, word-for-word from Q. No shared_context: the baseline arm
+  is the shared paragraph alone, so it is written out in both arms. Nothing
+  added, nothing dropped.
+
+
+  OUTCOMES (4 tasks)
+
+  0  Q2 oppose or support forgiving student loan debt, 1 Strongly oppose .. 4
+     Neither oppose nor support .. 7 Strongly support.
+  1  Q3 certainty about that opinion, 1 Not certain at all .. 4 Moderately
+     certain .. 7 Extremely certain.
+  2  Q4 personal importance of that opinion, 1 Not too important .. 4 Moderately
+     important .. 7 Extremely important.
+  3  Q5 willing to sign a petition indicating your position, 1 No, 2 Yes.
+  Missing: -1 Refused (Q2 5, Q3 5, Q4 4, Q5 11), dropped.
+  NOT BUILT: Q1 (self-rated knowledge of student loan forgiveness), asked of
+  everyone BEFORE assignment, so it is not a response to any condition.
+
+
+  PERSONA
+
+  The GfK KnowledgePanel profile set as 5mt6r / jmtyn map it, with this deposit's
+  merged political columns PARTY7, IDEO, REL1, REL2 (Q's DOV_ merges of the panel
+  value and a re-ask; the .sav names them without DOV_). No PP* column has a
+  negative code in this file. Declared missing, each occurs: IDEO -1 (4), REL1 -1
+  (3), REL2 -1 (1), all "Refused". PARTY7 has no missing code.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Assignment: STUDY3_ASSIGN (0.40, REVIEW; runner-up STUDY1_ASSIGN 0.38). The
+  deposit holds three experiments, each with its own assignment variable, so a
+  one-column answer cannot be right; STUDY1_ASSIGN is this recipe's, read from Q.
+  Persona accepted: PPAGE, PPGENDER, PPINCIMP, PPETHM, PPWORK, PPMARIT, PPHHSIZE
+  (all 0.96-1.00), REL1. OVERRULED: education PPEDUC (0.96) for PPEDUCAT, the
+  field every GfK recipe maps and the crosswalk is built on (harmonising only
+  merges, so the finer ladder would collapse to the same categories). Region
+  (REVIEW, PPREG4 0.40 vs ppreg9 0.45): PPREG4, as every TESS recipe. Party,
+  ideology and attendance were not among its fields; mapped by hand (PARTY7,
+  IDEO, REL2).
+  Labels: agreed that every "Refused" (-1) is a non-answer. Q10 "4 Not sure"
+  called a non-answer (REVIEW 0.82) concerns study 3 (see 6s2q5_rally, where it is
+  overruled). Not asked (capped at 40 of 90): PPMARIT .. REL2_t, checked by hand
+  (only negative codes are -1 Refused / -2 Not asked, none of which occur in a
+  mapped PP* column). Questionnaire scan: the two unparsed directives are study
+  3's city fill (QSTATE vs PPSTATEN), not this study's.
+
+
+  UK CHECK
+
+  US student loans (the U.S. Department of Education). A Base-set (stage 1)
+  study: UK fit is not a condition of building it.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): the STUDY1_ASSIGN labels are
+  swapped in the .sav and the build follows the questionnaire, confirmed by screen
+  timings (301/301 and 292/292) and means; the rally city clause claims only what
+  both fill paths make true; all 11 arms word-for-word.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 26 Nov 2026) folds all three studies of this deposit into
+  one study of 5 conditions and 5 tasks (9,932 rows): its tasks 0-3 pool
+  Q2/Q6/Q10, Q3/Q7/Q11, Q4/Q8/Q12 and Q5/Q9/Q13 across the three studies (its
+  task 0, 1,766 rows = our 588 + 589 + 589), and its task 4 is study 3's Q14-Q18
+  pooled (2,900). Its conditions 0 and 1 carry this study's two texts, Q's
+  word-for-word, but hold 2,986 and 2,963 rows against our 1,151 and 1,196: rows
+  of the other studies filed under them. Their numbering (0
+  baseline, 1 argument) is kept. Crosscheck FAILS on every count for that
+  reason; built without it.
+
+condition:
+  source_var: STUDY1_ASSIGN
+  factors: [argument]
+  considered_and_rejected:
+    STUDY2_ASSIGN: "study 2 (the DREAM Act) of the same deposit, its own recipe 6s2q5_dream; different questions, not narrated"
+    STUDY3_ASSIGN: "study 3 (the rally) of the same deposit, its own recipe 6s2q5_rally; different questions, not narrated"
+  arms:
+    - raw: 2
+      condition_num: 0
+      factors: {argument: none}
+      text: |-
+        According to the U.S. Department of Education, college student loan debt now exceeds one trillion dollars, which surpasses the total credit card debt in the United States. This has led to proposals for a student loan forgiveness program.
+    - raw: 1
+      condition_num: 1
+      factors: {argument: responsibility}
+      text: |-
+        According to the U.S. Department of Education, college student loan debt now exceeds one trillion dollars, which surpasses the total credit card debt in the United States. This has led to proposals for a student loan forgiveness program. A number of expert economic analysts suggest that a student loan forgiveness program would have serious negative effects on the economy. When individuals accept a student loan, they know they are required to pay it back. By transferring this individual responsibility and debt to the national government, the burden falls on all taxpayers and lets students avoid their financial obligations.
+
+outcomes:
+  - var: Q2
+    task_num: 0
+    question: Do you oppose or support the proposal to forgive student loan debt?
+    scale: {min: 1, max: 7, min_label: "Strongly oppose", mid_label: "Neither oppose nor support", max_label: "Strongly support"}
+  - var: Q3
+    task_num: 1
+    question: How certain are you about your opinion about student loan forgiveness?
+    scale: {min: 1, max: 7, min_label: "Not certain at all", mid_label: "Moderately certain", max_label: "Extremely certain"}
+  - var: Q4
+    task_num: 2
+    question: How important to you personally is your opinion about student loan forgiveness?
+    scale: {min: 1, max: 7, min_label: "Not too important", mid_label: "Moderately important", max_label: "Extremely important"}
+  - var: Q5
+    task_num: 3
+    question: Would you be willing to sign a petition indicating your position on student loan forgiveness?
+    scale: {min: 1, max: 2, min_label: "No", max_label: "Yes"}
+    response_recode: {1: 1, 2: 2}
+
+missing_codes: [-1]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+
+persona_missing:
+  IDEO: [-1]
+  REL1: [-1]
+  REL2: [-1]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: PARTY7
+  ideology: IDEO
+  religion: REL1
+  religious_attendance: REL2

@@ -1,0 +1,196 @@
+study_id: s2rd5
+source: tess
+title: "Defining political equality (Flavin, TESS2 090)"
+data_file: Data/unz/TESS2_090_Flavin_Final_Data.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+comparable_to_socsci210: true
+participant_id_var: CaseID
+
+notes: |-
+  TESS2 090 (Patrick Flavin; Knowledge Networks KnowledgePanel), fielded 29
+  November to 7 December 2011 (response-rate report: 3,323 fielded, 2,015
+  completed). The .sav has 2,015 rows, CaseID unique, every one in XFLAVIN
+  1-5 (code 6 "Not FLAVIN" does not occur). Deposit OSF s2rd5:
+  Proposal/Flavin235.pdf (the proposal, TESS-0235) and Data/Flavin235.zip,
+  unpacked to Data/unz/ (the .sav, the fielded questionnaire
+  TESS2_090_Flavin_Final.doc, the response-rate report and the panel
+  methodology). The questionnaire is a binary .doc: textutil shows no picture
+  placeholder and `strings` finds no image file name; the instrument is one
+  text question. (The .doc's file properties carry another TESS title, "An
+  Experimental Investigation of the Rally Around the Flag Effect", Kriner: the
+  template it was copied from, or the study it shared a module with; nothing
+  of it is in the document's text.)
+
+  Line citations are 1-based line numbers in
+    Q = Data/unz/Q.txt (textutil from the .doc).
+
+
+  DESIGN
+
+  XFLAVIN (Q 25; 386 / 389 / 406 / 407 / 427): five split-ballot versions of
+  one question (Q 62-114). Version 1 (Q5) gives no definition of political
+  equality; versions 2-5 (Q6_1..Q6_4) add one sentence defining it. One
+  factor, `definition`: none | right_to_vote | education_information |
+  equal_responsiveness | campaign_money_limits. One task.
+  QORDER (Q 47-50): whether this module came before or after another study's
+  questions in the same session, randomised and NOT in the .sav. Those other
+  questions are not in this deposit and are not this study's; the order is
+  incidental and is not narrated (ruling (a)); the proposal names no order
+  treatment. The transition screen "Finally, we have one question on another
+  topic." (Q 59), shown only when QORDER=2, is left out: it cites the row's
+  position in a sequence (CONVENTIONS, "Sequence signposting") and whom it
+  reached is not recorded.
+
+
+  CONDITION TEXT
+
+  Each version is one question sentence on Q's page. The condition is its
+  lead-in, word-for-word: "Some people think ... promoting political
+  equality." plus, in versions 2-5, the "By political equality we mean ..."
+  sentence. The outcome is the closing question, "How about you, do you ...
+  promoting political equality?", identical in all five versions (asserted by
+  the generator), so one task. Double spaces normalised; the en dashes in
+  version 4 are Q's. The question numbers "Q5." / "Q6_1." are layout. No words
+  of ours. (The .sav labels for Q6_3/Q6_4 read "weI mean", a label typo; Q
+  reads "we mean" and is followed.)
+
+
+  OUTCOMES (1 task)
+
+  0: support for promoting political equality, 1 Strongly support .. 5
+  Strongly oppose; Q5 in arm 1, Q6_1..Q6_4 in arms 2-5 (arm outcome_var).
+  Missing: -1 Refused (9 respondents across the five items), dropped.
+
+
+  PERSONA
+
+  Knowledge Networks KnowledgePanel profile (PPAGE, PPGENDER, PPEDUCAT,
+  PPETHM, PPINCIMP, PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT,
+  PPMSACAT, PPNET) and the sample variables as the .sav holds them: XPARTY7
+  (no missing code occurs; the "9 Missing" of Q 26 is absent, so the merge
+  appears to have been applied before export), IDEO, REL1, REL2. Missing
+  codes that occur: -1 on IDEO, REL1, REL2. REL2 is blank where REL1 is None
+  (Q 269), which the persona leaves empty. No PP* field holds -1 or -2.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Accepted: XFLAVIN as the assignment (0.97; runner-up NONE_OF_THESE 0.03);
+  PPAGE, PPGENDER, PPINCIMP, PPETHM, PPWORK, PPMARIT, REL1, PPHHSIZE. Region
+  PPREG4 flagged REVIEW (0.73 against ppreg9 0.26): kept PPREG4, as every
+  KnowledgePanel recipe here. OVERRULED: education PPEDUC (0.98) in favour of
+  PPEDUCAT, the field the persona crosswalk and every other TESS recipe use.
+  Non-answers: every Refused / Not asked label accepted. PPSTATEN's "ID"
+  (Idaho) flagged as a regex disagreement: PPSTATEN is not mapped. All six
+  directives parse. Jev changed no decision.
+
+
+  UK CHECK
+
+  Base set (stage 1). "the United States" in the stem; the construct
+  (political equality, voting rights, campaign finance limits) is not
+  US-specific, but this is a US sample and a US framing.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): condition and outcome split at "How
+  about you" with no words lost; scale direction matches the labels (SocSci210
+  reversed); counts per condition equal the .sav.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 26 Nov 2026): 2,006 rows, 5 conditions, 1 task, counts
+  per condition 385 / 385 / 405 / 405 / 426, equal to ours (the .sav less
+  the -1s). Their text is the PROPOSAL's, not the fielded one: "Some people
+  BELIEVE" (Q: "think") and "By political equality I mean" (Q: "we mean"),
+  in every one of the 2,006 rows. Their scale runs 1 strongly oppose .. 5
+  strongly support, the reverse of the codes; their response distribution is
+  ours reversed exactly (theirs 1..5 = 54, 97, 590, 546, 719; ours
+  719, 546, 590, 97, 54), so the counts agree and the coding direction
+  differs. The crosscheck FAILS on the response distribution for that reason
+  only; the build was rerun without --crosscheck. QC: PASS, no warnings.
+
+condition:
+  source_var: XFLAVIN
+  factors: [definition]
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {definition: none}
+      text: |-
+        Some people think that the United States should place a greater emphasis on promoting political equality.
+      items:
+        0:
+          outcome_var: Q5
+    - raw: 2
+      condition_num: 1
+      factors: {definition: right_to_vote}
+      text: |-
+        Some people think that the United States should place a greater emphasis on promoting political equality. By political equality we mean making sure every citizen has the right to vote and participate in politics to make their opinions known to government.
+      items:
+        0:
+          outcome_var: Q6_1
+    - raw: 3
+      condition_num: 2
+      factors: {definition: education_information}
+      text: |-
+        Some people think that the United States should place a greater emphasis on promoting political equality. By political equality we mean making sure every citizen has access to an education and relevant information that will allow them to stay informed about political affairs.
+      items:
+        0:
+          outcome_var: Q6_2
+    - raw: 4
+      condition_num: 3
+      factors: {definition: equal_responsiveness}
+      text: |-
+        Some people think that the United States should place a greater emphasis on promoting political equality. By political equality we mean making sure elected officials listen and respond to the opinions of all citizens equally – whether they are rich or poor, black or white, male or female – when making important policy decisions.
+      items:
+        0:
+          outcome_var: Q6_3
+    - raw: 5
+      condition_num: 4
+      factors: {definition: campaign_money_limits}
+      text: |-
+        Some people think that the United States should place a greater emphasis on promoting political equality. By political equality we mean making sure citizens have equal political influence by limiting the amount of money an individual or group can give to a candidate during a political campaign.
+      items:
+        0:
+          outcome_var: Q6_4
+
+outcomes:
+  - var: Q5
+    task_num: 0
+    question: "How about you, do you strongly support, somewhat support, neither support nor oppose, somewhat oppose, or strongly oppose promoting political equality?"
+    scale: {min: 1, max: 5, min_label: "Strongly support", mid_label: "Neither support nor oppose", max_label: "Strongly oppose"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+missing_codes: [-1]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+persona_missing:
+  IDEO: [-1]
+  REL1: [-1]
+  REL2: [-1]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: XPARTY7
+  ideology: IDEO
+  religion: REL1
+  religious_attendance: REL2

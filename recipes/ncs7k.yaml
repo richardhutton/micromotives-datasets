@@ -1,0 +1,296 @@
+study_id: ncs7k
+source: tess
+title: "Cancel Culture for Friends, Consequence Culture for Enemies (Fahey, Utych, Roberts & Alarian, TESS 083)"
+data_file: "unz_FaheyS78/TESS083_FAHEY.dta"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). See ANSWER KEY. The crosscheck passes on counts;
+# SocSci210's TEXT is the proposal's, not the fielded screens.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 083 (James Fahey, Stephen Utych, Damon Roberts, Hannah Alarian), NORC
+  AmeriSpeak project 8041.083, fielded 28 May - 21 June 2021 (simple, header)
+  as one block of the combined survey "TESS 082 083 084 Utych Fahey
+  Groenendyk". The .dta holds only this block: 2,009 rows, CaseId unique,
+  every row assigned, web and English for all. Deposit OSF ncs7k,
+  "Data and Materials/FaheyS78.zip", unpacked to unz_FaheyS78/: the .dta,
+  codebook, project report, IRB letter, the approval e-mail, the fielded
+  questionnaire in two versions (vFINAL = programming, vFINALsimple = simple)
+  and "S78 description.docx" (the proposal's text). Proposal/FaheyS78.pdf is
+  the proposal and is not used for wording.
+
+  Line citations are 1-based line numbers in
+    S = "unz_FaheyS78/8041.083_TESS_Fahey_vFINALsimple.txt"
+    P = "unz_FaheyS78/8041.083_TESS_Fahey_vFINAL.txt"
+        (textutil from the .docx files). Derived from both: the four stimulus
+        screens and three items are word-for-word identical; P differs only by
+        programming marks ([DISPLAY], [SPACE], [SP], "CENTER TEXT, <i>...</i>"
+        around the headline).
+  PICTURES: word/media/ in both .docx holds image1.jpeg (the NORC logo) and
+  image2.png (the AmeriSpeak logo), the letterhead; no word/charts/. No
+  picture carries a manipulation.
+
+
+  DESIGN
+
+  P_GROUP (preload, P 214; gates S 48-109): a 2 x 2, 1 Antifa / no frame
+  (489), 2 Antifa / cancel-culture frame (511), 3 Proud Boys / no frame (509),
+  4 Proud Boys / cancel-culture frame (500). raw n -> condition_num n - 1, as
+  SocSci210 numbers them. Factors: group (antifa | proud_boys), frame (none |
+  cancel_culture). Every minimal pair renders different text.
+  The proposal (S78 description) describes Rutgers University, New Jersey,
+  an RSO president and an Ombudsman's Office; the FIELDED screens say Ohio
+  State University, Columbus, OH, "the university" and "a University
+  spokesman". The fielded text is used throughout.
+
+
+  CONDITION TEXT
+
+  shared_context: the screen's opening sentence (S 50), identical in all four.
+  Each arm then carries the rest of its screen word-for-word: the headline
+  and the dateline "Columbus, OH" on their own lines, then the article's four
+  paragraphs inside the questionnaire's own quotation marks, blank lines as S
+  shows them. Kept as printed: GROUP3 says "far-right organization the Proud
+  Boys" where GROUP4 says "far-right group The Proud Boys"; the two framed
+  arms (2, 4) end "scheduled to take place." where the unframed ones end
+  "... on Sunday."; so frame and group are not the only words that differ.
+  "counter protesters" unhyphenated as in S. Typography: trailing spaces only.
+  The melt joins shared_context to the arm with one space, so the headline
+  follows the opening sentence on the same line; on screen it stood apart
+  (P: "CENTER TEXT, <i>...</i>"). Words unaffected.
+
+
+  OUTCOMES (2 tasks)
+
+  task 0  F1A (arms 1-2, Antifa) / F1B (arms 3-4, Proud Boys), per-arm
+          outcome_var and question (items), S 118-120 / 134-136: the lead-in
+          and the statement, 1 Strongly agree .. 7 Strongly disagree.
+  task 1  F2 (all arms, S 147-150): "Generally speaking, do you agree or
+          disagree with the following statement:" and the quoted statement, 1
+          Definitely agree that it is a problem .. 5 Definitely disagree that
+          it is a problem.
+  RND_01 (S 112-113) randomised whether F1 or F2 came first. Two different
+  questions in an incidental order: not narrated (a row cannot say where it
+  sat), listed in considered_and_rejected. Missing: 98 SKIPPED ON WEB (F1A
+  2, F1B 3, F2 7); 77 and 99 declared, do not occur.
+  NOT BUILT: PID1-PIDi, D3-D5, RELIG, ATTEND (profile re-asks shown only to
+  panelists whose profile lacked them; persona).
+
+
+  PERSONA
+
+  NORC AmeriSpeak profile as 52ymc: AGE, GENDER, EDUC5, RACETHNICITY, INCOME,
+  MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET,
+  PHONESERVICE, PARTYID7, IDEO (this file's 5-level computed ideology), RELIG,
+  ATTEND. Declared missing, each occurs: PARTYID7 -1 Unknown (2), IDEO -1
+  Unknown (32), ATTEND 98 SKIPPED ON WEB (1), HHSIZE 6 (top code, no value
+  label; holds households of 6 or more by the HH01..HH18OV counts, as 52ymc;
+  172 people). GENDER 0 "Unknown" does not occur; RELIG has no missing code
+  that occurs. RELIG code 1's label is cut by the .dta limit at "Pent";
+  restored from S's RELIG list (its apostrophe straightened).
+
+
+  JEV (recipe_prep, 26 Nov 2026; first run found no data because the deposit
+  was still zipped, re-run after unpacking)
+
+  Assignment: Jev answered NONE_OF_THESE (0.57, REVIEW), P_GROUP 0.22, RND_01
+  0.16. OVERRULED: P_GROUP is the assignment; S gates every stimulus screen
+  on it ([SHOW IF P_GROUP=n]) and F1A/F1B on it, and its four counts are the
+  four arms. RND_01 only orders the two outcome questions. Probably the
+  "PRELOAD VARIABLE" label read as a profile item.
+  Persona accepted: AGE, GENDER, EDUC5, RACETHNICITY, EMPLOY, MARITAL, HHSIZE
+  (1.00), RELIG (0.98), INCOME (0.95). region: REGION4 (0.62, REVIEW,
+  runner-up REGION9 0.36), accepted, as every AmeriSpeak recipe.
+  ATTEND 98 "SKIPPED ON WEB": Jev answer 0.44 vs non_answer 0.31 (REVIEW).
+  Overruled: a web skip is a non-answer; 1 respondent, declared.
+  Directives: "P_RELIG = MISSING" and "P_ATTEND = MISSING" flagged unclear
+  (REVIEW); read by hand, they route the profile re-asks only, never stimulus
+  text.
+  Jev changed no decision.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set (SocSci210) study. A US campus
+  (Ohio State University), US groups (Antifa, the Proud Boys).
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all four arms equal the fielded screens
+  (Ohio State University); arm mapping and responses match on every row; only the
+  letterhead logos are images.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): 4 conditions x 2 tasks; row counts per
+  cell and response distributions equal ours (cond 0-3, task 0: 487 / 511 /
+  508 / 498; task 1: 487 / 511 / 505 / 499). Their TEXT is the PROPOSAL's,
+  not the fielded screens: Rutgers University in New Jersey, the RSO
+  president, the University Ombudsman's Office and "attempted to obtain a
+  permit to conduct a demonstration on the main quad", none of which any
+  respondent saw (they saw Ohio State University, "a University spokesman",
+  "applied for a permit to demonstrate on the campus"), and their F1 asks
+  about "Rutgers University in New Jersey". Their framed arms also say
+  "argued that the cancellation represented", where S says "is appealing the
+  decision, arguing that the permit denial represented". Their headlines say
+  "Local Group" for every arm; S names the group.
+
+condition:
+  source_var: P_GROUP
+  factors: [group, frame]
+  considered_and_rejected:
+    RND_01: >-
+      Whether F1A/F1B or F2 was asked first; two different questions in an
+      incidental order, not narrated (a row cannot say where it sat).
+  shared_context: >-
+    We are now going to ask you to imagine you have read about the following
+    scenario, describing a debate on a recent College Campus.
+  arms:
+    # Q GROUP1 (simple 52-61)
+    - raw: 1
+      condition_num: 0
+      factors: {group: antifa, frame: none}
+      text: |-
+        Antifa Denied Permit to Protest on Campus
+        Columbus, OH
+
+        “A debate on the merits of free speech erupted recently when the student chapter of the controversial far-left group Antifa applied for a permit to demonstrate on the campus of Ohio State University.
+
+        Citing safety concerns, the university initially denied the organization the permit, arguing that their presence would endanger college students. They cited a recent incident in Berkeley, CA where three Antifa members and two bystanders were injured by rocks thrown in an altercation between the group and counter protesters.
+
+        A member of the local Antifa group, Luke Vargas, promised to bring an appeal to the desk of the University President.
+
+        When asked to comment, a University spokesman promised that a final decision on whether the rally would be permitted would be made by this Thursday, three days before the march is scheduled to take place on Sunday.”
+      items:
+        0:
+          outcome_var: F1A
+          outcome_question: |-
+            Please indicate the degree to which you agree/disagree with the following statement.
+
+            Antifa should be allowed to conduct their demonstration at Ohio State University, even if there are some safety concerns.
+    # Q GROUP2 (simple 68-77)
+    - raw: 2
+      condition_num: 1
+      factors: {group: antifa, frame: cancel_culture}
+      text: |-
+        Antifa Denied Permit to Protest on Campus, Provoking Debate About “Cancel Culture”
+        Columbus, OH
+
+        “A debate on the merits of free speech erupted recently when the student chapter of the controversial far-left group Antifa applied for a permit to demonstrate on the campus of Ohio State University.
+
+        Citing safety concerns, the university initially denied the organization the permit, arguing that their presence would endanger college students. They cited a recent incident in Berkeley, CA where three Antifa members and two bystanders were injured by rocks thrown in an altercation between the group and counter protesters.
+
+        A member of the local Antifa group, Luke Vargas, is appealing the decision, arguing that the permit denial represented “cancel culture run amok,” and the University was simply “afraid to hear the truth.”
+
+        When asked to comment, a University spokesman promised that a final decision on whether the rally would be permitted would be made by this Thursday, three days before the march is scheduled to take place.”
+      items:
+        0:
+          outcome_var: F1A
+          outcome_question: |-
+            Please indicate the degree to which you agree/disagree with the following statement.
+
+            Antifa should be allowed to conduct their demonstration at Ohio State University, even if there are some safety concerns.
+    # Q GROUP3 (simple 84-93)
+    - raw: 3
+      condition_num: 2
+      factors: {group: proud_boys, frame: none}
+      text: |-
+        The Proud Boys Denied Permit to Protest on Campus
+        Columbus, OH
+
+        “A debate on the merits of free speech erupted recently when the student chapter of the controversial far-right organization the Proud Boys applied for a permit to demonstrate on the campus of Ohio State University.
+
+        Citing safety concerns, the university initially denied the organization the permit, arguing that their presence would endanger college students. They cited a recent incident in Berkeley, CA where three Proud Boys members and two bystanders were injured by rocks thrown in an altercation between the group and counter protesters.
+
+        A member of the local Proud Boys chapter, Luke Vargas, promised to bring an appeal to the desk of the University President.
+
+        When asked to comment, a University spokesman promised that a final decision on whether the rally would be permitted would be made by this Thursday, three days before the march is scheduled to take place on Sunday.”
+      items:
+        0:
+          outcome_var: F1B
+          outcome_question: |-
+            Please indicate the degree to which you agree/disagree with the following statement.
+
+            The Proud Boys should be allowed to conduct their demonstration at Ohio State University, even if there are some safety concerns.
+    # Q GROUP4 (simple 100-109)
+    - raw: 4
+      condition_num: 3
+      factors: {group: proud_boys, frame: cancel_culture}
+      text: |-
+        The Proud Boys Denied Permit to Protest on Campus, Provoking Debate About “Cancel Culture”
+        Columbus, OH
+
+        “A debate on the merits of free speech erupted recently when the student chapter of the controversial far-right group The Proud Boys applied for a permit to demonstrate on the campus of Ohio State University.
+
+        Citing safety concerns, the university initially denied the organization the permit, arguing that their presence would endanger college students. They cited a recent incident in Berkeley, CA where three Proud Boys members and two bystanders were injured by rocks thrown in an altercation between the group and counter protesters.
+
+        A member of the local Proud Boys chapter, Luke Vargas, is appealing the decision, arguing that the permit denial represented “cancel culture run amok,” and the University was simply “afraid to hear the truth.”
+
+        When asked to comment, a University spokesman promised that a final decision on whether the rally would be permitted would be made by this Thursday, three days before the march is scheduled to take place.”
+      items:
+        0:
+          outcome_var: F1B
+          outcome_question: |-
+            Please indicate the degree to which you agree/disagree with the following statement.
+
+            The Proud Boys should be allowed to conduct their demonstration at Ohio State University, even if there are some safety concerns.
+
+outcomes:
+  # No `var` on task 0: each arm names F1A or F1B in its items.
+  - task_num: 0
+    question: |-
+      Please indicate the degree to which you agree/disagree with the following statement.
+
+      [group] should be allowed to conduct their demonstration at Ohio State University, even if there are some safety concerns.
+    scale: {min: 1, max: 7, min_label: "Strongly agree", max_label: "Strongly disagree", mid_label: "Neither agree nor disagree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: F2
+    task_num: 1
+    question: |-
+      Generally speaking, do you agree or disagree with the following statement:
+
+      “Cancel culture is a big problem in today’s society.”
+    scale: {min: 1, max: 5, min_label: "Definitely agree that it is a problem", max_label: "Definitely disagree that it is a problem", mid_label: "Neither agree nor disagree/neutral"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+missing_codes: [77, 98, 99]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+persona_label_rewrite:
+  # Cut by the .dta label limit; restored word-for-word from S's RELIG list.
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah's Witness, etc.)"
+
+persona_missing:
+  PARTYID7: [-1]
+  IDEO: [-1]
+  ATTEND: [98]
+  # 6 is a top code (no value label; holds households of 6 or more by the HH
+  # member counts), so it is left empty rather than rendered as an exact size.
+  HHSIZE: [6]
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PARTYID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND

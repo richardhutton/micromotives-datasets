@@ -378,3 +378,26 @@ def test_the_fast_yaml_parser_reads_exactly_what_safe_load_reads() -> None:
         "g: '007'\n"
     )
     assert recipe_mod.parse_yaml(text) == yaml.safe_load(text)
+
+
+def test_an_empty_item_recode_drops_that_cell_and_only_that_cell(
+    fixture_sav, fixture_recipe
+) -> None:
+    """`response_recode: {}` on one arm's item builds no rows for that cell.
+
+    hz5rt uses it to leave out a recall check only in the arms whose screen
+    answers it (26 Nov 2026). `recode_for` must test `is not None`, never
+    truthiness: an `if item.response_recode:` would fall back to the outcome's
+    map and silently restore every row of the check.
+    """
+    from micromotives_datasets.pipeline.build import build_rows
+    from micromotives_datasets.recipe import ItemOverride
+    from micromotives_datasets.sources import spss
+
+    arm = fixture_recipe.condition.arms[0]
+    arm.items = {0: ItemOverride(response_recode={})}
+    assert fixture_recipe.recode_for(arm, fixture_recipe.outcomes[0]) == {}
+    rows = list(build_rows(spss.read(fixture_sav), fixture_recipe))
+    cells = {(r.condition_num, r.task_num) for r in rows}
+    assert (0, 0) not in cells
+    assert {(0, 1), (1, 0), (1, 1)} <= cells
