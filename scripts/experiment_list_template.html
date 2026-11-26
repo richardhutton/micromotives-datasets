@@ -44,6 +44,7 @@ th{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
 .list .t{font-weight:600}
 .list .d{color:var(--ink);margin-top:2px}
 .list .x{color:var(--muted);font-size:12.5px;margin-top:2px}
+.list td.cat{overflow-wrap:anywhere}
 .list .why{color:var(--muted);font-size:12.5px;margin-top:4px}
 .note{color:var(--muted);font-size:12.5px;margin:10px 0 0}
 </style>
@@ -133,7 +134,7 @@ function render(){
     <td><div class="t">${esc(r.title)}</div>${r.description ? `<div class="d">${esc(r.description)}</div>` : ""}${r.details ? `<div class="x">${esc(r.details)}</div>` : ""}</td>
     <td>${esc(r.area || "")}</td>
     <td class="${r.kind === "Not labelled" ? "why" : ""}">${esc(r.kind || "Not labelled")}</td>
-    <td>${esc(r.category)}</td>
+    <td class="cat">${esc(r.category).replace(/\//g, "/<wbr>")}</td>
     <td><span class="pill ${cls(r.status)}">${esc(r.status)}</span>${r.reason ? `<div class="why">${esc(r.reason)}</div>` : ""}</td>
     <td class="num">${r.novelty == null ? "" : r.novelty.toFixed(2)}</td>
     <td class="num">${r.next ?? ""}</td>
