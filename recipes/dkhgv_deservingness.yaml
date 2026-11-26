@@ -1,0 +1,264 @@
+study_id: dkhgv
+source: tess
+title: "Attitudes toward Veterans: Deservingness List Experiment (Kleykamp, TESS2 077)"
+data_file: Data/unz/TESS2_077_Kleykamp_client.sav
+experiment: deservingness
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study: stage 1 of the two-stage SFT). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS2 077 (Meredith Kleykamp; Knowledge Networks), July 2011 (fielded 16-22
+  July). The .sav has 4,142 rows, CaseID unique. Deposit OSF dkhgv:
+  Data/Kleykamp129.zip (unpacked to Data/unz/) holds the .sav, the fielded
+  questionnaire "TESS2 077 - Kleykamp_FINAL.docx" (Q below, from textutil;
+  no embedded images), the response-rate report and the panel methodology.
+  Proposal/kleykamp129.pdf is the proposal (not used for wording).
+
+  Two list experiments on attitudes toward recent veterans share one
+  three-group assignment; each is its own recipe: this one (deservingness,
+  Q4-Q6) and dkhgv_social_distance (Q1-Q3).
+
+
+  DESIGN
+
+  XTESS077 (Q Table 1; 1,366 / 1,397 / 1,379): Group A answered the 4-item
+  social-distance list (Q1, with "A recent veteran of the wars in
+  Iraq/Afghanistan") and the deservingness direct grid (Q6); Group B the
+  social-distance direct grid (Q3) and the 4-item deservingness list (Q4);
+  Group C both 3-item control lists (Q2 and Q5, no veteran item). Routing
+  checked in the .sav: Q1 is answered by exactly Group A, Q3_1-4 by exactly
+  Group B, Q2 by exactly Group C; likewise Q4 by exactly Group B, Q6_1-4 by
+  exactly Group A, Q5 by exactly Group C.
+  Arms here: raw 2 -> 0 list_with_veteran (Q4), raw 1 -> 1 direct (Q6 grid),
+  raw 3 -> 2 list_without_veteran (Q5), numbered as the sibling recipe so
+  condition 0 is the 4-item list in both. Factor: format.
+  The other experiment's question sat on a neighbouring screen for every
+  respondent (Group A: Q1 then Q6; Group B: Q3 then Q4; Group C: Q2 and Q5
+  in a random order recorded in Q2Q5_Order_1-2). It is not stimulus for
+  this experiment and is not narrated (CONVENTIONS, Sequence signposting).
+
+
+  CONDITION TEXT
+
+  Each arm's screen word-for-word (Q 172-215): the stem, the question, and
+  the list as bullets. Q4 and Q5 break the line after the stem, kept. Typography normalised (trailing and repeated spaces).
+  ITEM ORDER: every list and grid shuffled its items per respondent and
+  recorded the order ("[SP; Randomize; record order of 4 list items]"). The
+  .sav's Qk_Order_j variables are labelled with item j's text and take values
+  1..n, read as the position item j was shown in (the same reading as
+  53kjy's Order_Q1_Statement_j, which its checker confirmed); each row lists
+  the items in that respondent's recorded order through `line_order_vars`.
+  The grid's YES / NO column headings are carried by the scale instruction.
+  Nothing is added to the condition by us.
+
+
+  OUTCOMES
+
+  0: the count, the list arms only: Q's own question sentence ("How many of
+  these programs ... just how many in total."); 0-4 (arm 0) or 0-3 (arm 2);
+  the .sav codes 1..5 for the answers 0..4 (value labels '0'..'4'), recoded
+  to the number shown.
+  1-4: the direct grid, arm 1 only, one row per item (CONVENTIONS, "One stem,
+  several labelled answer fields"): Q's own instruction sentence, then one
+  sentence of ours naming the row, "Report only your answer for “<item>”."
+  (added by us; the item is Q's own wording). 1 YES, 2 NO.
+  Missing: -1 Refused.
+  QC rule 10 warns that arms 0 and 2 are measured on 1 outcome against arm
+  1's 4. That is the design: a list arm answers one count, the direct arm
+  one answer per item; no outcome variable is missing for any arm.
+  NOT BUILT: Q7 (days of news use, asked of all after both experiments); it
+  cannot be attributed to either experiment's condition alone, and is not an
+  outcome either was designed to move.
+
+
+  PERSONA
+
+  Knowledge Networks profile, the same map as the sibling KN recipes (3ydty,
+  4zwv2): PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP, PPMARIT, PPWORK,
+  PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET, and the merged
+  public-affairs preloads XPARTY7, XIDEO, XREL1, XREL2. No PP* -1/-2 occurs.
+  persona_missing from the value labels (none occurs; blanks: XIDEO 20,
+  XREL1 8, XREL2 677, of which 653 are XREL1 13 "None", not asked
+  attendance): XPARTY7 8 "Dummy", 9 "Missing"; XIDEO -1, 8, 9; XREL1 -1, 14;
+  XREL2 -1, 7, 8, 9. XREL1 12 "Other non-Christian, please specify" is a real
+  answer; its label is rewritten to "Other non-Christian" (Q's REL1 list).
+  pppa0068 / pppa0069 (own and family military service) are in the file and
+  deliberately NOT persona: they sit in the same domain as the outcome (the
+  domain rule), and the veteran item would make the answer partly derivable.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Assignment: a REVIEW, XTESS077 at 0.58 (NONE_OF_THESE 0.28). Accepted: it
+  is Q's declared assignment (Samvar: "XTESS077 (1= Group A, 2= Group B, 3=
+  Group C)") and the routing check above confirms it.
+  Accepted: PPAGE, PPGENDER, PPINCIMP, PPETHM, PPWORK, PPMARIT, XREL1 (1.00),
+  PPHHSIZE (0.99); every "Dummy" (REVIEW, non_answer 0.50-0.56) and
+  "Missing"/"Refused" label as non-answers; XREL1 12 as
+  answer_with_boilerplate (0.98), hence the rewrite.
+  OVERRULED: education, PPEDUC (0.97) over PPEDUCAT (0.02): PPEDUCAT used,
+  as all 55 KN recipes and the crosswalk built for them. Region, a REVIEW
+  (PPREG4 0.63 vs ppreg9 0.28): PPREG4 used, agreeing with Jev.
+  Party, ideology, attendance and the housing / area / internet fields were
+  not among its fields or were past its cap (40 of 75 columns); mapped by
+  hand from their labels, as the siblings.
+  Section 4: all 6 directives parse; none gates stimulus text.
+  Jev changed no decision.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set study (stage 1, US SocSci210
+  rebuild). Veterans of the wars in Iraq/Afghanistan, US taxes and Congress are a
+  US framing here.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): see
+  dkhgv_social_distance.yaml; same check, both recipes. About 75% of respondents
+  saw a social-distance screen first (a different experiment; not narrated).
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): the crosscheck compares the whole
+  study, so it FAILS against either recipe alone; it is structure only. They
+  build both experiments as one study of 6 conditions and 2 tasks (16,465
+  rows = our 8,283 + 8,182). This experiment is their task 1: rows per
+  condition (1,388 / 5,419 / 1,375) and the response distribution
+  (0..4: 178 / 3,959 / 3,114 / 868 / 63) equal ours exactly. Their direct-grid condition pools the
+  four items into one task, four rows per respondent; ours keeps one task
+  per item. Their text paraphrases Q ("I don't want to know which ones", the
+  items numbered in Q's order, never the respondent's recorded order).
+  Built without --crosscheck.
+
+condition:
+  source_var: XTESS077
+  factors: [format]
+  considered_and_rejected:
+    Q2Q5_Order_1: "the order of Group C's two control lists (Q2, Q5); each list is its own experiment's stimulus, so the order is not narrated (see notes)"
+    pppa0068: "own military service: same domain as the outcome, not persona (see notes)"
+  arms:
+    # Q 172-186
+    - raw: 2
+      condition_num: 0
+      factors: {format: list_with_veteran}
+      text: &a_text |-
+        Your taxes support numerous programs, including the ones listed below.
+        How many of these programs should the government spend more to support? We don’t want to know which ones, just how many in total.
+        • Health care for veterans of the wars in Iraq/Afghanistan
+        • Improvements in elementary school education
+        • Regular pay raises for members of Congress
+        • Repairing infrastructure such as roads and bridges
+      items:
+        0:
+          outcome_var: Q4
+          condition_text: *a_text
+          line_order_vars: [Q4_Order_1, Q4_Order_2, Q4_Order_3, Q4_Order_4]
+    # Q 203-210
+    - raw: 1
+      condition_num: 1
+      factors: {format: direct}
+      text: &b_text |-
+        Your taxes support numerous programs, including the ones listed below. Please indicate whether or not you think the government should spend more to support each of these programs.
+        • Health care for veterans of the wars in Iraq/Afghanistan
+        • Improvements in elementary school education
+        • Regular pay raises for members of Congress
+        • Repairing infrastructure such as roads and bridges
+      items:
+        1: &b_item {condition_text: *b_text, line_order_vars: [Q6_Order_1, Q6_Order_2, Q6_Order_3, Q6_Order_4]}
+        2: *b_item
+        3: *b_item
+        4: *b_item
+    # Q 188-200
+    - raw: 3
+      condition_num: 2
+      factors: {format: list_without_veteran}
+      text: &c_text |-
+        Your taxes support numerous programs, including the ones listed below.
+        How many of these programs should the government spend more to support? We don’t want to know which ones, just how many in total.
+        • Improvements in elementary school education
+        • Regular pay raises for members of Congress
+        • Repairing infrastructure such as roads and bridges
+      items:
+        0:
+          outcome_var: Q5
+          condition_text: *c_text
+          line_order_vars: [Q5_Order_1, Q5_Order_2, Q5_Order_3]
+          scale: {min: 0, max: 3}
+          response_recode: {1: 0, 2: 1, 3: 2, 4: 3}
+
+# Task 0's `var` is Q4 (Group B's list); Group C's item overrides it with Q5, and
+# Group A never answered a list (Q4 is blank for all 1,366), so it has no task 0.
+outcomes:
+  - var: Q4
+    task_num: 0
+    question: How many of these programs should the government spend more to support? We don’t want to know which ones, just how many in total.
+    scale: {min: 0, max: 4}
+    # The .sav codes the answers 0..4 as 1..5 (value labels '0'..'4'). At outcome
+    # level rather than on Group B's item so QC rule 4 sees it (rule 4's union of
+    # recodes does not read item-level maps); Group C's item overrides it.
+    response_recode: {1: 0, 2: 1, 3: 2, 4: 3, 5: 4}
+  - var: Q6_1
+    task_num: 1
+    question: |-
+      Please indicate whether or not you think the government should spend more to support each of these programs.
+      Report only your answer for “Health care for veterans of the wars in Iraq/Afghanistan”.
+    scale: &yesno {min: 1, max: 2, min_label: "YES", max_label: "NO"}
+  - var: Q6_2
+    task_num: 2
+    question: |-
+      Please indicate whether or not you think the government should spend more to support each of these programs.
+      Report only your answer for “Improvements in elementary school education”.
+    scale: *yesno
+  - var: Q6_3
+    task_num: 3
+    question: |-
+      Please indicate whether or not you think the government should spend more to support each of these programs.
+      Report only your answer for “Regular pay raises for members of Congress”.
+    scale: *yesno
+  - var: Q6_4
+    task_num: 4
+    question: |-
+      Please indicate whether or not you think the government should spend more to support each of these programs.
+      Report only your answer for “Repairing infrastructure such as roads and bridges”.
+    scale: *yesno
+
+response_recode: {1: 1, 2: 2}
+
+missing_codes: [-1]
+
+persona_missing:
+  XPARTY7: [8, 9]
+  XIDEO: [-1, 8, 9]
+  XREL1: [-1, 14]
+  XREL2: [-1, 7, 8, 9]
+
+persona_label_rewrite:
+  XREL1:
+    12: "Other non-Christian"
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: XPARTY7
+  ideology: XIDEO
+  religion: XREL1
+  religious_attendance: XREL2

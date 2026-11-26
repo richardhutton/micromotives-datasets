@@ -1,0 +1,349 @@
+study_id: zb5nv
+source: tess
+title: "Party Labels, Automaticity, and the Flexible Correction Model (Bergan, TESS2 102)"
+data_file: unzipped/TESS2_102_Bergan_Client.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study: stage-1 training). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS2 102 (Daniel Bergan; Knowledge Networks KnowledgePanel), fielded 21
+  February - 2 March 2012 (response rate report: 1,913 fielded, 1,206
+  completed). The .sav has 1,206 rows, CaseID unique. Deposit OSF zb5nv:
+  Data/Bergan208.zip (unpacked to unzipped/) holds the .sav, the response
+  rate report (.doc), the panel methodology (pdf) and the questionnaire
+  "TESS2 102 Bergan_FINAL.docx" (Q below, from textutil,
+  data/raw/zb5nv/survey.txt; line numbers 1-based). Proposal/Bergan208.pdf
+  is the proposal, not used for wording. Q carries no pictures
+  ("Multi-Media n", Q line 31 area).
+
+
+  DESIGN
+
+  XTESS102 (1-6), Q's Samvar block: 3 party labels (1/4 Republicans
+  propose, 2/5 Democrats propose, 3/6 no party: "Policymakers" / "members of
+  Congress") x 2 instruction (1-3 the bias-correction sentence, 4-6 not).
+  Counts 199/203/193/211/208/192, no blanks. condition_num = raw - 1.
+  Factors: party_label (republican | democrat | none), instruction (yes | no).
+  Every outcome was asked of every arm (Q: "Randomizations end here").
+
+
+  CONDITION TEXT
+
+  Each arm is the article screen (Q 107-115) with its fills resolved by the
+  arm's XTESS102, then the instruction screen (Q 122 for 1-3, Q 127 for
+  4-6), word-for-word; one blank line between paragraphs. Fills: headline
+  Republicans / Democrats / Policymakers; proposers Republicans / Democrats /
+  members of Congress; opponents Democrats / Republicans / Other members of
+  Congress; Strauss "a Republican / Democratic / (nothing) Representative";
+  Lawrence "a Democratic and / Republican and / (nothing) a vocal opponent".
+  The arm texts were rendered from Q by a script applying the fills
+  (scratchpad zb5nv_arms.py), not retyped.
+  THE NO-PARTY FILL: Q gives no insert for arms 3/6 in the two quote
+  attributions, so the literal result is "said Bill Strauss, a
+  Representative who supports the plan" and "said Representative Andrew
+  Lawrence, a a vocal opponent of the plan". The doubled "a" is Q's own words
+  with the fill empty, kept as Q prints it; whether the fielded screen showed
+  it cannot be determined from the deposit. Flagged for the checker.
+  The instruction screen is kept in every arm (the no-instruction version is
+  the same text without its last sentence): it is the second factor.
+  No shared_context: the shared prefix is the two-line masthead and date,
+  whose line breaks a space-joined prefix would lose, so the article is
+  repeated per arm whole.
+  Typography: curly quotes and apostrophes straightened, tabs and double
+  spaces collapsed, the space before "." and "," left by empty fills removed.
+  LEFT OUT: QA1, QA2 (interest in politics, attention to news): asked
+  BEFORE assignment, of everyone, so not outcomes of the manipulation. The
+  debriefing.
+
+
+  OUTCOMES (9 tasks)
+
+  0-3: QB1-QB4, the grid stem (Q 131) then the statement (Q 144-150), then
+  "Report only your answer for this statement." (ours, as jmtyn). 1 Disagree
+  strongly .. 7 Agree strongly. B4 keeps Q's capitals ("I OPPOSE").
+  4-7: QC1-QC4, influence of party labels on people / on you, 1 Not
+  influenced at all .. 7 Very strongly influenced. 8: QC5, 1 Disagree strongly
+  .. 7 Agree strongly. Each C item carries the display screen that preceded
+  them (Q 159-161) word-for-word as part of its question: shown to everyone,
+  identical across arms. QC3's last scale label in Q reads "Very strongly
+  influenced effect"; the .sav label and the other three items say "Very
+  strongly influenced", taken as Q's stray word.
+  NOT BUILT: QC6, the recall check ("Can you recall, based on the article you
+  read, who supports ..."): its answer is read off the condition (1,188 answers
+  excluded). Missing: -1 Refused on every item (22-51 per item), dropped.
+
+
+  PERSONA
+
+  KnowledgePanel profile as the sibling GfK recipes (jmtyn, 9263n): PPAGE,
+  PPGENDER, PPEDUCAT, PPETHM, PPINCIMP, PPMARIT, PPWORK, PPREG4, PPHHSIZE,
+  PPHOUSE, PPRENT, PPMSACAT, PPNET, and the panel preloads XPARTY7, XIDEO,
+  XREL1, XREL2. The client file has no DOV_ merges; here no 9 "Missing"
+  occurs on XPARTY7 (unlike 9263n), so it is mapped. Blanks only: XIDEO 8,
+  XREL1 2, XREL2 199 (REL2 not asked when REL1 = None, 193, plus blanks). No
+  -1, -2, 8 Dummy or 9 Missing code occurs on any mapped variable, so none is
+  declared (a declaration nothing exercises is untested).
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Assignment: XTESS102 (1.00), accepted. Persona accepted: PPAGE, PPGENDER,
+  PPINCIMP, PPETHM, PPWORK, PPMARIT, XREL1, PPHHSIZE (0.99-1.00).
+  OVERRULED: education PPEDUC (0.99; PPEDUCAT 0.01): PPEDUCAT, as every GfK
+  TESS recipe and its crosswalk; PPEDUC is the same construct, finer.
+  OVERRULED: region, a REVIEW, ppreg9 (0.50) vs PPREG4 (0.49): PPREG4, as
+  every GfK recipe. Not proposed by Jev, added by hand: XPARTY7, XIDEO,
+  XREL2, PPHOUSE, PPRENT, PPMSACAT, PPNET (NET not asked, capped at 40 of
+  41). Labels: REVIEW "Dummy" on XPARTY7/XIDEO/XREL2 as non-answer (0.52-0.60):
+  agreed, and moot, no Dummy occurs. QC6 "I don't recall" non-answer (0.98):
+  moot, QC6 not built. REVIEW on the XTESS102 labels and PPSTATEN 'ID': not
+  persona-relevant. Section 4: all 13 directives parse. Jev changed no
+  decision.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set study (stage 1, US SocSci210
+  rebuild). US Medicare and US party politics.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all 6 arms rebuilt
+  from Q with the fills applied independently, empty diff; per-condition counts
+  and the 1-7 distributions equal SocSci210's after its 4,1,5,2,6,3 order;
+  QC6 (recall) and QA1/QA2 (pre-assignment) rightly left out. The no-party arms'
+  "a a vocal opponent" is Q's literal "a" next to an empty fill; kept as
+  printed (removing it would delete a word on a guess), flagged here.
+
+
+  ANSWER KEY
+
+  SocSci210: 4 tasks (QB1-QB4) x 6 conditions, their condition numbering a
+  different order (0 Republican no-instruction, 1 Republican instruction, ...).
+  Their condition text is a summary ("You read a New York Times article
+  stating that Republican policymakers propose ...", narrated), not the
+  article, and they leave out QC1-QC5.
+  Crosscheck (26 Nov 2026) FAILS on totals only because we also build
+  QC1-QC5: ours 10,572 rows in 9 tasks, theirs 4,705 in 4. Their four tasks
+  equal our tasks 0-3 row for row (1,180 / 1,174 / 1,174 / 1,177). Restricted
+  to QB1-QB4, the .sav gives per XTESS102 1-6: 778 / 800 / 741 / 828 / 816 /
+  742, which is exactly their conditions 1, 3, 5, 0, 2, 4 (raw 4 -> their 0,
+  1 -> 1, 5 -> 2, 2 -> 3, 6 -> 4, 3 -> 5), and the response distribution
+  1-7 is 1,029 / 536 / 586 / 940 / 470 / 405 / 739, equal to theirs. Built
+  without --crosscheck.
+
+condition:
+  source_var: XTESS102
+  factors: [party_label, instruction]
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {party_label: republican, instruction: "yes"}
+      text: |-
+        The following story was cut and pasted from The New York Times' online edition.
+        March 14, 2011, 2:54 pm
+        Republicans Propose Panel to Limit Government Spending on Health Care
+        By BRIAN STELTER
+
+        In an effort to limit federal spending on health care, Republicans propose to create an independent commission with the power to ensure that Medicare only pays for procedures with demonstrated medical value. The commission, called the Independent Payment Advisory Board (IPAB), would consist of 15 appointed members. Democrats oppose the proposed commission, saying that cuts to Medicare would limit patients' access to procedures that they and their physician select.
+
+        Supporters of the plan cite recent reports showing U.S. healthcare costs increased to 16.9 percent of GDP in 2008 and are expected to increase at a rate two times higher than the current rate of inflation. "Anyone who is worried about the federal budget should focus on healthcare costs," said Bill Strauss, a Republican Representative who supports the plan. "Establishing an independent commission to contain Medicare's growth to more reasonable rates will significantly lower the amount that the federal government spends on healthcare."
+
+        Opponents, however, cite concerns over turning decisions about what constitutes quality care over to a governmental commission. "This plan is giving the government too much power to make decisions that should be left to the individual," said Representative Andrew Lawrence, a Democratic and a vocal opponent of the plan. "We should be putting American consumers back in charge of their choices about healthcare coverage and care, not giving government bureaucrats more power over these decisions."
+
+        Further debate about the creation of the commission is expected to continue in the coming weeks.
+
+        We are going to ask a series of questions about your attitudes. Please answer the following questions about your attitudes about politics by selecting the appropriate option. Please try not to let irrelevant factors influence your responses or bias your judgments.
+    - raw: 2
+      condition_num: 1
+      factors: {party_label: democrat, instruction: "yes"}
+      text: |-
+        The following story was cut and pasted from The New York Times' online edition.
+        March 14, 2011, 2:54 pm
+        Democrats Propose Panel to Limit Government Spending on Health Care
+        By BRIAN STELTER
+
+        In an effort to limit federal spending on health care, Democrats propose to create an independent commission with the power to ensure that Medicare only pays for procedures with demonstrated medical value. The commission, called the Independent Payment Advisory Board (IPAB), would consist of 15 appointed members. Republicans oppose the proposed commission, saying that cuts to Medicare would limit patients' access to procedures that they and their physician select.
+
+        Supporters of the plan cite recent reports showing U.S. healthcare costs increased to 16.9 percent of GDP in 2008 and are expected to increase at a rate two times higher than the current rate of inflation. "Anyone who is worried about the federal budget should focus on healthcare costs," said Bill Strauss, a Democratic Representative who supports the plan. "Establishing an independent commission to contain Medicare's growth to more reasonable rates will significantly lower the amount that the federal government spends on healthcare."
+
+        Opponents, however, cite concerns over turning decisions about what constitutes quality care over to a governmental commission. "This plan is giving the government too much power to make decisions that should be left to the individual," said Representative Andrew Lawrence, a Republican and a vocal opponent of the plan. "We should be putting American consumers back in charge of their choices about healthcare coverage and care, not giving government bureaucrats more power over these decisions."
+
+        Further debate about the creation of the commission is expected to continue in the coming weeks.
+
+        We are going to ask a series of questions about your attitudes. Please answer the following questions about your attitudes about politics by selecting the appropriate option. Please try not to let irrelevant factors influence your responses or bias your judgments.
+    - raw: 3
+      condition_num: 2
+      factors: {party_label: none, instruction: "yes"}
+      text: |-
+        The following story was cut and pasted from The New York Times' online edition.
+        March 14, 2011, 2:54 pm
+        Policymakers Propose Panel to Limit Government Spending on Health Care
+        By BRIAN STELTER
+
+        In an effort to limit federal spending on health care, members of Congress propose to create an independent commission with the power to ensure that Medicare only pays for procedures with demonstrated medical value. The commission, called the Independent Payment Advisory Board (IPAB), would consist of 15 appointed members. Other members of Congress oppose the proposed commission, saying that cuts to Medicare would limit patients' access to procedures that they and their physician select.
+
+        Supporters of the plan cite recent reports showing U.S. healthcare costs increased to 16.9 percent of GDP in 2008 and are expected to increase at a rate two times higher than the current rate of inflation. "Anyone who is worried about the federal budget should focus on healthcare costs," said Bill Strauss, a Representative who supports the plan. "Establishing an independent commission to contain Medicare's growth to more reasonable rates will significantly lower the amount that the federal government spends on healthcare."
+
+        Opponents, however, cite concerns over turning decisions about what constitutes quality care over to a governmental commission. "This plan is giving the government too much power to make decisions that should be left to the individual," said Representative Andrew Lawrence, a a vocal opponent of the plan. "We should be putting American consumers back in charge of their choices about healthcare coverage and care, not giving government bureaucrats more power over these decisions."
+
+        Further debate about the creation of the commission is expected to continue in the coming weeks.
+
+        We are going to ask a series of questions about your attitudes. Please answer the following questions about your attitudes about politics by selecting the appropriate option. Please try not to let irrelevant factors influence your responses or bias your judgments.
+    - raw: 4
+      condition_num: 3
+      factors: {party_label: republican, instruction: "no"}
+      text: |-
+        The following story was cut and pasted from The New York Times' online edition.
+        March 14, 2011, 2:54 pm
+        Republicans Propose Panel to Limit Government Spending on Health Care
+        By BRIAN STELTER
+
+        In an effort to limit federal spending on health care, Republicans propose to create an independent commission with the power to ensure that Medicare only pays for procedures with demonstrated medical value. The commission, called the Independent Payment Advisory Board (IPAB), would consist of 15 appointed members. Democrats oppose the proposed commission, saying that cuts to Medicare would limit patients' access to procedures that they and their physician select.
+
+        Supporters of the plan cite recent reports showing U.S. healthcare costs increased to 16.9 percent of GDP in 2008 and are expected to increase at a rate two times higher than the current rate of inflation. "Anyone who is worried about the federal budget should focus on healthcare costs," said Bill Strauss, a Republican Representative who supports the plan. "Establishing an independent commission to contain Medicare's growth to more reasonable rates will significantly lower the amount that the federal government spends on healthcare."
+
+        Opponents, however, cite concerns over turning decisions about what constitutes quality care over to a governmental commission. "This plan is giving the government too much power to make decisions that should be left to the individual," said Representative Andrew Lawrence, a Democratic and a vocal opponent of the plan. "We should be putting American consumers back in charge of their choices about healthcare coverage and care, not giving government bureaucrats more power over these decisions."
+
+        Further debate about the creation of the commission is expected to continue in the coming weeks.
+
+        We are going to ask a series of questions about your attitudes. Please answer the following questions about your attitudes about politics by selecting the appropriate option.
+    - raw: 5
+      condition_num: 4
+      factors: {party_label: democrat, instruction: "no"}
+      text: |-
+        The following story was cut and pasted from The New York Times' online edition.
+        March 14, 2011, 2:54 pm
+        Democrats Propose Panel to Limit Government Spending on Health Care
+        By BRIAN STELTER
+
+        In an effort to limit federal spending on health care, Democrats propose to create an independent commission with the power to ensure that Medicare only pays for procedures with demonstrated medical value. The commission, called the Independent Payment Advisory Board (IPAB), would consist of 15 appointed members. Republicans oppose the proposed commission, saying that cuts to Medicare would limit patients' access to procedures that they and their physician select.
+
+        Supporters of the plan cite recent reports showing U.S. healthcare costs increased to 16.9 percent of GDP in 2008 and are expected to increase at a rate two times higher than the current rate of inflation. "Anyone who is worried about the federal budget should focus on healthcare costs," said Bill Strauss, a Democratic Representative who supports the plan. "Establishing an independent commission to contain Medicare's growth to more reasonable rates will significantly lower the amount that the federal government spends on healthcare."
+
+        Opponents, however, cite concerns over turning decisions about what constitutes quality care over to a governmental commission. "This plan is giving the government too much power to make decisions that should be left to the individual," said Representative Andrew Lawrence, a Republican and a vocal opponent of the plan. "We should be putting American consumers back in charge of their choices about healthcare coverage and care, not giving government bureaucrats more power over these decisions."
+
+        Further debate about the creation of the commission is expected to continue in the coming weeks.
+
+        We are going to ask a series of questions about your attitudes. Please answer the following questions about your attitudes about politics by selecting the appropriate option.
+    - raw: 6
+      condition_num: 5
+      factors: {party_label: none, instruction: "no"}
+      text: |-
+        The following story was cut and pasted from The New York Times' online edition.
+        March 14, 2011, 2:54 pm
+        Policymakers Propose Panel to Limit Government Spending on Health Care
+        By BRIAN STELTER
+
+        In an effort to limit federal spending on health care, members of Congress propose to create an independent commission with the power to ensure that Medicare only pays for procedures with demonstrated medical value. The commission, called the Independent Payment Advisory Board (IPAB), would consist of 15 appointed members. Other members of Congress oppose the proposed commission, saying that cuts to Medicare would limit patients' access to procedures that they and their physician select.
+
+        Supporters of the plan cite recent reports showing U.S. healthcare costs increased to 16.9 percent of GDP in 2008 and are expected to increase at a rate two times higher than the current rate of inflation. "Anyone who is worried about the federal budget should focus on healthcare costs," said Bill Strauss, a Representative who supports the plan. "Establishing an independent commission to contain Medicare's growth to more reasonable rates will significantly lower the amount that the federal government spends on healthcare."
+
+        Opponents, however, cite concerns over turning decisions about what constitutes quality care over to a governmental commission. "This plan is giving the government too much power to make decisions that should be left to the individual," said Representative Andrew Lawrence, a a vocal opponent of the plan. "We should be putting American consumers back in charge of their choices about healthcare coverage and care, not giving government bureaucrats more power over these decisions."
+
+        Further debate about the creation of the commission is expected to continue in the coming weeks.
+
+        We are going to ask a series of questions about your attitudes. Please answer the following questions about your attitudes about politics by selecting the appropriate option.
+
+outcomes:
+  - var: QB1
+    task_num: 0
+    question: |-
+      Please indicate to what extent you agree with the following statements about the Independent Payment Advisory Board, the proposed commission that would limit federal spending on health care by paying only for procedures that have demonstrated medical value.
+      I support establishing the Independent Payment Advisory Board
+      Report only your answer for this statement.
+    scale: &agree {min: 1, max: 7, min_label: "Disagree strongly", max_label: "Agree strongly"}
+  - var: QB2
+    task_num: 1
+    question: |-
+      Please indicate to what extent you agree with the following statements about the Independent Payment Advisory Board, the proposed commission that would limit federal spending on health care by paying only for procedures that have demonstrated medical value.
+      Medical procedures should be evaluated by an independent panel, and only those that have been demonstrated to work should be covered by Medicare.
+      Report only your answer for this statement.
+    scale: *agree
+  - var: QB3
+    task_num: 2
+    question: |-
+      Please indicate to what extent you agree with the following statements about the Independent Payment Advisory Board, the proposed commission that would limit federal spending on health care by paying only for procedures that have demonstrated medical value.
+      If Medicare only pays for procedures that demonstrate value, patients' access to treatments that they and their physician select will be limited.
+      Report only your answer for this statement.
+    scale: *agree
+  - var: QB4
+    task_num: 3
+    question: |-
+      Please indicate to what extent you agree with the following statements about the Independent Payment Advisory Board, the proposed commission that would limit federal spending on health care by paying only for procedures that have demonstrated medical value.
+      I OPPOSE establishing the Independent Payment Advisory Board.
+      Report only your answer for this statement.
+    scale: *agree
+  - var: QC1
+    task_num: 4
+    question: |-
+      We are interested in your beliefs about the impact of party labels on people's policy attitudes. Some think that people are more likely to support policies proposed by policymakers from their own party and more likely to oppose policies supported by policymakers from the opposite party. Others think that party labels have no effect on people's policy attitudes.
+
+      Please answer the following questions about the influence of party labels.
+
+      Generally speaking, when thinking about whether or not they support a particular policy, how much do you think people are influenced by which party supports the policy?
+    scale: &influence {min: 1, max: 7, min_label: "Not influenced at all", max_label: "Very strongly influenced"}
+  - var: QC2
+    task_num: 5
+    question: |-
+      We are interested in your beliefs about the impact of party labels on people's policy attitudes. Some think that people are more likely to support policies proposed by policymakers from their own party and more likely to oppose policies supported by policymakers from the opposite party. Others think that party labels have no effect on people's policy attitudes.
+
+      Please answer the following questions about the influence of party labels.
+
+      Generally speaking, when thinking about whether or not they support a particular policy, how much do you think people are influenced by which party opposes the policy?
+    scale: *influence
+  - var: QC3
+    task_num: 6
+    question: |-
+      We are interested in your beliefs about the impact of party labels on people's policy attitudes. Some think that people are more likely to support policies proposed by policymakers from their own party and more likely to oppose policies supported by policymakers from the opposite party. Others think that party labels have no effect on people's policy attitudes.
+
+      Please answer the following questions about the influence of party labels.
+
+      Generally speaking, when thinking about whether or not you support a particular policy, how much do you think you are influenced by which party supports the policy?
+    scale: *influence
+  - var: QC4
+    task_num: 7
+    question: |-
+      We are interested in your beliefs about the impact of party labels on people's policy attitudes. Some think that people are more likely to support policies proposed by policymakers from their own party and more likely to oppose policies supported by policymakers from the opposite party. Others think that party labels have no effect on people's policy attitudes.
+
+      Please answer the following questions about the influence of party labels.
+
+      Generally speaking, when thinking about whether or not you support a particular policy, how much do you think you are influenced by which party opposes the policy?
+    scale: *influence
+  - var: QC5
+    task_num: 8
+    question: |-
+      We are interested in your beliefs about the impact of party labels on people's policy attitudes. Some think that people are more likely to support policies proposed by policymakers from their own party and more likely to oppose policies supported by policymakers from the opposite party. Others think that party labels have no effect on people's policy attitudes.
+
+      Please answer the following questions about the influence of party labels.
+
+      Please state whether you agree or disagree with the following statement: In thinking about whether or not they support a particular policy, people should avoid being influenced by which party supports the policy.
+    scale: *agree
+
+missing_codes: [-1]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: XPARTY7
+  ideology: XIDEO
+  religion: XREL1
+  religious_attendance: XREL2

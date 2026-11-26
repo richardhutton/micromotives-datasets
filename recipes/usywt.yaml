@@ -1,0 +1,260 @@
+study_id: usywt
+source: tess
+title: "Deservingness of Medical Patients (Barnes and Munsch, TESS 026)"
+data_file: Data and Materials/unz/TESS026_Barnes_7March19.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study: stage 1 of the two-stage SFT). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 026 (Barnes and Munsch; NORC AmeriSpeak, web only), fielded 18 January
+  to 11 February 2019 as half of a combined TESS 026/030 survey. The .sav has
+  2,019 rows, CaseId unique. Deposit OSF usywt: "Data and
+  Materials/BarnesS26.zip" (unpacked to "Data and Materials/unz/") holds the
+  .sav (the .dta and .sas7bdat are the same data), the programming
+  questionnaire "[8041.026] TESS026 Barnes_v7clean.docx" (Q below, from
+  textutil), the codebook, field report, IRB letter and the project
+  specification (Barnes_Munsch_Project_Specification, used only for design,
+  never for wording). Proposal/ holds the proposal PDFs (not used for wording).
+
+  COMBINED SURVEY: RND_SECT put the Barnes block before or after the TESS 030
+  (Morgan) block, which is not in this deposit. Respondents who met Barnes
+  second saw "Now changing topics..." first. Neither the other block nor the
+  order is part of this condition; the Barnes block is self-contained.
+
+
+  DESIGN
+
+  A full 3 x 3 x 6 x 2 x 2 factorial vignette, between subjects, 216 cells
+  (5-15 respondents each). Five preloaded random draws: P_DISORDER
+  (leukemia / HIV / GAD), P_RACE (Black / Hispanic / White), P_NAME (six
+  names, each fixing the patient's age and sex per Q's Table 1: Jacob and
+  Sophia 6, Michael and Jennifer 40, James and Mary 75), P_NATIVE (born and
+  raised in the U.S. / in the U.S. for two years), P_CLASS (financial / food
+  services sector). P_EXP (1-216) is their joint code; built as a template
+  over the five, with dimensions in the order disorder, race, name, native,
+  sector, which makes condition_num = P_EXP - 1 exactly (checked against
+  all 216 cells in the .sav). DOV_AGE and DOV_GEND are derived from P_NAME
+  (Q, CREATE DOV) and carried as the name level's parts, so age, sex and name
+  always agree. Factors: disorder, race, name, native, sector.
+
+
+  CONDITION TEXT
+
+  DISPLAY_1 (Q 388), the fielded programming version, word-for-word with
+  every fill resolved. Two places where the researcher's summary just above
+  it (Q 385, and the specification) differs, and DISPLAY_1 is followed:
+  "the doctor diagnosed" (the summary says "doctors"), and the period after
+  the nativity clause, which DISPLAY_1 inserts only for P_NATIVE=2 ("[IF
+  P_NATIVE=2 INSERT:.]"); for P_NATIVE=1 the clause ends "the U.S." and that
+  period closes the sentence. INS_DISPLAY5 in the .sav records exactly this
+  (code '.' on the 1,002 P_NATIVE=2 rows, '' on the 1,017 others).
+  "[Name] works" for ages 40 and 75, "[Name]’s parents work" for age 6
+  (Q 388; INS_DISPLAY2 in the .sav agrees with DOV_AGE in every row).
+  Fill words are the .sav's own value labels for P_RACE, DOV_GEND (lower
+  case), P_NATIVE, P_CLASS, P_DISORDER, INS_DISPLAY3 and INS_DISPLAY4, which
+  equal Q's inserts. Nothing is added by us.
+
+
+  OUTCOMES (4 tasks; all follow the vignette, each names the patient)
+
+  0-1: Q10A and Q10B, one screen with two percentage boxes that must total
+  100% (Q 394-403). Built per CONVENTIONS "One stem, several labelled answer
+  fields": the full stem including both field labels, then one sentence of
+  ours: "Report only the percentage for “Factors outside of [name]’s
+  control”." (task 0) / "... “Factors within [name]’s control”." (task 1).
+  Added by us; the field labels are Q's own. Scale 0-100. The two are
+  complementary (B = 100 - A for the 1,843 who filled both); 998 (skipped)
+  is dropped per box, never imputed from the other: 127 respondents gave
+  A = 100 and left B blank, 19 the reverse.
+  2: Q11, percentage of prescription costs insurance should cover, 0-100;
+  777/998/999 dropped. Real answers of 98 and 99 occur and are kept, so 98
+  and 99 are NOT declared missing (Q12 drops its 98 through its recode).
+  3: Q12, sign a petition (1 Yes, add me / 2 No, do not add me), the
+  screen's text word-for-word including the NORC sentence.
+  NOT BUILT: the debriefing display (not a question) and QFINAL1-3 (survey
+  feedback, not in the .sav).
+
+
+  PERSONA
+
+  AmeriSpeak preloads, the same map as the sibling AmeriSpeak recipes
+  (5b6tf, j6xgs, 3muqx): AGE, GENDER, EDUC, RACETHNICITY, INCOME, MARITAL,
+  EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET, PHONESERVICE,
+  PARTYID7, IDEO, RELIG, ATTEND. Labels here carry no wrapping quotation
+  marks; RELIG code 1's label is severed at "Church" in the .sav, restored
+  from Q's preload table. Blanks (absent): PARTYID7 7, IDEO 2, ATTEND 22.
+  GENDER 0 "Unknown" declared missing (no occurrences). IDEO 8 "Haven’t
+  thought much about it" kept as an offered answer, as the siblings. The
+  patient's attributes (race, sex, age) are condition, never persona.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Run with --file on the .sav. Assignment: a REVIEW, P_EXP at 0.73
+  (NONE_OF_THESE 0.18). Right in substance (P_EXP is the joint cell code),
+  but the recipe declares the five component draws instead, so each factor's
+  level is structured metadata; P_EXP is a bijection of them (checked).
+  Accepted: AGE, GENDER, INCOME, EMPLOY, MARITAL, RELIG, HHSIZE (1.00), EDUC
+  over EDUC4 (0.96/0.03), RACETHNICITY (0.92, runner-up P_RACE 0.06 is the
+  vignette patient's race and must never be persona); 777/998/999 on Q11 and
+  98 on Q12 as non-answers (0.98-1.00).
+  OVERRULED: region, a REVIEW (REGION4 0.51 vs REGION9 0.37): REGION4 used,
+  agreeing with Jev, as every AmeriSpeak recipe and the crosswalk built for
+  it. IDEO 8 "Haven’t thought much about it", a REVIEW at non_answer 0.67
+  (regex disagrees): KEPT as an offered answer, as the siblings. GENDER 0
+  "Unknown" (non_answer 0.83, REVIEW): agreed, declared missing.
+  INS_DISPLAY5 '.' and '' called non-answers: moot, it is a punctuation fill,
+  not persona or outcome. Not asked (capped at 40 of 48): HOME_TYPE,
+  PHONESERVICE, HHSIZE, HH01-HH18OV; mapped by hand as the siblings. Party,
+  ideology and attendance were not among its fields; mapped by hand.
+  Section 4 scanned no questionnaire (the .docx name is not one it looks
+  for); every directive in DISPLAY_1 and Q10-Q12 was resolved by hand above.
+  Jev changed no decision.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set study (stage 1, US SocSci210
+  rebuild). US setting: insurance-funded prescriptions and US nativity.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all 2,012
+  participants' vignettes rebuilt from DISPLAY_1, 0 mismatches; condition_num =
+  P_EXP-1 everywhere; Q10A/Q10B blanks dropped, never derived (A+B = 100 for all
+  1,843 who filled both); 98/99 real percentages; every response equals the .sav.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): FAILS on structure only. Total rows
+  (7,825) and the response distribution are equal. They have 3 conditions
+  (the disorder only; the other four factors folded into the text) and 3
+  tasks: Q10A and Q10B pooled into one task (3,832 = our 1,970 + 1,862), Q11
+  (1,993) and Q12 (2,000), equal to ours. Built without --crosscheck.
+  Their text is a paraphrase ("Jennifer is a 40-year-old female White patient
+  who Jennifer works in the food services sector and has lived in the U.S.
+  ...", "They have experienced ..."), words no respondent read. Ours: 216
+  conditions, Q10A and Q10B as separate tasks.
+
+condition:
+  considered_and_rejected:
+    P_EXP: "the joint code of the five draws (P_EXP - 1 = condition_num, checked on all 216 cells); the five component variables are used so each factor is structured"
+    DOV_AGE: "derived from P_NAME (Q, CREATE DOV); carried as the name level's age part"
+    DOV_GEND: "derived from P_NAME (Q, CREATE DOV); carried as the name level's gender part"
+  template:
+    text: |-
+      {name} is a {name.age}-year-old {race} {name.gender} who {native} {name.work} in the {sector} services sector. {name.again} recently went to the doctor complaining of {disorder.symptoms}. After a full examination and assessment, the doctor diagnosed {name.again} with {disorder}, {disorder.description}.
+    outcome_questions:
+      0: &q10a |-
+        Health disorders may be attributed to a wide range of factors, such as genetics, air quality, access to safe water and healthy food, dietary choices, exercise, smoking, alcohol consumption, hygiene practices, lifestyle and more. Some of these factors may be outside of a person’s control, while some are within a person’s control. Based on what you know, how responsible were each of the following for {name}’s disorder?
+        Please assign a percentage of responsibility to each so that the overall assignment of responsibility totals 100%.
+        Factors outside of {name}’s control ___%
+        Factors within {name}’s control ___%
+        Report only the percentage for “Factors outside of {name}’s control”.
+      1: |-
+        Health disorders may be attributed to a wide range of factors, such as genetics, air quality, access to safe water and healthy food, dietary choices, exercise, smoking, alcohol consumption, hygiene practices, lifestyle and more. Some of these factors may be outside of a person’s control, while some are within a person’s control. Based on what you know, how responsible were each of the following for {name}’s disorder?
+        Please assign a percentage of responsibility to each so that the overall assignment of responsibility totals 100%.
+        Factors outside of {name}’s control ___%
+        Factors within {name}’s control ___%
+        Report only the percentage for “Factors within {name}’s control”.
+      2: >-
+        The doctor has prescribed a medication to treat {name}’s disorder. What percentage, if any, of the prescription expenses should be covered by insurance?
+      3: |-
+        The prescribed medication is not covered by {name}’s insurance plan. Would you be willing to sign a petition urging the insurance provider to cover this medication?
+        If yes, NORC will add your name and the zip code they have on file for you to the petition; however, this information will not be given to the researchers conducting this study.
+    dimensions:
+      disorder:
+        var: P_DISORDER
+        levels:
+          1: {level: leukemia, text: leukemia, parts: {symptoms: "fever, easy bruising, and recurrent nosebleeds", description: a cancer of the blood and bone marrow}}
+          2: {level: HIV, text: human immunodeficiency virus (HIV), parts: {symptoms: "muscle aches, sore throat, and painful mouth sores", description: a virus that attacks the immune system}}
+          3: {level: GAD, text: generalized anxiety disorder (GAD), parts: {symptoms: "unrealistic fears, a racing heartbeat, and shallow breathing", description: a disorder marked by excessive worry that lasts six months or longer}}
+      race:
+        var: P_RACE
+        levels:
+          1: {level: Black, text: Black}
+          2: {level: Hispanic, text: Hispanic}
+          3: {level: White, text: White}
+      name:
+        var: P_NAME
+        levels:
+          1: {level: Jacob_6_male, text: Jacob, parts: {age: "6", gender: male, work: "Jacob’s parents work", again: Jacob}}
+          2: {level: Sophia_6_female, text: Sophia, parts: {age: "6", gender: female, work: "Sophia’s parents work", again: Sophia}}
+          3: {level: Michael_40_male, text: Michael, parts: {age: "40", gender: male, work: "Michael works", again: Michael}}
+          4: {level: Jennifer_40_female, text: Jennifer, parts: {age: "40", gender: female, work: "Jennifer works", again: Jennifer}}
+          5: {level: James_75_male, text: James, parts: {age: "75", gender: male, work: "James works", again: James}}
+          6: {level: Mary_75_female, text: Mary, parts: {age: "75", gender: female, work: "Mary works", again: Mary}}
+      native:
+        var: P_NATIVE
+        levels:
+          1: {level: born_in_US, text: was born and raised in the U.S.}
+          2: {level: two_years_in_US, text: has lived in the U.S. for the past two years.}
+      sector:
+        var: P_CLASS
+        levels:
+          1: {level: financial, text: financial}
+          2: {level: food, text: food}
+
+# `question` is Q's generic form; every built row carries the cell's own
+# rendering from template.outcome_questions, naming the patient.
+outcomes:
+  - var: Q10A
+    task_num: 0
+    question: "Based on what you know, how responsible were each of the following for [name]’s disorder? Report only the percentage for “Factors outside of [name]’s control”."
+    scale: {min: 0, max: 100}
+    response_recode: &pct {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: Q10B
+    task_num: 1
+    question: "Based on what you know, how responsible were each of the following for [name]’s disorder? Report only the percentage for “Factors within [name]’s control”."
+    scale: {min: 0, max: 100}
+    response_recode: *pct
+  - var: Q11
+    task_num: 2
+    question: "The doctor has prescribed a medication to treat [name]’s disorder. What percentage, if any, of the prescription expenses should be covered by insurance?"
+    scale: {min: 0, max: 100}
+    response_recode: *pct
+  - var: Q12
+    task_num: 3
+    question: "The prescribed medication is not covered by [name]’s insurance plan. Would you be willing to sign a petition urging the insurance provider to cover this medication?"
+    scale: {min: 1, max: 2, min_label: "Yes, add me to the petition.", max_label: "No, do not add me to the petition."}
+    response_recode: {1: 1, 2: 2}
+
+response_recode: {1: 1, 2: 2}
+
+# 98 and 99 are real percentages on Q10A, Q10B and Q11, so they are not declared;
+# Q12's 98 (SKIPPED ON WEB) is dropped by its own recode.
+missing_codes: [77, 777, 998, 999]
+
+persona_missing:
+  GENDER: [0]
+
+persona_label_rewrite:
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PARTYID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND

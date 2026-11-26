@@ -1,0 +1,385 @@
+study_id: 5vyzq
+source: tess
+title: "Gender of the Judge and Reactions to a Pay-Discrimination Ruling (Nelson/Yeager, TESS3 136)"
+data_file: "Data/Nelson326_unzipped/Northwestern_TESS3-136_Nelson_Client_File.sav"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS3 136 (Nelson / Yeager; GfK KnowledgePanel, SNO 17337), fielded 17 April
+  to 1 May 2013. The .sav has 363 rows, CaseID unique. Deposit OSF 5vyzq:
+  Data/Nelson326.zip, unpacked to Data/Nelson326_unzipped/ (the .sav, the
+  fielded questionnaire "TESS3 136_Nelson_Questionnaire_FINAL.docx", the
+  response-rate report, the GfK methodology); Proposal/Nelson326.pdf is the
+  proposal. Line citations: Q = Data/Nelson326_unzipped/questionnaire_FINAL.txt
+  (textutil from the .docx), 1-based. The .docx's one picture (word/media/
+  image1.png) is referenced only from header1.xml, the page header (a logo),
+  not from any screen, so this is a text study (ledger 158 check).
+
+
+  DESIGN AND ASSIGNMENT
+
+  XTESS136 (Q 22, 44-49; .sav "Samvar: Experimental Condition", labels just
+  "1"/"2"): 1 (176), 2 (187); raw n -> condition_num n-1. One factor,
+  majority_author: in arm 1 the majority opinion is Judge Anthony Purlane's
+  (male) and the dissent Judge Margaret Beeler's; arm 2 swaps them, pronouns
+  following. Direction confirmed in the data without reading responses
+  as outcomes: Q32 (which author wrote the majority, a recall check) is "Male"
+  for 120 of 169 answering in arm 1 and "Female" for 121 of 180 in arm 2.
+
+
+  CONDITION TEXT
+
+  Each arm is its whole article, word-for-word (Q 58-68 for arm 1, Q 75-85
+  for arm 2): headline, byline, then the eight paragraphs. Nothing is hoisted
+  into shared_context: the shared opening is two whole paragraphs, and
+  shared_context joins to the arm with a single space, which would merge
+  paragraph 2 into paragraph 3; keeping the paragraphs as read wins
+  (CONVENTIONS, "Arm text"). The scripting notes ("[please format as an
+  article from New York Times]", the blue inactive hyperlinks) are layout, not
+  words, and are not rendered; the masthead, if the screen drew one, is not in
+  the deposit. TYPOGRAPHY: arm 1 prints two quotations with doubled
+  apostrophes (''paycheck accrual.'' and ''overlooks ... discrimination.''),
+  where arm 2 prints curly double quotes; arm 1's are normalised to curly
+  double quotes so the arms differ only in the names and pronouns. Runs of
+  spaces collapsed. No words added anywhere in the conditions.
+
+
+  OUTCOMES (31 tasks), every one asked of everyone after the article
+
+  Each item is its own screen ([sp]). The display screen before a group is
+  part of each of its questions' wording, word-for-word, as the stem (line 1),
+  then the question:
+    task 0      Q1 interest (display Q 89), 1 Extremely .. 5 Not at all
+                interesting.
+    tasks 1-14  Q2-Q15 (display Q 101, which names both judges): agreement
+                with the majority / dissent (1 Agree strongly .. 5 Disagree
+                strongly), how liberal the opinion / the judge is (1 Extremely
+                liberal .. 7 Extremely conservative), how knowledgeable (1
+                Extremely .. 6 Not at all) and how empathetic (1 Extremely ..
+                6 Not at all), for the majority author (Q4-Q9) and the
+                dissent author (Q10-Q15). The judge names are fills, resolved
+                per arm in Arm.items (outcome_question). Q 177-226 write the
+                arm-2 half of the Q10-Q15 fills as "XTESS=2" (sic); read as
+                XTESS136=2, the only reading under which arm 2 gets a name;
+                the .sav's own variable labels (Q10-Q15) print
+                "xtess136=2: Anthony Purlane", confirming it.
+    tasks 15-22 Q16-Q23, federal courts' legitimacy (display Q 236), 1 Agree
+                strongly .. 5 Disagree strongly.
+    tasks 23-30 Q24-Q31, modern sexism statements (display Q 304), same
+                scale.
+  Missing: -1 Refused (5-21 per item), dropped. 77/98/99 do not exist here.
+  NOT BUILT: Q32, "Was this opinion written by a male or a female?", a recall
+  check whose answer is in the condition (CONVENTIONS, "Attention and recall
+  checks"; cost 349 rows). PARTY1-4, IDEO, REL1, REL2: profile backfill items,
+  used only as persona through their merged *_COMBO variables.
+  Rows: 363 x 31 = 11,253 less 425 refusals = 10,828; participants 360 (3
+  refused every item).
+
+
+  PERSONA
+
+  GfK KnowledgePanel profile (as jmtyn): PPAGE, PPGENDER, PPEDUC, PPETHM,
+  PPINCIMP, PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT,
+  PPNET, and the merged profile items PARTY7_COMBO (party_id), IDEO_COMBO
+  (ideology), REL1_COMBO (religion), REL2_COMBO (religious_attendance).
+  persona_missing, each exercised: IDEO_COMBO -1 (5), REL1_COMBO -1 (8),
+  REL2_COMBO -1 (1); REL2_COMBO is also blank for 17. No PP* variable carries
+  -1/-2 here, so none is declared. Not mapped: ppagecat, ppagect4, PPEDUCAT
+  (coarser), ppreg9, PPSTATEN, PPHHHEAD, PPT01-PPT18OV.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Accepted: XTESS136 as the assignment (conf 0.77, REVIEW; runner-up
+  NONE_OF_THESE 0.15): Q 22 ("XTESS136 (experimental condition) = 1 or 2") and
+  the [display if xtess136=...] directives settle it. Persona: PPAGE,
+  PPGENDER, PPINCIMP, PPETHM, PPWORK, PPMARIT, REL1_COMBO, PPHHSIZE (1.00),
+  PPEDUC (0.97, runner-up PPEDUCAT 0.02). Every "Refused" label on Q1-Q32 and
+  the *_COMBO items non_answer (1.00).
+  OVERRULED or REVIEW:
+  - region: Jev ppreg9 (0.46) over PPREG4 (0.39), REVIEW. PPREG4 used, as
+    every GfK sibling, because the persona crosswalk maps the 4-region scheme.
+  - education: Jev chose PPEDUC (14-level) where the GfK siblings (jmtyn and
+    54 others) map PPEDUCAT. Accepted: it carries the same labels as
+    AmeriSpeak's EDUC, which the education crosswalk already maps, and the
+    harmonised field it yields was checked against PPEDUCAT for every row:
+    all 360 participants get the same canonical education either way (the
+    canonical scheme is the 4-way merge both reduce to). So Jev changed the
+    mapped column, not a single row.
+  - CAPPED: 21 columns (most PP* profile variables) were not asked about in
+    the labels pass; their labels were read by hand: only -2 "Not asked" and
+    -1 "REFUSED", neither of which occurs.
+  - Directives: quex found 0 directives (this deposit writes "[display if
+    xtess136=1]" and "[XTESS136=1: A / XTESS136=2: B]"); every one was read by
+    hand and resolved in the recipe, as listed above.
+
+
+  UK CHECK
+
+  Base set (stage 1), where US content is expected. A US federal appeals court
+  ruling on the time limit for pay-discrimination suits (EEOC, Congress); the
+  judge-gender manipulation and the modern-sexism items (Q24-Q31) are
+  portable, the federal-courts items (Q16-Q23) are US institutions.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): both articles match Q
+  word-for-word (the doubled apostrophes are quote marks); judge-name fills
+  right per arm, including Q10-Q15's "XTESS=2"; all 62 cells equal the .sav;
+  PPEDUC harmonises identically to PPEDUCAT for all respondents.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): 2 conditions, 4 tasks, 4,831 rows. Their
+  stimulus is a one-sentence summary written by them ("You read a simulated
+  New York Times article about ... the majority opinion was authored by Judge
+  Anthony Purlane and the dissent by Judge Margaret Beeler"), not the article.
+  They POOL items: task 0 = Q2 + Q3 (704 = 353 + 351); task 1 = Q4 + Q5 + Q10
+  + Q11, liberal-conservative (1,375 = 344 + 346 + 343 + 342); task 2 = Q6 +
+  Q7 + Q12 + Q13, knowledgeable (1,377); task 3 = Q8 + Q9 + Q14 + Q15,
+  empathetic (1,375). Their conditions are ours (2 = 2). They leave out Q1
+  and Q16-Q31 (5,997 of our rows). The run FAILS on n_rows,
+  rows_per_condition and response_distribution, all from that scope; on the
+  15 items they do build, rows per pooled task equal ours exactly. Their
+  RESPONSES are recoded: on tasks 0, 2 and 3 every code is reversed (their r
+  = max + 1 - ours; agree, knowledgeable and empathetic run high = more), and
+  then the cell counts equal ours exactly; on task 1 (liberal-conservative)
+  they swap codes 2 and 3 and codes 5 and 6 (Liberal <-> Slightly liberal,
+  Slightly conservative <-> Conservative) and keep 1, 4, 7, which matches
+  neither the .sav labels nor Q (Q 121-127: 1 Extremely liberal, 2 Liberal,
+  3 Slightly liberal ...). Ours keep the fielded codes, and per (arm, item)
+  count and sum equal the .sav in all 62 cells.
+
+condition:
+  source_var: XTESS136
+  factors: [majority_author]
+  arms:
+    # Q 53-68
+    - raw: 1
+      condition_num: 0
+      factors: {majority_author: male_purlane}
+      text: "Judges’ Ruling Limits Suits on Pay Disparity\n\nBy Linda Greenhouse\n\nCHICAGO, May 29 – The 7th Circuit Court of Appeals issued a ruling on Tuesday, which would make it harder for many workers to sue their employers for discrimination in pay, insisting in a 3-to-2 decision on a tight time frame to file such cases. The dissenters said the ruling ignored workplace realities.\n\nThe decision came in a case involving a supervisor at a steel refinery in Gadsden, Ala., the only woman among 16 men at the same management level, who was paid less than any of her colleagues, including those with less seniority. She learned that fact late in a career of nearly 20 years -- too late, according to the Circuit Court’s majority.\n\nIn a ruling issued by Judge Anthony Purlane, the court ruled that employees may not bring suit under the principal federal anti-discrimination law unless they have filed a formal complaint with a federal agency within 180 days after their pay was set. The timeline applies, according to the decision, even if the effects of the initial discriminatory act were not immediately apparent to the worker and even if they continue to the present day.\n\nIn the opinion, Judge Purlane rejected the view of the federal agency, the Equal Employment Opportunity Commission, that each paycheck that reflects the initial discrimination is itself a discriminatory act that resets the clock on the 180-day period, under a rule known as “paycheck accrual.”\n\nHe writes, “Current effects alone cannot breathe life into prior, uncharged discrimination.”\n\nIn her dissenting opinion, Judge Margaret Beeler said the majority opinion “overlooks common characteristics of pay discrimination.” She said that given the secrecy in most workplaces about salaries, many employees would have no idea within 180 days that they had received a lower raise than others.\n\nAn initial disparity, even if known to the employee, might be small, Judge Beeler said, leading an employee, particularly a woman or a member of a minority group “trying to succeed in a nontraditional environment” to avoid “making waves.” Judge Beeler noted that even a small differential “will expand exponentially over an employee's working life if raises are set as a percentage of prior pay.”\n\nShe invited Congress to correct the court’s “cramped interpretation” of the law."
+      items:
+        1:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court decision, how much would you say you agree or disagree with the decision of the majority of the court (written by Judge Anthony Purlane)?"
+        2:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court decision, how much would you say you agree or disagree with the dissenting opinion (written by Judge Margaret Beeler)?"
+        3:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how liberal or conservative do you think the majority opinion, written by Judge Anthony Purlane, is?"
+        4:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how liberal or conservative do you think Judge Anthony Purlane, the judge who wrote the majority opinion, is?"
+        5:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how knowledgeable do you think Judge Anthony Purlane, the judge who wrote the majority opinion is about this area of the law?"
+        6:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how knowledgeable do you think Judge Anthony Purlane, the judge who wrote the majority opinion, is about the law in general?"
+        7:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how empathetic do you think Judge Anthony Purlane, the judge who wrote the majority opinion, is towards women who experience discrimination?"
+        8:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how empathetic do you think Judge Anthony Purlane, the judge who wrote the majority opinion, is towards women in general?"
+        9:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this case, how liberal or conservative do you think the dissenting opinion, written by Judge Margaret Beeler, is?"
+        10:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this case, how liberal or conservative do you think Judge Margaret Beeler, the judge who wrote the dissenting opinion, is?"
+        11:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this case, how knowledgeable do you think Judge Margaret Beeler, the judge who wrote the dissenting opinion, is about this area of the law?"
+        12:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this case, how knowledgeable do you think Judge Margaret Beeler, the judge who wrote the dissenting opinion, is about the law in general?"
+        13:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how empathetic do you think Judge Margaret Beeler, the judge who wrote the dissenting opinion, is towards women who experience discrimination?"
+        14:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how empathetic do you think Judge Margaret Beeler, the judge who wrote the dissenting opinion, is towards women in general?"
+    # Q 70-85
+    - raw: 2
+      condition_num: 1
+      factors: {majority_author: female_beeler}
+      text: "Judges’ Ruling Limits Suits on Pay Disparity\n\nBy Linda Greenhouse\n\nCHICAGO, May 29 – The 7th Circuit Court of Appeals issued a ruling on Tuesday, which would make it harder for many workers to sue their employers for discrimination in pay, insisting in a 3-to-2 decision on a tight time frame to file such cases. The dissenters said the ruling ignored workplace realities.\n\nThe decision came in a case involving a supervisor at a steel refinery in Gadsden, Ala., the only woman among 16 men at the same management level, who was paid less than any of her colleagues, including those with less seniority. She learned that fact late in a career of nearly 20 years -- too late, according to the Circuit Court’s majority.\n\nIn a ruling issued by Judge Margaret Beeler, the court ruled that employees may not bring suit under the principal federal anti-discrimination law unless they have filed a formal complaint with a federal agency within 180 days after their pay was set. The timeline applies, according to the decision, even if the effects of the initial discriminatory act were not immediately apparent to the worker and even if they continue to the present day.\n\nIn the opinion, Judge Beeler rejected the view of the federal agency, the Equal Employment Opportunity Commission, that each paycheck that reflects the initial discrimination is itself a discriminatory act that resets the clock on the 180-day period, under a rule known as “paycheck accrual.”\n\nShe writes, “Current effects alone cannot breathe life into prior, uncharged discrimination.”\n\nIn his dissenting opinion, Judge Anthony Purlane said the majority opinion “overlooks common characteristics of pay discrimination.” He said that given the secrecy in most workplaces about salaries, many employees would have no idea within 180 days that they had received a lower raise than others.\n\nAn initial disparity, even if known to the employee, might be small, Judge Purlane said, leading an employee, particularly a woman or a member of a minority group “trying to succeed in a nontraditional environment” to avoid “making waves.” Judge Purlane noted that even a small differential “will expand exponentially over an employee's working life if raises are set as a percentage of prior pay.”\n\nHe invited Congress to correct the court’s “cramped interpretation” of the law."
+      items:
+        1:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Margaret Beeler) and a dissenting opinion (written by Judge Anthony Purlane) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court decision, how much would you say you agree or disagree with the decision of the majority of the court (written by Judge Margaret Beeler)?"
+        2:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Margaret Beeler) and a dissenting opinion (written by Judge Anthony Purlane) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court decision, how much would you say you agree or disagree with the dissenting opinion (written by Judge Anthony Purlane)?"
+        3:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Margaret Beeler) and a dissenting opinion (written by Judge Anthony Purlane) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how liberal or conservative do you think the majority opinion, written by Judge Margaret Beeler, is?"
+        4:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Margaret Beeler) and a dissenting opinion (written by Judge Anthony Purlane) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how liberal or conservative do you think Judge Margaret Beeler, the judge who wrote the majority opinion, is?"
+        5:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Margaret Beeler) and a dissenting opinion (written by Judge Anthony Purlane) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how knowledgeable do you think Judge Margaret Beeler, the judge who wrote the majority opinion is about this area of the law?"
+        6:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Margaret Beeler) and a dissenting opinion (written by Judge Anthony Purlane) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how knowledgeable do you think Judge Margaret Beeler, the judge who wrote the majority opinion, is about the law in general?"
+        7:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Margaret Beeler) and a dissenting opinion (written by Judge Anthony Purlane) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how empathetic do you think Judge Margaret Beeler, the judge who wrote the majority opinion, is towards women who experience discrimination?"
+        8:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Margaret Beeler) and a dissenting opinion (written by Judge Anthony Purlane) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how empathetic do you think Judge Margaret Beeler, the judge who wrote the majority opinion, is towards women in general?"
+        9:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Margaret Beeler) and a dissenting opinion (written by Judge Anthony Purlane) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this case, how liberal or conservative do you think the dissenting opinion, written by Judge Anthony Purlane, is?"
+        10:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Margaret Beeler) and a dissenting opinion (written by Judge Anthony Purlane) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this case, how liberal or conservative do you think Judge Anthony Purlane, the judge who wrote the dissenting opinion, is?"
+        11:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Margaret Beeler) and a dissenting opinion (written by Judge Anthony Purlane) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this case, how knowledgeable do you think Judge Anthony Purlane, the judge who wrote the dissenting opinion, is about this area of the law?"
+        12:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Margaret Beeler) and a dissenting opinion (written by Judge Anthony Purlane) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this case, how knowledgeable do you think Judge Anthony Purlane, the judge who wrote the dissenting opinion, is about the law in general?"
+        13:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Margaret Beeler) and a dissenting opinion (written by Judge Anthony Purlane) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how empathetic do you think Judge Anthony Purlane, the judge who wrote the dissenting opinion, is towards women who experience discrimination?"
+        14:
+          outcome_question: "As you just read, the court issued a majority opinion (written by Judge Margaret Beeler) and a dissenting opinion (written by Judge Anthony Purlane) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how empathetic do you think Judge Anthony Purlane, the judge who wrote the dissenting opinion, is towards women in general?"
+
+outcomes:
+  - var: Q1
+    task_num: 0
+    question: "Now that you’ve read the article, please answer some questions about it. Indicate one response for each question.\nHow interesting was The New York Times article you just read?"
+    scale: {min: 1, max: 5, min_label: "Extremely interesting", max_label: "Not at all interesting"}
+  - var: Q2
+    task_num: 1
+    question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court decision, how much would you say you agree or disagree with the decision of the majority of the court (written by Judge Anthony Purlane)?"
+    scale: {min: 1, max: 5, min_label: "Agree strongly", mid_label: "Neither Agree nor Disagree", max_label: "Disagree strongly"}
+  - var: Q3
+    task_num: 2
+    question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court decision, how much would you say you agree or disagree with the dissenting opinion (written by Judge Margaret Beeler)?"
+    scale: {min: 1, max: 5, min_label: "Agree strongly", mid_label: "Neither Agree nor Disagree", max_label: "Disagree strongly"}
+  - var: Q4
+    task_num: 3
+    question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how liberal or conservative do you think the majority opinion, written by Judge Anthony Purlane, is?"
+    scale: {min: 1, max: 7, min_label: "Extremely liberal", mid_label: "Moderate: Middle of the Road", max_label: "Extremely conservative"}
+  - var: Q5
+    task_num: 4
+    question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how liberal or conservative do you think Judge Anthony Purlane, the judge who wrote the majority opinion, is?"
+    scale: {min: 1, max: 7, min_label: "Extremely liberal", mid_label: "Moderate: Middle of the Road", max_label: "Extremely conservative"}
+  - var: Q6
+    task_num: 5
+    question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how knowledgeable do you think Judge Anthony Purlane, the judge who wrote the majority opinion is about this area of the law?"
+    scale: {min: 1, max: 6, min_label: "Extremely knowledgeable", max_label: "Not at all knowledgeable"}
+  - var: Q7
+    task_num: 6
+    question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how knowledgeable do you think Judge Anthony Purlane, the judge who wrote the majority opinion, is about the law in general?"
+    scale: {min: 1, max: 6, min_label: "Extremely knowledgeable", max_label: "Not at all knowledgeable"}
+  - var: Q8
+    task_num: 7
+    question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how empathetic do you think Judge Anthony Purlane, the judge who wrote the majority opinion, is towards women who experience discrimination?"
+    scale: {min: 1, max: 6, min_label: "Extremely empathetic", max_label: "Not at all empathetic"}
+  - var: Q9
+    task_num: 8
+    question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how empathetic do you think Judge Anthony Purlane, the judge who wrote the majority opinion, is towards women in general?"
+    scale: {min: 1, max: 6, min_label: "Extremely empathetic", max_label: "Not at all empathetic"}
+  - var: Q10
+    task_num: 9
+    question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this case, how liberal or conservative do you think the dissenting opinion, written by Judge Margaret Beeler, is?"
+    scale: {min: 1, max: 7, min_label: "Extremely liberal", mid_label: "Moderate: Middle of the Road", max_label: "Extremely conservative"}
+  - var: Q11
+    task_num: 10
+    question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this case, how liberal or conservative do you think Judge Margaret Beeler, the judge who wrote the dissenting opinion, is?"
+    scale: {min: 1, max: 7, min_label: "Extremely liberal", mid_label: "Moderate: Middle of the Road", max_label: "Extremely conservative"}
+  - var: Q12
+    task_num: 11
+    question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this case, how knowledgeable do you think Judge Margaret Beeler, the judge who wrote the dissenting opinion, is about this area of the law?"
+    scale: {min: 1, max: 6, min_label: "Extremely knowledgeable", max_label: "Not at all knowledgeable"}
+  - var: Q13
+    task_num: 12
+    question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this case, how knowledgeable do you think Judge Margaret Beeler, the judge who wrote the dissenting opinion, is about the law in general?"
+    scale: {min: 1, max: 6, min_label: "Extremely knowledgeable", max_label: "Not at all knowledgeable"}
+  - var: Q14
+    task_num: 13
+    question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how empathetic do you think Judge Margaret Beeler, the judge who wrote the dissenting opinion, is towards women who experience discrimination?"
+    scale: {min: 1, max: 6, min_label: "Extremely empathetic", max_label: "Not at all empathetic"}
+  - var: Q15
+    task_num: 14
+    question: "As you just read, the court issued a majority opinion (written by Judge Anthony Purlane) and a dissenting opinion (written by Judge Margaret Beeler) in this case. Please answer the following questions, paying special attention to which opinion the questions ask about.\nAfter reading about this court ruling, how empathetic do you think Judge Margaret Beeler, the judge who wrote the dissenting opinion, is towards women in general?"
+    scale: {min: 1, max: 6, min_label: "Extremely empathetic", max_label: "Not at all empathetic"}
+  - var: Q16
+    task_num: 15
+    question: "Now we are going to ask you a few questions about the US federal court system. This system encompasses district and appeals courts, including the 7th Circuit Court of Appeals referenced in the story. Thinking about this system, please indicate how much you agree or disagree with the following statements by indicating one response for each question.\nIf the federal courts started making a lot of decisions that most people disagree with, it might be better to do away with the federal courts altogether."
+    scale: {min: 1, max: 5, min_label: "Agree strongly", mid_label: "Neither Agree nor Disagree", max_label: "Disagree strongly"}
+  - var: Q17
+    task_num: 16
+    question: "Now we are going to ask you a few questions about the US federal court system. This system encompasses district and appeals courts, including the 7th Circuit Court of Appeals referenced in the story. Thinking about this system, please indicate how much you agree or disagree with the following statements by indicating one response for each question.\nThe right of the federal courts to decide certain types of controversial issues should be reduced."
+    scale: {min: 1, max: 5, min_label: "Agree strongly", mid_label: "Neither Agree nor Disagree", max_label: "Disagree strongly"}
+  - var: Q18
+    task_num: 17
+    question: "Now we are going to ask you a few questions about the US federal court system. This system encompasses district and appeals courts, including the 7th Circuit Court of Appeals referenced in the story. Thinking about this system, please indicate how much you agree or disagree with the following statements by indicating one response for each question.\nThe federal courts can usually be trusted to make decisions that are right for the country as a whole."
+    scale: {min: 1, max: 5, min_label: "Agree strongly", mid_label: "Neither Agree nor Disagree", max_label: "Disagree strongly"}
+  - var: Q19
+    task_num: 18
+    question: "Now we are going to ask you a few questions about the US federal court system. This system encompasses district and appeals courts, including the 7th Circuit Court of Appeals referenced in the story. Thinking about this system, please indicate how much you agree or disagree with the following statements by indicating one response for each question.\nThe decisions of the federal courts favor some groups more than others."
+    scale: {min: 1, max: 5, min_label: "Agree strongly", mid_label: "Neither Agree nor Disagree", max_label: "Disagree strongly"}
+  - var: Q20
+    task_num: 19
+    question: "Now we are going to ask you a few questions about the US federal court system. This system encompasses district and appeals courts, including the 7th Circuit Court of Appeals referenced in the story. Thinking about this system, please indicate how much you agree or disagree with the following statements by indicating one response for each question.\nThe federal courts get too mixed up in politics."
+    scale: {min: 1, max: 5, min_label: "Agree strongly", mid_label: "Neither Agree nor Disagree", max_label: "Disagree strongly"}
+  - var: Q21
+    task_num: 20
+    question: "Now we are going to ask you a few questions about the US federal court system. This system encompasses district and appeals courts, including the 7th Circuit Court of Appeals referenced in the story. Thinking about this system, please indicate how much you agree or disagree with the following statements by indicating one response for each question.\nThe federal courts should have the right to say what the Constitution means, even when the majority of the people disagree with the federal courts’ decisions."
+    scale: {min: 1, max: 5, min_label: "Agree strongly", mid_label: "Neither Agree nor Disagree", max_label: "Disagree strongly"}
+  - var: Q22
+    task_num: 21
+    question: "Now we are going to ask you a few questions about the US federal court system. This system encompasses district and appeals courts, including the 7th Circuit Court of Appeals referenced in the story. Thinking about this system, please indicate how much you agree or disagree with the following statements by indicating one response for each question.\nPeople should obey the federal courts even when they disagree with their decisions."
+    scale: {min: 1, max: 5, min_label: "Agree strongly", mid_label: "Neither Agree nor Disagree", max_label: "Disagree strongly"}
+  - var: Q23
+    task_num: 22
+    question: "Now we are going to ask you a few questions about the US federal court system. This system encompasses district and appeals courts, including the 7th Circuit Court of Appeals referenced in the story. Thinking about this system, please indicate how much you agree or disagree with the following statements by indicating one response for each question.\nThe federal courts ought to be made less independent so that they listen a lot more to what the people want."
+    scale: {min: 1, max: 5, min_label: "Agree strongly", mid_label: "Neither Agree nor Disagree", max_label: "Disagree strongly"}
+  - var: Q24
+    task_num: 23
+    question: "For the next few questions, you will see a few statements. Please indicate how much you agree or disagree with each of these statements by choosing one response for each statement.\nDiscrimination against women is no longer a problem in the United States."
+    scale: {min: 1, max: 5, min_label: "Agree strongly", mid_label: "Neither Agree nor Disagree", max_label: "Disagree strongly"}
+  - var: Q25
+    task_num: 24
+    question: "For the next few questions, you will see a few statements. Please indicate how much you agree or disagree with each of these statements by choosing one response for each statement.\nWomen often miss out on good jobs due to sexual discrimination."
+    scale: {min: 1, max: 5, min_label: "Agree strongly", mid_label: "Neither Agree nor Disagree", max_label: "Disagree strongly"}
+  - var: Q26
+    task_num: 25
+    question: "For the next few questions, you will see a few statements. Please indicate how much you agree or disagree with each of these statements by choosing one response for each statement.\nIt is rare to see women treated in a sexist manner on television."
+    scale: {min: 1, max: 5, min_label: "Agree strongly", mid_label: "Neither Agree nor Disagree", max_label: "Disagree strongly"}
+  - var: Q27
+    task_num: 26
+    question: "For the next few questions, you will see a few statements. Please indicate how much you agree or disagree with each of these statements by choosing one response for each statement.\nOn average, people in our society treat husbands and wives equally."
+    scale: {min: 1, max: 5, min_label: "Agree strongly", mid_label: "Neither Agree nor Disagree", max_label: "Disagree strongly"}
+  - var: Q28
+    task_num: 27
+    question: "For the next few questions, you will see a few statements. Please indicate how much you agree or disagree with each of these statements by choosing one response for each statement.\nSociety has reached the point where women and men have equal opportunities for achievement."
+    scale: {min: 1, max: 5, min_label: "Agree strongly", mid_label: "Neither Agree nor Disagree", max_label: "Disagree strongly"}
+  - var: Q29
+    task_num: 28
+    question: "For the next few questions, you will see a few statements. Please indicate how much you agree or disagree with each of these statements by choosing one response for each statement.\nIt is easy to understand the anger of women’s groups in America."
+    scale: {min: 1, max: 5, min_label: "Agree strongly", mid_label: "Neither Agree nor Disagree", max_label: "Disagree strongly"}
+  - var: Q30
+    task_num: 29
+    question: "For the next few questions, you will see a few statements. Please indicate how much you agree or disagree with each of these statements by choosing one response for each statement.\nIt is easy to understand why women’s groups are still concerned about societal limitations of women’s opportunities."
+    scale: {min: 1, max: 5, min_label: "Agree strongly", mid_label: "Neither Agree nor Disagree", max_label: "Disagree strongly"}
+  - var: Q31
+    task_num: 30
+    question: "For the next few questions, you will see a few statements. Please indicate how much you agree or disagree with each of these statements by choosing one response for each statement.\nOver the past few years, the government and news media have been showing more concern about the treatment of women than is warranted by women’s actual experiences."
+    scale: {min: 1, max: 5, min_label: "Agree strongly", mid_label: "Neither Agree nor Disagree", max_label: "Disagree strongly"}
+
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+missing_codes: [-1]
+
+persona_missing:
+  IDEO_COMBO: [-1]
+  REL1_COMBO: [-1]
+  REL2_COMBO: [-1]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUC
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: PARTY7_COMBO
+  ideology: IDEO_COMBO
+  religion: REL1_COMBO
+  religious_attendance: REL2_COMBO

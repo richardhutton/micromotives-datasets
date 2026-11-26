@@ -1,0 +1,271 @@
+study_id: xc4yq
+source: tess
+title: "Communicating about Domestic Terrorism: Fear and Positive-Image Messages (Thompson, TESS2 DHS 02)"
+data_file: Data/unzipped/TESS2 DHS 02 - Thompson_final.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS2 DHS 02 (Suzanne Thompson, Pomona College), Knowledge Networks project
+  K3204, questionnaire dated May 2011. The .sav has 591 rows, CaseID unique.
+  Deposit OSF xc4yq, Thompson157.zip, unpacked to Data/unzipped: the .sav,
+  the questionnaire "TESS2_DHS_02_Thompson_final.doc", the response-rate
+  report and the panel methodology. Thompson157.pdf is the proposal.
+
+  Line citations are 1-based line numbers in
+    Q = data/raw/xc4yq/questionnaire.txt (textutil from the .doc).
+
+
+  DESIGN
+
+  XDHS02 (Q 22, 46-53): 1 High Fear (204), 2 Plain Low Fear (199), 3 Low Fear
+  Positive Image (188). raw n -> condition_num n-1. One factor, `message`.
+  "Positive image" is a TEXT manipulation (a story about a man, John Mercer,
+  who followed the advice; proposal p. 13 "presenting a positive image of a
+  person engaging in protection"), not a picture: the .doc holds no image,
+  and Q says "[Note: do not include Title with the message]" for all three.
+
+
+  CONDITION TEXT
+
+  shared_context: the instruction screen (Q 124), shown to every arm.
+  Arms: the message, word-for-word (Q 127 / 130 / 133), without the title Q
+  says not to show. Typography normalised: Q's double and non-breaking
+  spaces become single spaces. No added words.
+
+
+  OUTCOMES (18 tasks)
+
+  Every question is Q's grid stem, then the item (row label) word-for-word,
+  then the ADDED sentence 'Report only your answer for "<item>".' (CONVENTIONS,
+  "One stem, several labelled answer fields"; the item is Q's own label).
+  tasks 0-4    Q21-Q25, "To what extent was the message:" Threatening /
+               Reassuring / Showed the advantages of taking precautions /
+               Exaggerated / Misleading. 1 Not at all .. 7 Very much. Built:
+               judgements of the message the manipulation is meant to move;
+               none can be read off the condition (rich, 26 Nov, 3bzxg Q9).
+  tasks 5-6    Q27-Q28, "Please rate your reactions to the message:", same
+               scale.
+  tasks 7-10   Q29-Q32, "To what extent do these statement describe your
+               thoughts about terrorist attacks?" (Q's "statement" kept),
+               same scale.
+  tasks 11-17  Q33-Q39, "How likely is it that you will take the following
+               precautions?", 1 Very unlikely .. 7 Very likely, plus 8 "I
+               already do", a real answer off the end of the scale. Because 8
+               is not "more likely than 7", the scale carries no end labels
+               (they would tell a reader 8 means "I already do" is the far
+               end of likelihood) and the question carries one ADDED sentence
+               giving Q's legend: 'The answer scale ran from 1 "Very unlikely"
+               to 7 "Very likely", and 8 was "I already do".' Composed text,
+               flagged for the checker.
+  Missing: -1 Refused.
+  NOT BUILT:
+    Q1-Q20, the threat-coping attitude scale (Q 70-119), asked of everyone
+      BEFORE assignment, so no arm's message had been shown; a row would
+      carry an arm's condition for a screen the respondent had not reached.
+      About 11,800 answers. They measure the respondent, not the
+      manipulation.
+    Q26a-c (Q 165-183): recall checks ("In the message you just read: which
+      of the following items was not on the list ...?"), answer readable off
+      the condition (CONVENTIONS, "Attention and recall checks"); also
+      multi-select.
+    CONSENT (all 1).
+
+
+  PERSONA
+
+  Knowledge Networks profile, as 5hqan and 5vyzq: PPAGE, PPGENDER, PPEDUC,
+  PPETHM, PPINCIMP, PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT,
+  PPMSACAT, PPNET, and the TESS preloads XPARTY7, XIDEO, XREL1, XREL2 (no
+  DOV_ merges are in the file). Declared missing, each exercised: XIDEO 9
+  "Missing" (1), XREL1 14 "Missing" (1), XREL2 9 "Missing" (108; REL2 was
+  not asked of "None").
+  XREL1 12 "Other non-Christian, please specify" rewritten to "Other
+  non-Christian" (Q 388 prints it so). No profile column holds a -1/-2 here.
+  Not mapped: ppagecat, ppagect4, PPEDUCAT (coarser copies), PPHHHEAD,
+  PPT01-PPT18OV, PPSTATEN, ppreg9.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Assignment: XDHS02 (0.99), accepted.
+  Persona: accepted age PPAGE (0.98), gender PPGENDER, income PPINCIMP,
+  education PPEDUC (0.97; runner-up PPEDUCAT 0.02; PPEDUC as 5vyzq),
+  ethnicity PPETHM, employment PPWORK, marital PPMARIT, religion XREL1,
+  household_size PPHHSIZE (0.97). REVIEW, accepted: region PPREG4 (0.49,
+  runner-up ppreg9 0.38), the field every KN recipe here maps.
+  Labels: accepted "Other non-Christian, please specify" as an answer with
+  boilerplate (0.97; rewritten above) and "Missing" as a non-answer
+  (declared where it occurs). "Placeholder (empty)" on XPARTY7, XIDEO, XREL2
+  is a non-answer by Jev (0.94-0.96) where the regex saw none; it never
+  occurs, so nothing is declared for it. "Refused" (-1) on every Q item:
+  non-answer, as missing_codes.
+  Jev did not judge the profile columns it capped (43 of 83); read by hand.
+  Jev changed no decision.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set study (SocSci210, stage 1). The
+  messages are US Department of Homeland Security advice.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): the 3 arms match Q
+  word-for-word and "Positive Image" is text (no images in the .doc); Q33-Q39's
+  legend sentence matches the 1-8 grid respondents saw; rows reconcile (591 x 18
+  less 120 refused); PPEDUC harmonises identically to PPEDUCAT.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 26 Nov 2026): 3 conditions and 12 tasks. Their
+  condition 0 has Plain Low Fear text and condition 1 High Fear text (our 1
+  and 0), and their tasks 0-2 pool two items each (e.g. task 0 is Q27 in one
+  condition and Q28 in another), Q21-Q23 are absent, and their stimulus is
+  abbreviated with "...".
+  Crosscheck (26 Nov 2026): FAILS on scope only. Their 8,774 rows are ours
+  (10,518) less Q21-Q23 (580 + 577 + 587 = 1,744), exactly. Their task 0 =
+  Q27 + Q28 (576 + 586 = 1,162), task 1 = Q29 + Q31 (1,173), task 2 = Q30 +
+  Q32 (1,177): two different questions under one task number in each, split
+  by condition. Their tasks 3-4 = Q24-Q25 and 5-11 = Q33-Q39, counts equal
+  ours. Response code 8 (451) equal. Built without --crosscheck.
+
+condition:
+  source_var: XDHS02
+  factors: [message]
+  shared_context: "Please read the following message and then indicate how you would respond if you received this notice."
+  arms:
+    # Q 127
+    - raw: 1
+      condition_num: 0
+      factors: {message: high fear}
+      text: "Terrorists have many ways to attack the U.S. mainland. Snipers can target crowded areas to incite fear and suicide bombers can disrupt transportation and communication. The destruction of power grids and water sources can have widespread effects. If a large scale attack occurs, it may be a while before basic services are restored. You should take precautions now. If you are flying, be prepared for extra security measures and screening at the airport. At home, prepare your family for a possible attack by making a home kit that contains items you would need if basic services are interrupted (e.g., water, food, batteries, flashlight, battery-based radio, extra eye-glasses and medications). In addition, you and your family should have a plan for emergencies. For example, make sure every member of your family has a cell-phone or phone card and knows the number to call in an emergency. Take the time to sit down with family members to plan where you will go from work or school if an emergency occurs. Whether on a plane flight, in your neighborhood, or at work, all Americans should continue to be vigilant, take notice of their surroundings, and report suspicious items or activities to local authorities immediately. If you see something, say something."
+    # Q 130
+    - raw: 2
+      condition_num: 1
+      factors: {message: plain low fear}
+      text: "The Department of Homeland Security is protecting you against terrorist activities in a number of ways and there are additional precautions that you can take to protect yourself and your family. If you are flying, be prepared for extra security measures and screening at the airport. At home, prepare your family for a possible attack by making a home kit that contains items you would need if basic services are interrupted (e.g., water, food, batteries, flashlight, battery-based radio, extra eye-glasses and medications). In addition, you and your family should have a plan for emergencies. For example, make sure every member of your family has a cell-phone or phone card and knows the number to call in an emergency. Take the time to sit down with family members to plan where you will go from work or school if an emergency occurs. Whether on a plane flight, in your neighborhood, or at work, all Americans should continue to be vigilant, take notice of their surroundings, and report suspicious items or activities to local authorities immediately. If you see something, say something."
+    # Q 133
+    - raw: 3
+      condition_num: 2
+      factors: {message: low fear positive image}
+      text: "The Department of Homeland Security is protecting you against terrorist activities in a number of ways and there are additional precautions that you can take to protect yourself and your family. If you are flying, be prepared for extra security measures and screening at the airport. More experienced travelers appreciate the security of knowing that this extra level of security is being used. At home, you can protect your family in several ways. John Mercer, for example, has followed the Homeland Security suggestions for how to be prepared by making a home kit that contains items his family would need if basic services are interrupted (e.g., water, food, batteries, flashlight, battery-based radio, extra eye-glasses and medications). In addition, he made sure that his family had a plan for emergencies, for example, each member has a cell-phone or phone card and knows the number to call in an emergency. The family took the time to decide how each family member would get home from work or school if an emergency occurs. According to John, it was the right thing to do for his family and easy to accomplish. Whether on a plane flight, in your neighborhood, or at work, all Americans should continue to be vigilant, take notice of their surroundings, and report suspicious items or activities to local authorities immediately. If you see something, say something."
+
+outcomes:
+  - var: Q21
+    task_num: 0
+    question: "To what extent was the message:\nThreatening\nReport only your answer for \"Threatening\"."
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  - var: Q22
+    task_num: 1
+    question: "To what extent was the message:\nReassuring\nReport only your answer for \"Reassuring\"."
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  - var: Q23
+    task_num: 2
+    question: "To what extent was the message:\nShowed the advantages of taking precautions\nReport only your answer for \"Showed the advantages of taking precautions\"."
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  - var: Q24
+    task_num: 3
+    question: "To what extent was the message:\nExaggerated\nReport only your answer for \"Exaggerated\"."
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  - var: Q25
+    task_num: 4
+    question: "To what extent was the message:\nMisleading\nReport only your answer for \"Misleading\"."
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  - var: Q27
+    task_num: 5
+    question: "Please rate your reactions to the message:\nThe message is not relevant to me.\nReport only your answer for \"The message is not relevant to me.\"."
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  - var: Q28
+    task_num: 6
+    question: "Please rate your reactions to the message:\nThe possibility that I would be the victim of a terrorist attack is so low that it is not worth worrying about.\nReport only your answer for \"The possibility that I would be the victim of a terrorist attack is so low that it is not worth worrying about.\"."
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  - var: Q29
+    task_num: 7
+    question: "To what extent do these statement describe your thoughts about terrorist attacks?\nI am concerned about terrorist attacks.\nReport only your answer for \"I am concerned about terrorist attacks.\"."
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  - var: Q30
+    task_num: 8
+    question: "To what extent do these statement describe your thoughts about terrorist attacks?\nTerrorist activity in the U.S. is a source of worry.\nReport only your answer for \"Terrorist activity in the U.S. is a source of worry.\"."
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  - var: Q31
+    task_num: 9
+    question: "To what extent do these statement describe your thoughts about terrorist attacks?\nI feel fearful when I think about terrorist attacks.\nReport only your answer for \"I feel fearful when I think about terrorist attacks.\"."
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  - var: Q32
+    task_num: 10
+    question: "To what extent do these statement describe your thoughts about terrorist attacks?\nThe thought of terrorist activity in the U.S. makes me anxious.\nReport only your answer for \"The thought of terrorist activity in the U.S. makes me anxious.\"."
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Very much"}
+  - var: Q33
+    task_num: 11
+    question: "How likely is it that you will take the following precautions?\nAvoid flying\nThe answer scale ran from 1 \"Very unlikely\" to 7 \"Very likely\", and 8 was \"I already do\".\nReport only your answer for \"Avoid flying\"."
+    scale: {min: 1, max: 8}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8}
+  - var: Q34
+    task_num: 12
+    question: "How likely is it that you will take the following precautions?\nIf you observe a suspicious person in an airport, report it to authorities\nThe answer scale ran from 1 \"Very unlikely\" to 7 \"Very likely\", and 8 was \"I already do\".\nReport only your answer for \"If you observe a suspicious person in an airport, report it to authorities\"."
+    scale: {min: 1, max: 8}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8}
+  - var: Q35
+    task_num: 13
+    question: "How likely is it that you will take the following precautions?\nPut together a home emergency kit with food, water, and other items\nThe answer scale ran from 1 \"Very unlikely\" to 7 \"Very likely\", and 8 was \"I already do\".\nReport only your answer for \"Put together a home emergency kit with food, water, and other items\"."
+    scale: {min: 1, max: 8}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8}
+  - var: Q36
+    task_num: 14
+    question: "How likely is it that you will take the following precautions?\nMake an emergency plan with family members or friends\nThe answer scale ran from 1 \"Very unlikely\" to 7 \"Very likely\", and 8 was \"I already do\".\nReport only your answer for \"Make an emergency plan with family members or friends\"."
+    scale: {min: 1, max: 8}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8}
+  - var: Q37
+    task_num: 15
+    question: "How likely is it that you will take the following precautions?\nIf you observe suspicious activities in your community, report it to the police\nThe answer scale ran from 1 \"Very unlikely\" to 7 \"Very likely\", and 8 was \"I already do\".\nReport only your answer for \"If you observe suspicious activities in your community, report it to the police\"."
+    scale: {min: 1, max: 8}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8}
+  - var: Q38
+    task_num: 16
+    question: "How likely is it that you will take the following precautions?\nAvoid large public gatherings of people\nThe answer scale ran from 1 \"Very unlikely\" to 7 \"Very likely\", and 8 was \"I already do\".\nReport only your answer for \"Avoid large public gatherings of people\"."
+    scale: {min: 1, max: 8}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8}
+  - var: Q39
+    task_num: 17
+    question: "How likely is it that you will take the following precautions?\nBe alert for suspicious people who look like they might be from foreign countries\nThe answer scale ran from 1 \"Very unlikely\" to 7 \"Very likely\", and 8 was \"I already do\".\nReport only your answer for \"Be alert for suspicious people who look like they might be from foreign countries\"."
+    scale: {min: 1, max: 8}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8}
+
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+missing_codes: [-1]
+
+persona_label_rewrite:
+  XREL1:
+    12: "Other non-Christian"
+
+persona_missing:
+  XIDEO: [9]
+  XREL1: [14]
+  XREL2: [9]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUC
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: XPARTY7
+  ideology: XIDEO
+  religion: XREL1
+  religious_attendance: XREL2

@@ -1,0 +1,293 @@
+study_id: k9bwj
+source: tess
+title: "Racial Terms: Blacks or African Americans (Jardina, TESS 067)"
+data_file: Data and Materials/unzipped/TESS067_Jardina_client.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 067 (Ashley Jardina), NORC AmeriSpeak project 8041.067, fielded in one
+  omnibus with TESS 072 (Schaad), 076 (Munsch) and 077 (Saha), 16 February to
+  2 March 2021 (project report). The .sav has 2,116 rows, CaseId unique.
+  Deposit OSF k9bwj, JardinaS61.zip, unpacked to "Data and Materials/unzipped":
+  the .sav, .dta, codebook (.xlsx), the omnibus questionnaire in two versions
+  ("_v6clean" and "_vFINAL"; their text differs only in the cover table), the
+  project report, the proposal description and IRB letter. JardinaS61.pdf is
+  the proposal.
+
+  Line citations are 1-based line numbers in
+    Q = data/raw/k9bwj/questionnaire_vFINAL.txt (textutil from
+        "8041.067_072_076_077_TESS067 072 076 077_vFINAL.docx").
+  Only "JARDINA 067 experiment's BLOCK" (Q 56-184) is used. The four TESS
+  blocks were shown in random order (ORDER1-4); this block is self-contained.
+
+
+  DESIGN
+
+  Two randomised preloads, fully crossed (543 / 519 / 527 / 527):
+    P_JARDINAEXP1 (battery): 1 Racial Resentment, 2 Stereotype.
+    P_JARDINAEXP2 (term): 1 Blacks, 2 African Americans ("AA").
+  condition_num 0 = resentment x Blacks, 1 = resentment x African Americans,
+  2 = stereotype x Blacks, 3 = stereotype x African Americans. The term is the
+  manipulation; the battery decides which items were asked. Every respondent
+  answered only their own cell's variables (checked: each item is non-blank in
+  exactly one cell).
+
+
+  CONDITION TEXT
+
+  shared_context: DISPLAY_JARDINA (Q 59), word-for-word, shown to everyone.
+  THE MANIPULATION SITS IN THE QUESTIONS (as rpw4u and 3rvgz): the only words
+  that differ between arms are the group term inside the items. So each arm's
+  text narrates what it was asked, as rpw4u does:
+    resentment arms: 'You were asked: "<Q 64 stem>"' (ADDED: 'You were asked: ')
+      then the four statements word-for-word (Q 67-70 / Q 86-89, the "a."-"d."
+      letters dropped), then the ADDED clause "(the statements were shown in a
+      random order)". The order WAS recorded (RACE_RESENT_{B,AA}_ORDER1-4,
+      value = the statement in that slot, per the codebook's value labels), but
+      no recipe mechanism renders a recorded slot -> item order inside a list
+      that also sits in the outcome; the jmtyn / 5b6tf treatment is used (Q's
+      order plus the clause). Flagged, as there.
+    stereotype arms: ADDED, ours: "You were asked to rate these groups on a
+      seven-point scale:" then the two grid rows word-for-word ("Whites",
+      "Blacks" | "African Americans", Q 105-106 / 142-143), then the ADDED
+      clause "(the groups were shown in a random order)" (GRID ITEMS RANDOMIZE,
+      no order variable in the data). "a seven-point scale", not "two", so the
+      LAZY rows do not name the INTEL screen that came after them.
+  Earlier items are not narrated (each item stands with the block's screens,
+  as 3rvgz and a693y do).
+  Q 67 / 86 read "Irish, Italians, Jewish and many other minorities"; the .sav
+  variable labels agree, but the codebook's ORDER value labels (and SocSci210)
+  read "Irish, Italians, and Jewish and many ...". Q is the authority on
+  wording; Q's text is used.
+
+
+  OUTCOMES (8 tasks)
+
+  tasks 0-3  resentment statements a-d (RACE_RESENT_B{A..D} /
+             RACE_RESENT_AA{A..D}), 1 Strongly agree .. 5 Strongly disagree.
+             Question: the Q 64 stem, the statement in the arm's own term, and
+             the ADDED sentence "Report only your answer for this statement."
+             (jmtyn form). Arm 1 overrides all four (items).
+  tasks 4-7  stereotype ratings (STEREO_{B,AA}_LAZY{A,B}, _INTEL{A,B}):
+             4 Whites lazy-hardworking, 5 the term's group lazy-hardworking,
+             6 Whites unintelligent-intelligent, 7 the term's group. 1-7, end
+             labels from the response options. Question: the screen's
+             instruction word-for-word (Q 102 / 121; identical in both term
+             versions, Q 139 / 157), the two grid rows, the ADDED clause "(the
+             groups were shown in a random order)" and the ADDED sentence
+             'Report only your rating for "<row label>".' (CONVENTIONS, "One
+             stem, several labelled answer fields"; the row label is Q's own).
+             Q's stray quotation marks ("‘lazy’.'") are kept as printed.
+             Arm 3 overrides all four (items).
+  Missing: 77 DON'T KNOW, 98 SKIPPED ON WEB, 99 REFUSED (only 98 occurs).
+  NOT BUILT: MIND_B / MIND_AA (free text).
+
+
+  PERSONA
+
+  NORC AmeriSpeak, as 3rvgz: AGE, GENDER, EDUC5, RACETHNICITY, INCOME,
+  MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET,
+  PHONESERVICE, PartyID7, IDEO, and the preloads P_RELIG, P_ATTEND. P_RELIG
+  code 1's label is severed in the .sav ("... Reformed, Church") and restored
+  from the AmeriSpeak P_RELIG list (as 3pcdm and 3rvgz). Declared missing,
+  each exercised: PartyID7 -1 "Unknown" (2), IDEO -1 "Unknown" (11). P_RELIG
+  and P_ATTEND carry blanks, not codes. Not mapped: the P_RACE_* and P_BLACK_*
+  checklists (RACETHNICITY carries race), P_Lang_other*, C1/C3 (birthplace,
+  citizenship), Q15/Q15A (past presidential vote).
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Assignment: Jev answered NONE_OF_THESE (conf 0.41, REVIEW). OVERRULED:
+  P_JARDINAEXP1 and P_JARDINAEXP2 are the assignment; their value labels say
+  so ("Racial Resentment"/"Stereotype", "Blacks"/"AA"), Q's SHOW IF lines route
+  on them, and each item is answered in exactly one of their four cells. Their
+  variable labels are only "PRELOAD VARIABLE: ...", which is probably why the
+  judge missed them.
+  Persona: accepted age AGE, gender GENDER, income INCOME (0.92), education
+  EDUC5, employment EMPLOY, marital MARITAL, household_size HHSIZE, religion
+  P_RELIG (0.97). REVIEW, accepted: ethnicity RACETHNICITY (0.81), region
+  REGION4 (0.62; REGION9 is finer, but REGION4 is the field every AmeriSpeak
+  recipe here maps).
+  Labels: the four "Type in race" labels Jev calls answers with boilerplate
+  are on P_RACE_2_CLOSEST, which is not mapped. "SKIPPED ON WEB" on P_ATTEND
+  was REVIEW (0.48) as a non-answer; moot, as code 98 does not occur there.
+  Jev did not judge the columns it capped (61 of 101, including PartyID7,
+  IDEO and every mapped profile column); those were read by hand above.
+  Jev changed no decision.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set study (SocSci210, stage 1). US
+  racial terms and the American racial-resentment scale throughout.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all 4 conditions and
+  8 outcomes word-for-word against vFINAL ("Irish, Italians, Jewish and" in both
+  questionnaire versions and the .sav); each item answered in exactly one cell;
+  the narrated condition follows rpw4u and is needed so the term factor shows.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 26 Nov 2026): the same four conditions in the same
+  order, and four tasks per condition, with tasks 0-3 meaning the four
+  resentment statements in conditions 0-1 and the four stereotype ratings in
+  conditions 2-3 (one task number, two different questions). Here the
+  stereotype ratings are tasks 4-7. They also reverse the agree scale (1
+  Strongly disagree .. 5 Strongly agree) and print "Irish, Italians, and
+  Jewish".
+  Crosscheck (26 Nov 2026): rows 8,405 and rows per condition AGREE exactly
+  (2,169 / 2,073 / 2,072 / 2,091). Tasks DIFFER by construction (their 4 vs our
+  8; their task k = our task k plus task k+4). The response distribution
+  DIFFERS only by their reversed agree scale: our codes 1+5 (2,909) and 2+4
+  (3,364) equal theirs, 3, 6 and 7 equal exactly. FAILS on structure and
+  scale direction only; built without --crosscheck.
+
+condition:
+  source_vars: [P_JARDINAEXP1, P_JARDINAEXP2]
+  factors: [battery, term]
+  considered_and_rejected:
+    ORDER1: "ORDER1-4 record the order of the four TESS blocks in the omnibus (067, 072, 076, 077), not this design"
+    ORDER2: "as ORDER1: the omnibus block order, not this design"
+    ORDER3: "as ORDER1: the omnibus block order, not this design"
+    ORDER4: "as ORDER1: the omnibus block order, not this design"
+    RACE_RESENT_B_ORDER1: "RACE_RESENT_{B,AA}_ORDER1-4 record which statement sat in each slot; no recipe mechanism renders a recorded slot -> item order, so the statements are listed in Q order with the random-order clause (see notes)"
+  shared_context: "We are interested in studying opinions on race. Please read the questions on the next few screens carefully and respond."
+  arms:
+    - raw_values: {P_JARDINAEXP1: 1, P_JARDINAEXP2: 1}
+      condition_num: 0
+      factors: {battery: resentment, term: "Blacks"}
+      text: |-
+        You were asked: "Please indicate how much you agree or disagree with the following statements."
+        Irish, Italians, Jewish and many other minorities overcame prejudice and worked their way up. Blacks should do the same without any special favors.
+        Generations of slavery and discrimination have created conditions that make it difficult for blacks to work their way out of the lower class.
+        Over the past few years, blacks have gotten less than they deserve.
+        It’s really a matter of some people not trying hard enough. If blacks would only try harder, they could be just as well off as whites.
+        (the statements were shown in a random order)
+    - raw_values: {P_JARDINAEXP1: 1, P_JARDINAEXP2: 2}
+      condition_num: 1
+      factors: {battery: resentment, term: "African Americans"}
+      text: |-
+        You were asked: "Please indicate how much you agree or disagree with the following statements."
+        Irish, Italians, Jewish and many other minorities overcame prejudice and worked their way up. African Americans should do the same without any special favors.
+        Generations of slavery and discrimination have created conditions that make it difficult for African Americans to work their way out of the lower class.
+        Over the past few years, African Americans have gotten less than they deserve.
+        It’s really a matter of some people not trying hard enough. If African Americans would only try harder, they could be just as well off as whites.
+        (the statements were shown in a random order)
+      items:
+        0:
+          outcome_var: RACE_RESENT_AAA
+          outcome_question: "Please indicate how much you agree or disagree with the following statements.\nIrish, Italians, Jewish and many other minorities overcame prejudice and worked their way up. African Americans should do the same without any special favors.\nReport only your answer for this statement."
+        1:
+          outcome_var: RACE_RESENT_AAB
+          outcome_question: "Please indicate how much you agree or disagree with the following statements.\nGenerations of slavery and discrimination have created conditions that make it difficult for African Americans to work their way out of the lower class.\nReport only your answer for this statement."
+        2:
+          outcome_var: RACE_RESENT_AAC
+          outcome_question: "Please indicate how much you agree or disagree with the following statements.\nOver the past few years, African Americans have gotten less than they deserve.\nReport only your answer for this statement."
+        3:
+          outcome_var: RACE_RESENT_AAD
+          outcome_question: "Please indicate how much you agree or disagree with the following statements.\nIt’s really a matter of some people not trying hard enough. If African Americans would only try harder, they could be just as well off as whites.\nReport only your answer for this statement."
+    - raw_values: {P_JARDINAEXP1: 2, P_JARDINAEXP2: 1}
+      condition_num: 2
+      factors: {battery: stereotype, term: "Blacks"}
+      text: |-
+        You were asked to rate these groups on a seven-point scale:
+        Whites
+        Blacks
+        (the groups were shown in a random order)
+    - raw_values: {P_JARDINAEXP1: 2, P_JARDINAEXP2: 2}
+      condition_num: 3
+      factors: {battery: stereotype, term: "African Americans"}
+      text: |-
+        You were asked to rate these groups on a seven-point scale:
+        Whites
+        African Americans
+        (the groups were shown in a random order)
+      items:
+        4:
+          outcome_var: STEREO_AA_LAZYA
+          outcome_question: "Now we have some questions about different groups in our society. I'm going to show you a seven-point scale on which the characteristics of the people in a group can be rated. In the first statement a score of '1' means that you think almost all of the people in that group tend to be ‘lazy’.' A score of '7' means that you think most people in the group are 'hardworking.' A score of '4' means that you think that most people in the group are not closer to one end or the other, and of course, you may choose any number in between.\nWhites\nAfrican Americans\n(the groups were shown in a random order)\nReport only your rating for \"Whites\"."
+        5:
+          outcome_var: STEREO_AA_LAZYB
+          outcome_question: "Now we have some questions about different groups in our society. I'm going to show you a seven-point scale on which the characteristics of the people in a group can be rated. In the first statement a score of '1' means that you think almost all of the people in that group tend to be ‘lazy’.' A score of '7' means that you think most people in the group are 'hardworking.' A score of '4' means that you think that most people in the group are not closer to one end or the other, and of course, you may choose any number in between.\nWhites\nAfrican Americans\n(the groups were shown in a random order)\nReport only your rating for \"African Americans\"."
+        6:
+          outcome_var: STEREO_AA_INTELA
+          outcome_question: "We are going to again show you a seven-point scale on which the characteristics of the people in a group can be rated. In the first statement a score of '1' means that you think almost all of the people in that group tend to be ‘unintelligent’.' A score of '7' means that you think most people in the group are 'intelligent.' A score of '4' means that you think that most people in the group are not closer to one end or the other, and of course, you may choose any number in between.\nWhites\nAfrican Americans\n(the groups were shown in a random order)\nReport only your rating for \"Whites\"."
+        7:
+          outcome_var: STEREO_AA_INTELB
+          outcome_question: "We are going to again show you a seven-point scale on which the characteristics of the people in a group can be rated. In the first statement a score of '1' means that you think almost all of the people in that group tend to be ‘unintelligent’.' A score of '7' means that you think most people in the group are 'intelligent.' A score of '4' means that you think that most people in the group are not closer to one end or the other, and of course, you may choose any number in between.\nWhites\nAfrican Americans\n(the groups were shown in a random order)\nReport only your rating for \"African Americans\"."
+
+outcomes:
+  - var: RACE_RESENT_BA
+    task_num: 0
+    question: "Please indicate how much you agree or disagree with the following statements.\nIrish, Italians, Jewish and many other minorities overcame prejudice and worked their way up. Blacks should do the same without any special favors.\nReport only your answer for this statement."
+    scale: {min: 1, max: 5, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+  - var: RACE_RESENT_BB
+    task_num: 1
+    question: "Please indicate how much you agree or disagree with the following statements.\nGenerations of slavery and discrimination have created conditions that make it difficult for blacks to work their way out of the lower class.\nReport only your answer for this statement."
+    scale: {min: 1, max: 5, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+  - var: RACE_RESENT_BC
+    task_num: 2
+    question: "Please indicate how much you agree or disagree with the following statements.\nOver the past few years, blacks have gotten less than they deserve.\nReport only your answer for this statement."
+    scale: {min: 1, max: 5, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+  - var: RACE_RESENT_BD
+    task_num: 3
+    question: "Please indicate how much you agree or disagree with the following statements.\nIt’s really a matter of some people not trying hard enough. If blacks would only try harder, they could be just as well off as whites.\nReport only your answer for this statement."
+    scale: {min: 1, max: 5, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+  - var: STEREO_B_LAZYA
+    task_num: 4
+    question: "Now we have some questions about different groups in our society. I'm going to show you a seven-point scale on which the characteristics of the people in a group can be rated. In the first statement a score of '1' means that you think almost all of the people in that group tend to be ‘lazy’.' A score of '7' means that you think most people in the group are 'hardworking.' A score of '4' means that you think that most people in the group are not closer to one end or the other, and of course, you may choose any number in between.\nWhites\nBlacks\n(the groups were shown in a random order)\nReport only your rating for \"Whites\"."
+    scale: {min: 1, max: 7, min_label: "Lazy", max_label: "Hardworking"}
+  - var: STEREO_B_LAZYB
+    task_num: 5
+    question: "Now we have some questions about different groups in our society. I'm going to show you a seven-point scale on which the characteristics of the people in a group can be rated. In the first statement a score of '1' means that you think almost all of the people in that group tend to be ‘lazy’.' A score of '7' means that you think most people in the group are 'hardworking.' A score of '4' means that you think that most people in the group are not closer to one end or the other, and of course, you may choose any number in between.\nWhites\nBlacks\n(the groups were shown in a random order)\nReport only your rating for \"Blacks\"."
+    scale: {min: 1, max: 7, min_label: "Lazy", max_label: "Hardworking"}
+  - var: STEREO_B_INTELA
+    task_num: 6
+    question: "We are going to again show you a seven-point scale on which the characteristics of the people in a group can be rated. In the first statement a score of '1' means that you think almost all of the people in that group tend to be ‘unintelligent’.' A score of '7' means that you think most people in the group are 'intelligent.' A score of '4' means that you think that most people in the group are not closer to one end or the other, and of course, you may choose any number in between.\nWhites\nBlacks\n(the groups were shown in a random order)\nReport only your rating for \"Whites\"."
+    scale: {min: 1, max: 7, min_label: "Unintelligent", max_label: "Intelligent"}
+  - var: STEREO_B_INTELB
+    task_num: 7
+    question: "We are going to again show you a seven-point scale on which the characteristics of the people in a group can be rated. In the first statement a score of '1' means that you think almost all of the people in that group tend to be ‘unintelligent’.' A score of '7' means that you think most people in the group are 'intelligent.' A score of '4' means that you think that most people in the group are not closer to one end or the other, and of course, you may choose any number in between.\nWhites\nBlacks\n(the groups were shown in a random order)\nReport only your rating for \"Blacks\"."
+    scale: {min: 1, max: 7, min_label: "Unintelligent", max_label: "Intelligent"}
+
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+missing_codes: [77, 98, 99]
+
+persona_label_rewrite:
+  P_RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+
+persona_missing:
+  PartyID7: [-1]
+  IDEO: [-1]
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PartyID7
+  ideology: IDEO
+  religion: P_RELIG
+  religious_attendance: P_ATTEND
