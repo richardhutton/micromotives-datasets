@@ -1255,6 +1255,17 @@ def _backgrounds() -> dict[str, Background]:
     return {name: Background.model_validate(v) for name, v in entries.items()}
 
 
+# libyaml's C parser when it is installed: the same safe-load semantics, twelve times faster
+# on the large generated recipes (4kjtn's 21 MB: 0.6 s against 7.5 s, identical result).
+# Loading every recipe dominated the slow test suite (26 Nov 2026).
+_SAFE_LOADER: Any = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+def parse_yaml(text: str) -> Any:
+    """yaml.safe_load, through the C parser when available."""
+    return yaml.load(text, Loader=_SAFE_LOADER)
+
+
 def load(path: str | Path) -> Recipe:
     """Load and validate a recipe YAML, attaching its background from the catalogue.
 
@@ -1263,7 +1274,7 @@ def load(path: str | Path) -> Recipe:
     a survey is study metadata like a title or a crosswalk. A recipe that declares one
     itself is refused, so the two can never disagree.
     """
-    data: dict[str, Any] = yaml.safe_load(Path(path).read_text())
+    data: dict[str, Any] = parse_yaml(Path(path).read_text())
     if "background" in data:
         raise ValueError(
             f"{path}: background belongs in {BACKGROUNDS.name}, keyed by recipe name, "

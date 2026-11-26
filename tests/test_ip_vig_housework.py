@@ -267,7 +267,16 @@ def test_a_panel_recipe_without_participant_id_var_fails_qc() -> None:
 def test_every_innovation_panel_recipe_declares_it() -> None:
     """Needs no data: it is a property of the recipes. So it also runs on a
     fresh clone, where the deposit-dependent tests above all skip."""
+    panel = 0
     for path in sorted((REPO / "recipes").glob("*.yaml")):
+        # The header says the source; only panel recipes need a full load (26 Nov 2026:
+        # loading all ~300 took 160 s).
+        if "source: innovation_panel" not in path.read_text(errors="replace")[:4000]:
+            continue
+        panel += 1
         rec = recipe.load(path)
         if rec.source == "innovation_panel":
             assert rec.participant_id_var, f"{path.name} is a panel source with no id variable"
+    # The header filter must still find the panel recipes; if their header format changed
+    # it would skip them all and pass in silence.
+    assert panel >= 30, f"only {panel} Innovation Panel recipes found by their header"

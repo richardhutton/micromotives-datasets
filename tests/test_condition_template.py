@@ -171,14 +171,21 @@ def test_the_template_fills_in_source_vars_and_factors() -> None:
 # --- the schema addition must be inert for every study that does not use it --
 
 
-def test_every_existing_recipe_still_loads() -> None:
+_RECIPES = sorted((REPO / "recipes").glob("*.yaml"))
+
+
+def test_the_recipes_directory_is_populated() -> None:
+    assert len(_RECIPES) > 20, "recipes directory looks wrong"
+
+
+# One test per recipe, so parallel workers share the load (26 Nov 2026: as one test it
+# took 222 s on a single worker and set the length of the whole slow suite).
+@pytest.mark.parametrize("path", _RECIPES, ids=lambda p: p.stem)
+def test_every_existing_recipe_still_loads(path: Path) -> None:
     """`arms` went from required to optional and `Condition` gained a validator.
     A study that declares arms must be untouched by both."""
-    paths = sorted((REPO / "recipes").glob("*.yaml"))
-    assert len(paths) > 20, "recipes directory looks wrong"
-    for path in paths:
-        rec = recipe.load(path)
-        assert rec.condition.arms, f"{path.name} loaded with no arms"
+    rec = recipe.load(path)
+    assert rec.condition.arms, f"{path.name} loaded with no arms"
 
 
 # --- parts: fragments that agree with a level, for IP 9.18 -------------------

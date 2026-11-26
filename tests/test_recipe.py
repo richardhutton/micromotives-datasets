@@ -363,3 +363,18 @@ def test_existing_numbers_are_replaced_not_kept() -> None:
     out = Condition.reorder_lines("1. alpha\n2. beta", [2, 1])
     assert out == "1. beta\n2. alpha"
     assert "2. beta" not in out
+
+
+def test_the_fast_yaml_parser_reads_exactly_what_safe_load_reads() -> None:
+    """recipe.load uses libyaml's C parser when installed (26 Nov 2026, for speed). It must
+    give the same objects as yaml.safe_load: anchors, block scalars, unicode, numbers."""
+    import yaml
+
+    text = (
+        "a: &x {b: 1, c: [2.5, 'three', null, true]}\n"
+        "d: *x\n"
+        "e: |-\n  Line one “quoted”\n\n  Line two — dash\n"
+        "f: {1: one, 98: Skipped}\n"
+        "g: '007'\n"
+    )
+    assert recipe_mod.parse_yaml(text) == yaml.safe_load(text)
