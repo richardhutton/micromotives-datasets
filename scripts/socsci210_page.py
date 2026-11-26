@@ -3,8 +3,9 @@
 study, beside Kolluri et al.'s SocSci210.
 
 rich (26 Nov 2026): a tracker for our version of SocSci210, the held-out Eval set and the
-training set, with Kolluri's version alongside. The Base Set tracker (base_set.html) still
-lists all 210 by set; this page shows only Eval and Base, and adds per study our rows
+training set, with Kolluri's version alongside; and (rich, same day) which SocSci210 studies
+were taken out for our UK dataset, and which wait on a UK decision. This page adds per
+study our rows
 against Kolluri's, the experiments and their kinds, and what the build found wrong in
 Kolluri's version (each recipe's ANSWER KEY note, word-for-word).
 
@@ -32,7 +33,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CAT = ROOT / "data" / "catalog"
 HTML = ROOT / "docs" / "trackers" / "socsci210.html"
 TEMPLATE = ROOT / "scripts" / "socsci210_template.html"
-SETS = ("Eval", "Base")
+SETS = ("Eval", "Base", "UK", "Review")
 
 # The comparison, reviewed row by row against the catalogue and the ledger by an
 # independent checker on 26 Nov 2026 (six corrections applied). Figures that change
