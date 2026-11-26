@@ -1,0 +1,276 @@
+study_id: 52ymc
+source: tess
+title: "Racial Inequality Explanations by Gender (Behrends, TESS 100)"
+data_file: "a/TESS100_Behrends_client.sav"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study: stage-1 training). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 100 (Behrends; NORC AmeriSpeak, web only), fielded 28 January - 18
+  February 2022 (Q-simple, line 11). The .sav has 3,638 rows, CaseId
+  unique; the sample is white non-Hispanic adults only (RACETHNICITY = 1 for
+  all; the weight is "18+ white non-Hispanic"). Deposit OSF 52ymc:
+  behrends1417.zip (unpacked to a/) holds the .sav, .dta, the codebook
+  (xlsx), the project report, the proposal summary ("TESS-1417.R1
+  description.docx", not used for wording), the IRB form, an e-mail, and two
+  questionnaires: "[8041.100] TESS_Behrends_vFINALprog.docx" (Q below, from
+  textutil, data/raw/52ymc/survey.txt) and "...vFINALsimple.docx" (S,
+  data/raw/52ymc/survey_simple.txt). Line numbers are 1-based. Both docx
+  embed the same two images (NORC title-page art); no picture is part of the
+  stimulus. Derived from both and compared: the three passages and twelve
+  questions are word-for-word the same in Q and S (Q adds <UNBOLD> tags, a
+  trailing space and the programming notes).
+
+
+  DESIGN
+
+  P_COND (preload, Q 268-272): 1 Blacks-Whites (1,180), 2 Black men-White
+  men (1,267), 3 Black women-White women (1,191). condition_num = P_COND - 1.
+  Factor: groups. Each arm reads one passage (DISPLAY1-3, Q 410-437) on the
+  black-white unemployment gap, the groups named by arm, then answers four
+  questions whose wording names the same groups (Q3_k .. Q6_k, k = arm).
+  DISPLAY1-3 (the passage's Continue) are non-blank exactly where P_COND
+  says. "Unit 2: Post-Treatment Manipulation Check ... was removed" (Q 440).
+
+
+  CONDITION TEXT
+
+  The arm's passage word-for-word (Q 414-436). Then ONE sentence of ours,
+  recorded here as added: "The answer options for the question below were
+  shown in this order: " followed by the four option labels word-for-word,
+  quoted and comma-separated, in that respondent's order. RND_01 (recorded,
+  "Controls response options ordering throughout the survey") shows them A
+  great deal .. None (0, 1,782) or None .. A great deal (1, 1,856) on every
+  question (Q's "RND_01=0 1,2,3,4 / RND_01=1 4,3,2,1" under each), resolved
+  per row through respondent_vars. Ledger 114: a recorded on-screen order is
+  rendered, not replaced by a canonical one. Wording follows 5mt6r and 4kjtn.
+  The codes are LABEL-ANCHORED (ledger 47): one column and one label set per
+  question serve both directions, and each item's correlation with
+  PartyID7 has the same sign and size under both (Q3 +0.55 / +0.54, Q6
+  -0.38 / -0.37), so no recode.
+  LEFT OUT: the INTRO screen ("You are going to see a passage on the next
+  screen. There will be a slight delay ...", Q 402-403), survey mechanics.
+  Typography: curly apostrophes straightened.
+
+  QUESTION ORDER: Q randomised the order of the four questions and recorded
+  it (ORDER1-ORDER4). Each row carries only its own question and names no
+  other, so no order is stated and none is wrong; the earlier questions a
+  respondent had already seen are not narrated (the "Repeated measures within
+  one block" ruling covers a block that unfolds around one repeated
+  question, which this is not). Flagged for the checker.
+
+
+  OUTCOMES (4 tasks, by content)
+
+  0: Q3_k, how much of the difference is mainly due to discrimination.
+  1: Q4_k, less in-born ability to learn.
+  2: Q5_k, no chance for education.
+  3: Q6_k, lack of motivation or will power.
+  1 A great deal .. 4 None. Each arm's own wording (items[].outcome_question,
+  word-for-word from Q 448-575), naming that arm's groups. Missing: 77, 98, 99
+  (only 98 occurs, 3-7 per item).
+
+
+  PERSONA
+
+  AmeriSpeak profile as the sibling AmeriSpeak recipes (xweq8): AGE, GENDER,
+  EDUC5, RACETHNICITY, INCOME, MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE,
+  HOUSING, METRO, INTERNET, PHONESERVICE, PartyID7, IDEO, RELIG, ATTEND.
+  Declared missing, each occurs: PartyID7 -1 Unknown (5), IDEO -1 Unknown
+  (29), RELIG 98 SKIPPED ON WEB (3). HHSIZE has no value labels and tops out
+  at 6, which holds households of 6 to 10 by the HH01..HH18OV counts: a top
+  code, declared missing rather than rendered as an exact size (218 people).
+  RELIG code 1's label is cut by the .sav limit; restored from S 299 (its
+  apostrophe straightened); code 14 "Something else - please specify:" to
+  "Something else", as 5vm8g.
+
+
+  JEV (recipe_prep, 26 Nov 2026; --file on the .sav, the deposit also has a
+  .dta)
+
+  Assignment: P_COND (0.98), accepted. RND_01 and ORDER1-4 are further
+  randomisations a single-column question cannot name; read from Q.
+  Persona accepted: AGE, GENDER, EDUC5, RACETHNICITY, EMPLOY, MARITAL,
+  HHSIZE (1.00), RELIG (0.97), INCOME (0.85, runner-up INCOME4 0.11; the
+  18-band INCOME is the finer measure of the same construct).
+  OVERRULED: region, a REVIEW, REGION9 (0.40) vs REGION4 (0.45): REGION4, as
+  every AmeriSpeak recipe and its crosswalk. ATTEND 'SKIPPED ON WEB', a
+  REVIEW that Jev called an answer (0.49, non_answer 0.33; the regex
+  disagreed): it is a non-answer; moot, as no ATTEND 98 occurs, so nothing is
+  declared. Accepted: RELIG 14 as an answer with boilerplate (0.91,
+  rewritten); PartyID7, IDEO and GENDER "Unknown" as non-answers (GENDER 0
+  does not occur). Not asked by Jev (capped at 40 of 59): MARITAL, EMPLOY,
+  INCOME*, REGION*, METRO, INTERNET, HOUSING, HOME_TYPE, PHONESERVICE, HHSIZE
+  labels; checked by hand. Section 4: Jev found no questionnaire (the .docx
+  files are in a/ and not converted where it looks); Q's directives were
+  read by hand: P_COND, RND_01 and the RANDOMIZE/RECORD ORDER line are the
+  only ones that touch what a respondent saw.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set study (stage 1, US SocSci210
+  rebuild). US Bureau of Labor Statistics figures.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): the three passages
+  and 12 questions match Q word-for-word; the option-direction sentence matches
+  each person's RND_01 in all 14,497 rows and codes mean the same option either
+  way; every response equals the .sav. The recorded order of the four
+  questions (ORDER1-4) is not narrated: each is a different question.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): PASS on every number. 14,497 rows, 3
+  conditions x 4 tasks; rows per condition and task and the response
+  distribution equal. Their condition text is the passage in quotation marks
+  followed by "and then were asked" (narrated), with no option order; their
+  outcomes are the same four questions.
+  Our own check: every row's arm equals P_COND, every response equals the
+  .sav's Qt_k for that arm, and every row's option-order sentence matches the
+  respondent's RND_01.
+condition:
+  source_var: P_COND
+  factors: [groups]
+  considered_and_rejected:
+    RND_01: "response-option direction (0 A great deal first, 1 None first), recorded per respondent and rendered in the arm text through respondent_vars; not an assignment of stimulus"
+    ORDER1: "ORDER1-ORDER4 record the order of the four questions; each row carries one question and names no other (see notes)"
+    DISPLAY1: "the passage screen's Continue click; non-blank exactly where P_COND says, agrees with it"
+  arms:
+    # DISPLAY1
+    - raw: 1
+      condition_num: 0
+      factors: {groups: blacks_whites}
+      text: |-
+        In the United States, Blacks are much more likely to be unemployed than are Whites. The unemployment rate is defined as the percentage of jobless people who have actively sought work in the previous four weeks. According to the U.S. Bureau of Labor Statistics, the average unemployment rate for Blacks in 2016 was about 2 times higher than the unemployment rate for Whites.
+
+        The answer options for the question below were shown in this order: [IF RND_01=0, SHOW "A great deal", "Some", "A little", "None"; IF RND_01=1, SHOW "None", "A little", "Some", "A great deal"].
+      items:
+        0:
+          outcome_var: Q3_1
+          outcome_question: "How much of this difference is mainly due to discrimination toward Blacks?"
+        1:
+          outcome_var: Q4_1
+          outcome_question: "How much of this difference is because most Blacks have less in-born ability to learn?"
+        2:
+          outcome_var: Q5_1
+          outcome_question: "How much of this difference is because most Blacks don't have the chance for education that it takes to rise out of poverty?"
+        3:
+          outcome_var: Q6_1
+          outcome_question: "How much of this difference is because most Blacks just don't have the motivation or will power to pull themselves out of poverty?"
+    # DISPLAY2
+    - raw: 2
+      condition_num: 1
+      factors: {groups: black_men_white_men}
+      text: |-
+        In the United States, Black men are much more likely to be unemployed than are White men. The unemployment rate is defined as the percentage of jobless people who have actively sought work in the previous four weeks. According to the U.S. Bureau of Labor Statistics, the average unemployment rate for Black men in 2016 was about 2 times higher than the unemployment rate for White men.
+
+        The answer options for the question below were shown in this order: [IF RND_01=0, SHOW "A great deal", "Some", "A little", "None"; IF RND_01=1, SHOW "None", "A little", "Some", "A great deal"].
+      items:
+        0:
+          outcome_var: Q3_2
+          outcome_question: "How much of this difference is mainly due to discrimination toward Black men?"
+        1:
+          outcome_var: Q4_2
+          outcome_question: "How much of this difference is because most Black men have less in-born ability to learn?"
+        2:
+          outcome_var: Q5_2
+          outcome_question: "How much of this difference is because most Black men don't have the chance for education that it takes to rise out of poverty?"
+        3:
+          outcome_var: Q6_2
+          outcome_question: "How much of this difference is because most Black men just don't have the motivation or will power to pull themselves out of poverty?"
+    # DISPLAY3
+    - raw: 3
+      condition_num: 2
+      factors: {groups: black_women_white_women}
+      text: |-
+        In the United States, Black women are much more likely to be unemployed than are White women. The unemployment rate is defined as the percentage of jobless people who have actively sought work in the previous four weeks. According to the U.S. Bureau of Labor Statistics, the average unemployment rate for Black women in 2016 was about 2 times higher than the unemployment rate for White women.
+
+        The answer options for the question below were shown in this order: [IF RND_01=0, SHOW "A great deal", "Some", "A little", "None"; IF RND_01=1, SHOW "None", "A little", "Some", "A great deal"].
+      items:
+        0:
+          outcome_var: Q3_3
+          outcome_question: "How much of this difference is mainly due to discrimination toward Black women?"
+        1:
+          outcome_var: Q4_3
+          outcome_question: "How much of this difference is because most Black women have less in-born ability to learn?"
+        2:
+          outcome_var: Q5_3
+          outcome_question: "How much of this difference is because most Black women don't have the chance for education that it takes to rise out of poverty?"
+        3:
+          outcome_var: Q6_3
+          outcome_question: "How much of this difference is because most Black women just don't have the motivation or will power to pull themselves out of poverty?"
+
+outcomes:
+  - var: Q3_1
+    task_num: 0
+    # Rendered per arm (items above); this is arm 0's wording.
+    question: "How much of this difference is mainly due to discrimination toward Blacks?"
+    scale: {min: 1, max: 4, min_label: "A great deal", max_label: "None"}
+    response_recode: &four {1: 1, 2: 2, 3: 3, 4: 4}
+  - var: Q4_1
+    task_num: 1
+    # Rendered per arm (items above); this is arm 0's wording.
+    question: "How much of this difference is because most Blacks have less in-born ability to learn?"
+    scale: {min: 1, max: 4, min_label: "A great deal", max_label: "None"}
+    response_recode: *four
+  - var: Q5_1
+    task_num: 2
+    # Rendered per arm (items above); this is arm 0's wording.
+    question: "How much of this difference is because most Blacks don't have the chance for education that it takes to rise out of poverty?"
+    scale: {min: 1, max: 4, min_label: "A great deal", max_label: "None"}
+    response_recode: *four
+  - var: Q6_1
+    task_num: 3
+    # Rendered per arm (items above); this is arm 0's wording.
+    question: "How much of this difference is because most Blacks just don't have the motivation or will power to pull themselves out of poverty?"
+    scale: {min: 1, max: 4, min_label: "A great deal", max_label: "None"}
+    response_recode: *four
+
+respondent_vars: [RND_01]
+
+missing_codes: [77, 98, 99]
+# Every outcome declares its own recode; this default is never reached.
+response_recode: {1: 1}
+
+persona_label_rewrite:
+  # Cut by the .sav label limit; restored word-for-word from Q's RELIG list.
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah's Witness, etc.)"
+    14: "Something else"
+
+persona_missing:
+  PartyID7: [-1]
+  IDEO: [-1]
+  RELIG: [98]
+  # 6 is a top code (no value label; holds households of 6-10 by the HH member
+  # counts), so it is left empty rather than rendered as an exact size.
+  HHSIZE: [6]
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PartyID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND

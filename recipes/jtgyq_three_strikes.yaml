@@ -1,0 +1,152 @@
+study_id: jtgyq
+source: tess
+title: "Biological Racism and Health Messages (Jardina and Piston, TESS3 203)"
+data_file: "Data and Materials/Tess203_Piston_Client.sav"
+experiment: three_strikes
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study: stage-1 training), but only the article
+# experiment. See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS3 203 (Ashley Jardina and Spencer Piston; GfK KnowledgePanel), fielded
+  31 May - 13 June 2016; white non-Hispanic adults only. Sibling of
+  jtgyq_article.yaml: see its notes for the deposit, the persona and the Jev
+  report, which apply here unchanged. This file is the three-strikes experiment
+  (Q7A/Q7B) only. Line numbers cite Q = data/raw/jtgyq/survey.txt
+  (textutil from "Tess 203_Piston_v3_final.docx").
+
+
+  DESIGN AND ASSIGNMENT
+
+  Dov_Q7 (Q 186-189): "Record and assign Q7a and Q7b randomly to equal
+  number of respondents." 1 shows Q7A, the question alone; 2 shows Q7B, the
+  same question with one sentence of criticism inserted before the final
+  ask (Q 191-217). condition_num 0 = Q7A, 1 = Q7B.
+  Factor: critique (absent | racial_unfairness).
+  The .sav has NO Dov_Q7 column. The only record is which of Q7A and Q7B
+  holds a value: every one of the 2,034 has exactly one of them non-blank
+  (Q7A 986, Q7B 1048; none both, none neither), so the build uses the
+  witness design (CONVENTIONS, "A study with no assignment column"). A
+  refusal is coded -1 and is still a non-blank witness (the person was
+  shown the screen); its row is then dropped as a missing response. The
+  deposit marks "not shown" with a BLANK, which the mechanism reads as not
+  asked; `not_asked_code: -2` is declared only because the mechanism needs a
+  code (it is GfK's own "Not asked" code elsewhere in this file) and occurs
+  in neither variable. No respondent is routed twice (ambiguous_routing 0).
+  Dov_Q7 is crossed with XTESS203 (the heart-disease article, shown earlier
+  to two thirds of the sample) and with the other split; each recipe states
+  only its own manipulation, as the sibling multi-experiment TESS recipes do.
+
+
+  CONDITION TEXT
+
+  shared_context: Q7A/Q7B's common opening sentence, word-for-word (Q 195,
+  209). Arm 0 adds nothing; arm 1 adds Q7B's inserted sentence, "However,
+  critics argue that these laws are unfair because they are especially
+  likely to affect black people." (Q 209). The final ask, identical in both,
+  is the outcome. Curly quotes around "three strikes and you're out"
+  straightened. Nothing added.
+
+
+  OUTCOME (1 task)
+
+  0: Q7A (arm 0) / Q7B (arm 1), "Do you favor or oppose three strikes laws?", 1 Strongly favor .. 7 Strongly oppose. Missing: -1
+  Refused. Later items (Q9 racial resentment) are built once, in
+  jtgyq_article, not repeated here.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  As jtgyq_article. Jev's assignment answer was XTESS203 (0.97): right for
+  the article experiment, and it could not have named Dov_Q7, which is not a
+  column in the .sav. The witness design here was decided by hand from Q
+  186-217 and the blank pattern.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set study (stage 1, US SocSci210
+  rebuild). US criminal justice context.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker, all three jtgyq
+  recipes): article arms word-for-word; witness designs exact (one of Q7A/Q7B
+  and of Q8A/Q8B filled for all 2,034); rows per task equal the .sav; Q9_4's
+  mapping to "try harder" confirmed by column order and correlations.
+
+
+  ANSWER KEY
+
+  SocSci210 has only the article experiment for jtgyq (two conditions, Q2
+  and Q3); this experiment is not in it. `--crosscheck` (26 Nov 2026)
+  compares the whole study_id and so FAILS against their article build;
+  built without it. Our own check: every row's arm equals the blank pattern of
+  Q7A/Q7B, and every response equals the .sav.
+condition:
+  factors: [critique]
+  not_asked_code: -2
+  # Q 195 / Q 209, the sentence both versions open with.
+  shared_context: |-
+    Some states have passed "three strikes and you're out" laws, in which those convicted of three felonies are sentenced to life in prison without the possibility of parole.
+  arms:
+    - witness_var: Q7A
+      condition_num: 0
+      factors: {critique: absent}
+      text: ""
+      items:
+        0: {outcome_var: Q7A}
+    # Q 209
+    - witness_var: Q7B
+      condition_num: 1
+      factors: {critique: racial_unfairness}
+      text: |-
+        However, critics argue that these laws are unfair because they are especially likely to affect black people.
+      items:
+        0: {outcome_var: Q7B}
+
+outcomes:
+  - var: Q7A
+    task_num: 0
+    question: "Do you favor or oppose three strikes laws?"
+    scale: {min: 1, max: 7, min_label: "Strongly favor", mid_label: "Neither favor nor oppose", max_label: "Strongly oppose"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+
+missing_codes: [-1]
+# The outcome declares its own recode; this default is never reached.
+response_recode: {1: 1}
+
+persona_label_rewrite:
+  rel1:
+    2: "Evangelical or Protestant Christian (Baptist, Lutheran, Methodist, Presbyterian, Episcopalian, Pentecostal, Church of Christ, etc.)"
+    3: "Jehovah's Witness"
+
+persona_missing:
+  ideo: [8]
+  rel1: [14]
+  rel2: [7]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: party7
+  ideology: ideo
+  religion: rel1
+  religious_attendance: rel2

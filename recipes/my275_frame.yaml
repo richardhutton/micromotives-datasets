@@ -1,0 +1,358 @@
+study_id: my275
+experiment: frame
+source: tess
+title: "Supporting International Cooperation 2021: COVID-19 vaccine frames (Nair, TESS 093)"
+data_file: "s2107_final data_20211022.dta"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 093 (Gautam Nair), NORC AmeriSpeak project 8041.093, "Supporting
+  International Cooperation 2021", fielded September-October 2021 (STARTDT
+  9 Sep - 14 Oct 2021). The .dta has 4,412 rows, CaseId unique: QUAL 1
+  "Qualified Complete" 4,214 and QUAL 9 "Invalid Complete" 198. Both are kept,
+  as wmsah and b87sm keep theirs: QUAL 9 is the vendor's post-hoc quality flag,
+  not an assignment, and every one of them answered what they answered.
+  Deposit OSF my275, nair1414.zip (unpacked to "Data and Materials/unz/"):
+  the .dta, codebook, project report, the programmed questionnaire
+  "8041.093_TESS_093_Nair_vFINALprog.docx" and its "simple" twin; Nair1414.pdf
+  is the proposal, never a wording source.
+
+  Line citations are 1-based line numbers in
+    Q = "8041.093_TESS_093_Nair_vFINALprog.txt" (textutil from the .docx).
+
+  The deposit holds TWO experiments, one recipe each: this one (P_EXP, the
+  framing screens and the three outcomes after them) and my275_conjoint (two
+  paired agreement profiles, Q2_3 and Q2_4). They are independent draws.
+
+
+  DESIGN
+
+  P_EXP (Q 531-539, 909-953), between subjects, six arms: 1 Control,
+  2 Inequality, 3 Past Success, 4 Mutation Risk, 5 Economic Benefits Relative
+  to Costs, 6 Vaccine Diplomacy and Strategic Competition (742 / 741 / 715 /
+  766 / 742 / 706, no blanks). raw k -> condition_num k-1, Q's own order.
+  Factor: frame (control | inequality | past_success | mutation_risk |
+  economic_benefits | strategic_competition).
+  P_BONUS (Q 541-546; 1 Not awarded 4,304, 2 Awarded 108) changes only the
+  wording of the donation question Q4_3, which is asked AFTER the frame screen
+  and in a recorded random order with Q4_1 and Q4_2. It is not a condition: the
+  frame screen is identical under both values, and the bonus wording belongs to
+  the question it is part of. It is resolved per respondent in Q4_3's question
+  text (respondent_vars), as de5hx resolves its name order.
+
+
+  CONDITION TEXT
+
+  Each arm: the section intro Q3_1 (Q 906, shown to everyone) then the arm's
+  screen word-for-word (Q 922, 929, 937, 945, 953). The control's screen
+  "Please proceed to the next screen." (Q 914) is navigation, not content, and
+  is not rendered, so the control arm is the intro alone. Q3_1 is repeated in
+  each arm rather than hoisted to shared_context, because shared_context is
+  prepended to the pre-treatment Q1 rows too (de5hx precedent).
+  Kept as fielded: "PEFPAR" twice and "PEPFAR" once in arm 3 (Q 929). SocSci210
+  prints "PEPFAR" throughout and other proposal-only wording (below).
+  Typography: curly quotes kept as printed.
+
+
+  OUTCOMES (7 tasks)
+
+  0-3: Q1A-D (Q 767-782), asked of everyone BEFORE either experiment; condition
+  is the no-stimulus sentinel as an item-level condition_text on every arm
+  (de5hx). Grid stem + the statement + "Report only your answer for this
+  statement." (ours, as jmtyn). 1 Strongly Disagree .. 5 Strongly Agree. The
+  grid's item order was randomised and not recorded; each row carries one
+  statement, so no order is asserted.
+  4: Q4_1 (Q 959-962), percentage of $50 billion the US should fund, slider
+  0-100. 777 / 998 / 999 dropped (33 rows above 100).
+  5: Q4_2 (Q 966-973), willing to support a petition, with its footnote; 1 Yes
+  / 2 No, nominal, options listed "(1) Yes; (2) No" (our numbering).
+  6: Q4_3A (Q 978-983), the donation out of a $10 bonus, 0-10 whole dollars.
+  The bonus wording is filled from P_BONUS (Q 979 / 981, word-for-word). Q's
+  "Donation amount: $[NUMBOX ...] Kept amount: $[...]" (a 0-10 whole-dollar
+  box and a computed display) is not rendered; the scale (0 "$0" .. 10 "$10")
+  carries the range. Q4_3B, the kept amount, is 10 minus Q4_3A in every answered
+  row (checked: sum 10 for 4,182, and both 98 for the other 230), so it is not
+  a second outcome.
+  ORDER: Q4_1-Q4_3 were shown in a random order, RECORDED (ORDERA-C). Each row
+  is one question after the same frame; earlier questions in the block are not
+  narrated (jmtyn precedent for later questions that followed one condition).
+  Missing: 98 (skipped on web; 77 and 99 do not occur in CAWI).
+  NOT BUILT: Q4_4 (debrief display), QFINAL (survey feedback).
+
+
+  PERSONA
+
+  NORC AmeriSpeak preloads, as 5vm8g: AGE, GENDER, EDUC5 (the only education
+  variable in the file), RACETHNICITY, INCOME, MARITAL, EMPLOY, REGION4,
+  HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET, PHONESERVICE; PartyID7 (computed
+  from the preload or PID1-PIDi), D3_4_5 (ideology, asked of everyone at the
+  start), RELIG and ATTEND (asked only where the preload was missing, merged in
+  the file). Missing: PartyID7 -1; D3_4_5, RELIG, ATTEND 98. RELIG 1's .dta
+  label is truncated at 80 characters ("... Presbyterian, Pent") and is
+  restored from Q's P_RELIG list (Q 244), as 3muqx and 5vm8g.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Accepted: P_EXP as the assignment (conf 1.00); AGE, GENDER, INCOME (0.92 over
+  INCOME4), EDUC5, RACETHNICITY, EMPLOY, MARITAL, RELIG (0.99), HHSIZE.
+  REVIEW, region: REGION4 at 0.52 against REGION9 0.38. Took REGION4, the
+  four-region variable every AmeriSpeak recipe here maps (5vm8g, rj3aw).
+  OVERRULED, ATTEND 'SKIPPED ON WEB': Jev said answer (0.34, REVIEW, against
+  non_answer 0.42). It is the web skip code the questionnaire defines (Q 636);
+  declared missing.
+  Not persona, so not acted on: QUAL's labels and the Q2_2B_ORDER1 label (REVIEW
+  'How long each agreement will be in place' as a non-answer, 0.24; it is a
+  row label of the conjoint's information table, see my275_conjoint).
+  Directives: the RELIG / ATTEND "MISSING OR = 77, 98, 99" routing flagged
+  unclear / routing_only (REVIEW). Routing only; neither gates stimulus text.
+  P_BONUS's two [SHOW IF] blocks are the only stimulus-relevant fill, resolved
+  by hand above. Jev was capped at 40 of 133 columns for the labels pass and so
+  did not judge PartyID7, D3_4_5, ATTEND's siblings or the household variables;
+  those were read by hand.
+
+
+  UK CHECK
+
+  US policy context throughout (US funding share, Congress, PEPFAR); the
+  outcomes ask what the US should do. Base set (stage 1), not a UK-fit study.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all 6 arms match Q
+  word-for-word (including Q's own "PEFPAR"/"PEPFAR" mix); responses equal the
+  .dta in every row; P_BONUS changes only Q4_3's wording and is rendered right
+  in all 4,182 rows (4,081 not awarded, 101 awarded), so it belongs in the
+  outcome, not the condition.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): 8,561 rows, our six frames as their
+  conditions 2-7, and two tasks: Q4_1 (4,379 rows) and Q4_3A (4,182), both
+  exactly our counts, and the pooled response distribution equals ours on
+  those two tasks. They leave out Q4_2 (the petition) and the pre-treatment
+  Q1A-D. Their stimulus text is the PROPOSAL's, not the fielded screen
+  ("85% of shots ... high-and upper-middle-income countries", "nearly 350
+  million doses", "PEPFAR" throughout; Q prints "Approximately 80% of the
+  doses", "nearly 800 million", "PEFPAR"), the control reads "You were not
+  provided any information", and their donation question tells every
+  respondent "You have been randomly selected to receive a $10 bonus", which
+  was the wording for only the 108 P_BONUS=2 respondents. The run FAILS on the
+  row count and task structure only; rebuilt without --crosscheck.
+
+condition:
+  source_var: P_EXP
+  factors: [frame]
+  considered_and_rejected:
+    P_BONUS: "randomised bonus; changes only Q4_3's wording, resolved per respondent through respondent_vars (see notes)"
+    ORDERA: "ORDERA-C record the random order of Q4_1-Q4_3; one question per row, the earlier ones not narrated"
+    ORDERB: "see ORDERA"
+    ORDERC: "see ORDERA"
+    OVER_V2_A: "a conjoint attribute of the other experiment in this deposit, built in my275_conjoint"
+    OVER_V2_B: "a conjoint attribute of the other experiment in this deposit, built in my275_conjoint"
+    OVER_V3_A: "a conjoint attribute of the other experiment in this deposit, built in my275_conjoint"
+    OVER_V3_B: "a conjoint attribute of the other experiment in this deposit, built in my275_conjoint"
+    PROP_V2_A: "a conjoint attribute of the other experiment in this deposit, built in my275_conjoint"
+    PROP_V2_B: "a conjoint attribute of the other experiment in this deposit, built in my275_conjoint"
+    PROP_V3_A: "a conjoint attribute of the other experiment in this deposit, built in my275_conjoint"
+    PROP_V3_B: "a conjoint attribute of the other experiment in this deposit, built in my275_conjoint"
+    FUND_V2_A: "a conjoint attribute of the other experiment in this deposit, built in my275_conjoint"
+    FUND_V2_B: "a conjoint attribute of the other experiment in this deposit, built in my275_conjoint"
+    FUND_V3_A: "a conjoint attribute of the other experiment in this deposit, built in my275_conjoint"
+    FUND_V3_B: "a conjoint attribute of the other experiment in this deposit, built in my275_conjoint"
+    BENE_V2_A: "a conjoint attribute of the other experiment in this deposit, built in my275_conjoint"
+    BENE_V2_B: "a conjoint attribute of the other experiment in this deposit, built in my275_conjoint"
+    BENE_V3_A: "a conjoint attribute of the other experiment in this deposit, built in my275_conjoint"
+    BENE_V3_B: "a conjoint attribute of the other experiment in this deposit, built in my275_conjoint"
+    DURA_V2_A: "a conjoint attribute of the other experiment in this deposit, built in my275_conjoint"
+    DURA_V2_B: "a conjoint attribute of the other experiment in this deposit, built in my275_conjoint"
+    DURA_V3_A: "a conjoint attribute of the other experiment in this deposit, built in my275_conjoint"
+    DURA_V3_B: "a conjoint attribute of the other experiment in this deposit, built in my275_conjoint"
+    Q2_2A_ORDER1: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_2A_ORDER2: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_2A_ORDER3: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_2A_ORDER4: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_2A_ORDER5: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_2B_ORDER1: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_2B_ORDER2: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_2B_ORDER3: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_2B_ORDER4: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_2B_ORDER5: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_3A_ORDER1: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_3A_ORDER2: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_3A_ORDER3: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_3A_ORDER4: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_3A_ORDER5: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_3B_ORDER1: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_3B_ORDER2: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_3B_ORDER3: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_3B_ORDER4: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_3B_ORDER5: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_3C_ORDER1: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_3C_ORDER2: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_3C_ORDER3: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_3C_ORDER4: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_3C_ORDER5: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_4A_ORDER1: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_4A_ORDER2: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_4A_ORDER3: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_4A_ORDER4: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_4A_ORDER5: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_4B_ORDER1: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_4B_ORDER2: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_4B_ORDER3: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_4B_ORDER4: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_4B_ORDER5: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_4C_ORDER1: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_4C_ORDER2: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_4C_ORDER3: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_4C_ORDER4: "the conjoint's recorded row order, built in my275_conjoint"
+    Q2_4C_ORDER5: "the conjoint's recorded row order, built in my275_conjoint"
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {frame: control}
+      items: &pre_treatment
+        0: {condition_text: "No stimulus was shown; the question was asked of everyone."}
+        1: {condition_text: "No stimulus was shown; the question was asked of everyone."}
+        2: {condition_text: "No stimulus was shown; the question was asked of everyone."}
+        3: {condition_text: "No stimulus was shown; the question was asked of everyone."}
+      text: |-
+        In this final section, you will be provided with some factual information and asked some questions about global initiatives that seek to provide access to COVID-19 vaccines around the world. There are no “right” or “wrong” answers to these questions. This survey is anonymous, and we are interested in your honest opinions. Please answer to the best of your ability.
+    - raw: 2
+      condition_num: 1
+      factors: {frame: inequality}
+      items: *pre_treatment
+      text: |-
+        In this final section, you will be provided with some factual information and asked some questions about global initiatives that seek to provide access to COVID-19 vaccines around the world. There are no “right” or “wrong” answers to these questions. This survey is anonymous, and we are interested in your honest opinions. Please answer to the best of your ability.
+
+        Rich countries have secured most of the world’s COVID-19 vaccine supplies. Approximately 80% of the doses administered worldwide have been in rich countries, whereas less than 1% of doses have been administered in low-income countries. Many in Asia, Africa, and Latin America will not have access to a vaccine for the foreseeable future. The US can help to reduce these inequalities by coordinating a global effort to rapidly vaccinate the world against COVID-19.
+    - raw: 3
+      condition_num: 2
+      factors: {frame: past_success}
+      items: *pre_treatment
+      text: |-
+        In this final section, you will be provided with some factual information and asked some questions about global initiatives that seek to provide access to COVID-19 vaccines around the world. There are no “right” or “wrong” answers to these questions. This survey is anonymous, and we are interested in your honest opinions. Please answer to the best of your ability.
+
+        In 2003, the US created the President’s Emergency Plan for AIDS Relief (PEFPAR) to share medicines and technical support with partner countries in order to treat HIV/AIDS and other infectious diseases. PEPFAR is widely considered to be one of the most effective public health efforts in history and is estimated to have saved as many as 20 million lives. The US can build on successful past public health campaigns like PEFPAR to coordinate a global effort to rapidly vaccinate the world against COVID-19.
+    - raw: 4
+      condition_num: 3
+      factors: {frame: mutation_risk}
+      items: *pre_treatment
+      text: |-
+        In this final section, you will be provided with some factual information and asked some questions about global initiatives that seek to provide access to COVID-19 vaccines around the world. There are no “right” or “wrong” answers to these questions. This survey is anonymous, and we are interested in your honest opinions. Please answer to the best of your ability.
+
+        As COVID-19 continues to spread in countries around the world, new variants are emerging. Some of these variants, such as those found in the United Kingdom, South Africa, and India, can be more contagious or deadly than strains for which vaccines have already been developed. The Delta variant, which first emerged in India, is now dominant in the US. The US can help to prevent the emergence of new strains by coordinating a global effort to rapidly vaccinate the world against COVID-19.
+    - raw: 5
+      condition_num: 4
+      factors: {frame: economic_benefits}
+      items: *pre_treatment
+      text: |-
+        In this final section, you will be provided with some factual information and asked some questions about global initiatives that seek to provide access to COVID-19 vaccines around the world. There are no “right” or “wrong” answers to these questions. This survey is anonymous, and we are interested in your honest opinions. Please answer to the best of your ability.
+
+        A recent study found that if the poorest countries cannot access COVID-19 vaccines, the world could lose between $60 billion and $340 billion a year in income. The researchers concluded that for every $1 spent on supplying poorer countries with vaccines, high-income countries would get back about $4.80 through greater exports and other mechanisms. The US can help secure these benefits, which greatly exceed the costs, by coordinating a global effort to rapidly vaccinate the world against COVID-19.
+    - raw: 6
+      condition_num: 5
+      factors: {frame: strategic_competition}
+      items: *pre_treatment
+      text: |-
+        In this final section, you will be provided with some factual information and asked some questions about global initiatives that seek to provide access to COVID-19 vaccines around the world. There are no “right” or “wrong” answers to these questions. This survey is anonymous, and we are interested in your honest opinions. Please answer to the best of your ability.
+
+        Countries like China and Russia are using the pandemic to increase their strategic influence. These countries are utilizing COVID-19 vaccines as a tool of diplomacy to win friends and allies. China has exported nearly 800 million doses of its Sinovac and Sinopharm vaccines to countries across Asia, Latin America, Africa, and Europe. The US, however, has only sent about 100 million doses to other countries. The US can counter China’s rising influence by coordinating a global effort to rapidly vaccinate the world against COVID-19.
+
+outcomes:
+  - var: Q1A
+    task_num: 0
+    question: |-
+      Please tell us how strongly you agree or disagree with the following statements…
+      I am willing to give to good causes without expecting anything in return.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly Disagree", max_label: "Strongly Agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q1B
+    task_num: 1
+    question: |-
+      Please tell us how strongly you agree or disagree with the following statements…
+      The US should cooperate with international efforts to provide COVID-19 vaccines to people in other countries.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly Disagree", max_label: "Strongly Agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q1C
+    task_num: 2
+    question: |-
+      Please tell us how strongly you agree or disagree with the following statements…
+      I would rather be a citizen of the US than of any other country in the world.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly Disagree", max_label: "Strongly Agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q1D
+    task_num: 3
+    question: |-
+      Please tell us how strongly you agree or disagree with the following statements…
+      I am proud to be American.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly Disagree", max_label: "Strongly Agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q4_1
+    task_num: 4
+    question: >-
+      Recent studies by economists at the International Monetary Fund suggest that as much as $50 billion is required to quickly vaccinate everyone in all countries. In your view, what percentage of this amount should the US fund?
+    scale: {min: 0, max: 100, min_label: "0%", max_label: "100%"}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: Q4_2
+    task_num: 5
+    question: |-
+      Are you willing to support a petition* calling on Congress to increase US spending on COVID-19 assistance abroad?
+      *A link to the petition will be provided at the end of the survey.
+      (1) Yes; (2) No
+    scale: {min: 1, max: 2, nominal: true}
+    response_recode: {1: 1, 2: 2}
+  - var: Q4_3A
+    task_num: 6
+    question: |-
+      [IF P_BONUS=2, SHOW You have been randomly selected to receive a bonus payment of $10. You may keep the entire amount or donate a part of the payment to the COVID-19 Vaccines Global Access Initiative (COVAX), an international initiative to vaccinate people in low income countries. Any amount you choose to donate will be deducted from your bonus payment before it is credited to you. What amount (if any) would you like to donate?; IF P_BONUS=1, SHOW Approximately 100 participants in this survey will be randomly selected for a bonus payment of $10. If selected, you may keep the entire amount or donate a part of the payment to the COVID-19 Vaccines Global Access Initiative (COVAX), an international initiative to vaccinate people in low income countries. Your choice will not affect your chance of being selected for the bonus. Any amount you choose to donate will be deducted from your bonus payment before it is credited to you. What amount (if any) would you like to donate?]
+    scale: {min: 0, max: 10, min_label: "$0", max_label: "$10"}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10}
+
+respondent_vars: [P_BONUS]
+
+missing_codes: [777, 998, 999]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+persona_missing:
+  PartyID7: [-1]
+  D3_4_5: [98]
+  RELIG: [98]
+  ATTEND: [98]
+
+persona_label_rewrite:
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PartyID7
+  ideology: D3_4_5
+  religion: RELIG
+  religious_attendance: ATTEND

@@ -1,0 +1,344 @@
+study_id: rdmus
+source: tess
+title: "Terrorism Suspect Religious Identity and Support for Controversial Detention and Interrogation Practices (Piazza, TESS2 095)"
+data_file: "TESS2 095 Piazza_Client.sav"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS2 095 (James A. Piazza, Penn State), Knowledge Networks project K3532,
+  "Terrorism Suspect Religious Identity and Public Support for Controversial
+  Detention and Interrogation Practices", fielded 8-26 December 2011 (response
+  rate report: 1,744 fielded, 1,135 completed). The .sav has 1,135 rows, CaseID
+  unique. Deposit OSF rdmus, Piazza124.zip unpacked to Data/unz/ (the .sav, the
+  fielded questionnaire "K3532_TESS2 095 Piazza_FINAL.docx", the response-rate
+  report, the KN methodology); Proposal/Piazza124.pdf is the proposal, never a
+  wording source.
+
+  Line citations are 1-based line numbers in
+    Q = "K3532_TESS2 095 Piazza_FINAL.txt" (textutil from the .docx).
+
+
+  DESIGN
+
+  XTESS095 (Q 25, 91-140), between subjects, five versions of one Associated
+  Press news item (212 / 240 / 232 / 226 / 225, no blanks; .sav labels are just
+  '1'-'5', the questionnaire's researcher headings name them):
+    1 suspects unidentified, group unidentified (Q 93)
+    2 suspects named Muhammad Ibrahim and Hussein Faisal (Q 102)
+    3 group identified as the Islamic extremist group Da'wa al Jihad (Q 117)
+    4 suspects named Thomas Rand and James Rockwell (Q 126)
+    5 group identified as the right-wing extremist group National Resistance
+      Militia (Q 135)
+  raw k -> condition_num k-1. Two factors, an incomplete design (each treated
+  arm differs from arm 1 in one factor only): suspect_names (none |
+  muslim_names | non_muslim_names), group (none | islamic_extremist |
+  right_wing_extremist).
+
+
+  CONDITION TEXT
+
+  shared_context: the display "Please read the following short news report."
+  (Q 88), the dateline "July 10, 2011" (Q 95) and the headline line (Q 96),
+  identical in all five versions, joined by line breaks (the pipeline joins
+  shared_context to the arm by one space, so the headline and the paragraph
+  run on in the rendered row). Each arm: its news
+  paragraph word-for-word (Q 98, 107, 122, 131, 140). Typography normalised
+  (double spaces after full stops made single); curly quotes kept. Kept as
+  fielded: "Muhammad Ibrahim, 26 and Hussein Faisal, 21" (no comma after 26;
+  SocSci210 adds one), and the group sentence where Q places it ("members of the
+  Islamic extremist group Da'wa al Jihad were planning ..."; SocSci210 moves the
+  group name into the first sentence, the published version's wording).
+  Not rendered: the consent display (Q 85, survey administration) and the
+  researcher headings "Vignette k [...]".
+
+
+  OUTCOMES (17 tasks)
+
+  0-9: Q1-Q10 (Q 147-181), interrogation methods, the grid stem + the item +
+  "Report only your answer for this item." (ours, as jmtyn's grid rows),
+  1 Strongly support .. 5 Strongly oppose. Shown five per screen in an order
+  randomised and RECORDED (Q1_Order-Q10_Order); one item per row, no order
+  asserted. 10-12: Q11-Q13 (Q 187-207), detention situations, the same layout
+  (order recorded in Q11_Order-Q13_Order). Q13's .sav label is truncated
+  ("... instead of a criminal"); Q's "criminal court." is used.
+  13-14: Q14, Q15 (Q 213-233), on one page, the display + the statement,
+  1 Strongly agree .. 5 Strongly disagree.
+  15-16: Q16, Q17 (Q 238-255), child-rearing pairs, the display + the question
+  + "(1) ... ; (2) ..." (our numbering), nominal.
+  Missing: -1 Refused.
+  All 17 follow the news item and carry its condition.
+
+
+  PERSONA
+
+  Knowledge Networks profile, as jmtyn / c38xe: PPAGE, PPGENDER, PPEDUCAT,
+  PPETHM, PPINCIMP, PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT,
+  PPMSACAT, PPNET, plus the panel preloads XPARTY7 (1 Strong Republican .. 7
+  Strong Democrat, the reverse of DOV_XPARTY7 elsewhere; labels carry the
+  meaning), XIDEO, XREL1, XREL2. The file has no DOV_ merge variables; X* are
+  complete except XIDEO -1 (5), XREL1 -1 (5) and XREL2 blank (185, not asked).
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Accepted: XTESS095 as the assignment (conf 0.92); PPAGE, PPGENDER, PPINCIMP,
+  PPETHM, PPWORK, PPMARIT, XREL1, PPHHSIZE.
+  OVERRULED, education: Jev chose PPEDUC (detailed degree, conf 0.96). Took
+  PPEDUCAT, the four-category variable 53 GfK/KN recipes here map; the persona
+  crosswalk merges to canonical bands either way, and keeping one variable per
+  panel keeps the crosswalk uniform.
+  REVIEW, region: PPREG4 at 0.52 (against ppreg9). Took PPREG4 (precedent).
+  REVIEW, 'Dummy' labels on XPARTY7 / XIDEO / XREL2 (non_answer, 0.50-0.55):
+  no respondent carries the code, so nothing is declared.
+  Labels pass capped at 40 of 59 columns; the PP* household variables were read
+  by hand. No directive refused.
+
+
+  UK CHECK
+
+  US setting (FBI, Chicago, Disney World, military commissions). Base set
+  (stage 1), not a UK-fit study.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all 5 arms match Q
+  word-for-word; the deposit has no images; all 17 outcomes match Q's stems and
+  scales, none a check; codes follow Q (1 = Strongly support), SocSci210's are
+  reversed; rows per arm x task within the raw arm sizes.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): 14,383 rows, our five arms as their
+  five conditions, and two tasks that POOL items: task 0 = Q1-Q10 (11,058 rows,
+  exactly the sum of our tasks 0-9) and task 1 = Q11-Q13 (3,325, exactly our
+  tasks 10-12). Their pooled response distribution is ours summed over those
+  items with the scale REVERSED (their 1 = our 5 Strongly oppose: theirs
+  {1: 2687, .., 5: 1788}, ours {1: 1788, .., 5: 2687}). Their prompt says "1
+  means Strongly oppose and 5 means Strongly support", so they reverse-coded
+  consistently; the .sav and Q code 1 Strongly support, kept here. Their item
+  wording is also reworded ("Could you please tell me if you would support or
+  oppose applying electric shocks ..."), not Q's grid. They leave out
+  Q14-Q17. Their vignette text is the
+  published version, not the fielded one (the group named in the first
+  sentence, "26, and"). The run FAILS on structure only; rebuilt without
+  --crosscheck.
+
+condition:
+  source_var: XTESS095
+  factors: [suspect_names, group]
+  considered_and_rejected:
+    Q1_Order: "Q1_Order-Q13_Order record each grid item's position; one item per row, no order asserted"
+    Q2_Order: "see Q1_Order"
+    Q3_Order: "see Q1_Order"
+    Q4_Order: "see Q1_Order"
+    Q5_Order: "see Q1_Order"
+    Q6_Order: "see Q1_Order"
+    Q7_Order: "see Q1_Order"
+    Q8_Order: "see Q1_Order"
+    Q9_Order: "see Q1_Order"
+    Q10_Order: "see Q1_Order"
+    Q11_Order: "see Q1_Order"
+    Q12_Order: "see Q1_Order"
+    Q13_Order: "see Q1_Order"
+  shared_context: |-
+    Please read the following short news report.
+
+    July 10, 2011
+
+    Associated Press. CHICAGO, Illinois — “FBI detains two terror suspects in raids”
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {suspect_names: none, group: none}
+      text: |-
+        FBI agents conducted raids Thursday on two homes in the Chicago area used by members of a group that federal agents describe as a “violent extremist movement” intending to “levy war against the United States.” Two suspects were detained in the raids. According to FBI spokesman Alan Meyers, members of the group were planning terrorist attacks against government buildings and conspired to murder law enforcement officials and civilians. Agents found explosive materials, firearms and an undisclosed amount of cash in one of the houses during the raid. The group has also previously threatened to attack popular tourist sites, like Disney World, on its website. FBI agents confirmed that other suspected group members were still at large. Meyers declined to comment further on the case.
+    - raw: 2
+      condition_num: 1
+      factors: {suspect_names: muslim_names, group: none}
+      text: |-
+        FBI agents conducted raids Thursday on two homes in the Chicago area used by members of a group that federal agents describe as a “violent extremist movement” intending to “levy war against the United States.” Two suspects were detained in the raids and are identified as Muhammad Ibrahim, 26 and Hussein Faisal, 21. According to FBI spokesman Alan Meyers, members of the group were planning terrorist attacks against government buildings and conspired to murder law enforcement officials and civilians. Agents found explosive materials, firearms and an undisclosed amount of cash in one of the houses during the raid. The group has also previously threatened to attack popular tourist sites, like Disney World, on its website. FBI agents confirmed that other suspected group members were still at large. Meyers declined to comment further on the case.
+    - raw: 3
+      condition_num: 2
+      factors: {suspect_names: none, group: islamic_extremist}
+      text: |-
+        FBI agents conducted raids Thursday on two homes in the Chicago area used by members of a group that federal agents describe as a “violent extremist movement” intending to “levy war against the United States.” Two suspects were detained in the raids. According to FBI spokesman Alan Meyers, members of the Islamic extremist group Da’wa al Jihad were planning terrorist attacks against government buildings and conspired to murder law enforcement officials and civilians. Agents found explosive materials, firearms and an undisclosed amount of cash in one of the houses during the raid. The group has also previously threatened to attack popular tourist sites, like Disney World, on its website. FBI agents confirmed that other suspected group members were still at large. Meyers declined to comment further on the case.
+    - raw: 4
+      condition_num: 3
+      factors: {suspect_names: non_muslim_names, group: none}
+      text: |-
+        FBI agents conducted raids Thursday on two homes in the Chicago area used by members of a group that federal agents describe as a “violent extremist movement” intending to “levy war against the United States.” Two suspects were detained in the raids and are identified as Thomas Rand, 26 and James Rockwell, 21. According to FBI spokesman Alan Meyers, members of the group were planning terrorist attacks against government buildings and conspired to murder law enforcement officials and civilians. Agents found explosive materials, firearms and an undisclosed amount of cash in one of the houses during the raid. The group has also previously threatened to attack popular tourist sites, like Disney World, on its website. FBI agents confirmed that other suspected group members were still at large. Meyers declined to comment further on the case.
+    - raw: 5
+      condition_num: 4
+      factors: {suspect_names: none, group: right_wing_extremist}
+      text: |-
+        FBI agents conducted raids Thursday on two homes in the Chicago area used by members of a group that federal agents describe as a “violent extremist movement” intending to “levy war against the United States.” Two suspects were detained in the raids. According to FBI spokesman Alan Meyers, members of the right-wing extremist group National Resistance Militia were planning terrorist attacks against government buildings and conspired to murder law enforcement officials and civilians. Agents found explosive materials, firearms and an undisclosed amount of cash in one of the houses during the raid. The group has also previously threatened to attack popular tourist sites, like Disney World, on its website. FBI agents confirmed that other suspected group members were still at large. Meyers declined to comment further on the case.
+
+outcomes:
+  - var: Q1
+    task_num: 0
+    question: |-
+      Please tell us if you would support or oppose each of these items as a method of getting information from a suspect in the case described earlier.
+      Applying electric shocks to the suspect.
+      Report only your answer for this item.
+    scale: {min: 1, max: 5, min_label: "Strongly support", max_label: "Strongly oppose"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q2
+    task_num: 1
+    question: |-
+      Please tell us if you would support or oppose each of these items as a method of getting information from a suspect in the case described earlier.
+      Holding the suspect’s head under water.
+      Report only your answer for this item.
+    scale: {min: 1, max: 5, min_label: "Strongly support", max_label: "Strongly oppose"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q3
+    task_num: 2
+    question: |-
+      Please tell us if you would support or oppose each of these items as a method of getting information from a suspect in the case described earlier.
+      Making the suspect go naked.
+      Report only your answer for this item.
+    scale: {min: 1, max: 5, min_label: "Strongly support", max_label: "Strongly oppose"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q4
+    task_num: 3
+    question: |-
+      Please tell us if you would support or oppose each of these items as a method of getting information from a suspect in the case described earlier.
+      Exposing the suspect to extreme heat or cold.
+      Report only your answer for this item.
+    scale: {min: 1, max: 5, min_label: "Strongly support", max_label: "Strongly oppose"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q5
+    task_num: 4
+    question: |-
+      Please tell us if you would support or oppose each of these items as a method of getting information from a suspect in the case described earlier.
+      Punching or kicking the suspect.
+      Report only your answer for this item.
+    scale: {min: 1, max: 5, min_label: "Strongly support", max_label: "Strongly oppose"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q6
+    task_num: 5
+    question: |-
+      Please tell us if you would support or oppose each of these items as a method of getting information from a suspect in the case described earlier.
+      Forcing the suspect to remain in a physically stressful position for long periods of time.
+      Report only your answer for this item.
+    scale: {min: 1, max: 5, min_label: "Strongly support", max_label: "Strongly oppose"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q7
+    task_num: 6
+    question: |-
+      Please tell us if you would support or oppose each of these items as a method of getting information from a suspect in the case described earlier.
+      Withholding food and water from the suspect.
+      Report only your answer for this item.
+    scale: {min: 1, max: 5, min_label: "Strongly support", max_label: "Strongly oppose"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q8
+    task_num: 7
+    question: |-
+      Please tell us if you would support or oppose each of these items as a method of getting information from a suspect in the case described earlier.
+      Bombarding the suspect with loud noise for long periods of time.
+      Report only your answer for this item.
+    scale: {min: 1, max: 5, min_label: "Strongly support", max_label: "Strongly oppose"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q9
+    task_num: 8
+    question: |-
+      Please tell us if you would support or oppose each of these items as a method of getting information from a suspect in the case described earlier.
+      Not allowing the suspect to sleep.
+      Report only your answer for this item.
+    scale: {min: 1, max: 5, min_label: "Strongly support", max_label: "Strongly oppose"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q10
+    task_num: 9
+    question: |-
+      Please tell us if you would support or oppose each of these items as a method of getting information from a suspect in the case described earlier.
+      Yelling at the suspect.
+      Report only your answer for this item.
+    scale: {min: 1, max: 5, min_label: "Strongly support", max_label: "Strongly oppose"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q11
+    task_num: 10
+    question: |-
+      Please tell us if you would support or oppose each of these situations for a suspect in the case described earlier.
+      Not allowing the suspect to meet with a lawyer in their defense.
+      Report only your answer for this item.
+    scale: {min: 1, max: 5, min_label: "Strongly support", max_label: "Strongly oppose"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q12
+    task_num: 11
+    question: |-
+      Please tell us if you would support or oppose each of these situations for a suspect in the case described earlier.
+      Holding the suspect indefinitely without accusing them of a crime.
+      Report only your answer for this item.
+    scale: {min: 1, max: 5, min_label: "Strongly support", max_label: "Strongly oppose"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q13
+    task_num: 12
+    question: |-
+      Please tell us if you would support or oppose each of these situations for a suspect in the case described earlier.
+      Trying the suspect before a military commission instead of a criminal court.
+      Report only your answer for this item.
+    scale: {min: 1, max: 5, min_label: "Strongly support", max_label: "Strongly oppose"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q14
+    task_num: 13
+    question: |-
+      Now please tell us whether you agree or disagree with the following statements.
+      I do not think that discrimination against other groups is a problem today.
+    scale: {min: 1, max: 5, min_label: "Strongly agree", max_label: "Strongly disagree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q15
+    task_num: 14
+    question: |-
+      Now please tell us whether you agree or disagree with the following statements.
+      I think that members of other groups are too demanding in their push for equal rights.
+    scale: {min: 1, max: 5, min_label: "Strongly agree", max_label: "Strongly disagree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q16
+    task_num: 15
+    question: |-
+      Now we would like to know more about your attitudes towards raising children.
+      Do you think it is more important for a child to have:
+      (1) Respect for elders; (2) Independence
+    scale: {min: 1, max: 2, nominal: true}
+    response_recode: {1: 1, 2: 2}
+  - var: Q17
+    task_num: 16
+    question: |-
+      Now we would like to know more about your attitudes towards raising children.
+      Do you think it is more important for a child to have:
+      (1) Curiosity; (2) Good manners
+    scale: {min: 1, max: 2, nominal: true}
+    response_recode: {1: 1, 2: 2}
+
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+missing_codes: [-1]
+
+persona_missing:
+  XIDEO: [-1]
+  XREL1: [-1]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: XPARTY7
+  ideology: XIDEO
+  religion: XREL1
+  religious_attendance: XREL2

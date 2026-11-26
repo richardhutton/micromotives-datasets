@@ -1,0 +1,148 @@
+study_id: jtgyq
+source: tess
+title: "Biological Racism and Health Messages (Jardina and Piston, TESS3 203)"
+data_file: "Data and Materials/Tess203_Piston_Client.sav"
+experiment: death_penalty
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study: stage-1 training), but only the article
+# experiment. See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS3 203 (Ashley Jardina and Spencer Piston; GfK KnowledgePanel), fielded
+  31 May - 13 June 2016; white non-Hispanic adults only. Sibling of
+  jtgyq_article.yaml: see its notes for the deposit, the persona and the Jev
+  report, which apply here unchanged. This file is the death-penalty experiment
+  (Q8A/Q8B) only. Line numbers cite Q = data/raw/jtgyq/survey.txt
+  (textutil from "Tess 203_Piston_v3_final.docx").
+
+
+  DESIGN AND ASSIGNMENT
+
+  Dov_Q8 (Q 222-225): "Record and assign Q8a and Q8b randomly to equal
+  number of respondents." 1 shows Q8A, the question alone; 2 shows Q8B, one
+  sentence of criticism and then the same question (Q 229-259).
+  condition_num 0 = Q8A, 1 = Q8B. Factor: critique (absent |
+  racial_unfairness).
+  The .sav has NO Dov_Q8 column. The only record is which of Q8A and Q8B
+  holds a value: every one of the 2,034 has exactly one of them non-blank
+  (Q8A 1034, Q8B 1000; none both, none neither), so the build uses the
+  witness design (CONVENTIONS, "A study with no assignment column"). A
+  refusal is coded -1 and is still a non-blank witness (the person was
+  shown the screen); its row is then dropped as a missing response. The
+  deposit marks "not shown" with a BLANK, which the mechanism reads as not
+  asked; `not_asked_code: -2` is declared only because the mechanism needs a
+  code (it is GfK's own "Not asked" code elsewhere in this file) and occurs
+  in neither variable. No respondent is routed twice (ambiguous_routing 0).
+  Dov_Q8 is crossed with XTESS203 (the heart-disease article, shown earlier
+  to two thirds of the sample) and with the other split; each recipe states
+  only its own manipulation, as the sibling multi-experiment TESS recipes do.
+
+
+  CONDITION TEXT
+
+  Arm 0 saw only the question, so it carries the sentinel "No stimulus
+  was shown; the question was asked of everyone." Arm 1: Q8B's opening
+  sentence word-for-word, "Some people say that the death penalty is unfair
+  because most of the people who are executed are black." (Q 249). The
+  question, identical in both, is the outcome. Nothing added.
+
+
+  OUTCOME (1 task)
+
+  0: Q8A (arm 0) / Q8B (arm 1), "Do you favor or oppose the death penalty for persons convicted of murder?", 1 Strongly favor .. 7 Strongly oppose. Missing: -1
+  Refused. Later items (Q9 racial resentment) are built once, in
+  jtgyq_article, not repeated here.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  As jtgyq_article. Jev's assignment answer was XTESS203 (0.97): right for
+  the article experiment, and it could not have named Dov_Q8, which is not a
+  column in the .sav. The witness design here was decided by hand from Q
+  222-259 and the blank pattern.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set study (stage 1, US SocSci210
+  rebuild). US criminal justice context.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker, all three jtgyq
+  recipes): article arms word-for-word; witness designs exact (one of Q7A/Q7B
+  and of Q8A/Q8B filled for all 2,034); rows per task equal the .sav; Q9_4's
+  mapping to "try harder" confirmed by column order and correlations.
+
+
+  ANSWER KEY
+
+  SocSci210 has only the article experiment for jtgyq (two conditions, Q2
+  and Q3); this experiment is not in it. `--crosscheck` (26 Nov 2026)
+  compares the whole study_id and so FAILS against their article build;
+  built without it. Our own check: every row's arm equals the blank pattern of
+  Q8A/Q8B, and every response equals the .sav.
+condition:
+  factors: [critique]
+  not_asked_code: -2
+  arms:
+    - witness_var: Q8A
+      condition_num: 0
+      factors: {critique: absent}
+      text: "No stimulus was shown; the question was asked of everyone."
+      items:
+        0: {outcome_var: Q8A}
+    # Q 249
+    - witness_var: Q8B
+      condition_num: 1
+      factors: {critique: racial_unfairness}
+      text: |-
+        Some people say that the death penalty is unfair because most of the people who are executed are black.
+      items:
+        0: {outcome_var: Q8B}
+
+outcomes:
+  - var: Q8A
+    task_num: 0
+    question: "Do you favor or oppose the death penalty for persons convicted of murder?"
+    scale: {min: 1, max: 7, min_label: "Strongly favor", mid_label: "Neither favor nor oppose", max_label: "Strongly oppose"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+
+missing_codes: [-1]
+# The outcome declares its own recode; this default is never reached.
+response_recode: {1: 1}
+
+persona_label_rewrite:
+  rel1:
+    2: "Evangelical or Protestant Christian (Baptist, Lutheran, Methodist, Presbyterian, Episcopalian, Pentecostal, Church of Christ, etc.)"
+    3: "Jehovah's Witness"
+
+persona_missing:
+  ideo: [8]
+  rel1: [14]
+  rel2: [7]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: party7
+  ideology: ideo
+  religion: rel1
+  religious_attendance: rel2
