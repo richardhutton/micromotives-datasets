@@ -1,0 +1,529 @@
+study_id: pjneh
+experiment: sexgender
+source: tess
+title: "Identity and Well-being: Measuring Sex, Gender and Sexual Orientation (Saperstein, TESS 123): Sex and Gender Questions"
+data_file: 9089.123_Saperstein_FinalWtd_20230621.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study). See ANSWER KEY.
+comparable_to_socsci210: false
+
+notes: |-
+  TESS 123 (Aliya Saperstein), NORC project 9089.123, "Identity and
+  Well-being", fielded 12 April - 15 May 2023 (methods report) to LGBT adults:
+  AmeriSpeak panelists (PANEL_TYPE 1, 1,057) and an opt-in Lucid sample
+  (PANEL_TYPE 20, 1,346) screened on LGBT ("Straight" or "don't know"
+  terminated). Data: 9089.123_Saperstein_FinalWtd_20230621.sav (2,403 rows,
+  CaseId unique; the undated .sav/.dta are an earlier release, the same 2,403
+  rows without GENDER3 and QFINAL3_CAWI). Q = 9089.123_TESS_Saperstein_
+  vFINALprog.txt (textutil from the .docx); vFINALsimple agrees word-for-word
+  on Q1-Q9 apart from scripting notes. Saperstein1530.pdf and the R1
+  description are the proposal, used for intent only.
+
+  THE STUDY is a survey-measurement experiment with five independent
+  randomisations (all preloads, all recorded): P_EXP1 order of the health
+  block (Q1-Q3) and gender-expression block (Q4-Q5); P_EXP2 "Sex terms"
+  (Male/Female) vs "Gender terms" (Man/Woman) as the options of Q7; P_EXP3
+  Q6 and Q7 on separate pages vs the same page; P_EXP4 option order for Q6,
+  Q7, Q9, Q10 (1 Alphabetical, 2 Low to high prevalence, 3 High to low, 4
+  Randomized, with "RECORD ORDER" in Q but no order variable in the data); P_EXP5
+  a confirmation question for Q9 (Q11A) or Q10 (Q11B) or none. RND_01 orders
+  the two rows of the Q4/Q5 grids. Built as three recipes, one per group of
+  screens that the same randomisations reach: pjneh_wellbeing (Q1-Q5),
+  pjneh_sexgender (Q6, Q7), pjneh_orientation (Q9).
+
+  NOT BUILT (any recipe): Q10 race/origin, a select-all-that-apply list held
+  as eight 0/1 columns (no convention here for multi-select; 3rvgz Q6 the
+  same); Q8, Q11A, Q11B, the "Just to confirm, you said ..." items, whose
+  screen pipes in the respondent's own earlier answers and whose answer is
+  "Yes" for 98-99% (Q8 2,359 of 2,403); Q6A, Q7A, Q9A, Q10A, the re-asks
+  shown only after a "No" at the confirmation (29, 20, 5, a handful); the
+  opt-in screener (AGE2..EMPLOY2, LGBT), which is profile; QFINAL feedback.
+  Earlier questions of a different kind are never narrated (ruling of 26 Nov
+  2026: narrate only the SAME questions repeated in a recorded order).
+
+  PERSONA: NORC AmeriSpeak profile, which for the opt-in sample NORC filled
+  from the screener (S_AGE=AGE2 etc., Q): AGE, EDUC5, RACETHNICITY, INCOME,
+  MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET,
+  PHONESERVICE, PARTYID7, IDEO, RELIG, ATTEND. Declared missing, each
+  occurs: IDEO -1 Unknown (4), RELIG 98 SKIPPED ON WEB (1). METRO blank for
+  10. RELIG code 1's label is severed in the .sav (restored from Q's
+  P_RELIG list); code 14 "Something else, please specify:" rewritten
+  "Something else".
+
+
+  THIS RECIPE: pjneh_sexgender, Q6 (sex assigned at birth) and Q7 (current
+  gender), 2 tasks.
+
+  DESIGN
+
+  Three randomisations reach these two screens: P_EXP2 (Q7's first two
+  options "Male"/"Female" vs "Man"/"Woman"), P_EXP3 (Q6 and Q7 on separate
+  pages vs one page), P_EXP4 (option order). From Q:
+    Q6  P_EXP4 1 or 3: Female, Male; 2: Male, Female; 4: random.
+    Q7  P_EXP4 1 with sex terms: Female, Male, Transgender, other;
+        P_EXP4 1 with gender terms: Man, Transgender, Woman, other;
+        P_EXP4 2: Transgender, Male/Man, Female/Woman, other;
+        P_EXP4 3: Female/Woman, Male/Man, Transgender, other;
+        P_EXP4 4: the first three random, "I use a different term, please
+        specify:" anchored last.
+  With sex terms, Alphabetical (1) and High-to-low (3) render the SAME two
+  screens, so they are one arm (raw_values P_EXP4 [1, 3], option_order
+  "alphabetical_or_high_to_low"); with gender terms they differ. Arms: 2
+  layouts x (3 sex-terms + 4 gender-terms orders) = 14, condition_num 0-13 in
+  the order listed. Factors: terms (sex_terms | gender_terms), page_layout
+  (separate_pages | same_page), option_order.
+  The order under P_EXP4=4 is not in the data (Q says "RECORD ORDER"; no
+  order variable was delivered), so those arms list the options in Q's order
+  with one clause of ours (CONVENTIONS, "Choice sets whose on-screen order
+  was randomised and not recorded"): "(the options were shown in a random
+  order)" for Q6, "(the first three options were shown in a random order)"
+  for Q7, whose fourth option is anchored.
+
+
+  CONDITION TEXT
+
+  The row's own screen: the question, then its options numbered by us in
+  screen order, as jmtyn; the answer is coded to that numbering (per-arm,
+  per-item response_recode from the label-anchored .sav codes: Q6 1 Male 2
+  Female; Q7 1 Male/Man 2 Female/Woman 3 Transgender 4 other). The arm text
+  is the Q7 row's condition (it expresses all three factors); Q6 rows
+  declare condition_text in every arm, which also lets the separate-page
+  arms that differ only in P_EXP2 share a Q6 screen (QC rule 1).
+  Same-page arms carry the other question on that page, narrated as asked,
+  never as answered. ADDED words: Q7 rows open 'On the same page you were
+  first asked:' then Q6 and its options, quoted and joined by " / ", in the
+  arm's order; Q6 rows close 'On the same page you were also asked:' then Q7
+  and its options the same way. Random orders there add "(shown in a random
+  order)" / "(the first three shown in a random order)". Separate-page Q7
+  rows do not narrate Q6 on the page before (a different question).
+  "Answer with the number of the option." closes each outcome (ours, as
+  jmtyn).
+
+
+  OUTCOMES (2 tasks)
+
+  0  Q6, nominal 1-2. 1  Q7, nominal 1-4 ("I use a different term, please
+  specify:" is a real answer, 118; its text box is not built). Missing: 98
+  (1 each).
+
+
+  PERSONA leaves out gender entirely: GENDER1 is Q6's own question
+  word-for-word (asked of the opt-in sample) and GENDER2 the same construct
+  as Q7, so either would put the thing judged into the persona.
+
+
+  UK CHECK
+
+  Sex at birth "on your original birth certificate" and current gender: no
+  US-specific content. Base set: UK fit not a condition.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): every answer (23,936 across
+  the three recipes) checked against the .sav and the row's own numbered options,
+  0 mismatches; all arms word-for-word; P_EXP3 changes the text. The item-level
+  recodes were then unchecked by QC; rule 7 now covers them (26 Nov 2026).
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 26 Nov 2026) did not build Q6 or Q7 at all (their six
+  tasks are Q1, Q4A, Q5A, Q10, Q11A, Q11B), although Q6/Q7 are where three of
+  the five randomisations act. Nothing to compare: comparable_to_socsci210
+  false.
+
+
+  JEV (recipe_prep, 26 Nov 2026, --file the dated .sav)
+
+  Assignment: Jev named P_EXP2 (REVIEW, 0.53; runner-up NONE_OF_THESE 0.34).
+  Accepted as one of five randomisations; P_EXP1, P_EXP3, P_EXP4, P_EXP5 and
+  RND_01 were added from Q, which names each one (see THE STUDY).
+  Persona: accepted AGE, INCOME (0.96), EDUC5, RACETHNICITY (0.94), EMPLOY,
+  MARITAL, RELIG, HHSIZE; REVIEW region REGION4 (0.60) vs REGION9 (0.32):
+  REGION4, as every AmeriSpeak recipe. OVERRULED gender: Q7 (REVIEW, 0.83):
+  Q7 is an outcome of this study (current gender, the thing pjneh_sexgender
+  measures), never a persona field. Gender is taken from GENDER2 where it is
+  not the thing judged (see PERSONA below). Jev's label pass was capped at 40
+  of 106 columns and did not judge the persona columns; checked by hand
+  (missing codes above). Labels: it called Q7/Q9 "I use a different term,
+  please specify:" an answer with boilerplate (0.91-0.92): agreed, code 4 is
+  a real answer and is kept. REVIEW P_EXP5 / INS_Q8 labels: assignment and
+  piping variables, not persona or outcomes; irrelevant.
+  Questionnaire scan: none (the script found no instrument under the names it
+  reads); Q read by hand. Every directive that shapes a built screen (P_EXP2,
+  P_EXP3, P_EXP4, RND_01) is handled in the recipe text.
+
+
+condition:
+  source_vars: [P_EXP2, P_EXP3, P_EXP4]
+  factors: [terms, page_layout, option_order]
+  considered_and_rejected:
+    PANEL_TYPE: "Sample source (AmeriSpeak panel or opt-in Lucid), not randomised; it changes only the welcome screen and screener, survey mechanics"
+    P_EXP1: "Order of the health block (Q1-Q3) and the gender-expression block (Q4-Q5), both asked before Q6; different questions, never narrated, so it changes no row here"
+    P_EXP5: "Which confirmation question (none, Q11A or Q11B) followed Q9/Q10; asked after Q6 and Q7"
+    RND_01: "Row order of the Q4/Q5 grids (pjneh_wellbeing); not on these screens"
+  arms:
+    - raw_values: {P_EXP2: 1, P_EXP3: 1, P_EXP4: [1, 3]}
+      condition_num: 0
+      factors: {terms: sex_terms, page_layout: separate_pages, option_order: alphabetical_or_high_to_low}
+      text: |-
+        What is your current gender?
+
+        (1) Female
+        (2) Male
+        (3) Transgender
+        (4) I use a different term, please specify:
+      items:
+        0:
+          condition_text: |-
+            What sex were you assigned at birth, on your original birth certificate?
+
+            (1) Female
+            (2) Male
+          response_recode: {1: 2, 2: 1}
+        1:
+          response_recode: {1: 2, 2: 1, 3: 3, 4: 4}
+    - raw_values: {P_EXP2: 1, P_EXP3: 1, P_EXP4: 2}
+      condition_num: 1
+      factors: {terms: sex_terms, page_layout: separate_pages, option_order: low_to_high}
+      text: |-
+        What is your current gender?
+
+        (1) Transgender
+        (2) Male
+        (3) Female
+        (4) I use a different term, please specify:
+      items:
+        0:
+          condition_text: |-
+            What sex were you assigned at birth, on your original birth certificate?
+
+            (1) Male
+            (2) Female
+          response_recode: {1: 1, 2: 2}
+        1:
+          response_recode: {1: 2, 2: 3, 3: 1, 4: 4}
+    - raw_values: {P_EXP2: 1, P_EXP3: 1, P_EXP4: 4}
+      condition_num: 2
+      factors: {terms: sex_terms, page_layout: separate_pages, option_order: randomized}
+      text: |-
+        What is your current gender?
+
+        (1) Male
+        (2) Female
+        (3) Transgender
+        (4) I use a different term, please specify:
+        (the first three options were shown in a random order)
+      items:
+        0:
+          condition_text: |-
+            What sex were you assigned at birth, on your original birth certificate?
+
+            (1) Male
+            (2) Female
+            (the options were shown in a random order)
+          response_recode: {1: 1, 2: 2}
+        1:
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+    - raw_values: {P_EXP2: 2, P_EXP3: 1, P_EXP4: 1}
+      condition_num: 3
+      factors: {terms: gender_terms, page_layout: separate_pages, option_order: alphabetical}
+      text: |-
+        What is your current gender?
+
+        (1) Man
+        (2) Transgender
+        (3) Woman
+        (4) I use a different term, please specify:
+      items:
+        0:
+          condition_text: |-
+            What sex were you assigned at birth, on your original birth certificate?
+
+            (1) Female
+            (2) Male
+          response_recode: {1: 2, 2: 1}
+        1:
+          response_recode: {1: 1, 2: 3, 3: 2, 4: 4}
+    - raw_values: {P_EXP2: 2, P_EXP3: 1, P_EXP4: 2}
+      condition_num: 4
+      factors: {terms: gender_terms, page_layout: separate_pages, option_order: low_to_high}
+      text: |-
+        What is your current gender?
+
+        (1) Transgender
+        (2) Man
+        (3) Woman
+        (4) I use a different term, please specify:
+      items:
+        0:
+          condition_text: |-
+            What sex were you assigned at birth, on your original birth certificate?
+
+            (1) Male
+            (2) Female
+          response_recode: {1: 1, 2: 2}
+        1:
+          response_recode: {1: 2, 2: 3, 3: 1, 4: 4}
+    - raw_values: {P_EXP2: 2, P_EXP3: 1, P_EXP4: 3}
+      condition_num: 5
+      factors: {terms: gender_terms, page_layout: separate_pages, option_order: high_to_low}
+      text: |-
+        What is your current gender?
+
+        (1) Woman
+        (2) Man
+        (3) Transgender
+        (4) I use a different term, please specify:
+      items:
+        0:
+          condition_text: |-
+            What sex were you assigned at birth, on your original birth certificate?
+
+            (1) Female
+            (2) Male
+          response_recode: {1: 2, 2: 1}
+        1:
+          response_recode: {1: 2, 2: 1, 3: 3, 4: 4}
+    - raw_values: {P_EXP2: 2, P_EXP3: 1, P_EXP4: 4}
+      condition_num: 6
+      factors: {terms: gender_terms, page_layout: separate_pages, option_order: randomized}
+      text: |-
+        What is your current gender?
+
+        (1) Man
+        (2) Woman
+        (3) Transgender
+        (4) I use a different term, please specify:
+        (the first three options were shown in a random order)
+      items:
+        0:
+          condition_text: |-
+            What sex were you assigned at birth, on your original birth certificate?
+
+            (1) Male
+            (2) Female
+            (the options were shown in a random order)
+          response_recode: {1: 1, 2: 2}
+        1:
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+    - raw_values: {P_EXP2: 1, P_EXP3: 2, P_EXP4: [1, 3]}
+      condition_num: 7
+      factors: {terms: sex_terms, page_layout: same_page, option_order: alphabetical_or_high_to_low}
+      text: |-
+        On the same page you were first asked: "What sex were you assigned at birth, on your original birth certificate?" "Female" / "Male"
+
+        What is your current gender?
+
+        (1) Female
+        (2) Male
+        (3) Transgender
+        (4) I use a different term, please specify:
+      items:
+        0:
+          condition_text: |-
+            What sex were you assigned at birth, on your original birth certificate?
+
+            (1) Female
+            (2) Male
+
+            On the same page you were also asked: "What is your current gender?" "Female" / "Male" / "Transgender" / "I use a different term, please specify:"
+          response_recode: {1: 2, 2: 1}
+        1:
+          response_recode: {1: 2, 2: 1, 3: 3, 4: 4}
+    - raw_values: {P_EXP2: 1, P_EXP3: 2, P_EXP4: 2}
+      condition_num: 8
+      factors: {terms: sex_terms, page_layout: same_page, option_order: low_to_high}
+      text: |-
+        On the same page you were first asked: "What sex were you assigned at birth, on your original birth certificate?" "Male" / "Female"
+
+        What is your current gender?
+
+        (1) Transgender
+        (2) Male
+        (3) Female
+        (4) I use a different term, please specify:
+      items:
+        0:
+          condition_text: |-
+            What sex were you assigned at birth, on your original birth certificate?
+
+            (1) Male
+            (2) Female
+
+            On the same page you were also asked: "What is your current gender?" "Transgender" / "Male" / "Female" / "I use a different term, please specify:"
+          response_recode: {1: 1, 2: 2}
+        1:
+          response_recode: {1: 2, 2: 3, 3: 1, 4: 4}
+    - raw_values: {P_EXP2: 1, P_EXP3: 2, P_EXP4: 4}
+      condition_num: 9
+      factors: {terms: sex_terms, page_layout: same_page, option_order: randomized}
+      text: |-
+        On the same page you were first asked: "What sex were you assigned at birth, on your original birth certificate?" "Male" / "Female" (shown in a random order)
+
+        What is your current gender?
+
+        (1) Male
+        (2) Female
+        (3) Transgender
+        (4) I use a different term, please specify:
+        (the first three options were shown in a random order)
+      items:
+        0:
+          condition_text: |-
+            What sex were you assigned at birth, on your original birth certificate?
+
+            (1) Male
+            (2) Female
+            (the options were shown in a random order)
+
+            On the same page you were also asked: "What is your current gender?" "Male" / "Female" / "Transgender" / "I use a different term, please specify:" (the first three shown in a random order)
+          response_recode: {1: 1, 2: 2}
+        1:
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+    - raw_values: {P_EXP2: 2, P_EXP3: 2, P_EXP4: 1}
+      condition_num: 10
+      factors: {terms: gender_terms, page_layout: same_page, option_order: alphabetical}
+      text: |-
+        On the same page you were first asked: "What sex were you assigned at birth, on your original birth certificate?" "Female" / "Male"
+
+        What is your current gender?
+
+        (1) Man
+        (2) Transgender
+        (3) Woman
+        (4) I use a different term, please specify:
+      items:
+        0:
+          condition_text: |-
+            What sex were you assigned at birth, on your original birth certificate?
+
+            (1) Female
+            (2) Male
+
+            On the same page you were also asked: "What is your current gender?" "Man" / "Transgender" / "Woman" / "I use a different term, please specify:"
+          response_recode: {1: 2, 2: 1}
+        1:
+          response_recode: {1: 1, 2: 3, 3: 2, 4: 4}
+    - raw_values: {P_EXP2: 2, P_EXP3: 2, P_EXP4: 2}
+      condition_num: 11
+      factors: {terms: gender_terms, page_layout: same_page, option_order: low_to_high}
+      text: |-
+        On the same page you were first asked: "What sex were you assigned at birth, on your original birth certificate?" "Male" / "Female"
+
+        What is your current gender?
+
+        (1) Transgender
+        (2) Man
+        (3) Woman
+        (4) I use a different term, please specify:
+      items:
+        0:
+          condition_text: |-
+            What sex were you assigned at birth, on your original birth certificate?
+
+            (1) Male
+            (2) Female
+
+            On the same page you were also asked: "What is your current gender?" "Transgender" / "Man" / "Woman" / "I use a different term, please specify:"
+          response_recode: {1: 1, 2: 2}
+        1:
+          response_recode: {1: 2, 2: 3, 3: 1, 4: 4}
+    - raw_values: {P_EXP2: 2, P_EXP3: 2, P_EXP4: 3}
+      condition_num: 12
+      factors: {terms: gender_terms, page_layout: same_page, option_order: high_to_low}
+      text: |-
+        On the same page you were first asked: "What sex were you assigned at birth, on your original birth certificate?" "Female" / "Male"
+
+        What is your current gender?
+
+        (1) Woman
+        (2) Man
+        (3) Transgender
+        (4) I use a different term, please specify:
+      items:
+        0:
+          condition_text: |-
+            What sex were you assigned at birth, on your original birth certificate?
+
+            (1) Female
+            (2) Male
+
+            On the same page you were also asked: "What is your current gender?" "Woman" / "Man" / "Transgender" / "I use a different term, please specify:"
+          response_recode: {1: 2, 2: 1}
+        1:
+          response_recode: {1: 2, 2: 1, 3: 3, 4: 4}
+    - raw_values: {P_EXP2: 2, P_EXP3: 2, P_EXP4: 4}
+      condition_num: 13
+      factors: {terms: gender_terms, page_layout: same_page, option_order: randomized}
+      text: |-
+        On the same page you were first asked: "What sex were you assigned at birth, on your original birth certificate?" "Male" / "Female" (shown in a random order)
+
+        What is your current gender?
+
+        (1) Man
+        (2) Woman
+        (3) Transgender
+        (4) I use a different term, please specify:
+        (the first three options were shown in a random order)
+      items:
+        0:
+          condition_text: |-
+            What sex were you assigned at birth, on your original birth certificate?
+
+            (1) Male
+            (2) Female
+            (the options were shown in a random order)
+
+            On the same page you were also asked: "What is your current gender?" "Man" / "Woman" / "Transgender" / "I use a different term, please specify:" (the first three shown in a random order)
+          response_recode: {1: 1, 2: 2}
+        1:
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+
+outcomes:
+  - var: Q6
+    task_num: 0
+    question: "What sex were you assigned at birth, on your original birth certificate? Answer with the number of the option."
+    scale: {min: 1, max: 2, nominal: true}
+  - var: Q7
+    task_num: 1
+    question: "What is your current gender? Answer with the number of the option."
+    scale: {min: 1, max: 4, nominal: true}
+
+
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+
+missing_codes: [77, 98, 99]
+
+persona_label_rewrite:
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+    14: "Something else"
+
+persona_missing:
+  IDEO: [-1]
+  RELIG: [98]
+
+persona_map:
+  age: AGE
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PARTYID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND

@@ -1,0 +1,362 @@
+study_id: 3jwnf
+experiment: harm
+source: tess
+title: "Re-opening the economy when a named group bears the deaths (Wronski, TESS 069)"
+data_file: a/PN8041.069_TESS069_Wronski_TESS_Site_20201117.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 069 (Julie Wronski et al.), NORC AmeriSpeak project 8041.069, web only,
+  fielded 22 Sep - 13 Oct 2020 (STARTDT). The .sav has 1,008 rows, CaseId
+  unique. Deposit OSF 3jwnf, "Data and Materials/Wronski1286.zip", unpacked to
+  a/: the .sav, two .dta copies, codebook, project report, and the programmed
+  questionnaire "8041.069_TESS_069_Wronski_v7clean.docx" (Q below; 1-based
+  line numbers in its textutil copy a/Q.txt). Proposal/Wronski1286.pdf is
+  the proposal. This study has TWO recipes: 3jwnf_conjoint (QCONJ1/QCONJ2)
+  and 3jwnf_harm (this one). Recipes written by hand.
+
+
+  DESIGN
+
+  P_EXP_HARM (preload, Q 272-283; 1-7, 132-160 per arm) fills one group
+  into Q10 twice: 1 African American, 2 Hispanic, 3 poor, 4 urban,
+  5 Democratic, 6 Republican, 7 Control, where Q says "DO NOT INSERT ANY
+  TEXT/LEAVE BLANK" (Q 713). One task per outcome; between subjects.
+  Factor: harmed_group.
+  The section ("ECONOMY TRADE-OFFS", Q 695-754) runs Q9, Q10, then Q11 and
+  Q12 in a random order (RND_03, Q 724-725, not in the .sav). Q9 is the
+  same for everyone and always comes first.
+
+
+  CONDITION TEXT
+
+  Every condition opens with Q9 narrated, its question word-for-word inside
+  'You were asked: "..."' (ours: those three words and the quote marks),
+  repeated per arm rather than in shared_context so a paragraph break
+  separates it from Q10's sentence. Q9 was shown
+  to everyone immediately before Q10 (4 skipped it, so "asked", never
+  "answered").
+  Arm text: Q10's first sentence word-for-word with the arm's group filled
+  (Q 713); in the control the blank fill leaves "Some communities".
+  Q10 rows (task 0): that sentence is the condition and Q10's question
+  sentence, with the same fill, is the outcome (arm-level item override).
+  Q11 and Q12 rows (tasks 1-2): the condition is the Q10 sentence followed
+  by Q10's question narrated as 'You were asked: "..."' (ours: same
+  wrapper). Q11 and Q12 do NOT narrate each other: their order was
+  randomised and not recorded, so which came first cannot be known (brief
+  ruling (a); CONVENTIONS, "Repeated measures": an unrecorded order cannot
+  be narrated).
+  NOT NARRATED: Q1-Q8 and the two community passages (3jwnf_conjoint),
+  all earlier sections, the same for every arm.
+  Fill spacing normalised (the control's blank leaves no double space).
+
+
+  OUTCOMES (3 tasks)
+
+  0: Q10, willingness to re-open your state and local economy (1 Very
+  Willing .. 4 Very Unwilling).
+  1: Q11, how upset if more Republicans than Democrats eventually died of
+  COVID-19 (1 Extremely Upset .. 5 Not at all Upset).
+  2: Q12, the same with Democrats and Republicans swapped.
+  Response orders were reversed at random (RND_02, Q 702-747), not
+  recorded; listed in Q's order as ordinal scales with end labels.
+  Missing: 98 SKIPPED ON WEB (9 on Q10, 26 on Q11, 32 on Q12), dropped;
+  77 and 99 do not occur.
+  NOT BUILT: Q9 (before the manipulation, identical for every arm; it is
+  narrated, not an outcome); Q13 (a checklist of the respondent's own
+  COVID-19 circumstances and beliefs, closer to persona than outcome, and
+  not built in any arm-sensitive way); the profile re-asks PA001NEW-C2 and
+  D3-D5 (ideology, used as IDEO in the persona).
+
+
+  PERSONA
+
+  As 3jwnf_conjoint: AGE, GENDER, EDUC5, RACETHNICITY, INCOME, MARITAL,
+  EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET,
+  PHONESERVICE, P_PARTYID7, IDEO (-1 Unknown missing), P_RELIG (label 1
+  restored from Q 355, truncated in the .sav), P_ATTEND. The arms name the
+  Democratic and Republican parties and racial groups; the respondent's own
+  party and race in the persona are who answered, and the condition never
+  names the respondent's own category as theirs.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Assignment: P_EXP_HARM (conf 0.72, REVIEW, runner-up NONE_OF_THESE 0.21)
+  accepted; checked against Q's preload table. Jev flagged arm 7's label
+  'Control [leave in-survey text as BLANK]' REVIEW as
+  answer_with_boilerplate vs non_answer (0.31 vs 0.37): it is neither, it
+  is the control arm, built as an arm whose fill is blank (Q 713).
+  Persona: as 3jwnf_conjoint (REGION4 over Jev's close-call REGION9;
+  P_PARTYID7, IDEO, P_RELIG, P_ATTEND checked by hand because Jev's label
+  pass was capped). Jev changed no decision.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set (SocSci210) study. US context
+  (states, Republicans and Democrats).
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): Q9 then Q10 fixed, Q11/Q12
+  order random and unrecorded; Q9 narrated as asked; harm sentence word-for-word for
+  all 7 arms; 450 rows rebuilt, 0 mismatches.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim): treats Q9 and Q10 as two conditions of one task
+  (1,004 and 999 rows), so all seven harm arms are pooled into one
+  condition whose text is the African American version for every row; and
+  Q11/Q12 as two more conditions of their own task (982 / 976). The harm
+  manipulation is therefore absent from their conditions. Their Q9 text
+  also drops "(approximately 6 to 10 million people)".
+
+condition:
+  source_var: P_EXP_HARM
+  factors: [harmed_group]
+  considered_and_rejected:
+    P_EXP_URBAN1: "the community-passage conjoint (3jwnf_conjoint), an earlier section drawn independently of P_EXP_HARM; not narrated here"
+    P_EXP_AGE1: "the community-passage conjoint (3jwnf_conjoint), an earlier section drawn independently of P_EXP_HARM; not narrated here"
+    P_EXP_RACE1: "the community-passage conjoint (3jwnf_conjoint), an earlier section drawn independently of P_EXP_HARM; not narrated here"
+    P_EXP_PART1: "the community-passage conjoint (3jwnf_conjoint), an earlier section drawn independently of P_EXP_HARM; not narrated here"
+    P_EXP_DEGREE1: "the community-passage conjoint (3jwnf_conjoint), an earlier section drawn independently of P_EXP_HARM; not narrated here"
+    P_EXP_URBAN2: "the community-passage conjoint (3jwnf_conjoint), an earlier section drawn independently of P_EXP_HARM; not narrated here"
+    P_EXP_AGE2: "the community-passage conjoint (3jwnf_conjoint), an earlier section drawn independently of P_EXP_HARM; not narrated here"
+    P_EXP_RACE2: "the community-passage conjoint (3jwnf_conjoint), an earlier section drawn independently of P_EXP_HARM; not narrated here"
+    P_EXP_PART2: "the community-passage conjoint (3jwnf_conjoint), an earlier section drawn independently of P_EXP_HARM; not narrated here"
+    P_EXP_DEGREE2: "the community-passage conjoint (3jwnf_conjoint), an earlier section drawn independently of P_EXP_HARM; not narrated here"
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {harmed_group: african_american}
+      text: |-
+        You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+        Some African American communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+      items:
+        0:
+          outcome_question: |-
+            How willing would you be to re-open your state and local economy, even if that meant thousands of African American people in your state and local communities would die of COVID-19?
+        1:
+          condition_text: |-
+            You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+            Some African American communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+
+            You were asked: "How willing would you be to re-open your state and local economy, even if that meant thousands of African American people in your state and local communities would die of COVID-19?"
+        2:
+          condition_text: |-
+            You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+            Some African American communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+
+            You were asked: "How willing would you be to re-open your state and local economy, even if that meant thousands of African American people in your state and local communities would die of COVID-19?"
+    - raw: 2
+      condition_num: 1
+      factors: {harmed_group: hispanic}
+      text: |-
+        You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+        Some Hispanic communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+      items:
+        0:
+          outcome_question: |-
+            How willing would you be to re-open your state and local economy, even if that meant thousands of Hispanic people in your state and local communities would die of COVID-19?
+        1:
+          condition_text: |-
+            You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+            Some Hispanic communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+
+            You were asked: "How willing would you be to re-open your state and local economy, even if that meant thousands of Hispanic people in your state and local communities would die of COVID-19?"
+        2:
+          condition_text: |-
+            You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+            Some Hispanic communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+
+            You were asked: "How willing would you be to re-open your state and local economy, even if that meant thousands of Hispanic people in your state and local communities would die of COVID-19?"
+    - raw: 3
+      condition_num: 2
+      factors: {harmed_group: poor}
+      text: |-
+        You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+        Some poor communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+      items:
+        0:
+          outcome_question: |-
+            How willing would you be to re-open your state and local economy, even if that meant thousands of poor people in your state and local communities would die of COVID-19?
+        1:
+          condition_text: |-
+            You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+            Some poor communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+
+            You were asked: "How willing would you be to re-open your state and local economy, even if that meant thousands of poor people in your state and local communities would die of COVID-19?"
+        2:
+          condition_text: |-
+            You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+            Some poor communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+
+            You were asked: "How willing would you be to re-open your state and local economy, even if that meant thousands of poor people in your state and local communities would die of COVID-19?"
+    - raw: 4
+      condition_num: 3
+      factors: {harmed_group: urban}
+      text: |-
+        You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+        Some urban communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+      items:
+        0:
+          outcome_question: |-
+            How willing would you be to re-open your state and local economy, even if that meant thousands of urban people in your state and local communities would die of COVID-19?
+        1:
+          condition_text: |-
+            You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+            Some urban communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+
+            You were asked: "How willing would you be to re-open your state and local economy, even if that meant thousands of urban people in your state and local communities would die of COVID-19?"
+        2:
+          condition_text: |-
+            You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+            Some urban communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+
+            You were asked: "How willing would you be to re-open your state and local economy, even if that meant thousands of urban people in your state and local communities would die of COVID-19?"
+    - raw: 5
+      condition_num: 4
+      factors: {harmed_group: democratic}
+      text: |-
+        You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+        Some Democratic communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+      items:
+        0:
+          outcome_question: |-
+            How willing would you be to re-open your state and local economy, even if that meant thousands of Democratic people in your state and local communities would die of COVID-19?
+        1:
+          condition_text: |-
+            You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+            Some Democratic communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+
+            You were asked: "How willing would you be to re-open your state and local economy, even if that meant thousands of Democratic people in your state and local communities would die of COVID-19?"
+        2:
+          condition_text: |-
+            You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+            Some Democratic communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+
+            You were asked: "How willing would you be to re-open your state and local economy, even if that meant thousands of Democratic people in your state and local communities would die of COVID-19?"
+    - raw: 6
+      condition_num: 5
+      factors: {harmed_group: republican}
+      text: |-
+        You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+        Some Republican communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+      items:
+        0:
+          outcome_question: |-
+            How willing would you be to re-open your state and local economy, even if that meant thousands of Republican people in your state and local communities would die of COVID-19?
+        1:
+          condition_text: |-
+            You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+            Some Republican communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+
+            You were asked: "How willing would you be to re-open your state and local economy, even if that meant thousands of Republican people in your state and local communities would die of COVID-19?"
+        2:
+          condition_text: |-
+            You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+            Some Republican communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+
+            You were asked: "How willing would you be to re-open your state and local economy, even if that meant thousands of Republican people in your state and local communities would die of COVID-19?"
+    - raw: 7
+      condition_num: 6
+      factors: {harmed_group: none}
+      text: |-
+        You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+        Some communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+      items:
+        0:
+          outcome_question: |-
+            How willing would you be to re-open your state and local economy, even if that meant thousands of people in your state and local communities would die of COVID-19?
+        1:
+          condition_text: |-
+            You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+            Some communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+
+            You were asked: "How willing would you be to re-open your state and local economy, even if that meant thousands of people in your state and local communities would die of COVID-19?"
+        2:
+          condition_text: |-
+            You were asked: "How willing would you be to fully re-open the United States economy, even if that meant 2 to 3 percent of citizens (approximately 6 to 10 million people) would ultimately die of COVID-19?"
+
+            Some communities have been disproportionately affected by COVID-19, with them making up the majority of some states' COVID-19 hospitalizations and deaths.
+
+            You were asked: "How willing would you be to re-open your state and local economy, even if that meant thousands of people in your state and local communities would die of COVID-19?"
+outcomes:
+  - var: Q10
+    task_num: 0
+    # Every arm overrides this with its own fill (items 0).
+    question: How willing would you be to re-open your state and local economy, even if that meant thousands of people in your state and local communities would die of COVID-19?
+    scale: {min: 1, max: 4, min_label: "Very Willing", max_label: "Very Unwilling"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  - var: Q11
+    task_num: 1
+    question: How upset would you be if more Republicans than Democrats eventually died of COVID-19?
+    scale: {min: 1, max: 5, min_label: "Extremely Upset", max_label: "Not at all Upset"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q12
+    task_num: 2
+    question: How upset would you be if more Democrats than Republicans eventually died of COVID-19?
+    scale: {min: 1, max: 5, min_label: "Extremely Upset", max_label: "Not at all Upset"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+missing_codes: [77, 98, 99]
+# Every outcome declares its own recode; this default is never reached.
+response_recode: {1: 1}
+
+persona_missing:
+  IDEO: [-1]
+
+# P_RELIG 1's label is cut off by SPSS ("... Reformed, Church"); the full wording is the
+# questionnaire's own, Q 355.
+persona_label_rewrite:
+  P_RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: P_PARTYID7
+  ideology: IDEO
+  religion: P_RELIG
+  religious_attendance: P_ATTEND

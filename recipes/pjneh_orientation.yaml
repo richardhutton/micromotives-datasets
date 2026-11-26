@@ -1,0 +1,231 @@
+study_id: pjneh
+experiment: orientation
+source: tess
+title: "Identity and Well-being: Measuring Sex, Gender and Sexual Orientation (Saperstein, TESS 123): Sexual Orientation Question"
+data_file: 9089.123_Saperstein_FinalWtd_20230621.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study). See ANSWER KEY.
+comparable_to_socsci210: false
+
+notes: |-
+  TESS 123 (Aliya Saperstein), NORC project 9089.123, "Identity and
+  Well-being", fielded 12 April - 15 May 2023 (methods report) to LGBT adults:
+  AmeriSpeak panelists (PANEL_TYPE 1, 1,057) and an opt-in Lucid sample
+  (PANEL_TYPE 20, 1,346) screened on LGBT ("Straight" or "don't know"
+  terminated). Data: 9089.123_Saperstein_FinalWtd_20230621.sav (2,403 rows,
+  CaseId unique; the undated .sav/.dta are an earlier release, the same 2,403
+  rows without GENDER3 and QFINAL3_CAWI). Q = 9089.123_TESS_Saperstein_
+  vFINALprog.txt (textutil from the .docx); vFINALsimple agrees word-for-word
+  on Q1-Q9 apart from scripting notes. Saperstein1530.pdf and the R1
+  description are the proposal, used for intent only.
+
+  THE STUDY is a survey-measurement experiment with five independent
+  randomisations (all preloads, all recorded): P_EXP1 order of the health
+  block (Q1-Q3) and gender-expression block (Q4-Q5); P_EXP2 "Sex terms"
+  (Male/Female) vs "Gender terms" (Man/Woman) as the options of Q7; P_EXP3
+  Q6 and Q7 on separate pages vs the same page; P_EXP4 option order for Q6,
+  Q7, Q9, Q10 (1 Alphabetical, 2 Low to high prevalence, 3 High to low, 4
+  Randomized, with "RECORD ORDER" in Q but no order variable in the data); P_EXP5
+  a confirmation question for Q9 (Q11A) or Q10 (Q11B) or none. RND_01 orders
+  the two rows of the Q4/Q5 grids. Built as three recipes, one per group of
+  screens that the same randomisations reach: pjneh_wellbeing (Q1-Q5),
+  pjneh_sexgender (Q6, Q7), pjneh_orientation (Q9).
+
+  NOT BUILT (any recipe): Q10 race/origin, a select-all-that-apply list held
+  as eight 0/1 columns (no convention here for multi-select; 3rvgz Q6 the
+  same); Q8, Q11A, Q11B, the "Just to confirm, you said ..." items, whose
+  screen pipes in the respondent's own earlier answers and whose answer is
+  "Yes" for 98-99% (Q8 2,359 of 2,403); Q6A, Q7A, Q9A, Q10A, the re-asks
+  shown only after a "No" at the confirmation (29, 20, 5, a handful); the
+  opt-in screener (AGE2..EMPLOY2, LGBT), which is profile; QFINAL feedback.
+  Earlier questions of a different kind are never narrated (ruling of 26 Nov
+  2026: narrate only the SAME questions repeated in a recorded order).
+
+  PERSONA: NORC AmeriSpeak profile, which for the opt-in sample NORC filled
+  from the screener (S_AGE=AGE2 etc., Q): AGE, EDUC5, RACETHNICITY, INCOME,
+  MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET,
+  PHONESERVICE, PARTYID7, IDEO, RELIG, ATTEND. Declared missing, each
+  occurs: IDEO -1 Unknown (4), RELIG 98 SKIPPED ON WEB (1). METRO blank for
+  10. RELIG code 1's label is severed in the .sav (restored from Q's
+  P_RELIG list); code 14 "Something else, please specify:" rewritten
+  "Something else".
+
+
+  THIS RECIPE: pjneh_orientation, Q9 (sexual orientation), 1 task.
+
+  DESIGN AND CONDITION TEXT
+
+  Only P_EXP4 reaches this screen: 1 Alphabetical (Bisexual, Lesbian or gay,
+  Straight or heterosexual), 2 Low to high prevalence (Lesbian or gay,
+  Bisexual, Straight...), 3 High to low (Straight..., Bisexual, Lesbian or
+  gay), 4 Randomized (first three random, not recorded; listed in Q's order
+  with "(the first three options were shown in a random order)"); "I use a
+  different term, please specify:" anchored last in every arm. raw n ->
+  condition_num n-1; factor option_order. The condition is the screen: the
+  question, then the options numbered by us in screen order (jmtyn); the
+  answer is coded to that numbering (per-arm item-0 response_recode from the
+  label-anchored codes 1 Bisexual 2 Lesbian or gay 3 Straight 4 other). Q6-Q8
+  and the earlier blocks came before it and are not narrated (different
+  questions). "Answer with the number of the option." is ours.
+
+
+  OUTCOME
+
+  Q9, nominal 1-4. 133 of this LGBT-screened sample chose "Straight or
+  heterosexual" (the measurement point of the study), 178 "a different
+  term". No missing answers occur.
+
+
+  PERSONA maps gender (GENDER2) as pjneh_wellbeing; not the thing judged
+  here. The opt-in LGBT screener (orientation) is not mapped.
+
+
+  UK CHECK
+
+  Sexual-orientation item: no US-specific content. Base set.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): every answer (23,936 across
+  the three recipes) checked against the .sav and the row's own numbered options,
+  0 mismatches; all arms word-for-word; P_EXP3 changes the text. The item-level
+  recodes were then unchecked by QC; rule 7 now covers them (26 Nov 2026).
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 26 Nov 2026) did not build Q9 (only the Q11A
+  confirmation that pipes it back). Nothing to compare:
+  comparable_to_socsci210 false.
+
+
+  JEV (recipe_prep, 26 Nov 2026, --file the dated .sav)
+
+  Assignment: Jev named P_EXP2 (REVIEW, 0.53; runner-up NONE_OF_THESE 0.34).
+  Accepted as one of five randomisations; P_EXP1, P_EXP3, P_EXP4, P_EXP5 and
+  RND_01 were added from Q, which names each one (see THE STUDY).
+  Persona: accepted AGE, INCOME (0.96), EDUC5, RACETHNICITY (0.94), EMPLOY,
+  MARITAL, RELIG, HHSIZE; REVIEW region REGION4 (0.60) vs REGION9 (0.32):
+  REGION4, as every AmeriSpeak recipe. OVERRULED gender: Q7 (REVIEW, 0.83):
+  Q7 is an outcome of this study (current gender, the thing pjneh_sexgender
+  measures), never a persona field. Gender is taken from GENDER2 where it is
+  not the thing judged (see PERSONA below). Jev's label pass was capped at 40
+  of 106 columns and did not judge the persona columns; checked by hand
+  (missing codes above). Labels: it called Q7/Q9 "I use a different term,
+  please specify:" an answer with boilerplate (0.91-0.92): agreed, code 4 is
+  a real answer and is kept. REVIEW P_EXP5 / INS_Q8 labels: assignment and
+  piping variables, not persona or outcomes; irrelevant.
+  Questionnaire scan: none (the script found no instrument under the names it
+  reads); Q read by hand. Every directive that shapes a built screen (P_EXP2,
+  P_EXP3, P_EXP4, RND_01) is handled in the recipe text.
+
+
+condition:
+  source_var: P_EXP4
+  factors: [option_order]
+  considered_and_rejected:
+    PANEL_TYPE: "Sample source (AmeriSpeak panel or opt-in Lucid), not randomised; it changes only the welcome screen and screener, survey mechanics"
+    P_EXP1: "Order of the health and gender-expression blocks, both before Q9; different questions, never narrated"
+    P_EXP2: "Male/Female vs Man/Woman options at Q7, an earlier, different question; not narrated"
+    P_EXP3: "Whether Q6 and Q7 shared a page; earlier, different questions"
+    P_EXP5: "Which confirmation question followed Q9/Q10; asked after Q9"
+    RND_01: "Row order of the Q4/Q5 grids (pjneh_wellbeing)"
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {option_order: alphabetical}
+      text: |-
+        Which of the following best represents how you think of yourself?
+
+        (1) Bisexual
+        (2) Lesbian or gay
+        (3) Straight or heterosexual
+        (4) I use a different term, please specify:
+      items:
+        0:
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+    - raw: 2
+      condition_num: 1
+      factors: {option_order: low_to_high}
+      text: |-
+        Which of the following best represents how you think of yourself?
+
+        (1) Lesbian or gay
+        (2) Bisexual
+        (3) Straight or heterosexual
+        (4) I use a different term, please specify:
+      items:
+        0:
+          response_recode: {1: 2, 2: 1, 3: 3, 4: 4}
+    - raw: 3
+      condition_num: 2
+      factors: {option_order: high_to_low}
+      text: |-
+        Which of the following best represents how you think of yourself?
+
+        (1) Straight or heterosexual
+        (2) Bisexual
+        (3) Lesbian or gay
+        (4) I use a different term, please specify:
+      items:
+        0:
+          response_recode: {1: 2, 2: 3, 3: 1, 4: 4}
+    - raw: 4
+      condition_num: 3
+      factors: {option_order: randomized}
+      text: |-
+        Which of the following best represents how you think of yourself?
+
+        (1) Bisexual
+        (2) Lesbian or gay
+        (3) Straight or heterosexual
+        (4) I use a different term, please specify:
+        (the first three options were shown in a random order)
+      items:
+        0:
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+
+outcomes:
+  - var: Q9
+    task_num: 0
+    question: "Which of the following best represents how you think of yourself? Answer with the number of the option."
+    scale: {min: 1, max: 4, nominal: true}
+
+
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+
+missing_codes: [77, 98, 99]
+
+persona_label_rewrite:
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+    14: "Something else"
+
+persona_missing:
+  IDEO: [-1]
+  RELIG: [98]
+
+persona_map:
+  age: AGE
+  gender: GENDER2
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PARTYID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND

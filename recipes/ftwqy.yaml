@@ -1,0 +1,476 @@
+study_id: ftwqy
+source: tess
+title: "Women's share of an occupation and the evaluation of its workers (Kricheli-Katz, TESS2 065)"
+data_file: TESS2_065_Katz_client.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS2 065 (Tamar Kricheli-Katz), Knowledge Networks KnowledgePanel, survey
+  s14482, fielded 5-24 Jan 2011 (tm_start). The .sav has 609 rows, CaseID
+  unique; the sample is employed panelists only (PPWORK 1 or 2), with a
+  MANAGER flag (234 managers; "roughly equal numbers of managers in each
+  condition", Q 41). Deposit OSF ftwqy: the .sav, the fielded questionnaire
+  "TESS2_065_Katz vfinal.doc" (Q below; 1-based line numbers in its textutil
+  copy "TESS2_065_Katz vfinal.txt"), the response-rate report, KN
+  methodology, and KricheliKatz078.zip (the same four files). KricheliKatz078.pdf
+  is the proposal. Recipe written by hand from a scratch script that read the
+  passage, resume and questions out of Q (not kept in the repo).
+
+
+  DESIGN
+
+  XTESS065 (Q 22: 1 = experimental group 1, 2 = experimental group 2; 310 /
+  299). Group 1 read PASSAGE1, group 2 PASSAGE2 (Q 51-67); the two passages
+  are identical except one number: women "make up 25% of all consultants in
+  the U.S." (1) or "55%" (2). One factor, women_share (25_percent |
+  55_percent). Everyone then answered Q1-Q9 about management consultants,
+  read one fixed resume (Allison Boyle, a "Business Development
+  Consultant"; Q 218-279), and answered Q10-Q23 about her.
+
+
+  CONDITION TEXT
+
+  Q1-Q8 rows (tasks 0-6, item condition_text): INTRO's second sentence
+  (Q 45, "This survey is a labor force study ..."), the passage (its
+  heading "Management Consulting" and four paragraphs, word-for-word), and
+  the display before Q1 (Q 73, "Please answer the questions according to
+  what you've learned about the occupation of management consulting.").
+  Q10-Q23 rows (tasks 7-26, the arm's text): INTRO's second sentence, the
+  passage, then the resume display (Q 218) and the resume word-for-word,
+  line by line as Q lays it out; tab and space runs used for right-aligned
+  dates are collapsed to one space, blank-line runs to one.
+  DROPPED: INTRO's first sentence ("Thank you for continuing to be a part of
+  the KnowledgePanel®.", survey background: CONVENTIONS "Background"), its
+  "In the first section, you will be provided with a short passage ..."
+  and "Please click "Next" to continue." (navigation and sequence).
+  NOT NARRATED in the Q10-Q23 rows: the Q1-Q9 block and its instruction.
+  The questions there are about the occupation, not the applicant (brief
+  ruling (a): when the questions differ, do not narrate); the passage that
+  carries the manipulation is in every row. Typography as Q (curly quotes
+  kept).
+  No picture: the .doc holds no image (checked: no <img> in its HTML
+  conversion; the resume is typed text in Q).
+
+
+  OUTCOMES (20 tasks)
+
+  0-6: Q2-Q8, how capable / efficient / skilled / intelligent / independent
+  / motivated / committed management consultants are compared with the
+  average employee (1 Not at all .. 7 Extremely), Q's wording.
+  7-16: Q10-Q19, the same kind of rating of the applicant relative to other
+  employees in similar positions (capable, efficient, skilled, intelligent,
+  independent, self-confident, aggressive, organized, motivated, committed).
+  17: Q21, likelihood of promotion (1 most certainly will NOT be promoted ..
+  4 most certainly will be promoted).
+  18: Q22, recommend for a management training course (1 Yes, 2 No).
+  19: Q23, recommend for hire (1 Yes, 2 No).
+  Missing: -1 Refused, dropped.
+  NOT BUILT:
+  - Q1 (estimate the occupation's average yearly salary, dollars, 0-999999)
+    and Q20 (recommended salary for the applicant, dollars, 0-999999):
+    free-number dollar amounts cannot be expressed as a scale here
+    (LEDGER 53, open: no numeric passthrough; a recode would have to list
+    each of the 86 and 56 distinct typed values). Cost: 601 + 596 rows.
+    Several typed values (15, 20, 30, 75, 100) look like thousands, which a
+    passthrough would also have to face.
+  - Q9 (do you personally know any management consultants): a fact about
+    the respondent, not a judgement the passage could move.
+
+
+  PERSONA
+
+  KnowledgePanel profile: PPAGE, PPGENDER, PPEDUC, PPETHM, PPINCIMP,
+  PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET, and
+  the TESS preloads XPARTY7 (party), XIDEO (ideology), XREL1 (religion),
+  XREL2 (attendance). Missing codes that occur: XIDEO 9 (1 row, unlabelled;
+  Q 584 "XIDEO = 9 (MISSING)"), XREL1 14 'Missing' (2), XREL2 9 (104;
+  Q 679 "XREL2≠9"). Declared but not occurring: XIDEO 8, XREL2 7 and 8
+  ('Dummy'), XPARTY7 8 ('Dummy'). -2/-1 on the PP variables do not occur.
+  XREL1 12 'Other non-Christian, please specify' is a real answer wearing
+  an instruction: rewritten to 'Other non-Christian'.
+  MANAGER and xpcm0160 (occupation) are sample attributes; not mapped (no
+  persona field for occupation).
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Assignment XTESS065 (conf 0.97) accepted. Persona: accepted all
+  (conf >= 0.97) except region, a REVIEW close call (PPREG4 0.44 vs
+  ppreg9): PPREG4 taken, as every KnowledgePanel recipe (jmtyn). Jev chose
+  PPEDUC over PPEDUCAT (0.97): accepted (the finer ladder; the crosswalk
+  merges). Jev's label pass was CAPPED (40 of 56 columns) and skipped
+  XPARTY7, XIDEO, XREL1, XREL2 and PPREG4: those labels were read by hand
+  (the missing codes and the XREL1 12 rewrite above are mine, not Jev's).
+  Jev found the questionnaire but quex recognised no directives (KN's
+  "SHOW IF XTESS065=1:" style); the only stimulus gate is that one, read
+  by hand. Jev changed no decision.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set (SocSci210) study. US setting
+  (women's share "of all consultants in the U.S.", a New York / Detroit
+  resume).
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): passage and résumé
+  word-for-word in both arms; nothing in the Q1-Q9 block frames the applicant;
+  all 20 outcomes match; counts and distributions equal SocSci210's except their
+  two dollar tasks.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): 13,075 rows in 22 tasks, Q1-Q8 and
+  Q10-Q23. Their 20 rating/choice tasks equal ours row for row (601, 596,
+  ... 599); the difference, 1,148 rows, is exactly their two dollar tasks
+  (Q1 556 rows, Q20 592), which we do not build (OUTCOMES). Their 2
+  conditions equal ours. The run FAILS on those counts only. Their resume is NOT the resume: "Application materials for
+  Allison Boyle, a candidate for a marketing executive position ...,
+  including her contact information, detailed work experience ..." is a
+  summary written by them, which no respondent read.
+
+condition:
+  source_var: XTESS065
+  factors: [women_share]
+  considered_and_rejected:
+    MANAGER: "a sample stratum (employed managers vs others), not randomised; Q 41 balances it across XTESS065"
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {women_share: "25_percent"}
+      text: |-
+        This survey is a labor force study that is aimed at assessing the relationship among skills, occupations, and jobs.
+
+        Management Consulting
+
+        Management consulting indicates both the industry of, and the practice of, helping organizations improve their performance, primarily through the analysis of existing business problems and development of plans for improvement.
+
+        Organizations hire the services of management consultants for a number of reasons, including gaining external (and presumably objective) advice, access to the consultants' specialized expertise, or simply as extra temporary help during a one-time project, where the hiring of more permanent employees is not required. Another branch of management consulting is Human Resource consulting. Such firms provide advice to their clients regarding the financial and retirement security, health, productivity, and employment relationships of their global workforce.
+
+        The industry of management consulting grew with the rise of management as a unique field of study. The industry has grown quickly, with growth rates of the industry exceeding 20% in the 1980s and 1990s. The representation of women in consulting firms is increasing and today they make up 25% of all consultants in the U.S.
+
+        Because of their exposure to and relationships with numerous organizations, consulting firms are also said to be aware of industry "best practices". Consultancies may also provide organizational change management assistance, development of coaching skills, technology implementation, strategy development, or operational improvement services. Management consultants generally bring their own, proprietary methodologies or frameworks to guide the identification of problems, and to serve as the basis for recommendations for more effective or efficient ways of performing business tasks.
+
+        Now we ask you to review the application materials of an applicant for a marketing position in a new high tech company. Please review the application materials and then answer the questions listed afterward.
+
+        Allison Boyle
+        177 West 79th Street, Apt. 9F
+        New York, New York 10024
+        (248) 262-6805
+        allison_boyle@yahoo.com
+
+        EXPERIENCE
+
+        Atlantic Consultants– Detroit, MI
+        Project Manager/ Business Development Consultant
+        (1/07-Present)
+        Devised, developed, and tracked performance of new marketing campaigns to acquire and retain high value customers.
+        Designed email and direct mail campaigns to capitalize on new customer information and offerings.
+        Managed all phases of marketing and sales activities – research, planning, development, deployment, and follow-up.
+        Supervised in-house marketing assistants, web/graphics designer, web developers, and construction and maintenance workers.
+        Analyzed revenue potential and strategic fit of networking events. Evaluated business plans, market size, competitive landscape, and direction of potential partners.
+        Results: Developed distinctive brand identities, websites, and marketing collateral for three affiliate companies; Expanded real estate holdings; Realized greater than 50% increase in real estate asset portfolio value over two years; Generated $300,000 year-one and $600,000 year-two gross revenue through design business; Developed new website development product-service offering for property owners and managers.
+
+        Manuel Public Relations – Detroit, MI
+        New Product Associate (6/04-12/06)
+        Managed ongoing development of all e-commerce vendor relationships.
+        Results: Guided conceptual development for upgrading content and design of existing specialty homepages and for creation of new homepages. Researched products and vendors for inclusion on sports-related specialty homepages.
+
+        Identity Marketing and Public Relations –Detroit, MI
+        Sales & Marketing Manager
+        (8/03-3/04)
+        Sales & Events Associate (7/02-7/03)
+
+        Implemented integrated sales and marketing plan: Corporate & institutional sales, direct mail, display advertising, event marketing, online promotions, telemarketing, and channel-specific relationship building activities.
+        Managed and coordinated corporate meetings and parties, and activities for departmental employees and sales representatives.
+        Fully implemented site selection, contract negotiation, menu selection and marketing materials for events.
+        Guided corporate website re-development for design, architecture, and content.
+        Wrote copy for direct mail, display ads, online promotions, press releases, newsletters, and book covers.
+        Results: Earned greater number of orders, recruited more individual customers, expanded wholesale channel, increased textbook market share, and generated near 100% increase in gross revenues over same prior year-to-date period.
+
+        SKILLS & KNOWLEDGE
+
+        Strong organizational, analytical, planning, negotiation, sales, team management, and leadership skills
+        Excellent relationship management and interpersonal communication skills
+
+        EDUCATION & TRAINING
+
+        Simon Graduate School of Business, University of Rochester- Rochester, NY (9/04-6/06)
+        Masters in Business Administration
+        Field of Specialization in Marketing
+        UNIVERSITY OF MICHIGAN- ANN ARBOR, MI (9/98-6/02)
+        BSc. Business Administration
+        Internships: public relations firm, telecommunications company
+
+        RELEVANT ACTIVITIES
+        Neighborhood Coordinator, Motor City Makeover clean city program. Detroit, MI (9/05- Present)
+        Program Coordinator, Young Alumni Association of Detroit. University of Michigan (7/02-1/04)
+      items:
+        0:
+          condition_text: &early1 |-
+            This survey is a labor force study that is aimed at assessing the relationship among skills, occupations, and jobs.
+
+            Management Consulting
+
+            Management consulting indicates both the industry of, and the practice of, helping organizations improve their performance, primarily through the analysis of existing business problems and development of plans for improvement.
+
+            Organizations hire the services of management consultants for a number of reasons, including gaining external (and presumably objective) advice, access to the consultants' specialized expertise, or simply as extra temporary help during a one-time project, where the hiring of more permanent employees is not required. Another branch of management consulting is Human Resource consulting. Such firms provide advice to their clients regarding the financial and retirement security, health, productivity, and employment relationships of their global workforce.
+
+            The industry of management consulting grew with the rise of management as a unique field of study. The industry has grown quickly, with growth rates of the industry exceeding 20% in the 1980s and 1990s. The representation of women in consulting firms is increasing and today they make up 25% of all consultants in the U.S.
+
+            Because of their exposure to and relationships with numerous organizations, consulting firms are also said to be aware of industry "best practices". Consultancies may also provide organizational change management assistance, development of coaching skills, technology implementation, strategy development, or operational improvement services. Management consultants generally bring their own, proprietary methodologies or frameworks to guide the identification of problems, and to serve as the basis for recommendations for more effective or efficient ways of performing business tasks.
+
+            Please answer the questions according to what you’ve learned about the occupation of management consulting.
+        1:
+          condition_text: *early1
+        2:
+          condition_text: *early1
+        3:
+          condition_text: *early1
+        4:
+          condition_text: *early1
+        5:
+          condition_text: *early1
+        6:
+          condition_text: *early1
+    - raw: 2
+      condition_num: 1
+      factors: {women_share: "55_percent"}
+      text: |-
+        This survey is a labor force study that is aimed at assessing the relationship among skills, occupations, and jobs.
+
+        Management Consulting
+
+        Management consulting indicates both the industry of, and the practice of, helping organizations improve their performance, primarily through the analysis of existing business problems and development of plans for improvement.
+
+        Organizations hire the services of management consultants for a number of reasons, including gaining external (and presumably objective) advice, access to the consultants' specialized expertise, or simply as extra temporary help during a one-time project, where the hiring of more permanent employees is not required. Another branch of management consulting is Human Resource consulting. Such firms provide advice to their clients regarding the financial and retirement security, health, productivity, and employment relationships of their global workforce.
+
+        The industry of management consulting grew with the rise of management as a unique field of study. The industry has grown quickly, with growth rates of the industry exceeding 20% in the 1980s and 1990s. The representation of women in consulting firms is increasing and today they make up 55% of all consultants in the U.S.
+
+        Because of their exposure to and relationships with numerous organizations, consulting firms are also said to be aware of industry "best practices". Consultancies may also provide organizational change management assistance, development of coaching skills, technology implementation, strategy development, or operational improvement services. Management consultants generally bring their own, proprietary methodologies or frameworks to guide the identification of problems, and to serve as the basis for recommendations for more effective or efficient ways of performing business tasks.
+
+        Now we ask you to review the application materials of an applicant for a marketing position in a new high tech company. Please review the application materials and then answer the questions listed afterward.
+
+        Allison Boyle
+        177 West 79th Street, Apt. 9F
+        New York, New York 10024
+        (248) 262-6805
+        allison_boyle@yahoo.com
+
+        EXPERIENCE
+
+        Atlantic Consultants– Detroit, MI
+        Project Manager/ Business Development Consultant
+        (1/07-Present)
+        Devised, developed, and tracked performance of new marketing campaigns to acquire and retain high value customers.
+        Designed email and direct mail campaigns to capitalize on new customer information and offerings.
+        Managed all phases of marketing and sales activities – research, planning, development, deployment, and follow-up.
+        Supervised in-house marketing assistants, web/graphics designer, web developers, and construction and maintenance workers.
+        Analyzed revenue potential and strategic fit of networking events. Evaluated business plans, market size, competitive landscape, and direction of potential partners.
+        Results: Developed distinctive brand identities, websites, and marketing collateral for three affiliate companies; Expanded real estate holdings; Realized greater than 50% increase in real estate asset portfolio value over two years; Generated $300,000 year-one and $600,000 year-two gross revenue through design business; Developed new website development product-service offering for property owners and managers.
+
+        Manuel Public Relations – Detroit, MI
+        New Product Associate (6/04-12/06)
+        Managed ongoing development of all e-commerce vendor relationships.
+        Results: Guided conceptual development for upgrading content and design of existing specialty homepages and for creation of new homepages. Researched products and vendors for inclusion on sports-related specialty homepages.
+
+        Identity Marketing and Public Relations –Detroit, MI
+        Sales & Marketing Manager
+        (8/03-3/04)
+        Sales & Events Associate (7/02-7/03)
+
+        Implemented integrated sales and marketing plan: Corporate & institutional sales, direct mail, display advertising, event marketing, online promotions, telemarketing, and channel-specific relationship building activities.
+        Managed and coordinated corporate meetings and parties, and activities for departmental employees and sales representatives.
+        Fully implemented site selection, contract negotiation, menu selection and marketing materials for events.
+        Guided corporate website re-development for design, architecture, and content.
+        Wrote copy for direct mail, display ads, online promotions, press releases, newsletters, and book covers.
+        Results: Earned greater number of orders, recruited more individual customers, expanded wholesale channel, increased textbook market share, and generated near 100% increase in gross revenues over same prior year-to-date period.
+
+        SKILLS & KNOWLEDGE
+
+        Strong organizational, analytical, planning, negotiation, sales, team management, and leadership skills
+        Excellent relationship management and interpersonal communication skills
+
+        EDUCATION & TRAINING
+
+        Simon Graduate School of Business, University of Rochester- Rochester, NY (9/04-6/06)
+        Masters in Business Administration
+        Field of Specialization in Marketing
+        UNIVERSITY OF MICHIGAN- ANN ARBOR, MI (9/98-6/02)
+        BSc. Business Administration
+        Internships: public relations firm, telecommunications company
+
+        RELEVANT ACTIVITIES
+        Neighborhood Coordinator, Motor City Makeover clean city program. Detroit, MI (9/05- Present)
+        Program Coordinator, Young Alumni Association of Detroit. University of Michigan (7/02-1/04)
+      items:
+        0:
+          condition_text: &early2 |-
+            This survey is a labor force study that is aimed at assessing the relationship among skills, occupations, and jobs.
+
+            Management Consulting
+
+            Management consulting indicates both the industry of, and the practice of, helping organizations improve their performance, primarily through the analysis of existing business problems and development of plans for improvement.
+
+            Organizations hire the services of management consultants for a number of reasons, including gaining external (and presumably objective) advice, access to the consultants' specialized expertise, or simply as extra temporary help during a one-time project, where the hiring of more permanent employees is not required. Another branch of management consulting is Human Resource consulting. Such firms provide advice to their clients regarding the financial and retirement security, health, productivity, and employment relationships of their global workforce.
+
+            The industry of management consulting grew with the rise of management as a unique field of study. The industry has grown quickly, with growth rates of the industry exceeding 20% in the 1980s and 1990s. The representation of women in consulting firms is increasing and today they make up 55% of all consultants in the U.S.
+
+            Because of their exposure to and relationships with numerous organizations, consulting firms are also said to be aware of industry "best practices". Consultancies may also provide organizational change management assistance, development of coaching skills, technology implementation, strategy development, or operational improvement services. Management consultants generally bring their own, proprietary methodologies or frameworks to guide the identification of problems, and to serve as the basis for recommendations for more effective or efficient ways of performing business tasks.
+
+            Please answer the questions according to what you’ve learned about the occupation of management consulting.
+        1:
+          condition_text: *early2
+        2:
+          condition_text: *early2
+        3:
+          condition_text: *early2
+        4:
+          condition_text: *early2
+        5:
+          condition_text: *early2
+        6:
+          condition_text: *early2
+outcomes:
+  - var: Q2
+    task_num: 0
+    question: "On a seven point scale (‘1’ represents “not at all”; 7 represents “extremely”), how capable do you think management consultants are (compared with the average employee)?"
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Extremely"}
+    response_recode: &r7 {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: Q3
+    task_num: 1
+    question: "On a seven point scale (‘1’ represents “not at all”; 7 represents “extremely”), how efficient do you think management consultants are (compared with the average employee)?"
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Extremely"}
+    response_recode: *r7
+  - var: Q4
+    task_num: 2
+    question: "On a seven point scale (‘1’ represents “not at all”; 7 represents “extremely”), how skilled do you think management consultants are (compared with the average employee)?"
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Extremely"}
+    response_recode: *r7
+  - var: Q5
+    task_num: 3
+    question: "On a seven point scale (‘1’ represents “not at all”; 7 represents “extremely”), how intelligent do you think management consultants are (compared with the average employee)?"
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Extremely"}
+    response_recode: *r7
+  - var: Q6
+    task_num: 4
+    question: "On a seven point scale (‘1’ represents “not at all”; 7 represents “extremely”), how independent do you think management consultants are (compared with the average employee)?"
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Extremely"}
+    response_recode: *r7
+  - var: Q7
+    task_num: 5
+    question: "On a seven point scale (‘1’ represents “not at all”; 7 represents “extremely”), how motivated do you think management consultants are (compared with the average employee)?"
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Extremely"}
+    response_recode: *r7
+  - var: Q8
+    task_num: 6
+    question: "On a seven point scale (‘1’ represents “not at all”; 7 represents “extremely”), how committed do you think management consultants are (compared with the average employee)?"
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Extremely"}
+    response_recode: *r7
+  - var: Q10
+    task_num: 7
+    question: "On a seven point scale (‘1’ represents “not at all”; 7 represents “extremely”), how capable do you think the applicant would be relative to other employees in similar positions at the company?"
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Extremely"}
+    response_recode: *r7
+  - var: Q11
+    task_num: 8
+    question: "On a seven point scale (‘1’ represents “not at all”; 7 represents “extremely”), how efficient do you think the applicant would be relative to other employees in similar positions at the company?"
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Extremely"}
+    response_recode: *r7
+  - var: Q12
+    task_num: 9
+    question: "On a seven point scale (‘1’ represents “not at all”; 7 represents “extremely”), how skilled do you think the applicant would be relative to other employees in similar positions at the company?"
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Extremely"}
+    response_recode: *r7
+  - var: Q13
+    task_num: 10
+    question: "On a seven point scale (‘1’ represents “not at all”; 7 represents “extremely”), how intelligent do you think the applicant would be relative to other employees in similar positions at the company?"
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Extremely"}
+    response_recode: *r7
+  - var: Q14
+    task_num: 11
+    question: "On a seven point scale (‘1’ represents “not at all”; 7 represents “extremely”), how independent do you think the applicant would be relative to other employees in similar positions at the company?"
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Extremely"}
+    response_recode: *r7
+  - var: Q15
+    task_num: 12
+    question: "On a seven point scale (‘1’ represents “not at all”; 7 represents “extremely”), how self-confident do you think the applicant would be relative to other employees in similar positions at the company?"
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Extremely"}
+    response_recode: *r7
+  - var: Q16
+    task_num: 13
+    question: "On a seven point scale (‘1’ represents “not at all”; 7 represents “extremely”), how aggressive do you think the applicant would be relative to other employees in similar positions at the company?"
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Extremely"}
+    response_recode: *r7
+  - var: Q17
+    task_num: 14
+    question: "On a seven point scale (‘1’ represents “not at all”; 7 represents “extremely”), how organized do you think the applicant would be relative to other employees in similar positions at the company?"
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Extremely"}
+    response_recode: *r7
+  - var: Q18
+    task_num: 15
+    question: "On a seven point scale (‘1’ represents “not at all”; 7 represents “extremely”), how motivated do you think the applicant would be relative to other employees in similar positions at the company?"
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Extremely"}
+    response_recode: *r7
+  - var: Q19
+    task_num: 16
+    question: "How committed do you think the applicant would be relative to other employees in similar positions at the company?"
+    scale: {min: 1, max: 7, min_label: "Not at all", max_label: "Extremely"}
+    response_recode: *r7
+  - var: Q21
+    task_num: 17
+    question: "Please estimate the likelihood that the applicant would be subsequently promoted if hired?"
+    scale: {min: 1, max: 4, min_label: "most certainly will NOT be promoted", max_label: "most certainly will be promoted"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  - var: Q22
+    task_num: 18
+    question: "Do you think the applicant, if hired, should be recommended for a management training course designed for those with strong advancement potential?"
+    scale: {min: 1, max: 2, min_label: "Yes", max_label: "No"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q23
+    task_num: 19
+    question: "Would you recommend the applicant for hire?"
+    scale: {min: 1, max: 2, min_label: "Yes", max_label: "No"}
+    response_recode: {1: 1, 2: 2}
+
+missing_codes: [-1]
+# Every outcome declares its own recode; this default is never reached.
+response_recode: {1: 1}
+
+persona_missing:
+  XIDEO: [8, 9]
+  XREL1: [14]
+  XREL2: [7, 8, 9]
+  XPARTY7: [8]
+
+persona_label_rewrite:
+  XREL1:
+    12: "Other non-Christian"
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUC
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: XPARTY7
+  ideology: XIDEO
+  religion: XREL1
+  religious_attendance: XREL2

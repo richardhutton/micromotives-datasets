@@ -1,0 +1,245 @@
+study_id: pjneh
+experiment: wellbeing
+source: tess
+title: "Identity and Well-being: Measuring Sex, Gender and Sexual Orientation (Saperstein, TESS 123): Health and Gender Expression"
+data_file: 9089.123_Saperstein_FinalWtd_20230621.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study). See ANSWER KEY.
+comparable_to_socsci210: false
+
+notes: |-
+  TESS 123 (Aliya Saperstein), NORC project 9089.123, "Identity and
+  Well-being", fielded 12 April - 15 May 2023 (methods report) to LGBT adults:
+  AmeriSpeak panelists (PANEL_TYPE 1, 1,057) and an opt-in Lucid sample
+  (PANEL_TYPE 20, 1,346) screened on LGBT ("Straight" or "don't know"
+  terminated). Data: 9089.123_Saperstein_FinalWtd_20230621.sav (2,403 rows,
+  CaseId unique; the undated .sav/.dta are an earlier release, the same 2,403
+  rows without GENDER3 and QFINAL3_CAWI). Q = 9089.123_TESS_Saperstein_
+  vFINALprog.txt (textutil from the .docx); vFINALsimple agrees word-for-word
+  on Q1-Q9 apart from scripting notes. Saperstein1530.pdf and the R1
+  description are the proposal, used for intent only.
+
+  THE STUDY is a survey-measurement experiment with five independent
+  randomisations (all preloads, all recorded): P_EXP1 order of the health
+  block (Q1-Q3) and gender-expression block (Q4-Q5); P_EXP2 "Sex terms"
+  (Male/Female) vs "Gender terms" (Man/Woman) as the options of Q7; P_EXP3
+  Q6 and Q7 on separate pages vs the same page; P_EXP4 option order for Q6,
+  Q7, Q9, Q10 (1 Alphabetical, 2 Low to high prevalence, 3 High to low, 4
+  Randomized, with "RECORD ORDER" in Q but no order variable in the data); P_EXP5
+  a confirmation question for Q9 (Q11A) or Q10 (Q11B) or none. RND_01 orders
+  the two rows of the Q4/Q5 grids. Built as three recipes, one per group of
+  screens that the same randomisations reach: pjneh_wellbeing (Q1-Q5),
+  pjneh_sexgender (Q6, Q7), pjneh_orientation (Q9).
+
+  NOT BUILT (any recipe): Q10 race/origin, a select-all-that-apply list held
+  as eight 0/1 columns (no convention here for multi-select; 3rvgz Q6 the
+  same); Q8, Q11A, Q11B, the "Just to confirm, you said ..." items, whose
+  screen pipes in the respondent's own earlier answers and whose answer is
+  "Yes" for 98-99% (Q8 2,359 of 2,403); Q6A, Q7A, Q9A, Q10A, the re-asks
+  shown only after a "No" at the confirmation (29, 20, 5, a handful); the
+  opt-in screener (AGE2..EMPLOY2, LGBT), which is profile; QFINAL feedback.
+  Earlier questions of a different kind are never narrated (ruling of 26 Nov
+  2026: narrate only the SAME questions repeated in a recorded order).
+
+  PERSONA: NORC AmeriSpeak profile, which for the opt-in sample NORC filled
+  from the screener (S_AGE=AGE2 etc., Q): AGE, EDUC5, RACETHNICITY, INCOME,
+  MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET,
+  PHONESERVICE, PARTYID7, IDEO, RELIG, ATTEND. Declared missing, each
+  occurs: IDEO -1 Unknown (4), RELIG 98 SKIPPED ON WEB (1). METRO blank for
+  10. RELIG code 1's label is severed in the .sav (restored from Q's
+  P_RELIG list); code 14 "Something else, please specify:" rewritten
+  "Something else".
+
+
+  THIS RECIPE: pjneh_wellbeing, Q1-Q5 (7 tasks).
+
+  DESIGN AND CONDITION TEXT
+
+  No randomisation reaches these screens' wording. P_EXP1 only decides
+  whether Q1-Q3 or Q4-Q5 came first: different questions, so the earlier
+  block is not narrated and both orders render alike (one arm, raws [1, 2]
+  of P_EXP1, no factor). Nothing was shown before them but the consent
+  screen (survey mechanics, as 5mt6r leaves its welcome out), so every row
+  carries the fixed sentinel "No stimulus was shown; the question was asked
+  of everyone." P_EXP2-5 act only on later screens.
+
+
+  OUTCOMES (7 tasks)
+
+  0-2  Q1 quality of life, Q2 physical health, Q3 mental health:
+       1 Excellent .. 5 Poor (3 Good), word-for-word.
+  3-6  Q4A/Q4B ("In general, how do you see yourself?") and Q5A/Q5B ("In
+       general, how do most people see you?"): one grid each, two rows,
+       Feminine and Masculine, answered on "Not at all", 1, 2, 3, 4, 5,
+       "Very". Codes 1-7 recoded 0-6, so that the five middle codes equal the
+       digits on screen; 0 "Not at all", 6 "Very". One row per grid line, as
+       "One stem, several labelled answer fields": ADDED sentence 'Report
+       only your answer for "Feminine".' (or "Masculine"). RND_01 recorded
+       the row order (Q: "IF RND_01=0 A,B / IF RND_01=1 B,A", A = Feminine,
+       the first GRID ITEM, which is Q4A/Q5A by the .sav's own labels), so
+       each row states it through respondent_vars: ADDED words "The two
+       scales were shown in this order:" then the two labels quoted, in that
+       respondent's order (ledger 114; 52ymc's form). "Please answer on both
+       scales below." is Q's italic line, word-for-word.
+  Missing: 98 SKIPPED ON WEB (6-27 per item); 77/99 declared, do not occur.
+
+
+  PERSONA here also maps gender: GENDER2 ("How do you describe yourself?"
+  Male / Female / Transgender / Do not identify as male, female, or
+  transgender; all 2,403 carry it). It is left out of pjneh_sexgender, whose
+  outcomes are the same construct.
+
+
+  UK CHECK
+
+  Self-rated health and femininity/masculinity: no US-specific content. A
+  Base-set (stage 1) study: UK fit is not a condition of building it.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): every answer (23,936 across
+  the three recipes) checked against the .sav and the row's own numbered options,
+  0 mismatches; all arms word-for-word; P_EXP3 changes the text. The item-level
+  recodes were then unchecked by QC; rule 7 now covers them (26 Nov 2026).
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 26 Nov 2026): 32 conditions (crossings of the
+  preloads), 6 tasks, and no condition's text differs from any other's.
+  Their task 0 POOLS Q1-Q3 (7,160 rows = our 2,397 + 2,376 + 2,387) under
+  Q1's wording alone; their task 1 POOLS Q4A and Q4B (4,783 = 2,390 + 2,393)
+  and task 2 Q5A and Q5B (4,786), each worded "on the feminine scale", so
+  every masculine-row answer is labelled feminine; codes 0-6 as ours, and
+  their response counts per pooled task equal the sums of ours. Their tasks
+  3-5 are Q10 (eight boxes pooled as yes/no), Q11A and Q11B. Different
+  scope and arms: comparable_to_socsci210 false.
+
+  JEV (recipe_prep, 26 Nov 2026, --file the dated .sav)
+
+  Assignment: Jev named P_EXP2 (REVIEW, 0.53; runner-up NONE_OF_THESE 0.34).
+  Accepted as one of five randomisations; P_EXP1, P_EXP3, P_EXP4, P_EXP5 and
+  RND_01 were added from Q, which names each one (see THE STUDY).
+  Persona: accepted AGE, INCOME (0.96), EDUC5, RACETHNICITY (0.94), EMPLOY,
+  MARITAL, RELIG, HHSIZE; REVIEW region REGION4 (0.60) vs REGION9 (0.32):
+  REGION4, as every AmeriSpeak recipe. OVERRULED gender: Q7 (REVIEW, 0.83):
+  Q7 is an outcome of this study (current gender, the thing pjneh_sexgender
+  measures), never a persona field. Gender is taken from GENDER2 where it is
+  not the thing judged (see PERSONA below). Jev's label pass was capped at 40
+  of 106 columns and did not judge the persona columns; checked by hand
+  (missing codes above). Labels: it called Q7/Q9 "I use a different term,
+  please specify:" an answer with boilerplate (0.91-0.92): agreed, code 4 is
+  a real answer and is kept. REVIEW P_EXP5 / INS_Q8 labels: assignment and
+  piping variables, not persona or outcomes; irrelevant.
+  Questionnaire scan: none (the script found no instrument under the names it
+  reads); Q read by hand. Every directive that shapes a built screen (P_EXP2,
+  P_EXP3, P_EXP4, RND_01) is handled in the recipe text.
+
+
+condition:
+  source_var: P_EXP1
+  factors: []
+  considered_and_rejected:
+    PANEL_TYPE: "Sample source (AmeriSpeak panel or opt-in Lucid), not randomised; it changes only the welcome screen and screener, survey mechanics"
+    P_EXP2: "Q7 option wording (pjneh_sexgender); asked after Q1-Q5"
+    P_EXP3: "Q6/Q7 page layout (pjneh_sexgender); asked after Q1-Q5"
+    P_EXP4: "Option order for Q6, Q7, Q9, Q10; asked after Q1-Q5"
+    P_EXP5: "Confirmation questions after Q9/Q10"
+    RND_01: "Row order of the Q4/Q5 grids, recorded; rendered in the outcome through respondent_vars (see notes)"
+  arms:
+    # P_EXP1 1 health scales first, 2 gender scales first: two blocks of different
+    # questions; the earlier block is never narrated, so both orders render alike.
+    - raws: [1, 2]
+      condition_num: 0
+      factors: {}
+      text: "No stimulus was shown; the question was asked of everyone."
+
+outcomes:
+  - var: Q1
+    task_num: 0
+    question: "In general, would you say your quality of life is:"
+    scale: {min: 1, max: 5, min_label: "Excellent", mid_label: "Good", max_label: "Poor"}
+  - var: Q2
+    task_num: 1
+    question: "In general, how would you rate your physical health?"
+    scale: {min: 1, max: 5, min_label: "Excellent", mid_label: "Good", max_label: "Poor"}
+  - var: Q3
+    task_num: 2
+    question: "In general, how would you rate your mental health, including your mood and ability to think?"
+    scale: {min: 1, max: 5, min_label: "Excellent", mid_label: "Good", max_label: "Poor"}
+  - var: Q4A
+    task_num: 3
+    question: |-
+      In general, how do you see yourself?
+      Please answer on both scales below.
+      The two scales were shown in this order: [IF RND_01=0, SHOW "Feminine", "Masculine"; IF RND_01=1, SHOW "Masculine", "Feminine"].
+      Report only your answer for "Feminine".
+    scale: {min: 0, max: 6, min_label: "Not at all", max_label: "Very"}
+    response_recode: {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6}
+  - var: Q4B
+    task_num: 4
+    question: |-
+      In general, how do you see yourself?
+      Please answer on both scales below.
+      The two scales were shown in this order: [IF RND_01=0, SHOW "Feminine", "Masculine"; IF RND_01=1, SHOW "Masculine", "Feminine"].
+      Report only your answer for "Masculine".
+    scale: {min: 0, max: 6, min_label: "Not at all", max_label: "Very"}
+    response_recode: {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6}
+  - var: Q5A
+    task_num: 5
+    question: |-
+      In general, how do most people see you?
+      Please answer on both scales below.
+      The two scales were shown in this order: [IF RND_01=0, SHOW "Feminine", "Masculine"; IF RND_01=1, SHOW "Masculine", "Feminine"].
+      Report only your answer for "Feminine".
+    scale: {min: 0, max: 6, min_label: "Not at all", max_label: "Very"}
+    response_recode: {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6}
+  - var: Q5B
+    task_num: 6
+    question: |-
+      In general, how do most people see you?
+      Please answer on both scales below.
+      The two scales were shown in this order: [IF RND_01=0, SHOW "Feminine", "Masculine"; IF RND_01=1, SHOW "Masculine", "Feminine"].
+      Report only your answer for "Masculine".
+    scale: {min: 0, max: 6, min_label: "Not at all", max_label: "Very"}
+    response_recode: {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6}
+
+
+respondent_vars: [RND_01]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+missing_codes: [77, 98, 99]
+
+persona_label_rewrite:
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+    14: "Something else"
+
+persona_missing:
+  IDEO: [-1]
+  RELIG: [98]
+
+persona_map:
+  age: AGE
+  gender: GENDER2
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PARTYID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND

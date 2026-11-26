@@ -1,4 +1,4 @@
-"""Base-set batch 6 generators: each recipe must stay exactly what its generator writes.
+"""Base-set generators (batches 6 and 7): each recipe must stay exactly what its generator writes.
 
 Runs each generator in check mode (it exits non-zero on any difference). Needs the
 gitignored deposits and skips without them.
@@ -13,7 +13,14 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[1]
-GENERATORS = {"gen_kv3sd": "kv3sd", "gen_xykr7": "xykr7", "gen_ams2u": "ams2u"}
+GENERATORS = {
+    "gen_kv3sd": "kv3sd",
+    "gen_xykr7": "xykr7",
+    "gen_ams2u": "ams2u",
+    "gen_prf7d": "prf7d",
+    "gen_dehmv": "dehmv",
+    "gen_hjn6m": "hjn6m",
+}
 
 
 @pytest.mark.parametrize("gen,study", sorted(GENERATORS.items()))

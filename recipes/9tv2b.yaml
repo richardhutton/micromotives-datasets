@@ -1,0 +1,200 @@
+study_id: 9tv2b
+source: tess
+title: "The 'Democrat' Party: Consequences of Linguistic Choices (Utych, TESS 082)"
+data_file: Data and Materials/unzipped/TESS082_UTYCH.dta
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set, stage 1). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 082 (Stephen M. Utych), NORC AmeriSpeak project 8041.082, fielded in
+  one omnibus with Fahey (083) and Groenendyk (084), 28 May to 21 June 2021.
+  Deposit OSF 9tv2b, "Data and Materials/UtychS77.zip", unpacked to
+  "Data and Materials/unzipped/": TESS082_UTYCH.dta (2,009 rows x 41 columns,
+  CaseId unique; it holds only the Utych block), the fielded questionnaire in
+  two versions, 8041.082_TESS_Utych_vFINAL (programming, "Q" below) and
+  ..._vFINALsimple ("S"), both converted with textutil, the codebook, the
+  project report and "S77 description" (the proposal). Proposal/UtychS77.pdf is
+  the proposal too. No picture or video: the stimulus is a printed quote.
+
+  Line citations are 1-based line numbers in
+    Q = "8041.082_TESS_Utych_vFINAL.txt" (textutil from the .docx).
+  The Utych block is Q 400-432 ("START OF UTYCH QUESTIONS" .. "END OF UTYCH
+  QUESTIONS"), placed straight after the welcome screen, so no other study's
+  items came before it.
+
+
+  DESIGN
+
+  P_DEM, a custom preload (Q 214-219), 1 "Democrat" (1,015), 2 "Democratic"
+  (994). Between subjects, one screen. Factor: party_name (Democratic |
+  Democrat). raw 2 (the party's official name) -> condition_num 0, raw 1 ->
+  condition_num 1, which is also SocSci210's numbering (their condition 0
+  quotes "Democratic"). Both outcomes follow the same screen in fixed order.
+
+
+  CONDITION TEXT
+
+  Q 403-416 word-for-word (S agrees character for character): "Imagine you
+  have read the following quote from a Republican official:" and the quote.
+  Typography as Q (curly apostrophes, en dashes, the ellipsis character).
+  Left out: the [SHOW IF], [DISPLAY] and [SPACE] directives and the screen
+  labels "DEMOCRAT." / "DEMOCRATIC." (Q 405, 413), which are programming
+  names for the two screens in the same position as the item labels "U1." and
+  "U2.", and are not in the proposal's text of either treatment. The two arms
+  differ only in "Democrat" / "Democratic", five times each. The lead-in
+  sentence is a shared prefix (shared_context).
+
+
+  OUTCOMES (2 tasks)
+
+  0: U1, "I think this Republican official is likable", 0-100.
+  1: U2, the same for "competent".
+  Wording Q 421 and Q 428 word-for-word; the HTML underline (<u>..</u>) on
+  "likable" / "competent" dropped. Scale labels as the .dta's value labels
+  (0 - Strongly disagree, 50 - Neutral, 100 - Strongly agree).
+  Missing: 777 DON'T KNOW, 998 SKIPPED ON WEB, 999 REFUSED, as labelled in the
+  .dta. Only 998 occurs (U1 100, U2 94). 77, 98 and 99 are REAL ratings on
+  this 0-100 numbox (U1: 7 / 18 / 28; U2: 14 / 17 / 33) and are kept; the
+  usual AmeriSpeak missing codes 77/98/99 must NOT be declared here.
+  Rows: U1 1,909, U2 1,915.
+
+
+  PERSONA
+
+  AmeriSpeak preloads, the map of 52ymc (same EDUC5 format): AGE, GENDER,
+  EDUC5, RACETHNICITY, INCOME, MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE,
+  HOUSING, METRO, INTERNET, PHONESERVICE, PARTYID7, IDEO, RELIG, ATTEND.
+  Declared missing (all occur): PARTYID7 -1 Unknown (2), IDEO -1 Unknown (32),
+  ATTEND 98 SKIPPED ON WEB (1). HHSIZE 6 is a top code (no value labels; 72 of
+  its 172 households count 7 to 30 members in HH01..HH18OV), left empty as in
+  52ymc. RELIG code 1's label is cut by the .dta limit ("..., Pent"); restored
+  word-for-word from Q's P_RELIG list (Q 224), apostrophe normalised. RELIG has
+  no 77/98/99 in this file (blanks for those who skipped), so none declared.
+  The condition names a party and quotes a Republican attacking it; it states
+  nothing any persona group thinks, so party_id stays (it is the moderator the
+  study was designed around).
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  First run reported no .sav/.dta (the zip was not yet unpacked); re-run after
+  unpacking. Accepted: P_DEM as the assignment (conf 0.86, runner-up
+  NONE_OF_THESE 0.14). Persona at conf >= 0.94: AGE, GENDER, INCOME (over
+  INCOME4/INCOME9 0.03 each), EDUC5, RACETHNICITY, EMPLOY, MARITAL, RELIG,
+  HHSIZE. Non-answers on U1/U2: DON'T KNOW, SKIPPED ON WEB, REFUSED (0.98-1.00).
+  REVIEW: region, REGION4 (0.58) against REGION9 (0.40): REGION4 used, as every
+  AmeriSpeak sibling and the crosswalk built for it.
+  REVIEW: ATTEND "SKIPPED ON WEB" (non_answer 0.33, answer 0.44): OVERRULED,
+  declared missing. It is the scripting code for a skipped item, not an answer
+  about attendance; one respondent carries it.
+  REVIEW: the directives "P_RELIG = MISSING" and "P_ATTEND = MISSING" (unclear,
+  0.37 / 0.44): routing for profile items asked after the outcomes; they gate
+  no stimulus text.
+  Not a disagreement but worth recording: Jev judged the LABELS, and the
+  labelled codes on U1/U2 are 777/998/999, not the 77/98/99 the AmeriSpeak
+  siblings declare. Copying a sibling's missing_codes would have silently
+  dropped 53 real U1 ratings and 64 real U2 ratings.
+  Not asked by Jev: HOME_TYPE, HOUSING, METRO, INTERNET, PHONESERVICE,
+  PARTYID7, IDEO, ATTEND; mapped by hand from their labels, as the siblings.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set study (stage 1, US SocSci210
+  rebuild). US party names and a Republican official's attack on Democrats.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): both arms word-for-word
+  (five Democrat/Democratic fills each); only 777/998/999 are non-answers, so 77,
+  98 and 99 stay as ratings; rows and the 0-100 distribution equal the .dta and
+  SocSci210's.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): PASSES on every count: 3,824 rows, 2
+  conditions (1,896 / 1,928), 2 tasks (1,909 / 1,915), the response
+  distribution. They too kept 77/98/99 as ratings. Their TEXT is not the
+  screen's: it reads "You read the following quote from a Republican
+  official:" with the quote in quotation marks, where Q has "Imagine you have
+  read the following quote ...". Their condition numbering (0 = Democratic)
+  matches ours.
+
+condition:
+  source_var: P_DEM
+  factors: [party_name]
+  shared_context: >-
+    Imagine you have read the following quote from a Republican official:
+  arms:
+    # Q 411-416
+    - raw: 2
+      condition_num: 0
+      factors: {party_name: Democratic}
+      text: >-
+        The Democratic Party is, quite frankly, one of the biggest threats to democracy today. Look at all of these Democratic politicians – they want to pack the courts, add states… it’s ridiculous! Democratic policies are going to be rammed through over the next two years. Pretty soon, the rest of the country is going to look as terrible as Democratic run cities. Once people see what the Democratic Party does, we will be back in power soon.
+    # Q 403-408
+    - raw: 1
+      condition_num: 1
+      factors: {party_name: Democrat}
+      text: >-
+        The Democrat Party is, quite frankly, one of the biggest threats to democracy today. Look at all of these Democrat politicians – they want to pack the courts, add states… it’s ridiculous! Democrat policies are going to be rammed through over the next two years. Pretty soon, the rest of the country is going to look as terrible as Democrat run cities. Once people see what the Democrat Party does, we will be back in power soon.
+
+outcomes:
+  # Q 420-423
+  - var: U1
+    task_num: 0
+    question: >-
+      On a scale of 0 to 100 where 0 is strongly disagree, 50 is neutral, and 100 is strongly agree, please rate the following statement: I think this Republican official is likable.
+    scale: {min: 0, max: 100, min_label: "0 - Strongly disagree", mid_label: "50 - Neutral", max_label: "100 - Strongly agree"}
+    response_recode: &r100 {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  # Q 427-430
+  - var: U2
+    task_num: 1
+    question: >-
+      On a scale of 0 to 100 where 0 is strongly disagree, 50 is neutral, and 100 is strongly agree, please rate the following statement: I think this Republican official is competent.
+    scale: {min: 0, max: 100, min_label: "0 - Strongly disagree", mid_label: "50 - Neutral", max_label: "100 - Strongly agree"}
+    response_recode: *r100
+
+# 77, 98 and 99 are real ratings on the 0-100 items; only these codes are missing.
+missing_codes: [777, 998, 999]
+response_recode: *r100
+
+persona_label_rewrite:
+  # Cut by the .dta label limit; restored word-for-word from Q's P_RELIG list (Q 224).
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah's Witness, etc.)"
+
+persona_missing:
+  PARTYID7: [-1]
+  IDEO: [-1]
+  ATTEND: [98]
+  # 6 is a top code (no value label; 72 of 172 such households count 7-30
+  # members), so it is left empty rather than rendered as an exact size.
+  HHSIZE: [6]
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PARTYID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND

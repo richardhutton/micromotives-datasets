@@ -872,3 +872,50 @@ def test_n_slash_a_inside_a_word_is_an_answer(label: str) -> None:
 @pytest.mark.parametrize("label", ["N/A", "n/a", "N/A.", "Not known (n/a)", "n/a - skipped"])
 def test_n_slash_a_standing_alone_is_a_non_answer(label: str) -> None:
     assert reads_as_a_non_answer(label)
+
+
+# ---------------------------------------------------------------------------
+# Rules 7-8 on ITEM-level recodes. Until 26 Nov 2026 `_all_recodes` never read
+# `Arm.items[task].response_recode`, so 135 such maps across the corpus (pjneh's
+# per-arm option permutations among them) were checked by no rule at all.
+# ---------------------------------------------------------------------------
+
+from micromotives_datasets.recipe import Scale  # noqa: E402
+
+_MIXED = {2: -3, 3: -2, 4: -1, 5: 3, 6: 1, 7: 2, 8: 0}
+_PERMUTED = {2: 3, 3: -3, 4: 2, 5: -2, 6: 1, 7: -1, 8: 0}
+
+
+def _item_recode(recipe, recode) -> None:
+    from micromotives_datasets.recipe import ItemOverride
+
+    recipe.condition.arms[0].items = {0: ItemOverride(response_recode=recode)}
+
+
+def test_rule7_item_level_mixed_direction_fails(fixture_sav, fixture_recipe) -> None:
+    _item_recode(fixture_recipe, _MIXED)
+    rep = check(list(build_rows(spss.read(fixture_sav), fixture_recipe)), fixture_recipe)
+    assert _fails(rep, "item 0 recode changes direction"), rep.failures
+
+
+def test_rule8_item_level_collision_fails(fixture_sav, fixture_recipe) -> None:
+    _item_recode(fixture_recipe, {**_PERMUTED, 8: 3})
+    rep = check(list(build_rows(spss.read(fixture_sav), fixture_recipe)), fixture_recipe)
+    assert _fails(rep, "item 0 recode maps distinct bands to the same value"), rep.failures
+
+
+def test_rule7_nominal_item_permutation_is_allowed(fixture_sav, fixture_recipe) -> None:
+    """An option-order experiment relabels an unordered choice in any order."""
+    fixture_recipe.outcomes[0].scale = Scale(min=-3, max=3, nominal=True)
+    _item_recode(fixture_recipe, _PERMUTED)
+    rep = check(list(build_rows(spss.read(fixture_sav), fixture_recipe)), fixture_recipe)
+    assert not _fails(rep, "item 0 recode"), rep.failures
+
+
+def test_rule7_nominal_item_recode_off_scale_fails(fixture_sav, fixture_recipe) -> None:
+    fixture_recipe.outcomes[0].scale = Scale(min=-3, max=3, nominal=True)
+    _item_recode(fixture_recipe, {**_PERMUTED, 8: 9})
+    rep = check(list(build_rows(spss.read(fixture_sav), fixture_recipe)), fixture_recipe)
+    assert _fails(rep, "item 0 recode on an unordered choice sends answers off its -3-3 scale"), (
+        rep.failures
+    )

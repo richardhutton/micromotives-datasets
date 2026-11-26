@@ -1,0 +1,526 @@
+study_id: b5a4z
+source: tess
+title: "Misperceptions of Relative Affluence and Support for International Redistribution (Nair, TESS3 186)"
+data_file: "Data and Materials/unzipped/TESS3_186_Nair_Client.sav"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study: stage-1 training). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS3 186 (Gautam Nair, Yale; GfK KnowledgePanel), questionnaire dated June
+  2015. The .sav has 2,078 rows, CaseID unique. Deposit OSF b5a4z: "Data and
+  Materials/Nair644.zip" (unpacked to "Data and Materials/unzipped/") holds
+  the .sav, the questionnaire "TESS 186_Nair_Questionnaire_final.docx" (Q
+  below, from textutil, "TESS 186_Nair_Questionnaire_final.txt", 1-based
+  lines), two PowerPoint decks of information screens
+  (Information_Screens_Group_3.pptx, Information_Screens_Group_5_Households_
+  Rank_Only.pptx; P3 and P5 below), timing data, the response-rate report and
+  the panel methodology. Proposal/Nair644.pdf is the proposal (not used for
+  wording).
+
+
+  DESIGN
+
+  XTESS186 (1-5; 512 / 534 / 513 / 254 / 265), condition_num = XTESS186 - 1.
+  Factors: reference (none | world | us), information (none | shown).
+    1 control: nothing (Q prints only "Please proceed to next screen.").
+    2 world estimate: Q3A (percentage of individuals in the world with a
+      lower income than you, slider) and Q3B (income of a "typical" person in
+      the world, number box).
+    3 world estimate + information: Q3A, Q3B, then the world information
+      screen for the respondent's own income (P3).
+    4 US estimate: Q4A (percentage of US households with a lower income) and
+      Q4B (income of a "typical" US household).
+    5 US estimate + information: Q4A, Q4B, then the US information screen for
+      the respondent's own income (P5).
+  Then the post-treatment block (Q 159-238): Q8-Q9 as a block, Q10, Q11, Q13
+  in a random, recorded order (Q8_13order), then Q14 (and Q12 last per the
+  programmer note; its position in the data is not recorded separately).
+
+
+  CONDITION TEXT
+
+  Arm 1: the no-stimulus sentinel. "Please proceed to next screen." is
+  survey mechanics and is left out.
+  Arms 2-5 narrate what the respondent was asked (CONVENTIONS, "Narrating
+  what the respondent did"); the question wordings are word-for-word from Q
+  (Q3A Q 99-101, Q3B Q 107-111, Q4A Q 121, Q4B Q 126-128). Left out as
+  mechanics: the slider and number-box instructions ("you may also enter a
+  number in this box", "Type in the number for the answer") and the
+  number-box labels ("Annual income received by typical person in the world
+  in US $"). Typography: Q4B's "in the US ?" printed as "in the US?". ADDED
+  words, ours: "You were asked:", "You were then asked:",
+  "You were then shown:". Earlier answers are narrated as asked, never as
+  given.
+  Arms 3 and 5: the information screen is per RESPONDENT, chosen from their
+  own income, so it is resolved per row through respondent_vars (like a
+  pronoun fill, a2nbf), not split into arms:
+    Arm 3 (Q 131-189): "Equivalized Post-Tax Income" bands -> screen. Q's
+    table: Don't Know/Refused 3-1, <5000 3-2, 5,000-7,809 3-3, 7,810-14,157
+    3-4, 14,158-21,141 3-5, 21,142-79,999 3-6, >80,000 3-7. The .sav holds the
+    computed figure (Equivalized_PostTax, present for every arm-3 row whose
+    Income was answered, blank for its 42 Don't know/Refused, blank in every
+    other arm), so the band is read, not recomputed. Rows per screen: 42 /
+    37 / 39 / 62 / 70 / 254 / 9. No value lies in 79,999 < x <= 80,000, so Q's
+    gap at exactly 80,000 is never exercised. P3's own speaker note for 3-6
+    says "21,142-99,999" against Q's 21,142-79,999 and its own 3-7 ">80,000";
+    Q (the fielded questionnaire) is followed: 4 rows with 80,000-99,999 get
+    3-7 ("top 1%"); if the programmers followed the note, those 4 saw 3-6.
+    Arm 5 (Q 193-238): Income (this survey's own income item) code k -> screen
+    5-(k+1); Don't know (20) and Refused (-1) -> 5-1.
+    Screen text from P3/P5, slide k = screen 3-k / 5-k (each slide's speaker
+    note names its screen and band, checked for all 27). Each slide's title
+    lines are joined into one sentence; its body paragraphs follow in slide
+    order. Typography: curly apostrophes straightened, trailing spaces
+    dropped. Words kept as P prints them, including P3's "receives an annual
+    income than $2,100 or less" (no "of") and slide 3-2's "would receive"
+    where the others say "receive", and P5's "household*" with no footnote on
+    that slide.
+  NOT RENDERED: each slide's doughnut chart. It is a two-slice chart whose
+  only printed words are the two percentages the slide's own text already
+  states word-for-word (chart data checked: e.g. 3-2 "Bottom" 0.6 / "Top"
+  0.4; 5-2 0.01 / 0.99; category names not shown). It is left out rather
+  than described (ledger 153/158: never describe a picture), and it carries
+  no word or number the row lacks. Flagged: it is a picture that differs by
+  screen.
+  WHICH SCREENS WERE FIELDED: Q's docx embeds one example screen
+  (word/media/image5.png, "your household income places you in the top 5%",
+  "Half of the world's population receives an annual income of $1,500 or
+  less", 25%/$700, 75%/$5,000) whose figures are the PROPOSAL's ($1,500,
+  proposal line 98). Q says "see information_screens_Group_3.pdf for screen to
+  show", and the deposit's P3 (same name) carries $2,100 / $800 / $7,800. P3
+  and P5 are the referenced lookup material (CONVENTIONS, Source authority 3)
+  and are followed; the docx image is taken as a layout example from an
+  earlier draft.
+  QUESTION ORDER: Q8_13order records the order of Q8-9 / Q10 / Q11 / Q13. The
+  questions differ, so earlier ones are not narrated (ruling 26 Nov 2026:
+  only the SAME questions repeating after randomly ordered screens are
+  narrated). Each row carries one question and names no other.
+
+
+  OUTCOMES (12 tasks)
+
+  0  Q8 foreign aid spending, 1 Too much and petition .. 5 Too little and
+     petition (5 options, word-for-word, with the "*" footnote). Option order
+     randomised and recorded (DOV_Q8: 1 Too much first, 2 Too little first);
+     rendered per row through respondent_vars after one sentence of ours,
+     "The answer options were shown in this order:" (as 52ymc). Codes are
+     label-anchored: Q8's correlation with Q10 is -0.19 / -0.18 under the two
+     orders.
+  1  Q9 percentage of the federal budget for foreign aid, 1-100 (number box
+     1-100, decimals allowed; the 27 fractional answers are dropped by the
+     melt, never rounded).
+  2  Q10 government should reduce income differences, 1-7, end labels from Q.
+  3  Q11 reduce agricultural import taxes and subsidies: No / Don't know /
+     Yes / Yes and petition. Don't know (2) dropped (987 rows); recoded No 1,
+     Yes 2, Yes and petition 3. Option order (DOV_Q11) rendered as for Q8,
+     each order's labels as Q prints them (order 2's petition option has no
+     asterisk in Q). Correlation with Q10 -0.19 / -0.31 by order, same sign.
+  4  Q12 donated to an organisation that supports the poor in the past year,
+     1 No 2 Yes.
+  5-7  Q13A (DOV_Bonus = 1, 220 respondents: selected for the $20 bonus),
+     one task per field: Keep / Donate ... in the US / Donate ... abroad,
+     0-100. 8-10  Q13B (DOV_Bonus = 2, 1,858: hypothetical). The charity type
+     (DOV_BonusType 1 food, 2 cash, 3 medical) is filled per row through
+     respondent_vars. ADDED, ours, one sentence per field (CONVENTIONS, "One
+     stem, several labelled answer fields"): 'Report only your answer for
+     "<field label>".' with the field's label as Q prints it. Q13B's stray
+     closing bracket after "living abroad" (Q 207) is a scripting typo and is
+     dropped. A field left blank is coded -1 "Refused" in the .sav and is
+     DROPPED, never read as 0, although in 96% of such cases the other two
+     fields already sum to 100: Q13A 33 / 58 / 83 and Q13B 291 / 498 / 756
+     rows lost by field. The "randomly selected" wording is Q's own.
+  11 Q14 the rich have a responsibility to help the poor, 1 Strongly Disagree
+     .. 5 Strongly Agree.
+  NOT BUILT: Q1, Q2 and Income (pre-treatment, asked of everyone before the
+  arm); Q3A/Q3B/Q4A/Q4B (the arms' own estimation items, asked before any
+  information was shown; they are narrated in the condition of the rows that
+  follow them instead). The petition follow-up screen and the link are not
+  questions.
+  Missing: -1 Refused, on every outcome.
+
+
+  PERSONA
+
+  GfK KnowledgePanel profile (PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP,
+  PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET) and
+  the merged items XPARTY7_New, IDEO_New, REL1_New, REL2_New (Q's DOV_
+  merges). Missing: IDEO_New -1 (12), REL1_New -1 (5), REL2_New -1 (5).
+  The information screens state the respondent's own income position. That
+  is not the X08IVC failure (CONVENTIONS: it states nothing a persona group
+  thinks or does, and no outcome follows from it by substitution); income
+  stays in the persona. The screen is chosen from this survey's Income item,
+  the persona's income is the profile's PPINCIMP; they can differ.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Accepted: assignment XTESS186 (conf 0.97); age, gender, ethnicity,
+  employment, marital, household_size; region PPREG4 (REVIEW, 0.56 vs
+  ppreg9 0.33: PPREG4 as in every TESS recipe); religion REL1_New (1.00).
+  OVERRULED: education PPEDUC (0.97) -> PPEDUCAT, the 4-level variable the
+  persona crosswalk is built on (as sh4px, ledger 64). OVERRULED: income
+  Income (REVIEW, 0.61; PPINCIMP 0.23) -> PPINCIMP: Income is this survey's
+  own item and drives the information screen (respondent_vars), while
+  PPINCIMP is the panel profile every TESS recipe maps. Not judged by Jev
+  (capped, 23 columns): PPEDUCAT, PPETHM, PPHOUSE, PPRENT, PPMSACAT, PPNET
+  and the rest of the profile, checked by hand. Non-answers: Jev and I agree
+  on every Refused / Don't know. REVIEW on Q8's two petition options
+  ("answer_with_boilerplate", 0.48 and 0.25): they are real answers, kept
+  word-for-word (the asterisk points to the footnote, which is rendered).
+  Directives: the three XTESS186 group directives Jev called "unclear"
+  (REVIEW) do gate stimulus: groups 3 and 5 gate the information screens,
+  resolved by hand above; group 1 gates only "Please proceed to next
+  screen.". "Q8=(1 or 5) OR Q11=4" is routing to the petition link, after
+  the outcomes.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set (stage-1) study. US content
+  throughout (US federal budget, senators, US income distribution).
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all 27 doughnut charts
+  carry only the two percentages their slide text states (qkhdg precedent, text
+  build); the pptx decks are the lookup files the questionnaire references; the
+  income-band to screen mapping right for all 2,074; Q8/Q11 recorded option
+  orders and Q13 fills right in every row.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): 5,108 rows, 5 conditions, 3 tasks; ours
+  15,791, 5 conditions, 12 tasks. Their five conditions share ONE stimulus
+  string: no condition text at all, so the estimates and the information
+  screens (the whole manipulation) are missing. Their tasks: Q8 recoded to 3
+  levels (the petition options merged into Too much / Too little), 2,042 rows
+  = ours; Q9 1,989 = our 1,962 + the 27 fractional answers we drop; Q11
+  reworded as "Would you be willing to send an email petition ... Yes / No"
+  (a question nobody was asked), 1,077 rows = ours after Don't know is
+  dropped. They leave out Q10, Q12, Q13A/B and Q14. The run FAILS on n_rows,
+  rows per condition and the response distribution; built without
+  --crosscheck so the parquet is written.
+
+condition:
+  source_var: XTESS186
+  factors: [reference, information]
+  considered_and_rejected:
+    DOV_Q8: "Q8's answer-option order, recorded; rendered in the outcome text through respondent_vars (see notes), not a stimulus assignment"
+    DOV_Q11: "Q11's answer-option order, recorded; rendered in the outcome text through respondent_vars (see notes)"
+    DOV_Bonus: "whether the respondent was actually selected for the $20 bonus; selects Q13A vs Q13B, which are separate outcomes (see notes)"
+    DOV_BonusType: "charity type (food / cash / medical) inserted into Q13's wording; filled per row through respondent_vars"
+    Q8_13order: "order of Q8-9 / Q10 / Q11 / Q13; each row carries one question and names no other (see notes)"
+    Equivalized_PostTax: "the computed income figure that picks arm 3's information screen; resolved per row through respondent_vars"
+    Equivalization: "household-size factor behind Equivalized_PostTax; not an assignment"
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {reference: none, information: none}
+      text: "No stimulus was shown; the question was asked of everyone."
+    - raw: 2
+      condition_num: 1
+      factors: {reference: world, information: none}
+      text: |-
+        You were asked: "By moving the slider below, please estimate the percentage of individuals in the world who have a lower annual income than you.
+
+        By “world” we are referring to all countries in Africa, Asia, Australia, Europe, North America (including the United States), and South America."
+
+        You were then asked: "What do you think is the annual income received by a “typical” person in the world in US dollars?
+
+        By “typical,” we mean the person in the middle if we were to order everyone in the world from lowest income to highest. Half of the individuals in the world would earn a higher annual income than this person and half would earn less.
+
+        By “world” we are referring to all countries in Africa, Asia, Australia, Europe, North America (including the United States), and South America."
+    - raw: 3
+      condition_num: 2
+      factors: {reference: world, information: shown}
+      text: |-
+        You were asked: "By moving the slider below, please estimate the percentage of individuals in the world who have a lower annual income than you.
+
+        By “world” we are referring to all countries in Africa, Asia, Australia, Europe, North America (including the United States), and South America."
+
+        You were then asked: "What do you think is the annual income received by a “typical” person in the world in US dollars?
+
+        By “typical,” we mean the person in the middle if we were to order everyone in the world from lowest income to highest. Half of the individuals in the world would earn a higher annual income than this person and half would earn less.
+
+        By “world” we are referring to all countries in Africa, Asia, Australia, Europe, North America (including the United States), and South America."
+
+        You were then shown:
+
+        [IF MISSING Equivalized_PostTax, SHOW After adjusting for differences in the cost of living across countries, the typical person in the United States* is in the top 5% of the world's income distribution
+
+        95% of individuals receive a lower annual income than this person
+
+        Half the world's population receives an annual income than $2,100 or less
+
+        20% of the world's population receives an annual income of $800 or less
+        80% of the world's population receives an annual income of $7,800 or less
+
+        * By "typical" person we mean an individual receiving the median income in the US; IF Equivalized_PostTax<5000, SHOW After adjusting for differences in the cost of living across countries, your income bracket places you in the top 40% of the world's income distribution
+
+        60% of individuals would receive a lower annual income than you
+
+        Half the world's population receives an annual income than $2,100 or less
+
+        20% of the world's population receives an annual income of $800 or less
+        80% of the world's population receives an annual income of $7,800 or less; IF Equivalized_PostTax=5000-7809, SHOW After adjusting for differences in the cost of living across countries, your income bracket places you in the top 30% of the world's income distribution
+
+        70% of individuals receive a lower annual income than you
+
+        Half the world's population receives an annual income than $2,100 or less
+
+        20% of the world's population receives an annual income of $800 or less
+        80% of the world's population receives an annual income of $7,800 or less; IF Equivalized_PostTax=7810-14157, SHOW After adjusting for differences in the cost of living across countries, your income bracket places you in the top 20% of the world's income distribution
+
+        80% of individuals receive a lower annual income than you
+
+        Half the world's population receives an annual income than $2,100 or less
+
+        20% of the world's population receives an annual income of $800 or less
+        80% of the world's population receives an annual income of $7,800 or less; IF Equivalized_PostTax=14158-21141, SHOW After adjusting for differences in the cost of living across countries, your income bracket places you in the top 10% of the world's income distribution
+
+        90% of individuals receive a lower annual income than you
+
+        Half the world's population receives an annual income than $2,100 or less
+
+        20% of the world's population receives an annual income of $800 or less
+        80% of the world's population receives an annual income of $7,800 or less; IF Equivalized_PostTax=21142-79999, SHOW After adjusting for differences in the cost of living across countries, your income bracket places you in the top 5% of the world's income distribution
+
+        95% of individuals receive a lower annual income than you
+
+        Half the world's population receives an annual income than $2,100 or less
+
+        20% of the world's population receives an annual income of $800 or less
+        80% of the world's population receives an annual income of $7,800 or less; IF Equivalized_PostTax>80000, SHOW After adjusting for differences in the cost of living across countries, your income bracket places you in the top 1% of the world's income distribution
+
+        99% of individuals receive a lower annual income than you
+
+        Half the world's population receives an annual income than $2,100 or less
+
+        20% of the world's population receives an annual income of $800 or less
+        80% of the world's population receives an annual income of $7,800 or less]
+    - raw: 4
+      condition_num: 3
+      factors: {reference: us, information: none}
+      text: |-
+        You were asked: "By moving the slider below, please estimate the percentage of households in the US that have a lower annual income than you:"
+
+        You were then asked: "What do you think is the annual income received by a “typical” household in the US?
+
+        By “typical,” we mean the household in the middle if we were to order every household in the US from lowest income to highest. Half of the households in the US would earn a higher annual income than this household and half would earn less."
+    - raw: 5
+      condition_num: 4
+      factors: {reference: us, information: shown}
+      text: |-
+        You were asked: "By moving the slider below, please estimate the percentage of households in the US that have a lower annual income than you:"
+
+        You were then asked: "What do you think is the annual income received by a “typical” household in the US?
+
+        By “typical,” we mean the household in the middle if we were to order every household in the US from lowest income to highest. Half of the households in the US would earn a higher annual income than this household and half would earn less."
+
+        You were then shown:
+
+        [IF Income=-1,20, SHOW The typical household* in the United States receives an income of $52,100 per year
+
+        50% of households in the US would receive a lower income than this household; IF Income=1, SHOW Your income bracket places you in the bottom 1% of the US income distribution
+
+        99% of households in the US receive a higher annual income than yours; IF Income=2, SHOW Your income bracket places you in the bottom 4% of the US income distribution
+
+        96% of households in the US receive a higher annual income than yours; IF Income=3, SHOW Your income bracket places you in the bottom 6% of the US income distribution
+
+        94% of households in the US receive a higher annual income than yours; IF Income=4, SHOW Your income bracket places you in the bottom 9% of the US income distribution
+
+        91% of households in the US receive a higher annual income than yours; IF Income=5, SHOW Your income bracket places you in the bottom 12% of the US income distribution
+
+        88% of households in the US receive a higher annual income than yours; IF Income=6, SHOW Your income bracket places you in the bottom 16% of the US income distribution
+
+        84% of households in the US receive a higher annual income than yours; IF Income=7, SHOW Your income bracket places you in the bottom 21% of the US income distribution
+
+        79% of households in the US receive a higher annual income than yours; IF Income=8, SHOW Your income bracket places you in the bottom 27% of the US income distribution
+
+        73% of households in the US receive a higher annual income than yours; IF Income=9, SHOW Your income bracket places you in the bottom 32% of the US income distribution
+
+        68% of households in the US receive a higher annual income than yours; IF Income=10, SHOW Your income bracket places you in the bottom 37% of the US income distribution
+
+        63% of households in the US receive a higher annual income than yours; IF Income=11, SHOW Your income bracket places you in the bottom 44% of the US income distribution
+
+        56% of households in the US receive a higher annual income than yours; IF Income=12, SHOW Your income bracket places you in the top 48% of the US income distribution
+
+        52% of households in the US receive a lower annual income than yours; IF Income=13, SHOW Your income bracket places you in the top 39% of the US income distribution
+
+        61% of households in the US receive a lower annual income than yours; IF Income=14, SHOW Your income bracket places you in the top 32% of the US income distribution
+
+        68% of households in the US receive a lower annual income than yours; IF Income=15, SHOW Your income bracket places you in the top 26% of the US income distribution
+
+        74% of households in the US receive a lower annual income than yours; IF Income=16, SHOW Your income bracket places you in the top 18% of the US income distribution
+
+        82% of households in the US receive a lower annual income than yours; IF Income=17, SHOW Your income bracket places you in the top 12% of the US income distribution
+
+        88% of households in the US receive a lower annual income than yours; IF Income=18, SHOW Your income bracket places you in the top 8% of the US income distribution
+
+        92% of households in the US receive a lower annual income than yours; IF Income=19, SHOW Your income bracket places you in the top 5% of the US income distribution
+
+        95% of households in the US receive a lower annual income than yours]
+
+outcomes:
+  - var: Q8
+    task_num: 0
+    question: |-
+      About 1% of the US Federal Budget is spent on nonmilitary economic aid to foreign countries. Would you say that the US now spends too much, too little, or about the right amount?
+      The answer options were shown in this order: [IF DOV_Q8=1, SHOW "Too much and I would like to send an email petition to my senator requesting that this aid be reduced.*", "Too much", "About the right amount", "Too little", "Too little and I would like to send an email petition to my senator requesting that this aid be increased.*"; IF DOV_Q8=2, SHOW "Too little and I would like to send an email petition to my senator requesting that this aid be increased.*", "Too little", "About the right amount", "Too much", "Too much and I would like to send an email petition to my senator requesting that this aid be reduced.*"]
+      * We can provide you with a sample petition and contact information for your senator at the end of this survey.
+    scale: {min: 1, max: 5, min_label: "Too much and I would like to send an email petition to my senator requesting that this aid be reduced.", mid_label: "About the right amount", max_label: "Too little and I would like to send an email petition to my senator requesting that this aid be increased."}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q9
+    task_num: 1
+    question: >-
+      Imagine that you were in charge of the US Federal Budget, what percentage of the budget would you allocate to economic aid to other countries?
+    scale: {min: 1, max: 100}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: Q10
+    task_num: 2
+    question: >-
+      Some people think that the government in Washington ought to reduce the income differences between the rich and the poor in the United States, perhaps by raising the taxes of wealthy families or by giving income assistance to the poor. Others think that the government should not concern itself with reducing this income difference between the rich and the poor. Think of a score of 1 as meaning that the government ought to reduce the income differences between rich and poor, and a score of 7 meaning that the government should not concern itself with reducing income differences. What score between 1 and 7 comes closest to the way you feel?
+    scale: {min: 1, max: 7, min_label: "Government should do something to reduce income differences between rich and poor in the United States", max_label: "Government should not concern itself with income differences in the United States"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: Q11
+    task_num: 3
+    question: |-
+      Economists believe that the US's import taxes and subsidies for agricultural goods like corn, cotton, sugar, and soybeans reduce the incomes of farmers in poor countries. Do you think that the US should reduce these import taxes and subsidies?
+      The answer options were shown in this order: [IF DOV_Q11=1, SHOW "No", "Don't know", "Yes", "Yes, and I would like to send an email petition to my senator requesting that these taxes and subsidies be reduced.*"; IF DOV_Q11=2, SHOW "Yes, and I would like to send an email petition to my senator requesting that these taxes and subsidies be reduced.", "Yes", "Don't know", "No"]
+      *We can provide you with a sample petition and contact information for your senator at the end of this survey.
+    scale: {min: 1, max: 3, min_label: "No", mid_label: "Yes", max_label: "Yes, and I would like to send an email petition to my senator requesting that these taxes and subsidies be reduced."}
+    # 2 = Don't know: not listed, so dropped.
+    response_recode: {1: 1, 3: 2, 4: 3}
+  - var: Q12
+    task_num: 4
+    question: >-
+      In the past year (not including today), have you donated any money to an organization that supports the poor?
+    scale: {min: 1, max: 2, min_label: "No", max_label: "Yes"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q13A_1
+    task_num: 5
+    question: |-
+      You are one of several participants in this survey who have been randomly selected to receive a cash bonus of $20.
+
+      You may keep the entire amount or choose to donate a percentage of the payment to either a charity that provides [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid to recipients in the US or [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid to recipients living abroad.
+
+      What percentage of the bonus would you like to keep and donate (total must add up to 100)?
+      Keep X%
+      Donate X% to charity providing [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid in the US
+      Donate X% to charity providing [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid abroad
+      Report only your answer for "Keep X%".
+    scale: {min: 0, max: 100}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: Q13A_2
+    task_num: 6
+    question: |-
+      You are one of several participants in this survey who have been randomly selected to receive a cash bonus of $20.
+
+      You may keep the entire amount or choose to donate a percentage of the payment to either a charity that provides [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid to recipients in the US or [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid to recipients living abroad.
+
+      What percentage of the bonus would you like to keep and donate (total must add up to 100)?
+      Keep X%
+      Donate X% to charity providing [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid in the US
+      Donate X% to charity providing [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid abroad
+      Report only your answer for "Donate X% to charity providing [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid in the US".
+    scale: {min: 0, max: 100}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: Q13A_3
+    task_num: 7
+    question: |-
+      You are one of several participants in this survey who have been randomly selected to receive a cash bonus of $20.
+
+      You may keep the entire amount or choose to donate a percentage of the payment to either a charity that provides [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid to recipients in the US or [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid to recipients living abroad.
+
+      What percentage of the bonus would you like to keep and donate (total must add up to 100)?
+      Keep X%
+      Donate X% to charity providing [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid in the US
+      Donate X% to charity providing [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid abroad
+      Report only your answer for "Donate X% to charity providing [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid abroad".
+    scale: {min: 0, max: 100}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: Q13B_1
+    task_num: 8
+    question: |-
+      Approximately 10% of participants in this survey will be randomly selected to receive a cash bonus of $20.
+
+      If you were to be selected, you may keep the entire amount or choose to donate a percentage of the payment to either a charity that provides [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid to recipients in the US or [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid to recipients living abroad
+
+      What percentage of the bonus would you like to keep and donate (total must add up to 100)?
+      Keep X%
+      Donate X% to charity providing [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid in the US
+      Donate X% to charity providing [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid abroad
+      Report only your answer for "Keep X%".
+    scale: {min: 0, max: 100}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: Q13B_2
+    task_num: 9
+    question: |-
+      Approximately 10% of participants in this survey will be randomly selected to receive a cash bonus of $20.
+
+      If you were to be selected, you may keep the entire amount or choose to donate a percentage of the payment to either a charity that provides [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid to recipients in the US or [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid to recipients living abroad
+
+      What percentage of the bonus would you like to keep and donate (total must add up to 100)?
+      Keep X%
+      Donate X% to charity providing [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid in the US
+      Donate X% to charity providing [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid abroad
+      Report only your answer for "Donate X% to charity providing [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid in the US".
+    scale: {min: 0, max: 100}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: Q13B_3
+    task_num: 10
+    question: |-
+      Approximately 10% of participants in this survey will be randomly selected to receive a cash bonus of $20.
+
+      If you were to be selected, you may keep the entire amount or choose to donate a percentage of the payment to either a charity that provides [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid to recipients in the US or [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid to recipients living abroad
+
+      What percentage of the bonus would you like to keep and donate (total must add up to 100)?
+      Keep X%
+      Donate X% to charity providing [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid in the US
+      Donate X% to charity providing [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid abroad
+      Report only your answer for "Donate X% to charity providing [IF DOV_BonusType=1, SHOW food; IF DOV_BonusType=2, SHOW cash; IF DOV_BonusType=3, SHOW medical] aid abroad".
+    scale: {min: 0, max: 100}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: Q14
+    task_num: 11
+    question: >-
+      How strongly do you agree or disagree with the following statement: the rich have a responsibility to help the poor?
+    scale: {min: 1, max: 5, min_label: "Strongly Disagree", max_label: "Strongly Agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+respondent_vars: [Equivalized_PostTax, Income, DOV_Q8, DOV_Q11, DOV_BonusType]
+
+missing_codes: [-1]
+# Every outcome declares its own recode; this default is never reached.
+response_recode: {1: 1}
+
+persona_missing:
+  IDEO_New: [-1]
+  REL1_New: [-1]
+  REL2_New: [-1]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: XPARTY7_New
+  ideology: IDEO_New
+  religion: REL1_New
+  religious_attendance: REL2_New

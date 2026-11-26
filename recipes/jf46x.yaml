@@ -1,0 +1,382 @@
+study_id: jf46x
+source: tess
+title: "Smallpox Vaccine Recommendations: Is Trust a Shot in the Arm? (Parmer, TESS2 DHS 05)"
+data_file: "TESS2 DHS 05- Parmer_client.sav"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). The crosscheck FAILS on structure: SocSci210 built
+# 20 of our 29 items. See ANSWER KEY in notes.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS2 DHS 05 (John Parmer, University of Georgia; Knowledge Networks
+  panel), "Smallpox Vaccine Recommendations: Is Trust a Shot in the Arm?",
+  questionnaire dated July 2011. The .sav has 521 rows, CaseID unique.
+  Deposit OSF jf46x: the .sav, the fielded questionnaire
+  "TESS2 DHS Parmer_FINAL.doc", the response rate report and the KN
+  methodology; Parmer138.zip holds the same four files. Parmer138.pdf is the
+  proposal and is not used for wording. The .doc is the old binary format
+  (no word/media to open); Q says nothing of pictures ("Multi-Media" blank)
+  and the stimulus is two paragraphs of prose.
+
+  Line citations are 1-based line numbers in
+    Q = "TESS2 DHS Parmer_FINAL.txt" (textutil from the .doc beside it, the
+        only wording authority).
+
+
+  DESIGN
+
+  XDHS05 (1-2), "experimental group 1/2": 262 / 259, sum 521, no blanks.
+  Q 128-139 route "Condition 1" on XDHS=1 and "Condition 2" on XDHS=2 (the
+  directive drops the "05"; the samvar list, Q 25, names XDHS05 with the same
+  two values). Two arms between subjects; factor message: shared_values (1,
+  the trust message: DHS "acts carefully and compassionately", "committed to
+  an open and honest process") | past_performance (2, the confidence
+  message: approaches "successfully employed 30 to 40 years ago", lessons
+  from SARS). raw n -> condition_num n-1.
+
+
+  CONDITION TEXT
+
+  Each arm, word-for-word, as four paragraphs: the preface shown to everyone
+  (Q 116), the arm's two paragraphs (Q 130 and 132, or Q 137 and 139), then
+  the paragraph shown to everyone after the message (Q 145, "The smallpox
+  outbreak scenario you just read is fictional. ..."). The researcher labels
+  "Preface:", "Condition 1:" and "Condition 2:" are not rendered (Q's
+  instruction lines call them by these names; the .sav carries none of them).
+  Q's spelling kept: "Overtime, the Department ..." (Q 139), "the emergence
+  of SARS in 2003 have been incorporated". Typography: runs of spaces
+  collapsed. Nothing is added by us.
+  The preface is NOT in shared_context, deliberately: Q1 was asked after the
+  preface and before the message, and shared_context is prepended to every
+  row including Q1's item-level override, so the preface is repeated in each
+  arm instead (the g59sr / de5hx precedent). Q1's rows carry the preface
+  alone (item-level condition_text on both arms); they keep their
+  respondent's condition_num.
+  Q1 sat between the preface and the message on screen; it is not narrated
+  in the later rows (as in g59sr and bvkfc, which leave pre-treatment items
+  out of the condition).
+
+
+  OUTCOMES (29 tasks, in instrument order)
+
+  task 0      Q1 (Q 120), knowledge of DHS, asked BEFORE assignment; its
+              condition is the preface only. 1 Very knowledgeable .. 4 Not
+              knowledgeable at all.
+  task 1      Q2 (Q 149), would you get the recommended vaccine: 1 Yes, 2 No
+              (labelled ends, as g59sr and sffyb build a yes/no item; the
+              .sav codes Q's a/b as 1/2).
+  task 2-4    Q3-Q5 (Q 165-178), likelihood / severity / concern without a
+              vaccine, 1 .. 10 with labelled ends. Q4's ends are Q's "Not At
+              All Severe" / "Very Severe" (the .sav label "1 Not At Severe"
+              drops a word).
+  task 5-10   Q6-Q11 (Q 179-226), four-point items about DHS, every point
+              labelled in Q; the scale carries the ends.
+  task 11-15  Q12-Q16 (Q 229-261), a grid: stem "With respect to managing a
+              smallpox outbreak, I feel the Department of Homeland
+              Security:" then the statement; 1 Agree strongly .. 4 Disagree
+              strongly. One row per statement.
+  task 16-21  Q17-Q22 (Q 266-309), agree-disagree statements on DHS
+              competence and past record, same four points.
+  task 22     Q23 (Q 312), knowledge of smallpox, 1 Very .. 4 Not at all.
+  task 23-28  Q24-Q29 (Q 320-371), general mistrust and disaster items,
+              1 Strongly disagree .. 5 Strongly agree.
+  All asked after the message, so all carry the arm's condition. Q20-Q22
+  ("has done a good job in the past protecting the public from smallpox /
+  anthrax / SARS") are judgements the confidence message is meant to move;
+  the message never says DHS did a good job (SARS is named only as a source
+  of "lessons learned"), so their answers are not readable off the condition
+  and they are outcomes, not checks (rich, 26 Nov, on 3bzxg Q9). No item in
+  this instrument is a recall or attention check.
+  NOT BUILT: Q2a, open text (why not vaccinate), asked only of Q2 = No.
+  Missing: -1 Refused (2-27 per item), in missing_codes.
+
+
+  PERSONA
+
+  Knowledge Networks profile (PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP,
+  PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET) and the
+  public-affairs preloads XPARTY7, XIDEO, XREL1, XREL2. No PP* variable has a
+  -1/-2 value in this file. persona_missing from the value labels: XPARTY7 8
+  "Placeholder (empty)", 9 "Missing" (0 occurrences); XIDEO 8, 9 (9: 9
+  occurrences); XREL1 14 "Missing" (5); XREL2 7, 8 "Placeholder (empty)" (0),
+  9 "Missing" (93). The in-survey re-asks of missing preloads (PARTY1-4,
+  IDEO, REL1, REL2) and their DOV_ merges (Q 374-546) are not in the .sav, so
+  9 stays missing. XREL1 12 "Other non-Christian, please specify" is a real
+  answer.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Accepted: XDHS05 as the assignment (conf 0.98; runner-up NONE_OF_THESE
+  0.01), confirmed by Q 128-139.
+  Accepted: age PPAGE, gender PPGENDER, income PPINCIMP, ethnicity PPETHM,
+  employment PPWORK, marital PPMARIT, religion XREL1, household size PPHHSIZE
+  (conf 0.99-1.00).
+  OVERRULED: education. Jev chose PPEDUC (conf 0.96) over PPEDUCAT (0.03).
+  Same construct; PPEDUCAT is what every TESS/KN recipe maps and what the
+  education crosswalk is built on (the 4zwv2 ruling).
+  REVIEW, accepted: region PPREG4 (conf 0.35, runner-up ppreg9 0.49, so Jev
+  in fact leaned to ppreg9). Same construct at a coarser grain; PPREG4 is the
+  TESS convention the region crosswalk uses.
+  Not judged by Jev (19 columns over its cap): PPHOUSE, PPRENT, PPMSACAT,
+  PPNET mapped by hand as in 4zwv2.
+  Non-answers: Jev called "Placeholder (empty)" on XPARTY7, XIDEO, XREL2 a
+  non-answer (conf 0.94-0.96) where the regex did not; agreed, declared in
+  persona_missing. "Other non-Christian, please specify":
+  answer_with_boilerplate (0.96); a real answer, handled by the religion
+  crosswalk. "Refused" on Q1-Q29: non-answer, agreed (-1 in missing_codes).
+  Directive "[SHOW IF Q2=B; MEDIUM TEXT BOX; PROMPT]": Jev stimulus_text
+  (conf 0.16, REVIEW; runner-up unclear 0.34). OVERRULED: it gates Q2a, an
+  open-text follow-up, not stimulus text; Q2a is not built.
+  Jev changed no decision.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set (stage 1) study. US framing
+  (Department of Homeland Security, County Health Department, "in the U.S.").
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): preface, Q1, then the
+  arm paragraphs, as on screen; all 8 paragraphs word-for-word; all 29 outcomes'
+  wording and scales match, none a check; all 58 cells equal the .sav.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 26 Nov 2026): 20 tasks, our Q2-Q21 (their task 0 =
+  Q2, 1-3 = Q3-Q5, 4-9 = Q6-Q11, 10-14 = Q12-Q16, 15-19 = Q17-Q21); their
+  per-task response distributions equal the .sav's. They leave out Q1, Q22,
+  Q23 and Q24-Q29. Their condition opens "You read the following preface:
+  '...'", wording of theirs.
+  Crosscheck (26 Nov 2026) FAILS on structure only: ours 14,741 rows in 29
+  tasks, theirs 10,155 in 20. Their per-task counts equal our tasks 1-20
+  one for one (519, 513, 503 ... 505), our tasks 1-20 sum to exactly 10,155,
+  split 5,079 / 5,076 by condition exactly as theirs, so assignment and
+  responses agree; the difference is the nine items they left out. Built
+  without --crosscheck. 520 participants: one of the 521 refused every item.
+
+condition:
+  source_var: XDHS05
+  factors: [message]
+  arms:
+    # Q 116, 130, 132, 145
+    - raw: 1
+      condition_num: 0
+      factors: {message: shared_values}
+      items: &pre_treatment
+        0:
+          condition_text: |-
+            Thanks to the success of vaccination, the last natural outbreak of smallpox in the U.S. occurred in 1949. In 1980, smallpox was said to be wiped out worldwide, and no cases of naturally occurring smallpox have happened since. Today, the smallpox virus is kept in two approved labs in the U.S. and Russia. However, credible concern exists that the virus was made into a weapon by some countries and that terrorists may have obtained it. A single case of smallpox is likely to represent a bioterrorism release and will require an immediate and coordinated public health, medical, and law enforcement response to control the outbreak and to protect the public from any additional release. The information below describes a fictional smallpox outbreak designed to mimic the events and public health decisions that might occur during an actual bioterrorist attack scenario.
+      text: |-
+        Thanks to the success of vaccination, the last natural outbreak of smallpox in the U.S. occurred in 1949. In 1980, smallpox was said to be wiped out worldwide, and no cases of naturally occurring smallpox have happened since. Today, the smallpox virus is kept in two approved labs in the U.S. and Russia. However, credible concern exists that the virus was made into a weapon by some countries and that terrorists may have obtained it. A single case of smallpox is likely to represent a bioterrorism release and will require an immediate and coordinated public health, medical, and law enforcement response to control the outbreak and to protect the public from any additional release. The information below describes a fictional smallpox outbreak designed to mimic the events and public health decisions that might occur during an actual bioterrorist attack scenario.
+
+        Several cases of smallpox were recently confirmed in your community. As one of several government entities responsible for detecting and managing a bioterrorist attack, the Department of Homeland Security (DHS) takes this responsibility very seriously and acts carefully and compassionately to protect the public in the event of a laboratory confirmed case of smallpox. Officials are investigating these cases as an act of terrorism and health officials are dedicated to quickly finding, vaccinating, and treating people who may have been exposed to the smallpox virus.
+
+        The Department of Homeland Security is committed to an open and honest process of decision making that guarantees timely, consistent, and accurate information during a biological terrorist attack. The smallpox vaccine is the best way to defend yourself if you are exposed to the smallpox virus. Vaccination within 3 days of exposure will prevent or significantly lessen the severity of smallpox symptoms in the vast majority of people. If you had a smallpox vaccine as a child it will not protect you now, as the vaccine only provides high protection for about 5 years. Anyone directly exposed to smallpox, regardless of health status, will be offered the smallpox vaccine because the risks associated with smallpox disease are far greater than those posed by the vaccine. The Department of Homeland Security is collaborating with the County Health Department to assign local health workers to your community who are responsible for getting accurate information out to your neighborhood. These local health workers are recommending vaccinations as the best way to care for you and your neighbors.
+
+        The smallpox outbreak scenario you just read is fictional. However, it is important that you consider what your actual responses and behavior would be in such a scenario. For the following items, please base your responses according to the scenario you just read.
+    # Q 116, 137, 139, 145
+    - raw: 2
+      condition_num: 1
+      factors: {message: past_performance}
+      items: *pre_treatment
+      text: |-
+        Thanks to the success of vaccination, the last natural outbreak of smallpox in the U.S. occurred in 1949. In 1980, smallpox was said to be wiped out worldwide, and no cases of naturally occurring smallpox have happened since. Today, the smallpox virus is kept in two approved labs in the U.S. and Russia. However, credible concern exists that the virus was made into a weapon by some countries and that terrorists may have obtained it. A single case of smallpox is likely to represent a bioterrorism release and will require an immediate and coordinated public health, medical, and law enforcement response to control the outbreak and to protect the public from any additional release. The information below describes a fictional smallpox outbreak designed to mimic the events and public health decisions that might occur during an actual bioterrorist attack scenario.
+
+        Several cases of smallpox were recently confirmed in your community. Officials are investigating these cases as an act of terrorism and health officials are using their expertise to quickly find, vaccinate, and treat people who may have been exposed to the smallpox virus. Finding of people who have been exposed, vaccinating, and treating them and their contacts is a proven method for stopping the spread of smallpox. As one of several government entities responsible for detecting and managing a bioterrorist attack, the Department of Homeland Security’s (DHS) response to the current smallpox outbreak builds on concepts and approaches that were successfully employed 30 to 40 years ago to control smallpox outbreaks. These overall concepts for outbreak containment contributed greatly to the eventual global eradication of smallpox. In addition, lessons learned from recent public health crises, such as the emergence of SARS in 2003 have been incorporated into the response to the current smallpox outbreak.
+
+        Overtime, the Department of Homeland Security has learned that the smallpox vaccine is the best protection you can get if you are exposed to the smallpox virus. Vaccination within 3 days of exposure will prevent or significantly lessen the severity of smallpox symptoms in the vast majority of people. If you had a smallpox vaccine as a child it will not protect you now, as the vaccine only provides high protection for about 5 years. Anyone directly exposed to smallpox, regardless of health status, will be offered the smallpox vaccine because the risks associated with smallpox disease are far greater than those posed by the vaccine. Based on past experiences with disease outbreaks, the Department of Homeland Security is collaborating with the County Health Department to assign local health workers to your community to direct the response to this threat in your neighborhood. These local health workers are recommending vaccinations as a proven method to protect you and your neighbors against smallpox.
+
+        The smallpox outbreak scenario you just read is fictional. However, it is important that you consider what your actual responses and behavior would be in such a scenario. For the following items, please base your responses according to the scenario you just read.
+
+outcomes:
+  # Q 120
+  - var: Q1
+    task_num: 0
+    question: "How knowledgeable are you about the Department of Homeland Security (DHS)?"
+    scale: {min: 1, max: 4, min_label: "Very knowledgeable", max_label: "Not knowledgeable at all"}
+  # Q 149
+  - var: Q2
+    task_num: 1
+    question: "If you had to make a decision now, would you get the recommended smallpox vaccine?"
+    scale: {min: 1, max: 2, min_label: "Yes", max_label: "No"}
+  # Q 165
+  - var: Q3
+    task_num: 2
+    question: "Without a smallpox vaccine, how likely are you to become ill with smallpox?"
+    scale: {min: 1, max: 10, min_label: "Not At All Likely", max_label: "Very Likely"}
+  # Q 169
+  - var: Q4
+    task_num: 3
+    question: "Without a smallpox vaccine, how severe do you think the consequences might be?"
+    scale: {min: 1, max: 10, min_label: "Not At All Severe", max_label: "Very Severe"}
+  # Q 174
+  - var: Q5
+    task_num: 4
+    question: "Without a smallpox vaccine, how concerned would you be about getting smallpox?"
+    scale: {min: 1, max: 10, min_label: "Not At All Concerned", max_label: "Very Concerned"}
+  # Q 179
+  - var: Q6
+    task_num: 5
+    question: "How committed do you think the Department of Homeland Security is with information regarding smallpox?"
+    scale: {min: 1, max: 4, min_label: "Not at all committed", max_label: "Very committed"}
+  # Q 187
+  - var: Q7
+    task_num: 6
+    question: "How much caring and concern do you think the Department of Homeland Security has shown about people who might be affected by smallpox?"
+    scale: {min: 1, max: 4, min_label: "Not at all caring", max_label: "Very caring"}
+  # Q 196
+  - var: Q8
+    task_num: 7
+    question: "How open do you think the Department of Homeland Security is with information regarding smallpox?"
+    scale: {min: 1, max: 4, min_label: "Not at all open", max_label: "Very open"}
+  # Q 204
+  - var: Q9
+    task_num: 8
+    question: "How honest do you think the Department of Homeland Security is with information regarding smallpox?"
+    scale: {min: 1, max: 4, min_label: "Not at all honest", max_label: "Very honest"}
+  # Q 212
+  - var: Q10
+    task_num: 9
+    question: "How much do you believe the Department of Homeland Security’s actions in response to smallpox are in your personal best interest?"
+    scale: {min: 1, max: 4, min_label: "Not at all", max_label: "Absolutely in my best interest"}
+  # Q 220
+  - var: Q11
+    task_num: 10
+    question: "How much do you believe the Department of Homeland Security will protect you from smallpox?"
+    scale: {min: 1, max: 4, min_label: "Not at all", max_label: "Absolutely will protect me"}
+  # Q 229, 237
+  - var: Q12
+    task_num: 11
+    question: |-
+      With respect to managing a smallpox outbreak, I feel the Department of Homeland Security:
+      Shares similar values as me
+    scale: {min: 1, max: 4, min_label: "Agree strongly", max_label: "Disagree strongly"}
+  # Q 229, 242
+  - var: Q13
+    task_num: 12
+    question: |-
+      With respect to managing a smallpox outbreak, I feel the Department of Homeland Security:
+      Shares similar opinions as me
+    scale: {min: 1, max: 4, min_label: "Agree strongly", max_label: "Disagree strongly"}
+  # Q 229, 247
+  - var: Q14
+    task_num: 13
+    question: |-
+      With respect to managing a smallpox outbreak, I feel the Department of Homeland Security:
+      Thinks in a similar way as me
+    scale: {min: 1, max: 4, min_label: "Agree strongly", max_label: "Disagree strongly"}
+  # Q 229, 252
+  - var: Q15
+    task_num: 14
+    question: |-
+      With respect to managing a smallpox outbreak, I feel the Department of Homeland Security:
+      Takes similar actions as I would
+    scale: {min: 1, max: 4, min_label: "Agree strongly", max_label: "Disagree strongly"}
+  # Q 229, 257
+  - var: Q16
+    task_num: 15
+    question: |-
+      With respect to managing a smallpox outbreak, I feel the Department of Homeland Security:
+      Shares similar goals as me
+    scale: {min: 1, max: 4, min_label: "Agree strongly", max_label: "Disagree strongly"}
+  # Q 266
+  - var: Q17
+    task_num: 16
+    question: "The Department of Homeland Security is competent enough to deal with smallpox."
+    scale: &agree4 {min: 1, max: 4, min_label: "Agree strongly", max_label: "Disagree strongly"}
+  # Q 274
+  - var: Q18
+    task_num: 17
+    question: "The Department of Homeland Security has the necessary skilled people to carry out its job with regard to smallpox."
+    scale: *agree4
+  # Q 282
+  - var: Q19
+    task_num: 18
+    question: "The Department of Homeland Security has the expertise needed to deal with smallpox."
+    scale: *agree4
+  # Q 289
+  - var: Q20
+    task_num: 19
+    question: "The Department of Homeland Security has done a good job in the past protecting the public from smallpox."
+    scale: *agree4
+  # Q 297
+  - var: Q21
+    task_num: 20
+    question: "The Department of Homeland Security has done a good job in the past protecting the public from recent public health crises such as anthrax."
+    scale: *agree4
+  # Q 304
+  - var: Q22
+    task_num: 21
+    question: "The Department of Homeland Security has done a good job in the past protecting the public from recent public health crises such as SARS."
+    scale: *agree4
+  # Q 312
+  - var: Q23
+    task_num: 22
+    question: "How knowledgeable are you about smallpox?"
+    scale: {min: 1, max: 4, min_label: "Very knowledgeable", max_label: "Not knowledgeable at all"}
+  # Q 320
+  - var: Q24
+    task_num: 23
+    question: "If given a chance, most people would try to take advantage of you."
+    scale: &agree5 {min: 1, max: 5, min_label: "Strongly disagree", mid_label: "Neither agree nor disagree", max_label: "Strongly agree"}
+  # Q 329
+  - var: Q25
+    task_num: 24
+    question: "Most people are too busy looking out for themselves to be helpful."
+    scale: *agree5
+  # Q 338
+  - var: Q26
+    task_num: 25
+    question: "You can't trust strangers anymore."
+    scale: *agree5
+  # Q 347
+  - var: Q27
+    task_num: 26
+    question: "There will be more accidents and catastrophes in the future than we had in the past."
+    scale: *agree5
+  # Q 357
+  - var: Q28
+    task_num: 27
+    question: "Nowadays, things seem to be getting more and more out of control."
+    scale: *agree5
+  # Q 366
+  - var: Q29
+    task_num: 28
+    question: "A person can never have too much insurance to protect against the inevitable disasters in life."
+    scale: *agree5
+
+missing_codes: [-1]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10}
+
+persona_missing:
+  XPARTY7: [8, 9]
+  XIDEO: [8, 9]
+  XREL1: [14]
+  XREL2: [7, 8, 9]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: XPARTY7
+  ideology: XIDEO
+  religion: XREL1
+  religious_attendance: XREL2

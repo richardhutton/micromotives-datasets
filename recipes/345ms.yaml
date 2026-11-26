@@ -1,0 +1,355 @@
+study_id: 345ms
+source: tess
+title: "Majority-Minority Racial Shift and Political Attitudes (Craig, TESS2 107)"
+data_file: Data/Craig271_unz/TESS2_107_Craig_Client.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+comparable_to_socsci210: true
+
+notes: |-
+  TESS2 107 (Maureen Craig, Northwestern University; Knowledge Networks
+  KnowledgePanel), May 2012 (Q's header). The .sav has 620 rows, CaseID
+  unique. Deposit OSF 345ms: Proposal/Craig271.pdf (the proposal) and
+  Data/Craig271.zip, unpacked to Data/Craig271_unz/ (the .sav, the panel
+  methodology, the response-rate report and the questionnaire "TESS2 107 Craig
+  Survey.doc"). No picture anywhere in the instrument ("Multi-Media N").
+
+  Line citations are 1-based line numbers in
+    Q = Data/Craig271_unz/TESS2 107 Craig Survey.txt (textutil from the .doc).
+
+
+  DESIGN
+
+  XTESS107 (Q 23, .sav labels): 1 US racial shift condition (317), 2 control
+  condition (303). Each arm read one press release (Q 238-245), then everyone
+  answered Q1-Q22. One factor, press_release (racial_shift | mobility).
+  condition_num follows SocSci210 (their 0 is the mobility release, their 1
+  the majority-minority one): raw 2 -> 0, raw 1 -> 1.
+
+
+  CONDITION TEXT
+
+  The display that introduces the release (Q 236-237), then the arm's
+  release (headline and body), word-for-word; double spaces normalised; Q's
+  curly quotes and en dash kept. The introduction is identical in both arms
+  and is repeated in each arm rather than held in shared_context, because
+  shared_context is joined to the arm text with a single space and would run
+  the headline into the introduction's last sentence (CONVENTIONS, "Arm
+  text": keeping the screen as read beats de-duplication). The release's
+  shared last sentence ("The latest figures are predicated ...") sits at the
+  end, so it is in each arm anyway. The introduction promises "questions
+  about the content of the press release"; no such question exists in Q or
+  the .sav. Kept, since respondents read it. Nothing of ours is added.
+  Every later question carries the same condition (all followed it).
+
+
+  OUTCOMES (22 tasks)
+
+  0-1   Q1 readability, Q2 interest (Q 247-264), 1 Extremely .. 6 Extremely
+        un-; opinions about the passage, not recall (the answer cannot be
+        read off the text).
+  2-3   Q3, Q4 (Q 266-278), a grid with one stem, 1 Strongly agree .. 7
+        Strongly disagree, one row per statement; "Report only your answer
+        for this statement." is OURS (CONVENTIONS, "One stem, several
+        labelled answer fields").
+  4     Q5 direction of American society, 1 much worse .. 5 much better.
+  5     Q6 certainty of its future, 1 Extremely uncertain .. 6 Extremely
+        certain.
+  6-7   Q7, Q8, 1 Strongly agree .. 7 Strongly disagree.
+  8-12  Q9-Q13 policies (Q 321-371), each with the block's display
+        sentence (Q 322) before it; 5- or 7-point, Q's labels. The order of
+        Q9-Q13 was randomised and RECORDED (Q9_Q13_Order_1..5); the
+        questions differ, so earlier ones are not narrated and the order is
+        not used (the ruling for different questions, 26 Nov 2026).
+  13-14 Q14 Obama, Q15 Romney, 1 Extremely favorable .. 7 Extremely
+        unfavorable; order randomised and recorded (Q14_Q15_Order_1..2),
+        not narrated, as above.
+  15    Q16 ideology, 1 Extremely liberal .. 7 Extremely conservative.
+  16-17 Q17, Q18 (Q 410-423), a second agree grid; stem and our "Report
+        only" sentence as for Q3-Q4.
+  18-21 Q19-Q22 feeling thermometers (Q 425-450), each with the block's
+        introduction display and the question's own reminder; slider 0 Cold
+        .. 100 Warm (Q's programming note). Order randomised and recorded
+        (Q19_Q22_Order_1..4), not narrated. A respondent who left a slider
+        unanswered was asked a follow-up (Q19_F..Q22_F): those who chose "I
+        meant to place myself right in the middle" (32-35 per item) hold 50
+        in the .sav, the source's own coding of that choice, and are kept;
+        "I meant to not answer" and Refused hold -1 and are dropped. The
+        follow-ups themselves are not outcomes.
+  Missing: -1 Refused on every outcome.
+  NOT BUILT: pppa0016 (Obama rating) and pppa0002 (most important issue),
+  asked of everyone BEFORE the release (Q 205-234), so no arm could move
+  them; and IDEO, PARTY1-4, REL1-2 (profile re-asks, persona).
+
+
+  PERSONA
+
+  Knowledge Networks KnowledgePanel profile, as the GfK recipes (3bzxg,
+  a42yg): PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP, PPMARIT, PPWORK,
+  PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET; party XPARTY7 (the
+  sample variable; no code 8 Dummy or 9 Missing occurs, so it equals
+  DOV_XPARTY7, which the .sav does not carry); IDEO; religion XREL1; and
+  XREL2 attendance (blank for 105, routed out by REL1 None). Declared
+  missing, each occurs: IDEO -1 (7), XREL1 -1 (2), XREL2 -1 (4).
+  IDEO was asked of everyone in THIS survey, before the release (Q 108,
+  "[ASK ALL]"), with the same wording and options as the outcome Q16 asked
+  after it. Kept in the persona: it is the pre-treatment measure, and
+  whether the release moves Q16 away from it is the study's question.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Assignment: XTESS107 (1.00), accepted. Persona accepted: PPAGE, PPGENDER,
+  PPINCIMP, PPETHM, PPWORK, PPMARIT (1.00), PPHHSIZE (0.99), religion XREL1
+  (1.00). Overruled: education PPEDUC (0.97) -> PPEDUCAT, the categorical
+  version every KnowledgePanel recipe here maps. REVIEW, accepted: region
+  PPREG4 (0.52). Not asked by Jev (capped at 40 of 69 columns): the PP
+  housing, metro and internet columns and Q20-Q22; checked by hand.
+  Labels: "Dummy" on XPARTY7 and XREL2 REVIEW (0.52 non-answer): neither
+  code occurs, so neither is declared. "Other (please specify)" on
+  pppa0002 called answer-with-boilerplate (0.92): not built, moot. On the
+  slider follow-ups Jev called "I want to review the question again"
+  (REVIEW, 0.79) a non-answer: moot, since those people answered the
+  slider again and their slider value is used; the follow-up is not built.
+  Section 4: two "RESPONSE 3 CHOSEN" routing directives, administration;
+  agreed.
+  Jev changed no decision.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set (stage 1) study. US Census,
+  US racial groups, Obama and Romney.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): both press releases and the
+  intro word-for-word; the thermometer follow-up "place myself right in the middle"
+  is an answer offered on screen (50 = "not particularly warm or cold"), so those
+  50s are real; "meant not to answer" and refusals dropped; recorded orders of
+  different questions not narrated.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): 2 conditions, 14 tasks, 10,104 rows
+  against our 22 tasks and 13,378. Their task 2 (1,831 rows) is exactly our
+  Q3 + Q4 + Q5 pooled (611 + 608 + 612), three different questions on two
+  different scales in one task; Q6, Q7, Q9/Q10, Q12, Q14, Q17 and the four
+  thermometers match ours row for row; Q8, Q11, Q13, Q15, Q16 and Q18 are
+  absent. Their task texts do not follow their counts (the task holding
+  Q22's 597 rows is worded "My opportunities in life are tied to those of
+  my racial group", Q8). Their stimulus is a paraphrased summary of each
+  release, not its text. The run FAILS on rows and distributions; built
+  without --crosscheck.
+
+condition:
+  source_var: XTESS107
+  factors: [press_release]
+  considered_and_rejected:
+    Q9_Q13_Order_1: "Q9-Q13: the randomised order of different questions (the item shown at that position); not narrated, not used (see notes)."
+    Q9_Q13_Order_2: "Q9-Q13: the randomised order of different questions (the item shown at that position); not narrated, not used (see notes)."
+    Q9_Q13_Order_3: "Q9-Q13: the randomised order of different questions (the item shown at that position); not narrated, not used (see notes)."
+    Q9_Q13_Order_4: "Q9-Q13: the randomised order of different questions (the item shown at that position); not narrated, not used (see notes)."
+    Q9_Q13_Order_5: "Q9-Q13: the randomised order of different questions (the item shown at that position); not narrated, not used (see notes)."
+    Q14_Q15_Order_1: "Q14-Q15: the randomised order of different questions (the item shown at that position); not narrated, not used (see notes)."
+    Q14_Q15_Order_2: "Q14-Q15: the randomised order of different questions (the item shown at that position); not narrated, not used (see notes)."
+    Q19_Q22_Order_1: "Q19-Q22: the randomised order of different questions (the item shown at that position); not narrated, not used (see notes)."
+    Q19_Q22_Order_2: "Q19-Q22: the randomised order of different questions (the item shown at that position); not narrated, not used (see notes)."
+    Q19_Q22_Order_3: "Q19-Q22: the randomised order of different questions (the item shown at that position); not narrated, not used (see notes)."
+    Q19_Q22_Order_4: "Q19-Q22: the randomised order of different questions (the item shown at that position); not narrated, not used (see notes)."
+  arms:
+    - raw: 2
+      condition_num: 0
+      factors: {press_release: mobility}
+      text: |-
+        We will now show you the text from a recent press release. After the text, please give your opinions about the topic. Please pay close attention while reading, as you will be asked questions about the content of the press release after you’ve read it.
+
+        U.S. Census Bureau Reports Residents Now Move at a Higher Rate
+
+        New U.S. Census Bureau data suggest that the rate of geographical mobility, or the number of individuals who have moved within the past year, is increasing. The national mover rate increased from 11.9 percent in 2008 (the lowest rate since the U.S. Census Bureau began tracking the data) to 12.5 percent in 2009. According to the new data, 37.1 million people changed residences in the U.S. within the past year. 84.5 percent of all movers stayed within the same state. Renters were more than five times more likely to move than homeowners. The estimates also reveal that many of the nation’s fastest-growing cities are suburbs. Specifically, principal cities within metropolitan areas experienced a net loss of 2.1 million movers, while the suburbs had a net gain of 2.4 million movers. For those who moved to a different county or state, the reasons for moving varied considerably by the length of their move. The latest figures are predicated on current and historical trends, which can be thrown awry by several variables, including prospective overhauls of public policy.
+    - raw: 1
+      condition_num: 1
+      factors: {press_release: racial_shift}
+      text: |-
+        We will now show you the text from a recent press release. After the text, please give your opinions about the topic. Please pay close attention while reading, as you will be asked questions about the content of the press release after you’ve read it.
+
+        In a Generation, Racial Minorities May Be the U.S. Majority
+
+        New U.S. Census Bureau data suggest that America will become a “majority-minority” nation much faster than once predicted. The nation's racial minority population is steadily rising, advancing an unmistakable trend that could make minorities the new American majority by midcentury. The data show a declining number of White adults and growing under-18 populations of Hispanics, Asians, and other minorities. Demographers calculate that by 2042, Americans who identify themselves as Hispanic, Black, Asian, American Indian, Native Hawaiian, or Pacific Islander will together outnumber non-Hispanic Whites. The main reasons for the accelerating change are rapid immigration growth and significantly higher birthrates among racial and ethnic minorities. As White baby boomers age past their childbearing years, younger Hispanic parents are having children – and driving U.S. population growth. For example, there are now roughly 9 births for every 1 death among Hispanics, compared to a roughly one-to-one ratio for Whites. The latest figures are predicated on current and historical trends, which can be thrown awry by several variables, including prospective overhauls of public policy.
+
+outcomes:
+  - var: Q1
+    task_num: 0
+    question: How readable is this passage?
+    scale: {min: 1, max: 6, min_label: "Extremely readable", max_label: "Extremely unreadable"}
+  - var: Q2
+    task_num: 1
+    question: How interesting do you find the topic?
+    scale: {min: 1, max: 6, min_label: "Extremely interesting", max_label: "Extremely uninteresting"}
+  - var: Q3
+    task_num: 2
+    question: |-
+      Please indicate how much you agree or disagree with the following statements.
+      The American way of life is seriously threatened.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 7, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+  - var: Q4
+    task_num: 3
+    question: |-
+      Please indicate how much you agree or disagree with the following statements.
+      American society is set up so that people usually get what they deserve.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 7, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+  - var: Q5
+    task_num: 4
+    question: >-
+      When you think about the direction in which the American society is headed, which of the following statements best reflects your feelings?
+    scale: {min: 1, max: 5, min_label: "American society is getting much worse every year", mid_label: "American society is staying about the same every year", max_label: "American society is getting much better every year"}
+  - var: Q6
+    task_num: 5
+    question: How certain are you of American society’s future?
+    scale: {min: 1, max: 6, min_label: "Extremely uncertain", max_label: "Extremely certain"}
+  - var: Q7
+    task_num: 6
+    question: If they increase in status, racial minorities are likely to reduce the influence of White Americans in society.
+    scale: {min: 1, max: 7, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+  - var: Q8
+    task_num: 7
+    question: My opportunities in life are tied to those of my racial group as a whole.
+    scale: {min: 1, max: 7, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+  - var: Q9
+    task_num: 8
+    question: |-
+      Now we’re going to ask some questions about different policies in the United States.
+      Currently the United States requires immigrants to live in the U.S. for at least 5 years before being eligible to apply for citizenship. Do you think that the required amount of time should be increased a lot, increased a little, left the same as it is now, decreased a little, or decreased a lot?
+    scale: {min: 1, max: 5, min_label: "Increased a lot", mid_label: "Left the same as it is now", max_label: "Decreased a lot"}
+  - var: Q10
+    task_num: 9
+    question: |-
+      Now we’re going to ask some questions about different policies in the United States.
+      Do you think the number of immigrants from foreign countries who are allowed to come to the U.S. to live should be increased a lot, increased a little, left the same as it is now, decreased a little, or decreased a lot?
+    scale: {min: 1, max: 5, min_label: "Increased a lot", mid_label: "Left the same as it is now", max_label: "Decreased a lot"}
+  - var: Q11
+    task_num: 10
+    question: |-
+      Now we’re going to ask some questions about different policies in the United States.
+      Do you think the amount of federal funding dedicated to funding the U.S. military and defense departments should be increased a lot, increased a little, left the same as it is now, decreased a little, or decreased a lot?
+    scale: {min: 1, max: 5, min_label: "Increased a lot", mid_label: "Left the same as it is now", max_label: "Decreased a lot"}
+  - var: Q12
+    task_num: 11
+    question: |-
+      Now we’re going to ask some questions about different policies in the United States.
+      Some people say that because of past discrimination, racial minorities should be given preference in hiring and promotion. Others say that such preference in hiring and promotion of racial minorities is wrong because it discriminates against Whites. What about your opinion -- are you for or against preferential hiring and promotion of racial minorities?
+    scale: {min: 1, max: 7, min_label: "Strongly support preferential hiring and promotion for racial minorities", mid_label: "Neither support nor oppose preferential hiring and promotion for racial minorities", max_label: "Strongly oppose preferential hiring and promotion for racial minorities"}
+  - var: Q13
+    task_num: 12
+    question: |-
+      Now we’re going to ask some questions about different policies in the United States.
+      Some people say that health care should be a right for all people and not a privilege only for those who are insured by their workplace or participate in some other private plan. Others say that the tax burden in this country is already high and it is unreasonable to expect people who are paying a part of their own private insurance plan to also pay for other people. How do you feel about universal, guaranteed health care?
+    scale: {min: 1, max: 7, min_label: "Strongly support universal, guaranteed health care", mid_label: "Neither support nor oppose universal, guaranteed health care", max_label: "Strongly oppose universal, guaranteed health care"}
+  - var: Q14
+    task_num: 13
+    question: Please rate your feelings towards Barack Obama. Is your overall impression of him...
+    scale: {min: 1, max: 7, min_label: "Extremely favorable", mid_label: "Neither favorable nor unfavorable", max_label: "Extremely unfavorable"}
+  - var: Q15
+    task_num: 14
+    question: Please rate your feelings towards Mitt Romney. Is your overall impression of him...
+    scale: {min: 1, max: 7, min_label: "Extremely favorable", mid_label: "Neither favorable nor unfavorable", max_label: "Extremely unfavorable"}
+  - var: Q16
+    task_num: 15
+    question: In general, do you think of yourself as…
+    scale: {min: 1, max: 7, min_label: "Extremely liberal", mid_label: "Moderate, middle of the road", max_label: "Extremely conservative"}
+  - var: Q17
+    task_num: 16
+    question: |-
+      Now, please indicate how much you agree or disagree with the following statements.
+      I would be completely comfortable in a social setting where there were very few people from my racial/ethnic group.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 7, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+  - var: Q18
+    task_num: 17
+    question: |-
+      Now, please indicate how much you agree or disagree with the following statements.
+      I would prefer to live in a neighborhood with people of my same racial/ethnic origin.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 7, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+  - var: Q19
+    task_num: 18
+    question: |-
+      We'd like to get your feelings toward groups that are in the news these days. We will use something called a feeling thermometer, and here is how it works:
+
+      You rate a group using a feeling thermometer that ranges between 0 degrees and 100 degrees. Ratings between 50 degrees and 100 degrees mean that you feel favorable and warm toward the group. Ratings between 0 degrees and 50 degrees mean that you don't feel favorable toward the group and that you don't care too much for that group. If you don't feel particularly warm or cold toward the group, you would rate the group at the 50 degree mark.
+
+      Please rate your feelings toward Blacks/African Americans.
+
+      Remember, ratings between 50 degrees and 100 degrees mean that you feel favorable and warm toward the group. Ratings between 0 degrees and 50 degrees mean that you don't feel favorable toward the group and that you don't care too much for that group. If you don't feel particularly warm or cold toward the group, you would rate the group at the 50 degree mark.
+    scale: {min: 0, max: 100, min_label: "Cold", max_label: "Warm"}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: Q20
+    task_num: 19
+    question: |-
+      We'd like to get your feelings toward groups that are in the news these days. We will use something called a feeling thermometer, and here is how it works:
+
+      You rate a group using a feeling thermometer that ranges between 0 degrees and 100 degrees. Ratings between 50 degrees and 100 degrees mean that you feel favorable and warm toward the group. Ratings between 0 degrees and 50 degrees mean that you don't feel favorable toward the group and that you don't care too much for that group. If you don't feel particularly warm or cold toward the group, you would rate the group at the 50 degree mark.
+
+      Please rate your feelings toward Latinos/Hispanics.
+
+      Remember, ratings between 50 degrees and 100 degrees mean that you feel favorable and warm toward the group. Ratings between 0 degrees and 50 degrees mean that you don't feel favorable toward the group and that you don't care too much for that group. If you don't feel particularly warm or cold toward the group, you would rate the group at the 50 degree mark.
+    scale: {min: 0, max: 100, min_label: "Cold", max_label: "Warm"}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: Q21
+    task_num: 20
+    question: |-
+      We'd like to get your feelings toward groups that are in the news these days. We will use something called a feeling thermometer, and here is how it works:
+
+      You rate a group using a feeling thermometer that ranges between 0 degrees and 100 degrees. Ratings between 50 degrees and 100 degrees mean that you feel favorable and warm toward the group. Ratings between 0 degrees and 50 degrees mean that you don't feel favorable toward the group and that you don't care too much for that group. If you don't feel particularly warm or cold toward the group, you would rate the group at the 50 degree mark.
+
+      Please rate your feelings toward Asian Americans.
+
+      Remember, ratings between 50 degrees and 100 degrees mean that you feel favorable and warm toward the group. Ratings between 0 degrees and 50 degrees mean that you don't feel favorable toward the group and that you don't care too much for that group. If you don't feel particularly warm or cold toward the group, you would rate the group at the 50 degree mark.
+    scale: {min: 0, max: 100, min_label: "Cold", max_label: "Warm"}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: Q22
+    task_num: 21
+    question: |-
+      We'd like to get your feelings toward groups that are in the news these days. We will use something called a feeling thermometer, and here is how it works:
+
+      You rate a group using a feeling thermometer that ranges between 0 degrees and 100 degrees. Ratings between 50 degrees and 100 degrees mean that you feel favorable and warm toward the group. Ratings between 0 degrees and 50 degrees mean that you don't feel favorable toward the group and that you don't care too much for that group. If you don't feel particularly warm or cold toward the group, you would rate the group at the 50 degree mark.
+
+      Please rate your feelings toward Whites/European Americans.
+
+      Remember, ratings between 50 degrees and 100 degrees mean that you feel favorable and warm toward the group. Ratings between 0 degrees and 50 degrees mean that you don't feel favorable toward the group and that you don't care too much for that group. If you don't feel particularly warm or cold toward the group, you would rate the group at the 50 degree mark.
+    scale: {min: 0, max: 100, min_label: "Cold", max_label: "Warm"}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+
+missing_codes: [-1]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+
+persona_missing:
+  IDEO: [-1]
+  XREL1: [-1]
+  XREL2: [-1]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: XPARTY7
+  ideology: IDEO
+  religion: XREL1
+  religious_attendance: XREL2

@@ -453,15 +453,27 @@ def check(rows: list[Row], recipe: Recipe) -> QCReport:
     # stimulus reading "hours saved" — a 60x error that made the two bands
     # indistinguishable. Both checks below catch that class without needing a
     # questionnaire, a model, or an oracle.
-    for label, recode in _all_recodes(recipe):
+    for label, recode, nominal in _all_recodes_with_kind(recipe):
         values = [recode[k] for k in sorted(recode)]
 
-        # 7: monotonic in EITHER direction. Increasing is the normal case;
-        # decreasing is a legitimately reverse-coded scale (very common). What
-        # is never legitimate is a mixed direction — values climbing, dropping
-        # back, then climbing again, which is what a unit switch looks like
-        # (0,1,5,10,20,40 minutes then 1,4,7 hours).
-        if values != sorted(values) and values != sorted(values, reverse=True):
+        # 7 (nominal): an unordered choice may be relabelled in any order
+        # (option-order experiments), so direction means nothing; rule 8 below
+        # still forbids two options merging, and every value must land on the
+        # item's own scale.
+        if nominal is not None:
+            lo, hi = nominal
+            off_scale = sorted(v for v in values if not lo <= v <= hi)
+            if off_scale:
+                rep.failures.append(
+                    f"{label} recode on an unordered choice sends answers off its "
+                    f"{lo}-{hi} scale: {off_scale}"
+                )
+        # 7: otherwise monotonic in EITHER direction. Increasing is the normal
+        # case; decreasing is a legitimately reverse-coded scale (very common).
+        # What is never legitimate is a mixed direction — values climbing,
+        # dropping back, then climbing again, which is what a unit switch looks
+        # like (0,1,5,10,20,40 minutes then 1,4,7 hours).
+        elif values != sorted(values) and values != sorted(values, reverse=True):
             rep.failures.append(
                 f"{label} recode changes direction: {values} — band order and value order "
                 "only partly agree, which usually means a unit switch or a parsing error"
@@ -790,11 +802,51 @@ _SIGNPOST = re.compile(
 
 def _all_recodes(recipe: Recipe) -> list[tuple[str, dict[int, int]]]:
     """Every declared recode, labelled by where it came from."""
-    out: list[tuple[str, dict[int, int]]] = [("study", recipe.response_recode)]
+    return [(label, recode) for label, recode, _ in _all_recodes_with_kind(recipe)]
+
+
+def _all_recodes_with_kind(
+    recipe: Recipe,
+) -> list[tuple[str, dict[int, int], tuple[int, int] | None]]:
+    """Every declared recode, with the scale bounds when it applies to an UNORDERED choice.
+
+    Item-level maps were once left out, so nothing checked them: `pjneh` numbers
+    its options in on-screen order with a per-arm permutation on each item, and
+    its correctness rested on a hand check alone (26 Nov 2026). A recode whose
+    every outcome is nominal may legitimately reorder (option-order
+    experiments), but only one-to-one and onto its own scale.
+    """
+    by_task = {o.task_num: o for o in recipe.outcomes}
+
+    def bounds(outcomes: list[Any]) -> tuple[int, int] | None:
+        if not outcomes or not all(o.scale.nominal for o in outcomes):
+            return None
+        return min(o.scale.min for o in outcomes), max(o.scale.max for o in outcomes)
+
+    every = bounds(list(recipe.outcomes))
+    out: list[tuple[str, dict[int, int], tuple[int, int] | None]] = [
+        ("study", recipe.response_recode, every)
+    ]
     for outcome in recipe.outcomes:
         if outcome.response_recode:
-            out.append((f"outcome task_num={outcome.task_num}", outcome.response_recode))
+            out.append(
+                (
+                    f"outcome task_num={outcome.task_num}",
+                    outcome.response_recode,
+                    bounds([outcome]),
+                )
+            )
     for arm in recipe.condition.arms:
         if arm.response_recode:
-            out.append((f"arm {arm.label}", arm.response_recode))
+            out.append((f"arm {arm.label}", arm.response_recode, every))
+        for task, item in arm.items.items():
+            if item.response_recode:
+                o = by_task.get(task)
+                out.append(
+                    (
+                        f"arm {arm.label} item {task}",
+                        item.response_recode,
+                        bounds([o] if o is not None else []),
+                    )
+                )
     return out

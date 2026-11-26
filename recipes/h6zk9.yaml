@@ -1,0 +1,261 @@
+study_id: h6zk9
+source: tess
+title: "Misperceived Income Position, Feedback and Social Preferences (Roth, TESS3 212)"
+data_file: TESS212_Roth_Client.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study: stage-1 training). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS3 212 (Christopher Roth; GfK KnowledgePanel), 2016 (income question
+  asks about 2015; GfK methodology dated April 2016). The .sav has 1,511 rows,
+  CaseID unique. Deposit OSF h6zk9: the .sav, the questionnaire "TESS3
+  212_Final.docx" (Q below, from textutil, "TESS3 212_Final.txt", 1-based
+  lines), the response-rate report, the GfK methodology and Roth766.pdf (the
+  proposal, not used for wording). The docx's only image is the GfK logo
+  (word/media/image1.jpeg); no picture is part of the stimulus.
+
+
+  DESIGN
+
+  XTESS212: 1 Treatment (786), 2 Control (725); condition_num 1 and 0.
+  Factor: feedback (none | shown). Everyone answers Q01 (household income in
+  2015, number box) and Q02 (what percentage of US households earned less,
+  incentivised slider). The script computes TRUEPERCENTILE from Q01 against
+  the CPS table in Q and Bias = sign(Q02 - TRUEPERCENTILE). The treatment
+  group is then shown one of three feedback displays by Bias (Q 101-115) and
+  asked Q03; then everyone answers Q04 and four incentivised games in a
+  random, recorded order (DOV_GameOrder).
+
+
+  CONDITION TEXT
+
+  shared_context: Q01 and Q02 narrated as asked (Q 51-58, 63-64), because
+  the feedback refers to the Q02 estimate and is unreadable without it.
+  ADDED words, ours: "You were asked:", "You were then asked:", "You were
+  then shown:". Left out as mechanics: the intro ("Thank you in advance ...
+  no right or wrong answers ..."), the box/slider drawings ("-------------- $",
+  "0 ... 100"). Typography: Q01's "retirement income,interest" given its
+  missing space.
+  Control: nothing further (text empty), as 5vm8g.
+  Treatment: the feedback display word-for-word, chosen per row from Bias
+  through respondent_vars (it is per RESPONDENT, set by their own answers, not
+  a randomised arm): 1 overestimated (383), -1 underestimated (384), 0
+  correct (19). Bias was re-derived from Q02 and TRUEPERCENTILE for every row
+  that has both: 0 disagreements. Bias's only value label ("1 = Error") is a
+  leftover of the script's error branch and does not describe code 1, which
+  is the overestimate.
+  EXCLUDED (5 respondents): Q02 refused (-1) leaves TRUEPERCENTILE and
+  INCOMEWITHINBOUNDS blank while Bias reads 1, so what the 4 treated ones were
+  shown is not knowable from the deposit. INCOMEWITHINBOUNDS is therefore a
+  second source variable (1 within the table, 0 income at or above $1,000,000
+  -> percentile 100; both codes listed in every arm), and a blank drops the
+  respondent. The 1 control respondent in this state is dropped with them;
+  their condition (no feedback) was knowable, a deliberate cost of one
+  respondent to keep the exclusion a single declared rule.
+  QUESTION ORDER: the four games' order is recorded; the questions differ, so
+  earlier games are not narrated (ruling 26 Nov 2026). Q03, asked of the
+  treatment group between the feedback and Q04, is likewise not narrated in
+  later rows. "Game X:" / "Game X (continued):" are the game's position and
+  are dropped (CONVENTIONS, Sequence signposting). The games' lead-in display
+  ("You will now be asked to complete four games, which all involve real
+  money. Your final bonus will depend on the answers you give in the
+  different games.", Q 145) describes the survey's structure and is left out,
+  like "on the following pages you will see 8 different scenarios"; each
+  game's own text states its payment.
+
+
+  OUTCOMES (6 tasks)
+
+  0  Q03 (treatment only, 763): after the feedback, what percentage of US
+     households earned less than you, 0-100. The feedback states only the
+     direction of the error, never the figure, so the answer is not readable
+     from the condition: an outcome, not a check.
+  1  Q04 satisfaction with your position, 1 Very satisfied .. 7 Very
+     dissatisfied (Q's order; Q prints "6. dissatisfied" in lower case, the
+     .sav "Dissatisfied").
+  2  QCoinflip: heads reported in four tosses, 10 cents each. Codes 1-5 are
+     the options "0" .. "4"; recoded to the number of heads, 0-4.
+  3  QDictator: dollars of $100 given to person D, 0-100.
+  4  QNegativeRec: minimum offer of $100 accepted, 0-100.
+  5  QTrust: dollars of $50 sent to person B, 0-50.
+  NOT BUILT: QBelief (how much person B would send back). Its screen fills
+  "[QTrust]" and "[QTrust*3]" from the respondent's own answer, and its
+  slider runs from 0 to 3 x QTrust, so the response range differs per
+  respondent; the row format has one scale per outcome, and how the fills
+  were formatted on screen is not in Q. Q01 and Q02 (pre-treatment; narrated
+  in the condition instead).
+  Missing: -1 Refused, on every outcome.
+
+
+  PERSONA
+
+  GfK KnowledgePanel profile (PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP,
+  PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET) and
+  the sample variables xParty7, xIdeo, xRel1, xRel2 (no DOV_ merges are in
+  the .sav). Missing: xIdeo 8 Refused (5), xRel1 14 Missing (2), xRel2 7
+  "dum7" (1; a placeholder code). xRel1 code 2's label is severed at "Church
+  of Ch"; restored from Q's REL1 list (as dehmv). Codes declared only where
+  they occur; xParty7 has none.
+  This GfK religion list has no crosswalk scheme yet, so QC warns that
+  religion labels fall outside the canonical vocabulary, the same known
+  warning as ztwqy, a42yg, cug34, sdq2z and yv2ta (one fix pending for all).
+  Q01 (exact household income) is not used as persona: it is a study item
+  and the feedback's input; income is the profile's PPINCIMP.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Accepted: assignment XTESS212 (conf 0.99); age, gender, ethnicity,
+  employment, marital, household_size; religion xRel1 (1.00); income
+  PPINCIMP (REVIEW, 0.46: the only household-income band variable; Q01 is
+  the study's own exact figure); region PPREG4 (REVIEW, 0.71, as every TESS
+  recipe). OVERRULED: education PPEDUC (0.96) -> PPEDUCAT, the 4-level
+  variable the persona crosswalk is built on (sh4px, ledger 64). Non-answers:
+  agreed on every Refused / Missing; xRel2 'dum7' / 'dum8' (REVIEW, 0.64 /
+  0.67, non-answer) accepted, dum7 declared because it occurs. PPSTATEN 'ID'
+  (REVIEW, 0.31 non-answer) is Idaho, a real answer; PPSTATEN is not mapped.
+  Directives: quex found none (Q writes "Base: Ask if XTESS212=1 ... and
+  BIAS=1"); read by hand: the three BIAS bases gate the feedback text,
+  resolved above; the Q03 base gates an outcome.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set (stage-1) study. US content (the
+  US income distribution, the Current Population Survey); the games are not
+  country-specific.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): feedback matches Bias for
+  all 782 treated (0 mismatches), word-for-word; Q01/Q02 narrated as asked; game
+  amounts and scales word-for-word; Q04 direction matches the labels (SocSci210
+  reversed); 5 respondents with no INCOMEWITHINBOUNDS dropped (1 control).
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): 2,269 rows, 2 conditions, 2 tasks;
+  ours 8,276, 2 conditions, 6 tasks. Their two conditions share one stimulus
+  string, and it is wrong for one of them: every Q04 row, treatment included,
+  says "You did not receive any feedback". Their Q03 rows all carry the
+  OVERESTIMATE text, which half the treatment group (384 underestimated, 19
+  correct) never saw, and ask about "2014" where Q says 2015. Their Q04 scale
+  is reversed (1 Very dissatisfied .. 7 Very satisfied; Q's 1 is Very
+  satisfied). Counts: Q03 763 = ours; Q04 1,506 against our 1,501 (we drop the
+  5 Q02-refused respondents). They leave out the four games. The run FAILS on
+  n_rows, rows per condition and the response distribution; built without
+  --crosscheck so the parquet is written.
+
+condition:
+  source_vars: [XTESS212, INCOMEWITHINBOUNDS]
+  factors: [feedback]
+  shared_context: |-
+    You were asked: "What was your household income before taxes in 2015? Please enter the amount in dollars in the text box below.
+
+    Note: A household consists of all the people who occupy a housing unit, such as a house or a flat. Income is comprised of earnings, unemployment compensation, social security, veterans’ payments, survivor benefits, disability benefits, pension or retirement income, interest and dividends, alimony and child support, financial assistance from outside of the household and other income."
+
+    You were then asked: "According to the 2015 Current Population Survey, what percentage of US households earned less than your household? Please select the appropriate percentage using the slider. If you correctly guess the percentage (within three percentage points), you will receive a bonus of 10 cents."
+  considered_and_rejected:
+    Bias: "sign of Q02 minus TRUEPERCENTILE, computed by the script from the respondent's own answers; picks the treatment's feedback text through respondent_vars, not a randomised assignment"
+    TRUEPERCENTILE: "the script's percentile for Q01; input to Bias"
+    DOV_GameOrder: "order of the four games; each row carries one game and names no other (see notes)"
+  arms:
+    - raw_values: {XTESS212: 2, INCOMEWITHINBOUNDS: [0, 1]}
+      condition_num: 0
+      factors: {feedback: none}
+      text: ""
+    - raw_values: {XTESS212: 1, INCOMEWITHINBOUNDS: [0, 1]}
+      condition_num: 1
+      factors: {feedback: shown}
+      text: |-
+        You were then shown: "[IF Bias=1, SHOW Actually, you overestimated your relative position in the income distribution. In reality, you are relatively poorer than you thought. In other words, you are closer to the bottom of the income distribution than you thought. You currently earn significantly less than what you would need to be at the position you thought you occupied.; IF Bias=-1, SHOW Actually, you underestimated your relative position in the income distribution. In reality, you are relatively richer than you thought. In other words, you are closer to the top of the income distribution than you thought. You currently earn significantly more than what you would need to be at the position you thought you occupied.; IF Bias=0, SHOW Actually, you gave a correct estimate of your position in the income distribution.]"
+
+outcomes:
+  - var: Q03
+    task_num: 0
+    question: >-
+      Now that you have received this feedback, what percentage of US households do you think earned less than you, according to the 2015 Current Population Survey? Please select the appropriate percentage using the slider.
+    scale: {min: 0, max: 100}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: Q04
+    task_num: 1
+    question: How satisfied are you with your position in the income distribution?
+    scale: {min: 1, max: 7, min_label: "Very satisfied", mid_label: "Neutral", max_label: "Very dissatisfied"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: QCoinflip
+    task_num: 2
+    question: |-
+      For this game you need a coin. Please go and get a coin. Your coin has one side showing the head of a person, and another one showing something else. The side with the head will be referred to as “Heads”, while the other side will be referred to as “Tails”. In this game, you will be asked to toss your coin four times, and to count the number of times “Heads” comes up. For each “Heads” that comes up, you will receive 10 cents. For example if you toss three times “Heads” you will receive 30 cents.
+
+      Now, please toss the coin four times, and count the number of times "Heads" comes up. Please do not toss the coin more than four times. How many times did "Heads" come up?
+    scale: {min: 0, max: 4}
+    # Codes 1-5 are the on-screen options "0" .. "4".
+    response_recode: {1: 0, 2: 1, 3: 2, 4: 3, 5: 4}
+  - var: QDictator
+    task_num: 3
+    question: |-
+      We will now ask you to complete a game in which there are two players, whom we shall refer to as person C and person D. You will play the role of person C. At the beginning of the game, person C receives $100, while person D receives nothing. Then, person C can choose how much money to give to person D. Once everyone has completed the survey, we will randomly choose one participant in our survey who played the role of person C, and we will implement their choice.
+
+      As person C, how much money would you like to give to person D?
+    scale: {min: 0, max: 100}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: QNegativeRec
+    task_num: 4
+    question: |-
+      We will now ask you to complete a game in which there are two players, whom we shall refer to as person 1 and person 2. You will play the role of person 2. At the beginning of this game, person 1 receives $100, while person 2 receives nothing. Then, person 1 has to make an offer to person 2 on how to split the $100. Person 2 chooses either to accept the offer made by person 1, or to refuse it. If person 2 refuses the offer, both players receive nothing. If person 2 accepts the offer, each player receives the amount specified in the offer. Once everyone has completed the survey, we will randomly choose one participant in our survey who played the role of person 2, and we will implement their choice. We will also choose one participant who played the role of person 1 and we will implement their choice.
+
+      Please use the slider to specify the minimum amount of money that player 1 needs to offer you in order for you to accept the offer.
+    scale: {min: 0, max: 100}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  - var: QTrust
+    task_num: 5
+    question: |-
+      We will now ask you to complete a game in which there are two players, whom we shall refer to as person A and person B. You will play the role of person A. Person A and person B start with $50 each. Then, person A can choose to send some money to person B. Person B will receive 3 times the amount sent by person A. Then person B will have to choose how much money to send back to person A.
+
+      For example, imagine that person A sends $12 to person B, then person B will receive 3x$12=$36. If person B decides to send back $16 to person A, then person A will end up with $50-$12+$16=$54, while person B will end up with $50+$36-$16=$70. Once everyone has completed the survey, we will randomly choose one participant in our survey who played the role of person A, and we will implement their choice. We will also choose one participant who played the role of person B and we will implement their choice.
+
+      As person A, how much money would you send to person B?
+    scale: {min: 0, max: 50}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50}
+
+respondent_vars: [Bias]
+
+missing_codes: [-1]
+# Every outcome declares its own recode; this default is never reached.
+response_recode: {1: 1}
+
+persona_label_rewrite:
+  # Cut by the .sav label limit; restored word-for-word from Q's REL1 list.
+  xRel1:
+    2: "Evangelical or Protestant Christian (Baptist, Lutheran, Methodist, Presbyterian, Episcopalian, Pentecostal, Church of Christ, etc.)"
+
+persona_missing:
+  xIdeo: [8]
+  xRel1: [14]
+  xRel2: [7]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: xParty7
+  ideology: xIdeo
+  religion: xRel1
+  religious_attendance: xRel2

@@ -1,0 +1,284 @@
+study_id: fct42
+source: tess
+title: "What Counts as Racism? Question Wording and Racial Injustice (Groenendyk and Banks, TESS 099)"
+data_file: Data and Materials/unz/TESS_099_Groenendyk.dta
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 099 (Eric Groenendyk, Antoine Banks), NORC AmeriSpeak project 8041.099,
+  in field 10-24 January 2022 (project report). Deposit OSF fct42,
+  groenendyk1419.zip, unpacked to "Data and Materials/unz/": the .dta (2,030
+  rows, CaseId unique), TESS_099_Groenendyk_NR.dta (5,020 sampled
+  NON-respondents' profile rows, no answers; not used), the codebook, the
+  fielded questionnaire in two forms ("vFINALprog" and "vFINALsimple", textutil
+  to .txt; their INTRO2-Q11 wording is word-for-word identical apart from
+  "<u>not</u>" in prog), the project report, and the proposal ("TESS-1419.R1
+  description", Groenendyk1419.pdf), used for intent only.
+  Q = "8041.099 TESS Groenendyk.vFINALprog.txt".
+
+
+  DESIGN
+
+  A question-wording experiment. P_COND (preload, randomised, blocked on party
+  ID per the proposal): 1 racism (1,019), 2 racial insensitivity/injustice
+  (1,011). Every fill in INTRO2 and Q1-Q11 follows it: the term is "racism" in
+  arm 1; in arm 2 it is "racial insensitivity" for the four individual-act
+  items (Q1-Q4) and Q10, "racial injustice" for the four institutional items
+  (Q5-Q8), Q9 and Q11, and "racial insensitivity and injustice" / "racial
+  insensitivity or injustice" in INTRO2.
+  RND_01 (Q, "[IF RND_01=0 SHOW INTRO2-Q8 FIRST AND Q9-Q11 SECOND]"), recorded:
+  0 the scenario block first (1,018), 1 Q9-Q11 first (1,012), crossed with
+  P_COND (515/504/503/508). It orders two blocks of DIFFERENT questions, so
+  by ruling (26 Nov) the earlier block is not narrated, and it changes no
+  row's text: it is not a factor (considered_and_rejected), as 52ymc treats
+  its recorded question order. Arms: raw n -> condition_num n-1. Factor
+  term: racism | insensitivity_injustice.
+  Q1-Q8 were shown in a random order ("[RANDOMIZE ORDER Q1-Q8]"); the order
+  was not recorded (no order variable in the .dta, though the proposal asked
+  for one). They are eight different questions, so nothing is narrated
+  (ruling of 26 Nov: narrate earlier screens only for the SAME questions
+  repeated in a recorded order).
+
+
+  CONDITION TEXT
+
+  The only display screen is INTRO2, word-for-word with its P_COND fill (Q's
+  leading space dropped). It is the arm text, carried by Q1-Q8 (tasks 0-7):
+  INTRO2 opened the scenario block whichever block came first.
+  Q9-Q11 (tasks 8-10) declare the fixed sentinel "No stimulus was shown; the
+  question was asked of everyone." in both arms (condition_text on both
+  sides, QC rule 1): their manipulation sits wholly in their own wording
+  (items overrides), which is where the respondent met it. For the half who
+  had the scenario block first (RND_01=0), INTRO2 and the eight scenarios
+  came earlier; they are not narrated, because they are different questions
+  and INTRO2 introduces that block, not Q9-Q11. Putting INTRO2 on these rows
+  would be false for the other half (RND_01=1), who had seen nothing yet.
+
+
+  OUTCOMES (11 tasks)
+
+  0-7   Q1-Q8: the situation sentence as the question; the two options are the
+        scale ends, with the arm's term: 1 "This situation is an instance of
+        <term>", 2 "This is not an instance of <term>" (prog underlines
+        "not"; rendered plain). Q7/Q8's double space after the full stop
+        normalised.
+  8     Q9: "Is <term> still a significant problem in the United States?",
+        1 Yes .. 2 No (options word-for-word with the fill).
+  9     Q10: racial sensitivity training to address <term> among government
+        employees, 1 Strongly Support .. 5 Strongly Oppose.
+  10    Q11: federal government action on the effects of <term>, same scale.
+  The default outcome wording is arm 1's (racism); arms 2 and 3 override the
+  question (Q9-Q11) or scale labels (Q1-Q9) per item.
+  Missing: 98 SKIPPED ON WEB (the only non-answer code that occurs, 6-32 per
+  item); 77 and 99 declared as the instrument's other non-answer codes.
+  Nothing else in the survey is an outcome: the PID/ideology/religion/
+  news/knowledge items were asked only of panelists missing the preload and
+  are profile, and QFINAL1-3 is survey feedback.
+
+
+  PERSONA
+
+  NORC AmeriSpeak, as 3pcdm: AGE, GENDER, EDUC5, RACETHNICITY, INCOME,
+  MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET,
+  PHONESERVICE, PartyID7, IDEO, RELIG, ATTEND. Declared missing, each occurs:
+  PartyID7 -1 Unknown (2); ATTEND 98 SKIPPED ON WEB (1); IDEO -1 Unknown (14)
+  AND IDEO 6 (154) and 7 (42), which the .dta, the codebook and the
+  questionnaire never label (IDEO is documented as 5-level, -1..5): absent
+  stays absent, so those 196 respondents carry no ideology rather than a
+  guessed one. RELIG code 1's label is severed in the .dta; restored from the
+  questionnaire's P_RELIG list; code 14 "Something else – please specify:"
+  rewritten "Something else".
+
+
+  JEV (recipe_prep, 26 Nov 2026; run with --file TESS_099_Groenendyk.dta, the
+  other .dta being non-respondents)
+
+  Accepted: P_COND as the assignment (0.86). It did not name RND_01; RND_01
+  is a second, recorded randomisation (block order), added from Q.
+  Persona: accepted AGE, GENDER, INCOME (0.91), EDUC5, RACETHNICITY, EMPLOY,
+  MARITAL, RELIG (0.95), HHSIZE. REVIEW region REGION4 vs REGION9 (0.43 each):
+  REGION4 taken, as every AmeriSpeak recipe here. It was capped at 40 of 64
+  columns for labels and did not judge AGE..HH18OV; checked by hand.
+  Labels: agreed on every 77/98/99 code. REVIEW ATTEND 98 "SKIPPED ON WEB"
+  called an answer (0.26, runner-up non_answer 0.47): OVERRULED, it is a web
+  skip. REVIEW RND_01 labels "answer_with_boilerplate": irrelevant, RND_01 is
+  the block-order assignment, not a persona field. REVIEW GENDER "Unknown"
+  non-answer (0.82): agreed, and code 0 does not occur. It was not asked
+  about IDEO 6/7, which carry no label at all.
+  Questionnaire scan: none (quex found no instrument; the .docx are inside
+  the zip). Q read by hand; its only directives are the P_COND fills, RND_01
+  and the Q1-Q8 randomisation, all handled above.
+
+
+  UK CHECK
+
+  US questions (United States, federal government, n-word, US incarceration
+  and mortgage statistics). A Base-set (stage 1) study: UK fit is not a
+  condition of building it.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): INTRO2, Q1-Q11 and the
+  options word-for-word with the right term per item; IDEO 6 and 7 carry no label
+  anywhere in the deposit; Q9-Q11 keep the no-stimulus sentence (different
+  questions, 52ymc precedent); SocSci210's pooled tasks equal our sums.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 26 Nov 2026): 2 conditions (P_COND), 7 tasks. Their
+  tasks 0-3 POOL scenario pairs (Q1+Q2, Q3+Q4, Q5+Q6, Q7+Q8: about 2,000 rows
+  each per arm), their 4-6 are Q9-Q11. Their condition paraphrases the
+  question ("Is this situation an instance of racism?"), drops INTRO2,
+  misquotes Q1 ("when referring"), and ignores RND_01. Numbers: n_rows
+  22,128, rows per condition (11,108 / 11,020) and the response distribution
+  all equal ours exactly; each pooled task equals the sum of our two (4,025 =
+  2,014 + 2,011; 4,023; 4,009; 4,015), and their 4-6 equal our 8-10. PASS on
+  numbers; the difference is pooling and text.
+
+condition:
+  source_var: P_COND
+  factors: [term]
+  considered_and_rejected:
+    RND_01: "Recorded block order (scenario block INTRO2-Q8 first, or Q9-Q11 first). The blocks are different questions, so the earlier block is never narrated and the order changes no row's text (see notes)"
+    PartyID7: "Computed party identification; a persona attribute (the sample was blocked on it), not an assignment"
+  arms:
+    # P_COND=1 (racism)
+    - raw: 1
+      condition_num: 0
+      factors: {term: racism}
+      text: "There is a lot of debate these days about what does and does not constitute racism. Next, we will describe a series of situations and ask you to tell us whether you consider the situation to be an instance of racism or whether you do not consider the situation to be an instance of racism. In some cases, it may be difficult to decide, but we would like you to give us your best answer."
+      items:
+        8:
+          condition_text: "No stimulus was shown; the question was asked of everyone."
+        9:
+          condition_text: "No stimulus was shown; the question was asked of everyone."
+        10:
+          condition_text: "No stimulus was shown; the question was asked of everyone."
+    # P_COND=2 (racial insensitivity/injustice)
+    - raw: 2
+      condition_num: 1
+      factors: {term: insensitivity_injustice}
+      text: "There is a lot of debate these days about what does and does not constitute racial insensitivity and injustice. Next, we will describe a series of situations and ask you to tell us whether you consider the situation to be an instance of racial insensitivity or injustice or whether you do not consider the situation to be an instance of racial insensitivity or injustice. In some cases, it may be difficult to decide, but we would like you to give us your best answer."
+      items:
+        0:
+          scale: {min: 1, max: 2, min_label: "This situation is an instance of racial insensitivity", max_label: "This is not an instance of racial insensitivity"}
+        1:
+          scale: {min: 1, max: 2, min_label: "This situation is an instance of racial insensitivity", max_label: "This is not an instance of racial insensitivity"}
+        2:
+          scale: {min: 1, max: 2, min_label: "This situation is an instance of racial insensitivity", max_label: "This is not an instance of racial insensitivity"}
+        3:
+          scale: {min: 1, max: 2, min_label: "This situation is an instance of racial insensitivity", max_label: "This is not an instance of racial insensitivity"}
+        4:
+          scale: {min: 1, max: 2, min_label: "This situation is an instance of racial injustice", max_label: "This is not an instance of racial injustice"}
+        5:
+          scale: {min: 1, max: 2, min_label: "This situation is an instance of racial injustice", max_label: "This is not an instance of racial injustice"}
+        6:
+          scale: {min: 1, max: 2, min_label: "This situation is an instance of racial injustice", max_label: "This is not an instance of racial injustice"}
+        7:
+          scale: {min: 1, max: 2, min_label: "This situation is an instance of racial injustice", max_label: "This is not an instance of racial injustice"}
+        8:
+          condition_text: "No stimulus was shown; the question was asked of everyone."
+          outcome_question: "Is racial injustice still a significant problem in the United States?"
+          scale: {min: 1, max: 2, min_label: "Yes, racial injustice is still a significant problem in the United States", max_label: "No, racial injustice is no longer a significant problem in the United States"}
+        9:
+          condition_text: "No stimulus was shown; the question was asked of everyone."
+          outcome_question: "Do you support or oppose racial sensitivity training to address racial insensitivity among government employees?"
+        10:
+          condition_text: "No stimulus was shown; the question was asked of everyone."
+          outcome_question: "Do you support or oppose the federal government taking action to address the effects of racial injustice?"
+
+outcomes:
+  - var: Q1
+    task_num: 0
+    question: "A white person uses the n-word referring to a black person."
+    scale: {min: 1, max: 2, min_label: "This situation is an instance of racism", max_label: "This is not an instance of racism"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q2
+    task_num: 1
+    question: "A white person objects to a member of their family dating a black person."
+    scale: {min: 1, max: 2, min_label: "This situation is an instance of racism", max_label: "This is not an instance of racism"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q3
+    task_num: 2
+    question: "A white person says that welfare recipients could get ahead if they were willing to work hard."
+    scale: {min: 1, max: 2, min_label: "This situation is an instance of racism", max_label: "This is not an instance of racism"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q4
+    task_num: 3
+    question: "A white person says inner cities are full of criminals."
+    scale: {min: 1, max: 2, min_label: "This situation is an instance of racism", max_label: "This is not an instance of racism"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q5
+    task_num: 4
+    question: "Black Americans are incarcerated at more than five times the rate of white Americans."
+    scale: {min: 1, max: 2, min_label: "This situation is an instance of racism", max_label: "This is not an instance of racism"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q6
+    task_num: 5
+    question: "Black Americans are more than twice as likely to be denied home mortgages compared to white Americans."
+    scale: {min: 1, max: 2, min_label: "This situation is an instance of racism", max_label: "This is not an instance of racism"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q7
+    task_num: 6
+    question: "A company does not consider race when making hiring decisions. As a result, only 2% of their employees are black."
+    scale: {min: 1, max: 2, min_label: "This situation is an instance of racism", max_label: "This is not an instance of racism"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q8
+    task_num: 7
+    question: "A prestigious university does not consider race when making admissions decisions. As a result, black students are underrepresented by 50%."
+    scale: {min: 1, max: 2, min_label: "This situation is an instance of racism", max_label: "This is not an instance of racism"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q9
+    task_num: 8
+    question: "Is racism still a significant problem in the United States?"
+    scale: {min: 1, max: 2, min_label: "Yes, racism is still a significant problem in the United States", max_label: "No, racism is no longer a significant problem in the United States"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q10
+    task_num: 9
+    question: "Do you support or oppose racial sensitivity training to address racism among government employees?"
+    scale: {min: 1, max: 5, min_label: "Strongly Support", mid_label: "Neither Support Nor Oppose", max_label: "Strongly Oppose"}
+  - var: Q11
+    task_num: 10
+    question: "Do you support or oppose the federal government taking action to address the effects of racism?"
+    scale: {min: 1, max: 5, min_label: "Strongly Support", mid_label: "Neither Support Nor Oppose", max_label: "Strongly Oppose"}
+
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+missing_codes: [77, 98, 99]
+
+persona_label_rewrite:
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+    14: "Something else"
+
+persona_missing:
+  PartyID7: [-1]
+  IDEO: [-1, 6, 7]
+  ATTEND: [98]
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PartyID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND
