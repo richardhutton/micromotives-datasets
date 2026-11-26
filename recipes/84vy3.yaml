@@ -1,0 +1,301 @@
+study_id: 84vy3
+source: tess
+title: "User-generated political communication: source cues, credibility and persuasion (Cassese, TESS2 082)"
+data_file: Data/Cassese094_unzipped/TESS2_082_Cassese_Final_Data.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+comparable_to_socsci210: true
+
+notes: |-
+  TESS2 082 (Erin Cassese, with Christopher Weber), Knowledge Networks
+  KnowledgePanel, September 2011. The .sav has 504 rows, CaseID unique.
+  Deposit OSF 84vy3: Data/Cassese094.zip, unpacked to
+  Data/Cassese094_unzipped/: the .sav, the fielded questionnaire
+  "TESS2 082_Cassese_Final.doc" (Q below; 1-based line numbers in its textutil
+  .txt), the response-rate report and the panel methodology.
+  Proposal/Cassese094.pdf is the proposal.
+
+
+  DESIGN
+
+  xTESS082 (1 Traditional Cue, 246; 2 User-Generated Cue, 258). Everyone
+  watched the same video about the BP oil spill (Q 100-110, "[INSERT VIDEO
+  HERE]"); the arms differ only in the paragraph introducing who made it:
+  two American journalists compiling images for ABC's website (1), or two
+  Louisiana residents who uploaded them to YouTube (2). QVIDEO ("Were you able
+  to see the video?") terminated anyone answering No or refusing; all 504
+  answered Yes. Factor: source (journalists | residents).
+
+
+  CONDITION TEXT
+
+  The video page's display word-for-word (Q 102), then the arm's attribution
+  paragraph (Q 105 / 108). Curly apostrophe normalised.
+  THE VIDEO IS NOT IN THE CONDITION, and not described. It is the same video
+  in both arms and carries no manipulation (the manipulation is the
+  attribution text), and the deposit does not hold it, so it is left out and
+  the study built as text (brief of 26 Nov 2026: a picture identical in every
+  arm that carries no manipulation may be left out). Consequence, stated
+  plainly: the emotion and quality items (tasks 4-15) ask about a video the
+  row's reader cannot see; what the row carries is the attribution and the
+  display's own words "a video about the BP oil spill. The spill occurred in
+  the Gulf of Mexico in 2010."
+  NOT RENDERED: the consent display (Q 53-59), the QVIDEO check, the two
+  section displays before Q13 and Q19 ("First, we would like to know how the
+  video made you feel. In the following screens you will see several kinds of
+  emotions ..." and "Next, we would like you to evaluate the quality of the
+  video. Please indicate how much you agree or disagree with each of the
+  following statements."). Each item after them is on its own screen and
+  self-contained; its scale labels carry the answer format.
+
+
+  OUTCOMES (20 tasks)
+
+  0-2  Q1-Q3, days in the past week (0-7) reading an Internet news site,
+       reading news or politics posts on social networking sites, reading or
+       commenting on political blogs. 3  Q4, trust in the media (1 Just about
+       always .. 4 Almost never). All four were asked BEFORE the video, so
+       their condition is the no-stimulus sentinel, declared as an item-level
+       `condition_text` on both arms (as de5hx; QC rule 1's declared
+       exemption). Q1-Q3's -1 is "Select one", the drop-down's unselected
+       placeholder: a non-answer, dropped.
+  4-9  Q13-Q18, how much the video made you feel afraid / hopeful / angry /
+       sad / worried / disgusted (1 Not at all .. 5 Extremely).
+  10-15 Q19-Q24, "The video I just watched was professional / biased /
+       persuasive / from an outsider point of view / an accurate
+       representation of the issue / made by people who really care about the
+       issue." (1 Disagree strongly .. 5 Agree strongly).
+  16   Q25, seriousness of the economic damage (1 Very Serious .. 4 Not at all
+       serious); Q's "economic damaged caused" kept word-for-word.
+  17   Q26, ban offshore drilling or continue it (nominal 1-2); Q's
+       "costal wetlands" kept.
+  18   Q27, confidence BP will fairly compensate (1 Very .. 4 Not at all
+       confident).
+  19   Q28, environment or economic growth first (nominal 1-2).
+  Missing: -1 (Refused, or "Select one" on Q1-Q3), dropped.
+  NOT BUILT: Q5-Q7 (open-text political knowledge: what office John Boehner,
+  David Cameron, John G. Roberts hold; asked before the video, free text, and
+  each has a correct answer), QVIDEO (a check; everyone answered Yes).
+  "(1) ...; (2) ..." numbering in Q26 and Q28 is ours.
+
+
+  PERSONA
+
+  KnowledgePanel profile (PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP,
+  PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET) and the
+  panel's public-affairs preloads XPARTY7, XIDEO, XREL1, XREL2 (this deposit
+  has no DOV_ merges; the questionnaire's re-asks are not in the file).
+  Declared missing, each occurring: XIDEO -1 (2), XREL1 -1 (2), XREL2 -1 (4).
+  XREL2 is blank for the 87 with no religion (not asked). Codes 8 "Dummy"
+  and 9 / 14 "Missing" are labelled but never occur.
+  NOT MAPPED: pppa0116 ("Would you describe yourself as an
+  environmentalist?"), in the domain of Q26-Q28; pppa0035, pppa0045, pppa0047,
+  pppa0051 (political interest and media habits), panel profile items that
+  overlap Q1-Q3's own domain.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Assignment: xTESS082 (0.99), accepted. Persona: accepted PPAGE, PPGENDER,
+  PPINCIMP, PPETHM, PPWORK, PPMARIT, XREL1, PPHHSIZE (all >= 0.99).
+  Overruled PPEDUC (0.99) for PPEDUCAT (the KnowledgePanel convention here;
+  the education crosswalk merges PPEDUC's levels). Region REVIEW (PPREG4 0.45
+  vs ppreg9 0.41): PPREG4 taken. 18 columns not judged (capped); read by
+  hand: PPMARIT, PPMSACAT, PPREG4, PPRENT, PPWORK, PPNET mapped; pppa* not
+  mapped (above).
+  Non-answers: "Dummy" on XPARTY7, XIDEO, XREL2 called non-answers (REVIEW,
+  0.52-0.60); they never occur, so nothing is declared. "Select one" on
+  Q1-Q3 was REVIEW and split (non_answer 0.24-0.45, answer_with_boilerplate
+  0.41-0.43) and disagreed with the regex; it is the drop-down's unselected
+  placeholder (-1), so it is a non-answer and is dropped by missing_codes.
+  Jev's close call agrees with that in two of three; overruled on Q3.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set (SocSci210) study. A US news
+  event (the 2010 BP oil spill), US news sources.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): both arms match Q
+  word-for-word; the stated source of the video is the whole manipulation and
+  is in the text; the video (BP oil spill, identical in both arms, not in the
+  deposit) is left out and never described in our words; the emotion and
+  quality items are kept as the study's main outcomes (their anchor is weak
+  without the video, noted); rows and distributions equal the .sav.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): 1,504 rows in 3 tasks, the same two
+  conditions. Their three tasks hold exactly our Q14 (hopeful), Q15 (angry)
+  and Q16 (sad) rows and response distributions (501 / 501 / 502; e.g.
+  348 / 71 / 62 / 17 / 3 for hopeful), but their text asks about "afraid",
+  "hopeful" and "angry": every row's question is the item BEFORE the one it
+  answers. Their condition describes "a 2-minute and 30-second video
+  mash-up of images and tweets from the 2009 Iranian election protests",
+  introduced as made by two American journalists or by "two Iranian
+  citizens, Ahmad Haddad and Adel Habibi"; the fielded questionnaire's video
+  is about the 2010 BP oil spill and its makers are journalists or two
+  Louisiana residents, Katie Connolly and Jack Klein. They leave out the
+  other 17 items. The run FAILS on that structure; built without
+  --crosscheck. QC PASS with no warnings.
+
+condition:
+  source_var: xTESS082
+  factors: [source]
+  considered_and_rejected:
+    weight: "post-stratification weight, not an assignment"
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {source: journalists}
+      items: &pre_treatment
+        0: {condition_text: "No stimulus was shown; the question was asked of everyone."}
+        1: {condition_text: "No stimulus was shown; the question was asked of everyone."}
+        2: {condition_text: "No stimulus was shown; the question was asked of everyone."}
+        3: {condition_text: "No stimulus was shown; the question was asked of everyone."}
+      text: |-
+        Now we would like you to watch a video about the BP oil spill. The spill occurred in the Gulf of Mexico in 2010.
+
+        This video was created by two American journalists, Katie Connolly and Jack Klein, who were on assignment in Louisiana in the summer of 2010. They compiled images of the oil spill for ABC's website (www.abc.com).
+    - raw: 2
+      condition_num: 1
+      factors: {source: residents}
+      items: *pre_treatment
+      text: |-
+        Now we would like you to watch a video about the BP oil spill. The spill occurred in the Gulf of Mexico in 2010.
+
+        This video was created by two Louisiana residents, Katie Connolly and Jack Klein in the summer of 2010. They compiled images of the spill and uploaded them to YouTube.
+
+outcomes:
+  - var: Q1
+    task_num: 0
+    question: |-
+      First, we would like to know some things about your internet use. On how many days in the past week did you read an Internet news website, including Google News, TV, or newspaper sites (such as www.nytimes.com)?
+    scale: {min: 0, max: 7, min_label: "0 days", max_label: "7 days"}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: Q2
+    task_num: 1
+    question: |-
+      On how many days in the past week did you read posts about news or politics on social networking sites like Myspace, Facebook, or Twitter?
+    scale: {min: 0, max: 7, min_label: "0 days", max_label: "7 days"}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: Q3
+    task_num: 2
+    question: |-
+      In the past week, how many days did you read, post, or comment on blogs where people discuss politics and events in the news?
+    scale: {min: 0, max: 7, min_label: "0 days", max_label: "7 days"}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: Q4
+    task_num: 3
+    question: How much of the time do you trust the media to accurately report the news?
+    scale: {min: 1, max: 4, min_label: "Just about always", max_label: "Almost never"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  - var: Q13
+    task_num: 4
+    question: How much did the video make you feel afraid?
+    scale: {min: 1, max: 5, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q14
+    task_num: 5
+    question: How much did the video make you feel hopeful?
+    scale: {min: 1, max: 5, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q15
+    task_num: 6
+    question: How much did the video make you feel angry?
+    scale: {min: 1, max: 5, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q16
+    task_num: 7
+    question: How much did the video make you feel sad?
+    scale: {min: 1, max: 5, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q17
+    task_num: 8
+    question: How much did the video make you feel worried?
+    scale: {min: 1, max: 5, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q18
+    task_num: 9
+    question: How much did the video make you feel disgusted?
+    scale: {min: 1, max: 5, min_label: "Not at all", max_label: "Extremely"}
+  - var: Q19
+    task_num: 10
+    question: The video I just watched was professional.
+    scale: {min: 1, max: 5, min_label: "Disagree strongly", max_label: "Agree strongly"}
+  - var: Q20
+    task_num: 11
+    question: The video I just watched was biased.
+    scale: {min: 1, max: 5, min_label: "Disagree strongly", max_label: "Agree strongly"}
+  - var: Q21
+    task_num: 12
+    question: The video I just watched was persuasive.
+    scale: {min: 1, max: 5, min_label: "Disagree strongly", max_label: "Agree strongly"}
+  - var: Q22
+    task_num: 13
+    question: The video I just watched was from an outsider point of view.
+    scale: {min: 1, max: 5, min_label: "Disagree strongly", max_label: "Agree strongly"}
+  - var: Q23
+    task_num: 14
+    question: The video I just watched was an accurate representation of the issue.
+    scale: {min: 1, max: 5, min_label: "Disagree strongly", max_label: "Agree strongly"}
+  - var: Q24
+    task_num: 15
+    question: The video I just watched was made by people who really care about the issue.
+    scale: {min: 1, max: 5, min_label: "Disagree strongly", max_label: "Agree strongly"}
+  - var: Q25
+    task_num: 16
+    question: |-
+      Finally, we would like to know your thoughts on this issue. In your opinion, how serious is the economic damaged caused by the 2010 oil spill in the Gulf of Mexico?
+    scale: {min: 1, max: 4, min_label: "Very Serious", max_label: "Not at all serious"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  - var: Q26
+    task_num: 17
+    question: |-
+      In the aftermath of the spill, some people have supported a permanent ban on offshore drilling in the Gulf of Mexico to protect the costal wetlands. Others oppose such a ban and argue offshore drilling in the Gulf is necessary to keep oil prices low.
+
+      Which of the following do you support?
+      (1) A ban on offshore drilling to protect coastal wetlands and wildlife; (2) Continuing offshore drilling to keep oil prices low
+    scale: {min: 1, max: 2, nominal: true}
+    response_recode: {1: 1, 2: 2}
+  - var: Q27
+    task_num: 18
+    question: How confident are you that BP will fairly compensate those affected by the oil spill in the Gulf?
+    scale: {min: 1, max: 4, min_label: "Very confident", max_label: "Not at all confident"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  - var: Q28
+    task_num: 19
+    question: |-
+      Generally speaking, which one of these statements about the environment and the economy best supports your view?
+      (1) Protection of the environment should be given priority, even at the risk of curbing economic growth; (2) Economic growth should be given priority, even if the environment suffers to some extent
+    scale: {min: 1, max: 2, nominal: true}
+    response_recode: {1: 1, 2: 2}
+
+missing_codes: [-1]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+persona_missing:
+  XIDEO: [-1]
+  XREL1: [-1]
+  XREL2: [-1]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: XPARTY7
+  ideology: XIDEO
+  religion: XREL1
+  religious_attendance: XREL2

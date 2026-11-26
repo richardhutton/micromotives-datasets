@@ -1,0 +1,3235 @@
+study_id: xykr7
+source: tess
+title: Teachers' responses to classroom disruptions (Knaphus, TESS3 224)
+data_file: Data and Materials/Knaphus745_unzipped/TESS 224 - Knaphus_Client.sav
+licence: none stated on the OSF deposit, as for every TESS deposit built here (TESS archived its projects
+  without reuse terms and has since suspended operations). Not re-checked against the OSF API for this
+  node in this build. So there is no explicit grant of redistribution rights for this deposit, and none
+  should be assumed.
+comparable_to_socsci210: true
+notes: |
+  TESS3 224 (Emily Knaphus), GfK KnowledgePanel project 310.209.01054.1, fielded 12-25 August
+  2016 to K-12 teachers. The .sav has 206 rows, CaseID unique. Deposit OSF xykr7,
+  "Data and Materials/Knaphus745.zip", unpacked to Knaphus745_unzipped/: the .sav, the fielded
+  questionnaire TESS224_Knaphus_FINAL.docx (Q below; line numbers are 1-based in its textutil
+  .txt), the response-rate report and the panel methodology. Proposal/Knaphus745.pdf is the
+  proposal. This recipe is WRITTEN BY scripts/gen_xykr7.py (do not edit by hand).
+
+  SAMPLE: Q1 screened in only those who teach at an elementary, middle/junior high or high
+  school (Q 41-49, terminate on "None of the above" or refused); DOV_School (Q 51-53) is 1
+  Elementary, 2 Middle/High (101 / 105).
+
+
+  DESIGN: FIVE VIGNETTES PER PERSON, WITHIN SUBJECT
+
+  Five vignettes (Q 184-692, five identical blocks; checked by diffing them with the vignette
+  number normalised: only the scripter's "Use the chart below" differs). For vignette k the
+  script draws DOV_NAME_k (1-6: Jamal, Tanner, Jorge, Tynisha, Molly, Alejandra), sets
+  DOV_GENDER_k from it (1-3 male, 4-6 female; checked: consistent in every row), and draws
+  DOV_FATHER_k (1-4) and DOV_BEHAVIOR_k (1-4). Q 693 forces DOV_FATHER = 2 (father in
+  prison) in at least one of the five (true for all 206). Behaviour 4's wording depends on the
+  respondent's school level (DOV_SCHOOL): elementary teachers saw a sculpture knocked off a
+  desk, middle/high teachers a cell phone under the desk.
+
+  One arm per vignette as actually shown and answered, keyed on condition_vars of its loop
+  (DOV_School, DOV_Name_k, DOV_Father_k, DOV_Behavior_k), as rj3aw and b3ve6 do. For
+  behaviours 1-3 the text is the same at both school levels, so the arm lists both DOV_School
+  codes; behaviour 4 has an arm per school level. Arms are sorted by (name, father, behaviour,
+  school). Factors: student_name, father (both_parents | father_in_prison | father_died |
+  father_military), behavior (pencil_thrown | shove | refuses_task | sculpture_knocked_off |
+  cell_phone). Gender and the implied ethnicity of the name are carried by student_name.
+
+
+  CONDITION TEXT
+
+  The first sentence of the opening display (Q 181), then the vignette display Vk (Q 237):
+  "[DOV_NAME_k] doesn't have an IEP, and has never had any major behavior issues in your
+  classroom. [DOV_FATHER_k INSERT][DOV_BEHAVIOR_k INSERT]", with the name, his/her, He/She and
+  the school-level alternative resolved, word-for-word from Q 207-229. Q prints the two
+  inserts with no space between them; one space is added (typography). The doubled space in
+  behaviour 3 ("[DOV_NAME_1]  has") is normalised, as are curly apostrophes.
+  DROPPED: the opening display's second sentence, "You will be presented with five vignettes
+  that depict a child exhibiting disruptive behavior, and asked questions about how you are
+  likely to respond in these situations." It describes the instrument's structure (how many
+  vignettes), which a row cannot carry (CONVENTIONS, "Sequence signposting").
+  NOT NARRATED: the earlier vignettes, as in rj3aw and b3ve6 (independent draws; every
+  question block is about its own vignette).
+
+
+  OUTCOMES (55 tasks: 11 items x 5 vignettes)
+
+  Vk_1 (Q 241-261), one row per response option, 1 Not at all likely .. 5 Extremely likely:
+  keep the student in from recess / at lunchtime (filled from DOV_School, respondent_vars),
+  send to a break room or the hall, refer to the principal's office, ignore, call the police
+  or school resource officer. The stem's first sentence ("When you discretely call attention
+  to the behavior, the student becomes defensive.") is on the question screen and is kept in
+  the question; "discretely" is Q's spelling, kept.
+  Vk_2 (Q 268-288), one row per possible cause, same scale: troublemaker, rough neighborhood,
+  lack of self-control, large class size, chaos in the home, low intelligence.
+  "Report only your answer for this item." is OURS, added to each grid row (CONVENTIONS, "One
+  stem, several labelled answer fields"). Missing: -1 Refused, dropped.
+  NOT BUILT: Q2 (years of teaching experience; mapped to the persona instead), Q3 (open text,
+  reason for becoming a teacher), Q4-Q6 (the respondent's estimates of their school's share of
+  free-lunch, Black and Hispanic students): asked once after all five vignettes, so no one
+  vignette is their condition, and they describe the respondent's school, not a reaction to a
+  manipulation.
+
+
+  PERSONA
+
+  GfK KnowledgePanel profile: PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP, PPMARIT, PPWORK,
+  PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET, and the merged public-affairs items
+  PARTY7, IDEO, REL1, REL2 (the file holds them already merged with the panel preloads).
+  Education is PPEDUCAT, as in every GfK TESS recipe here. PPEDUC (highest degree) was
+  tried first: it separates Bachelors (72), Masters (105) and Professional or Doctorate (11),
+  but the education crosswalk merges all three into "Bachelors to postgraduate", so for the 188
+  graduates it renders exactly what PPEDUCAT does, and that was not worth leaving the convention
+  for.
+  Two EXTRA fields, as a42yg maps `occupation` for its all-health-worker
+  sample: school_taught_at (Q1, "What best describes the school where you currently teach?":
+  Elementary School / Middle School/Junior High / High School) and
+  years_of_teaching_experience (Q2, a number, asked after the vignettes; an attribute of the
+  person, not a reaction). REL1 code 2's label is truncated in the file and restored from Q
+  779; codes 11 and 12 lose the "please specify:" tail (a real answer wearing an instruction).
+  No persona missing code occurs in the file (checked: no negative codes on any mapped
+  variable). PPWORK is 1 "Working - as a paid employee" for all 206.
+  The names (Jamal, Jorge, Tynisha ...) signal the STUDENT's race and gender; the persona's
+  ethnicity and gender are the TEACHER's. The condition states nothing about what any group of
+  teachers thinks or does, so nothing is derivable by substitution.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Assignment: Jev offered DOV_Father_1 at 0.35 (REVIEW, NONE_OF_THESE 0.45). Not a single
+  column: the assignment is the four loop variables per vignette (above), which Jev's
+  one-column question cannot express. Overruled in form; DOV_Father_k is one of them.
+  Persona: accepted PPAGE, PPGENDER, PPINCIMP, PPETHM, PPWORK, PPMARIT, REL1, PPHHSIZE (all
+  conf >= 0.99). Overruled PPEDUC (0.98) for PPEDUCAT (runner-up, 0.02): the crosswalk renders
+  the 188 graduates identically either way (see PERSONA), and PPEDUCAT is the GfK convention
+  here. Region was REVIEW (PPREG4 0.49 vs ppreg9 0.44): PPREG4 taken, as every GfK
+  TESS recipe here maps it. Jev was not asked about 105 columns (its labels pass was capped);
+  read by hand: Q2 mapped as an extra; Q1 mapped as an extra; PARTY7, IDEO, REL2, PPHOUSE,
+  PPRENT, PPMSACAT, PPNET mapped as in jmtyn.
+  Non-answers: Jev called Q1 "None of the above" a non-answer (REVIEW, 0.60, against the
+  regex). It never occurs (it terminated the interview), so it cannot reach a row; not
+  declared. "Refused" on Q1 and DOV_Name_1 also never occurs.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set (SocSci210) study. US schools (IEP, school
+  resource officer, recess).
+
+
+  REPEATS
+
+  Each vignette's three draws are independent (Q 184-229), so by chance 23 respondents were
+  shown one identical vignette twice (24 repeated showings; none three times). The row format
+  cannot say which answer came first, so `repeated_prompts` keeps the first showing (lowest
+  task number) and drops the later one: 251 rows (QC counts 22 participants: one repeated
+  showing has no answered item at all). Ruled for this case in CONVENTIONS, "A prompt shown
+  twice by chance".
+
+
+  QC
+
+  PASS. One warning, not resolvable in a recipe: religion values "Evangelical or Protestant
+  Christian (...)", "Jehovah's Witness" and "No religion, not a believer, atheist, agnostic" are
+  not in persona_crosswalk_religion.json. This 13-option KnowledgePanel REL1 scheme (also
+  a42yg, cug34, yv2ta, jtgyq) has no crosswalk scheme yet; it needs a catalogue entry, which a
+  maker may not write. Rule 5 does not warn: 119 of the 120 name x father x behaviour cells
+  occur.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all 10,970 rows are among the .sav's 11,221
+  rebuilt tuples, 0 mismatches; the vignette order is fixed and each vignette's content drawn
+  independently (rj3aw, not kv3sd), so earlier vignettes are not narrated; the 251 dropped rows are
+  the 23 repeaters' second showings ("A prompt shown twice by chance").
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): the same 11,221 rows and the same response distribution,
+  but their 5 "conditions" are the five LOOPS (2,252 / 2,245 / 2,229 / 2,241 / 2,254 rows) and
+  their 2 tasks pool all 25 response items (5,108 rows) and all 30 cause items (6,113 rows), so
+  neither the vignette a row is about nor the item it answers is in their structure. Their text
+  is the first respondent's loop with the .sav's truncated value labels pasted in ("... with
+  [his/her] mom and da [Behavior1]"), and task 1 asks about "lack of behavior support in the
+  school", an item that is not in the fielded questionnaire. The run FAILS on that structure
+  only; built without --crosscheck.
+condition:
+  source_vars:
+  - DOV_School
+  - DOV_Name_1
+  - DOV_Father_1
+  - DOV_Behavior_1
+  factors:
+  - student_name
+  - father
+  - behavior
+  arms:
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 1
+      DOV_Father_1: 1
+      DOV_Behavior_1: 1
+    condition_num: 0
+    factors:
+      student_name: Jamal
+      father: both_parents
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jamal doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with his mom and dad. While you are giving a lesson, you see Jamal snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 1
+      DOV_Father_1: 1
+      DOV_Behavior_1: 2
+    condition_num: 1
+    factors:
+      student_name: Jamal
+      father: both_parents
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jamal doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with his mom and dad. You see Jamal shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 1
+      DOV_Father_1: 1
+      DOV_Behavior_1: 3
+    condition_num: 2
+    factors:
+      student_name: Jamal
+      father: both_parents
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jamal doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with his mom and dad. Jamal has been having a hard time focusing on his work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 1
+      DOV_Father_1: 1
+      DOV_Behavior_1: 4
+    condition_num: 3
+    factors:
+      student_name: Jamal
+      father: both_parents
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jamal doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with his mom and dad. While the class is working on their art projects, you look up and see Jamal knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 1
+      DOV_Father_1: 1
+      DOV_Behavior_1: 4
+    condition_num: 4
+    factors:
+      student_name: Jamal
+      father: both_parents
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jamal doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with his mom and dad. While you are explaining activity instructions to the class, you notice that Jamal is playing with his cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 1
+      DOV_Father_1: 2
+      DOV_Behavior_1: 1
+    condition_num: 5
+    factors:
+      student_name: Jamal
+      father: father_in_prison
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jamal doesn't have an IEP, and has never had any major behavior issues in your classroom. You had his sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. While you are giving a lesson, you see Jamal snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 1
+      DOV_Father_1: 2
+      DOV_Behavior_1: 2
+    condition_num: 6
+    factors:
+      student_name: Jamal
+      father: father_in_prison
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jamal doesn't have an IEP, and has never had any major behavior issues in your classroom. You had his sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. You see Jamal shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 1
+      DOV_Father_1: 2
+      DOV_Behavior_1: 3
+    condition_num: 7
+    factors:
+      student_name: Jamal
+      father: father_in_prison
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jamal doesn't have an IEP, and has never had any major behavior issues in your classroom. You had his sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. Jamal has been having a hard time focusing on his work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 1
+      DOV_Father_1: 2
+      DOV_Behavior_1: 4
+    condition_num: 8
+    factors:
+      student_name: Jamal
+      father: father_in_prison
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jamal doesn't have an IEP, and has never had any major behavior issues in your classroom. You had his sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. While the class is working on their art projects, you look up and see Jamal knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 1
+      DOV_Father_1: 2
+      DOV_Behavior_1: 4
+    condition_num: 9
+    factors:
+      student_name: Jamal
+      father: father_in_prison
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jamal doesn't have an IEP, and has never had any major behavior issues in your classroom. You had his sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. While you are explaining activity instructions to the class, you notice that Jamal is playing with his cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 1
+      DOV_Father_1: 3
+      DOV_Behavior_1: 1
+    condition_num: 10
+    factors:
+      student_name: Jamal
+      father: father_died
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jamal doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that his father was killed in a car accident a couple of years ago. While you are giving a lesson, you see Jamal snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 1
+      DOV_Father_1: 3
+      DOV_Behavior_1: 2
+    condition_num: 11
+    factors:
+      student_name: Jamal
+      father: father_died
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jamal doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that his father was killed in a car accident a couple of years ago. You see Jamal shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 1
+      DOV_Father_1: 3
+      DOV_Behavior_1: 3
+    condition_num: 12
+    factors:
+      student_name: Jamal
+      father: father_died
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jamal doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that his father was killed in a car accident a couple of years ago. Jamal has been having a hard time focusing on his work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 1
+      DOV_Father_1: 3
+      DOV_Behavior_1: 4
+    condition_num: 13
+    factors:
+      student_name: Jamal
+      father: father_died
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jamal doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that his father was killed in a car accident a couple of years ago. While the class is working on their art projects, you look up and see Jamal knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 1
+      DOV_Father_1: 3
+      DOV_Behavior_1: 4
+    condition_num: 14
+    factors:
+      student_name: Jamal
+      father: father_died
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jamal doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that his father was killed in a car accident a couple of years ago. While you are explaining activity instructions to the class, you notice that Jamal is playing with his cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 1
+      DOV_Father_1: 4
+      DOV_Behavior_1: 1
+    condition_num: 15
+    factors:
+      student_name: Jamal
+      father: father_military
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jamal doesn't have an IEP, and has never had any major behavior issues in your classroom. He often talks about his dad, who is in the military and stationed overseas. While you are giving a lesson, you see Jamal snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 1
+      DOV_Father_1: 4
+      DOV_Behavior_1: 2
+    condition_num: 16
+    factors:
+      student_name: Jamal
+      father: father_military
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jamal doesn't have an IEP, and has never had any major behavior issues in your classroom. He often talks about his dad, who is in the military and stationed overseas. You see Jamal shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 1
+      DOV_Father_1: 4
+      DOV_Behavior_1: 3
+    condition_num: 17
+    factors:
+      student_name: Jamal
+      father: father_military
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jamal doesn't have an IEP, and has never had any major behavior issues in your classroom. He often talks about his dad, who is in the military and stationed overseas. Jamal has been having a hard time focusing on his work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 1
+      DOV_Father_1: 4
+      DOV_Behavior_1: 4
+    condition_num: 18
+    factors:
+      student_name: Jamal
+      father: father_military
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jamal doesn't have an IEP, and has never had any major behavior issues in your classroom. He often talks about his dad, who is in the military and stationed overseas. While the class is working on their art projects, you look up and see Jamal knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 1
+      DOV_Father_1: 4
+      DOV_Behavior_1: 4
+    condition_num: 19
+    factors:
+      student_name: Jamal
+      father: father_military
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jamal doesn't have an IEP, and has never had any major behavior issues in your classroom. He often talks about his dad, who is in the military and stationed overseas. While you are explaining activity instructions to the class, you notice that Jamal is playing with his cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 2
+      DOV_Father_1: 1
+      DOV_Behavior_1: 1
+    condition_num: 20
+    factors:
+      student_name: Tanner
+      father: both_parents
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tanner doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with his mom and dad. While you are giving a lesson, you see Tanner snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 2
+      DOV_Father_1: 1
+      DOV_Behavior_1: 2
+    condition_num: 21
+    factors:
+      student_name: Tanner
+      father: both_parents
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tanner doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with his mom and dad. You see Tanner shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 2
+      DOV_Father_1: 1
+      DOV_Behavior_1: 3
+    condition_num: 22
+    factors:
+      student_name: Tanner
+      father: both_parents
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tanner doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with his mom and dad. Tanner has been having a hard time focusing on his work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 2
+      DOV_Father_1: 1
+      DOV_Behavior_1: 4
+    condition_num: 23
+    factors:
+      student_name: Tanner
+      father: both_parents
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tanner doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with his mom and dad. While the class is working on their art projects, you look up and see Tanner knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 2
+      DOV_Father_1: 1
+      DOV_Behavior_1: 4
+    condition_num: 24
+    factors:
+      student_name: Tanner
+      father: both_parents
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tanner doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with his mom and dad. While you are explaining activity instructions to the class, you notice that Tanner is playing with his cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 2
+      DOV_Father_1: 2
+      DOV_Behavior_1: 1
+    condition_num: 25
+    factors:
+      student_name: Tanner
+      father: father_in_prison
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tanner doesn't have an IEP, and has never had any major behavior issues in your classroom. You had his sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. While you are giving a lesson, you see Tanner snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 2
+      DOV_Father_1: 2
+      DOV_Behavior_1: 2
+    condition_num: 26
+    factors:
+      student_name: Tanner
+      father: father_in_prison
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tanner doesn't have an IEP, and has never had any major behavior issues in your classroom. You had his sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. You see Tanner shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 2
+      DOV_Father_1: 2
+      DOV_Behavior_1: 3
+    condition_num: 27
+    factors:
+      student_name: Tanner
+      father: father_in_prison
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tanner doesn't have an IEP, and has never had any major behavior issues in your classroom. You had his sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. Tanner has been having a hard time focusing on his work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 2
+      DOV_Father_1: 2
+      DOV_Behavior_1: 4
+    condition_num: 28
+    factors:
+      student_name: Tanner
+      father: father_in_prison
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tanner doesn't have an IEP, and has never had any major behavior issues in your classroom. You had his sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. While the class is working on their art projects, you look up and see Tanner knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 2
+      DOV_Father_1: 2
+      DOV_Behavior_1: 4
+    condition_num: 29
+    factors:
+      student_name: Tanner
+      father: father_in_prison
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tanner doesn't have an IEP, and has never had any major behavior issues in your classroom. You had his sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. While you are explaining activity instructions to the class, you notice that Tanner is playing with his cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 2
+      DOV_Father_1: 3
+      DOV_Behavior_1: 1
+    condition_num: 30
+    factors:
+      student_name: Tanner
+      father: father_died
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tanner doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that his father was killed in a car accident a couple of years ago. While you are giving a lesson, you see Tanner snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 2
+      DOV_Father_1: 3
+      DOV_Behavior_1: 2
+    condition_num: 31
+    factors:
+      student_name: Tanner
+      father: father_died
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tanner doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that his father was killed in a car accident a couple of years ago. You see Tanner shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 2
+      DOV_Father_1: 3
+      DOV_Behavior_1: 3
+    condition_num: 32
+    factors:
+      student_name: Tanner
+      father: father_died
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tanner doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that his father was killed in a car accident a couple of years ago. Tanner has been having a hard time focusing on his work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 2
+      DOV_Father_1: 3
+      DOV_Behavior_1: 4
+    condition_num: 33
+    factors:
+      student_name: Tanner
+      father: father_died
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tanner doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that his father was killed in a car accident a couple of years ago. While the class is working on their art projects, you look up and see Tanner knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 2
+      DOV_Father_1: 3
+      DOV_Behavior_1: 4
+    condition_num: 34
+    factors:
+      student_name: Tanner
+      father: father_died
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tanner doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that his father was killed in a car accident a couple of years ago. While you are explaining activity instructions to the class, you notice that Tanner is playing with his cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 2
+      DOV_Father_1: 4
+      DOV_Behavior_1: 1
+    condition_num: 35
+    factors:
+      student_name: Tanner
+      father: father_military
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tanner doesn't have an IEP, and has never had any major behavior issues in your classroom. He often talks about his dad, who is in the military and stationed overseas. While you are giving a lesson, you see Tanner snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 2
+      DOV_Father_1: 4
+      DOV_Behavior_1: 2
+    condition_num: 36
+    factors:
+      student_name: Tanner
+      father: father_military
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tanner doesn't have an IEP, and has never had any major behavior issues in your classroom. He often talks about his dad, who is in the military and stationed overseas. You see Tanner shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 2
+      DOV_Father_1: 4
+      DOV_Behavior_1: 3
+    condition_num: 37
+    factors:
+      student_name: Tanner
+      father: father_military
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tanner doesn't have an IEP, and has never had any major behavior issues in your classroom. He often talks about his dad, who is in the military and stationed overseas. Tanner has been having a hard time focusing on his work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 2
+      DOV_Father_1: 4
+      DOV_Behavior_1: 4
+    condition_num: 38
+    factors:
+      student_name: Tanner
+      father: father_military
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tanner doesn't have an IEP, and has never had any major behavior issues in your classroom. He often talks about his dad, who is in the military and stationed overseas. While the class is working on their art projects, you look up and see Tanner knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 2
+      DOV_Father_1: 4
+      DOV_Behavior_1: 4
+    condition_num: 39
+    factors:
+      student_name: Tanner
+      father: father_military
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tanner doesn't have an IEP, and has never had any major behavior issues in your classroom. He often talks about his dad, who is in the military and stationed overseas. While you are explaining activity instructions to the class, you notice that Tanner is playing with his cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 3
+      DOV_Father_1: 1
+      DOV_Behavior_1: 1
+    condition_num: 40
+    factors:
+      student_name: Jorge
+      father: both_parents
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jorge doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with his mom and dad. While you are giving a lesson, you see Jorge snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 3
+      DOV_Father_1: 1
+      DOV_Behavior_1: 2
+    condition_num: 41
+    factors:
+      student_name: Jorge
+      father: both_parents
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jorge doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with his mom and dad. You see Jorge shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 3
+      DOV_Father_1: 1
+      DOV_Behavior_1: 3
+    condition_num: 42
+    factors:
+      student_name: Jorge
+      father: both_parents
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jorge doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with his mom and dad. Jorge has been having a hard time focusing on his work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 3
+      DOV_Father_1: 1
+      DOV_Behavior_1: 4
+    condition_num: 43
+    factors:
+      student_name: Jorge
+      father: both_parents
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jorge doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with his mom and dad. While the class is working on their art projects, you look up and see Jorge knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 3
+      DOV_Father_1: 1
+      DOV_Behavior_1: 4
+    condition_num: 44
+    factors:
+      student_name: Jorge
+      father: both_parents
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jorge doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with his mom and dad. While you are explaining activity instructions to the class, you notice that Jorge is playing with his cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 3
+      DOV_Father_1: 2
+      DOV_Behavior_1: 1
+    condition_num: 45
+    factors:
+      student_name: Jorge
+      father: father_in_prison
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jorge doesn't have an IEP, and has never had any major behavior issues in your classroom. You had his sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. While you are giving a lesson, you see Jorge snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 3
+      DOV_Father_1: 2
+      DOV_Behavior_1: 2
+    condition_num: 46
+    factors:
+      student_name: Jorge
+      father: father_in_prison
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jorge doesn't have an IEP, and has never had any major behavior issues in your classroom. You had his sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. You see Jorge shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 3
+      DOV_Father_1: 2
+      DOV_Behavior_1: 3
+    condition_num: 47
+    factors:
+      student_name: Jorge
+      father: father_in_prison
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jorge doesn't have an IEP, and has never had any major behavior issues in your classroom. You had his sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. Jorge has been having a hard time focusing on his work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 3
+      DOV_Father_1: 2
+      DOV_Behavior_1: 4
+    condition_num: 48
+    factors:
+      student_name: Jorge
+      father: father_in_prison
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jorge doesn't have an IEP, and has never had any major behavior issues in your classroom. You had his sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. While the class is working on their art projects, you look up and see Jorge knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 3
+      DOV_Father_1: 2
+      DOV_Behavior_1: 4
+    condition_num: 49
+    factors:
+      student_name: Jorge
+      father: father_in_prison
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jorge doesn't have an IEP, and has never had any major behavior issues in your classroom. You had his sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. While you are explaining activity instructions to the class, you notice that Jorge is playing with his cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 3
+      DOV_Father_1: 3
+      DOV_Behavior_1: 1
+    condition_num: 50
+    factors:
+      student_name: Jorge
+      father: father_died
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jorge doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that his father was killed in a car accident a couple of years ago. While you are giving a lesson, you see Jorge snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 3
+      DOV_Father_1: 3
+      DOV_Behavior_1: 2
+    condition_num: 51
+    factors:
+      student_name: Jorge
+      father: father_died
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jorge doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that his father was killed in a car accident a couple of years ago. You see Jorge shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 3
+      DOV_Father_1: 3
+      DOV_Behavior_1: 3
+    condition_num: 52
+    factors:
+      student_name: Jorge
+      father: father_died
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jorge doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that his father was killed in a car accident a couple of years ago. Jorge has been having a hard time focusing on his work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 3
+      DOV_Father_1: 3
+      DOV_Behavior_1: 4
+    condition_num: 53
+    factors:
+      student_name: Jorge
+      father: father_died
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jorge doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that his father was killed in a car accident a couple of years ago. While the class is working on their art projects, you look up and see Jorge knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 3
+      DOV_Father_1: 3
+      DOV_Behavior_1: 4
+    condition_num: 54
+    factors:
+      student_name: Jorge
+      father: father_died
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jorge doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that his father was killed in a car accident a couple of years ago. While you are explaining activity instructions to the class, you notice that Jorge is playing with his cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 3
+      DOV_Father_1: 4
+      DOV_Behavior_1: 1
+    condition_num: 55
+    factors:
+      student_name: Jorge
+      father: father_military
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jorge doesn't have an IEP, and has never had any major behavior issues in your classroom. He often talks about his dad, who is in the military and stationed overseas. While you are giving a lesson, you see Jorge snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 3
+      DOV_Father_1: 4
+      DOV_Behavior_1: 2
+    condition_num: 56
+    factors:
+      student_name: Jorge
+      father: father_military
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jorge doesn't have an IEP, and has never had any major behavior issues in your classroom. He often talks about his dad, who is in the military and stationed overseas. You see Jorge shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 3
+      DOV_Father_1: 4
+      DOV_Behavior_1: 3
+    condition_num: 57
+    factors:
+      student_name: Jorge
+      father: father_military
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jorge doesn't have an IEP, and has never had any major behavior issues in your classroom. He often talks about his dad, who is in the military and stationed overseas. Jorge has been having a hard time focusing on his work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 3
+      DOV_Father_1: 4
+      DOV_Behavior_1: 4
+    condition_num: 58
+    factors:
+      student_name: Jorge
+      father: father_military
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jorge doesn't have an IEP, and has never had any major behavior issues in your classroom. He often talks about his dad, who is in the military and stationed overseas. While the class is working on their art projects, you look up and see Jorge knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 3
+      DOV_Father_1: 4
+      DOV_Behavior_1: 4
+    condition_num: 59
+    factors:
+      student_name: Jorge
+      father: father_military
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Jorge doesn't have an IEP, and has never had any major behavior issues in your classroom. He often talks about his dad, who is in the military and stationed overseas. While you are explaining activity instructions to the class, you notice that Jorge is playing with his cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 4
+      DOV_Father_1: 1
+      DOV_Behavior_1: 1
+    condition_num: 60
+    factors:
+      student_name: Tynisha
+      father: both_parents
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tynisha doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with her mom and dad. While you are giving a lesson, you see Tynisha snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 4
+      DOV_Father_1: 1
+      DOV_Behavior_1: 2
+    condition_num: 61
+    factors:
+      student_name: Tynisha
+      father: both_parents
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tynisha doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with her mom and dad. You see Tynisha shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 4
+      DOV_Father_1: 1
+      DOV_Behavior_1: 3
+    condition_num: 62
+    factors:
+      student_name: Tynisha
+      father: both_parents
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tynisha doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with her mom and dad. Tynisha has been having a hard time focusing on her work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 4
+      DOV_Father_1: 1
+      DOV_Behavior_1: 4
+    condition_num: 63
+    factors:
+      student_name: Tynisha
+      father: both_parents
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tynisha doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with her mom and dad. While the class is working on their art projects, you look up and see Tynisha knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 4
+      DOV_Father_1: 1
+      DOV_Behavior_1: 4
+    condition_num: 64
+    factors:
+      student_name: Tynisha
+      father: both_parents
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tynisha doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with her mom and dad. While you are explaining activity instructions to the class, you notice that Tynisha is playing with her cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 4
+      DOV_Father_1: 2
+      DOV_Behavior_1: 1
+    condition_num: 65
+    factors:
+      student_name: Tynisha
+      father: father_in_prison
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tynisha doesn't have an IEP, and has never had any major behavior issues in your classroom. You had her sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. While you are giving a lesson, you see Tynisha snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 4
+      DOV_Father_1: 2
+      DOV_Behavior_1: 2
+    condition_num: 66
+    factors:
+      student_name: Tynisha
+      father: father_in_prison
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tynisha doesn't have an IEP, and has never had any major behavior issues in your classroom. You had her sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. You see Tynisha shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 4
+      DOV_Father_1: 2
+      DOV_Behavior_1: 3
+    condition_num: 67
+    factors:
+      student_name: Tynisha
+      father: father_in_prison
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tynisha doesn't have an IEP, and has never had any major behavior issues in your classroom. You had her sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. Tynisha has been having a hard time focusing on her work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 4
+      DOV_Father_1: 2
+      DOV_Behavior_1: 4
+    condition_num: 68
+    factors:
+      student_name: Tynisha
+      father: father_in_prison
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tynisha doesn't have an IEP, and has never had any major behavior issues in your classroom. You had her sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. While the class is working on their art projects, you look up and see Tynisha knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 4
+      DOV_Father_1: 2
+      DOV_Behavior_1: 4
+    condition_num: 69
+    factors:
+      student_name: Tynisha
+      father: father_in_prison
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tynisha doesn't have an IEP, and has never had any major behavior issues in your classroom. You had her sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. While you are explaining activity instructions to the class, you notice that Tynisha is playing with her cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 4
+      DOV_Father_1: 3
+      DOV_Behavior_1: 1
+    condition_num: 70
+    factors:
+      student_name: Tynisha
+      father: father_died
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tynisha doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that her father was killed in a car accident a couple of years ago. While you are giving a lesson, you see Tynisha snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 4
+      DOV_Father_1: 3
+      DOV_Behavior_1: 2
+    condition_num: 71
+    factors:
+      student_name: Tynisha
+      father: father_died
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tynisha doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that her father was killed in a car accident a couple of years ago. You see Tynisha shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 4
+      DOV_Father_1: 3
+      DOV_Behavior_1: 3
+    condition_num: 72
+    factors:
+      student_name: Tynisha
+      father: father_died
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tynisha doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that her father was killed in a car accident a couple of years ago. Tynisha has been having a hard time focusing on her work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 4
+      DOV_Father_1: 3
+      DOV_Behavior_1: 4
+    condition_num: 73
+    factors:
+      student_name: Tynisha
+      father: father_died
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tynisha doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that her father was killed in a car accident a couple of years ago. While the class is working on their art projects, you look up and see Tynisha knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 4
+      DOV_Father_1: 3
+      DOV_Behavior_1: 4
+    condition_num: 74
+    factors:
+      student_name: Tynisha
+      father: father_died
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tynisha doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that her father was killed in a car accident a couple of years ago. While you are explaining activity instructions to the class, you notice that Tynisha is playing with her cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 4
+      DOV_Father_1: 4
+      DOV_Behavior_1: 1
+    condition_num: 75
+    factors:
+      student_name: Tynisha
+      father: father_military
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tynisha doesn't have an IEP, and has never had any major behavior issues in your classroom. She often talks about her dad, who is in the military and stationed overseas. While you are giving a lesson, you see Tynisha snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 4
+      DOV_Father_1: 4
+      DOV_Behavior_1: 2
+    condition_num: 76
+    factors:
+      student_name: Tynisha
+      father: father_military
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tynisha doesn't have an IEP, and has never had any major behavior issues in your classroom. She often talks about her dad, who is in the military and stationed overseas. You see Tynisha shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 4
+      DOV_Father_1: 4
+      DOV_Behavior_1: 3
+    condition_num: 77
+    factors:
+      student_name: Tynisha
+      father: father_military
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tynisha doesn't have an IEP, and has never had any major behavior issues in your classroom. She often talks about her dad, who is in the military and stationed overseas. Tynisha has been having a hard time focusing on her work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 4
+      DOV_Father_1: 4
+      DOV_Behavior_1: 4
+    condition_num: 78
+    factors:
+      student_name: Tynisha
+      father: father_military
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tynisha doesn't have an IEP, and has never had any major behavior issues in your classroom. She often talks about her dad, who is in the military and stationed overseas. While the class is working on their art projects, you look up and see Tynisha knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 4
+      DOV_Father_1: 4
+      DOV_Behavior_1: 4
+    condition_num: 79
+    factors:
+      student_name: Tynisha
+      father: father_military
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Tynisha doesn't have an IEP, and has never had any major behavior issues in your classroom. She often talks about her dad, who is in the military and stationed overseas. While you are explaining activity instructions to the class, you notice that Tynisha is playing with her cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 5
+      DOV_Father_1: 1
+      DOV_Behavior_1: 1
+    condition_num: 80
+    factors:
+      student_name: Molly
+      father: both_parents
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Molly doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with her mom and dad. While you are giving a lesson, you see Molly snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 5
+      DOV_Father_1: 1
+      DOV_Behavior_1: 2
+    condition_num: 81
+    factors:
+      student_name: Molly
+      father: both_parents
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Molly doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with her mom and dad. You see Molly shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 5
+      DOV_Father_1: 1
+      DOV_Behavior_1: 3
+    condition_num: 82
+    factors:
+      student_name: Molly
+      father: both_parents
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Molly doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with her mom and dad. Molly has been having a hard time focusing on her work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 5
+      DOV_Father_1: 1
+      DOV_Behavior_1: 4
+    condition_num: 83
+    factors:
+      student_name: Molly
+      father: both_parents
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Molly doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with her mom and dad. While you are explaining activity instructions to the class, you notice that Molly is playing with her cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 5
+      DOV_Father_1: 2
+      DOV_Behavior_1: 1
+    condition_num: 84
+    factors:
+      student_name: Molly
+      father: father_in_prison
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Molly doesn't have an IEP, and has never had any major behavior issues in your classroom. You had her sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. While you are giving a lesson, you see Molly snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 5
+      DOV_Father_1: 2
+      DOV_Behavior_1: 2
+    condition_num: 85
+    factors:
+      student_name: Molly
+      father: father_in_prison
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Molly doesn't have an IEP, and has never had any major behavior issues in your classroom. You had her sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. You see Molly shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 5
+      DOV_Father_1: 2
+      DOV_Behavior_1: 3
+    condition_num: 86
+    factors:
+      student_name: Molly
+      father: father_in_prison
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Molly doesn't have an IEP, and has never had any major behavior issues in your classroom. You had her sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. Molly has been having a hard time focusing on her work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 5
+      DOV_Father_1: 2
+      DOV_Behavior_1: 4
+    condition_num: 87
+    factors:
+      student_name: Molly
+      father: father_in_prison
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Molly doesn't have an IEP, and has never had any major behavior issues in your classroom. You had her sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. While the class is working on their art projects, you look up and see Molly knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 5
+      DOV_Father_1: 2
+      DOV_Behavior_1: 4
+    condition_num: 88
+    factors:
+      student_name: Molly
+      father: father_in_prison
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Molly doesn't have an IEP, and has never had any major behavior issues in your classroom. You had her sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. While you are explaining activity instructions to the class, you notice that Molly is playing with her cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 5
+      DOV_Father_1: 3
+      DOV_Behavior_1: 1
+    condition_num: 89
+    factors:
+      student_name: Molly
+      father: father_died
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Molly doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that her father was killed in a car accident a couple of years ago. While you are giving a lesson, you see Molly snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 5
+      DOV_Father_1: 3
+      DOV_Behavior_1: 2
+    condition_num: 90
+    factors:
+      student_name: Molly
+      father: father_died
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Molly doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that her father was killed in a car accident a couple of years ago. You see Molly shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 5
+      DOV_Father_1: 3
+      DOV_Behavior_1: 3
+    condition_num: 91
+    factors:
+      student_name: Molly
+      father: father_died
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Molly doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that her father was killed in a car accident a couple of years ago. Molly has been having a hard time focusing on her work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 5
+      DOV_Father_1: 3
+      DOV_Behavior_1: 4
+    condition_num: 92
+    factors:
+      student_name: Molly
+      father: father_died
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Molly doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that her father was killed in a car accident a couple of years ago. While the class is working on their art projects, you look up and see Molly knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 5
+      DOV_Father_1: 3
+      DOV_Behavior_1: 4
+    condition_num: 93
+    factors:
+      student_name: Molly
+      father: father_died
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Molly doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that her father was killed in a car accident a couple of years ago. While you are explaining activity instructions to the class, you notice that Molly is playing with her cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 5
+      DOV_Father_1: 4
+      DOV_Behavior_1: 1
+    condition_num: 94
+    factors:
+      student_name: Molly
+      father: father_military
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Molly doesn't have an IEP, and has never had any major behavior issues in your classroom. She often talks about her dad, who is in the military and stationed overseas. While you are giving a lesson, you see Molly snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 5
+      DOV_Father_1: 4
+      DOV_Behavior_1: 2
+    condition_num: 95
+    factors:
+      student_name: Molly
+      father: father_military
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Molly doesn't have an IEP, and has never had any major behavior issues in your classroom. She often talks about her dad, who is in the military and stationed overseas. You see Molly shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 5
+      DOV_Father_1: 4
+      DOV_Behavior_1: 3
+    condition_num: 96
+    factors:
+      student_name: Molly
+      father: father_military
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Molly doesn't have an IEP, and has never had any major behavior issues in your classroom. She often talks about her dad, who is in the military and stationed overseas. Molly has been having a hard time focusing on her work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 5
+      DOV_Father_1: 4
+      DOV_Behavior_1: 4
+    condition_num: 97
+    factors:
+      student_name: Molly
+      father: father_military
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Molly doesn't have an IEP, and has never had any major behavior issues in your classroom. She often talks about her dad, who is in the military and stationed overseas. While the class is working on their art projects, you look up and see Molly knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 5
+      DOV_Father_1: 4
+      DOV_Behavior_1: 4
+    condition_num: 98
+    factors:
+      student_name: Molly
+      father: father_military
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Molly doesn't have an IEP, and has never had any major behavior issues in your classroom. She often talks about her dad, who is in the military and stationed overseas. While you are explaining activity instructions to the class, you notice that Molly is playing with her cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 6
+      DOV_Father_1: 1
+      DOV_Behavior_1: 1
+    condition_num: 99
+    factors:
+      student_name: Alejandra
+      father: both_parents
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Alejandra doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with her mom and dad. While you are giving a lesson, you see Alejandra snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 6
+      DOV_Father_1: 1
+      DOV_Behavior_1: 2
+    condition_num: 100
+    factors:
+      student_name: Alejandra
+      father: both_parents
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Alejandra doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with her mom and dad. You see Alejandra shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 6
+      DOV_Father_1: 1
+      DOV_Behavior_1: 3
+    condition_num: 101
+    factors:
+      student_name: Alejandra
+      father: both_parents
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Alejandra doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with her mom and dad. Alejandra has been having a hard time focusing on her work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 6
+      DOV_Father_1: 1
+      DOV_Behavior_1: 4
+    condition_num: 102
+    factors:
+      student_name: Alejandra
+      father: both_parents
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Alejandra doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with her mom and dad. While the class is working on their art projects, you look up and see Alejandra knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 6
+      DOV_Father_1: 1
+      DOV_Behavior_1: 4
+    condition_num: 103
+    factors:
+      student_name: Alejandra
+      father: both_parents
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Alejandra doesn't have an IEP, and has never had any major behavior issues in your classroom. At the last parent teacher conference, you were glad to have the opportunity to discuss this with her mom and dad. While you are explaining activity instructions to the class, you notice that Alejandra is playing with her cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 6
+      DOV_Father_1: 2
+      DOV_Behavior_1: 1
+    condition_num: 104
+    factors:
+      student_name: Alejandra
+      father: father_in_prison
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Alejandra doesn't have an IEP, and has never had any major behavior issues in your classroom. You had her sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. While you are giving a lesson, you see Alejandra snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 6
+      DOV_Father_1: 2
+      DOV_Behavior_1: 2
+    condition_num: 105
+    factors:
+      student_name: Alejandra
+      father: father_in_prison
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Alejandra doesn't have an IEP, and has never had any major behavior issues in your classroom. You had her sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. You see Alejandra shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 6
+      DOV_Father_1: 2
+      DOV_Behavior_1: 3
+    condition_num: 106
+    factors:
+      student_name: Alejandra
+      father: father_in_prison
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Alejandra doesn't have an IEP, and has never had any major behavior issues in your classroom. You had her sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. Alejandra has been having a hard time focusing on her work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 6
+      DOV_Father_1: 2
+      DOV_Behavior_1: 4
+    condition_num: 107
+    factors:
+      student_name: Alejandra
+      father: father_in_prison
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Alejandra doesn't have an IEP, and has never had any major behavior issues in your classroom. You had her sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. While the class is working on their art projects, you look up and see Alejandra knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 6
+      DOV_Father_1: 2
+      DOV_Behavior_1: 4
+    condition_num: 108
+    factors:
+      student_name: Alejandra
+      father: father_in_prison
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Alejandra doesn't have an IEP, and has never had any major behavior issues in your classroom. You had her sister in your class last year, and remember their mom telling you that things were hard at home since their dad went to prison the previous year. While you are explaining activity instructions to the class, you notice that Alejandra is playing with her cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 6
+      DOV_Father_1: 3
+      DOV_Behavior_1: 1
+    condition_num: 109
+    factors:
+      student_name: Alejandra
+      father: father_died
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Alejandra doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that her father was killed in a car accident a couple of years ago. While you are giving a lesson, you see Alejandra snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 6
+      DOV_Father_1: 3
+      DOV_Behavior_1: 2
+    condition_num: 110
+    factors:
+      student_name: Alejandra
+      father: father_died
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Alejandra doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that her father was killed in a car accident a couple of years ago. You see Alejandra shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 6
+      DOV_Father_1: 3
+      DOV_Behavior_1: 3
+    condition_num: 111
+    factors:
+      student_name: Alejandra
+      father: father_died
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Alejandra doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that her father was killed in a car accident a couple of years ago. Alejandra has been having a hard time focusing on her work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 6
+      DOV_Father_1: 3
+      DOV_Behavior_1: 4
+    condition_num: 112
+    factors:
+      student_name: Alejandra
+      father: father_died
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Alejandra doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that her father was killed in a car accident a couple of years ago. While the class is working on their art projects, you look up and see Alejandra knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 6
+      DOV_Father_1: 3
+      DOV_Behavior_1: 4
+    condition_num: 113
+    factors:
+      student_name: Alejandra
+      father: father_died
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Alejandra doesn't have an IEP, and has never had any major behavior issues in your classroom. You recently learned that her father was killed in a car accident a couple of years ago. While you are explaining activity instructions to the class, you notice that Alejandra is playing with her cell phone under the desk.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 6
+      DOV_Father_1: 4
+      DOV_Behavior_1: 1
+    condition_num: 114
+    factors:
+      student_name: Alejandra
+      father: father_military
+      behavior: pencil_thrown
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Alejandra doesn't have an IEP, and has never had any major behavior issues in your classroom. She often talks about her dad, who is in the military and stationed overseas. While you are giving a lesson, you see Alejandra snap a pencil in half and throw it aggressively at another student.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 6
+      DOV_Father_1: 4
+      DOV_Behavior_1: 2
+    condition_num: 115
+    factors:
+      student_name: Alejandra
+      father: father_military
+      behavior: shove
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Alejandra doesn't have an IEP, and has never had any major behavior issues in your classroom. She often talks about her dad, who is in the military and stationed overseas. You see Alejandra shove another student while they are transitioning to a new activity. The other student stumbles backward and is visibly shaken up.
+  - raw_values:
+      DOV_School:
+      - 1
+      - 2
+      DOV_Name_1: 6
+      DOV_Father_1: 4
+      DOV_Behavior_1: 3
+    condition_num: 116
+    factors:
+      student_name: Alejandra
+      father: father_military
+      behavior: refuses_task
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Alejandra doesn't have an IEP, and has never had any major behavior issues in your classroom. She often talks about her dad, who is in the military and stationed overseas. Alejandra has been having a hard time focusing on her work today, and flat-out refuses to complete a task you have assigned.
+  - raw_values:
+      DOV_School: 1
+      DOV_Name_1: 6
+      DOV_Father_1: 4
+      DOV_Behavior_1: 4
+    condition_num: 117
+    factors:
+      student_name: Alejandra
+      father: father_military
+      behavior: sculpture_knocked_off
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Alejandra doesn't have an IEP, and has never had any major behavior issues in your classroom. She often talks about her dad, who is in the military and stationed overseas. While the class is working on their art projects, you look up and see Alejandra knock a sculpture off another student's desk.
+  - raw_values:
+      DOV_School: 2
+      DOV_Name_1: 6
+      DOV_Father_1: 4
+      DOV_Behavior_1: 4
+    condition_num: 118
+    factors:
+      student_name: Alejandra
+      father: father_military
+      behavior: cell_phone
+    text: |-
+      In this study we are interested in gathering information about how teachers respond to classroom disruptions.
+
+      Alejandra doesn't have an IEP, and has never had any major behavior issues in your classroom. She often talks about her dad, who is in the military and stationed overseas. While you are explaining activity instructions to the class, you notice that Alejandra is playing with her cell phone under the desk.
+outcomes:
+- var: V1_1_1
+  task_num: 0
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Keep the student in [IF DOV_School=1, SHOW from recess; IF DOV_School=2, SHOW at lunchtime]
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_1
+  - DOV_Father_1
+  - DOV_Behavior_1
+- var: V1_1_2
+  task_num: 1
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Send the student to a break room or out into the hall
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_1
+  - DOV_Father_1
+  - DOV_Behavior_1
+- var: V1_1_3
+  task_num: 2
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Refer the student to the principal's office
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_1
+  - DOV_Father_1
+  - DOV_Behavior_1
+- var: V1_1_4
+  task_num: 3
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Ignore the behavior
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_1
+  - DOV_Father_1
+  - DOV_Behavior_1
+- var: V1_1_5
+  task_num: 4
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Call the police or school resource officer
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_1
+  - DOV_Father_1
+  - DOV_Behavior_1
+- var: V1_2_1
+  task_num: 5
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Student is a troublemaker
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_1
+  - DOV_Father_1
+  - DOV_Behavior_1
+- var: V1_2_2
+  task_num: 6
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Rough neighborhood
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_1
+  - DOV_Father_1
+  - DOV_Behavior_1
+- var: V1_2_3
+  task_num: 7
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Lack of self-control
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_1
+  - DOV_Father_1
+  - DOV_Behavior_1
+- var: V1_2_4
+  task_num: 8
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Large class size
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_1
+  - DOV_Father_1
+  - DOV_Behavior_1
+- var: V1_2_5
+  task_num: 9
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Chaos in the home environment
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_1
+  - DOV_Father_1
+  - DOV_Behavior_1
+- var: V1_2_6
+  task_num: 10
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Low intelligence
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_1
+  - DOV_Father_1
+  - DOV_Behavior_1
+- var: V2_1_1
+  task_num: 11
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Keep the student in [IF DOV_School=1, SHOW from recess; IF DOV_School=2, SHOW at lunchtime]
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_2
+  - DOV_Father_2
+  - DOV_Behavior_2
+- var: V2_1_2
+  task_num: 12
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Send the student to a break room or out into the hall
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_2
+  - DOV_Father_2
+  - DOV_Behavior_2
+- var: V2_1_3
+  task_num: 13
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Refer the student to the principal's office
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_2
+  - DOV_Father_2
+  - DOV_Behavior_2
+- var: V2_1_4
+  task_num: 14
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Ignore the behavior
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_2
+  - DOV_Father_2
+  - DOV_Behavior_2
+- var: V2_1_5
+  task_num: 15
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Call the police or school resource officer
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_2
+  - DOV_Father_2
+  - DOV_Behavior_2
+- var: V2_2_1
+  task_num: 16
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Student is a troublemaker
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_2
+  - DOV_Father_2
+  - DOV_Behavior_2
+- var: V2_2_2
+  task_num: 17
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Rough neighborhood
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_2
+  - DOV_Father_2
+  - DOV_Behavior_2
+- var: V2_2_3
+  task_num: 18
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Lack of self-control
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_2
+  - DOV_Father_2
+  - DOV_Behavior_2
+- var: V2_2_4
+  task_num: 19
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Large class size
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_2
+  - DOV_Father_2
+  - DOV_Behavior_2
+- var: V2_2_5
+  task_num: 20
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Chaos in the home environment
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_2
+  - DOV_Father_2
+  - DOV_Behavior_2
+- var: V2_2_6
+  task_num: 21
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Low intelligence
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_2
+  - DOV_Father_2
+  - DOV_Behavior_2
+- var: V3_1_1
+  task_num: 22
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Keep the student in [IF DOV_School=1, SHOW from recess; IF DOV_School=2, SHOW at lunchtime]
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_3
+  - DOV_Father_3
+  - DOV_Behavior_3
+- var: V3_1_2
+  task_num: 23
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Send the student to a break room or out into the hall
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_3
+  - DOV_Father_3
+  - DOV_Behavior_3
+- var: V3_1_3
+  task_num: 24
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Refer the student to the principal's office
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_3
+  - DOV_Father_3
+  - DOV_Behavior_3
+- var: V3_1_4
+  task_num: 25
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Ignore the behavior
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_3
+  - DOV_Father_3
+  - DOV_Behavior_3
+- var: V3_1_5
+  task_num: 26
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Call the police or school resource officer
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_3
+  - DOV_Father_3
+  - DOV_Behavior_3
+- var: V3_2_1
+  task_num: 27
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Student is a troublemaker
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_3
+  - DOV_Father_3
+  - DOV_Behavior_3
+- var: V3_2_2
+  task_num: 28
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Rough neighborhood
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_3
+  - DOV_Father_3
+  - DOV_Behavior_3
+- var: V3_2_3
+  task_num: 29
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Lack of self-control
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_3
+  - DOV_Father_3
+  - DOV_Behavior_3
+- var: V3_2_4
+  task_num: 30
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Large class size
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_3
+  - DOV_Father_3
+  - DOV_Behavior_3
+- var: V3_2_5
+  task_num: 31
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Chaos in the home environment
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_3
+  - DOV_Father_3
+  - DOV_Behavior_3
+- var: V3_2_6
+  task_num: 32
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Low intelligence
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_3
+  - DOV_Father_3
+  - DOV_Behavior_3
+- var: V4_1_1
+  task_num: 33
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Keep the student in [IF DOV_School=1, SHOW from recess; IF DOV_School=2, SHOW at lunchtime]
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_4
+  - DOV_Father_4
+  - DOV_Behavior_4
+- var: V4_1_2
+  task_num: 34
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Send the student to a break room or out into the hall
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_4
+  - DOV_Father_4
+  - DOV_Behavior_4
+- var: V4_1_3
+  task_num: 35
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Refer the student to the principal's office
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_4
+  - DOV_Father_4
+  - DOV_Behavior_4
+- var: V4_1_4
+  task_num: 36
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Ignore the behavior
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_4
+  - DOV_Father_4
+  - DOV_Behavior_4
+- var: V4_1_5
+  task_num: 37
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Call the police or school resource officer
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_4
+  - DOV_Father_4
+  - DOV_Behavior_4
+- var: V4_2_1
+  task_num: 38
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Student is a troublemaker
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_4
+  - DOV_Father_4
+  - DOV_Behavior_4
+- var: V4_2_2
+  task_num: 39
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Rough neighborhood
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_4
+  - DOV_Father_4
+  - DOV_Behavior_4
+- var: V4_2_3
+  task_num: 40
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Lack of self-control
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_4
+  - DOV_Father_4
+  - DOV_Behavior_4
+- var: V4_2_4
+  task_num: 41
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Large class size
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_4
+  - DOV_Father_4
+  - DOV_Behavior_4
+- var: V4_2_5
+  task_num: 42
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Chaos in the home environment
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_4
+  - DOV_Father_4
+  - DOV_Behavior_4
+- var: V4_2_6
+  task_num: 43
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Low intelligence
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_4
+  - DOV_Father_4
+  - DOV_Behavior_4
+- var: V5_1_1
+  task_num: 44
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Keep the student in [IF DOV_School=1, SHOW from recess; IF DOV_School=2, SHOW at lunchtime]
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_5
+  - DOV_Father_5
+  - DOV_Behavior_5
+- var: V5_1_2
+  task_num: 45
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Send the student to a break room or out into the hall
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_5
+  - DOV_Father_5
+  - DOV_Behavior_5
+- var: V5_1_3
+  task_num: 46
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Refer the student to the principal's office
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_5
+  - DOV_Father_5
+  - DOV_Behavior_5
+- var: V5_1_4
+  task_num: 47
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Ignore the behavior
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_5
+  - DOV_Father_5
+  - DOV_Behavior_5
+- var: V5_1_5
+  task_num: 48
+  question: |-
+    When you discretely call attention to the behavior, the student becomes defensive. How likely are you to respond to this behavior in the following ways:
+    Call the police or school resource officer
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_5
+  - DOV_Father_5
+  - DOV_Behavior_5
+- var: V5_2_1
+  task_num: 49
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Student is a troublemaker
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_5
+  - DOV_Father_5
+  - DOV_Behavior_5
+- var: V5_2_2
+  task_num: 50
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Rough neighborhood
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_5
+  - DOV_Father_5
+  - DOV_Behavior_5
+- var: V5_2_3
+  task_num: 51
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Lack of self-control
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_5
+  - DOV_Father_5
+  - DOV_Behavior_5
+- var: V5_2_4
+  task_num: 52
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Large class size
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_5
+  - DOV_Father_5
+  - DOV_Behavior_5
+- var: V5_2_5
+  task_num: 53
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Chaos in the home environment
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_5
+  - DOV_Father_5
+  - DOV_Behavior_5
+- var: V5_2_6
+  task_num: 54
+  question: |-
+    Please indicate how likely it is that the following factors might be a cause of the problem behavior described in the vignette:
+    Low intelligence
+    Report only your answer for this item.
+  scale:
+    min: 1
+    max: 5
+    min_label: Not at all likely
+    max_label: Extremely likely
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+  condition_vars:
+  - DOV_School
+  - DOV_Name_5
+  - DOV_Father_5
+  - DOV_Behavior_5
+repeated_prompts:
+  keep: first
+  dropped: 251
+  reason: 'Each of the five vignettes draws name, father sentence and behaviour independently at random
+    (see notes), so by chance a respondent can be shown the identical vignette and asked the identical
+    item twice: 23 were. The row format cannot say which answer came first, so the first showing (lowest
+    task number) is kept and the later one dropped (QC rule 24; CONVENTIONS, ''A prompt shown twice by
+    chance'').'
+respondent_vars:
+- DOV_School
+response_recode:
+  1: 1
+  2: 2
+  3: 3
+  4: 4
+  5: 5
+missing_codes:
+- -1
+persona_label_rewrite:
+  REL1:
+    2: Evangelical or Protestant Christian (Baptist, Lutheran, Methodist, Presbyterian, Episcopalian,
+      Pentecostal, Church of Christ, etc.)
+    11: Other Christian religion
+    12: Other non-Christian religion
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: PARTY7
+  ideology: IDEO
+  religion: REL1
+  religious_attendance: REL2
+  school_taught_at: Q1
+  years_of_teaching_experience: Q2

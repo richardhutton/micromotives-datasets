@@ -1,0 +1,296 @@
+study_id: waq4m
+source: tess
+title: "Xenophobic rhetoric and its political effects on Latinos (Perez, TESS2 083)"
+data_file: Data/unz/TESS2_083_Perez_Client.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set, stage 1). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS2 083 (Efren O. Perez; Knowledge Networks KnowledgePanel), September 2011
+  (questionnaire header), US Latino adults. Deposit OSF waq4m, Perez102.zip,
+  unpacked to Data/unz/: TESS2_083_Perez_Client.sav (1,203 rows, CaseID unique),
+  the fielded questionnaire "TESS2 083 - Perez_final.docx" (Q below, from
+  textutil, Data/unz/q.txt; line numbers are q.txt's), the response-rate report
+  and the panel methodology. Proposal/Perez102.pdf is the proposal; it is NOT
+  used for any wording (its statements differ from Q's, see ANSWER KEY). No
+  picture or video carries the manipulation: the study details say "Multi-Media
+  Y", but Q prints only text for the experiment (Q 312-321) and the slider for
+  the thermometers.
+
+  SPANISH-LANGUAGE RESPONDENTS ARE NOT BUILT. The survey was bilingual (Q's
+  English and Spanish versions; respondents chose at Q1). The 508 with xspanish
+  = 2 read the statements, the outcomes and their answer options in Spanish (Q
+  621-624 and on). Rendering their rows in English would put a translation in
+  the condition, so every arm also requires xspanish = 1 (as tcg8p_owners,
+  ruled for the same reason), and those 508 rows fall outside the declared
+  arms. 695 English-language respondents remain: 220 / 239 / 236 by arm.
+
+
+  DESIGN
+
+  XTESS083: 1 control, 2 no xenophobia, 3 xenophobia (Q, Samvar and Q 312-321).
+  Between subjects, one screen. Factor: statement (none | neutral |
+  xenophobic). After it, every respondent answered the same questions, Q12 on,
+  in Q's order except the five thermometers (Q16-Q20), which were shown in a
+  random order that the .sav does not record; each thermometer is its own row
+  and no row names another, so that order is not needed (CONVENTIONS, Sequence
+  signposting).
+
+
+  CONDITION TEXT
+
+  Arms 2 and 3: Q 317 and Q 320 word-for-word, typography normalised (double
+  spaces after full stops collapsed; Q's curly quotation marks kept). The
+  opening sentence ("Before moving on to the next set of questions, I want you
+  to read a comment ...") is shared by both but is not a prefix of the control
+  arm, so it is repeated per arm, as the screen showed it. It is the
+  instrument's own lead-in and cites no position by number, so it stays.
+  Arm 1 (control, Q 314-315 "CONTROL GROUP SKIPS INTRODUCTIONS AND VIGNETTES
+  ... no introduction and vignette"): the sentinel "No stimulus was shown; the
+  question was asked of everyone."
+
+
+  OUTCOMES (11 tasks)
+
+  0-3: Q12-Q15, the "nationalist proposals", each under Q 325's display line
+  word-for-word. Q12 and Q14 are coded 1 Strongly agree .. 4 Strongly disagree,
+  Q13 and Q15 the reverse (1 Strongly disagree .. 4 Strongly agree), as Q and
+  the .sav labels print them; stored as coded, labels per outcome.
+  4-8: Q16-Q20, feeling thermometers for Latinos, Whites, Blacks, Democrats,
+  Republicans, 0-100, under Q 360's display text word-for-word (the
+  "[RANDOMIZE ORDER OF ITEMS]" directive left out). "Report only your rating
+  for this group." is OURS, added because Q 360 asks about "each group" and the
+  row is one group (as jmtyn's "Report only your answer for this statement.").
+  9: Q21, trust in government (1 Just about always .. 3 Some of the time),
+  under Q 396's display line.
+  10: Q23, likelihood of registering and voting in 2012 (1 Very likely .. 4
+  Not at all likely), asked only of unregistered citizens (Q 431); built for
+  those who answered it. Its "[ASKED ONLY OF UNREGISTERED CITIZEN LATINOS]"
+  directive is left out of the question text.
+  Missing: -1 Refused on every item, 8 Don't know on Q12-Q15 (left out of
+  those items' recodes, so dropped). Thermometers have no missing code; 8 is a
+  real rating there.
+  NOT BUILT: Q3-Q10 (identity, ancestry and home language, all asked BEFORE
+  the statement, so no arm could move them); Q22 (a profile item asked only
+  where the panel lacked it; not in the .sav); Q24-Q27 (birthplace,
+  citizenship, parents' and grandparents' birthplace: facts about the
+  respondent, which a statement cannot change; not built as persona either,
+  having no canonical persona field).
+
+
+  PERSONA
+
+  KnowledgePanel profile (PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP, PPMARIT,
+  PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET) and the panel's
+  public-affairs items XPARTY7, XIDEO, XREL1, XREL2, as a693y and 4kjtn. Among
+  the 695 English-language respondents no profile variable carries a negative
+  code, and XPARTY7 has no 9 Missing; XIDEO is blank for 9, XREL1 for 5, XREL2
+  for 6. No persona_missing is declared: no such code occurs, and a blank is
+  already empty. PPETHM is "Hispanic" for everyone (the sample is Latino). The
+  condition names no persona category: the statements are about illegal
+  immigrants and say nothing about what Latinos, a party or any group thinks.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Accepted: XTESS083 as the assignment (conf 0.99; runner-up NONE_OF_THESE
+  0.01, xspanish 0.00). xspanish is not an assignment (respondents chose their
+  language) and is used only to keep the English version. Persona columns at
+  conf >= 0.97: PPAGE, PPGENDER, PPINCIMP, PPETHM, PPWORK, PPMARIT, XREL1,
+  PPHHSIZE. Refused and Don't know non-answers on every outcome (1.00).
+  OVERRULED: education, PPEDUC (conf 0.97) over PPEDUCAT (0.02): PPEDUCAT used,
+  as in every other KnowledgePanel recipe here and the crosswalk built for it;
+  both are the same measure, PPEDUCAT its four-band grouping.
+  REVIEW: region, PPREG4 (0.49) against ppreg9 (0.38): PPREG4 used, as every
+  sibling. REVIEW: XPARTY7's '_8' (non_answer 0.24 vs answer 0.48): an unused
+  placeholder label; no 8 occurs, so it decides nothing. Jev called xppa0003
+  "Not sure" a non-answer (0.97, disagreeing with the regex); xppa0003 is not
+  mapped. Not asked by Jev (capped at 40 of 56): PPHOUSE, PPRENT, PPMSACAT,
+  PPNET and others, mapped by hand from their labels as the siblings.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set study (stage 1, US SocSci210
+  rebuild). US Congress, US Latinos, the 2012 presidential election.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): the 3 arms match the
+  fielded questionnaire (the proposal's "As a matter of public policy" occurs 0
+  times in it); 695 English-language respondents in, all 508 Spanish-language
+  out, none leaked or lost; Q13/Q15 scale direction matches the .sav labels;
+  all 11 tasks' rows and means equal the .sav.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): 3 conditions, 11,698 rows in 5 tasks:
+  Q12-Q15 pooled into one task (4,316, exactly the valid answers of all 1,203
+  respondents, Spanish included), Q16-Q18 pooled (3,609 = 3 x 1,203), Q19-Q20
+  pooled (2,406), Q21 recoded to 1 / 0 / -1 (1,175) and Q23 (192). Their
+  stimulus texts are the PROPOSAL's ("As a matter of public policy, the number
+  of illegal immigrants coming into the United States each year needs to be
+  reduced. ..."), which occurs 0 times in Q; the fielded statement is "The
+  issue of illegal immigration needs to be addressed by this Congress." They
+  keep the 508 Spanish-language respondents with English text. Ours: 6,720 rows,
+  695 English-language respondents, 11 tasks; Q12-Q15 and Q16-Q20 one row per
+  item. The run FAILS on n_rows, rows_per_condition and the distribution (the
+  Spanish rows and their Q21 recode); built without --crosscheck.
+
+condition:
+  source_vars: [XTESS083, xspanish]
+  factors: [statement]
+  considered_and_rejected:
+    xprimelan: >-
+      Language primarily spoken, a panel profile classification, not an
+      assignment.
+  arms:
+    # Q 314-315
+    - raw_values: {XTESS083: 1, xspanish: 1}
+      condition_num: 0
+      factors: {statement: none}
+      text: "No stimulus was shown; the question was asked of everyone."
+    # Q 317
+    - raw_values: {XTESS083: 2, xspanish: 1}
+      condition_num: 1
+      factors: {statement: neutral}
+      text: >-
+        Before moving on to the next set of questions, I want you to read a
+        comment made recently by a politician in our nation’s capital. A
+        prominent member of Congress made the following statement to reporters
+        the other day: “The issue of illegal immigration needs to be addressed
+        by this Congress.”
+    # Q 320
+    - raw_values: {XTESS083: 3, xspanish: 1}
+      condition_num: 2
+      factors: {statement: xenophobic}
+      text: >-
+        Before moving on to the next set of questions, I want you to read a
+        comment made recently by a politician in our nation’s capital. A
+        prominent member of Congress made the following statement to reporters
+        the other day: “The issue of illegal immigration needs to be addressed
+        by this Congress. Illegal immigrants are taking away American jobs,
+        threatening American culture, and endangering America’s national
+        security. We need to secure our borders immediately.”
+
+outcomes:
+  # Q 325-328
+  - var: Q12
+    task_num: 0
+    question: |-
+      The next few items propose some ways for Latinos to improve their general situation in the United States. After each statement, please let me know if you agree or disagree with it.
+      Latinos should always vote for Latino candidates when they run.
+    scale: {min: 1, max: 4, min_label: "Strongly agree", max_label: "Strongly disagree"}
+    response_recode: &agree {1: 1, 2: 2, 3: 3, 4: 4}
+  # Q 325, 335
+  - var: Q13
+    task_num: 1
+    question: |-
+      The next few items propose some ways for Latinos to improve their general situation in the United States. After each statement, please let me know if you agree or disagree with it.
+      Latinos should form their own political party.
+    scale: {min: 1, max: 4, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: *agree
+  # Q 325, 342
+  - var: Q14
+    task_num: 2
+    question: |-
+      The next few items propose some ways for Latinos to improve their general situation in the United States. After each statement, please let me know if you agree or disagree with it.
+      Latino children should study and maintain the Spanish language.
+    scale: {min: 1, max: 4, min_label: "Strongly agree", max_label: "Strongly disagree"}
+    response_recode: *agree
+  # Q 325, 351
+  - var: Q15
+    task_num: 3
+    question: |-
+      The next few items propose some ways for Latinos to improve their general situation in the United States. After each statement, please let me know if you agree or disagree with it.
+      Latinos should shop in Latino stores whenever possible.
+    scale: {min: 1, max: 4, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: *agree
+  # Q 360, 366
+  - var: Q16
+    task_num: 4
+    question: |-
+      Now I'd like to get your feelings toward some social groups that have been in the news these days. Using what is called a feeling thermometer, I want you to rate how you feel toward each group or individual. Ratings between 0 and 49 mean that you feel unfavorable or cool toward the group or individual. Ratings from 51 to 100 mean that you feel favorable or warm toward the group or individual. You can rate the group or individual at the 50 degree mark if you don't feel warm or cool toward them.
+      Latinos
+      Report only your rating for this group.
+    scale: {min: 0, max: 100, min_label: "unfavorable toward them", mid_label: "neutral", max_label: "favorable toward them"}
+    response_recode: &therm {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  # Q 360, 372
+  - var: Q17
+    task_num: 5
+    question: |-
+      Now I'd like to get your feelings toward some social groups that have been in the news these days. Using what is called a feeling thermometer, I want you to rate how you feel toward each group or individual. Ratings between 0 and 49 mean that you feel unfavorable or cool toward the group or individual. Ratings from 51 to 100 mean that you feel favorable or warm toward the group or individual. You can rate the group or individual at the 50 degree mark if you don't feel warm or cool toward them.
+      Whites
+      Report only your rating for this group.
+    scale: {min: 0, max: 100, min_label: "unfavorable toward them", mid_label: "neutral", max_label: "favorable toward them"}
+    response_recode: *therm
+  # Q 360, 377
+  - var: Q18
+    task_num: 6
+    question: |-
+      Now I'd like to get your feelings toward some social groups that have been in the news these days. Using what is called a feeling thermometer, I want you to rate how you feel toward each group or individual. Ratings between 0 and 49 mean that you feel unfavorable or cool toward the group or individual. Ratings from 51 to 100 mean that you feel favorable or warm toward the group or individual. You can rate the group or individual at the 50 degree mark if you don't feel warm or cool toward them.
+      Blacks
+      Report only your rating for this group.
+    scale: {min: 0, max: 100, min_label: "unfavorable toward them", mid_label: "neutral", max_label: "favorable toward them"}
+    response_recode: *therm
+  # Q 360, 382
+  - var: Q19
+    task_num: 7
+    question: |-
+      Now I'd like to get your feelings toward some social groups that have been in the news these days. Using what is called a feeling thermometer, I want you to rate how you feel toward each group or individual. Ratings between 0 and 49 mean that you feel unfavorable or cool toward the group or individual. Ratings from 51 to 100 mean that you feel favorable or warm toward the group or individual. You can rate the group or individual at the 50 degree mark if you don't feel warm or cool toward them.
+      Democrats
+      Report only your rating for this group.
+    scale: {min: 0, max: 100, min_label: "unfavorable toward them", mid_label: "neutral", max_label: "favorable toward them"}
+    response_recode: *therm
+  # Q 360, 388
+  - var: Q20
+    task_num: 8
+    question: |-
+      Now I'd like to get your feelings toward some social groups that have been in the news these days. Using what is called a feeling thermometer, I want you to rate how you feel toward each group or individual. Ratings between 0 and 49 mean that you feel unfavorable or cool toward the group or individual. Ratings from 51 to 100 mean that you feel favorable or warm toward the group or individual. You can rate the group or individual at the 50 degree mark if you don't feel warm or cool toward them.
+      Republicans
+      Report only your rating for this group.
+    scale: {min: 0, max: 100, min_label: "unfavorable toward them", mid_label: "neutral", max_label: "favorable toward them"}
+    response_recode: *therm
+  # Q 396-404
+  - var: Q21
+    task_num: 9
+    question: |-
+      Next, I’d like to get your opinions about some aspects of U.S. politics.
+      How much of the time do you think you can trust the government in Washington to do what is right—just about always, most of the time, or only some of the time?
+    scale: {min: 1, max: 3, min_label: "Just about always", mid_label: "Most of the time", max_label: "Some of the time"}
+    response_recode: {1: 1, 2: 2, 3: 3}
+  # Q 431-437
+  - var: Q23
+    task_num: 10
+    question: "How likely is it that you will register and vote in the 2012 presidential election?"
+    scale: {min: 1, max: 4, min_label: "Very likely", max_label: "Not at all likely"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+missing_codes: [-1]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: XPARTY7
+  ideology: XIDEO
+  religion: XREL1
+  religious_attendance: XREL2
