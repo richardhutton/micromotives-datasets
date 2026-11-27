@@ -62,16 +62,22 @@ notes: |-
   inside the first bullet ("additional\n$55") are layout, joined; bullets kept
   as "•". Typography normalised (double spaces).
 
-  THE STATE FILL (CONVENTIONS, "A per-respondent fill the deposit does not
-  hold", rich 10 Oct 2026). Q: "The [INSERT S_STATE FULL NAME] [IF S_STATE=
-  'New York' INSERT: state] government ... Taxpayers in [INSERT S_STATE FULL
-  NAME] [...state] will bear the costs". S_STATE is the panel's preload of the
-  respondent's state of residence. The deposit DOES hold it, as a two-letter
-  string (STATE), but the pipeline's fills read numeric codes only, so the
-  full name cannot be rendered. Two clauses of ours stand in its place,
-  true for every row: "(here the screen named the state where you live)" at
-  the first mention and "(that state)" at the second. Nothing else is added.
-  FLAGGED for rich: a string fill would let the state be named.
+  THE STATE FILL (value_fills, ruled 27 Nov 2026, rich; CONVENTIONS, "A
+  per-respondent value the deposit does hold"). Q: "The [INSERT S_STATE FULL
+  NAME] [IF S_STATE= 'New York' INSERT: state] government ... Taxpayers in
+  [INSERT S_STATE FULL NAME] [...state] will bear the costs". S_STATE is the
+  panel's preload of the respondent's state (Q's preload table: "S_STATE String
+  State"), released in the deposit as STATE, a two-letter postal code, filled for
+  all 2,008 respondents (49 codes, DC among them; none blank). The fill `state`
+  maps each code to its full name, written out below; New York maps to "New York
+  state", because the questionnaire adds "state" for New York and nowhere else, so
+  both mentions read "The New York state government" and "Taxpayers in New York
+  state". DC maps to "District of Columbia", its full name; Q's fill names the
+  full name of whatever S_STATE holds, and DC's is that (its screen then read
+  "... across the state", Q's own fixed words, kept). Only the 49 codes that occur
+  are listed, so every entry is exercised; an unlisted code would drop its row
+  and fail the build (dropped: 0). Superseded: the 26 Nov build carried "(here
+  the screen named the state where you live)" and "(that state)" in its place.
 
   THE ABOVE/BELOW FILL states something about the respondent (their area's
   opioid rate or their income, against the state median). It is the
@@ -140,6 +146,11 @@ notes: |-
   on screen and the deposit holds it as a two-letter string, which fills cannot
   read yet, so rows carry a placeholder; it waits on the per-person value fill
   pipeline change (w7mnc, m7vhz).
+  27 Nov 2026: that open item is closed. The state now prints by name through
+  `value_fills` (above); nothing else in this recipe changed.
+
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): state names now filled from STATE through a written 49-code map, every entry verified against USPS; New York reads 'New York state' as the questionnaire says; 3 DC respondents read 'District of Columbia' (DC's full name; the questionnaire says only 'full name').
 
 
   ANSWER KEY
@@ -166,7 +177,7 @@ condition:
       condition_num: 0
       factors: {basis: needs, position: above}
       text: |-
-        The (here the screen named the state where you live) government is considering a policy to fund medication-assisted treatment programs for people with substance abuse problems across the state. The cost would be $100 million total. These programs would help people affected by the opioid crisis. It would do this by providing needed medication and follow-up that can keep them off dangerous opioids and prevent deadly overdoses. Taxpayers in (that state) will bear the costs of this policy, divided up in the following way.
+        The {{state}} government is considering a policy to fund medication-assisted treatment programs for people with substance abuse problems across the state. The cost would be $100 million total. These programs would help people affected by the opioid crisis. It would do this by providing needed medication and follow-up that can keep them off dangerous opioids and prevent deadly overdoses. Taxpayers in {{state}} will bear the costs of this policy, divided up in the following way.
 
         • Taxpayers in areas with above average rates of opioid use will pay an additional $55 in taxes. In contrast, taxpayers in areas with below average rates of opioid use will pay an additional $5 in taxes.
         • Based on your ZIP code, you live in an area with an above average rate of opioid use.
@@ -174,7 +185,7 @@ condition:
       condition_num: 1
       factors: {basis: needs, position: below}
       text: |-
-        The (here the screen named the state where you live) government is considering a policy to fund medication-assisted treatment programs for people with substance abuse problems across the state. The cost would be $100 million total. These programs would help people affected by the opioid crisis. It would do this by providing needed medication and follow-up that can keep them off dangerous opioids and prevent deadly overdoses. Taxpayers in (that state) will bear the costs of this policy, divided up in the following way.
+        The {{state}} government is considering a policy to fund medication-assisted treatment programs for people with substance abuse problems across the state. The cost would be $100 million total. These programs would help people affected by the opioid crisis. It would do this by providing needed medication and follow-up that can keep them off dangerous opioids and prevent deadly overdoses. Taxpayers in {{state}} will bear the costs of this policy, divided up in the following way.
 
         • Taxpayers in areas with above average rates of opioid use will pay an additional $55 in taxes. In contrast, taxpayers in areas with below average rates of opioid use will pay an additional $5 in taxes.
         • Based on your ZIP code, you live in an area with a below average rate of opioid use.
@@ -182,7 +193,7 @@ condition:
       condition_num: 2
       factors: {basis: resource, position: above}
       text: |-
-        The (here the screen named the state where you live) government is considering a policy to fund medication-assisted treatment programs for people with substance abuse problems across the state. The cost would be $100 million total. These programs would help people affected by the opioid crisis. It would do this by providing needed medication and follow-up that can keep them off dangerous opioids and prevent deadly overdoses. Taxpayers in (that state) will bear the costs of this policy, divided up in the following way.
+        The {{state}} government is considering a policy to fund medication-assisted treatment programs for people with substance abuse problems across the state. The cost would be $100 million total. These programs would help people affected by the opioid crisis. It would do this by providing needed medication and follow-up that can keep them off dangerous opioids and prevent deadly overdoses. Taxpayers in {{state}} will bear the costs of this policy, divided up in the following way.
 
         • Taxpayers with an above average income will pay an additional $55 in taxes. In contrast, taxpayers with a below average income will pay an additional $5 in taxes.
         • Based on your income, you have an above average level of income.
@@ -190,7 +201,7 @@ condition:
       condition_num: 3
       factors: {basis: resource, position: below}
       text: |-
-        The (here the screen named the state where you live) government is considering a policy to fund medication-assisted treatment programs for people with substance abuse problems across the state. The cost would be $100 million total. These programs would help people affected by the opioid crisis. It would do this by providing needed medication and follow-up that can keep them off dangerous opioids and prevent deadly overdoses. Taxpayers in (that state) will bear the costs of this policy, divided up in the following way.
+        The {{state}} government is considering a policy to fund medication-assisted treatment programs for people with substance abuse problems across the state. The cost would be $100 million total. These programs would help people affected by the opioid crisis. It would do this by providing needed medication and follow-up that can keep them off dangerous opioids and prevent deadly overdoses. Taxpayers in {{state}} will bear the costs of this policy, divided up in the following way.
 
         • Taxpayers with an above average income will pay an additional $55 in taxes. In contrast, taxpayers with a below average income will pay an additional $5 in taxes.
         • Based on your income, you have a below average level of income.
@@ -203,6 +214,63 @@ outcomes:
 
 missing_codes: [77, 98, 99]
 response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+value_fills:
+  # S_STATE's full name, from the two-letter STATE (USPS codes). New York takes
+  # "state" after its name, as the questionnaire's fill adds it.
+  state:
+    var: STATE
+    kind: text
+    mapping:
+      AL: "Alabama"
+      AR: "Arkansas"
+      AZ: "Arizona"
+      CA: "California"
+      CO: "Colorado"
+      CT: "Connecticut"
+      DC: "District of Columbia"
+      DE: "Delaware"
+      FL: "Florida"
+      GA: "Georgia"
+      HI: "Hawaii"
+      IA: "Iowa"
+      ID: "Idaho"
+      IL: "Illinois"
+      IN: "Indiana"
+      KS: "Kansas"
+      KY: "Kentucky"
+      LA: "Louisiana"
+      MA: "Massachusetts"
+      MD: "Maryland"
+      ME: "Maine"
+      MI: "Michigan"
+      MN: "Minnesota"
+      MO: "Missouri"
+      MS: "Mississippi"
+      MT: "Montana"
+      NC: "North Carolina"
+      ND: "North Dakota"
+      NE: "Nebraska"
+      NH: "New Hampshire"
+      NJ: "New Jersey"
+      NM: "New Mexico"
+      NV: "Nevada"
+      NY: "New York state"
+      OH: "Ohio"
+      OK: "Oklahoma"
+      OR: "Oregon"
+      PA: "Pennsylvania"
+      RI: "Rhode Island"
+      SC: "South Carolina"
+      SD: "South Dakota"
+      TN: "Tennessee"
+      TX: "Texas"
+      UT: "Utah"
+      VA: "Virginia"
+      VT: "Vermont"
+      WA: "Washington"
+      WI: "Wisconsin"
+      WV: "West Virginia"
 
 persona_missing:
   GENDER: [0]

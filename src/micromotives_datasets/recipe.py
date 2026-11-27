@@ -22,12 +22,15 @@ from __future__ import annotations
 import functools
 import itertools
 import json
+import math
 import re
 from pathlib import Path
 from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, Field, model_validator
+
+_DECIMAL_WORDS = {1: "one decimal", 2: "two decimals", 3: "three decimals", 4: "four decimals"}
 
 
 class Scale(BaseModel):
@@ -59,6 +62,19 @@ class Scale(BaseModel):
         "them, when it is the opposite pole of the gender dimension being measured. "
         "The options must instead be enumerated in the question text.",
     )
+    decimals: int = Field(
+        default=0,
+        ge=0,
+        le=4,
+        description="How many decimal places an answer may carry. 0 (the default) means "
+        "whole numbers only, and a fractional answer is DROPPED, never rounded (3ydty "
+        "Q11B). Set it where the instrument itself took a decimal entry: m7vhz's offer "
+        "prices were typed in dollars and cents ('$[ACCEPT 00.00 TO 100.00]'), and about "
+        "half carry cents. The answer is then kept exactly as given, an answer with MORE "
+        "places than declared is still dropped, and the instruction says decimals are "
+        "allowed. Such an outcome takes no response_recode: an amount is not a code, and "
+        "the answer is its own value (ruled 27 Nov 2026, rich).",
+    )
 
     def instruction(self) -> str:
         """e.g. 'Only return an integer from -3 to 3 where -3 means "Very bad"...'"""
@@ -67,7 +83,11 @@ class Scale(BaseModel):
             # range. The options belong in the question, where they carry no order.
             codes = ", ".join(str(c) for c in range(self.min, self.max))
             return f"Only return one of {codes} or {self.max}, nothing else."
-        base = f"Only return an integer from {self.min} to {self.max}"
+        if self.decimals:
+            words = _DECIMAL_WORDS[self.decimals]
+            base = f"Only return a number from {self.min} to {self.max}, with up to {words}"
+        else:
+            base = f"Only return an integer from {self.min} to {self.max}"
         if self.min_label and self.max_label:
             base += f' where {self.min} means "{self.min_label}"'
             if self.mid_label:
@@ -82,6 +102,10 @@ class Scale(BaseModel):
 
     @model_validator(mode="after")
     def _check_nominal(self) -> Scale:
+        if self.nominal and self.decimals:
+            raise ValueError(
+                "a nominal scale cannot take decimals: its codes are options, not amounts"
+            )
         if self.nominal and (self.min_label or self.max_label or self.mid_label):
             raise ValueError(
                 "a nominal scale must not carry min_label/max_label/mid_label — they "
@@ -185,7 +209,7 @@ class Arm(BaseModel):
         "condition_num, which would leave it ambiguous which arm's text and factors "
         "applied.",
     )
-    raw_values: dict[str, int | list[int]] | None = Field(
+    raw_values: dict[str, int | list[int | None] | None] | None = Field(
         default=None,
         description="Value of EACH source variable, when the assignment is split across "
         "several (a 2x2 held as two separate randomisation variables). Use with "
@@ -193,10 +217,15 @@ class Arm(BaseModel):
         "b3ve6 draws 'number of children' as codes 1-10 of which 1-4 all display '0' (to "
         "weight the draw), and one arm per code would put identical text under different "
         "condition numbers, which QC rightly fails. Every code combination is a key, and "
-        "each is still checked for uniqueness across arms.",
+        "each is still checked for uniqueness across arms.\n\n"
+        "`null` means BLANK in the data (ruled 27 Nov 2026, rich): t8xq7 records the order "
+        "of its frames in DOV_C01E..H_Split only for arms 5-8, and the variables are empty "
+        "for arms 1-4, so those arms key on the blank. A blank matches only an arm that "
+        "declares null for that variable, so a recipe that declares none behaves exactly "
+        "as before: a respondent with a blank assignment cell gets no arm.",
     )
 
-    def keys(self, source_vars: list[str]) -> list[tuple[int, ...]]:
+    def keys(self, source_vars: list[str]) -> list[tuple[int | None, ...]]:
         """Every assignment key this arm answers to under `source_vars`."""
         assert self.raw_values is not None
         parts = [
@@ -749,7 +778,7 @@ class Condition(BaseModel):
         """The lookup key for a respondent's assignment codes."""
         return tuple(values[v] for v in self.variables)
 
-    def by_raw(self) -> dict[tuple[int, ...], Arm]:
+    def by_raw(self) -> dict[tuple[int | None, ...], Arm]:
         """Arms indexed by their assignment key (a 1-tuple in the usual case).
 
         Empty under the witness design, which has no codes to index by. The melt
@@ -757,7 +786,7 @@ class Condition(BaseModel):
         """
         if self.witnessed:
             return {}
-        out: dict[tuple[int, ...], Arm] = {}
+        out: dict[tuple[int | None, ...], Arm] = {}
         for arm in self.arms:
             if self.source_vars:
                 for key in arm.keys(self.source_vars):
@@ -811,6 +840,164 @@ class Outcome(BaseModel):
         description="Per-item equivalent of Condition.source_vars, for a within-subject "
         "factorial. Must list the same factors in the same order.",
     )
+
+
+# A value fill's marker in condition or outcome text: `{{name}}`. Double braces,
+# because a template's dimensions already own single ones, and no built row held
+# either before fills existed (measured over every parquet, 27 Nov 2026).
+FILL_MARKER = re.compile(r"\{\{(\w+)\}\}")
+# Anything that LOOKS like a marker. A malformed one (`{{ state }}`, `{{state}`)
+# matches this and not FILL_MARKER, and would otherwise ship as literal braces.
+FILL_LIKE = re.compile(r"\{\{|\}\}")
+# The number formats a fill may name: a thousands separator or not, then either
+# whole numbers (`d`) or a fixed count of decimals (`.2f`). Nothing that pads,
+# signs, scales or rounds to significant figures.
+_NUMBER_FORMAT = re.compile(r",?(?:d|\.[0-9]f)")
+
+
+class ValueFill(BaseModel):
+    """A per-respondent VALUE written into condition or outcome text at `{{name}}`.
+
+    `respondent_vars` resolves questionnaire directives against numeric codes
+    (`[IF PPGENDER=2 INSERT: you]`), which cannot say a dollar amount, a firm's
+    name or a US state: the value itself has to reach the text. v6nhw's screen read
+    "The [INSERT S_STATE FULL NAME] government", the deposit holds the state as a
+    two-letter string, and until this existed the rows carried "(here the screen
+    named the state where you live)" instead (ledger 27; ruled 27 Nov 2026, rich).
+
+    The value is read, never inferred: a number renders exactly as stored, in a
+    declared format that may not drop a digit, and a string renders word-for-word
+    or through a `mapping` written out in the recipe. A respondent with no value,
+    or one the mapping does not list, never gets a row with a hole in it: the row
+    is dropped and counted against `dropped`, or the recipe states the `fallback`
+    clause that takes the value's place.
+    """
+
+    var: str = Field(description="Variable holding the value (case-insensitive).")
+    kind: Literal["number", "text"] = Field(
+        description="`number`: a numeric cell (or a numeral inside a string, with `split`), "
+        "rendered in `format`. `text`: a string cell, rendered word-for-word or through "
+        "`mapping`. A numeric cell under `text` is refused, since str(46.0) is '46.0'."
+    )
+    format: str | None = Field(
+        default=None,
+        description="`number` only, and required there: `d` or `,d` for whole numbers, "
+        "`.2f` or `,.2f` for a fixed count of decimals (`,` adds a thousands separator). "
+        "A value the format would round fails the build: '12.345' through `.2f` is a "
+        "number nobody saw.",
+    )
+    split: str | None = Field(
+        default=None,
+        description="Separator, when one cell holds several values: w7mnc stores the five "
+        "firms' true figures as '46;80;69;98;65'. Use with `index`.",
+    )
+    index: int | None = Field(
+        default=None, ge=0, description="0-based position to take after `split`."
+    )
+    mapping: dict[str, str] | None = Field(
+        default=None,
+        description="`text` only: source value -> the words the screen showed, written out "
+        "in full (v6nhw: 'OH' -> 'Ohio', 'NY' -> 'New York state', as the questionnaire "
+        "adds 'state' for New York only). A value not listed is unresolved, never passed "
+        "through.",
+    )
+    fallback: str | None = Field(
+        default=None,
+        description="A clause of ours, true for every row it lands on, used when the value "
+        "is blank or unmapped (CONVENTIONS, 'A per-respondent fill the deposit does not "
+        "hold'). Without one, such rows are dropped and counted.",
+    )
+    dropped: int = Field(
+        default=0,
+        ge=0,
+        description="Exactly how many rows this fill drops for want of a value. Declared so "
+        "the drop is never silent: a different count fails the build (the "
+        "`repeated_prompts` and `ambiguous_routing` pattern). Must be 0 with a fallback.",
+    )
+
+    @model_validator(mode="after")
+    def _check(self) -> ValueFill:
+        if self.kind == "number":
+            if self.format is None:
+                raise ValueError(f"fill on {self.var!r}: a number needs an explicit `format`")
+            if not _NUMBER_FORMAT.fullmatch(self.format):
+                raise ValueError(
+                    f"fill on {self.var!r}: format {self.format!r} is not one of d, ,d, .Nf, ,.Nf"
+                )
+            if self.mapping is not None:
+                raise ValueError(
+                    f"fill on {self.var!r}: a number renders as stored; `mapping` is for text"
+                )
+        elif self.format is not None:
+            raise ValueError(f"fill on {self.var!r}: `format` is for kind number only")
+        if (self.split is None) != (self.index is None):
+            raise ValueError(f"fill on {self.var!r}: `split` and `index` go together")
+        if self.fallback is not None:
+            if not self.fallback.strip():
+                raise ValueError(f"fill on {self.var!r}: an empty fallback is a silent blank")
+            if self.dropped:
+                raise ValueError(
+                    f"fill on {self.var!r}: a fallback means no row is dropped, so `dropped` "
+                    "must be 0"
+                )
+        for words in [*(self.mapping or {}).values(), self.fallback or "x"]:
+            if not words.strip() or FILL_LIKE.search(words) or "[" in words or "]" in words:
+                raise ValueError(
+                    f"fill on {self.var!r}: {words!r} is empty or carries a bracket or brace"
+                )
+        return self
+
+    def render(self, raw: Any) -> str | None:
+        """The words this value puts on screen, or None when there is no value to put.
+
+        None covers a blank cell, an empty element after `split`, a missing position
+        and a value `mapping` does not list. A value that cannot be rendered as
+        declared (a numeric cell under `text`, a non-number under `number`, a number
+        the format would round) is a recipe error and raises.
+        """
+        if raw is None or (isinstance(raw, float) and raw != raw):
+            return None
+        value: Any = raw
+        if self.split is not None:
+            parts = str(raw).split(self.split)
+            assert self.index is not None
+            if self.index >= len(parts):
+                return None
+            value = parts[self.index]
+        if isinstance(value, str):
+            value = value.strip()
+            if not value:
+                return None
+        if self.kind == "text":
+            if not isinstance(value, str):
+                raise ValueError(
+                    f"fill on {self.var!r}: {value!r} is not a string; use kind: number"
+                )
+            if self.mapping is None:
+                return value
+            return self.mapping.get(value)
+        try:
+            number = float(value)
+        except (TypeError, ValueError):
+            raise ValueError(f"fill on {self.var!r}: {value!r} is not a number") from None
+        if not math.isfinite(number):
+            return None
+        assert self.format is not None
+        if self.format.endswith("d"):
+            if number != int(number):
+                raise ValueError(
+                    f"fill on {self.var!r}: {value!r} is not whole, so format "
+                    f"{self.format!r} would round it"
+                )
+            text = format(int(number), self.format)
+        else:
+            text = format(number, self.format)
+        if float(text.replace(",", "")) != number:
+            raise ValueError(
+                f"fill on {self.var!r}: format {self.format!r} renders {value!r} as {text!r}, "
+                "which is not the stored value"
+            )
+        return text
 
 
 class Recipe(BaseModel):
@@ -908,6 +1095,12 @@ class Recipe(BaseModel):
         "parsed by `sources.quex`, which REFUSES anything outside its measured "
         "grammar rather than guessing.",
     )
+    value_fills: dict[str, ValueFill] = Field(
+        default_factory=dict,
+        description="Fill name -> the per-respondent value it writes at `{{name}}` in "
+        "condition or outcome text. See `ValueFill`. Every marker must name a declared "
+        "fill and every declared fill must be placed somewhere.",
+    )
     persona_label_rewrite: dict[str, dict[int, str]] = Field(
         default_factory=dict,
         description="Source variable -> {code: replacement label}. Use this when the "
@@ -916,6 +1109,84 @@ class Recipe(BaseModel):
         "is a genuine response wearing an instruction. Dropping it would lose the "
         "answer; rewriting keeps it.",
     )
+
+    def texts(self) -> list[tuple[str, str]]:
+        """Every piece of condition or outcome text the recipe writes, labelled.
+
+        The places a `{{fill}}` marker may sit. Kept in one list so the validator
+        and anything else asking "where could a marker hide" read the same places.
+        """
+        out: list[tuple[str, str]] = []
+        cond = self.condition
+        if cond.shared_context:
+            out.append(("shared_context", cond.shared_context))
+        for arm in cond.arms:
+            out.append((f"arm {arm.label} text", arm.text))
+            if arm.outcome_question:
+                out.append((f"arm {arm.label} outcome_question", arm.outcome_question))
+            for task, item in arm.items.items():
+                if item.condition_text:
+                    out.append((f"arm {arm.label} item {task} condition_text", item.condition_text))
+                if item.outcome_question:
+                    out.append(
+                        (f"arm {arm.label} item {task} outcome_question", item.outcome_question)
+                    )
+        for o in self.outcomes:
+            out.append((f"outcome task_num={o.task_num} question", o.question))
+        return out
+
+    def _check_decimals(self) -> None:
+        """An amount answered in decimals is its own value: no recode may claim it.
+
+        A recode on such an outcome would be dead text that reads as live, since
+        the melt keeps the amount as given (`Scale.decimals`).
+        """
+        cond = self.condition
+        if not (
+            any(o.scale.decimals for o in self.outcomes)
+            or any(a.scale is not None and a.scale.decimals for a in cond.arms)
+            or any(
+                it.scale is not None and it.scale.decimals
+                for a in cond.arms
+                for it in a.items.values()
+            )
+        ):
+            return
+        for outcome in self.outcomes:
+            for arm in cond.arms:
+                if not self.scale_for(outcome, arm).decimals:
+                    continue
+                item = self.item_for(outcome, arm)
+                if outcome.response_recode is not None or (
+                    item is not None and item.response_recode is not None
+                ):
+                    raise ValueError(
+                        f"{self.study_id}: task_num={outcome.task_num} is answered in "
+                        "decimals, so it takes no response_recode: the amount is the answer"
+                    )
+
+    def _check_fills(self) -> None:
+        """Every `{{marker}}` names a declared fill, and every fill is placed."""
+        placed: set[str] = set()
+        for where, text in self.texts():
+            names = FILL_MARKER.findall(text)
+            stray = FILL_LIKE.findall(FILL_MARKER.sub("", text))
+            if stray:
+                raise ValueError(
+                    f"{self.study_id}: {where} has a malformed fill marker; write {{{{name}}}}"
+                )
+            for name in names:
+                if name not in self.value_fills:
+                    raise ValueError(
+                        f"{self.study_id}: {where} places {{{{{name}}}}}, which no "
+                        "value_fills entry declares"
+                    )
+            placed.update(names)
+        unplaced = sorted(set(self.value_fills) - placed)
+        if unplaced:
+            raise ValueError(
+                f"{self.study_id}: value_fills {unplaced} are declared but placed nowhere"
+            )
 
     def _check_assignment(self) -> None:
         """A recipe declares its assignment exactly one way, and declares it fully.
@@ -993,6 +1264,8 @@ class Recipe(BaseModel):
         if len(set(nums)) != len(nums):
             raise ValueError(f"duplicate condition_num in {self.study_id}: {nums}")
         self._check_assignment()
+        self._check_fills()
+        self._check_decimals()
         # Arm codes, and their uniqueness. Skipped entirely under the witness
         # design, which declares no codes at all — `_check_assignment` has
         # already proved its witnesses are complete and distinct.
@@ -1011,7 +1284,7 @@ class Recipe(BaseModel):
                     raise ValueError(f"{self.study_id}: an arm declares both `raw` and `raws`")
             # Build the key list from the arms directly — by_raw() is a dict, so
             # duplicates would silently collapse and never be caught.
-            keys: list[tuple[int, ...]] = []
+            keys: list[tuple[int | None, ...]] = []
             for arm in self.condition.arms:
                 if self.condition.source_vars:
                     # Every combination separately, as for `raws` below.
@@ -1021,7 +1294,7 @@ class Recipe(BaseModel):
                     # caught — the whole point of this check.
                     keys.extend((c,) for c in arm.raws)
                 else:
-                    keys.append((arm.raw,))  # type: ignore[arg-type]
+                    keys.append((arm.raw,))
             if len(set(keys)) != len(keys):
                 raise ValueError(f"duplicate raw arm code in {self.study_id}: {keys}")
         tasks = [o.task_num for o in self.outcomes]

@@ -96,6 +96,12 @@ class Row(BaseModel):
         description="True when the codes are an unordered choice, not a scale. Every "
         "code from scale_min to scale_max is valid either way.",
     )
+    scale_decimals: int = Field(
+        default=0,
+        description="Decimal places a valid answer may carry: 0 for whole codes (every "
+        "study before 27 Nov 2026), 2 for an amount typed in dollars and cents (m7vhz). "
+        "From Scale.decimals, the same call that states it in the instruction.",
+    )
     factors: dict[str, str] = Field(
         default_factory=dict,
         description="The design factor levels this row's arm expressed, e.g. "

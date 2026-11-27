@@ -1,0 +1,360 @@
+study_id: ef6my
+source: tess
+title: "Social Costs and Young People's Support for Pro-Women Policies (Ostfeld, TESS Teen 060)"
+data_file: "a/8041.060_TESS 060 Morell.sav"
+# AmeriSpeak Teen, ages 13-17: real ages kept (rich, 27 Nov 2026). See notes, SAMPLE.
+min_respondent_age: 13
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study: stage-1 training). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS Teen 060 (Mara Ostfeld; NORC AmeriSpeak Teen panel, web only), one
+  block of the shared "TESS Teen 1" survey (8041.060/068/071), in field 20
+  November 2020 to March 2021 (project report). Respondents are 13-17 years
+  old. The .sav has 800 rows, CaseId unique. Deposit OSF ef6my: Morell1263.zip
+  (unpacked to a/) holds the .sav, .dta, .csv, the codebook (xlsx), the
+  project report, the IRB letter, the programming questionnaire "8041.00_60_
+  TESS Teen 1_v7clean.docx" (Q below, from textutil, data/raw/ef6my/
+  survey.txt; line numbers 1-based) and "Tess Spec 081720.docx" (the
+  researcher's specification, data/raw/ef6my/spec.txt; not used for wording).
+  Proposal/Morell1263.pdf is the proposal. The docx's two images are NORC
+  title-page art; no picture is part of the stimulus.
+
+  WHICH DOCUMENT IS THE FIELDED ONE. Q is NORC's "final programming
+  questionnaire" (project report), but the .sav's labels show it was edited
+  after v7: T60_9 asks about the 2020 vote with Joe Biden (Q: 2016, Hillary
+  Clinton), T60_5 reads "To what extent do you think ..." (Q: "Do you think
+  ..."), T60_7 "which one or two primarily take(s) care of you" (Q: "who
+  primarily takes care of you"). For the STIMULUS, T60_2, Q is the only full
+  text, and the .sav's own T60_2 label (the control arm's last sentence)
+  agrees with Q word-for-word ("before you go to school"; the spec has
+  "before going to school"), so Q is taken as the authority for the arm text.
+  For OUTCOME wording, where Q and the .sav disagree the .sav label is
+  followed (it carries the post-v7 edits); only T60_5 is affected among the
+  built outcomes.
+
+  SAMPLE: AmeriSpeak Teen, ages 13-17 (AGE 13: 100, 14: 144, 15: 160, 16:
+  229, 17: 167; real ages, no value labels). rich ruled on 27 Nov 2026 that
+  the SocSci210 rebuild keeps the AmeriSpeak Teen studies with their real
+  ages, so min_respondent_age is 13 (QC rule 20's floor for this recipe
+  only). The same 800 respondents answered the Chu block (yc2qb): the three
+  TESS Teen 1 deposits share one sample.
+
+
+  DESIGN
+
+  P_TREAT60 (preload; Q 201-209): 1 family member x pro (168), 2 family
+  member x anti (169), 3 superintendent x pro (157), 4 superintendent x anti
+  (144), 5 control: family member x healthy breakfast (162).
+  condition_num = P_TREAT60 - 1. Factors: target (family_member |
+  superintendent), message (pro_speaking_out | anti_quick_to_accuse |
+  healthy_breakfast_control).
+  Arms 1, 2 and 5 first answer T60_1 ("Think of a close family member whom you
+  look up to. Who is this person?", Mother .. Other family member); arms 3
+  and 4 answer T60_1A (familiarity with the local school superintendent).
+  Then T60_2, a writing task whose prompt names that person.
+  The Ostfeld block was one of three blocks shown in random order (Q
+  274-281); the other two (Chu, Vraga) are other TESS studies and not in this
+  deposit, so whether a respondent had seen them first is not known and not
+  stated. "Switching to a new subject now." (shown only when the block was
+  not first) is mechanics and left out.
+
+
+  CONDITION TEXT
+
+  Each arm: the pre-task question, then the T60_2 screen word-for-word (Q
+  352-378; the sexism definition shown to arms 1-4, Q 352's "P_TREAT60=1,2,34"
+  being Q's typo for 1,2,3,4 as the spec confirms), then that arm's paragraph
+  and writing prompt. Fills: [INSERT_T60] is resolved per respondent from the
+  .sav's own INSERT_T60 (1 "your mother" .. 10 "your other family member", 11
+  "a close family member" for the one T60_1 skip), exactly Q's COMPUTE table
+  (Q 335-347), through respondent_vars. Arms 3-4 print "your school
+  superintendent" (Q 364-370).
+  ADDED BY US (CONVENTIONS, "Narrating what the respondent did"): "You were
+  asked: " before the quoted pre-task question, and "You were then shown:"
+  before the T60_2 screen. The answer to T60_1 is not narrated; it reaches
+  the row only as the fill the screen itself printed. T60_1's and T60_1A's
+  answer options are not listed.
+  Typography: Q's em dash in "a person-looking down" becomes a hyphen
+  (unspaced, as Q); curly apostrophes straightened. <UNBOLD> tags dropped.
+
+
+  OUTCOMES (10 tasks)
+
+  0-7: T60_3A-H, eight statements in one grid, 1 Strongly agree .. 5
+  Strongly disagree, the grid stem plus the statement plus "Report only your
+  answer for this statement." (ours; CONVENTIONS, "One stem, several labelled
+  answer fields"). Q randomised the item order; each row carries one.
+  8: T60_4, interest in politics, 1 Very interested .. 5 Not at all.
+  9: T60_5, feminism harmful or beneficial to your position, 1 Very harmful
+  .. 7 Very beneficial; wording from the .sav label (see above).
+  Missing: 77, 98, 99 (only 98 occurs; 1-4 per item).
+  NOT BUILT: T60_1, T60_1A (before the manipulation); T60_2 (free text);
+  T60_6 (religious attendance BEFORE the pandemic: a report of past
+  behaviour the condition could not move); T60_7 and T60_9 (multi-select,
+  stored as yes/no flags per option); T60_8 (whether the caregiver named in
+  T60_7 is employed: a fact about another person, asked of 762); T60_10, the
+  manipulation check ("Do you think [person] is more concerned about young
+  women ... or young men ...?"), whose answer the writing prompt states
+  (CONVENTIONS, Attention and recall checks).
+
+
+  PERSONA
+
+  AmeriSpeak Teen preloads: AGE, GENDER, RACETHNICITY, INCOME (household),
+  REGION4, METRO, INTERNET, HOUSING, HOME_TYPE, PHONESERVICE, HHSIZE, and
+  PEDU, the PARENT's highest education, mapped to its own field
+  `parent_education` and never to `education`, which would describe the
+  teen. No marital status, employment, party, ideology or religion exists
+  for these respondents. HHSIZE has no value labels and tops out at 6, which
+  holds 403 of 800; 201 of those 403 have HH01+HH25+HH612+HH1317+HH18OV
+  summing to more than six, while no code 2-5 sums above its own value. So 6
+  is the AmeriSpeak top code ("six or more") and is rewritten to read "6 or
+  more" (persona_label_rewrite), as rich ruled on 27 Nov 2026 (CONVENTIONS,
+  "Household size top codes").
+
+
+  JEV (recipe_prep, 26 Nov 2026; run with --file on the .sav, as the deposit
+  also has a .dta)
+
+  Assignment: P_TREAT60 (0.89), accepted.
+  Persona accepted: AGE, GENDER, INCOME, RACETHNICITY, HHSIZE (1.00).
+  OVERRULED: employment, T60_8 (0.85): that is whether the teen's mother or
+  other caregiver is employed, an outcome-section question about someone
+  else, not the respondent's employment; left out. Education, a REVIEW, PEDU
+  (0.66, NONE_OF_THESE 0.23): PEDU is the parent's education; kept, but as
+  `parent_education`, not `education` (Jev's runner-up, none of these, was
+  right for the teen's own education). Region, a REVIEW, REGION9 (0.40) vs
+  REGION4 (0.45): REGION4, as every AmeriSpeak recipe and its crosswalk.
+  Non-answers: 77/98/99 on every item, accepted; T60_8 "Not sure" (0.92) is
+  moot (not built). Not asked by Jev (capped at 40 of 66): METRO, INTERNET,
+  HOUSING, HOME_TYPE, PHONESERVICE, PEDU's labels and others; mapped by hand.
+  Section 4: Jev found no questionnaire (the .docx is inside a/ and not
+  converted where it looks); the directives were read by hand (Q 274-281,
+  288, 294, 312, 320, 333-347, 352-372, 483): none but P_TREAT60, the block
+  order and the INSERT_T60 fill gates stimulus text.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set study (stage 1, US SocSci210
+  rebuild). US school superintendents; T60_3D names "American society".
+
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): teen panel with real ages (min_respondent_age 13, rich 27 Nov 2026); responses match all 10 tasks; the family-member fill equals each respondent's on-screen INSERT_T60 in all 4,979 rows. The fill is what the screen showed (3muqx precedent), unlike cdgp2, whose items state the respondent's own vote.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026): PASS on every number. 7,980 rows, 5
+  conditions x 10 tasks, the same outcomes as ours (T60_3A-H, T60_4,
+  T60_5); rows per condition and task and the response distribution equal.
+  Their condition text is a one-line paraphrase that no respondent read
+  ("You thought about what a close family member you look up to might say
+  about supporting young women who report inappropriate treatment by men" /
+  "... not judging young men based on unproven allegations of sexual
+  harassment"), it names no family member (the screen named the one the
+  respondent chose), and it drops the sexism definition and the writing
+  prompt.
+  Our own check: every row's arm equals P_TREAT60, every response equals
+  the .sav, and every family-member arm's two fills equal the respondent's
+  own INSERT_T60 label.
+  BUILD STATUS (27 Nov 2026, after rich's teen-panel ruling): QC PASS with
+  no warnings, crosscheck PASS on every number, 7,980 rows. Re-derived by a
+  separate script: every arm equals P_TREAT60 - 1, every response equals the
+  .sav, every family-member row prints its own INSERT_T60 label in both
+  places (the one respondent with fill 11 also has "a close family member"
+  in the pre-task question, as Q does), no bracket survives, and every
+  paragraph of every arm's text, our two narration phrases aside, is found
+  in Q word-for-word after typography is normalised. Ages 13-17; household
+  size "6 or more" for 403 respondents.
+condition:
+  source_var: P_TREAT60
+  factors: [target, message]
+  considered_and_rejected:
+    INSERT_T60: "the per-respondent family-member fill (from T60_1, asked before the text), resolved in the arm text through respondent_vars; not an assignment"
+    INS_T60_10: "the fill for T60_10, the manipulation check, which is not built"
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {target: family_member, message: pro_speaking_out}
+      text: |-
+        You were asked: "Think of a close family member whom you look up to. Who is this person?"
+
+        You were then shown:
+
+        People disagree about what sexism is and how big of a problem it is.
+
+        One definition of sexism is discrimination based on the gender of a person-looking down on someone because they are male or female. According to this view, sexism could affect how a person is treated at school, at a job, in sports, while attending a party and so on.
+
+        Over the past few years, many people have applauded young women for having the courage to speak out against sexism, helping young men realize the importance of reflecting on their behavior. Imagine [IF INSERT_T60=1, SHOW your mother; IF INSERT_T60=2, SHOW your father; IF INSERT_T60=3, SHOW your grandmother; IF INSERT_T60=4, SHOW your grandfather; IF INSERT_T60=5, SHOW your sister; IF INSERT_T60=6, SHOW your brother; IF INSERT_T60=7, SHOW your aunt; IF INSERT_T60=8, SHOW your uncle; IF INSERT_T60=9, SHOW your cousin; IF INSERT_T60=10, SHOW your other family member; IF INSERT_T60=11, SHOW a close family member] talking about the importance of young women speaking out about sexism.
+
+        Please write down three or more sentences outlining things that [IF INSERT_T60=1, SHOW your mother; IF INSERT_T60=2, SHOW your father; IF INSERT_T60=3, SHOW your grandmother; IF INSERT_T60=4, SHOW your grandfather; IF INSERT_T60=5, SHOW your sister; IF INSERT_T60=6, SHOW your brother; IF INSERT_T60=7, SHOW your aunt; IF INSERT_T60=8, SHOW your uncle; IF INSERT_T60=9, SHOW your cousin; IF INSERT_T60=10, SHOW your other family member; IF INSERT_T60=11, SHOW a close family member] might say about why it is important for young women to speak out against sexism.
+    - raw: 2
+      condition_num: 1
+      factors: {target: family_member, message: anti_quick_to_accuse}
+      text: |-
+        You were asked: "Think of a close family member whom you look up to. Who is this person?"
+
+        You were then shown:
+
+        People disagree about what sexism is and how big of a problem it is.
+
+        One definition of sexism is discrimination based on the gender of a person-looking down on someone because they are male or female. According to this view, sexism could affect how a person is treated at school, at a job, in sports, while attending a party and so on.
+
+        Over the past few years, many people have said that young women are too sensitive and quick to accuse young men of sexism, making young men feel like they have to walk on eggshells to not offend those women. Imagine [IF INSERT_T60=1, SHOW your mother; IF INSERT_T60=2, SHOW your father; IF INSERT_T60=3, SHOW your grandmother; IF INSERT_T60=4, SHOW your grandfather; IF INSERT_T60=5, SHOW your sister; IF INSERT_T60=6, SHOW your brother; IF INSERT_T60=7, SHOW your aunt; IF INSERT_T60=8, SHOW your uncle; IF INSERT_T60=9, SHOW your cousin; IF INSERT_T60=10, SHOW your other family member; IF INSERT_T60=11, SHOW a close family member] talking about the importance of not being so quick to judge young men.
+
+        Please write down three or more sentences outlining things that [IF INSERT_T60=1, SHOW your mother; IF INSERT_T60=2, SHOW your father; IF INSERT_T60=3, SHOW your grandmother; IF INSERT_T60=4, SHOW your grandfather; IF INSERT_T60=5, SHOW your sister; IF INSERT_T60=6, SHOW your brother; IF INSERT_T60=7, SHOW your aunt; IF INSERT_T60=8, SHOW your uncle; IF INSERT_T60=9, SHOW your cousin; IF INSERT_T60=10, SHOW your other family member; IF INSERT_T60=11, SHOW a close family member] might say about why young women should not be too sensitive or quick to accuse young men of sexism.
+    - raw: 3
+      condition_num: 2
+      factors: {target: superintendent, message: pro_speaking_out}
+      text: |-
+        You were asked: "Think of your local school superintendent (the administrator in charge of the public schools in your school district). How familiar are you with this person?"
+
+        You were then shown:
+
+        People disagree about what sexism is and how big of a problem it is.
+
+        One definition of sexism is discrimination based on the gender of a person-looking down on someone because they are male or female. According to this view, sexism could affect how a person is treated at school, at a job, in sports, while attending a party and so on.
+
+        Over the past few years, many people have applauded young women for having the courage to speak out against sexism, helping young men realize the importance of reflecting on their behavior. Imagine your school superintendent talking about the importance of young women speaking out about sexism.
+
+        Please write down three or more sentences outlining things that your school superintendent might say about why it is important for young women to speak out against sexism.
+    - raw: 4
+      condition_num: 3
+      factors: {target: superintendent, message: anti_quick_to_accuse}
+      text: |-
+        You were asked: "Think of your local school superintendent (the administrator in charge of the public schools in your school district). How familiar are you with this person?"
+
+        You were then shown:
+
+        People disagree about what sexism is and how big of a problem it is.
+
+        One definition of sexism is discrimination based on the gender of a person-looking down on someone because they are male or female. According to this view, sexism could affect how a person is treated at school, at a job, in sports, while attending a party and so on.
+
+        Over the past few years, many people have said that young women are too sensitive and quick to accuse young men of sexism, making young men feel like they have to walk on eggshells to not offend those women. Imagine your school superintendent talking about the importance of not being so quick to judge young men.
+
+        Please write down three or more sentences outlining things that your school superintendent might say about why young women should not be too sensitive or quick to accuse young men of sexism.
+    - raw: 5
+      condition_num: 4
+      factors: {target: family_member, message: healthy_breakfast_control}
+      text: |-
+        You were asked: "Think of a close family member whom you look up to. Who is this person?"
+
+        You were then shown:
+
+        People disagree about what a healthy breakfast is and how important it is to eat a healthy breakfast.
+
+        One definition of a healthy breakfast is a meal that is rich in whole grains, fiber, and protein while low in added sugar. According to this view, a healthy breakfast could affect kids' attention span, concentration, energy, memory and so on.
+
+        Over the past few years, many people have said that a healthy breakfast is important and that not eating before going to school can have negative effects on students' ability to learn. Imagine [IF INSERT_T60=1, SHOW your mother; IF INSERT_T60=2, SHOW your father; IF INSERT_T60=3, SHOW your grandmother; IF INSERT_T60=4, SHOW your grandfather; IF INSERT_T60=5, SHOW your sister; IF INSERT_T60=6, SHOW your brother; IF INSERT_T60=7, SHOW your aunt; IF INSERT_T60=8, SHOW your uncle; IF INSERT_T60=9, SHOW your cousin; IF INSERT_T60=10, SHOW your other family member; IF INSERT_T60=11, SHOW a close family member] speaking out about the importance of eating a healthy breakfast before going to school.
+
+        Please write down three or more sentences outlining things that [IF INSERT_T60=1, SHOW your mother; IF INSERT_T60=2, SHOW your father; IF INSERT_T60=3, SHOW your grandmother; IF INSERT_T60=4, SHOW your grandfather; IF INSERT_T60=5, SHOW your sister; IF INSERT_T60=6, SHOW your brother; IF INSERT_T60=7, SHOW your aunt; IF INSERT_T60=8, SHOW your uncle; IF INSERT_T60=9, SHOW your cousin; IF INSERT_T60=10, SHOW your other family member; IF INSERT_T60=11, SHOW a close family member] might say about the importance of eating a healthy breakfast before you go to school.
+
+outcomes:
+  - var: T60_3A
+    task_num: 0
+    question: |-
+      Please indicate how much you agree or disagree with the following statements:
+      Boys will be boys. A man shouldn't suffer in his career for something he did when he was young.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+    response_recode: &five {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: T60_3B
+    task_num: 1
+    question: |-
+      Please indicate how much you agree or disagree with the following statements:
+      Employers should have the right to pay employees what they believe is fair and appropriate, even if women and men are sometimes paid different amounts for doing similar work.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+    response_recode: *five
+  - var: T60_3C
+    task_num: 2
+    question: |-
+      Please indicate how much you agree or disagree with the following statements:
+      Because of past discrimination, employers should make special efforts to hire and promote qualified women.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+    response_recode: *five
+  - var: T60_3D
+    task_num: 3
+    question: |-
+      Please indicate how much you agree or disagree with the following statements:
+      Growing numbers of newcomers from other countries strengthen American society.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+    response_recode: *five
+  - var: T60_3E
+    task_num: 4
+    question: |-
+      Please indicate how much you agree or disagree with the following statements:
+      Feminine hygiene products (like tampons and pads) should be available free of charge in all school and workplace restrooms.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+    response_recode: *five
+  - var: T60_3F
+    task_num: 5
+    question: |-
+      Please indicate how much you agree or disagree with the following statements:
+      There is too much concern about sexism.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+    response_recode: *five
+  - var: T60_3G
+    task_num: 6
+    question: |-
+      Please indicate how much you agree or disagree with the following statements:
+      Many women who claim to be asking for equality are actually seeking special favors, such as policies that favor women over men.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+    response_recode: *five
+  - var: T60_3H
+    task_num: 7
+    question: |-
+      Please indicate how much you agree or disagree with the following statements:
+      Women should be protected and cherished by men.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+    response_recode: *five
+  - var: T60_4
+    task_num: 8
+    question: "How interested are you in politics?"
+    scale: {min: 1, max: 5, min_label: "Very interested", mid_label: "Slightly interested", max_label: "Not at all interested"}
+    response_recode: *five
+  - var: T60_5
+    task_num: 9
+    question: "To what extent do you think the changes that feminists promote are beneficial or harmful to your position in society?"
+    scale: {min: 1, max: 7, min_label: "Very harmful", mid_label: "Neutral", max_label: "Very beneficial"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+
+respondent_vars: [INSERT_T60]
+
+missing_codes: [77, 98, 99]
+# Every outcome declares its own recode; this default is never reached.
+response_recode: {1: 1}
+
+persona_label_rewrite:
+  # 6 is the AmeriSpeak top code, six or more: it reads "6 or more", never "6" (rich, 27 Nov 2026).
+  HHSIZE:
+    6: "6 or more"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  ethnicity: RACETHNICITY
+  income: INCOME
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  parent_education: PEDU

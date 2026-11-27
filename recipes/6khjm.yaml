@@ -1,0 +1,226 @@
+study_id: 6khjm
+source: tess
+title: "Life evaluations of others on the Cantril ladder (Patel, TESS 0111)"
+data_file: "TESS Patel Data.dta"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 0111 (Patel; NORC AmeriSpeak project 9089), fielded in one survey with TESS
+  0109 (Bolsen) and 0110 (Style), whose blocks were randomised in order around
+  this one. Deposit OSF 6khjm: patelM5.zip, unpacked in place: the .dta (1,601
+  rows, CaseId unique), the codebook, the methods report, the IRB letter, the
+  description, the simple questionnaire and the fielded "TESS Bolsen Style Patel
+  Final Programmed Questionnaire.docx" (Q below; textutil to .txt). Q's word/media
+  holds only title-page logos and there is no word/charts, so every screen is
+  text. Built 27 Nov 2026 on the qprms pattern: one arm, each vignette's own text
+  on its item (rich's instruction that day; no pipeline change needed).
+
+
+  DESIGN
+
+  No manipulation between respondents. Everyone answered P_LADDER (their own
+  life on a 0-10 ladder), then 5 of the 6 vignettes P1-P6 ("RANDOMLY SELECT 5 OF
+  THE FOLLOWING TO SHOW ... RANDOMIZE ORDER OF SELECTED 5 AND RECORD ORDER"). Every
+  respondent has exactly five of P1-P6 present (1,601 of 1,601). The order Q says
+  was recorded is NOT in the deposit (no order variable among its 57 columns), so
+  earlier vignettes are never narrated (CONVENTIONS, "Repeated measures within
+  one block": an order randomised and not recorded cannot be narrated at all).
+  Which five were shown is read from which P items are present; a skipped item is
+  coded 98, so a blank means not shown. The Bolsen/Style/Patel block order is not
+  in this deposit either, and those are other studies' questions.
+  The single arm keys on SURV_MODE (2 "Web Interview", all 1,601), a constant
+  used only because a recipe needs an assignment variable (as qprms keys on
+  ORDER1); nothing is rendered from it.
+
+
+  CONDITION TEXT
+
+  Task 0 (P_LADDER): the sentinel, "No stimulus was shown; the question was asked
+  of everyone."
+  Tasks 1-6 (P1-P6): each item's own condition_text. The vignette asks "On which
+  step of the ladder ...", and the ladder is defined only on P_LADDER's screen,
+  which every respondent saw first (fixed position). So the condition quotes it,
+  as asked, then gives the vignette's description word-for-word:
+    You were asked: "<P_LADDER, word-for-word>"
+    <the vignette, less its closing question>
+  ADDED words, ours: 'You were asked: "' and the closing '"'. True for everyone:
+  P_LADDER was put to all 1,601 (8 skipped it; it was still asked, and the
+  narration says asked, never answered). The respondent's own ladder answer is
+  never stated (ruling c).
+
+
+  OUTCOMES (7 tasks)
+
+  0    P_LADDER, the self-rating, word-for-word.
+  1-6  P1-P6: "On which step of the ladder do you think this person stands?",
+       Q's closing question of each vignette.
+  Scale 0-10 for all: the .dta codes the eleven options 1..11 with value labels
+  '0'..'10' (checked on every item), so response_recode maps 1->0 .. 11->10. No
+  endpoint labels: the options are bare numbers and the ladder's ends are named in
+  the question or the quoted screen.
+  Missing: 98 SKIPPED ON WEB (P_LADDER 8, P1-P6 10-13 each); 77 and 99 declared
+  from the value labels (none occur); blank (not shown) dropped as blank.
+
+
+  PERSONA
+
+  NORC AmeriSpeak, as 8jv6a and v6nhw: AGE, GENDER, EDUC5, RACETHNICITY, INCOME,
+  MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET,
+  PHONESERVICE, PartyID7, IDEO, RELIG, ATTEND. This deposit has EDUC5 only (no
+  EDUC), as 2fuqc. Declared missing, all occurring: PartyID7 -1 Unknown (3), IDEO
+  -1 Unknown (21), RELIG 98 (2), ATTEND 98 (9). RELIG 1's label is cut at "Pent"
+  in the .dta; restored word-for-word from Q's RELIG list. RELIG 14 "Something
+  else, please specify" rewritten "Something else". HHSIZE 6 is the AmeriSpeak
+  top code (of the 160 coded 6, 55 have more than six members by HH01..HH18OV),
+  rewritten "6 or more" (rich, 27 Nov 2026).
+
+
+  JEV (recipe_prep, run 26 Nov 2026, read 27 Nov; not re-run, as nothing it reads
+  has changed)
+
+  Assignment: NONE_OF_THESE (REVIEW, 0.98; runner-up TIME_PATELSTART 0.01):
+  agreed, there is none; SURV_MODE stands in as above. JEV CHANGED NO DECISION.
+  Persona accepted: AGE, GENDER, INCOME (0.85), EDUC5, RACETHNICITY, EMPLOY,
+  MARITAL, RELIG (0.95), HHSIZE; region REGION4 (REVIEW, 0.43), as every
+  AmeriSpeak recipe. Party, ideology, attendance mapped by hand. Labels: agreed
+  on every 77/98/99 and -1 "Unknown". OVERRULED: ATTEND 98 "SKIPPED ON WEB"
+  called an answer (REVIEW, 0.48 vs non_answer 0.34): a skip is no answer.
+  GENDER "Unknown" (non_answer, 0.83) does not occur.
+
+
+  UK CHECK
+
+  US incomes in dollars per month. A Base-set (stage 1) study: UK fit is not a
+  condition of building it.
+
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): all six vignettes word-for-word; everyone answered the self-ladder first, and the vignettes' 'the ladder' needs it, so it is narrated as asked; no order variable; distributions equal SocSci210's.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim and --crosscheck, 27 Nov 2026): the same 9,530 rows, every
+  item's count and the whole response distribution equal to ours, but the
+  structure transposed: 7 conditions (one per item) and 1 task, where ours is
+  one arm and 7 tasks, the same rows. Their P_LADDER text is a paraphrase ("...
+  at the top, where the top represents the best possible life for you"; Q: "...
+  at the top. The top of the ladder represents ..."), and their vignette rows
+  never say what the ladder is. The crosscheck FAILS on structure only; built
+  without it.
+
+condition:
+  source_var: SURV_MODE
+  factors: []
+  arms:
+    - raw: 2
+      condition_num: 0
+      factors: {}
+      text: "No stimulus was shown; the question was asked of everyone."
+      items:
+        1:
+          condition_text: |-
+            You were asked: "Please imagine a ladder with steps numbered from zero at the bottom to 10 at the top. The top of the ladder represents the best possible life for you, and the bottom of the ladder represents the worst possible life for you. On which step of the ladder would you say you personally feel you stand at this time?"
+
+            Think of a female who is 40 years old and happily married with a good family life. Her monthly family income is about $6,000. She has severe back pain, which keeps her awake at night.
+        2:
+          condition_text: |-
+            You were asked: "Please imagine a ladder with steps numbered from zero at the bottom to 10 at the top. The top of the ladder represents the best possible life for you, and the bottom of the ladder represents the worst possible life for you. On which step of the ladder would you say you personally feel you stand at this time?"
+
+            Think of a male who is 50 years old and divorced. He has a daughter with whom he has a good relationship. He has a secure job that pays about $12,000 per month. He has no serious health problems.
+        3:
+          condition_text: |-
+            You were asked: "Please imagine a ladder with steps numbered from zero at the bottom to 10 at the top. The top of the ladder represents the best possible life for you, and the bottom of the ladder represents the worst possible life for you. On which step of the ladder would you say you personally feel you stand at this time?"
+
+            Think of a male who is 25 years old and single without many friends. He makes about $3,000 per month. He feels he has little control over his job and worries about losing it. He has no health problems but feels stressed sometimes.
+        4:
+          condition_text: |-
+            You were asked: "Please imagine a ladder with steps numbered from zero at the bottom to 10 at the top. The top of the ladder represents the best possible life for you, and the bottom of the ladder represents the worst possible life for you. On which step of the ladder would you say you personally feel you stand at this time?"
+
+            Think of a female who is 35 years old and married, with no children. Her monthly family income is about $6,000. Her work is a bit dull sometimes, but it is a very secure job.
+        5:
+          condition_text: |-
+            You were asked: "Please imagine a ladder with steps numbered from zero at the bottom to 10 at the top. The top of the ladder represents the best possible life for you, and the bottom of the ladder represents the worst possible life for you. On which step of the ladder would you say you personally feel you stand at this time?"
+
+            Think of a female who is a 70-year-old widow. She receives about $3,000 in income each month. She has many friends. Lately, she suffers from back pain, which makes housework painful.
+        6:
+          condition_text: |-
+            You were asked: "Please imagine a ladder with steps numbered from zero at the bottom to 10 at the top. The top of the ladder represents the best possible life for you, and the bottom of the ladder represents the worst possible life for you. On which step of the ladder would you say you personally feel you stand at this time?"
+
+            Think of a male who is 60 years old. He is single but has many friends his age. He no longer works but is comfortable with his decision to stop working. He receives about $12,000 in income each month. He is very physically active.
+
+outcomes:
+  - var: P_LADDER
+    task_num: 0
+    question: "Please imagine a ladder with steps numbered from zero at the bottom to 10 at the top. The top of the ladder represents the best possible life for you, and the bottom of the ladder represents the worst possible life for you. On which step of the ladder would you say you personally feel you stand at this time?"
+    scale: {min: 0, max: 10}
+  - var: P1
+    task_num: 1
+    question: "On which step of the ladder do you think this person stands?"
+    scale: {min: 0, max: 10}
+  - var: P2
+    task_num: 2
+    question: "On which step of the ladder do you think this person stands?"
+    scale: {min: 0, max: 10}
+  - var: P3
+    task_num: 3
+    question: "On which step of the ladder do you think this person stands?"
+    scale: {min: 0, max: 10}
+  - var: P4
+    task_num: 4
+    question: "On which step of the ladder do you think this person stands?"
+    scale: {min: 0, max: 10}
+  - var: P5
+    task_num: 5
+    question: "On which step of the ladder do you think this person stands?"
+    scale: {min: 0, max: 10}
+  - var: P6
+    task_num: 6
+    question: "On which step of the ladder do you think this person stands?"
+    scale: {min: 0, max: 10}
+
+# The .dta codes the options 1..11, labelled '0'..'10'.
+response_recode: {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 8: 7, 9: 8, 10: 9, 11: 10}
+missing_codes: [77, 98, 99]
+
+persona_missing:
+  PartyID7: [-1]
+  IDEO: [-1]
+  RELIG: [98]
+  ATTEND: [98]
+
+persona_label_rewrite:
+  # The .dta cuts this label at "Pent"; restored word-for-word from Q's RELIG list.
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+    14: "Something else"
+  # 6 is the AmeriSpeak top code, six or more: it reads "6 or more", never "6" (rich, 27 Nov 2026).
+  HHSIZE:
+    6: "6 or more"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PartyID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND

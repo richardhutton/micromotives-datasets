@@ -1,0 +1,317 @@
+study_id: 4w9pz
+source: tess
+title: "When and How Teachers Communicate Growth Mindset Affordances (Hecht, TESS Teen 070)"
+data_file: "8041.070_TESS 070 Hecht.dta"
+# AmeriSpeak Teen, ages 13-17: real ages kept (rich, 27 Nov 2026). See notes, PERSONA.
+min_respondent_age: 13
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study: stage-1 training). The crosscheck FAILS on
+# structure only (they pool two items into one task and drop T70_14); see ANSWER
+# KEY. Build without --crosscheck.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS Teen 070 (Cameron Hecht), "When and How Teachers Communicate Growth
+  Mindset Affordances", NORC AmeriSpeak project 8041.070, the AmeriSpeak TEEN
+  panel (ages 13-17), web only. One block of the shared "TESS Teen 2" survey,
+  fielded with TESS 065 (Campbell and Wolbrecht, nprqu) and Arceneaux's study
+  in a random, recorded block order (Q 270-277); the other blocks are not in
+  this deposit. The .dta has 803 rows (CaseId unique; there is no .sav). Deposit
+  OSF 4w9pz, Hecht1248.zip (its seven files sit unpacked beside it in
+  data/raw/4w9pz/): the .dta, .csv, codebook .xlsx, project report, IRB letter,
+  the proposal's description ("TESS-1248.R1 description.docx") and the fielded
+  programming questionnaire "8041.0070_TESS Teen 2_v10clean_FINAL.docx".
+  Hecht1248.pdf is the proposal. Neither is used for wording.
+
+  Line citations are 1-based line numbers in
+    Q = "8041.0070_TESS Teen 2_v10clean_FINAL.txt" (textutil from the .docx).
+  Only "START OF HECHT QUESTIONS" .. "END OF HECHT QUESTIONS" (Q 280-679) is
+  used. The .docx holds two images (word/media/image1.jpeg, image2.png), both
+  NORC title-page art, the same files as in the TESS Teen 1 questionnaire; no
+  picture or chart is part of this block.
+
+
+  DESIGN
+
+  P_COND70 (preload; .dta 1 "Undermining teacher" 392, 2 "Affording teacher"
+  411). Between subjects, two arms: a math teacher's seven statements about
+  the class (TEACH1A-G or TEACH2A-G, Q 422-538), one statement per screen, in
+  the same fixed order of topics in both arms (learning math, struggling,
+  asking questions, revising work, tests, students' performance, the class
+  overall). condition_num = P_COND70 - 1. Factor: teacher_message
+  (undermining | affording).
+
+
+  CONDITION TEXT
+
+  Shown to everyone, word-for-word with Q's typography (curly quotes kept),
+  tags (<b>, <unbold>, <UNBOLD>, <i>, stray </i>) and [SPACE] dropped, each
+  screen's heading on its own line:
+  DISPLAY_70 (Q 288-292) and DISPLAY_70A (Q 295-299), both headed "Overview of
+  this Activity"; then DISPLAY_INTERVIEW (Q 414-419); then the arm's seven
+  teacher statements, each under its own heading (Q 422-538); then DISPLAY_70C
+  (Q 542-546), which introduces the outcomes. The text of every screen is
+  identical across arms except the seven statements; the headings are the
+  same in both arms.
+  NOT RENDERED: DISPLAY_T70 "Switching subjects now." (shown only when this
+  block was not first: survey mechanics); DISPLAY_70B ("Before You Begin ...
+  Please respond to the questions on the following pages.", Q 302-306) and
+  T70_1-T70_7 (Q 308-411), seven agree/disagree items answered BEFORE the
+  teacher's statements, identical in both arms: they are pre-treatment
+  measures, not narrated (no row states what was asked or answered before the
+  stimulus), and not built as outcomes because the manipulation cannot have
+  moved them. "On the following pages" (DISPLAY_INTERVIEW) and "on the next
+  few pages" (DISPLAY_70C) are kept: they are unnumbered and point at content
+  the row itself carries (CONVENTIONS, "Sequence signposting").
+
+
+  OUTCOMES (7 tasks, Q's order)
+
+  0-5: T70_8 .. T70_13 (Q 550-638), "How much do you agree or disagree with
+  this statement?" then the statement, 1 Strongly agree, 2 Agree, 3 Mostly
+  agree, 4 Mostly disagree, 5 Disagree, 6 Strongly disagree. T70_8 and T70_9
+  (whether the teacher would only reward "talent", whether the teacher
+  believes students cannot change) are perceptions of the teacher that the
+  manipulation is meant to move; the statements imply but never state the
+  answer, so they are outcomes, not recall checks (rich's 3bzxg ruling, 26 Nov
+  2026; ruling (d)).
+  6: T70_14 (Q 641-653), the extra-credit choice, the whole screen with its
+  two options listed and numbered as coded (1 easy, 2 hard); nominal. Q states
+  no option randomisation, so the order shown is Q's. Q's unclosed <u> tags
+  are dropped; its double space before "It also takes" normalised.
+  Missing: 77 DON'T KNOW, 98 SKIPPED ON WEB, 99 REFUSED (only 98 occurs, 3-10
+  per item); dropped.
+  NOT BUILT: T70_1-T70_7 (pre-treatment, above); T70_15 (Q 656-662), whether
+  anyone at school has ever talked about the "growth mindset": a report of the
+  respondent's past the stimulus cannot change (ef6my's T60_6 treatment);
+  T70_16, open text, asked only of those answering yes to T70_15.
+
+
+  PERSONA
+
+  AmeriSpeak Teen preloads: AGE, GENDER, RACETHNICITY, INCOME (household),
+  REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET, PHONESERVICE, and PEDU
+  ("Parent's 5-level highest eduction") as `parent_education`, never
+  `education`, which would describe the teen. No marital status, employment,
+  party, ideology or religion exists in this file.
+  AGE holds real ages, no value labels (13: 101, 14: 161, 15: 170, 16: 209,
+  17: 162). The sample is AmeriSpeak Teen, ages 13-17, and rich ruled on 27
+  Nov 2026 that the SocSci210 rebuild keeps the AmeriSpeak Teen studies with
+  their real ages, so min_respondent_age is 13 (QC rule 20's floor for this
+  recipe only).
+  HHSIZE has no value labels and tops out at 6 (392 of 803). Of those 392, 191
+  have HH01+HH25+HH612+HH1317+HH18OV summing to more than six, while no
+  respondent coded 1-5 sums above their own code: 6 is the AmeriSpeak top
+  code, six or more, and is rewritten to read "6 or more"
+  (persona_label_rewrite; rich, 27 Nov 2026; CONVENTIONS, "Household size top
+  codes"). GENDER 0 "Unknown" does not occur and is not declared.
+
+
+  JEV (recipe_prep, 27 Nov 2026)
+
+  Assignment: P_COND70 (conf 0.98), accepted.
+  Persona accepted: AGE, GENDER (1.00), INCOME (0.86; runner-up INCOME4 0.09,
+  the coarser band of the same question), RACETHNICITY, HHSIZE (1.00).
+  OVERRULED: education -> PEDU (0.93). PEDU is the PARENT's education; mapped
+  to `parent_education`, not `education` (Jev's runner-up, NONE_OF_THESE
+  0.07, was right for the teen's own education).
+  REVIEW region: REGION4 0.57 vs REGION9 0.41: REGION4 taken, as every
+  AmeriSpeak recipe and the region crosswalk.
+  Not offered by Jev, mapped by hand: HOME_TYPE, HOUSING, METRO, INTERNET,
+  PHONESERVICE (as every AmeriSpeak teen recipe). Not judged (its cap): HH1317,
+  HH18OV, which are household counts used only for the HHSIZE check above.
+  Labels: 210 asked, 0 disagreements with the regex; 77/98/99 non-answers on
+  every item, accepted; GENDER "Unknown" a non-answer (0.85), moot.
+  Directive REVIEW: "BLOCK 2 NOT SHOWN FIRST" (routing_only 0.73): it gates
+  only "Switching subjects now.", survey mechanics, not rendered.
+  Jev changed no decision.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set study (stage 1, US SocSci210
+  rebuild). Removed from the UK set by rich on 24 Nov 2026 (US teenagers on a
+  US maths class).
+
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): teen panel with real ages; both arms and every outcome line word-for-word; T70_8/T70_9 are implied, not stated, so they are outcomes; responses match the data.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 27 Nov 2026): 2 conditions x 5 tasks. Their tasks 0, 1,
+  3 and 4 are our T70_8, T70_9, T70_12 and T70_13, with identical response
+  counts; their task 2 pools T70_10 and T70_11 (raising a hand; going for
+  help after class) into one task with twice the rows; T70_14 is not built.
+  Their condition text is not the instrument: "You read “Hi class, I’m very
+  excited to be your math teacher this year... (full undermining-speech
+  text)”", an opening no respondent read (it is in neither arm of Q) followed
+  by a placeholder where the seven statements should be.
+  Their 4,767 rows equal ours less T70_14's 800, value for value (our 1s and
+  2s less T70_14's 551 and 249 give their 667 and 968; 3-6 identical), so the
+  crosscheck fails on that structure only, and the parquet is written without
+  it.
+  BUILD (27 Nov 2026): QC PASS, no warnings; 5,567 rows, 801 participants, 2
+  conditions, 7 tasks. Re-derived by a separate script: every arm equals
+  P_COND70 - 1, every response equals the .dta, the row count equals the
+  in-range answers, and every line of both arms' text and of every outcome
+  (our "(1)"/"(2)" prefixes aside) is found in Q once tags are stripped.
+
+condition:
+  source_var: P_COND70
+  factors: [teacher_message]
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {teacher_message: undermining}
+      text: |-
+        Overview of this Activity
+        As a student, you are in a position to provide teachers with helpful feedback about what they are (and aren’t) doing well to help you learn. Unfortunately, teachers rarely receive this important feedback from their students.
+
+        Overview of this Activity
+        Today, we’ll ask you to read an example of what a math teacher said about their class, and we’ll ask you to tell us what you think of this teacher. Your responses will be helpful for training future teachers so that they know how to support students like you.
+
+        Interview with a Math Teacher
+        We asked math teachers what they would say to their students about their class.
+        On the following pages, we will tell you what one of these teachers said, and then we will ask you to tell us your opinions about this teacher.
+
+        What the Teacher Says about Learning Math
+        Math is challenging for a lot of people and this is going to be a hard class. Math is basically a set of facts and techniques that you need to learn to solve problems. I will tell you the right facts and techniques for solving each kind of problem. It will be up to you to remember them.
+
+        What the Teacher Says about Struggling in Class
+        If you struggle in this class, remember that not everybody is a “math person” who can easily learn and apply the right facts and techniques for problems. And that’s okay. You shouldn’t feel bad if you’re one of the struggling students.
+
+        What the Teacher Says about Asking Questions
+        If you don’t understand something I’ve already taught you, please don’t ask questions until after class. I’ve found that these questions can slow down the students that are staying on track.
+
+        What the Teacher Says about Revising or Redoing Your Work
+        When you turn in assignments, whatever grade you get will be final. So, in my class, you should pay attention to the assignments you turn in so that you don’t make mistakes.
+
+        What the Teacher Says about Tests
+        In my class, I will give you three tests (one for each major unit) and a final exam that covers all of the units. You cannot make up for problems missed on previous tests, so make sure you’re prepared for each test.
+
+        What the Teacher Says about Students’ Performance
+        Students usually know where they stand in this class after the first one or two exams. Students who do the best at the beginning of the year are typically the same ones who do well at the end.
+
+        How the Teacher Thinks about the Class Overall
+        To summarize, I’m going to cover a lot of material, and my goal in this class is that you will be able to solve all of the different types of problems we’ll learn about. I will make sure this class is especially useful for the “star students” who demonstrate a natural talent in math and get high grades throughout the year.
+
+        What do you think of this teacher?
+        Now we’d like to get your thoughts. What do you think of the math teacher you just heard from? Please answer the questions on the next few pages.
+    - raw: 2
+      condition_num: 1
+      factors: {teacher_message: affording}
+      text: |-
+        Overview of this Activity
+        As a student, you are in a position to provide teachers with helpful feedback about what they are (and aren’t) doing well to help you learn. Unfortunately, teachers rarely receive this important feedback from their students.
+
+        Overview of this Activity
+        Today, we’ll ask you to read an example of what a math teacher said about their class, and we’ll ask you to tell us what you think of this teacher. Your responses will be helpful for training future teachers so that they know how to support students like you.
+
+        Interview with a Math Teacher
+        We asked math teachers what they would say to their students about their class.
+        On the following pages, we will tell you what one of these teachers said, and then we will ask you to tell us your opinions about this teacher.
+
+        What the Teacher Says about Learning Math
+        Math can be difficult at first, but we’re going to work together to understand and become comfortable with it. By the end of this class, the types of problems that might have once seemed scary will be familiar and easy to understand. Of course, you will learn formulas and techniques to solve the problems, but you will also gain a deep understanding of the concepts.
+
+        What the Teacher Says about Struggling in Class
+        Everyone makes mistakes when they’re learning new and more challenging math. In this class, we’ll actually celebrate those mistakes. Your mistakes tell me what I need to spend more time on teaching you and your classmates. This means that when you make mistakes it can actually help everyone in the class get smarter! When something doesn’t make sense, we’ll work together to figure it out and improve our understanding going forward.
+
+        What the Teacher Says about Asking Questions
+        I encourage you to ask questions when you feel lost. Questions show me that you’re trying to learn the material, and I really like to see that. They also help me to see where I can explain things better and can help the whole class to think about a topic in new ways.
+
+        What the Teacher Says about Revising or Redoing Your Work
+        After I grade your assignments, you will be able to revise your work and turn it in again. Making mistakes, recognizing them, and correcting them will help you remember the concepts for a long time, even after you leave my class.
+
+        What the Teacher Says about Tests
+        In our class, we will have three tests (one for each major unit) and a final exam that covers all of the units. I care about seeing improvement, so if you show improvement in your exam grades over the course of term, I’ll raise your final grade. Learning is what matters to me.
+
+        What the Teacher Says about Students’ Performance
+        Students usually show a strong understanding of the material by the end of the year. Students who don’t do well at the beginning of the year almost always improve their grades by the end.
+
+        How the Teacher Thinks about the Class Overall
+        In sum, this class is set up the way it is because I believe that all students can learn and do well in the class, no matter where they started out.
+
+        What do you think of this teacher?
+        Now we’d like to get your thoughts. What do you think of the math teacher you just heard from? Please answer the questions on the next few pages.
+
+outcomes:
+  - var: T70_8
+    task_num: 0
+    question: |-
+      How much do you agree or disagree with this statement?
+      This math teacher seems like they would only give good grades to students who have a natural “talent” for math.
+    scale: &six {min: 1, max: 6, min_label: "Strongly agree", max_label: "Strongly disagree"}
+  - var: T70_9
+    task_num: 1
+    question: |-
+      How much do you agree or disagree with this statement?
+      This math teacher seems to believe that students can’t really change how good they are at math.
+    scale: *six
+  - var: T70_10
+    task_num: 2
+    question: |-
+      How much do you agree or disagree with this statement?
+      If I were in this teacher’s class, I would feel comfortable raising my hand when I am confused.
+    scale: *six
+  - var: T70_11
+    task_num: 3
+    question: |-
+      How much do you agree or disagree with this statement?
+      If I were in this teacher’s class, I would feel comfortable going to the teacher for help after class.
+    scale: *six
+  - var: T70_12
+    task_num: 4
+    question: |-
+      How much do you agree or disagree with this statement?
+      If I were in this teacher’s class, it would be more important for me to learn than to get the best grades.
+    scale: *six
+  - var: T70_13
+    task_num: 5
+    question: |-
+      How much do you agree or disagree with this statement?
+      If I were in this teacher's class, one of my main goals would be to avoid making "dumb" mistakes.
+    scale: *six
+  - var: T70_14
+    task_num: 6
+    question: |-
+      Imagine that, later today or tomorrow, this math teacher handed out two extra credit assignments. You got to choose which one to do. You get the same number of points for trying either one.
+
+      One choice is an easy review—it has math problems you already know how to solve, and you will probably get most of the answers right without having to think very much. It takes 30 minutes.
+
+      The other choice is a hard challenge—it has math problems you don’t know how to solve, and you will probably get most of the problems wrong, but you might learn something new. It also takes 30 minutes.
+
+      If you had to pick right now, which would you pick?
+      (1) The easy math assignment where I would get most problems right.
+      (2) The hard math assignment where I would possibly learn something new.
+    scale: {min: 1, max: 2, nominal: true}
+    response_recode: {1: 1, 2: 2}
+
+missing_codes: [77, 98, 99]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+
+persona_label_rewrite:
+  # 6 is the AmeriSpeak top code, six or more: it reads "6 or more", never "6" (rich, 27 Nov 2026).
+  HHSIZE:
+    6: "6 or more"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  ethnicity: RACETHNICITY
+  income: INCOME
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  parent_education: PEDU

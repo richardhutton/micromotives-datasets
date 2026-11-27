@@ -215,7 +215,7 @@ remove the human.
 | 24 | Zips extract into a subfolder, so a recipe's `data_file` is often not at the study root | **method** | `mmds build` resolves the filename anywhere under `data/raw/<study_id>/` |
 | 25 | **`condition_num` ordering is a convention, not a fact.** `dh3nj`'s per-condition counts are a *permutation* of SocSci210's — same cells, different numbering | **method** | Crosscheck now reports a permutation as a note rather than failing. A real disagreement changes the multiset of counts; a relabelling does not |
 | 26 | `savkp`: SocSci210's responses span only **2-6** on items that are genuinely **1-7** in the source. With 4,564 responses, missing both endpoints is impossible — they applied some undocumented transformation | open | Flagged. Not built; would need their transform reverse-engineered, or build ours and mark not comparable |
-| 27 | `h6zk9`: the stimulus is **personalised** — the feedback text depends on a computed per-respondent value ("you *overestimated* your position"), not just the randomised arm | open | Needs a per-respondent stimulus template; no format support yet |
+| 27 | `h6zk9`: the stimulus is **personalised** — the feedback text depends on a computed per-respondent value ("you *overestimated* your position"), not just the randomised arm | closed 27 Nov 2026 | `value_fills` now writes a recorded per-respondent value into the text (CONVENTIONS, "A per-respondent value the deposit does hold"); a value computed from answers, as h6zk9's is, still needs the respondent's own answers and stays out under the rule against stating them |
 
 **Cost signal.** `sd7cf`, `bf8p2` and `dh3nj` were each markedly quicker than the Phase 0
 studies — the format now fits most designs, and `dh3nj`'s twelve arms were composed from

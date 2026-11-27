@@ -318,6 +318,48 @@ live)"*. Three conditions, all required:
 A fill whose content matters to the outcome and cannot be stated truthfully this way
 fails the study instead.
 
+## A per-respondent value the deposit does hold
+
+Ruled by rich, 27 Nov 2026 (ledger 27). Where the screen printed a value that the
+deposit records for each respondent, such as their state, a firm's name or a figure,
+the row prints that value. The recipe declares it under `value_fills` and places it
+in the text as `{{name}}`. A number renders exactly as stored, in a format the
+recipe names (`d`, `,d`, `.2f`, `,.2f`), and a format that would round the value
+stops the build. A string renders word-for-word, or through a `mapping` written out
+in full in the recipe: v6nhw maps each two-letter state code to the name the
+questionnaire printed, with "New York state" for New York because the instrument
+added "state" there and nowhere else. A value the mapping does not list is
+unresolved, never passed through. One string cell holding several values (w7mnc's
+`46;80;69;98;65`) is read with `split` and `index`.
+
+A respondent with no value never gets a row with a gap in it. Either the row is
+dropped and the recipe declares exactly how many (`dropped`, checked like
+`ambiguous_routing`), or the recipe states a `fallback` clause, which must meet
+the three conditions of the section above. QC rule 21 fails any row that still
+carries a marker or a stray double brace. The older clause "(here the screen named
+...)" remains right only where the deposit lacks the value.
+
+## Amounts answered in decimals
+
+Ruled by rich, 27 Nov 2026, on m7vhz's offer prices, typed in dollars and cents.
+Where the instrument took a decimal entry, the scale declares `decimals` (2 for
+cents). The answer is kept as the respondent gave it, the instruction reads "Only
+return a number from 0 to 100, with up to two decimals", and the row's
+`scale_decimals` column says the same. Such an outcome takes no `response_recode`,
+since an amount is its own answer. An answer with more places than declared, or
+outside the range, is dropped and never rounded. Without the declaration a
+fractional answer is dropped as before (3ydty), and QC rule 26 fails any row whose
+answer carries more places than its scale allows.
+
+## Arms keyed on a blank
+
+Ruled by rich, 27 Nov 2026, on t8xq7, whose frame-order variables are recorded for
+arms 5-8 and empty for arms 1-4. `raw_values` may give `null` for a variable,
+meaning the cell is blank, alone or in a list beside codes. A blank matches only an
+arm that declares `null` for that variable, so a recipe declaring none behaves as
+it always has: a blank assignment cell gets no arm. Every key, nulls included, is
+still checked for uniqueness across arms.
+
 ## A script error on screen
 
 Ruled by rich, 10 Oct 2026, on DEL wave 4 cost of living (ledger 156). If every

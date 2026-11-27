@@ -11,6 +11,7 @@ import itertools
 import re
 from collections import Counter
 from dataclasses import dataclass, field
+from decimal import Decimal
 from typing import Any
 
 from .. import images as images_mod
@@ -258,10 +259,16 @@ def check(rows: list[Row], recipe: Recipe) -> QCReport:
     # allowed set is the union of all of them. Item-level maps were once left
     # out, so a legitimate item code (j38gd's "No opinion" = 5, offered only in
     # its filter arm) failed while the per-row range check passed it (27 Nov 2026).
+    # An amount answered in decimals (Scale.decimals) has no recode: it is its own
+    # value, so it is checked against its range by rule 13 and its places by rule
+    # 26, and left out here.
     allowed: set[int] = set()
     for _label, recode in _all_recodes(recipe):
         allowed |= set(recode.values())
-    if bad := set(rep.response_distribution) - allowed:
+    coded = {
+        int(r.response_num) for r in rows if r.response_num is not None and not r.scale_decimals
+    }
+    if bad := coded - allowed:
         rep.failures.append(f"responses outside declared scale: {sorted(bad)}")
 
     # --- Rule 5: each factor must actually vary in the rendered text --------
@@ -371,6 +378,7 @@ def check(rows: list[Row], recipe: Recipe) -> QCReport:
     # would be validated and scored against a scale the model was never told.
     unstated = 0
     mismatched: Counter[tuple[int, int]] = Counter()
+    overplaced: Counter[tuple[int, int]] = Counter()
     for r in rows:
         if r.scale_min is None or r.scale_max is None or r.scale_nominal is None:
             unstated += 1
@@ -381,8 +389,19 @@ def check(rows: list[Row], recipe: Recipe) -> QCReport:
         scale = recipe.scale_for(r_out, r_arm)
         if not scale.min <= r.response_num <= scale.max:
             outside[(r.condition_num, r.task_num)] += 1  # type: ignore[index]
-        if (r.scale_min, r.scale_max, r.scale_nominal) != (scale.min, scale.max, scale.nominal):
+        if (r.scale_min, r.scale_max, r.scale_nominal, r.scale_decimals) != (
+            scale.min,
+            scale.max,
+            scale.nominal,
+            scale.decimals,
+        ):
             mismatched[(r.condition_num, r.task_num)] += 1  # type: ignore[index]
+        # --- Rule 26 (same loop): the answer carries no more places than allowed --
+        # A whole-number scale must hold a whole number; the melt drops 10.5 rather
+        # than round it (3ydty), and this is the check that it did. A decimal scale
+        # (m7vhz's dollars and cents) may carry up to its declared places and no more.
+        if _places(r.response_num) > scale.decimals:
+            overplaced[(r.condition_num, r.task_num)] += 1  # type: ignore[index]
     if unstated:
         rep.failures.append(
             f"{unstated} row(s) carry no scale_min/scale_max/scale_nominal — a consumer "
@@ -392,6 +411,12 @@ def check(rows: list[Row], recipe: Recipe) -> QCReport:
         rep.failures.append(
             "scale columns disagree with the scale the row's own outcome text states, "
             f"per (condition, task): {dict(sorted(mismatched.items()))}"
+        )
+    if overplaced:
+        rep.failures.append(
+            "rule 26: responses with more decimal places than their scale allows, per "
+            f"(condition, task): {dict(sorted(overplaced.items()))} — a whole-number scale "
+            "must hold whole numbers, and a decimal one no more places than it declares"
         )
     if outside:
         rep.failures.append(
@@ -678,7 +703,11 @@ def check(rows: list[Row], recipe: Recipe) -> QCReport:
     # override still did so after the validator learned the first route (ledger
     # 146). Measured before writing: none of the 72 built files has a "[...]" in
     # any condition or outcome, so a bracket pair is always a defect here.
-    placeholder = re.compile(r"\[[^\]]*\]")
+    #
+    # A value fill's marker (`{{state}}`) is the same defect in a new spelling: the
+    # melt writes every one in or drops the row, so a marker or a stray double brace
+    # in a row means some path rendered text without filling it (27 Nov 2026).
+    placeholder = re.compile(r"\[[^\]]*\]|\{\{[^{}]*\}\}|\{\{|\}\}")
     for part in ("condition", "outcome"):
         hits = {m.group(0) for r in rows for m in placeholder.finditer(getattr(r, part))}
         if hits:
@@ -799,6 +828,12 @@ _SIGNPOST = re.compile(
     r"\s+(?:#\s*)?\d+\b",
     re.I,
 )
+
+
+def _places(value: float) -> int:
+    """Decimal places in a stored answer, read from its shortest repr (12.5 -> 1)."""
+    exponent = Decimal(repr(float(value))).normalize().as_tuple().exponent
+    return -exponent if isinstance(exponent, int) and exponent < 0 else 0
 
 
 def _all_recodes(recipe: Recipe) -> list[tuple[str, dict[int, int]]]:

@@ -1,0 +1,256 @@
+study_id: t8xq7
+source: tess
+title: "Framing the Syrian conflict and refugee admissions (Shafranek and Corstange, TESS3 229)"
+data_file: "Data and Materials/unz/TESS_229_Corstange_Client.sav"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS3 229 (Daniel Corstange; fielded by GfK KnowledgePanel in one survey with
+  Shafranek's vignettes, which follow this block and are not this study).
+  Deposit OSF t8xq7: "Data and Materials/CorstangeBRIEF69.zip", unpacked to
+  "Data and Materials/unz/": the .sav (2,073 rows, CaseID unique), the fielded
+  questionnaire "310.209.0215.1_TESS3229_Shafranek_Corstange_Northwestern_
+  University _v2.00.docx" (Q below; textutil to Q.txt), GfK's methodology note
+  and the response-rate report. Q's word/media holds no pictures and there is no
+  word/charts, so every screen is text. Proposal/CorstangeB69.pdf not used for
+  wording. Built 27 Nov 2026, once raw_values could name a blank (ruled by rich
+  that day).
+
+
+  DESIGN
+
+  XTESSCORS (1-8; 248-275 each) picks the preamble: 1 none of the three frames,
+  2 democracy v dictatorship, 3 moderates v religious extremists, 4 Sunni majority
+  v religious minorities, 5-7 the three pairs, 8 all three. In arms 5-8 the ORDER
+  of the frames inside the sentence was randomised and recorded: DOV_C01E_Split
+  (arm 5: Insert 1 or 2), DOV_C01F_Split (6), DOV_C01G_Split (7), DOV_C01H_Split
+  (8: Insert 1-6), each blank for every respondent outside its arm (checked: the
+  four are filled only where XTESSCORS is 5, 6, 7 and 8 respectively). The order
+  is recorded, so each respondent's own order is rendered (ledger 114), as its
+  own arm: 4 + 2 + 2 + 2 + 6 = 16 texts. source_vars XTESSCORS and the four split
+  variables; an arm declares null ("blank in the data") for every split variable
+  that is not its own. Factors: frame (8 levels) and order ("fixed" for arms 1-4,
+  "insert_<k>" for the Insert the split variable records; the number means the
+  Insert of THAT arm, so insert_1 is a different sentence in arms 5 and 8).
+  DOV_D01_D02_Order (D01 then D02, 1,054; D02 then D01, 1,019): the two follow-up
+  questions in random order. D01 is open text and not built, so a D02 row may
+  follow a written description of the conflict or precede it; the order of two
+  different questions, recorded but not narrated (ruling a).
+
+
+  CONDITION TEXT
+
+  The preamble Q shows above D02 ("Display selected preamble from C01_A to C01_H
+  above D02 question text"), word-for-word, typography normalised (Q's double
+  spaces). The two sentences every preamble opens with are the shared context;
+  each arm carries the "For example" sentence that follows, or nothing (arm 1,
+  XTESSCORS 1). Q's own wording varies and is kept: arms 4, 6 and 7 read "Sunnis
+  against religious minorities", arm 8 "Sunnis and religious minorities".
+
+
+  OUTCOMES (1 task)
+
+  0  D02 "This year, the United States plans to admit 10,000 refugees. Overall,
+     do you think the number of refugees allowed into the United States should be
+     increased, decreased, or kept at the current level?" 1 Expand greatly .. 3
+     Keep at current level .. 5 Reduce greatly, as coded.
+  Missing: -1 Refused (15).
+  NOT BUILT: D01 "In your own words, how would you describe the conflict?", open
+  text.
+
+
+  PERSONA
+
+  GfK KnowledgePanel profile (PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP,
+  PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT) and the merged
+  items XPARTY7_New, IDEO_New, REL1_New, REL2_New, as b5a4z (this deposit has no
+  PPNET). Missing, all occurring: IDEO_New -1 (5), REL1_New -1 (6), REL2_New -1
+  (2). REL1_New code 2's label is cut at "Church of Ch" in the .sav; restored
+  word-for-word from Q's XREL1 list. Codes 11 and 12 ("Other Christian religion,
+  please specify", "Other non-Christian religion, please specify") are real
+  answers wearing an instruction, rewritten without it. PPHHSIZE is a true count
+  (CONVENTIONS, "Household size top codes").
+  Two crosswalk schemes added for this panel's labels (27 Nov 2026; see each
+  file's _about): income us_knowledgepanel_21band ($200,000-249,999 and
+  $250,000 or more merge into the existing top band, $175,000 or more) and
+  religion us_knowledgepanel_xrel1_2016 (exact equivalents merged; Jehovah's
+  Witness and "Evangelical or Protestant Christian (...)" kept as their own
+  labels). FLAGGED for rich: both are additions to shared catalogues.
+
+
+  JEV (recipe_prep, run 26 Nov 2026, read 27 Nov; not re-run, as nothing it reads
+  has changed)
+
+  Assignment XTESSCORS (REVIEW, 0.75; runner-up NONE_OF_THESE 0.13, then
+  DOV_C01H_Split 0.06): accepted, with the four split variables added, which Q
+  names as recorded randomisations. JEV CHANGED NO DECISION. Persona accepted:
+  age, gender, ethnicity, income, marital, employment, religion, household size
+  (0.99-1.00); region PPREG4 (REVIEW, 0.45 vs ppreg9 0.41), as every TESS recipe.
+  OVERRULED: education PPEDUC (0.97) -> PPEDUCAT, the 4-level variable the
+  persona crosswalk is built on (as b5a4z). Labels: agreed on every Refused / Not
+  asked; REL1_New 11 and 12 as answer_with_boilerplate (0.97, 0.96), rewritten.
+  REVIEW on the split variables' "Insert 2" / "Insert 6" (answer_with_boilerplate,
+  0.20-0.31): they are assignment codes, not persona, and are not rendered.
+  Directives: quex recognised none and a loose scan saw none; Q's routing is in
+  "Base:" and "SCRIPTER:" lines, read by hand above.
+
+
+  UK CHECK
+
+  US refugee admissions. A Base-set (stage 1) study: UK fit is not a condition of
+  building it.
+
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): all 16 texts equal the questionnaire's inserts in the order each split records ('If Split=k, show Insert k'); splits blank exactly for arms 1-4; new income and religion schemes only merge into existing bands.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 27 Nov 2026): 8 conditions (one per XTESSCORS, the order of
+  frames in arms 5-8 not rendered: one fixed order each, e.g. arm 8 "some have
+  described it as ... some have described it as ..."), 1 task. Their preamble is
+  not the fielded one ("killed around half a million people", "between 5 and 8
+  million people have fled"; Q: "up to half a million", "more than 5 million"),
+  and their question is not D02 ("admit 10,000 Syrian refugees ... into the
+  country and into your home state"). Their response codes are reversed (their 1
+  has 798 answers, our 5 "Reduce greatly" 798; the whole distribution is ours
+  reversed). Their counts per condition equal ours exactly once our order arms are
+  summed (275 = 146 + 129, 243, 257, 251 = 32 + 43 + 36 + 40 + 59 + 41). The crosscheck FAILS on structure (16 arms
+  against 8, reversed codes); built without it.
+
+condition:
+  source_vars: [XTESSCORS, DOV_C01E_Split, DOV_C01F_Split, DOV_C01G_Split, DOV_C01H_Split]
+  factors: [frame, order]
+  shared_context: >-
+    As you may have seen in the news, the Syrian civil war has killed up to half a
+    million people so far, and more than 5 million people have fled the country.
+    People have explained the Syrian conflict in a number of different ways.
+  considered_and_rejected:
+    DOV_D01_D02_Order: "order of D01 (open text, not built) and D02: two different questions, recorded but not narrated"
+  arms:
+    - raw_values: {XTESSCORS: 1, DOV_C01E_Split: null, DOV_C01F_Split: null, DOV_C01G_Split: null, DOV_C01H_Split: null}
+      condition_num: 0
+      factors: {frame: none, order: fixed}
+      text: ""
+    - raw_values: {XTESSCORS: 2, DOV_C01E_Split: null, DOV_C01F_Split: null, DOV_C01G_Split: null, DOV_C01H_Split: null}
+      condition_num: 1
+      factors: {frame: democracy, order: fixed}
+      text: >-
+        For example, some have described it as a conflict between democracy and dictatorship.
+    - raw_values: {XTESSCORS: 3, DOV_C01E_Split: null, DOV_C01F_Split: null, DOV_C01G_Split: null, DOV_C01H_Split: null}
+      condition_num: 2
+      factors: {frame: extremism, order: fixed}
+      text: >-
+        For example, some have described it as a conflict between moderates and religious extremists.
+    - raw_values: {XTESSCORS: 4, DOV_C01E_Split: null, DOV_C01F_Split: null, DOV_C01G_Split: null, DOV_C01H_Split: null}
+      condition_num: 3
+      factors: {frame: sectarian, order: fixed}
+      text: >-
+        For example, some have described it as a conflict between the majority population of Sunnis against religious minorities such as Shiites, Alawites, and Christians.
+    - raw_values: {XTESSCORS: 5, DOV_C01E_Split: 1, DOV_C01F_Split: null, DOV_C01G_Split: null, DOV_C01H_Split: null}
+      condition_num: 4
+      factors: {frame: democracy_extremism, order: insert_1}
+      text: >-
+        For example, some have described it as a conflict between democracy and dictatorship, and other people have described it as a conflict between moderates and religious extremists.
+    - raw_values: {XTESSCORS: 5, DOV_C01E_Split: 2, DOV_C01F_Split: null, DOV_C01G_Split: null, DOV_C01H_Split: null}
+      condition_num: 5
+      factors: {frame: democracy_extremism, order: insert_2}
+      text: >-
+        For example, some have described it as a conflict between moderates and religious extremists, and other people have described it as a conflict between democracy and dictatorship.
+    - raw_values: {XTESSCORS: 6, DOV_C01E_Split: null, DOV_C01F_Split: 1, DOV_C01G_Split: null, DOV_C01H_Split: null}
+      condition_num: 6
+      factors: {frame: democracy_sectarian, order: insert_1}
+      text: >-
+        For example, some have described it as a conflict between democracy and dictatorship, and other people have described it as a conflict between the majority population of Sunnis against religious minorities such as Shiites, Alawites, and Christians.
+    - raw_values: {XTESSCORS: 6, DOV_C01E_Split: null, DOV_C01F_Split: 2, DOV_C01G_Split: null, DOV_C01H_Split: null}
+      condition_num: 7
+      factors: {frame: democracy_sectarian, order: insert_2}
+      text: >-
+        For example, some have described it as a conflict between the majority population of Sunnis against religious minorities such as Shiites, Alawites, and Christians, and other people have described it as a conflict between democracy and dictatorship.
+    - raw_values: {XTESSCORS: 7, DOV_C01E_Split: null, DOV_C01F_Split: null, DOV_C01G_Split: 1, DOV_C01H_Split: null}
+      condition_num: 8
+      factors: {frame: extremism_sectarian, order: insert_1}
+      text: >-
+        For example, some have described it as a conflict between moderates and religious extremists, and other people have described it as a conflict between the majority population of Sunnis against religious minorities such as Shiites, Alawites, and Christians.
+    - raw_values: {XTESSCORS: 7, DOV_C01E_Split: null, DOV_C01F_Split: null, DOV_C01G_Split: 2, DOV_C01H_Split: null}
+      condition_num: 9
+      factors: {frame: extremism_sectarian, order: insert_2}
+      text: >-
+        For example, some have described it as a conflict between the majority population of Sunnis against religious minorities such as Shiites, Alawites, and Christians, and other people have described it as a conflict between moderates and religious extremists.
+    - raw_values: {XTESSCORS: 8, DOV_C01E_Split: null, DOV_C01F_Split: null, DOV_C01G_Split: null, DOV_C01H_Split: 1}
+      condition_num: 10
+      factors: {frame: all_three, order: insert_1}
+      text: >-
+        For example, some have described it as a conflict between democracy and dictatorship, other people have described it as a conflict between moderates and religious extremists, and others have described it as a conflict between the majority population of Sunnis and religious minorities such as Shiites, Alawites, and Christians.
+    - raw_values: {XTESSCORS: 8, DOV_C01E_Split: null, DOV_C01F_Split: null, DOV_C01G_Split: null, DOV_C01H_Split: 2}
+      condition_num: 11
+      factors: {frame: all_three, order: insert_2}
+      text: >-
+        For example, some have described it as a conflict between democracy and dictatorship, other people have described it as a conflict between the majority population of Sunnis and religious minorities such as Shiites, Alawites, and Christians, and others have described it as a conflict between moderates and religious extremists.
+    - raw_values: {XTESSCORS: 8, DOV_C01E_Split: null, DOV_C01F_Split: null, DOV_C01G_Split: null, DOV_C01H_Split: 3}
+      condition_num: 12
+      factors: {frame: all_three, order: insert_3}
+      text: >-
+        For example, some have described it as a conflict between moderates and religious extremists, other people have described it as a conflict between democracy and dictatorship, and others have described it as a conflict between the majority population of Sunnis and religious minorities such as Shiites, Alawites, and Christians.
+    - raw_values: {XTESSCORS: 8, DOV_C01E_Split: null, DOV_C01F_Split: null, DOV_C01G_Split: null, DOV_C01H_Split: 4}
+      condition_num: 13
+      factors: {frame: all_three, order: insert_4}
+      text: >-
+        For example, some have described it as a conflict between moderates and religious extremists, other people have described it as a conflict between the majority population of Sunnis and religious minorities such as Shiites, Alawites, and Christians, and others have described it as a conflict between democracy and dictatorship.
+    - raw_values: {XTESSCORS: 8, DOV_C01E_Split: null, DOV_C01F_Split: null, DOV_C01G_Split: null, DOV_C01H_Split: 5}
+      condition_num: 14
+      factors: {frame: all_three, order: insert_5}
+      text: >-
+        For example, some have described it as a conflict between the majority population of Sunnis and religious minorities such as Shiites, Alawites, and Christians, other people have described it as a conflict between democracy and dictatorship, and others have described it as a conflict between moderates and religious extremists.
+    - raw_values: {XTESSCORS: 8, DOV_C01E_Split: null, DOV_C01F_Split: null, DOV_C01G_Split: null, DOV_C01H_Split: 6}
+      condition_num: 15
+      factors: {frame: all_three, order: insert_6}
+      text: >-
+        For example, some have described it as a conflict between the majority population of Sunnis and religious minorities such as Shiites, Alawites, and Christians, other people have described it as a conflict between moderates and religious extremists, and others have described it as a conflict between democracy and dictatorship.
+
+outcomes:
+  - var: D02
+    task_num: 0
+    question: "This year, the United States plans to admit 10,000 refugees. Overall, do you think the number of refugees allowed into the United States should be increased, decreased, or kept at the current level?"
+    scale: {min: 1, max: 5, min_label: "Expand greatly", mid_label: "Keep at current level", max_label: "Reduce greatly"}
+
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+missing_codes: [-1]
+
+persona_missing:
+  IDEO_New: [-1]
+  REL1_New: [-1]
+  REL2_New: [-1]
+
+persona_label_rewrite:
+  REL1_New:
+    # Cut at "Church of Ch" in the .sav; restored word-for-word from Q's XREL1 list.
+    2: "Evangelical or Protestant Christian (Baptist, Lutheran, Methodist, Presbyterian, Episcopalian, Pentecostal, Church of Christ, etc.)"
+    11: "Other Christian religion"
+    12: "Other non-Christian religion"
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  party_id: XPARTY7_New
+  ideology: IDEO_New
+  religion: REL1_New
+  religious_attendance: REL2_New

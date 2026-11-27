@@ -13,11 +13,13 @@ from __future__ import annotations
 
 import math
 import re
+from collections import Counter
 from collections.abc import Iterator
+from decimal import Decimal
 from typing import Any
 
 from ..persona.crosswalk import Crosswalk
-from ..recipe import Arm, Recipe
+from ..recipe import FILL_MARKER, Arm, Recipe, Scale
 from ..schema import Persona, Row
 from ..sources import quex
 from ..sources.spss import Dataset
@@ -40,6 +42,32 @@ def _as_code(raw: Any) -> int | None:
     if not math.isfinite(f):
         return None
     return int(f) if f == int(f) else None
+
+
+def _amount(raw: Any, scale: Scale) -> float | None:
+    """A decimal answer as given, or None when it is not one this scale accepts.
+
+    Only for a scale that declares `decimals`. An answer with more places than
+    declared is dropped, never rounded: rounding would make a value nobody gave.
+    The places are read from the shortest repr of the stored double, which is
+    what the respondent typed for any entry of up to fifteen significant digits.
+    """
+    try:
+        f = float(raw)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(f):
+        return None
+    exponent = Decimal(repr(f)).normalize().as_tuple().exponent
+    places = -exponent if isinstance(exponent, int) and exponent < 0 else 0
+    if places > scale.decimals:
+        return None
+    return f
+
+
+def _amount_text(value: float) -> str:
+    """An amount as the response string: '12' for a whole number, '12.5' otherwise."""
+    return str(int(value)) if value == int(value) else repr(value)
 
 
 def _codes_for(mapping: dict[str, Any], var: str) -> Any:
@@ -246,11 +274,13 @@ def _melt(ds: Dataset, recipe: Recipe) -> Iterator[Row]:
     def arm_for(row: Any, variables: list[str]) -> Arm | None:
         """The declared arm this respondent saw, by these assignment variables."""
         codes = [row[v] for v in variables]
-        if any(_is_blank(c) for c in codes):
-            return None
+        # A blank cell is part of the key as None: it matches only an arm that
+        # declares `null` for that variable (t8xq7's order variables, blank in arms
+        # 1-4). A recipe that declares no null gets no arm for it, as before.
+        key = tuple(None if _is_blank(c) else int(float(c)) for c in codes)
         # Not in the recipe's arms -> not part of this experiment. Silent by
         # design: deposits carry respondents from other blocks of the same field.
-        return arms.get(tuple(int(float(c)) for c in codes))
+        return arms.get(key)
 
     def witnessed_arms_for(row: Any) -> list[Arm]:
         """Every condition this respondent was asked, by the not-asked codes.
@@ -293,6 +323,44 @@ def _melt(ds: Dataset, recipe: Recipe) -> Iterator[Row]:
         return False
 
     ambiguous = 0
+
+    # Value fills: each one's column, found case-insensitively and checked up front
+    # like every other declared variable, and a count of the rows each one dropped.
+    fill_cols: dict[str, Any] = {}
+    for name, vf in recipe.value_fills.items():
+        key = cols.get(vf.var.upper())
+        if key is None:
+            raise ValueError(f"value fill {name!r}: variable {vf.var!r} not in data")
+        fill_cols[name] = key
+    fill_dropped: Counter[str] = Counter()
+
+    def _fill(condition: str, outcome: str, row: Any) -> tuple[str, str] | None:
+        """Both texts with every `{{name}}` written in, or None when one has no value.
+
+        Only the fills these texts place are looked up, so a value missing for a
+        respondent costs only the rows that would have shown it.
+        """
+        wanted = set(FILL_MARKER.findall(condition)) | set(FILL_MARKER.findall(outcome))
+        values: dict[str, str] = {}
+        failed = False
+        for name in sorted(wanted):
+            vf = recipe.value_fills[name]
+            raw_value = row[fill_cols[name]]
+            text = vf.render(None if _is_blank(raw_value) else raw_value)
+            if text is None:
+                text = vf.fallback
+            if text is None:
+                fill_dropped[name] += 1
+                failed = True
+                continue
+            values[name] = text
+        if failed:
+            return None
+
+        def put(m: re.Match[str]) -> str:
+            return values[m.group(1)]
+
+        return FILL_MARKER.sub(put, condition), FILL_MARKER.sub(put, outcome)
 
     for idx, row in ds.df.iterrows():
         if witness_vars:
@@ -422,30 +490,51 @@ def _melt(ds: Dataset, recipe: Recipe) -> Iterator[Row]:
             raw = row[var]
             if _is_blank(raw):
                 continue
+            scale = recipe.scale_for(outcome, arm)
             # A fractional answer (10.5 hours) is not a code: int() would turn it into
             # 10, a real code nobody gave, and keep the row. Drop it instead (3ydty Q11B,
             # 26 Nov 2026; a corpus scan found no built row affected yet).
             ivalue = _as_code(raw)
-            if ivalue is None:
+            if ivalue is not None and ivalue in missing:
                 continue
-            if ivalue in missing:
-                continue
-            if ivalue not in recode:
-                continue  # value outside the declared scale -> drop, don't guess
-            response = recode[ivalue]
-            scale = recipe.scale_for(outcome, arm)
+            response: int | float
+            if scale.decimals:
+                # An amount typed in dollars and cents (m7vhz) is its own answer: kept
+                # exactly as given, inside the stated range, never recoded or rounded.
+                amount = _amount(raw, scale)
+                if amount is None or not scale.min <= amount <= scale.max:
+                    continue
+                response, response_text = amount, _amount_text(amount)
+            else:
+                if ivalue is None:
+                    continue
+                if ivalue not in recode:
+                    continue  # value outside the declared scale -> drop, don't guess
+                response = recode[ivalue]
+                response_text = str(response)
+
+            outcome_text = _for_respondent(recipe.outcome_text_for(outcome, arm), who)
+            # Per-respondent VALUES (a state's name, a firm, a figure), written in
+            # last so nothing they contain is read as a directive. A row whose fill
+            # has no value is dropped and counted, never shipped with a hole.
+            if recipe.value_fills:
+                filled = _fill(condition_text, outcome_text, row)
+                if filled is None:
+                    continue
+                condition_text, outcome_text = filled
 
             yield Row(
                 persona=persona,
                 condition=condition_text,
                 condition_images=list(arm.images),
                 background=recipe.background.render() if recipe.background else "",
-                outcome=_for_respondent(recipe.outcome_text_for(outcome, arm), who),
-                response=str(response),
+                outcome=outcome_text,
+                response=response_text,
                 response_num=float(response),
                 scale_min=scale.min,
                 scale_max=scale.max,
                 scale_nominal=scale.nominal,
+                scale_decimals=scale.decimals,
                 condition_num=arm.condition_num,
                 task_num=outcome.task_num,
                 factors=dict(arm.factors),
@@ -455,6 +544,15 @@ def _melt(ds: Dataset, recipe: Recipe) -> Iterator[Row]:
                 # Namespaced by study: these rows get merged into one corpus, and a
                 # bare row index collapsed 23,464 respondents into 4,010 ids.
                 participant_id=f"{recipe.study_id}:{who_id if who_id is not None else idx}",
+            )
+
+    for name, vf in recipe.value_fills.items():
+        if fill_dropped[name] != vf.dropped:
+            raise ValueError(
+                f"{recipe.study_id}: value fill {name!r} had no value for "
+                f"{fill_dropped[name]} row(s), but the recipe declares dropped={vf.dropped}. "
+                "Read those rows before changing the number; a fill with no value is "
+                "never rendered blank."
             )
 
     # Checked once the melt has seen every respondent, so the number is the whole
