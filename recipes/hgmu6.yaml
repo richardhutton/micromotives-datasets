@@ -1,0 +1,319 @@
+study_id: hgmu6
+source: tess
+title: "White Americans' Reaction to Racial Disparities in COVID-19 Outcomes (Stephens-Dougan, TESS 063)"
+data_file: "unz/8041.063_TESS 063_Stephens-Dougan_TESS.dta"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 063 (LaFleur Stephens-Dougan, Princeton; NORC AmeriSpeak project
+  8041.063), fielded from May 21, 2020 (field report, June 2, 2020). Sample:
+  White adults only. Deposit OSF hgmu6: "Data and Materials/
+  Stephens-Dougan1282.zip", unpacked to unz/: two Stata files, the codebook,
+  the field report, the IRB letter, the project description and the
+  programmed questionnaire "8041.063_TESS 063_Stephens_v6clean.docx".
+  Proposal/Stephens-Dougan1282.pdf is the proposal, not used for wording.
+  DATA FILE: "8041.063_TESS 063_Stephens-Dougan_TESS.dta" (591 rows, CaseId
+  unique). The other, TESS063_Stephens-Dougan_STATA.dta, has the same 591 rows
+  and the same columns plus ZIP; the copy without ZIP is used.
+  PICTURES: word/media holds image1.png and image2.png, the NORC and
+  AmeriSpeak logos of the document's title page (both opened and looked at);
+  no word/charts. No screen
+  carries a picture.
+
+  Line citations are 1-based line numbers in
+    Q = textutil -convert txt of the v6clean .docx.
+
+
+  DESIGN
+
+  P_EXP (preload, Q 193-198): 1 Experimental group A (288) sees DISPLAY_A
+  (Q 498-505), the national and four states' COVID-19 death counts; 2 group B
+  (303) sees DISPLAY_B (Q 508-515), the same counts with the
+  disproportionate Black/African American death rates added. The project
+  description: control = general US death toll, treatment = disproportionate
+  impact on African Americans. raw 1 -> condition_num 0, raw 2 -> 1
+  (SocSci210's numbering, see ANSWER KEY). Factor `racial_disparity`:
+  not_shown | shown. No blanks.
+  RND_01/RND_02 order Q5-Q8 (before the display, not built); RND_03 orders
+  Q21's two answer options (recorded, rendered: see OUTCOMES).
+
+
+  CONDITION TEXT
+
+  shared_context: the display's first two paragraphs, identical in A and B,
+  word-for-word except that the opening "Next, " is DROPPED and "we"
+  capitalised: "Next" cites the screen's position in the survey, which a row
+  cannot express (CONVENTIONS, Sequence signposting; as 8tcj2's "Finally, ").
+  The "read closely ... move forward in the survey" sentence is on screen and
+  kept, as y9nb7 keeps its equivalent. Each arm: its third paragraph
+  word-for-word (Q 505, Q 515), which shares its opening words with the other
+  arm mid-paragraph and so is carried whole per arm. Underline and <UNBOLD>
+  tags dropped, double spaces and curly apostrophes normalised. The [HIDE
+  CONTINUE BUTTON FOR 30/40 SECONDS] directives are scripting, not shown.
+  Nothing narrated, no words added. Everything after the display carries
+  the same condition: it followed it.
+
+
+  OUTCOMES (15 tasks, all after the display, every respondent)
+
+  0-6: Q14-Q20 (Q 519-600). Q14-Q17 and Q19 agreement, 1 Strongly Agree ..
+       5 Strongly Disagree; Q18 and Q20 importance, 1 Extremely Important ..
+       5 Not At All Important. Underline/italic emphasis tags dropped.
+  7:   Q21 (Q 604-611), which worry is greater, nominal 1-2, coded by option
+       (1 move too quickly, 2 take too long). Options shown in an order set by
+       RND_03 (0: 1-2, 1: 2-1; 301 / 290), recorded, so the row renders each
+       respondent's own order through an inline fill on RND_03
+       (respondent_vars), each option carrying its code number; the closing
+       "Answer with the number of the option." is ours.
+  8-11:  Q22A-D (Q 615-629), how often each group follows social distancing
+         guidelines, 1 Always .. 5 Never; one row per group, with "Report only
+         your answer for this group." added (ours). The grid order was
+         randomised and recorded (Q22_ORD_1-4); each row shows the stem and
+         its own group only, so the order is not narrated (rulings, batch 11 (a):
+         incidental order of different items).
+  12-14: Q23A-C (Q 633-644), whether each activity should be allowed, 1
+         Allowed without any restrictions .. 3 Not allowed at all; one row per
+         activity, "Report only your answer for this activity." added (ours).
+         Grid order recorded (Q23_ORD_1-3), not narrated, as Q22.
+  Missing: 77 DON'T KNOW, 98 SKIPPED ON WEB, 99 REFUSED (only 98 occurs).
+  NOT BUILT: Q1-Q12, all asked BEFORE the display and identical in both arms
+  (racial resentment, lazy/intelligent ratings, health-gap attributions, three
+  filler items), so they carry no contrast.
+
+
+  PERSONA
+
+  NORC AmeriSpeak, as v6nhw: AGE, GENDER, EDUC, RACETHNICITY (constant: the
+  sample is White only), INCOME, MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE,
+  HOUSING, METRO, INTERNET, PHONESERVICE, and the preloads P_PARTYID7, P_IDEO,
+  P_RELIG, P_ATTEND (blank for 26-31 respondents each; a blank renders
+  nothing). P_IDEO 8 "Haven't thought much about it" is an offered answer and
+  is kept. HHSIZE 6 (63 rows) has no value label and is a top code (its
+  respondents' HH member counts sum to 1-12), so it is declared missing as in
+  v6nhw. P_RELIG 1's label is severed by Stata; restored word-for-word from
+  Q 229. GENDER 0 "Unknown" does not occur.
+
+
+  JEV (recipe_prep, 26 Nov 2026; run with --file "8041.063_TESS 063_Stephens-Dougan_TESS.dta")
+
+  Assignment: P_EXP (0.91; runner-up NONE_OF_THESE 0.06), accepted.
+  Persona accepted: AGE, GENDER, INCOME, EDUC (0.97), RACETHNICITY, EMPLOY,
+  MARITAL, P_RELIG, HHSIZE (all 1.00). OVERRULED: region REGION9 (REVIEW,
+  0.59 vs REGION4 0.31): REGION4, as every AmeriSpeak recipe and its
+  crosswalk. Party, ideology, attendance and the housing/metro/internet/phone
+  fields mapped by hand (it was capped at 40 of 74 columns and not asked about
+  them; checked by hand above). Labels: agreed on every 77/98/99. OVERRULED:
+  P_IDEO 8 "Haven't thought much about it" called a non-answer (REVIEW 0.62,
+  regex disagrees): kept as an offered answer, as v6nhw, 3muqx and 5b6tf.
+  Questionnaire scan: NOTHING SCANNED (the tool found no questionnaire in the
+  zip); Q was read in full by eye: the only directives gating stimulus text
+  are [SHOW IF P_EXP=1/2] on the two displays, and RND_03 on Q21's options.
+  Jev changed no decision.
+
+
+  UK CHECK
+
+  US COVID-19 policy and US racial disparities, May 2020. A Base-set (stage 1)
+  study: UK fit is not a condition of building it.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): both displays word-for-word; Q21 option
+  order matches RND_03 in all 588 rows and coding follows the option; all 8,826
+  responses and the arm mapping match the data.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 26 Nov 2026): 2 conditions, 10 tasks: Q14-Q20 (0-6),
+  Q21 (7), Q22A-D pooled into one task (8) and Q23A-C pooled (9). Their
+  per-task counts equal ours less the 98s, but their 1-5 scales run in the
+  REVERSE direction to the codes (their task 0 has 109 at 1, our Q14 109 at
+  5) and their Q23 is reversed 1-3 likewise. Their TEXT is not the fielded
+  one: the control arm has only the "Next, we are interested ..." sentence
+  and none of the death counts it showed, and the treatment arm is a
+  paraphrase from the proposal ("The coronavirus is infecting and killing
+  Black people ... at disproportionately high rates, according to data
+  released by several states and big cities"), words no respondent saw.
+  Crosscheck (26 Nov 2026): FAIL on structure only. n_rows 8,826 and rows
+  per condition equal; tasks 0-7 per-task counts equal; their task 8 (2,346)
+  and 9 (1,768) are exactly the sums of our tasks 8-11 and 12-14; the
+  response distribution differs by their reversed scales. Built without
+  --crosscheck.
+
+condition:
+  source_var: P_EXP
+  factors: [racial_disparity]
+  considered_and_rejected:
+    RND_03: "orders Q21's two answer options; rendered per respondent in the outcome through respondent_vars, not a treatment"
+    Q22_ORD_1: "records Q22's grid order; each row shows only its own group, so no order is narrated"
+    RND_01: "RND_01/RND_02 order Q5-Q8, asked before the display and not built"
+    RND_02: "orders Q7 and Q8, asked before the display and not built"
+    Q22_ORD_2: "records Q22's grid order; each row shows only its own group, so no order is narrated"
+    Q22_ORD_3: "records Q22's grid order; each row shows only its own group, so no order is narrated"
+    Q22_ORD_4: "records Q22's grid order; each row shows only its own group, so no order is narrated"
+    Q23_ORD_1: "records Q23's grid order; each row shows only its own activity, so no order is narrated"
+    Q23_ORD_2: "records Q23's grid order; each row shows only its own activity, so no order is narrated"
+    Q23_ORD_3: "records Q23's grid order; each row shows only its own activity, so no order is narrated"
+  shared_context: |-
+    We are interested in learning about your thoughts about the coronavirus (COVID-19) pandemic.
+
+    Please read the following paragraph closely, once you have read the paragraph you will be able to move forward in the survey.
+  arms:
+    # DISPLAY_A (Q 505)
+    - raw: 1
+      condition_num: 0
+      factors: {racial_disparity: not_shown}
+      text: |-
+        As of May 21, 2020, there have been more than 1.5 million cases of coronavirus (COVID-19) in the United States. Over 93,000 Americans have died as a result of the coronavirus (COVID-19), but some places have been hit harder than others. In New York, which has the country's highest numbers of confirmed cases and deaths, over 22,000 people have died. In Michigan, over 5,000 people have died from the virus. In Louisiana, 2,485 people have died from the virus. Finally, in Illinois, 4,525 people have died from the coronavirus.
+    # DISPLAY_B (Q 515)
+    - raw: 2
+      condition_num: 1
+      factors: {racial_disparity: shown}
+      text: |-
+        As of May 21, 2020, there have been more than 1.5 million cases of coronavirus (COVID-19) in the United States. Over 93,000 Americans have died as a result of the coronavirus (COVID-19), but some places have been hit harder than others, with Blacks/African Americans having disproportionate death rates. In New York, which has the country's highest numbers of confirmed cases and deaths, over 22,000 people have died, but Blacks/African Americans are three times as likely to die as Whites. In Michigan, over 5,000 people have died from the virus, but Blacks/African Americans are five times as likely as Whites to die from the virus. In Louisiana, where 2,485 people have died from the virus, Blacks/African Americans account for 60% of the coronavirus deaths, while they are only 33% of the population. Finally, in Illinois, 4,525 people have died from the coronavirus. Blacks/African Americans account for 42% of the coronavirus deaths in Illinois, although they are only 15% of the population. Collectively, Blacks/African Americans represent 12.9% of the population nationwide, but have suffered 25.1% of deaths.
+
+outcomes:
+  - var: Q14
+    task_num: 0
+    question: "The US should ease up on measures aimed at slowing the spread of the coronavirus soon, in order to open businesses and get the US economy going again, even if that means more people would get coronavirus and could die."
+    scale: {min: 1, max: 5, min_label: "Strongly Agree", mid_label: "Neither Agree Nor Disagree", max_label: "Strongly Disagree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q15
+    task_num: 1
+    question: "The United States should take measures aimed at slowing the spread of the coronavirus while more widespread testing becomes available, even if that means many businesses will have to stay closed."
+    scale: {min: 1, max: 5, min_label: "Strongly Agree", mid_label: "Neither Agree Nor Disagree", max_label: "Strongly Disagree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q16
+    task_num: 2
+    question: "State and local directives that ask people to \"shelter in place\" or to be \"safer at home\" are a threat to individual rights and freedom."
+    scale: {min: 1, max: 5, min_label: "Strongly Agree", mid_label: "Neither Agree Nor Disagree", max_label: "Strongly Disagree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q17
+    task_num: 3
+    question: "People who participate in large-scale protests and rallies to call for the reopening of the states should be fined or ticketed, because these protests and rallies may further enable the spread of the coronavirus."
+    scale: {min: 1, max: 5, min_label: "Strongly Agree", mid_label: "Neither Agree Nor Disagree", max_label: "Strongly Disagree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q18
+    task_num: 4
+    question: "How important is it that people stay home rather than participating in protests and rallies to pressure their governors to reopen their states?"
+    scale: {min: 1, max: 5, min_label: "Extremely Important", mid_label: "Somewhat Important", max_label: "Not At All Important"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q19
+    task_num: 5
+    question: "There should be targeted aid packages, including monetary grants, to Black communities that have been disproportionately affected by the coronavirus."
+    scale: {min: 1, max: 5, min_label: "Strongly Agree", mid_label: "Neither Agree Nor Disagree", max_label: "Strongly Disagree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q20
+    task_num: 6
+    question: "How important is it for people to wear a mask when coming close to people outside of their home (because of the coronavirus outbreak)?"
+    scale: {min: 1, max: 5, min_label: "Extremely Important", mid_label: "Somewhat Important", max_label: "Not At All Important"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q21
+    task_num: 7
+    question: |-
+      Which worries you more about responding to the coronavirus and restrictions that require most Americans to shelter in place and only leave home for essential needs?
+      [IF RND_03=0: (1) That the United States will move too quickly in loosening restrictions and the virus will continue to spread with more lives being lost
+      (2) That the United States will take too long in loosening restrictions and the economic impact will be worse with more jobs being lost; IF RND_03=1: (2) That the United States will take too long in loosening restrictions and the economic impact will be worse with more jobs being lost
+      (1) That the United States will move too quickly in loosening restrictions and the virus will continue to spread with more lives being lost]
+      Answer with the number of the option.
+    scale: {min: 1, max: 2, nominal: true}
+    response_recode: {1: 1, 2: 2}
+  - var: Q22A
+    task_num: 8
+    question: |-
+      How often do you think the following groups follow social distancing guidelines?
+      Blacks/African Americans
+      Report only your answer for this group.
+    scale: {min: 1, max: 5, min_label: "Always", mid_label: "About half of the time", max_label: "Never"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q22B
+    task_num: 9
+    question: |-
+      How often do you think the following groups follow social distancing guidelines?
+      Whites
+      Report only your answer for this group.
+    scale: {min: 1, max: 5, min_label: "Always", mid_label: "About half of the time", max_label: "Never"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q22C
+    task_num: 10
+    question: |-
+      How often do you think the following groups follow social distancing guidelines?
+      Hispanics/Latinx
+      Report only your answer for this group.
+    scale: {min: 1, max: 5, min_label: "Always", mid_label: "About half of the time", max_label: "Never"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q22D
+    task_num: 11
+    question: |-
+      How often do you think the following groups follow social distancing guidelines?
+      Asian Americans
+      Report only your answer for this group.
+    scale: {min: 1, max: 5, min_label: "Always", mid_label: "About half of the time", max_label: "Never"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q23A
+    task_num: 12
+    question: |-
+      During the coronavirus outbreak, please indicate whether each of the following should be allowed without any restrictions, allowed but with restrictions on crowd size or physical distancing, or not allowed at all in the United States:
+      Visiting parks, beaches, or other outdoor spaces
+      Report only your answer for this activity.
+    scale: {min: 1, max: 3, min_label: "Allowed without any restrictions", mid_label: "Allowed with restrictions", max_label: "Not allowed at all"}
+    response_recode: {1: 1, 2: 2, 3: 3}
+  - var: Q23B
+    task_num: 13
+    question: |-
+      During the coronavirus outbreak, please indicate whether each of the following should be allowed without any restrictions, allowed but with restrictions on crowd size or physical distancing, or not allowed at all in the United States:
+      In-person religious services
+      Report only your answer for this activity.
+    scale: {min: 1, max: 3, min_label: "Allowed without any restrictions", mid_label: "Allowed with restrictions", max_label: "Not allowed at all"}
+    response_recode: {1: 1, 2: 2, 3: 3}
+  - var: Q23C
+    task_num: 14
+    question: |-
+      During the coronavirus outbreak, please indicate whether each of the following should be allowed without any restrictions, allowed but with restrictions on crowd size or physical distancing, or not allowed at all in the United States:
+      Protests, rallies, or marches in public
+      Report only your answer for this activity.
+    scale: {min: 1, max: 3, min_label: "Allowed without any restrictions", mid_label: "Allowed with restrictions", max_label: "Not allowed at all"}
+    response_recode: {1: 1, 2: 2, 3: 3}
+
+respondent_vars: [RND_03]
+
+missing_codes: [77, 98, 99]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+persona_missing:
+  # 6 is a top code (no value label; holds households of 1-12 by the HH member
+  # counts), so it is left empty rather than rendered as an exact size.
+  HHSIZE: [6]
+
+persona_label_rewrite:
+  # Stata severed this value label; restored word-for-word from Q 229.
+  P_RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: P_PARTYID7
+  ideology: P_IDEO
+  religion: P_RELIG
+  religious_attendance: P_ATTEND

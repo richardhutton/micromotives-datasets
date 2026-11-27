@@ -1,0 +1,151 @@
+study_id: cmxkt
+experiment: bio
+source: tess
+title: "Party Loyalty, Agenda and Outcome: a Fictional Congressman's Biography (Lebo, TESS2 079)"
+data_file: "unz/TESS2 079 Lebo_Main_Client.sav"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study; their task 0). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS2 079 (Matthew Lebo; Knowledge Networks), September 2011. Deposit,
+  sample, persona and Q as recipes/cmxkt_vote.yaml, which this recipe shares
+  its data file with.
+
+  Line citations are 1-based line numbers in
+    Q = textutil -convert txt of "TESS2 079_vFINAL.doc".
+
+
+  DESIGN
+
+  BIO (1-5; 173 / 196 / 175 / 163 / 169, no blanks): one of five randomly
+  assigned biographies of a fictional congressman, Bill Dyerson (Q 117-152),
+  shown before anything else; then Q1 (Q 159), the only question asked
+  before the article of the main experiment. raw n -> condition_num n-1.
+  Factor `bio`: bio_1 .. bio_5. The biographies were randomised so the
+  article's effect would not rest on one profile (Q 117); they differ in age,
+  family, career and record, so they are a real, randomised stimulus with an
+  outcome measured after it, and are built as their own experiment.
+
+
+  CONDITION TEXT
+
+  shared_context: "We'd like you to read about a fictional congressman:"
+  (Q 128 etc.) with "First " DROPPED and "we'd" capitalised (CONVENTIONS,
+  Sequence signposting) and bio 1's "BIO: " label dropped. Each arm: its
+  biography word-for-word (Q 130, 135, 141, 146, 152), Dyerson's party fills
+  ((D)/(R), the other party as challenger or incumbent, the Young
+  Democrats/Republicans) resolved per respondent from XPARTY7 through Q's own
+  directives (respondent_vars). By design the congressman's party is always
+  the respondent's own; see cmxkt_vote's PERSONA note. "Congressmen Bill
+  Dyerson" is Q's typo, kept. Typography normalised; nothing added.
+
+
+  OUTCOMES
+
+  0  Q1 (Q 159), vote likelihood, 1 Very unlikely .. 7 Very likely. The scale
+     was shown forward or reversed at random (Q1_ORDER, recorded); an ordered
+     scale, stated by codes and end labels, not rendered. -1 Refused dropped
+     (6).
+
+
+  PERSONA
+
+  As cmxkt_vote.
+
+
+  UK CHECK
+
+  A fictional US congressman. A Base-set (stage 1) study: UK fit is not a
+  condition of building it.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Assignment: xTESS279 (REVIEW, conf 0.72, its value labels being bare
+  numbers; runner-up BIO 0.19). Accepted for the article, with BIO and ISSUE
+  added as dimensions from Q's own [RANDOMLY ASSIGN ...] directives (both
+  recorded); I had them from Q before reading the report, so its runner-up
+  changed nothing. Persona accepted: PPAGE, PPGENDER, PPINCIMP, PPETHM,
+  PPWORK, PPMARIT, PPHHSIZE (0.98-1.00), XREL1 (1.00). OVERRULED: education
+  PPEDUC (0.96) -> PPEDUCAT, and region (REVIEW, PPREG4 0.55 vs ppreg9 0.34)
+  kept as PPREG4, as every KnowledgePanel recipe and its crosswalk. Party,
+  ideology, attendance and the housing/metro/internet fields mapped by hand
+  (it was capped at 40 of 67 columns). Labels: accepted XREL1 12 "Other
+  non-Christian, please specify" as answer_with_boilerplate (0.97),
+  rewritten; every "Missing" a non-answer, declared; the "Dummy" codes
+  (REVIEW 0.46-0.55) do not occur, so not declared. Questionnaire scan: 40
+  directives refused, every one REVIEW; the ones gating stimulus text (the
+  DOV_Issue fills, the article and bio blocks) are resolved above, the
+  answer-order ones are handled in OUTCOMES, and it was capped before the
+  XTESS2079 = 2..16 headings, read by eye. Jev changed no decision.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all 871 vote and 870 bio
+  conditions rebuilt independently, no differences; the congressman's party follows
+  the respondent's for every row; option orders right in all 4,318 rows; Q4-Q6
+  routed on Q3 and Q16-Q19 recall checks, not built. The one QC warning (cell 258)
+  is a real respondent who refused 9 of 11 items.
+
+
+  ANSWER KEY
+
+  SocSci210 (26 Nov 2026) has Q1 as task 0 of its one cmxkt study, 870 rows
+  (ours 870, the same response distribution: 49 / 35 / 20 / 207 / 134 / 280
+  / 145), but keyed to xTESS279 (the article shown AFTER Q1), so its
+  condition is one nobody had seen when answering, and its stimulus is
+  "Biography version 5" for everyone, not a biography. Crosscheck FAILS on
+  that structure (it compares against their whole study); built without
+  --crosscheck.
+
+
+condition:
+  source_var: BIO
+  factors: [bio]
+  considered_and_rejected: {xTESS279: 'the article''s version, shown AFTER Q1; it is the main experiment (recipes/cmxkt.yaml)', ISSUE: 'the article''s issue, shown AFTER Q1; part of the main experiment (recipes/cmxkt.yaml)', Q1_ORDER: 'reverses Q1''s 7-point scale at random (recorded); an ordered scale, stated by its codes and end labels, not rendered', Q3_ORDER: 'orders a question asked after the article, not part of this experiment (Q1 only)', Q7_ORDER: 'orders a question asked after the article, not part of this experiment (Q1 only)', Q8_ORDER: 'orders a question asked after the article, not part of this experiment (Q1 only)', Q9_ORDER: 'orders a question asked after the article, not part of this experiment (Q1 only)', Q10_ORDER: 'orders a question asked after the article, not part of this experiment (Q1 only)', Q11_ORDER: 'orders a question asked after the article, not part of this experiment (Q1 only)', Q8_Q11_Shown1: 'orders a question asked after the article, not part of this experiment (Q1 only)', Q8_Q11_Shown2: 'orders a question asked after the article, not part of this experiment (Q1 only)', Q8_Q11_Shown3: 'orders a question asked after the article, not part of this experiment (Q1 only)', Q8_Q11_Shown4: 'orders a question asked after the article, not part of this experiment (Q1 only)', Q12_ORDER: 'orders a question asked after the article, not part of this experiment (Q1 only)', DOV_Q13_Q14Order: 'orders a question asked after the article, not part of this experiment (Q1 only)', Q16_ORDER: 'orders a question asked after the article, not part of this experiment (Q1 only)', Q17_ORDER: 'orders a question asked after the article, not part of this experiment (Q1 only)', Q18_ORDER: 'orders a question asked after the article, not part of this experiment (Q1 only)', Q19_ORDER: 'orders a question asked after the article, not part of this experiment (Q1 only)'}
+  shared_context: 'We''d like you to read about a fictional congressman:'
+  arms:
+  - raw: 1
+    condition_num: 0
+    factors: {bio: bio_1}
+    text: 'Congressmen Bill Dyerson [If xparty7=5-7: (D); If xparty7=1-3: (R)] is an incumbent in his second term, having easily defeated the [If xparty7=5-7: Republican; If xparty7=1-3: Democratic] challenger in his first election and receiving 52% of the vote in his first reelection bid. The 48-year old has been married for twenty years to Lisa, and they have two girls together, ages 15 and 18, who both attend the local high school. Dyerson is a former attorney and partner of Schwartz, Dyerson & Studebaker. He received his bachelor''s at the state university where he also served as president of the pre-law club and was a member of the Young [If xparty7=5-7: Democrats; If xparty7=1-3: Republicans]. After a stint in the Peace Corps, Dyerson returned to school to receive his law degree, specializing in estates. After practicing law for nearly twenty years, Dyerson successfully ran for an open seat in the state House in 2000. He served six years before running for Congress in 2006. When he isn''t serving his community, Dyerson likes to hike and camp with his family and watch his daughters'' soccer games.'
+  - raw: 2
+    condition_num: 1
+    factors: {bio: bio_2}
+    text: 'Congressmen Bill Dyerson [If xparty7=5-7: (D); If xparty7=1-3: (R)] is an incumbent running for his second term, having easily defeated the [If xparty7=5-7: Republican; If xparty7=1-3: Democratic] challenger for an open seat in his first election. The 33-year old has been married for five years to Molly; they have no children. Prior to his service in Congress, Dyerson worked in real estate. He received his bachelor''s degree at a local private university, where he also served as president of the Student Assembly and was a member of the Young [If xparty7=5-7: Democrats; If xparty7=1-3: Republicans]. Dyerson is also active with Habitat for Humanity and has headed several large projects for the charity, most recently in the South after several tornadoes hit. When he isn''t serving his community, Dyerson enjoys baseball and spending time with his Labrador Retriever, Checkers.'
+  - raw: 3
+    condition_num: 2
+    factors: {bio: bio_3}
+    text: 'Congressmen Bill Dyerson [If xparty7=5-7: (D); If xparty7=1-3: (R)] is an incumbent in his third term, having easily defeated the [If xparty7=5-7: Republican; If xparty7=1-3: Democratic] challenger in his first election and receiving more than 60% of the vote in each of his reelection bids. The 53-year old has been married for twenty years to Alice, and they have one son, age 17, who attends the local high school. Dyerson is a former school administrator and educator. He received his bachelor''s at a small liberal arts college where he served as president of the local chapter of the Young [If xparty7=5-7: Democrats; If xparty7=1-3: Republicans]. After graduating, Dyerson received a master''s degree in education from the state university. As a school administrator he spearheaded an initiative to institute a mentoring program for local, at-risk students. Before beginning his congressional career, Dyerson served as mayor of his hometown between 1994 and 2004. When he isn''t serving his community, Dyerson enjoys golf and, as an accomplished musician, playing the guitar.'
+  - raw: 4
+    condition_num: 3
+    factors: {bio: bio_4}
+    text: 'Congressmen Bill Dyerson [If xparty7=5-7: (D); If xparty7=1-3: (R)] is an incumbent in his second term, having easily defeated the [If xparty7=5-7: Republican; If xparty7=1-3: Democratic] challenger in his first election and receiving 65% of the vote in his first reelection bid. The 47-year old has been married for fourteen years to his wife, Samantha, and they have two girls together, ages 12 and 13, who both attend the local public middle school. Dyerson is a former state trooper and received his bachelor''s at the state university. In college he was involved in ROTC and was a member of the Young [If xparty7=5-7: Democrats; If xparty7=1-3: Republicans]. After a stint in the army and more than ten years in law enforcement, Dyerson successfully ran for an open seat in the state Senate in 2004. He served only two years before running for Congress in 2006. Having served in the military, Dyerson is particularly interested in issues involving veterans and sits on the House Committee on Veterans'' Affairs. When he isn''t serving his community, Dyerson likes playing tennis and fishing.'
+  - raw: 5
+    condition_num: 4
+    factors: {bio: bio_5}
+    text: 'Congressmen Bill Dyerson [If xparty7=5-7: (D); If xparty7=1-3: (R)] is in his first term, having easily defeated the [If xparty7=5-7: Republican; If xparty7=1-3: Democratic] incumbent in his first election. The 29-year old has been married for five years to his wife, Emily, and they have a four-year old daughter. Prior to his service in Congress, Dyerson worked as a political consultant and legislative aid. He received his bachelor''s degree at a mid-sized university, where he also served as president of the Student Assembly and was a member of the Young [If xparty7=5-7: Democrats; If xparty7=1-3: Republicans]. Dyerson is active with Big Brothers Big Sisters and other charities assisting less privileged children. When he isn''t serving his community, Dyerson enjoys running and playing chess.'
+
+outcomes:
+- var: Q1
+  task_num: 0
+  question: If Bill Dyerson represented your district, how likely is it that you would vote for him in the upcoming election? We understand you have very little to go on, so please give us your gut reaction.
+  scale: {min: 1, max: 7, min_label: Very unlikely, mid_label: Neither likely nor unlikely, max_label: Very likely}
+  response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+
+respondent_vars: [XPARTY7]
+missing_codes: [-1]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+persona_missing:
+  XIDEO: [9]
+  XREL1: [14]
+  XREL2: [9]
+persona_label_rewrite:
+  XREL1: {12: Other non-Christian}
+persona_map: {age: PPAGE, gender: PPGENDER, education: PPEDUCAT, ethnicity: PPETHM, income: PPINCIMP, marital_status: PPMARIT, employment: PPWORK, region: PPREG4, household_size: PPHHSIZE, housing_type: PPHOUSE, housing_ownership: PPRENT, urban_rural: PPMSACAT, internet_access: PPNET, party_id: XPARTY7, ideology: XIDEO, religion: XREL1, religious_attendance: XREL2}

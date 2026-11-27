@@ -1,0 +1,313 @@
+study_id: gx6hp
+source: tess
+title: "Consequences of Violent Political Rhetoric (Kalmoe, TESS2 046)"
+data_file: Data/unz/TESS2 046 Kalmoe_Final_Data.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+comparable_to_socsci210: true
+participant_id_var: CaseID
+
+notes: |-
+  TESS2 046 (Nathan Kalmoe, University of Michigan; Knowledge Networks
+  KnowledgePanel), questionnaire dated July 2010; tm_start runs 29 July to 10
+  August 2010. The .sav has 512 rows, CaseID unique, every one in ASSIGN_VIG
+  1-2. Deposit OSF gx6hp: Proposal/Kalmoe052.pdf (the proposal) and
+  Data/Kalmoe052.zip, unpacked to Data/unz/ (the .sav, the fielded
+  questionnaire "TESS2 046_Kalmoe_FINAL.doc", the response-rate report and the
+  panel methodology). The questionnaire is a binary .doc; its one embedded
+  picture is a 386 x 99 PNG of 5,240 bytes, the Knowledge Networks header logo
+  (the same file sits in other KN questionnaires of 2010); the study-details
+  page says "Multi-Media: N". The stimulus is text only.
+
+  Line citations are 1-based line numbers in
+    Q = Data/unz/TESS2 046_Kalmoe_FINAL.txt (textutil from the .doc).
+
+
+  DESIGN
+
+  ASSIGN_VIG (Q 144: "RESPONDENTS SHOULD BE RANDOMLY ASSIGNED TO EITHER
+  VIGNETTE1 (ASSIGN_VIG=1) OR VIGNETTE2 (ASSIGN_VIG=2)"; .sav value labels 1
+  VIGNETTE1, 2 VIGNETTE2; 254 / 258). VIGNETTE 1 is the "Fighting for You" ad
+  (violent metaphors), VIGNETTE 2 the "Working for You" ad (Q 150-156). One
+  factor, `metaphor`: violent | nonviolent. raw 1 -> condition_num 0, raw 2 ->
+  1. Everything before the vignette (Q1 trait-aggression grid, Q2, the
+  knowledge items Q3-Q5) was asked of everyone before assignment and is not
+  built: it is not an outcome of the manipulation, and the knowledge items are
+  quiz questions.
+
+
+  CONDITION TEXT
+
+  Two [DISPLAY] screens, word-for-word: the introduction (Q 147, with its own
+  "please give you impressions", kept as printed) and then the ad's title and
+  text (Q 151-152 or Q 155-156), joined by blank lines as the screens
+  separate them. The "[VIGNETTE 1]" tags are scripting, not shown. Curly
+  quotes are Q's; the double space after "Representatives." normalised. No
+  words of ours. The introduction is repeated in each arm
+  rather than held in shared_context, because shared_context is joined with a
+  single space and would run the two screens together.
+  Every outcome Q6-Q14 followed the ad, so every task carries the arm's
+  condition.
+
+
+  OUTCOMES (11 tasks)
+
+  0  Q6  impression of the candidate, 1 Strongly favorable .. 5 Strongly
+         unfavorable (Q 160-166).
+  1  Q7  candidate someone you can relate to, 1 Definitely yes .. 5
+         Definitely not (Q 170-176).
+  2  Q8  would act forcefully against the interests preventing progress, same
+         scale (Q 180-186).
+  3  Q9  expect to vote in November, codes 2 Definitely yes .. 6 Definitely
+         not stored as 1-5 (Q 190-197). Code 1 "Not eligible to vote" (7
+         respondents) is dropped: it says the question does not apply to the
+         respondent, not where they sit on the yes-no expectation scale. Jev
+         called it an answer (see JEV); overruled, flagged for the checker.
+  4  Q10 expect to contribute time or money, 1 Definitely yes .. 5 Definitely
+         not (Q 200-206).
+  5  Q11 attention to campaign news, 1 A great deal .. 5 None (Q 210-216).
+  6  Q12 how you feel thinking about politics, 1 Very positive .. 5 Very
+         negative (Q 220-226).
+  7  Q13 congressional vote, nominal 1-6 with the six options enumerated in
+         the question, numbered by us in Q's order (Q 230-237). Nominal
+         because "Other party's candidate" (12) is off the Democratic-
+         Republican axis; nominal keeps every real answer instead of dropping
+         it. "Undecided" (141) is kept as an answer (Jev REVIEW, overruled;
+         see JEV). Q's typo "which would party's candidate would you prefer"
+         kept.
+  8-10 Q14_1..Q14_3, agreement with three statements about political
+         violence, 1 Strongly agree .. 5 Strongly disagree (Q 240-257). Each
+         row carries the grid stem, its own statement, and one added sentence
+         of ours, "Report only your answer for this statement." (as jmtyn);
+         the list numbers "1." .. "3." are layout and dropped.
+  Missing: -1 Refused on every item (5-11 per item), dropped. No order
+  variables exist for Q6-Q14 (Order_* cover only the pre-treatment Q1, Q3,
+  Q4, each declared in considered_and_rejected).
+
+
+  PERSONA
+
+  Knowledge Networks profile (PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP,
+  PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET) and the
+  sample variables xparty7, xideo, xrel1, xrel2, as every KN recipe here. No
+  PP* field holds -1 or -2. Missing codes that occur: -1 on xideo (7) and
+  xrel1 (2); xparty7 has none; xrel2 is blank (95) where REL1 is None (Q
+  308), which the persona leaves empty. pppa0017 (Obama job approval, a
+  profile item) is not mapped; no persona field takes it.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Run with --file on the unpacked .sav; it found no questionnaire (the .doc
+  is binary), so section 4 scanned nothing and every directive was read by
+  hand: the only randomisation directives (Q1's statement order, Q3/Q4 answer
+  order, all recorded in Order_*) are on pre-treatment items not built.
+  Accepted: ASSIGN_VIG as the assignment (0.97, runner-up NONE_OF_THESE 0.02);
+  PPAGE, PPGENDER, PPINCIMP, PPETHM, PPWORK, PPMARIT, xrel1, PPHHSIZE (all
+  1.00). Every Refused / Not asked label accepted as a non-answer.
+  OVERRULED or REVIEW:
+  - education PPEDUC (0.99) overruled for PPEDUCAT, the field the persona
+    crosswalk and every other KN recipe use.
+  - region PPREG4 (0.48, REVIEW, runner-up ppreg9 0.39): PPREG4 kept, as every
+    KN recipe.
+  - Q13 "Undecided": Jev non_answer (0.74, REVIEW, disagreeing with the
+    regex). Overruled: it is one of the six options the screen offered, coded
+    at the middle of the Democratic-Republican list, and Q has no separate
+    don't-know code; it is the respondent's stated position on vote choice
+    (141 rows kept).
+  - Q9 "Not eligible to vote": Jev counted it a plain answer (regex agreed, so
+    not printed). Overruled: dropped, as above (7 rows).
+  - CAPPED: 37 columns not asked about in the labels pass (PPREG4, PPWORK,
+    PPMSACAT, PPRENT, PPNET, xparty7, xideo, xrel1, xrel2 among the mapped
+    ones); their labels were read by hand (PERSONA).
+  Jev changed no decision.
+
+
+  UK CHECK
+
+  Base set (stage 1). A US congressional campaign ad and US election items
+  (November election, Democratic and Republican candidates). The constructs
+  (violent metaphor in campaign rhetoric, support for political violence) are
+  not US-specific, but the framing is American.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): raw 1 = "Fighting for You" from the
+  questionnaire and the .sav labels, and the arm counts (254/258) show SocSci210's
+  arms are the swapped ones; both ads word-for-word; all scales match.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 26 Nov 2026): 2 conditions, 11 tasks, the same items.
+  Two things are wrong in theirs:
+  - TEXT: their stimulus is the PROPOSAL's ad ("These are tough times for many
+    of you. You're worried about keeping your job ..."), which no respondent
+    saw; the fielded ads (Q 151-156) begin "Americans today are fighting /
+    struggling to keep their jobs".
+  - ARMS SWAPPED: their condition 0 carries the "fight" text but its counts
+    are ASSIGN_VIG = 2's (task 0: 257 = the 258 VIGNETTE2 respondents less one
+    Refused; their condition 1, 248 = 254 less six). Q (Q 144) and the .sav's
+    own value labels both say ASSIGN_VIG 1 = VIGNETTE1 = "Fighting for You";
+    this build follows them. The outcome means by arm are too close to settle
+    it from the data (Q6 2.57 vs 2.61), so the swap rests on the instrument.
+  - REAL ANSWERS DROPPED: with their condition 0 read as ASSIGN_VIG 2, all 22
+    of their (condition, task) cells equal ours exactly once these are
+    removed: "Definitely not" on Q7, Q8, Q9 and Q10 (Q10 alone loses 218 of
+    505), "Not eligible to vote" on Q9 and "Other party's candidate" on Q13.
+    Each is a real answer on Q's list.
+  Their scales are reversed (their task 0 response 1 = 17 = our 5 "Strongly
+  unfavorable"). Crosscheck (26 Nov 2026): n_rows ours 5,542 vs 5,248,
+  rows per condition and response distribution DIFF for the reasons above;
+  FAIL, so built without --crosscheck. QC: PASS, no warnings.
+
+condition:
+  source_var: ASSIGN_VIG
+  factors: [metaphor]
+  considered_and_rejected:
+    Order_Q1_1: "order of Q1's trait-aggression statements, asked before assignment; Q1 is not built"
+    Order_Q1_2: "order of Q1's trait-aggression statements, asked before assignment; Q1 is not built"
+    Order_Q1_3: "order of Q1's trait-aggression statements, asked before assignment; Q1 is not built"
+    Order_Q1_4: "order of Q1's trait-aggression statements, asked before assignment; Q1 is not built"
+    Order_Q1_5: "order of Q1's trait-aggression statements, asked before assignment; Q1 is not built"
+    Order_Q1_6: "order of Q1's trait-aggression statements, asked before assignment; Q1 is not built"
+    Order_Q1_7: "order of Q1's trait-aggression statements, asked before assignment; Q1 is not built"
+    Order_Q1_8: "order of Q1's trait-aggression statements, asked before assignment; Q1 is not built"
+    Order_Q1_9: "order of Q1's trait-aggression statements, asked before assignment; Q1 is not built"
+    Order_Q1_10: "order of Q1's trait-aggression statements, asked before assignment; Q1 is not built"
+    Order_Q1_11: "order of Q1's trait-aggression statements, asked before assignment; Q1 is not built"
+    Order_Q1_12: "order of Q1's trait-aggression statements, asked before assignment; Q1 is not built"
+    Order_Q3_1: "answer-option order on the pre-treatment knowledge item Q3; not built"
+    Order_Q3_2: "answer-option order on the pre-treatment knowledge item Q3; not built"
+    Order_Q3_3: "answer-option order on the pre-treatment knowledge item Q3; not built"
+    Order_Q3_4: "answer-option order on the pre-treatment knowledge item Q3; not built"
+    Order_Q4_1: "answer-option order on the pre-treatment knowledge item Q4; not built"
+    Order_Q4_2: "answer-option order on the pre-treatment knowledge item Q4; not built"
+    Order_Q4_3: "answer-option order on the pre-treatment knowledge item Q4; not built"
+    Order_Q4_4: "answer-option order on the pre-treatment knowledge item Q4; not built"
+  arms:
+    # Q 147 + Q 151-152
+    - raw: 1
+      condition_num: 0
+      factors: {metaphor: violent}
+      text: |-
+        Next we will show the text from a campaign ad by a candidate running for the U.S. House of Representatives. After the ad, please give you impressions of the candidate.
+
+        “Fighting for You”
+
+        “Americans today are fighting to keep their jobs and their homes. All you ever asked of government is to stand on your side and fight for your future. That’s just what I intend to do. I will fight hard to get our economy back on track. I will fight for our children’s future. And I will fight for justice and opportunity for all. I will always fight for America’s future, no matter how tough it gets. Join me in this fight.”
+    # Q 147 + Q 155-156
+    - raw: 2
+      condition_num: 1
+      factors: {metaphor: nonviolent}
+      text: |-
+        Next we will show the text from a campaign ad by a candidate running for the U.S. House of Representatives. After the ad, please give you impressions of the candidate.
+
+        “Working for You”
+
+        “Americans today are struggling to keep their jobs and their homes. All you ever asked of government is to stand on your side and stand up for your future. That’s just what I intend to do. I will work hard to get our economy back on track. I will work for our children’s future. And I will work for justice and opportunity for all. I will always work for America’s future, no matter how tough it gets. Join me in this effort.”
+
+outcomes:
+  # Q 160-166
+  - var: Q6
+    task_num: 0
+    question: "Based on this ad, do you have a favorable or unfavorable impression of the candidate?"
+    scale: {min: 1, max: 5, min_label: "Strongly favorable", mid_label: "Neither favorable nor unfavorable", max_label: "Strongly unfavorable"}
+  # Q 170-176
+  - var: Q7
+    task_num: 1
+    question: "Does the candidate seem like someone you can relate to personally?"
+    scale: {min: 1, max: 5, min_label: "Definitely yes", mid_label: "Maybe", max_label: "Definitely not"}
+  # Q 180-186
+  - var: Q8
+    task_num: 2
+    question: "If elected, do you think the candidate would act forcefully against the interests that are preventing progress on important problems?"
+    scale: {min: 1, max: 5, min_label: "Definitely yes", mid_label: "Maybe", max_label: "Definitely not"}
+  # Q 190-197; code 1 "Not eligible to vote" dropped (see notes)
+  - var: Q9
+    task_num: 3
+    question: "So far as you know now, do you expect to vote in the national election this coming November or not?"
+    scale: {min: 1, max: 5, min_label: "Definitely yes", mid_label: "Maybe", max_label: "Definitely not"}
+    response_recode: {2: 1, 3: 2, 4: 3, 5: 4, 6: 5}
+  # Q 200-206
+  - var: Q10
+    task_num: 4
+    question: "During the election campaign, do you expect to contribute time or money to a political party or candidate?"
+    scale: {min: 1, max: 5, min_label: "Definitely yes", mid_label: "Maybe", max_label: "Definitely not"}
+  # Q 210-216
+  - var: Q11
+    task_num: 5
+    question: "How much attention do you expect to pay to news about political campaigns this year, if any?"
+    scale: {min: 1, max: 5, min_label: "A great deal", mid_label: "Some", max_label: "None"}
+  # Q 220-226
+  - var: Q12
+    task_num: 6
+    question: "In general, how do you feel when thinking about politics?"
+    scale: {min: 1, max: 5, min_label: "Very positive", mid_label: "Neither positive nor negative", max_label: "Very negative"}
+  # Q 230-237
+  - var: Q13
+    task_num: 7
+    question: |-
+      If the elections for Congress were being held today, which party’s candidate would you vote for in your congressional district – the Democratic Party’s candidate or the Republican Party’s candidate? If you don’t plan to vote, which would party’s candidate would you prefer?
+      (1) Definitely Democratic Party’s candidate
+      (2) Probably Democratic Party’s candidate
+      (3) Undecided
+      (4) Probably Republican Party’s candidate
+      (5) Definitely Republican Party’s candidate
+      (6) Other party’s candidate
+    scale: {min: 1, max: 6, nominal: true}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  # Q 240-255
+  - var: Q14_1
+    task_num: 8
+    question: |-
+      Do you agree or disagree with the following statements about politics?
+      The worst politicians should get a brick through their window to make them stop hurting the country.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+  # Q 240-256
+  - var: Q14_2
+    task_num: 9
+    question: |-
+      Do you agree or disagree with the following statements about politics?
+      Some of the problems citizens have with government could be fixed with a few well-aimed bullets.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+  # Q 240-257
+  - var: Q14_3
+    task_num: 10
+    question: |-
+      Do you agree or disagree with the following statements about politics?
+      Citizens upset by government should never use violence to express their feelings.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 5, min_label: "Strongly agree", mid_label: "Neither agree nor disagree", max_label: "Strongly disagree"}
+
+missing_codes: [-1]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+persona_missing:
+  xideo: [-1]
+  xrel1: [-1]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: xparty7
+  ideology: xideo
+  religion: xrel1
+  religious_attendance: xrel2

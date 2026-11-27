@@ -1,0 +1,251 @@
+study_id: qzd3f
+experiment: identity
+source: tess
+title: "A Conditional Commitment? Partisan identity and support for democracy: identity items (Graham, TESS 049)"
+data_file: a/TESS049_FINAL_17Jan2020.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 049 (Matthew H. Graham), NORC AmeriSpeak project 8041.049,
+  "Perceptions and Politics 2019", web only. The .sav has 4,027 rows, CaseId
+  unique. Deposit OSF qzd3f, "Data and Materials/Graham1155.zip", unpacked to
+  a/: the .sav (built from), the codebook .xlsx, the field report, the IRB
+  letter, "TESS-1155.R1 description.docx" (the proposal's description) and the
+  programmed questionnaire "[8041.049] TESS049 Graham_v8clean.docx" (Q below;
+  1-based line numbers in its textutil copy a/q.txt). Proposal/Graham1151.pdf
+  is the proposal. Sample: AmeriSpeak adults who identify with or lean to a
+  party (P_PARTYID7 1-3, 5-7; Q 'Population'); no pure independents.
+  This study has TWO recipes: qzd3f_identity (this one: the Q5 grid) and
+  qzd3f_candidates (Q6-Q8, the candidate choices), because the candidate
+  choices are keyed on each pair's drawn profile and the grid on the writing
+  task alone, and one recipe keys every outcome on the same variables.
+  Written by hand.
+
+
+  DESIGN
+
+  P_EXP (Q 191-196; .sav 1 treatment condition 2,023, 2 control 2,004),
+  block-randomised within the seven-point party scale. Treatment (Q1-Q2): two
+  writing screens about what makes the respondent similar to their own party
+  and different from the other. Control (Q3A-Q4B): two writing screens about
+  a favourite and a least favourite activity. Every respondent then answered
+  the Q5 grid, then made the three candidate choices (qzd3f_candidates).
+  Factor: writing_task (partisan | activity).
+  The party is a FILL from the respondent's own profile (Q: "[INSERT IF
+  P_PARTYID7=1,2,3: Democrats; INSERT IF P_PARTYID7=5,6,7: Republicans]"),
+  not a manipulation. The .sav carries it as PARTY_FILL (1 Democrat, 2
+  Republican) and OTHPARTY_FILL; both agree with PARTYID7 for all 4,027
+  (checked: 1-3 -> 1, 5-7 -> 2, no exceptions). Resolved per row through
+  respondent_vars [PARTY_FILL].
+
+
+  CONDITION TEXT
+
+  Each arm's two writing screens word-for-word (Q 1217-1258), the fills
+  resolved by PARTY_FILL. "diﬀerent" (an ff ligature in Q) normalised to
+  "different". The control arm's two questions per screen (Q3A + Q3B, Q4A +
+  Q4B) were on one screen each, so they sit together, one per line.
+  ADDED (ours, CONVENTIONS "Narrating what the respondent did"): "You were
+  first asked:" and "You were then asked:", as nk9jd. Narrated as asked,
+  never as answered: the respondent's own typed answers (Q1-Q4B, free text)
+  are never stated (ruling c).
+  DROPPED: "The Continue button will appear after 20 seconds." under each
+  text box (survey mechanics).
+  No picture: the docx's word/media holds the NORC and AmeriSpeak logos and
+  a layout mock-up of the candidate table (Q 'EXAMPLE OF LOOK & FEEL'), none
+  of them in this experiment's screens.
+
+
+  OUTCOMES (5 tasks)
+
+  Q5A-Q5E, the partisan identity grid (Q 1260-1275): "Do you agree or
+  disagree with the following statements?", one row per statement, party
+  filled by PARTY_FILL, with "Report only your answer for this statement."
+  added (ours, as jmtyn's Q11). 1 Disagree strongly .. 4 Agree strongly.
+  Statement wording follows the fielded Q, not the description (Q5C has no
+  comma after "[party]"). The grid's statement order was randomised and not
+  recorded; one statement per row, so no order is stated.
+  The proposal calls this grid the manipulation check. It is an attitude the
+  writing task is meant to move and the condition does not give its answer
+  away, so it is an outcome (rich, 26 Nov 2026, 3bzxg Q9). Missing: 98
+  SKIPPED ON WEB (5-14 per item) dropped; 77/99 never occur.
+  NOT BUILT: the free-text writing answers (Q1-Q4B); VETERAN, VETERAN2,
+  VOTENEW (unmanipulated profile items at the end).
+
+
+  PERSONA
+
+  NORC AmeriSpeak: AGE, GENDER, EDUC, RACETHNICITY, INCOME, MARITAL, EMPLOY,
+  REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET, PHONESERVICE, IDEO,
+  RELIG, ATTEND. RELIG code 1's label is truncated in the .sav; restored from
+  Q's P_RELIG list (Q 203). AGE 77 occurs 22 times and is a real age, not a
+  code. IDEO 8 "Haven't thought much about it" is an offered answer and is
+  kept (as 3muqx, 5b6tf). IDEO, RELIG and ATTEND are blank for 7, 31 and 33
+  rows (left empty). HHSIZE has no value labels and tops out at 6, which
+  is "6 or more": of the 548 coded 6, 260 have more than six members by the
+  file's own HH01 + HH25 + HH612 + HH1317 + HH18OV. The integer
+  household_size field would claim exactly six, so code 6 is declared in
+  persona_missing and left blank (ledger 160's rule for AmeriSpeak's top
+  code). No other persona missing code occurs.
+  LEFT OUT: PARTYID7 (party_id). The outcome IS partisan identity strength
+  ("I think of myself as a Democrat", "Being a Republican is important to
+  me") and PARTYID7 is the panel's strength-of-partisanship ladder (Strong /
+  Moderate / Lean), the same construct, so it is left out under the domain
+  rule (CONVENTIONS, "The condition must not name the respondent's own
+  persona category", first paragraph; as EFXNLX drops the EU vote). Which
+  party the respondent belongs to is still in every row, through the fill.
+  qzd3f_candidates keeps PARTYID7: its outcome is a choice between two
+  candidates of the respondent's own party.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Assignment: P_EXP (conf 0.99), accepted. Persona: accepted AGE, GENDER,
+  INCOME, EDUC (0.99, over EDUC4), RACETHNICITY, EMPLOY, MARITAL, RELIG,
+  HHSIZE. REVIEW: region REGION4 0.46 vs REGION9 0.43, a close call; REGION4
+  taken, the convention in every AmeriSpeak recipe (rj3aw, 3jwnf). Jev did
+  not propose the profile items it was not asked about (HOME_TYPE, HOUSING,
+  METRO, INTERNET, PHONESERVICE, IDEO, ATTEND, PARTYID7); added by hand as in
+  every AmeriSpeak recipe. Labels: Jev was CAPPED at 40 of 118 columns, so
+  the labels of GENDER, AGE, RACETHNICITY, EDUC, MARITAL, EMPLOY, INCOME,
+  REGION4, METRO, INTERNET, HOUSING, HOME_TYPE, PHONESERVICE, HHSIZE and the
+  outcomes were checked by hand (no non-answer occurs except 98 on the
+  outcomes). REVIEW: IDEO 8 "Haven't thought much about it" called a
+  non-answer (0.74, disagreeing with the regex). OVERRULED: it is an offered
+  answer to the ideology question, kept as 3muqx and 5b6tf keep it.
+  Directives: one REVIEW ("P_PARTYID7=5,6,7,", 0.29): the trailing comma in
+  Q5B's party fill; it gates only the party word, resolved here by
+  PARTY_FILL, which the .sav records. Jev changed no decision.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set (SocSci210) study. US context
+  (Democrats and Republicans).
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): PARTY_FILL matches PARTYID7
+  for all 4,027; the bridge sentence narrates the Q5 grid as asked; 150 rows of each
+  recipe rebuilt independently, no differences; no order variable for the shuffled
+  rows.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck, 26 Nov 2026) has only the candidate choices, none
+  of the Q5 grid: 12,013 rows, one task, its two conditions P_EXP (5,985 /
+  6,028). So the run FAILS on every count against this recipe, which is a
+  different outcome set, and the parquet is written without --crosscheck.
+  Their rows are compared with qzd3f_candidates (see its ANSWER KEY). Row
+  counts here are the .sav's own: each item 4,027 less its 98s.
+
+condition:
+  source_var: P_EXP
+  factors: [writing_task]
+  considered_and_rejected:
+    RND_01: "which side the undemocratic candidate sat at Q6 (qzd3f_candidates); asked after this grid"
+    RND_02: "which side the undemocratic candidate sat at Q7 (qzd3f_candidates); asked after this grid"
+    RND_03: "which side the undemocratic candidate sat at Q8 (qzd3f_candidates); asked after this grid"
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {writing_task: partisan}
+      text: |-
+        You were first asked:
+
+        Democrats and Republicans are different types of people. What makes you similar to [IF PARTY_FILL=1, SHOW Democrats; IF PARTY_FILL=2, SHOW Republicans]? Please write a few sentences.
+
+        You were then asked:
+
+        What makes you different from [IF PARTY_FILL=1, SHOW Republicans; IF PARTY_FILL=2, SHOW Democrats]? Please write a few sentences.
+    - raw: 2
+      condition_num: 1
+      factors: {writing_task: activity}
+      text: |-
+        You were first asked:
+
+        What is your favorite activity?
+        What makes you similar to people who enjoy it? Please write a few sentences.
+
+        You were then asked:
+
+        What is your least favorite activity?
+        What makes you different from people who enjoy it? Please write a few sentences.
+
+outcomes:
+  - var: Q5A
+    task_num: 0
+    question: |-
+      Do you agree or disagree with the following statements?
+      When I talk about [IF PARTY_FILL=1, SHOW Democrats; IF PARTY_FILL=2, SHOW Republicans], I say "we" rather than "they."
+      Report only your answer for this statement.
+    scale: {min: 1, max: 4, min_label: "Disagree strongly", max_label: "Agree strongly"}
+  - var: Q5B
+    task_num: 1
+    question: |-
+      Do you agree or disagree with the following statements?
+      I have many qualities that are typical of [IF PARTY_FILL=1, SHOW Democrats; IF PARTY_FILL=2, SHOW Republicans].
+      Report only your answer for this statement.
+    scale: {min: 1, max: 4, min_label: "Disagree strongly", max_label: "Agree strongly"}
+  - var: Q5C
+    task_num: 2
+    question: |-
+      Do you agree or disagree with the following statements?
+      When someone praises [IF PARTY_FILL=1, SHOW Democrats; IF PARTY_FILL=2, SHOW Republicans] it feels like a personal compliment.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 4, min_label: "Disagree strongly", max_label: "Agree strongly"}
+  - var: Q5D
+    task_num: 3
+    question: |-
+      Do you agree or disagree with the following statements?
+      I think of myself as a [IF PARTY_FILL=1, SHOW Democrat; IF PARTY_FILL=2, SHOW Republican].
+      Report only your answer for this statement.
+    scale: {min: 1, max: 4, min_label: "Disagree strongly", max_label: "Agree strongly"}
+  - var: Q5E
+    task_num: 4
+    question: |-
+      Do you agree or disagree with the following statements?
+      Being a [IF PARTY_FILL=1, SHOW Democrat; IF PARTY_FILL=2, SHOW Republican] is important to me.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 4, min_label: "Disagree strongly", max_label: "Agree strongly"}
+
+respondent_vars: [PARTY_FILL]
+
+missing_codes: [77, 98, 99]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+
+# RELIG 1's label is cut off by SPSS; the full wording is Q's own P_RELIG list (Q 203).
+persona_label_rewrite:
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+
+# HHSIZE 6 is "6 or more" (see notes, PERSONA): left blank rather than claiming exactly six.
+persona_missing:
+  HHSIZE: [6]
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND

@@ -1,0 +1,303 @@
+study_id: r9v2d
+source: tess
+title: "The Intersection of Religion and Politics: A Two-Way Street (Margolis, TESS2 112)"
+data_file: unzipped/TESS2_112_Margolis_Client.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). The crosscheck FAILS by design (different outcomes,
+# reversed codings); see ANSWER KEY. Built without --crosscheck.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS2 112 (Michele Margolis, University of Chicago; Knowledge Networks /
+  GfK KnowledgePanel, SNO 16263), questionnaire dated June 2012. The .sav has
+  1,518 rows, CaseID unique. Deposit OSF r9v2d: Data/Margolis233.zip, unpacked
+  to unzipped/ (the .sav, the fielded questionnaire "TESS2 112 - Margolis
+  Survey.doc", the response-rate report, the KN methodology).
+  Proposal/Margolis233.pdf is the proposal and is not used for wording.
+  Line citations: Q = unzipped/TESS2 112 - Margolis Survey.txt (textutil from
+  the .doc), 1-based. The .doc holds no embedded picture (no PNG/JPEG
+  signature in the file).
+
+
+  DESIGN
+
+  XTESS112 (Q 26, 41-42): 1 Treatment (745), 2 Control (773), no blanks. One
+  factor, article (shown | none). Treatment read a two-screen Associated Press
+  article on Republican presidential hopefuls courting the religious right at
+  the Faith and Freedom Coalition conference (Q 54-77), then answered a recall
+  item (Q1), Q2 and Q3 about the article's issues; control saw no article.
+  Both arms then answered the "background" block (DV1a-DV5, PIN1, QEG22-23,
+  Q16), which holds the study's dependent variables: does a reminder of the
+  Republican-religious right link move religious identification and
+  religiosity (proposal, H2).
+  raw 2 (Control) -> condition_num 0, raw 1 (Treatment) -> condition_num 1,
+  which is SocSci210's numbering (their condition 1 is the article, read from
+  their parquet).
+
+
+  CONDITION TEXT
+
+  Control: the sentinel "No stimulus was shown; the question was asked of
+  everyone."
+  Treatment, word-for-word: the first paragraph of the introduction screen
+  (Q 46), then the article: headline (Q 57), byline and date (Q 59-60), the
+  three paragraphs of screen 1 (Q 62-66) and the two of screen 2 (Q 75, 77).
+  LEFT OUT, with reasons: the introduction's second paragraph (Q 48), which is
+  survey mechanics (the 15-second pause and the "Next" button); screen 2's
+  repeat of the headline (Q 73), a page header printed again on the second
+  screen, so it is given once; the "IMAGE HEADER ON TOP OF SCREEN - SEE IMAGE
+  FILE" (Q 54, 69). The image file is not in the deposit and the .doc embeds no
+  picture; by the scripting note it is a page header over the article (as the
+  masthead in 5vyzq), not the manipulation, which is the article's words. It
+  is recorded here rather than described.
+  Also left out: the transition screens before the background block (Q 130,
+  "Thank you for reading the news article and providing your opinions. We
+  would like to conclude by asking a few questions about your background." for
+  treatment; Q 135-137, "We would like to ask a few questions about your
+  background." for control). Q's own program note says the control screen was
+  being shown to treatment as well and asks for the display logic to be fixed,
+  so which arm finally saw which transition cannot be established; both are
+  transitions, not stimulus.
+  Typography: curly apostrophes straightened, runs of spaces collapsed,
+  trailing spaces removed. No words added.
+
+
+  OUTCOMES (8 tasks; task numbers 0, 2, 3, 4 follow SocSci210's for the same
+  items, the rest are new)
+
+  task 0  Q3 (Q 107-118), church power, treatment only: the screen's whole
+          text word-for-word; 1 Too Much Power .. 7 Too Little Power.
+  task 2  DV2 (Q 209-215), religious attendance, 1 More than once a week ..
+          6 Never, stored as coded.
+  task 3  DV3 (Q 218-222), 1 Very religious .. 4 Not religious at all.
+  task 4  DV4 (Q 225-229), 1 Very spiritual .. 4 Not spiritual at all.
+  task 6  DV1a (Q 149-162), "What is your religion?", 13 options listed with
+          our "(1) ... (13)" numbering, nominal. 12 "Other non-Christian,
+          please specify:" (a real answer; Jev answer_with_boilerplate 0.96)
+          and 13 "None" are answers.
+  task 7  PIN1 (Q 247-259), how often politics comes up at your church or
+          place of worship ("place or worship" is Q's typo, kept). 1 A lot ..
+          4 Never; 5 "Does not apply" dropped (not a point on the frequency
+          scale; Jev non_answer 0.86, the regex had not flagged it).
+  task 8  Q16 (Q 277-282), interest in politics and public affairs, 1 Very
+          interested .. 4 Not at all interested.
+  task 9  Q2 (Q 98-103), treatment only, whether politicians pay too little,
+          too much or the right amount of attention to religion; nominal (the
+          codes do not run in scale order), options listed. The screen's lead-in
+          "Next we would like to ask your opinion on the issues mentioned in the
+          article." is a transition and is left out.
+  -1 Refused is a missing code throughout.
+  Q2 and Q3 have no control rows (not asked); the control arm's items say so
+  with an empty recode.
+  The order of the DV1, DV2 and DV3/DV4 blocks was randomised and recorded
+  (DV_Order_1..3); these are different questions in an incidental order, so
+  it is not narrated (ruling a).
+
+  NOT BUILT:
+  - Q1 (Q 84-93), recall: the organisation's name is in the article.
+  - DV1b (Q 170-190): asked only of those who named a religion at DV1a, with
+    that religion filled into the question ("Do you identify strongly as a
+    [religion] ..."). The row would state the respondent's own earlier answer
+    (ruling c). SocSci210 builds it as their task 1 (1,363 rows).
+  - DV1c (Q 193-206): asked only of those who answered None at DV1a; a routed
+    follow-up that only makes sense given that answer (ruling c). 236 asked.
+  - DV5 (Q 237-242): "Now please think about your own religion and its
+    leaders." Q's program note says it was being shown to everyone, but the
+    data show the routing held: it was answered exactly by those with a
+    religion at DV1a (1,268) or a leaning at DV1c (61), and by nobody who said
+    None at both (175) or refused DV1a (14). A routed follow-up that only
+    makes sense given the earlier answer, so not built (ruling c); 1,313
+    answers lost. SocSci210 builds it as task 5.
+  - QEG22-QEG23 (citizenship, birth): biographical facts, not responses an
+    article could move; and the respondent's own fact, not an outcome.
+  - PARTY1-4, IDEO: the panel's missing-profile re-asks, merged into
+    DOV_XPARTY7 and DOV_IDEO (persona).
+
+
+  PERSONA
+
+  KnowledgePanel standard profile as in a693y: PPAGE, PPGENDER, PPEDUCAT,
+  PPETHM, PPINCIMP, PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT,
+  PPMSACAT, PPNET, plus DOV_XPARTY7 (party_id) and DOV_IDEO (ideology).
+  DOV_IDEO has -1 Refused (17), declared; no PP* variable or DOV_XPARTY7 has
+  a negative code in this file.
+  NO RELIGION IN THE PERSONA. The outcomes are religious identification and
+  religiosity, so the panel profile's religion (pppa0070) and attendance
+  (pppa0072), both in the file, are left out: they measure the same thing
+  before the study (pppa0070 equals DV1a for 84% of respondents) and would
+  make tasks 2 and 6 predictable by copying (the thing being judged is never
+  part of the persona).
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Accepted: XTESS112 as the assignment (conf 1.00); PPAGE, PPGENDER, PPINCIMP,
+  PPETHM, PPWORK, PPMARIT, PPHHSIZE (0.99-1.00); PPREG4 for region (REVIEW,
+  0.55 against ppreg9 0.34; kept, as every KnowledgePanel recipe and the
+  crosswalk); PIN1 "Does not apply" as a non-answer (0.86; Jev disagreed with
+  the regex here, and agreed with what I had planned).
+  OVERRULED: education PPEDUC (0.97) -> PPEDUCAT, as every KnowledgePanel
+  recipe and the crosswalk built for it. religion DV1a (REVIEW, 0.77; runner-
+  up pppa0070 0.17) -> no religion field at all: DV1a is this study's outcome
+  and pppa0070 measures it (see PERSONA).
+  Not used: DOV_DV1a_Insert's "{insDV1aother}" (REVIEW, 0.40), the fill
+  variable for DV1b, which is not built.
+  Jev's capped pass did not judge 16 columns (PPMARIT .. pppadate); their
+  labels were read by hand: no missing codes occur.
+  Section 4: quex parsed none of this .doc's directives (26 loose); read by
+  hand above. None gates stimulus text except XTESS112.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a SocSci210 Base-set study, built on its own
+  terms. US politics throughout (GOP primary, Obama, US religious
+  denominations).
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): article word-for-word with the fielded
+  headline; nothing in the deposit or proposal suggests the image header was more
+  than a banner; routing of DV1b/DV1c/DV5 confirmed in the .sav.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck and ss_stim, 26 Nov 2026): 7,823 rows, 2 conditions
+  x 6 tasks; the crosscheck FAILS (rows, rows per condition, responses), so
+  the parquet was written without --crosscheck. Ours: 9,941 rows from 1,511
+  participants, 8 tasks. Their task 0 is
+  Q3 (733 rows; ours 733, same codes); task 1 DV1b; task 2 DV2, task 3 DV3,
+  task 4 DV4 all REVERSED (their 1 = our 6 "Never" etc.) and with their own
+  wording (DV3/DV4 described as 1-7 scales "Not religious at all" ..
+  "Extremely religious" though the item had 4 points); task 5 DV5. Their
+  stimulus is a one-line paraphrase with the proposal's headline ("Republican
+  Presidential Hopefuls Pay Homage to Religious Right"), which no respondent
+  saw; the fielded headline is "2012 Republican Hopefuls Court Religious
+  Right". They leave out DV1a, PIN1, Q16 and Q2.
+
+condition:
+  source_var: XTESS112
+  factors: [article]
+  considered_and_rejected:
+    DV_Order_1: "DV_Order_1..3 record the order of the DV1/DV2/DV3-4 question blocks: different questions, incidental order, not narrated (notes)"
+    Q1_1_order: "Q1_k_order record the recall item's option order; Q1 is a recall check and not built"
+    weight: "post-stratification weight, not an assignment"
+  arms:
+    - raw: 2
+      condition_num: 0
+      factors: {article: none}
+      text: "No stimulus was shown; the question was asked of everyone."
+      items:
+        0: {response_recode: {}}
+        9: {response_recode: {}}
+    # Q 46, Q 57-66, Q 75, 77
+    - raw: 1
+      condition_num: 1
+      factors: {article: shown}
+      text: |-
+        This study is about how people respond to everyday issues discussed in the news. You will read a random newspaper article from the past year, and afterward we will ask you a few questions about what you remember from the story. We are also interested in how people react to new information, so we will also ask about your reactions to the issues discussed in the article.
+
+        2012 Republican Hopefuls Court Religious Right
+
+        By Charles Babington, Associated Press
+        June 4, 2011
+
+        WASHINGTON (AP): A Washington gathering of religious conservatives this weekend did something a South Carolina Republican debate and a well-publicized forum in New Hampshire couldn't do a few weeks ago. It drew nearly all the GOP presidential hopefuls to one stage.
+
+        The Faith and Freedom Coalition's two-day conference proved that the religious right still plays a major role in the Republican nominating process, even if it's somewhat less organized than it was in the Christian Coalition's heyday.
+
+        The gathering was a tryout, of sorts, for candidates hoping to fill a void left by former Arkansas Gov. Mike Huckabee. The Southern Baptist minister won the 2008 Iowa caucus but is not running this time.
+
+        On the opening day of the conference, most of the candidates spent more time on fiscal issues than on spiritual matters. But they generally portrayed the federal debt and health care policies as moral concerns. They also paid tribute to religious conservatives who often place social issues ahead of questions such as taxes and spending. Candidates bypassed mainstream journalists in order to give interviews to the Christian-oriented CBN network and peppered their speeches with Biblical quotes and personal religious anecdotes.
+
+        The audience members sat silently when Mississippi Gov. Haley Barbour urged them to embrace the eventual Republican nominee. The crowd warmed up when Barbour said the overriding goal, regardless of who is nominated, is to make Obama a one-term president.
+
+outcomes:
+  # Q 107-118
+  - var: Q3
+    task_num: 0
+    question: |-
+      Some people think that churches and religious organizations in this country have too much power. Suppose these people are on one end of the scale, at point 1. Others think that churches and religious organizations in this country have too little power. Suppose these people are on the other end of the scale, at point 7. And, of course, some other people have opinions somewhere in between.
+
+      Where do you place yourself on the scale?
+    scale: {min: 1, max: 7, min_label: "Too Much Power", max_label: "Too Little Power"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  # Q 209-215
+  - var: DV2
+    task_num: 2
+    question: How often do you attend religious services?
+    scale: {min: 1, max: 6, min_label: "More than once a week", max_label: "Never"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+  # Q 218-222
+  - var: DV3
+    task_num: 3
+    question: To what extent do you consider yourself a religious person? Are you...
+    scale: {min: 1, max: 4, min_label: "Very religious", max_label: "Not religious at all"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  # Q 225-229
+  - var: DV4
+    task_num: 4
+    question: To what extent do you consider yourself a spiritual person? Are you...
+    scale: {min: 1, max: 4, min_label: "Very spiritual", max_label: "Not spiritual at all"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  # Q 149-162
+  - var: DV1a
+    task_num: 6
+    question: |-
+      What is your religion?
+      (1) Baptist-any denomination; (2) Protestant (e.g., Methodist, Lutheran, Presbyterian, Episcopal); (3) Catholic; (4) Mormon; (5) Jewish; (6) Muslim; (7) Hindu; (8) Buddhist; (9) Pentecostal; (10) Eastern Orthodox; (11) Other Christian; (12) Other non-Christian, please specify:; (13) None
+    scale: {min: 1, max: 13, nominal: true}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13}
+  # Q 247-259
+  - var: PIN1
+    task_num: 7
+    question: |-
+      We're interested in different ways people hear about or talk about politics.
+      How often does the subject of politics come up in each of the following?
+      At your church or place or worship
+    scale: {min: 1, max: 4, min_label: "A lot", max_label: "Never"}
+    # 5 "Does not apply" left out, so dropped
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  # Q 277-282
+  - var: Q16
+    task_num: 8
+    question: In general, how interested are you in politics and public affairs?
+    scale: {min: 1, max: 4, min_label: "Very interested", max_label: "Not at all interested"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  # Q 98-103
+  - var: Q2
+    task_num: 9
+    question: |-
+      In general, do you think politicians don't pay enough attention to religion, pay too much attention to religion, or pay the right amount of attention to religion?
+      (1) Don't pay enough attention; (2) Pay too much attention; (3) Right amount of attention
+    scale: {min: 1, max: 3, nominal: true}
+    response_recode: {1: 1, 2: 2, 3: 3}
+
+missing_codes: [-1]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+
+persona_missing:
+  DOV_IDEO: [-1]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: DOV_XPARTY7
+  ideology: DOV_IDEO

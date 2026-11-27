@@ -1,0 +1,322 @@
+study_id: 8khwt
+source: tess
+title: "Why Don't Politicians Talk About Meat? Voter Backlash and the Limits of Innovation Credit (Saha, TESS 077)"
+data_file: unzipped/TESS077_Saha_client.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). The crosscheck FAILS by design: SocSci210 put every
+# respondent in one condition. See ANSWER KEY. Built without --crosscheck.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 077 (Sparsha Saha, Harvard; NORC AmeriSpeak project 8041), fielded
+  16 February 2021 in one omnibus with TESS 067 (Jardina), 072 (Schaad) and
+  076 (Munsch). The .sav has 2,116 rows, CaseId unique, all web, all English.
+  Deposit OSF 8khwt: "Data and Materials/SahaS66.zip", unpacked to unzipped/
+  (the .sav, .dta, .csv, codebook, the omnibus questionnaire in two versions,
+  v6clean and vFINAL, the NORC project report, the IRB letter and "S66.R1
+  description 12.14.docx", which is the proposal). Proposal/SahaS66.pdf is the
+  proposal too. Neither is used for wording.
+
+  Line citations are 1-based line numbers in
+    Q = unzipped/8041.067_072_076_077_TESS067 072 076 077_vFINAL.txt
+        (textutil from the vFINAL .docx; the fielded version).
+  Only "SAHA 077 experiment's BLOCK" (Q 412-579) is used. v6clean's Saha
+  block differs from vFINAL's only in title-page matter (diffed).
+  PICTURES (ruling b): the .docx holds word/media/image1.jpeg and image2.png,
+  both anchored at the very top of document.xml, before "Survey Questions*",
+  i.e. the title-page logos; no word/charts/. No picture sits in the Saha
+  block. A text study.
+
+
+  DESIGN
+
+  P_SAHAEXP1 (Q 426-502; .sav labels "Condition 1: Control Group Treatment"
+  .. "Condition 4: Animals-Politics Treatment"): 1 (506), 2 (549), 3 (517),
+  4 (544), no blanks. raw n -> condition_num n-1. One factor,
+  final_paragraph: none (1, the base speech) | environment_transportation (2,
+  "Finally, on the environment ... transportation ... electric cars") |
+  environment_meat (3, "... meat consumption ... plant-based foods and
+  artificial meats") | animal_rights (4, "Finally, on animal rights ...").
+  Every arm reads the same speech; arms 2-4 add one paragraph before the
+  closing "Look, ..." paragraph.
+  The omnibus randomised the order of the four studies' blocks (ORDER1-4,
+  recorded). Other studies' questions are not narrated, as in 3muqx.
+
+
+  CONDITION TEXT
+
+  Each arm, word-for-word: SAHA_DISPLAY1 (Q 416-418), SAHA_DISPLAY2's
+  instruction (Q 424; "who imagine is running" is Q's own wording, kept), then
+  the arm's speech (in Q's quotation marks). No shared_context: the arms
+  differ in a paragraph that sits before the shared closing paragraph, so the
+  shared part is not a prefix, and shared_context joins with a single space,
+  which would merge paragraphs (as 5vyzq).
+  Typography: curly quotes and apostrophes straightened; the em dash
+  ("ourselves - people") and arm 4's en dashes ("animals - particularly farm
+  animals - may") rendered "-"; Q's hard line-wraps inside a paragraph joined
+  with a space (arm 2's "gasoline-" / "powered" at a wrap joined as
+  "gasoline-powered", as printed); arm 1 already has "need to cultivate." on
+  one line where arms 2-4 wrap it. The line break after the speech's first
+  line ("... Thank you." / "For each of us ...") is in every arm and kept.
+  No words added.
+
+
+  OUTCOMES (4 tasks; numbering as SocSci210's)
+
+  tasks 0-2  EVALUATION_SAHAA/B/C (Q 528-548): "Thinking about this candidate,
+             how do the following phrases describe them?", one grid with three
+             phrases ("This candidate is immoral" / "is likeable" / "is a weak
+             leader"), 0 Not at all well .. 10 Extremely well. One row per
+             phrase: the stem, the phrase in Q's quotation marks, and an ADDED
+             sentence "Report only your answer for this phrase." (CONVENTIONS,
+             "One stem, several labelled answer fields", as jmtyn's Q11).
+             Grid order randomised and recorded (EVALUATION_SAHA_ORDER1-3):
+             rows of one grid, not screens, so not narrated.
+  task 3     SUPPORT_SAHA (Q 550-561), word-for-word including "As earlier,"
+             and the closing sentence about party; 1 Definitely would NOT vote
+             for .. 7 Definitely would vote for.
+  Missing: 77 DON'T KNOW, 98 SKIPPED ON WEB, 99 REFUSED (98 occurs: 38 / 15 /
+  34 / 4).
+  NOT BUILT: CHECK_SAHAA-F (Q 563-578), the proposal's own "factual
+  manipulation check": whether the speech mentioned terrorism, the
+  environment, diet, transportation, animal rights, the economy. The answer
+  is in the condition (recall).
+
+
+  PERSONA
+
+  NORC AmeriSpeak, as 3pcdm / 3muqx: AGE, GENDER, EDUC5, RACETHNICITY, INCOME,
+  MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET,
+  PHONESERVICE, PartyID7 (this file has no P_PARTYID7), IDEO, P_RELIG,
+  P_ATTEND. Declared missing: PartyID7 -1 Unknown (2), IDEO -1 Unknown (11).
+  P_RELIG (57) and P_ATTEND (50) are blank, never coded, so nothing to
+  declare; GENDER's 0 Unknown does not occur.
+  P_RELIG code 1's SPSS label is severed ("... Reformed, Church"); restored
+  from the AmeriSpeak P_RELIG list, as 3pcdm does (this omnibus's
+  questionnaire does not print the profile item).
+
+
+  JEV (recipe_prep, 26 Nov 2026; run with --file TESS077_Saha_client.sav,
+  since the .dta carries the same data)
+
+  Accepted: P_SAHAEXP1 as the assignment (0.98); AGE, GENDER, EDUC5,
+  RACETHNICITY, EMPLOY, MARITAL, HHSIZE (1.00); INCOME (0.88); P_RELIG (0.96);
+  REGION4 (REVIEW, 0.43, a close call against REGION9; kept, as every
+  AmeriSpeak recipe and the crosswalk); every non-answer verdict (77/98/99 on
+  the outcomes, "Unknown" on PartyID7 and IDEO).
+  Not acted on: P_ATTEND "SKIPPED ON WEB" (REVIEW, non_answer 0.24) and
+  GENDER "Unknown" (REVIEW, 0.83): neither code occurs in this file.
+  Jev's capped pass did not judge 14 columns (STATE .. HH18OV); read by hand,
+  no missing code occurs in the mapped ones.
+  Section 4 scanned no questionnaire (its finder did not see the .txt); the
+  directives were read by hand: only P_SAHAEXP1 gates stimulus text.
+  No decision changed.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a SocSci210 Base-set study, built on its own
+  terms. A US presidential primary (U.S. military, "God bless America").
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all four speeches rebuilt word-for-word;
+  arm mapping 2,113/2,113; CHECK_SAHAA-F behave as recall checks; the only images
+  are title-page logos.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck and ss_stim, 26 Nov 2026): the same four tasks with
+  the same counts (2,078 / 2,101 / 2,082 / 2,112) and identical response
+  distributions, but EVERY ROW IS CONDITION 0, with one paraphrased
+  stimulus, "a stump speech by candidate Tom Larson that did not mention
+  environmental or animal agriculture issues", which is true only of arm 1.
+  The four randomised arms, the whole experiment, are collapsed, and 1,610
+  respondents in arms 2-4 are told they read a speech that did not mention
+  the environment or animals. Ours: 4 conditions x 4 tasks, 8,373 rows from
+  2,113 participants: rows, rows per task and the response distribution equal
+  theirs exactly; the crosscheck FAILS only on n_conditions (4 against 1), so
+  the parquet was written without --crosscheck.
+
+condition:
+  source_var: P_SAHAEXP1
+  factors: [final_paragraph]
+  considered_and_rejected:
+    ORDER1: "ORDER1-4 record the omnibus order of four studies' blocks (Jardina, Schaad, Munsch, Saha); other studies, not narrated (notes)"
+    EVALUATION_SAHA_ORDER1: "EVALUATION_SAHA_ORDER1-3 record the order of three rows within one grid; not narrated (notes)"
+    ORDER2: "omnibus block order (see ORDER1); not narrated"
+    ORDER3: "omnibus block order (see ORDER1); not narrated"
+    ORDER4: "omnibus block order (see ORDER1); not narrated"
+    EVALUATION_SAHA_ORDER2: "grid row order (see EVALUATION_SAHA_ORDER1); not narrated"
+    EVALUATION_SAHA_ORDER3: "grid row order (see EVALUATION_SAHA_ORDER1); not narrated"
+    WEIGHT: "post-stratification weight, not an assignment"
+  arms:
+    # Q 416-418, 424, 429-445
+    - raw: 1
+      condition_num: 0
+      factors: {final_paragraph: none}
+      text: |-
+        You will next be asked to read a short speech by a hypothetical political candidate running for President from your party.
+
+        After you read this speech, you will then be asked to indicate how you feel about the candidate.
+
+        Please read the following speech made by a candidate named Tom Larson, who imagine is running in your party's presidential primary (please read carefully):
+
+        "Thank you all for being here. This is just incredibly humbling. Thank you.
+        For each of us, I believe, there is common ground. And that's the ground we need to cultivate.
+
+        On the economy, to fix what's wrong, we have to be honest with ourselves - people are hurting out there. All we need to do is make sure the rules apply to everyone.
+
+        On foreign policy, the U.S. military must continue to be the greatest in the world. So, while the Defense Department must justify every line item of taxpayer money, we have to realize that a safe and stable world doesn't come cheap.
+
+        On health care, let's fix what's broken and make sure that working Americans can actually access and afford the health care they deserve.
+
+        On immigration, we can fix our immigration system and remain a strong, secure nation in the process.
+
+        Look, those are just a few of the places where we know we can make progress. But for us to do something, I need you to vote. I ask you to stand with me. Join me. And together, we'll build the country we know we can be. Thank you, and may God bless America."
+    # Q 416-418, 424, 451-472
+    - raw: 2
+      condition_num: 1
+      factors: {final_paragraph: environment_transportation}
+      text: |-
+        You will next be asked to read a short speech by a hypothetical political candidate running for President from your party.
+
+        After you read this speech, you will then be asked to indicate how you feel about the candidate.
+
+        Please read the following speech made by a candidate named Tom Larson, who imagine is running in your party's presidential primary (please read carefully):
+
+        "Thank you all for being here. This is just incredibly humbling. Thank you.
+        For each of us, I believe, there is common ground. And that's the ground we need to cultivate.
+
+        On the economy, to fix what's wrong, we have to be honest with ourselves - people are hurting out there. All we need to do is make sure the rules apply to everyone.
+
+        On foreign policy, the U.S. military must continue to be the greatest in the world. So, while the Defense Department must justify every line item of taxpayer money, we have to realize that a safe and stable world doesn't come cheap.
+
+        On health care, let's fix what's broken and make sure that working Americans can actually access and afford the health care they deserve.
+
+        On immigration, we can fix our immigration system and remain a strong, secure nation in the process.
+
+        Finally, on the environment, we know that transportation plays a huge role in climate change. And, that's why it's time for us to work together as a nation to reduce our reliance on gasoline-powered vehicles and focus on solutions like public transportation and electric cars instead.
+
+        Look, those are just a few of the places where we know we can make progress. But for us to do something, I need you to vote. I ask you to stand with me. Join me. And together, we'll build the country we know we can be. Thank you, and may God bless America."
+    # Q 416-418, 424, 478-499
+    - raw: 3
+      condition_num: 2
+      factors: {final_paragraph: environment_meat}
+      text: |-
+        You will next be asked to read a short speech by a hypothetical political candidate running for President from your party.
+
+        After you read this speech, you will then be asked to indicate how you feel about the candidate.
+
+        Please read the following speech made by a candidate named Tom Larson, who imagine is running in your party's presidential primary (please read carefully):
+
+        "Thank you all for being here. This is just incredibly humbling. Thank you.
+        For each of us, I believe, there is common ground. And that's the ground we need to cultivate.
+
+        On the economy, to fix what's wrong, we have to be honest with ourselves - people are hurting out there. All we need to do is make sure the rules apply to everyone.
+
+        On foreign policy, the U.S. military must continue to be the greatest in the world. So, while the Defense Department must justify every line item of taxpayer money, we have to realize that a safe and stable world doesn't come cheap.
+
+        On health care, let's fix what's broken and make sure that working Americans can actually access and afford the health care they deserve.
+
+        On immigration, we can fix our immigration system and remain a strong, secure nation in the process.
+
+        Finally, on the environment, we know that meat consumption plays a huge role in climate change. And, that's why it's time for us to work together as a nation to reduce our reliance on meat and dairy and focus on solutions like plant-based foods and artificial meats instead.
+
+        Look, those are just a few of the places where we know we can make progress. But for us to do something, I need you to vote. I ask you to stand with me. Join me. And together, we'll build the country we know we can be. Thank you, and may God bless America."
+    # Q 416-418, 424, 504-525
+    - raw: 4
+      condition_num: 3
+      factors: {final_paragraph: animal_rights}
+      text: |-
+        You will next be asked to read a short speech by a hypothetical political candidate running for President from your party.
+
+        After you read this speech, you will then be asked to indicate how you feel about the candidate.
+
+        Please read the following speech made by a candidate named Tom Larson, who imagine is running in your party's presidential primary (please read carefully):
+
+        "Thank you all for being here. This is just incredibly humbling. Thank you.
+        For each of us, I believe, there is common ground. And that's the ground we need to cultivate.
+
+        On the economy, to fix what's wrong, we have to be honest with ourselves - people are hurting out there. All we need to do is make sure the rules apply to everyone.
+
+        On foreign policy, the U.S. military must continue to be the greatest in the world. So, while the Defense Department must justify every line item of taxpayer money, we have to realize that a safe and stable world doesn't come cheap.
+
+        On health care, let's fix what's broken and make sure that working Americans can actually access and afford the health care they deserve.
+
+        On immigration, we can fix our immigration system and remain a strong, secure nation in the process.
+
+        Finally, on animal rights, we know that animals deserve proper protection. Our nation should work toward clearly defining the limits of how animals - particularly farm animals - may be treated and what they can be used for.
+
+        Look, those are just a few of the places where we know we can make progress. But for us to do something, I need you to vote. I ask you to stand with me. Join me. And together, we'll build the country we know we can be. Thank you, and may God bless America."
+
+outcomes:
+  # Q 530-548
+  - var: EVALUATION_SAHAA
+    task_num: 0
+    question: |-
+      Thinking about this candidate, how do the following phrases describe them?
+      "This candidate is immoral"
+      Report only your answer for this phrase.
+    scale: {min: 0, max: 10, min_label: "Not at all well", max_label: "Extremely well"}
+  - var: EVALUATION_SAHAB
+    task_num: 1
+    question: |-
+      Thinking about this candidate, how do the following phrases describe them?
+      "This candidate is likeable"
+      Report only your answer for this phrase.
+    scale: {min: 0, max: 10, min_label: "Not at all well", max_label: "Extremely well"}
+  - var: EVALUATION_SAHAC
+    task_num: 2
+    question: |-
+      Thinking about this candidate, how do the following phrases describe them?
+      "This candidate is a weak leader"
+      Report only your answer for this phrase.
+    scale: {min: 0, max: 10, min_label: "Not at all well", max_label: "Extremely well"}
+  # Q 552-561
+  - var: SUPPORT_SAHA
+    task_num: 3
+    question: >-
+      As earlier, imagine this candidate is running in a presidential primary election. How likely would you be to vote for this candidate to be a nominee for President? Please use the scale below to indicate. If you identify with a party, please imagine that this is a candidate within your party.
+    scale: {min: 1, max: 7, min_label: "Definitely would NOT vote for", max_label: "Definitely would vote for"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+
+# the 0-10 grid, stored as coded; 77/98/99 are missing codes
+response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10}
+missing_codes: [77, 98, 99]
+
+persona_missing:
+  PartyID7: [-1]
+  IDEO: [-1]
+
+# P_RELIG 1's label is cut off by SPSS ("... Reformed, Church"); restored from the
+# AmeriSpeak P_RELIG list, as 3pcdm.
+persona_label_rewrite:
+  P_RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PartyID7
+  ideology: IDEO
+  religion: P_RELIG
+  religious_attendance: P_ATTEND

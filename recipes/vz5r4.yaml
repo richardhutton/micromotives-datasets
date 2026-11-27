@@ -1,0 +1,437 @@
+study_id: vz5r4
+source: tess
+title: "Partisan Stereotypes and Polarization (Howat, TESS 029)"
+data_file: unzipped/8041.029_Howat_TESS 029_client_weighted.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). The crosscheck FAILS by design (different
+# conditions and tasks); see ANSWER KEY. Built without --crosscheck.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 029 (Adam Howat, with James Druckman, Jacob Rothschild and Richard
+  Shafranek, Northwestern; NORC AmeriSpeak project 8041.029), fielded 15
+  November to 10 December 2018 (field report). The .sav has 2,015 rows,
+  CaseId unique, all web, all English. Deposit OSF vz5r4: "Data and
+  Materials/Howat1039.zip", unpacked to unzipped/ (the weighted .sav, the
+  codebook, the field report and the questionnaire "8041.029_TESS 029
+  Howat_v5clean.docx"); Proposal/Howat1039.pdf is the proposal, used only for
+  design intent (below), never for wording.
+
+  Line citations: Q = unzipped/8041.029_TESS 029 Howat_v5clean.txt (textutil
+  from the .docx), 1-based.
+  PICTURES (ruling b): the questionnaire .docx holds word/media/image1.png and
+  image2.png, no word/charts/; Q's text has no screen that shows a picture
+  (both sit before the title block, the NORC logos), so this is a text study.
+
+
+  DESIGN
+
+  P_EXP29 (Q 162-167): 1 Traits (518), 2 Political Issues (490), 3 Social
+  Groups (502), 4 Control (505), no blanks. Treatment arms wrote a few
+  sentences describing the typical supporter of one party, then of the other
+  (T1/T2, P1/P2, S1/S2), then ticked, from a list of 15, the traits / issues /
+  groups typical of each party's supporters (T3/T4, P3/P4, S3/S4). Control
+  did none of it. Then everyone answered the polarization measures.
+  RND_01 (recorded; "Democratic/Republican" 0, 956; "Republican/Democratic" 1,
+  1,059) sets which party comes first, in the writing tasks (Q's fills) and in
+  the checklists ("IF RND_01=0 SHOW T3 FOLLOWED BY T4. IF RND_01=1 SHOW T4
+  FOLLOWED BY T3.", Q 349, 413, 474). Because the treatment text differs by
+  RND_01, the recorded order is rendered (ledger 114) and is an assignment
+  variable: source_vars [P_EXP29, RND_01]. Six treatment arms, task (traits |
+  issues | groups) x party_order (democratic_first | republican_first),
+  condition_num 0-5 in that order; control is one arm (condition_num 6) over
+  both RND_01 values, since nothing it saw depends on RND_01 except outcome
+  order (below). party_order is crossed with task within the treatment arms
+  only.
+
+
+  CONDITION TEXT
+
+  Treatment: what the respondent did, narrated (CONVENTIONS, "Narrating what
+  the respondent did"; ruling e), each screen quoted word-for-word in that
+  respondent's order:
+    You were asked:
+    "<writing prompt, first party>"
+    You were then asked:
+    "<writing prompt, second party>"
+    You were then asked:
+    "<checklist stem, first party>"
+    <the 15 options, Q's order, joined by "; ">
+    You were then asked:
+    "<checklist stem, second party>"
+    <the same 15 options>
+  ADDED words, ours: "You were asked:" and "You were then asked:" (four
+  times), the quotation marks, and "; " between options. Narrated as asked,
+  never as answered: what anyone wrote or ticked is not stated (ruling c).
+  Q's <u> underline markup on the party names is formatting and dropped.
+  The option lists were not marked for randomisation, so Q's order is the
+  screen order.
+  SCRIPT SLIP, resolved: T1 (Q 340) and T2 (Q 346) each drop one opening
+  bracket in the second sentence's fill ("... the [IF RND_01=0 INSERT:
+  Democratic Party] IF RND_01=1 INSERT: Republican Party]."). P1/P2 and S1/S2
+  print the same sentence correctly, and the party named is the one the first
+  sentence of the same screen names, so it is rendered as the intended fill;
+  if the live screen had carried the slip, the RND_01 = 0 traits arm would
+  have shown stray directive text. Flagged.
+  Control: the sentinel.
+  Left out: the consent screen (Q 280-322), survey mechanics; PA6 (Q 325-335),
+  asked before assignment and only of those with no panel value.
+
+
+  OUTCOMES (9 tasks, asked of everyone after the treatment block)
+
+  tasks 90-91  Q2_D, Q2_R (Q 526-538): the feeling thermometer, 0-100, the
+               screen's instruction paragraph, then "Using the feeling
+               thermometer, how would you rate..." and the party. Numbered 90
+               and 91 as SocSci210 numbers them. 998 SKIPPED ON WEB dropped.
+               Sliders on separate pages, Dem first when RND_01 = 0: the two
+               parties are different questions in an incidental order, so the
+               earlier one is not narrated (ruling a; 52ymc). Flagged.
+  tasks 92-95  Q3_1-Q3_4 (Q 542-566): where the respondent places people who
+               support the Democratic Party, Democrats in Congress, people who
+               support the Republican Party, Republicans in Congress, 1
+               Extremely Liberal .. 7 Extremely Conservative. One grid; each
+               row adds "Report only your answer for this group." (ADDED;
+               CONVENTIONS, one stem several fields). Row order follows RND_01
+               (one grid, not narrated).
+  task 96      IDEO (Q 568-580), own ideology, 1-7. 8 "Haven't thought much
+               about it" is not a point on the scale and is dropped (154
+               rows). The proposal names this item as an outcome (ideological
+               extremity), so it is NOT in the persona; this file carries no
+               pre-treatment ideology.
+  task 97      Q5A (Q 596-610): "You would be pleased if a family member
+               dated someone who supports the ___ Party." 1 Agree strongly ..
+               5 Disagree strongly. The party is a per-respondent fill
+               (respondent_vars P_PARTY, RND_04): Democrats are asked about the
+               Republican Party, Republicans about the Democratic Party,
+               independents about one party at random (RND_04). Q's fill for
+               independents with RND_04 = 1 reads "IF RND_04=1 AND
+               P_PARTYID7=3", which no independent satisfies (P_PARTY = 3 is
+               P_PARTYID7 = 4); taken as a slip for P_PARTY=3, because Q5B
+               (Q 616) asks those same respondents about the Democratic Party
+               and the proposal says independents are asked about both parties.
+               So their Q5A names the Republican Party. 177 rows; flagged.
+  task 98      Q5B (Q 612-624), independents only (359 asked): the other party,
+               by RND_04.
+  task 99      Q6 (Q 627-637), how appropriate to block or de-friend someone
+               online for their politics, 1 Extremely inappropriate .. 7
+               Extremely appropriate.
+  Missing: 998 SKIPPED ON WEB (thermometers); on the labelled scales 77 / 98
+  / 99 are left out of each item's recode. They are NOT global missing codes,
+  because 77, 98 and 99 are also real thermometer readings (a first build
+  dropped 61 such answers).
+
+  NOT BUILT:
+  - Q4 (Q 583-594): "According to an earlier survey you completed, you
+    identify as a Democrat ..." states the respondent's own earlier answer
+    (ruling c). 1,962 answers.
+  - T1/T2, P1/P2, S1/S2: free text.
+  - T3/T4, P3/P4, S3/S4, the checklists (90 items, about 45,000 0/1 answers;
+    SocSci210's tasks 0-89). STRUCTURE THE PIPELINE CANNOT HOLD: an unticked
+    box is coded 0 "No" for everyone shown the list, including the 24-28 per
+    arm who skipped the whole question (T3_SKP = 1 etc., every item 0). Those
+    zeros are not answers, and a recipe has no way to drop a row on another
+    variable's value, so building the lists would turn skips into "No"
+    (never impute). Reported for a decision; they would also be the
+    arm's own outcomes (each list asked only in its arm).
+
+
+  PERSONA
+
+  NORC AmeriSpeak, as 3pcdm: AGE, GENDER, EDUC, RACETHNICITY, INCOME, MARITAL,
+  EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET, PHONESERVICE,
+  P_PARTYID7 (party_id), P_RELIG, P_ATTEND. No ideology (IDEO is an outcome).
+  P_ATTEND is blank for 10, never coded; no mapped variable carries a negative
+  or 77/98/99 code. P_RELIG code 1's SPSS label is severed; restored from Q's
+  own preload table (Q 206).
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Accepted: P_EXP29 as the assignment (0.94); AGE, GENDER, INCOME,
+  RACETHNICITY, EMPLOY, MARITAL, P_RELIG, HHSIZE (1.00); EDUC (0.99).
+  OVERRULED: region REGION9 (REVIEW, 0.58) -> REGION4, as every AmeriSpeak
+  recipe and the crosswalk.
+  Jev did not judge RND_01 (it answered the single assignment question), and
+  its capped label pass asked about 40 of 162 columns, leaving out every
+  outcome (Q2-Q6, IDEO) and most persona columns; those labels were read by
+  hand. Its one verdict here that matters, that no label among the judged
+  ones is a hidden non-answer, was already the plan. The IDEO 8 "Haven't
+  thought much about it" drop is mine, not Jev's.
+  Section 4: all 55 directives parse.
+  No decision changed.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a SocSci210 Base-set study, built on its own
+  terms. US two-party politics throughout.
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): party order matches RND_01; the Q5A fill
+  for independents (RND_04=1) as "Republican" is supported by the proposal and by
+  Q5B naming the other party; no row states the respondent's own party or answers;
+  real 77/98/99 thermometer readings kept.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 26 Nov 2026): 4 conditions (P_EXP29 - 1) x 92 tasks:
+  tasks 0-89 the checklist items as 0/1 (including skippers' zeros: their
+  task 0 has 518 rows, the whole traits arm, of whom 13 skipped the list),
+  tasks 90-91 the two thermometers, each stimulus a one-line paraphrase
+  ("You were asked to think of a typical Democratic Party supporter ...")
+  that ignores the party order. They leave out Q3, IDEO, Q5A/B and Q6.
+  Crosscheck (26 Nov 2026): 49,277 rows theirs, 18,027 ours (2,007
+  participants, 7 conditions x 10 tasks); FAILS on rows, conditions and
+  responses, as expected, so written without --crosscheck. Their thermometer
+  counts equal ours exactly (1,993 / 1,984), and the crosscheck notes their
+  four conditions carry one distinct stimulus string between them.
+
+condition:
+  source_vars: [P_EXP29, RND_01]
+  factors: [task, party_order]
+  considered_and_rejected:
+    RND_04: "chooses which party an independent is asked about at Q5A/Q5B; resolved per respondent through respondent_vars, not a stimulus"
+    P_PARTY: "the respondent's own party (panel profile), used only to fill Q5A; in the persona as P_PARTYID7"
+    WEIGHT: "post-stratification weight, not an assignment"
+  arms:
+    # Q 339-399, RND_01 = 0
+    - raw_values: {P_EXP29: 1, RND_01: 0}
+      condition_num: 0
+      factors: {task: traits, party_order: democratic_first}
+      text: |-
+        You were asked:
+        "One way to understand supporters of the Democratic and Republican parties is in terms of their personality and character traits. We are interested in what traits come to mind when you think of people who typically support the Democratic Party. Picture in your mind the typical supporter of the Democratic Party. In a few sentences, how would you describe this person in terms of their traits?"
+
+        You were then asked:
+        "Now we are interested in the personality and character traits that come to mind when you think of people who typically support the Republican Party. Picture in your mind the typical supporter of the Republican Party. In a few sentences, how would you describe this person in terms of their traits?"
+
+        You were then asked:
+        "Now we are interested in whether you think the specific traits below are typical of people who support the Democratic Party. For the list of traits below, please check which traits you think are typical of supporters of the Democratic Party."
+        Caring; Open-minded; Generous; Honest; Patriotic; Individualistic; Hardworking; Idealistic; Selfish; Elitist; Mean; Hypocritical; Prejudiced; Lazy; Rigid
+
+        You were then asked:
+        "Now we are interested in whether you think the specific traits below are typical of people who support the Republican Party. For the list of traits below, please check which traits you think are typical of supporters of the Republican Party."
+        Caring; Open-minded; Generous; Honest; Patriotic; Individualistic; Hardworking; Idealistic; Selfish; Elitist; Mean; Hypocritical; Prejudiced; Lazy; Rigid
+    # Q 339-399, RND_01 = 1
+    - raw_values: {P_EXP29: 1, RND_01: 1}
+      condition_num: 1
+      factors: {task: traits, party_order: republican_first}
+      text: |-
+        You were asked:
+        "One way to understand supporters of the Democratic and Republican parties is in terms of their personality and character traits. We are interested in what traits come to mind when you think of people who typically support the Republican Party. Picture in your mind the typical supporter of the Republican Party. In a few sentences, how would you describe this person in terms of their traits?"
+
+        You were then asked:
+        "Now we are interested in the personality and character traits that come to mind when you think of people who typically support the Democratic Party. Picture in your mind the typical supporter of the Democratic Party. In a few sentences, how would you describe this person in terms of their traits?"
+
+        You were then asked:
+        "Now we are interested in whether you think the specific traits below are typical of people who support the Republican Party. For the list of traits below, please check which traits you think are typical of supporters of the Republican Party."
+        Caring; Open-minded; Generous; Honest; Patriotic; Individualistic; Hardworking; Idealistic; Selfish; Elitist; Mean; Hypocritical; Prejudiced; Lazy; Rigid
+
+        You were then asked:
+        "Now we are interested in whether you think the specific traits below are typical of people who support the Democratic Party. For the list of traits below, please check which traits you think are typical of supporters of the Democratic Party."
+        Caring; Open-minded; Generous; Honest; Patriotic; Individualistic; Hardworking; Idealistic; Selfish; Elitist; Mean; Hypocritical; Prejudiced; Lazy; Rigid
+    # Q 401-462, RND_01 = 0
+    - raw_values: {P_EXP29: 2, RND_01: 0}
+      condition_num: 2
+      factors: {task: issues, party_order: democratic_first}
+      text: |-
+        You were asked:
+        "One way to understand supporters of the Democratic and Republican parties is in terms of the political issues they find important. We are interested in what issues come to mind when you think of people who typically support the Democratic Party. Picture in your mind the typical supporter of the Democratic Party. In a few sentences, how would you describe this person in terms of the issues they find important?"
+
+        You were then asked:
+        "Now we are interested in the political issues that come to mind when you think of people who typically support the Republican Party. Picture in your mind the typical supporter of the Republican Party. In a few sentences, how would you describe this person in terms of the issues they find important?"
+
+        You were then asked:
+        "Now we are interested in whether you think the specific issues below are typical of people who support the Democratic Party. For the list of issues below, please check which issues you think are typically important to supporters of the Democratic Party."
+        Environment; Education; Healthcare; Social Security; LGBT rights; Racial equality; Taxes; National security; Budget deficit; Crime; Business regulations; Foreign affairs; Guns; Immigration; Abortion
+
+        You were then asked:
+        "Now we are interested in whether you think the specific issues below are typical of people who support the Republican Party. For the list of issues below, please check which issues you think are typically important to supporters of the Republican Party."
+        Environment; Education; Healthcare; Social Security; LGBT rights; Racial equality; Taxes; National security; Budget deficit; Crime; Business regulations; Foreign affairs; Guns; Immigration; Abortion
+    # Q 401-462, RND_01 = 1
+    - raw_values: {P_EXP29: 2, RND_01: 1}
+      condition_num: 3
+      factors: {task: issues, party_order: republican_first}
+      text: |-
+        You were asked:
+        "One way to understand supporters of the Democratic and Republican parties is in terms of the political issues they find important. We are interested in what issues come to mind when you think of people who typically support the Republican Party. Picture in your mind the typical supporter of the Republican Party. In a few sentences, how would you describe this person in terms of the issues they find important?"
+
+        You were then asked:
+        "Now we are interested in the political issues that come to mind when you think of people who typically support the Democratic Party. Picture in your mind the typical supporter of the Democratic Party. In a few sentences, how would you describe this person in terms of the issues they find important?"
+
+        You were then asked:
+        "Now we are interested in whether you think the specific issues below are typical of people who support the Republican Party. For the list of issues below, please check which issues you think are typically important to supporters of the Republican Party."
+        Environment; Education; Healthcare; Social Security; LGBT rights; Racial equality; Taxes; National security; Budget deficit; Crime; Business regulations; Foreign affairs; Guns; Immigration; Abortion
+
+        You were then asked:
+        "Now we are interested in whether you think the specific issues below are typical of people who support the Democratic Party. For the list of issues below, please check which issues you think are typically important to supporters of the Democratic Party."
+        Environment; Education; Healthcare; Social Security; LGBT rights; Racial equality; Taxes; National security; Budget deficit; Crime; Business regulations; Foreign affairs; Guns; Immigration; Abortion
+    # Q 464-524, RND_01 = 0
+    - raw_values: {P_EXP29: 3, RND_01: 0}
+      condition_num: 4
+      factors: {task: groups, party_order: democratic_first}
+      text: |-
+        You were asked:
+        "One way to understand supporters of the Democratic and Republican parties is in terms of the social groups they belong to. We are interested in what groups come to mind when you think of people who typically support the Democratic Party. Picture in your mind the typical supporter of the Democratic Party. In a few sentences, how would you describe this person in terms of the groups they belong to?"
+
+        You were then asked:
+        "Now we are interested in the social groups that come to mind when you think of people who typically support the Republican Party. Picture in your mind the typical supporter of the Republican Party. In a few sentences, how would you describe this person in terms of the groups they belong to?"
+
+        You were then asked:
+        "Now we are interested in whether you think belonging to the specific groups below is typical of people who support the Democratic Party. For the list of groups below, please check which groups you think are typical of supporters of the Democratic Party."
+        African-Americans; Women; The poor; Latinos / Hispanics; The middle class; LGBT; Immigrants; Blue collar workers; Gun owners; Men; Christians; Senior citizens; Whites; The wealthy; Young people
+
+        You were then asked:
+        "Now we are interested in whether you think belonging to the specific groups below is typical of people who support the Republican Party. For the list of groups below, please check which groups you think are typical of supporters of the Republican Party."
+        African-Americans; Women; The poor; Latinos / Hispanics; The middle class; LGBT; Immigrants; Blue collar workers; Gun owners; Men; Christians; Senior citizens; Whites; The wealthy; Young people
+    # Q 464-524, RND_01 = 1
+    - raw_values: {P_EXP29: 3, RND_01: 1}
+      condition_num: 5
+      factors: {task: groups, party_order: republican_first}
+      text: |-
+        You were asked:
+        "One way to understand supporters of the Democratic and Republican parties is in terms of the social groups they belong to. We are interested in what groups come to mind when you think of people who typically support the Republican Party. Picture in your mind the typical supporter of the Republican Party. In a few sentences, how would you describe this person in terms of the groups they belong to?"
+
+        You were then asked:
+        "Now we are interested in the social groups that come to mind when you think of people who typically support the Democratic Party. Picture in your mind the typical supporter of the Democratic Party. In a few sentences, how would you describe this person in terms of the groups they belong to?"
+
+        You were then asked:
+        "Now we are interested in whether you think belonging to the specific groups below is typical of people who support the Republican Party. For the list of groups below, please check which groups you think are typical of supporters of the Republican Party."
+        African-Americans; Women; The poor; Latinos / Hispanics; The middle class; LGBT; Immigrants; Blue collar workers; Gun owners; Men; Christians; Senior citizens; Whites; The wealthy; Young people
+
+        You were then asked:
+        "Now we are interested in whether you think belonging to the specific groups below is typical of people who support the Democratic Party. For the list of groups below, please check which groups you think are typical of supporters of the Democratic Party."
+        African-Americans; Women; The poor; Latinos / Hispanics; The middle class; LGBT; Immigrants; Blue collar workers; Gun owners; Men; Christians; Senior citizens; Whites; The wealthy; Young people
+    - raw_values: {P_EXP29: 4, RND_01: [0, 1]}
+      condition_num: 6
+      factors: {task: none, party_order: none}
+      text: "No stimulus was shown; the question was asked of everyone."
+
+outcomes:
+  # Q 526-538
+  - var: Q2_D
+    task_num: 90
+    question: |-
+      Now we'd like to get your feelings toward some groups. Specifically, we'd like you to rate them using a feeling thermometer. Ratings between 50 degrees and 100 degrees mean that you feel favorable and warm toward the group. Ratings between 0 degrees and 50 degrees mean that you don't feel favorable toward the group and that you don't care too much for that group. You would rate the group at the 50 degree mark if you don't feel particularly warm or cold toward the group.
+
+      Using the feeling thermometer, how would you rate... The Democratic Party
+    scale: {min: 0, max: 100}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  # Q 526-538
+  - var: Q2_R
+    task_num: 91
+    question: |-
+      Now we'd like to get your feelings toward some groups. Specifically, we'd like you to rate them using a feeling thermometer. Ratings between 50 degrees and 100 degrees mean that you feel favorable and warm toward the group. Ratings between 0 degrees and 50 degrees mean that you don't feel favorable toward the group and that you don't care too much for that group. You would rate the group at the 50 degree mark if you don't feel particularly warm or cold toward the group.
+
+      Using the feeling thermometer, how would you rate... The Republican Party
+    scale: {min: 0, max: 100}
+    response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17, 18: 18, 19: 19, 20: 20, 21: 21, 22: 22, 23: 23, 24: 24, 25: 25, 26: 26, 27: 27, 28: 28, 29: 29, 30: 30, 31: 31, 32: 32, 33: 33, 34: 34, 35: 35, 36: 36, 37: 37, 38: 38, 39: 39, 40: 40, 41: 41, 42: 42, 43: 43, 44: 44, 45: 45, 46: 46, 47: 47, 48: 48, 49: 49, 50: 50, 51: 51, 52: 52, 53: 53, 54: 54, 55: 55, 56: 56, 57: 57, 58: 58, 59: 59, 60: 60, 61: 61, 62: 62, 63: 63, 64: 64, 65: 65, 66: 66, 67: 67, 68: 68, 69: 69, 70: 70, 71: 71, 72: 72, 73: 73, 74: 74, 75: 75, 76: 76, 77: 77, 78: 78, 79: 79, 80: 80, 81: 81, 82: 82, 83: 83, 84: 84, 85: 85, 86: 86, 87: 87, 88: 88, 89: 89, 90: 90, 91: 91, 92: 92, 93: 93, 94: 94, 95: 95, 96: 96, 97: 97, 98: 98, 99: 99, 100: 100}
+  # Q 542-566
+  - var: Q3_1
+    task_num: 92
+    question: |-
+      Where would you place the following groups on this scale?
+      People who support the Democratic Party
+      Report only your answer for this group.
+    scale: {min: 1, max: 7, min_label: "Extremely Liberal", max_label: "Extremely Conservative"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  # Q 542-566
+  - var: Q3_2
+    task_num: 93
+    question: |-
+      Where would you place the following groups on this scale?
+      Democrats in Congress
+      Report only your answer for this group.
+    scale: {min: 1, max: 7, min_label: "Extremely Liberal", max_label: "Extremely Conservative"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  # Q 542-566
+  - var: Q3_3
+    task_num: 94
+    question: |-
+      Where would you place the following groups on this scale?
+      People who support the Republican Party
+      Report only your answer for this group.
+    scale: {min: 1, max: 7, min_label: "Extremely Liberal", max_label: "Extremely Conservative"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  # Q 542-566
+  - var: Q3_4
+    task_num: 95
+    question: |-
+      Where would you place the following groups on this scale?
+      Republicans in Congress
+      Report only your answer for this group.
+    scale: {min: 1, max: 7, min_label: "Extremely Liberal", max_label: "Extremely Conservative"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  # Q 568-580
+  - var: IDEO
+    task_num: 96
+    question: |-
+      When it comes to politics, do you usually think of yourself as...
+    scale: {min: 1, max: 7, min_label: "Extremely Liberal", max_label: "Extremely Conservative"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}  # 8 "Haven't thought much about it" left out, so dropped
+  # Q 596-610; the last fill's condition corrected from Q's P_PARTYID7=3 (notes)
+  - var: Q5A
+    task_num: 97
+    question: |-
+      To what extent do you agree strongly, agree, feel uncertain, disagree, or disagree strongly with the following statement?
+
+      "You would be pleased if a family member dated someone who supports the [IF P_PARTY=1 INSERT: Republican] [IF P_PARTY=2 INSERT: Democratic] [IF RND_04=0 AND P_PARTY=3 INSERT: Democratic] [IF RND_04=1 AND P_PARTY=3 INSERT: Republican] Party."
+    scale: {min: 1, max: 5, min_label: "Agree strongly", max_label: "Disagree strongly"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  # Q 612-624
+  - var: Q5B
+    task_num: 98
+    question: |-
+      To what extent do you agree strongly, agree, feel uncertain, disagree, or disagree strongly with the following statement?
+
+      "You would be pleased if a family member dated someone who supports the [IF RND_04=1 AND P_PARTY=3 INSERT: Democratic] [IF RND_04=0 AND P_PARTY=3 INSERT: Republican] Party."
+    scale: {min: 1, max: 5, min_label: "Agree strongly", max_label: "Disagree strongly"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  # Q 627-637
+  - var: Q6
+    task_num: 99
+    question: |-
+      How appropriate would it be to decide whether to block or de-friend someone on an online social network (such as Facebook) based on their partisan affiliation or political views?
+    scale: {min: 1, max: 7, min_label: "Extremely inappropriate", max_label: "Extremely appropriate"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+
+# 77 / 98 / 99 are also real thermometer readings (77 degrees), so they are not
+# global missing codes: every outcome lists its own answers, and the non-answers
+# (77, 98, 99 on the labelled scales; 998 on the thermometers) are left out.
+missing_codes: [998]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+
+respondent_vars: [P_PARTY, RND_04]
+
+# P_RELIG 1's label is cut off by SPSS ("... Reformed, Church"); the full wording is the
+# questionnaire's own preload table, Q 206.
+persona_label_rewrite:
+  P_RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: P_PARTYID7
+  religion: P_RELIG
+  religious_attendance: P_ATTEND

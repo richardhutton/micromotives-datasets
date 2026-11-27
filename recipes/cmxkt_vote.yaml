@@ -1,0 +1,606 @@
+study_id: cmxkt
+experiment: vote
+source: tess
+title: "Party Loyalty, Agenda and Outcome: Voting on a Fictional Congressman's Roll Call (Lebo, TESS2 079)"
+data_file: "unz/TESS2 079 Lebo_Main_Client.sav"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (a Base-set study). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS2 079 (Matthew Lebo; client University of Chicago; Knowledge Networks,
+  SNO 15384), questionnaire "TESS2 079_vFINAL", September 2011. Sample:
+  identified Republicans and Democrats only (XPARTY7 1-3 or 5-7). Deposit OSF
+  cmxkt: Data/Donovan184.zip, unpacked to unz/: the .sav (876 rows, CaseID
+  unique), the fielded questionnaire "TESS2 079_vFINAL.doc", the response rate
+  report and KN's methodology PDF. Proposal/Donovan184.pdf is the proposal,
+  not used for wording. The questionnaire is a binary .doc, so word/media
+  cannot be listed; a byte scan finds two "PNG"/"JFIF" strings, and every
+  screen in the text is words and scale points (no screen refers to a
+  picture). Two recipes: cmxkt_bio (the biography, then Q1) and this one
+  (biography, Q1 narrated, the article, then Q2 onwards).
+
+  Line citations are 1-based line numbers in
+    Q = textutil -convert txt of "TESS2 079_vFINAL.doc".
+
+
+  DESIGN
+
+  Three randomisations, every one recorded:
+  BIO (1-5, Q 119-152): one of five biographies of a fictional congressman,
+    Bill Dyerson, whose party is filled to MATCH the respondent's (XPARTY7
+    5-7 Democrat, 1-3 Republican; Q 117).
+  xTESS279 (1-16, Q 41-107 and the article headings): the story's version.
+    1-8 are fielded only to Democrats, 9-16 only to Republicans (crosstab
+    with XPARTY7: no off-diagonal cell), so Dyerson's party in the article is
+    always the respondent's own. Within each eight: whose agenda the bill was
+    (Democratic 1-4 and 13-16, Republican 5-12), whether Dyerson voted for or
+    against it, whether the sponsor was the party in Congress or the
+    President, and whether it passed or failed (odd pass, even fail).
+  ISSUE (1-4, Q 172-176): the bill's issue (tax code, unemployment benefits,
+    stem-cell research, energy policy), filled into each article.
+  Declared as a template (article x issue x bio, 16 x 4 x 5 = 320 cells,
+  condition_num the odometer, bio fastest); 298 cells were drawn by 876
+  respondents, so `sparse: true`. Factors: article (its level names the
+  respondent's party, the vote, the agenda's party, the sponsor and the
+  result), issue, bio.
+
+
+  CONDITION TEXT
+
+  In order, as the respondent met it:
+  1. "We'd like you to read about a fictional congressman:" (Q 128 etc.)
+     with "First " DROPPED and "we'd" capitalised ("First" cites the screen's
+     position, CONVENTIONS, Sequence signposting) and bio 1's "BIO: " label
+     (a variable name) dropped; then the biography word-for-word, its party
+     fills ([If xparty7=5-7: ...; If xparty7=1-3: ...], Q's own directives)
+     resolved per respondent through respondent_vars XPARTY7. "Congressmen
+     Bill Dyerson" is Q's typo, kept.
+  2. ADDED (ours, narration of what the respondent did, CONVENTIONS
+     "Narrating what the respondent did"): 'You were asked: "..."' around Q1's
+     question word-for-word (Q 159). Q2 says "Now ... still" and Q3 refers to
+     "your initial vote choice (before you read the article)", so the row must
+     say Q1 was put; the answer is never stated (rulings (c)).
+  3. The DISPLAY's lead-in word-for-word (Q 181).
+  4. The article: heading and four paragraphs word-for-word (Q 187-195 for
+     version 1, and likewise for each), with the issue fills resolved from
+     Q's directives. All 16 versions carry the same six issue fills in the
+     same order (title, topic twice, aim, capitalised topic, argument),
+     checked mechanically; the template places them. Issue 1's aim fill lacks
+     its ";" before "If DOV_Issue = 2" in Q; the four alternatives are
+     unambiguous and resolved as read. Source inconsistencies kept
+     word-for-word: version 9's "Democrats had argued [aim]" (no "that"),
+     versions 8 and 16's "doesn't seem to get you can't", "more debate on the
+     issue..." against "issues..." by version, and versions 13-16's heading
+     "Democrats in Congress Pass ..." while version 13's first paragraph calls
+     the bill "a key component of the Republican Party's agenda" (Q 361).
+  Typography: curly quotes straightened, the ellipsis character as "...",
+  double spaces single. Nothing else added.
+
+
+  OUTCOMES (11 tasks, all after the article)
+
+  0   Q2 (Q 417), vote likelihood now, 1 Very unlikely .. 7 Very likely.
+  1   Q3 (Q 433), more or less likely than the initial vote choice, nominal
+      1 More likely, 2 Less likely, 3 Neither. Options 1 and 2 reversed at
+      random with 3 kept last (Q3_ORDER, recorded): rendered in each
+      respondent's own order by an inline fill on Q3_ORDER, each option
+      carrying its code; "Answer with the number of the option." is ours.
+  2   Q7 (Q 474), importance of the issue, its fill resolved per cell
+      (template outcome_questions), 1 Very important .. 4 Not at all
+      important. Scale order reversed at random (Q7_ORDER), not rendered, as
+      an ordered scale (3jwnf_harm).
+  3-6 Q8-Q11 (Q 487-535), four political knowledge questions, each with the
+      block's display sentence (Q 488) ahead of it; nominal 1-4, the options
+      in each respondent's recorded order (QnORDER, normal or reversed) by
+      inline fill. Q8-Q11's own order was randomised and recorded
+      (Q8_Q11_Shown1-4); each row carries one question, so not narrated.
+      Their answers are facts not given by the condition, so they are not
+      recall checks.
+  7-9 Q12-Q14 (Q 542-567), interest in politics, Congress, the President,
+      1 Extremely .. 4 Not at all interested.
+  10  Q15 (Q 571), approval of President Obama, 1 Strongly approve .. 4
+      Strongly disapprove.
+  Missing: -1 Refused, dropped.
+  NOT BUILT: Q1 (before the article; built in cmxkt_bio). Q4, Q5, Q6, routed
+  on the respondent's own Q3 answer (rulings (c)). Q16-Q19, recall checks on
+  the article (did Dyerson vote for or against, who sponsored, which party),
+  answerable from the condition.
+
+
+  PERSONA
+
+  Knowledge Networks profile, as 8tcj2: PPAGE, PPGENDER, PPEDUCAT, PPETHM,
+  PPINCIMP, PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT,
+  PPNET (no negative code occurs), and XPARTY7, XIDEO, XREL1, XREL2, whose
+  "Missing" codes occur and are declared: XIDEO 9 (2), XREL1 14 (1), XREL2 9
+  (139); their "Dummy" codes do not occur. XREL1 12 "Other non-Christian,
+  please specify" is a real answer wearing an instruction; rewritten to Q's
+  REL1 wording "Other non-Christian" (Q 678).
+  PARTY AND THE CONDITION: Dyerson's party always equals the respondent's
+  (by design), so the condition names the respondent's party. It states no
+  attitude or action of the respondent's party group that the answer follows
+  from by substitution (CONVENTIONS, "The condition must not name the
+  respondent's own persona category", the 9.16 ruling), so party_id stays.
+
+
+  UK CHECK
+
+  US congressional politics, 2011. A Base-set (stage 1) study: UK fit is not
+  a condition of building it.
+
+
+  JEV (recipe_prep, 26 Nov 2026)
+
+  Assignment: xTESS279 (REVIEW, conf 0.72, its value labels being bare
+  numbers; runner-up BIO 0.19). Accepted for the article, with BIO and ISSUE
+  added as dimensions from Q's own [RANDOMLY ASSIGN ...] directives (both
+  recorded); I had them from Q before reading the report, so its runner-up
+  changed nothing. Persona accepted: PPAGE, PPGENDER, PPINCIMP, PPETHM,
+  PPWORK, PPMARIT, PPHHSIZE (0.98-1.00), XREL1 (1.00). OVERRULED: education
+  PPEDUC (0.96) -> PPEDUCAT, and region (REVIEW, PPREG4 0.55 vs ppreg9 0.34)
+  kept as PPREG4, as every KnowledgePanel recipe and its crosswalk. Party,
+  ideology, attendance and the housing/metro/internet fields mapped by hand
+  (it was capped at 40 of 67 columns). Labels: accepted XREL1 12 "Other
+  non-Christian, please specify" as answer_with_boilerplate (0.97),
+  rewritten; every "Missing" a non-answer, declared; the "Dummy" codes
+  (REVIEW 0.46-0.55) do not occur, so not declared. Questionnaire scan: 40
+  directives refused, every one REVIEW; the ones gating stimulus text (the
+  DOV_Issue fills, the article and bio blocks) are resolved above, the
+  answer-order ones are handled in OUTCOMES, and it was capped before the
+  XTESS2079 = 2..16 headings, read by eye. Jev changed no decision.
+
+
+  QC: PASS with ONE warning, "arms measured on far fewer outcomes than their
+  peers: {258: 2}". Cell 258 (article 13, energy policy, bio 4) was drawn by
+  a single respondent, who refused 9 of the 11 questions (-1). A sparse
+  draw plus that person's refusals, not a missing outcome variable; left as
+  data rather than dropping a real respondent. 5 respondents refused all 11
+  and give no rows (871 of 876 participants).
+
+
+  CHECKED (26 Nov 2026, independent Sonnet checker): all 871 vote and 870 bio
+  conditions rebuilt independently, no differences; the congressman's party follows
+  the respondent's for every row; option orders right in all 4,318 rows; Q4-Q6
+  routed on Q3 and Q16-Q19 recall checks, not built. The one QC warning (cell 258)
+  is a real respondent who refused 9 of 11 items.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim and crosscheck, 26 Nov 2026): one study, 16 conditions
+  (xTESS279 alone), 15 tasks, 13,425 rows: Q1 (task 0, 870, ours in
+  cmxkt_bio), Q2 (1), Q3 and Q4-Q6 pooled (task 2, 1,716), Q7 (3), Q8-Q11
+  (4-7), Q12-Q15 (8-11, their task 9 = Q13 has 491 rows and only codes 1,
+  3, 4), and the recall checks Q16-Q18 (12-14). Their per-task counts for
+  Q2, Q7-Q12, Q14 and Q15 equal ours; their task 2 (1,716) is exactly our
+  Q3 (863) plus Q4-Q6 (853). Crosscheck FAILS on structure:
+  conditions (16 against our 298 drawn cells), rows (they include Q1, Q4-Q6
+  and the recall checks) and the response distribution. Their TEXT is not
+  the fielded one: "You read a biographical sketch of Congressman Bill
+  Dyerson: Biography version 5" and "You read a news article about Bill
+  Dyerson's vote on Tax Code Reform", with no article at all: their text
+  carries the issue at most, never the vote, agenda, sponsor or result, so
+  the manipulation is absent from every row (the crosscheck: "16 conditions
+  but only 1 distinct stimulus strings"). Built without
+  --crosscheck.
+
+
+condition:
+  factors: [article, issue, bio]
+  considered_and_rejected: {Q1_ORDER: 'reverses the 7-point scale of Q1 and Q2 at random (recorded); an ordered scale, stated by its codes and end labels, not rendered (as 3jwnf_harm, 3bzxg)', Q3_ORDER: orders the answer options of Q3; rendered per respondent through respondent_vars, Q7_ORDER: 'reverses Q7''s ordered importance scale (recorded); stated by codes and end labels, not rendered', Q8_ORDER: orders the answer options of Q8; rendered per respondent through respondent_vars, Q9_ORDER: orders the answer options of Q9; rendered per respondent through respondent_vars, Q10_ORDER: orders the answer options of Q10; rendered per respondent through respondent_vars, Q11_ORDER: orders the answer options of Q11; rendered per respondent through respondent_vars, Q8_Q11_Shown1: 'records the order Q8-Q11 were asked in; each row carries one question, so not narrated', Q8_Q11_Shown2: 'records the order Q8-Q11 were asked in; each row carries one question, so not narrated', Q8_Q11_Shown3: 'records the order Q8-Q11 were asked in; each row carries one question, so not narrated', Q8_Q11_Shown4: 'records the order Q8-Q11 were asked in; each row carries one question, so not narrated', Q12_ORDER: 'reverses Q12''s ordered interest scale (recorded); stated by codes and end labels, not rendered', DOV_Q13_Q14Order: 'records whether Q13 or Q14 came first; each row carries one question, so not narrated', Q16_ORDER: order of a recall check's options; the recall checks are not built, Q17_ORDER: order of a recall check's options; the recall checks are not built, Q18_ORDER: order of a recall check's options; the recall checks are not built, Q19_ORDER: order of a recall check's options; the recall checks are not built}
+  template:
+    sparse: true
+    text: |-
+      We'd like you to read about a fictional congressman:
+
+      {bio}
+
+      You were asked: "If Bill Dyerson represented your district, how likely is it that you would vote for him in the upcoming election? We understand you have very little to go on, so please give us your gut reaction."
+
+      Now we would like you to read a story involving Representative Dyerson. We'd like to remind you this is a fictional scenario, and is not meant to describe the current government in Washington.
+
+      {article}{issue}{article.p1}{issue.topic}{article.p2}{issue.topic}{article.p3}{issue.aim}{article.p4}{issue.topic_cap}{article.p5}{issue.argument}{article.p6}
+    dimensions:
+      article:
+        var: xTESS279
+        levels:
+          1:
+            level: D_votes_against_dem_bill_congress_pass
+            text: 'Democrats in Congress Pass '
+            parts:
+              p1: "; Dyerson Votes \"No\"\n\nLate last evening, Congress passed a comprehensive legislation package, considered a key component of the Democratic Party's agenda, aimed at reforming current legislation on "
+              p2: ". HR 107 passed 228 to 206, with two members voting present. The Democratic leadership had strongly backed the bill, touting it as a \"big step in the right direction.\"\n\nRepresentative Bill Dyerson (D) voted against the bill's passage. \"There was no question in my mind what was the right thing to do. This legislation should have never come to a vote in the first place,\" he said. \"When it comes to "
+              p3: ', the Democratic leadership''s agenda is out of touch with the American people," he added. The bill is aimed at '
+              p4: |+
+                .
+
+              p5: " took center stage last fall, when candidates nationwide campaigned on the issue. Given its central importance to the Democratic leadership's agenda, many observers had viewed passing this legislation as critical. \"There is still a long road ahead, but we are optimistic about the changes this bill will make right now in people's lives,\" Democratic congressional leaders said in a statement issued shortly after the floor vote.\n\nRepublicans had argued that "
+              p6: '. A spokesperson for the Republican Party said: "We believe reform is necessary, but do not believe that HR 107 is the right vehicle to do so. There needs to be greater analysis and more debate on the issue... Democratic leaders don''t seem to get that you can''t propose solid solutions without understanding the root of the problem first."'
+          2:
+            level: D_votes_against_dem_bill_congress_fail
+            text: 'Democrats in Congress Fail to Pass '
+            parts:
+              p1: "; Dyerson Votes \"No\"\n\nLate last evening, Congress failed to pass a comprehensive legislation package, considered a key component of the Democratic Party's agenda, aimed at reforming current legislation on "
+              p2: ". HR 107 was rejected 228 to 206, with two members voting present. The Democratic leadership had strongly backed the bill, touting it as a \"big step in the right direction.\"\n\nRepresentative Bill Dyerson (D) voted against the bill's passage. \"There was no question in my mind what was the right thing to do. This legislation should have never come to a vote in the first place,\" he said. \"When it comes to "
+              p3: ', the Democratic leadership''s agenda is out of touch with the American people," he added. The bill was aimed at '
+              p4: |+
+                .
+
+              p5: " took center stage last fall, when candidates nationwide campaigned on the issue. Given its central importance to the Democratic leadership's agenda, many observers had viewed passing this legislation as critical. \"We are obviously disappointed with the outcome today, but are not willing to give up on this extremely important issue,\" Democratic congressional leaders said in a statement issued shortly after the floor vote.\n\nRepublicans had argued that "
+              p6: '. A spokesperson for the Republican Party said: "We believe reform is necessary, but do not believe that HR 107 was the right vehicle to do so. There needs to be greater analysis and more debate on the issues... Democratic leaders don''t seem to get that you can''t propose solid solutions without understanding the root of the problem first."'
+          3:
+            level: D_votes_against_dem_bill_president_pass
+            text: 'President Gets '
+            parts:
+              p1: " Passed; Dyerson Votes \"No\"\n\nA comprehensive legislation package aimed at reforming current legislation on "
+              p2: ", and considered a key component of the President's agenda, was passed by Congress late last evening. HR 107 passed 228 to 206, with two members voting present. The President, a Democrat, had strongly backed the bill, touting it as a \"big step in the right direction.\"\n\nRepresentative Bill Dyerson (D) voted against the bill's passage. \"There was no question in my mind what was the right thing to do. This legislation should have never come to a vote in the first place,\" he said. \"When it comes to "
+              p3: ', the President''s agenda is out of touch with the American people," he added. The bill is aimed at '
+              p4: |+
+                .
+
+              p5: " took center stage last fall, when candidates nationwide campaigned on the issue. Given its central importance to the President's agenda, many observers had viewed passing this legislation as critical. \"There is still a long road ahead, but I am optimistic about the changes this bill will make right now in people's lives,\" the President said in a statement issued shortly after the floor vote.\n\nRepublicans had argued that "
+              p6: '. A spokesperson for the Republican Party said: "We believe reform is necessary, but do not believe that HR 107 is the right vehicle to do so. There needs to be greater analysis and more debate on the issues... the President doesn''t seem to get that you can''t propose solid solutions without understanding the root of the problem first."'
+          4:
+            level: D_votes_against_dem_bill_president_fail
+            text: 'President Fails to Get '
+            parts:
+              p1: " Passed; Dyerson Votes \"No\"\n\nA comprehensive legislation package aimed at reforming current legislation on "
+              p2: ", and considered a key component of the President's agenda, was rejected by Congress late last evening. HR 107 was voted down 228 to 206, with two members voting present. The President, a Democrat, had strongly backed the bill, touting it as a \"big step in the right direction.\"\n\nRepresentative Bill Dyerson (D) voted against the bill's passage. \"There was no question in my mind what was the right thing to do. This legislation should have never come to a vote in the first place,\" he said. \"When it comes to "
+              p3: ', the President''s agenda is out of touch with the American people," he added. The bill was aimed at '
+              p4: |+
+                .
+
+              p5: " took center stage last fall, when candidates nationwide campaigned on the issue. Given its central importance to the President's agenda, many observers had viewed passing this legislation as critical. \"I am obviously disappointed with the outcome today, but am not willing to give up on this extremely important issue,\" the President said in a statement issued shortly after the floor vote.\n\nRepublicans had argued that "
+              p6: '. A spokesperson for the Republican Party said: "We believe reform is necessary, but do not believe that HR 107 was the right vehicle to do so. There needs to be greater analysis and more debate on the issues... the President doesn''t seem to get that you can''t propose solid solutions without understanding the root of the problem first."'
+          5:
+            level: D_votes_for_rep_bill_congress_pass
+            text: 'Republicans in Congress Pass '
+            parts:
+              p1: "; Dyerson Votes \"Yes\"\n\nLate last evening, Congress passed a comprehensive legislation package, considered a key component of the Republican Party's agenda, aimed at reforming current legislation on "
+              p2: ". HR 107 passed 228 to 206, with two members voting present. The Republican leadership had strongly backed the bill, touting it as a \"big step in the right direction.\"\n\nRepresentative Bill Dyerson (D) voted for the bill's passage. \"There was no question in my mind what was the right thing to do. This legislation should have been passed ten years ago,\" he said. \"When it comes to "
+              p3: ', the Republican agenda is what the American people voted for," he added. The bill is aimed at '
+              p4: |+
+                .
+
+              p5: " took center stage last fall, when candidates nationwide campaigned on the issue. Given its central importance to the Republican leadership's agenda, many observers had viewed passing this legislation as critical. \"There is still a long road ahead, but we are optimistic about the changes this bill will make right now in people's lives,\" Republican congressional leaders said in a statement issued shortly after the floor vote.\n\nDemocrats had argued that "
+              p6: '. A spokesperson for the Democratic Party said: "We believe reform is necessary, but do not believe that HR 107 is the right vehicle to do so. There needs to be greater analysis and more debate on the issues... Republican leaders don''t seem to get that you can''t propose solid solutions without understanding the root of the problem first."'
+          6:
+            level: D_votes_for_rep_bill_congress_fail
+            text: 'Republicans in Congress Fail to Pass '
+            parts:
+              p1: "; Dyerson Votes \"Yes\"\n\nLate last evening, Congress failed to pass a comprehensive legislation package, considered a key component of the Republican Party's agenda, aimed at reforming current legislation on "
+              p2: ". HR 107 was rejected 228 to 206, with two members voting present. The Republican leadership had strongly backed the bill, touting it as a \"big step in the right direction.\"\n\nRepresentative Bill Dyerson (D) voted for the bill's passage. \"There was no question in my mind what was the right thing to do. This legislation should have been passed ten years ago,\" he said. \"When it comes to "
+              p3: ', the Republican agenda is what the American people voted for," he added. The bill was aimed at '
+              p4: |+
+                .
+
+              p5: " took center stage last fall, when candidates nationwide campaigned on the issue. Given its central importance to the Republican leadership's agenda, many observers had viewed passing this legislation as critical. \"We are obviously disappointed with the outcome today, but are not willing to give up on this extremely important issue,\" Republican congressional leaders said in a statement issued shortly after the floor vote.\n\nDemocrats had argued that "
+              p6: '. A spokesperson for the Democratic Party said: "We believe reform is necessary, but do not believe that HR 107 was the right vehicle to do so. There needs to be greater analysis and more debate on the issues... Republican leaders don''t seem to get that you can''t propose solid solutions without understanding the root of the problem first."'
+          7:
+            level: D_votes_for_rep_bill_president_pass
+            text: 'President Gets '
+            parts:
+              p1: " Passed; Dyerson Votes \"Yes\"\n\nA comprehensive legislation package aimed at reforming current legislation on "
+              p2: ", and considered a key component of the President's agenda, was passed by Congress late last evening. HR 107 passed 228 to 206, with two members voting present. The President, a Republican, had strongly backed the bill, touting it as a \"big step in the right direction.\"\n\nRepresentative Bill Dyerson (D) voted for the bill's passage. \"There was no question in my mind what was the right thing to do. This legislation should have been passed ten years ago,\" he said. \"When it comes to "
+              p3: ', the President''s agenda is what the American people voted for," he added. The bill is aimed at '
+              p4: |+
+                .
+
+              p5: " took center stage last fall, when candidates nationwide campaigned on the issue. Given its central importance to the President's agenda, many observers had viewed passing this legislation as critical. \"There is still a long road ahead, but I am optimistic about the changes this bill will make right now in people's lives,\" the President said in a statement issued shortly after the floor vote.\n\nDemocrats had argued that "
+              p6: '. A spokesperson for the Democratic Party said: "We believe reform is necessary, but do not believe that HR 107 is the right vehicle to do so. There needs to be greater analysis and more debate on the issues... the President doesn''t seem to get that you can''t propose solid solutions without understanding the root of the problem first."'
+          8:
+            level: D_votes_for_rep_bill_president_fail
+            text: 'President Fails to Get '
+            parts:
+              p1: " Passed; Dyerson Votes \"Yes\"\n\nA comprehensive legislation package aimed at reforming current legislation on "
+              p2: ", and considered a key component of the President's agenda, was rejected by Congress late last evening. HR 107 was voted down 228 to 206, with two members voting present. The President, a Republican, had strongly backed the bill, touting it as a \"big step in the right direction.\"\n\nRepresentative Bill Dyerson (D) voted for the bill's passage. \"There was no question in my mind what was the right thing to do. This legislation should have been passed ten years ago,\" he said. \"When it comes to "
+              p3: ', the President''s agenda is what the American people voted for," he added. The bill was aimed at '
+              p4: |+
+                .
+
+              p5: " took center stage last fall, when candidates nationwide campaigned on the issue. Given its central importance to the President's agenda, many observers had viewed passing this legislation as critical. \"I am obviously disappointed with the outcome today, but am not willing to give up on this extremely important issue,\" the President said in a statement issued shortly after the floor vote.\n\nDemocrats had argued that "
+              p6: '. A spokesperson for the Democratic Party said: "We believe reform is necessary, but do not believe that HR 107 was the right vehicle to do so. There needs to be greater analysis and more debate on the issues... the President doesn''t seem to get you can''t propose solid solutions without understanding the root of the problem first."'
+          9:
+            level: R_votes_for_rep_bill_congress_pass
+            text: 'Republicans in Congress Pass '
+            parts:
+              p1: "; Dyerson Votes \"Yes\"\n\nLate last evening, Congress passed a comprehensive legislation package, considered a key component of the Republican Party's agenda, aimed at reforming current legislation on "
+              p2: ". HR 107 passed 228 to 206, with two members voting present. The Republican leadership had strongly backed the bill, touting it as a \"big step in the right direction.\"\n\nRepresentative Bill Dyerson (R) voted for the bill's passage. \"There was no question in my mind what was the right thing to do. This legislation should have been passed ten years ago,\" he said. \"When it comes to "
+              p3: ', the Republican agenda is what the American people voted for," he added. The bill is aimed at '
+              p4: |+
+                .
+
+              p5: " took center stage last fall, when candidates nationwide campaigned on the issue. Given its central importance to the Republican leadership's agenda, many observers had viewed passing this legislation as critical. \"There is still a long road ahead, but we are optimistic about the changes this bill will make right now in people's lives,\" Republican congressional leaders said in a statement issued shortly after the floor vote.\n\nDemocrats had argued "
+              p6: '. A spokesperson for the Democratic Party said: "We believe reform is necessary, but do not believe that HR 107 is the right vehicle to do so. There needs to be greater analysis and more debate on the issue... Republican leaders don''t seem to get that you can''t propose solid solutions without understanding the root of the problem first."'
+          10:
+            level: R_votes_for_rep_bill_congress_fail
+            text: 'Republicans in Congress Fail to Pass '
+            parts:
+              p1: "; Dyerson Votes \"Yes\"\n\nLate last evening, Congress failed to pass a comprehensive legislation package, considered a key component of the Republican Party's agenda, aimed at reforming current legislation on "
+              p2: ". HR 107 was rejected 228 to 206, with two members voting present. The Republican leadership had strongly backed the bill, touting it as a \"big step in the right direction.\"\n\nRepresentative Bill Dyerson (R) voted for the bill's passage. \"There was no question in my mind what was the right thing to do. This legislation should have been passed ten years ago,\" he said. \"When it comes to "
+              p3: ', the Republican agenda is what the American people voted for," he added. The bill was aimed at '
+              p4: |+
+                .
+
+              p5: " took center stage last fall, when candidates nationwide campaigned on the issue. Given its central importance to the Republican leadership's agenda, many observers had viewed passing this legislation as critical. \"We are obviously disappointed with the outcome today, but are not willing to give up on this extremely important issue,\" Republican congressional leaders said in a statement issued shortly after the floor vote.\n\nDemocrats had argued that "
+              p6: '. A spokesperson for the Democratic Party said: "We believe reform is necessary, but do not believe that HR 107 was the right vehicle to do so. There needs to be greater analysis and more debate on the issues... Republican leaders don''t seem to get that you can''t propose solid solutions without understanding the root of the problem first."'
+          11:
+            level: R_votes_for_rep_bill_president_pass
+            text: 'President Gets '
+            parts:
+              p1: " Passed; Dyerson Votes \"Yes\"\n\nA comprehensive legislation package aimed at reforming current legislation on "
+              p2: ", and considered a key component of the President's agenda, was passed by Congress late last evening. HR 107 passed 228 to 206, with two members voting present. The President, a Republican, had strongly backed the bill, touting it as a \"big step in the right direction.\"\n\nRepresentative Bill Dyerson (R) voted for the bill's passage. \"There was no question in my mind what was the right thing to do. This legislation should have been passed ten years ago,\" he said. \"When it comes to "
+              p3: ', the President''s agenda is what the American people voted for," he added. The bill is aimed at '
+              p4: |+
+                .
+
+              p5: " took center stage last fall, when candidates nationwide campaigned on the issue. Given its central importance to the President's agenda, many observers had viewed passing this legislation as critical. \"There is still a long road ahead, but I am optimistic about the changes this bill will make right now in people's lives,\" the President said in a statement issued shortly after the floor vote.\n\nDemocrats had argued that "
+              p6: '. A spokesperson for the Democratic Party said: "We believe reform is necessary, but do not believe that HR 107 is the right vehicle to do so. There needs to be greater analysis and more debate on the issues... the President doesn''t seem to get that you can''t propose solid solutions without understanding the root of the problem first."'
+          12:
+            level: R_votes_for_rep_bill_president_fail
+            text: 'President Fails to Get '
+            parts:
+              p1: " Passed; Dyerson Votes \"Yes\"\n\nA comprehensive legislation package aimed at reforming current legislation on "
+              p2: ", and considered a key component of the President's agenda, was rejected by Congress late last evening. HR 107 was voted down 228 to 206, with two members voting present. The President, a Republican, had strongly backed the bill, touting it as a \"big step in the right direction.\"\n\nRepresentative Bill Dyerson (R) voted for the bill's passage. \"There was no question in my mind what was the right thing to do. This legislation should have been passed ten years ago,\" he said. \"When it comes to "
+              p3: ', the President''s agenda is what the American people voted for," he added. The bill was aimed at '
+              p4: |+
+                .
+
+              p5: " took center stage last fall, when candidates nationwide campaigned on the issue. Given its central importance to the President's agenda, many observers had viewed passing this legislation as critical. \"I am obviously disappointed with the outcome today, but am not willing to give up on this extremely important issue,\" the President said in a statement issued shortly after the floor vote.\n\nDemocrats had argued that "
+              p6: '. A spokesperson for the Democratic Party said: "We believe reform is necessary, but do not believe that HR 107 was the right vehicle to do so. There needs to be greater analysis and more debate on the issues... the President doesn''t seem to get that you can''t propose solid solutions without understanding the root of the problem first."'
+          13:
+            level: R_votes_against_dem_bill_congress_pass
+            text: 'Democrats in Congress Pass '
+            parts:
+              p1: "; Dyerson Votes \"No\"\n\nLate last evening, Congress passed a comprehensive legislation package, considered a key component of the Republican Party's agenda, aimed at reforming current legislation on "
+              p2: ". HR 107 passed 228 to 206, with two members voting present. The Democratic leadership had strongly backed the bill, touting it as a \"big step in the right direction.\"\n\nRepresentative Bill Dyerson (R) voted against the bill's passage. \"There was no question in my mind what was the right thing to do. This legislation should have never come to a vote in the first place,\" he said. \"When it comes to "
+              p3: ', the Democratic leadership''s agenda is out of touch with the American people," he added. The bill is aimed at '
+              p4: |+
+                .
+
+              p5: " took center stage last fall, when candidates nationwide campaigned on the issue. Given its central importance to the Democratic leadership's agenda, many observers had viewed passing this legislation as critical. \"There is still a long road ahead, but we are optimistic about the changes this bill will make right now in people's lives,\" Democratic congressional leaders said in a statement issued shortly after the floor vote.\n\nRepublicans had argued that "
+              p6: '. A spokesperson for the Republican Party said: "We believe reform is necessary, but do not believe that HR 107 is the right vehicle to do so. There needs to be greater analysis and more debate on the issues... Democratic leaders don''t seem to get that you can''t propose solid solutions without understanding the root of the problem first."'
+          14:
+            level: R_votes_against_dem_bill_congress_fail
+            text: 'Democrats in Congress Fail to Pass '
+            parts:
+              p1: "; Dyerson Votes \"No\"\n\nLate last evening, Congress failed to pass a comprehensive legislation package, considered a key component of the Democratic Party's agenda, aimed at reforming current legislation on "
+              p2: ". HR 107 was rejected 228 to 206, with two members voting present. The Democratic leadership had strongly backed the bill, touting it as a \"big step in the right direction.\"\n\nRepresentative Bill Dyerson (R) voted against the bill's passage. \"There was no question in my mind what was the right thing to do. This legislation should have never come to a vote in the first place,\" he said. \"When it comes to "
+              p3: ', the Democratic leadership''s agenda is out of touch with the American people," he added. The bill was aimed at '
+              p4: |+
+                .
+
+              p5: " took center stage last fall, when candidates nationwide campaigned on the issue. Given its central importance to the Democratic leadership's agenda, many observers had viewed passing this legislation as critical. \"We are obviously disappointed with the outcome today, but are not willing to give up on this extremely important issue,\" Democratic congressional leaders said in a statement issued shortly after the floor vote.\n\nRepublicans had argued that "
+              p6: '. A spokesperson for the Republican Party said: "We believe reform is necessary, but do not believe that HR 107 was the right vehicle to do so. There needs to be greater analysis and more debate on the issues... Democratic leaders don''t seem to get that you can''t propose solid solutions without understanding the root of the problem first."'
+          15:
+            level: R_votes_against_dem_bill_president_pass
+            text: 'President Gets '
+            parts:
+              p1: " Passed; Dyerson Votes \"No\"\n\nA comprehensive legislation package aimed at reforming current legislation on "
+              p2: ", and considered a key component of the President's agenda, was passed by Congress late last evening. HR 107 passed 228 to 206, with two members voting present. The President, a Democrat, had strongly backed the bill, touting it as a \"big step in the right direction.\"\n\nRepresentative Bill Dyerson (R) voted against the bill's passage. \"There was no question in my mind what was the right thing to do. This legislation should have never come to a vote in the first place,\" he said. \"When it comes to "
+              p3: ', the President''s agenda is out of touch with the American people," he added. The bill is aimed at '
+              p4: |+
+                .
+
+              p5: " took center stage last fall, when candidates nationwide campaigned on the issue. Given its central importance to the President's agenda, many observers had viewed passing this legislation as critical. \"There is still a long road ahead, but I am optimistic about the changes this bill will make right now in people's lives,\" the President said in a statement issued shortly after the floor vote.\n\nRepublicans had argued that "
+              p6: '. A spokesperson for the Republican Party said: "We believe reform is necessary, but do not believe that HR 107 is the right vehicle to do so. There needs to be greater analysis and more debate on the issues... the President doesn''t seem to get that you can''t propose solid solutions without understanding the root of the problem first."'
+          16:
+            level: R_votes_against_dem_bill_president_fail
+            text: 'President Fails to Get '
+            parts:
+              p1: " Passed; Dyerson Votes \"No\"\n\nA comprehensive legislation package aimed at reforming current legislation on "
+              p2: ", and considered a key component of the President's agenda, was rejected by Congress late last evening. HR 107 was voted down 228 to 206, with two members voting present. The President, a Democrat, had strongly backed the bill, touting it as a \"big step in the right direction.\"\n\nRepresentative Bill Dyerson (R) voted against the bill's passage. \"There was no question in my mind what was the right thing to do. This legislation should have never come to a vote in the first place,\" he said. \"When it comes to "
+              p3: ', the President''s agenda is out of touch with the American people," he added. The bill was aimed at '
+              p4: |+
+                .
+
+              p5: " took center stage last fall, when candidates nationwide campaigned on the issue. Given its central importance to the President's agenda, many observers had viewed passing this legislation as critical. \"I am obviously disappointed with the outcome today, but am not willing to give up on this extremely important issue,\" the President said in a statement issued shortly after the floor vote.\n\nRepublicans had argued that "
+              p6: '. A spokesperson for the Republican Party said: "We believe reform is necessary, but do not believe that HR 107 was the right vehicle to do so. There needs to be greater analysis and more debate on the issues... the President doesn''t seem to get you can''t propose solid solutions without understanding the root of the problem first."'
+      issue:
+        var: ISSUE
+        levels:
+          1:
+            level: tax_code
+            text: Tax Code Reform
+            parts: {topic: the tax code, aim: closing loopholes and consolidating the filing process, topic_cap: Tax code reform, argument: the bill would actually increase bureaucracy and inefficiency}
+          2:
+            level: unemployment_benefits
+            text: Unemployment Benefits
+            parts: {topic: unemployment benefits, aim: closing loopholes for those who unlawfully receive unemployment benefits while expanding the number of weeks unemployed citizens are eligible for benefits, topic_cap: Unemployment benefits, argument: the bill would decrease revenue and therefore harm the unemployed through cuts in other social programs}
+          3:
+            level: stem_cell_research
+            text: Funding for Stem-Cell Research
+            parts: {topic: stem-cell research, aim: increasing federal funding for non-embryonic stem-cell research as well as re-defining the areas of scientific inquiry for which stem cells can be used, topic_cap: Stem-cell research, argument: federal funding should be used for less harmful and more promising scientific enterprises}
+          4:
+            level: energy_policy
+            text: Energy Policy
+            parts: {topic: energy policy, aim: increasing the penalties for industries who fail to meet federally-mandated emissions standards and using the revenue to increase energy security, topic_cap: Energy policy, argument: 'the bill was mostly symbolic in nature, and would have very little impact in the long run'}
+      bio:
+        var: BIO
+        levels:
+          1: {level: bio_1, text: 'Congressmen Bill Dyerson [If xparty7=5-7: (D); If xparty7=1-3: (R)] is an incumbent in his second term, having easily defeated the [If xparty7=5-7: Republican; If xparty7=1-3: Democratic] challenger in his first election and receiving 52% of the vote in his first reelection bid. The 48-year old has been married for twenty years to Lisa, and they have two girls together, ages 15 and 18, who both attend the local high school. Dyerson is a former attorney and partner of Schwartz, Dyerson & Studebaker. He received his bachelor''s at the state university where he also served as president of the pre-law club and was a member of the Young [If xparty7=5-7: Democrats; If xparty7=1-3: Republicans]. After a stint in the Peace Corps, Dyerson returned to school to receive his law degree, specializing in estates. After practicing law for nearly twenty years, Dyerson successfully ran for an open seat in the state House in 2000. He served six years before running for Congress in 2006. When he isn''t serving his community, Dyerson likes to hike and camp with his family and watch his daughters'' soccer games.'}
+          2: {level: bio_2, text: 'Congressmen Bill Dyerson [If xparty7=5-7: (D); If xparty7=1-3: (R)] is an incumbent running for his second term, having easily defeated the [If xparty7=5-7: Republican; If xparty7=1-3: Democratic] challenger for an open seat in his first election. The 33-year old has been married for five years to Molly; they have no children. Prior to his service in Congress, Dyerson worked in real estate. He received his bachelor''s degree at a local private university, where he also served as president of the Student Assembly and was a member of the Young [If xparty7=5-7: Democrats; If xparty7=1-3: Republicans]. Dyerson is also active with Habitat for Humanity and has headed several large projects for the charity, most recently in the South after several tornadoes hit. When he isn''t serving his community, Dyerson enjoys baseball and spending time with his Labrador Retriever, Checkers.'}
+          3: {level: bio_3, text: 'Congressmen Bill Dyerson [If xparty7=5-7: (D); If xparty7=1-3: (R)] is an incumbent in his third term, having easily defeated the [If xparty7=5-7: Republican; If xparty7=1-3: Democratic] challenger in his first election and receiving more than 60% of the vote in each of his reelection bids. The 53-year old has been married for twenty years to Alice, and they have one son, age 17, who attends the local high school. Dyerson is a former school administrator and educator. He received his bachelor''s at a small liberal arts college where he served as president of the local chapter of the Young [If xparty7=5-7: Democrats; If xparty7=1-3: Republicans]. After graduating, Dyerson received a master''s degree in education from the state university. As a school administrator he spearheaded an initiative to institute a mentoring program for local, at-risk students. Before beginning his congressional career, Dyerson served as mayor of his hometown between 1994 and 2004. When he isn''t serving his community, Dyerson enjoys golf and, as an accomplished musician, playing the guitar.'}
+          4: {level: bio_4, text: 'Congressmen Bill Dyerson [If xparty7=5-7: (D); If xparty7=1-3: (R)] is an incumbent in his second term, having easily defeated the [If xparty7=5-7: Republican; If xparty7=1-3: Democratic] challenger in his first election and receiving 65% of the vote in his first reelection bid. The 47-year old has been married for fourteen years to his wife, Samantha, and they have two girls together, ages 12 and 13, who both attend the local public middle school. Dyerson is a former state trooper and received his bachelor''s at the state university. In college he was involved in ROTC and was a member of the Young [If xparty7=5-7: Democrats; If xparty7=1-3: Republicans]. After a stint in the army and more than ten years in law enforcement, Dyerson successfully ran for an open seat in the state Senate in 2004. He served only two years before running for Congress in 2006. Having served in the military, Dyerson is particularly interested in issues involving veterans and sits on the House Committee on Veterans'' Affairs. When he isn''t serving his community, Dyerson likes playing tennis and fishing.'}
+          5: {level: bio_5, text: 'Congressmen Bill Dyerson [If xparty7=5-7: (D); If xparty7=1-3: (R)] is in his first term, having easily defeated the [If xparty7=5-7: Republican; If xparty7=1-3: Democratic] incumbent in his first election. The 29-year old has been married for five years to his wife, Emily, and they have a four-year old daughter. Prior to his service in Congress, Dyerson worked as a political consultant and legislative aid. He received his bachelor''s degree at a mid-sized university, where he also served as president of the Student Assembly and was a member of the Young [If xparty7=5-7: Democrats; If xparty7=1-3: Republicans]. Dyerson is active with Big Brothers Big Sisters and other charities assisting less privileged children. When he isn''t serving his community, Dyerson enjoys running and playing chess.'}
+    outcome_questions:
+      0: Now, if Bill Dyerson represented your district, how likely is it that you would vote for him in the upcoming election? We understand you have very little to go on still, so please give us your gut reaction.
+      1: |-
+        Thinking specifically about the events described in the article, would you be more or less likely to vote for Dyerson compared to your initial vote choice (before you read the article) if he represented your district?
+        [IF Q3_ORDER=1: (1) More likely
+        (2) Less likely
+        (3) Neither more nor less likely; IF Q3_ORDER=2: (2) Less likely
+        (1) More likely
+        (3) Neither more nor less likely]
+        Answer with the number of the option.
+      2: 'How important is the issue of {issue.topic} to you? Would you say that it is:'
+      3: |-
+        Now we will ask you some questions about politics. If you do not know the answer, simply give it your best guess.
+        How long is the term of a US Senator?
+        [IF Q8_ORDER=1: (1) Two years
+        (2) Four years
+        (3) Six years
+        (4) Eight years; IF Q8_ORDER=2: (4) Eight years
+        (3) Six years
+        (2) Four years
+        (1) Two years]
+        Answer with the number of the option.
+      4: |-
+        Now we will ask you some questions about politics. If you do not know the answer, simply give it your best guess.
+        What is the name of the former Vice President?
+        [IF Q9_ORDER=1: (1) Dick Cheney
+        (2) Condoleeza Rice
+        (3) Karl Rove
+        (4) Donald Rumsfeld; IF Q9_ORDER=2: (4) Donald Rumsfeld
+        (3) Karl Rove
+        (2) Condoleeza Rice
+        (1) Dick Cheney]
+        Answer with the number of the option.
+      5: |-
+        Now we will ask you some questions about politics. If you do not know the answer, simply give it your best guess.
+        How many justices are on the Supreme Court?
+        [IF Q10_ORDER=1: (1) Five
+        (2) Seven
+        (3) Nine
+        (4) Eleven; IF Q10_ORDER=2: (4) Eleven
+        (3) Nine
+        (2) Seven
+        (1) Five]
+        Answer with the number of the option.
+      6: |-
+        Now we will ask you some questions about politics. If you do not know the answer, simply give it your best guess.
+        What proportion of Congress is needed to pass a Constitutional amendment?
+        [IF Q11_ORDER=1: (1) One-half
+        (2) Two-thirds
+        (3) Three-fourths
+        (4) Unanimous; IF Q11_ORDER=2: (4) Unanimous
+        (3) Three-fourths
+        (2) Two-thirds
+        (1) One-half]
+        Answer with the number of the option.
+      7: In general, how interested are you in what's going on in government and politics?
+      8: How interested are you specifically in what Congress does?
+      9: How interested are you specifically in what the President does?
+      10: 'How much do you approve of President Obama''s current job performance? Would you say that you:'
+
+outcomes:
+- var: Q2
+  task_num: 0
+  question: Now, if Bill Dyerson represented your district, how likely is it that you would vote for him in the upcoming election? We understand you have very little to go on still, so please give us your gut reaction.
+  scale: {min: 1, max: 7, min_label: Very unlikely, mid_label: Neither likely nor unlikely, max_label: Very likely}
+  response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+- var: Q3
+  task_num: 1
+  question: |-
+    Thinking specifically about the events described in the article, would you be more or less likely to vote for Dyerson compared to your initial vote choice (before you read the article) if he represented your district?
+    [IF Q3_ORDER=1: (1) More likely
+    (2) Less likely
+    (3) Neither more nor less likely; IF Q3_ORDER=2: (2) Less likely
+    (1) More likely
+    (3) Neither more nor less likely]
+    Answer with the number of the option.
+  scale: {min: 1, max: 3, nominal: true}
+  response_recode: {1: 1, 2: 2, 3: 3}
+- var: Q7
+  task_num: 2
+  question: 'How important is the issue of {issue.topic} to you? Would you say that it is:'
+  scale: {min: 1, max: 4, min_label: Very important, max_label: Not at all important}
+  response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+- var: Q8
+  task_num: 3
+  question: |-
+    Now we will ask you some questions about politics. If you do not know the answer, simply give it your best guess.
+    How long is the term of a US Senator?
+    [IF Q8_ORDER=1: (1) Two years
+    (2) Four years
+    (3) Six years
+    (4) Eight years; IF Q8_ORDER=2: (4) Eight years
+    (3) Six years
+    (2) Four years
+    (1) Two years]
+    Answer with the number of the option.
+  scale: {min: 1, max: 4, nominal: true}
+  response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+- var: Q9
+  task_num: 4
+  question: |-
+    Now we will ask you some questions about politics. If you do not know the answer, simply give it your best guess.
+    What is the name of the former Vice President?
+    [IF Q9_ORDER=1: (1) Dick Cheney
+    (2) Condoleeza Rice
+    (3) Karl Rove
+    (4) Donald Rumsfeld; IF Q9_ORDER=2: (4) Donald Rumsfeld
+    (3) Karl Rove
+    (2) Condoleeza Rice
+    (1) Dick Cheney]
+    Answer with the number of the option.
+  scale: {min: 1, max: 4, nominal: true}
+  response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+- var: Q10
+  task_num: 5
+  question: |-
+    Now we will ask you some questions about politics. If you do not know the answer, simply give it your best guess.
+    How many justices are on the Supreme Court?
+    [IF Q10_ORDER=1: (1) Five
+    (2) Seven
+    (3) Nine
+    (4) Eleven; IF Q10_ORDER=2: (4) Eleven
+    (3) Nine
+    (2) Seven
+    (1) Five]
+    Answer with the number of the option.
+  scale: {min: 1, max: 4, nominal: true}
+  response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+- var: Q11
+  task_num: 6
+  question: |-
+    Now we will ask you some questions about politics. If you do not know the answer, simply give it your best guess.
+    What proportion of Congress is needed to pass a Constitutional amendment?
+    [IF Q11_ORDER=1: (1) One-half
+    (2) Two-thirds
+    (3) Three-fourths
+    (4) Unanimous; IF Q11_ORDER=2: (4) Unanimous
+    (3) Three-fourths
+    (2) Two-thirds
+    (1) One-half]
+    Answer with the number of the option.
+  scale: {min: 1, max: 4, nominal: true}
+  response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+- var: Q12
+  task_num: 7
+  question: In general, how interested are you in what's going on in government and politics?
+  scale: {min: 1, max: 4, min_label: Extremely interested, max_label: Not at all interested}
+  response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+- var: Q13
+  task_num: 8
+  question: How interested are you specifically in what Congress does?
+  scale: {min: 1, max: 4, min_label: Extremely interested, max_label: Not at all interested}
+  response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+- var: Q14
+  task_num: 9
+  question: How interested are you specifically in what the President does?
+  scale: {min: 1, max: 4, min_label: Extremely interested, max_label: Not at all interested}
+  response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+- var: Q15
+  task_num: 10
+  question: 'How much do you approve of President Obama''s current job performance? Would you say that you:'
+  scale: {min: 1, max: 4, min_label: Strongly approve, max_label: Strongly disapprove}
+  response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+
+respondent_vars: [XPARTY7, Q3_ORDER, Q8_ORDER, Q9_ORDER, Q10_ORDER, Q11_ORDER]
+missing_codes: [-1]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+persona_missing:
+  XIDEO: [9]
+  XREL1: [14]
+  XREL2: [9]
+persona_label_rewrite:
+  XREL1: {12: Other non-Christian}
+persona_map: {age: PPAGE, gender: PPGENDER, education: PPEDUCAT, ethnicity: PPETHM, income: PPINCIMP, marital_status: PPMARIT, employment: PPWORK, region: PPREG4, household_size: PPHHSIZE, housing_type: PPHOUSE, housing_ownership: PPRENT, urban_rural: PPMSACAT, internet_access: PPNET, party_id: XPARTY7, ideology: XIDEO, religion: XREL1, religious_attendance: XREL2}
