@@ -257,5 +257,6 @@ def test_built_distribution_matches_norcs_frequency_tables() -> None:
 def test_one_condition_per_arm_and_household_size_rendered() -> None:
     b = pd.read_parquet(BUILT)
     assert b.groupby("condition_num").condition.nunique().to_dict() == {0: 1, 1: 1, 2: 1}
-    share = float(b.persona.str.contains(r'"household_size":\s?[1-5]\b', regex=True).mean())
+    sized = b.persona.str.contains(r'"household_size":\s?"([1-5]|6 or more)"', regex=True)
+    share = float(sized.mean())
     assert share > 0.85, share

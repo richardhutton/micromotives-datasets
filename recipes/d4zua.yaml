@@ -141,6 +141,8 @@ notes: |-
   independently: tests/test_gen_d4zua.py recomputes the count and mean of every (cell,
   outcome) pair, 128 of them, from the STATA copy (.dta, which the build never reads), and
   per-factor means, and requires the built rows to match exactly.
+
+  Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 193 respondents coded 6, 72 have more than six members by HH01..HH18OV), so it is rewritten to read "6 or more", never "6".
 condition:
   considered_and_rejected:
     ORDER1: 'Position of this study''s block among the four TESS studies fielded in one omnibus (Jardina
@@ -307,6 +309,8 @@ persona_label_rewrite:
   P_RELIG:
     1: Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian,
       Reformed, Church of Christ, Jehovah's Witness, etc.)
+  HHSIZE:
+    6: 6 or more
 persona_missing:
   GENDER:
   - 0

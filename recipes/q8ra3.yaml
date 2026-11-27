@@ -146,6 +146,8 @@ notes: |-
   saw; it also drops headline and date, and their outcome for Q7 and Q8 drops
   the second sentence (the promised link).
 
+  Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 290 respondents coded 6, 168 have more than six members by HH01..HH18OV), so it is rewritten to read "6 or more", never "6", and it is no longer declared missing; where these notes say it is left blank or unrendered, that is superseded.
+
 condition:
   factors: [target, hrac_base, us_record]
   not_asked_code: -1
@@ -341,15 +343,13 @@ persona_label_rewrite:
   RELIG:
     1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
     14: "Other"
+  # 6 is the AmeriSpeak top code, six or more: it reads "6 or more", never "6" (rich, 27 Nov 2026).
+  HHSIZE:
+    6: "6 or more"
 
 persona_missing:
   RELIG: [98]
   ATTEND: [98]
-  # HHSIZE is unlabelled and top-coded: of the 290 coded 6, the HH01..HH18OV
-  # member counts sum to 7-12 for 168, so 6 means "six or more". Written as 6
-  # it would claim exactly six (ledger 160), so those respondents carry no
-  # household size. Not a missing answer; the field cannot hold the value.
-  HHSIZE: [6]
 
 persona_map:
   age: AGE

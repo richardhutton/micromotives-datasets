@@ -31,6 +31,8 @@ notes: |-
 
   CHECKED (27 Nov 2026, independent Sonnet checker): G1/G2 asked before assignment for everyone; responses right on all 4,007 rows.
 
+  Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 172 respondents coded 6, 72 have more than six members by HH01..HH18OV), so it is rewritten to read "6 or more", never "6", and it is no longer declared missing; where these notes say it is left blank or unrendered, that is superseded.
+
 condition:
   source_var: P_COND
   factors: []
@@ -61,13 +63,14 @@ persona_label_rewrite:
   # Cut by the .dta label limit; restored word-for-word from Q's RELIG list.
   RELIG:
     1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+  # 6 is the AmeriSpeak top code, six or more: it reads "6 or more", never "6" (rich, 27 Nov 2026).
+  HHSIZE:
+    6: "6 or more"
 
 persona_missing:
   PARTYID7: [-1]
   IDEO: [-1]
   ATTEND: [98]
-  # 6 is the AmeriSpeak top code "6 or more" (no value label): left blank.
-  HHSIZE: [6]
 
 persona_map:
   age: AGE

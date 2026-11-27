@@ -98,7 +98,7 @@ notes: |-
   P_PARTYID7's labels carry straight quotes, rewritten the same way.
   P_IDEO 8 "Haven't thought much about it" is an offered answer and kept (as
   qzd3f; Jev's REVIEW non_answer 0.72 overruled). HHSIZE tops out at 6, "6 or
-  more" (462 rows): left blank, never "6". GENDER 0 Unknown does not occur.
+  more" (462 rows): it reads "6 or more", never "6". GENDER 0 Unknown does not occur.
   LEFT OUT: P_LGBT, the respondent's own sexual orientation. The outcome is a
   judgement of another person's sexual orientation; the respondent's own sits
   in the same domain, so it is left out under the domain rule (CONVENTIONS,
@@ -148,6 +148,8 @@ notes: |-
   race, so no minimal pair differs in race alone); this is the documented
   nesting warning, the same case as a sparse conjoint. target_gender does
   have a minimal pair, through the name Jermaine (DESIGN).
+
+  Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 462 respondents coded 6, 244 have more than six members by HH01..HH18OV), so it is rewritten to read "6 or more", never "6".
 
 condition:
   source_vars: [P_GENDER, P_RACE, P_BEHAV, DOV_NAME]
@@ -1863,10 +1865,11 @@ persona_label_rewrite:
   P_IDEO: {1: "Extremely Liberal", 2: "Liberal", 3: "Slightly Liberal", 4: "Moderate", 5: "Slightly Conservative", 6: "Conservative", 7: "Extremely Conservative", 8: "Haven’t thought much about it"}
   P_RELIG: {1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)", 2: "Roman Catholic (Catholic)", 3: "Mormon (Church of Jesus Christ of Latter-day Saints/LDS)", 4: "Orthodox (Greek, Russian, or some other orthodox church)", 5: "Jewish (Judaism)", 6: "Muslim (Islam)", 7: "Buddhist", 8: "Hindu", 9: "Atheist (do not believe in God)", 10: "Agnostic (not sure if there is a God)", 11: "Nothing in particular", 12: "Just Christian", 13: "Unitarian (Universalist)", 14: "Something else"}
   P_ATTEND: {1: "Never", 2: "Less than once a year", 3: "About once or twice a year", 4: "Several times a year", 5: "About once a month", 6: "2-3 times a month", 7: "Nearly every week", 8: "Every week", 9: "Several times a week"}
+  # HHSIZE 6 is "6 or more" (see notes, PERSONA), never "6" (rich, 27 Nov 2026).
+  HHSIZE:
+    6: "6 or more"
 
-# HHSIZE 6 is "6 or more" (see notes, PERSONA): left blank rather than claiming exactly six.
-persona_missing:
-  HHSIZE: [6]
+persona_missing: {}
 
 persona_map:
   age: AGE

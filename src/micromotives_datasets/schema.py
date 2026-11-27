@@ -38,7 +38,8 @@ class Persona(BaseModel):
     party_id: str | None = None
     ideology: str | None = None
     religion: str | None = None
-    household_size: int | None = None
+    # Text, so a top code can read "6 or more" (27 Nov 2026); a count is its digits.
+    household_size: str | None = None
     urban_rural: str | None = None
     housing_type: str | None = None
     housing_ownership: str | None = None

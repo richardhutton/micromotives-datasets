@@ -132,6 +132,8 @@ The proposal's pilot is a different sample. So the key is the deposit itself, re
 independently: tests/test_gen_d4zua.py recomputes the count and mean of every (cell,
 outcome) pair, 128 of them, from the STATA copy (.dta, which the build never reads), and
 per-factor means, and requires the built rows to match exactly.
+
+Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 193 respondents coded 6, 72 have more than six members by HH01..HH18OV), so it is rewritten to read "6 or more", never "6".
 """
 
 from __future__ import annotations
@@ -515,7 +517,7 @@ def recipe() -> dict[str, Any]:
             "religion": "P_RELIG",
             "religious_attendance": "P_ATTEND",
         },
-        "persona_label_rewrite": {"P_RELIG": {1: PROTESTANT}},
+        "persona_label_rewrite": {"P_RELIG": {1: PROTESTANT}, "HHSIZE": {6: "6 or more"}},
         "persona_missing": {
             "GENDER": [0],
             "PartyID7": [-1],

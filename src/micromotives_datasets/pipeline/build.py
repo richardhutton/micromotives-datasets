@@ -58,6 +58,31 @@ def _codes_for(mapping: dict[str, Any], var: str) -> Any:
     return ()
 
 
+_TOP_CODED_COUNT = re.compile(r"^[1-9][0-9]* or more$")
+
+
+def household_size_text(label: Any) -> str | None:
+    """A household-size label as it should read, or None when it says no size.
+
+    A count reads as its digits ("3", never "3.0"). A top code reads as the
+    recipe wrote it, "6 or more" (rich, 27 Nov 2026): a panel whose code 6 means
+    six or more must not have that person described as living with exactly six,
+    and blanking them threw away a real answer. Anything else that is not a
+    number (a band, a scripting label) is still dropped, as before: rendering it
+    would put words in the row the pipeline cannot vouch for.
+    """
+    text = str(label).strip()
+    if _TOP_CODED_COUNT.match(text):
+        return text
+    try:
+        number = float(text)
+    except ValueError:
+        return None
+    if not math.isfinite(number) or number != int(number):
+        return None
+    return str(int(number))
+
+
 def _persona(ds: Dataset, row: Any, recipe: Recipe, cw: Crosswalk | None = None) -> Persona:
     """Build a Persona by resolving each mapped source variable to its label."""
     fields: dict[str, Any] = {}
@@ -97,8 +122,8 @@ def _persona(ds: Dataset, row: Any, recipe: Recipe, cw: Crosswalk | None = None)
             label = cw.apply(field, label)
 
         if field in known:
-            # age / household_size are ints on the model; everything else is text.
-            if field in {"age", "household_size"}:
+            # age is an int on the model; household_size and everything else is text.
+            if field == "age":
                 # Read the LABEL, not the raw value: DEL's wave 3 panel stores age as
                 # a code (1 = "18" ... 77 = "94"), and the raw code made every adult
                 # 17 years younger, 1,735 of them minors. An unlabelled value's label
@@ -109,6 +134,10 @@ def _persona(ds: Dataset, row: Any, recipe: Recipe, cw: Crosswalk | None = None)
                     fields[field] = int(float(label))
                 except (TypeError, ValueError):
                     continue
+            elif field == "household_size":
+                size = household_size_text(label)
+                if size is not None:
+                    fields[field] = size
             else:
                 fields[field] = label
         else:

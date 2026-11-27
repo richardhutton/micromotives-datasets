@@ -264,6 +264,8 @@ Repeats: 21 respondents (19 with both answered) drew the same twelve codes for K
 limited pool: 1,751 distinct K1 pairs in 1,975). Their two rows differ only in the row label
 "Current job seeking" / "Job seeking", which is what each screen printed, so QC rule 24 does not
 apply and both rows are kept.
+
+Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 271 respondents coded 6, 150 have more than six members by HH01..HH18OV), so it is rewritten to read "6 or more", never "6".
 """
 
 PERSONA_MAP = {
@@ -318,7 +320,8 @@ def build() -> str:
             "P_RELIG": {
                 1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, "
                 "Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
-            }
+            },
+            "HHSIZE": {6: "6 or more"},
         },
         "persona_map": PERSONA_MAP,
     }

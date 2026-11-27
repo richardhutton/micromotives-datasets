@@ -89,7 +89,7 @@ notes: |
 
   PERSONA
 
-  As qzd3f_identity (HHSIZE 6, "6 or more", left blank), plus PARTYID7 (party_id): here the outcome is a choice between two
+  As qzd3f_identity (HHSIZE 6 reads "6 or more"), plus PARTYID7 (party_id): here the outcome is a choice between two
   candidates of the respondent's own party, not party identity itself.
 
 
@@ -125,6 +125,8 @@ notes: |
   carries the programmed placeholders unresolved ("[PARTY_FILL]s", "[INS1_UNDEMOC1]") and does not
   state the writing task at all: "SocSci210 has 2 conditions but only 1 distinct stimulus
   strings". The run FAILS on that structure only.
+
+  Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 548 respondents coded 6, 260 have more than six members by HH01..HH18OV), so it is rewritten to read "6 or more", never "6".
 condition:
   source_vars:
   - P_EXP
@@ -651126,9 +651128,9 @@ persona_label_rewrite:
   RELIG:
     1: Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian,
       Reformed, Church of Christ, Jehovah’s Witness, etc.)
-persona_missing:
   HHSIZE:
-  - 6
+    6: 6 or more
+persona_missing: {}
 persona_map:
   age: AGE
   gender: GENDER

@@ -137,6 +137,8 @@ Every judgement is here, in code, so the recipe can be re-derived and reviewed:
     uv run python scripts/gen_mkgvp.py --catalogue  # (re)write this study's images.json entries
     uv run python scripts/gen_mkgvp.py              # write the recipe
     uv run python scripts/gen_mkgvp.py --check      # exit 1 if it differs
+
+Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 125 respondents coded 6, 71 have more than six members by HH01..HH18OV), so it is rewritten to read "6 or more", never "6".
 """
 
 from __future__ import annotations
@@ -903,7 +905,11 @@ def recipe() -> dict[str, Any]:
             "religion": "P_RELIG",
             "religious_attendance": "P_ATTEND",
         },
-        "persona_label_rewrite": {"P_RELIG": {1: relig[0]}, "P_IDEO": {2: ideo[1]}},
+        "persona_label_rewrite": {
+            "P_RELIG": {1: relig[0]},
+            "P_IDEO": {2: ideo[1]},
+            "HHSIZE": {6: "6 or more"},
+        },
         "persona_missing": {"GENDER": [0]},
     }
 

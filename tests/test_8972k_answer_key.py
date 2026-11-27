@@ -157,5 +157,6 @@ def test_one_condition_per_cell_and_household_size_rendered() -> None:
     b = pd.read_parquet(BUILT)
     assert int(b.groupby(["condition_num", "task_num"]).condition.nunique().max()) == 1
     # HHSIZE's word labels once dropped household size from every row.
-    share = float(b.persona.str.contains(r'"household_size":\s?[1-5]\b', regex=True).mean())
+    sized = b.persona.str.contains(r'"household_size":\s?"([1-5]|6 or more)"', regex=True)
+    share = float(sized.mean())
     assert share > 0.8, share

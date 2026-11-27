@@ -919,3 +919,55 @@ def test_rule7_nominal_item_recode_off_scale_fails(fixture_sav, fixture_recipe) 
     assert _fails(rep, "item 0 recode on an unordered choice sends answers off its -3-3 scale"), (
         rep.failures
     )
+
+
+# ---------------------------------------------------------------------------
+# Rule 20 and declared teen panels (rich, 27 Nov 2026: the SocSci210 rebuild
+# keeps the AmeriSpeak Teen studies with their real ages).
+# ---------------------------------------------------------------------------
+
+
+def _teen_rows(fixture_sav, fixture_recipe, age: int):
+    rows = list(build_rows(spss.read(fixture_sav), fixture_recipe))
+    for r in rows:
+        r.persona.age = age
+    return rows
+
+
+def test_rule20_a_13_year_old_fails_in_an_adult_sample(fixture_sav, fixture_recipe) -> None:
+    rep = check(_teen_rows(fixture_sav, fixture_recipe, 13), fixture_recipe)
+    assert _fails(rep, "persona ages outside 16-120: [13]"), rep.failures
+
+
+def test_rule20_a_declared_teen_panel_keeps_its_13s(fixture_sav, fixture_recipe) -> None:
+    fixture_recipe.min_respondent_age = 13
+    rep = check(_teen_rows(fixture_sav, fixture_recipe, 13), fixture_recipe)
+    assert not _fails(rep, "persona ages outside"), rep.failures
+
+
+def test_rule20_a_teen_panel_fails_an_age_below_its_floor(fixture_sav, fixture_recipe) -> None:
+    fixture_recipe.min_respondent_age = 13
+    rep = check(_teen_rows(fixture_sav, fixture_recipe, 12), fixture_recipe)
+    assert _fails(rep, "persona ages outside 13-120: [12]"), rep.failures
+
+
+def test_rule4_accepts_a_code_only_an_item_recode_declares(fixture_sav, fixture_recipe) -> None:
+    """j38gd: "No opinion" (5) exists only in the arm that offered it."""
+    from micromotives_datasets.recipe import ItemOverride
+
+    fixture_recipe.outcomes[0].scale = Scale(min=-3, max=4, nominal=True)
+    fixture_recipe.condition.arms[0].items = {
+        0: ItemOverride(
+            scale=Scale(min=-3, max=4, nominal=True),
+            response_recode={2: -3, 3: -2, 4: -1, 5: 0, 6: 1, 7: 2, 8: 4},
+        )
+    }
+    rep = check(list(build_rows(spss.read(fixture_sav), fixture_recipe)), fixture_recipe)
+    assert not _fails(rep, "responses outside declared scale"), rep.failures
+
+
+def test_rule4_still_fails_a_code_no_recode_declares(fixture_sav, fixture_recipe) -> None:
+    rows = list(build_rows(spss.read(fixture_sav), fixture_recipe))
+    rows[0].response_num = 9
+    rep = check(rows, fixture_recipe)
+    assert _fails(rep, "responses outside declared scale: [9]"), rep.failures

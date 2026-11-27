@@ -226,6 +226,8 @@ Not applicable as a fit test: an Eval study. US state abortion law context.
 ANSWER KEY
 
 {answer_key}
+
+Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 133 respondents coded 6, 50 have more than six members by HH01..HH18OV), so it is rewritten to read "6 or more", never "6".
 """
 
 ANSWER_KEY = """\
@@ -296,7 +298,7 @@ def build() -> dict[str, Any]:
         "respondent_vars": [f"DOV_ATTRIBUTE_NAME{k}" for k in range(1, 6)],
         "response_recode": {1: 1, 2: 2},
         "missing_codes": [77, 98, 99],
-        "persona_label_rewrite": {"RELIG": {1: RELIG_1}},
+        "persona_label_rewrite": {"RELIG": {1: RELIG_1}, "HHSIZE": {6: "6 or more"}},
         "persona_missing": missing,
         "persona_map": PERSONA_MAP,
     }

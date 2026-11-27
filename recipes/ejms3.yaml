@@ -168,6 +168,8 @@ notes: |-
   SocSci210's TEXT is wrong on Q3: "collude with" where Q says "plot with",
   and "evidence that Gerry Mason" where Q says "that a Gerry Mason".
 
+  Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 121 respondents coded 6, 41 have more than six members by HH01..HH18OV), so it is rewritten to read "6 or more", never "6", and it is no longer declared missing; where these notes say it is left blank or unrendered, that is superseded.
+
 condition:
   source_var: Q2_INSERT
   factors: [ohio_party]
@@ -268,15 +270,15 @@ persona_label_rewrite:
   RELIG:
     1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah's Witness, etc.)"
     14: "Other"
+  # 6 is the AmeriSpeak top code, six or more: it reads "6 or more", never "6" (rich, 27 Nov 2026).
+  HHSIZE:
+    6: "6 or more"
 
 persona_missing:
   PartyID7: [-1]
   IDEO: [-1]
   RELIG: [98]
   ATTEND: [98]
-  # 6 is a top code (no value label; holds households of 6-10 by the HH member
-  # counts), so it is left empty rather than rendered as an exact size.
-  HHSIZE: [6]
 
 persona_map:
   age: AGE

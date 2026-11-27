@@ -174,6 +174,8 @@ notes: |-
   verify_xk9ch.py), including the gender-resolved condition text: 0 missing, 0
   extra, 0 wrong. Counts in the maker report.
 
+  Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 178 respondents coded 6, 67 have more than six members by HH01..HH18OV), so it is rewritten to read "6 or more", never "6".
+
 condition:
   source_var: P_TESS14_4
   factors: [feedback]
@@ -224,6 +226,11 @@ missing_codes: [77, 98, 99]
 # GENDER resolves the masculinity/femininity wording of DISPLAY5, which varies by
 # respondent, not by arm. Declared so nothing resolves silently.
 respondent_vars: [GENDER]
+
+persona_label_rewrite:
+  # 6 is the AmeriSpeak top code, six or more: it reads "6 or more", never "6" (rich, 27 Nov 2026).
+  HHSIZE:
+    6: "6 or more"
 
 persona_missing:
   IDEO: [-1]

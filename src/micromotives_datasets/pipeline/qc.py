@@ -254,15 +254,13 @@ def check(rows: list[Row], recipe: Recipe) -> QCReport:
                 )
 
     # --- Rule 4: responses inside the declared scale ------------------------
-    # A recode can be declared at study, outcome or arm level, so the allowed
-    # set is the union of all of them.
-    allowed = set(recipe.response_recode.values())
-    for outcome in recipe.outcomes:
-        if outcome.response_recode:
-            allowed |= set(outcome.response_recode.values())
-    for arm in recipe.condition.arms:
-        if arm.response_recode:
-            allowed |= set(arm.response_recode.values())
+    # A recode can be declared at study, outcome, arm or item level, so the
+    # allowed set is the union of all of them. Item-level maps were once left
+    # out, so a legitimate item code (j38gd's "No opinion" = 5, offered only in
+    # its filter arm) failed while the per-row range check passed it (27 Nov 2026).
+    allowed: set[int] = set()
+    for _label, recode in _all_recodes(recipe):
+        allowed |= set(recode.values())
     if bad := set(rep.response_distribution) - allowed:
         rep.failures.append(f"responses outside declared scale: {sorted(bad)}")
 
@@ -662,10 +660,13 @@ def check(rows: list[Row], recipe: Recipe) -> QCReport:
     # the recorded human lifespan, not plausibility: 35M5CV_lodger (115) and POMIFD
     # (118, 119) carry four such ages as YouGov recorded them, which are the
     # source's values rather than our decoding, and are kept (ledger 145).
+    # A declared teen panel lowers the floor (min_respondent_age, ruled 27 Nov 2026);
+    # nothing else may.
+    floor = recipe.min_respondent_age
     ages = [r.persona.age for r in rows if r.persona.age is not None]
-    if bad_ages := sorted({a for a in ages if a < 16 or a > 120}):
+    if bad_ages := sorted({a for a in ages if a < floor or a > 120}):
         rep.failures.append(
-            f"persona ages outside 16-120: {bad_ages[:10]} — age is probably a code; "
+            f"persona ages outside {floor}-120: {bad_ages[:10]} — age is probably a code; "
             "read it through its value labels"
         )
 

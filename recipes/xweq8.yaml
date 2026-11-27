@@ -158,6 +158,8 @@ notes: |-
   men."), not the screen's words. The crosscheck FAILS on that structure
   only; this build is written without --crosscheck.
 
+  Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 196 respondents coded 6, 91 have more than six members by HH01..HH18OV; its own value label reads "Six or more persons"), so it is rewritten to read "6 or more", never "6"; where these notes say it is left unrendered, that is superseded.
+
 condition:
   source_var: RND_01
   factors: [perspective]
@@ -526,13 +528,15 @@ persona_label_rewrite:
   RELIG:
     1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
     14: "Something else"
-  # Words the integer field cannot hold; 6 "Six or more persons" left unrendered.
+  # HHSIZE's labels are words ("Two persons"): each is rewritten to its own digit,
+  # and code 6 "Six or more persons" to "6 or more", never "6" (rich, 27 Nov 2026).
   HHSIZE:
     1: "1"
     2: "2"
     3: "3"
     4: "4"
     5: "5"
+    6: "6 or more"
 
 persona_missing:
   PARTYID7: [-1]

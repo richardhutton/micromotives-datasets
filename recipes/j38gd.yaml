@@ -81,14 +81,14 @@ notes: |-
   rule 7 gains such an exemption. Flagged for rich.
   Question: the item in the arm's own wording (outcome_question per
   treatment cell; the control wording is the outcome default).
-  NO OPINION IS DROPPED: code 5 on Q1, Q2, Q3 and Q5 (the .sav codes Q5's
-  "No opinion" as 5, where Q prints 6; the .sav is the authority on codes)
-  is left out of each item's response_recode, so those rows are dropped
-  (CLAUDE.md: drop don't-know codes; Jev: non_answer 0.77-0.86). Cost:
-  324 + 208 + 288 + 222 = 1,042 treatment-arm answers. This removes the
-  study's own headline outcome (the rate of "No opinion" by gender); what is
-  kept is the substantive answer of those who gave one, under each wording.
-  Flagged for rich.
+  NO OPINION IS KEPT (rich, 27 Nov 2026): "No opinion" is the very thing this
+  study measures, so in the filter arm it is a real answer. Each treatment
+  item carries its own nominal 1-5 scale with the five options listed in the
+  question, "No opinion" = 5 (the .sav codes Q5's "No opinion" as 5, where Q
+  prints 6; the .sav is the authority on codes). The control arm keeps its
+  ordered 1-4 scale. 324 + 208 + 288 + 222 = 1,042 answers that the first
+  build dropped as don't-know are now rows. Nominal because "No opinion" has
+  no place on the favour-oppose line.
   Missing: -1 Refused.
   NOT BUILT: Q6 (risk taking) and Q7 (economy too complicated), asked of
   everyone after Q1-Q5 in one wording; a row for them would have to narrate
@@ -204,8 +204,9 @@ condition:
         No opinion
       items:
         0:
-          outcome_question: "Do you favor or oppose increasing trade with other nations,or haven't you thought much about this issue?"
-          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+          outcome_question: "Do you favor or oppose increasing trade with other nations,or haven't you thought much about this issue?\n(1) Strongly favor\n(2) Somewhat favor\n(3) Somewhat oppose\n(4) Strongly oppose\n(5) No opinion"
+          scale: {min: 1, max: 5, nominal: true}
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
         1:
           condition_text: |-
             You were asked: "In the future, how willing should the United States be to use military force to solve international problems,or haven't you thought much about this issue?"
@@ -214,8 +215,9 @@ condition:
             Somewhat unwilling
             Very unwilling
             No opinion
-          outcome_question: "In the future, how willing should the United States be to use military force to solve international problems,or haven't you thought much about this issue?"
-          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+          outcome_question: "In the future, how willing should the United States be to use military force to solve international problems,or haven't you thought much about this issue?\n(1) Very willing\n(2) Somewhat willing\n(3) Somewhat unwilling\n(4) Very unwilling\n(5) No opinion"
+          scale: {min: 1, max: 5, nominal: true}
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
         2:
           condition_text: |-
             You were asked: "Do you favor or oppose allowing foreign investors to purchase a controlling share in US companies and banks,or haven't you thought much about this issue?"
@@ -224,8 +226,9 @@ condition:
             Somewhat oppose
             Strongly oppose
             No opinion
-          outcome_question: "Do you favor or oppose allowing foreign investors to purchase a controlling share in US companies and banks,or haven't you thought much about this issue?"
-          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+          outcome_question: "Do you favor or oppose allowing foreign investors to purchase a controlling share in US companies and banks,or haven't you thought much about this issue?\n(1) Strongly favor\n(2) Somewhat favor\n(3) Somewhat oppose\n(4) Strongly oppose\n(5) No opinion"
+          scale: {min: 1, max: 5, nominal: true}
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
         3:
           condition_text: |-
             You were asked: ""It will be best for the future of the country if we take an active part in world affairs." Do you agree or disagree with this statement,or haven't you thought much about this issue?"
@@ -234,8 +237,9 @@ condition:
             Disagree somewhat
             Disagree strongly
             No opinion
-          outcome_question: "\"It will be best for the future of the country if we take an active part in world affairs.\" Do you agree or disagree with this statement,or haven't you thought much about this issue?"
-          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+          outcome_question: "\"It will be best for the future of the country if we take an active part in world affairs.\" Do you agree or disagree with this statement,or haven't you thought much about this issue?\n(1) Agree strongly\n(2) Agree somewhat\n(3) Disagree somewhat\n(4) Disagree strongly\n(5) No opinion"
+          scale: {min: 1, max: 5, nominal: true}
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
 
 outcomes:
   - var: Q1

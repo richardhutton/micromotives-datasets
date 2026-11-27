@@ -152,6 +152,8 @@ Every judgement is here, in code, so the recipe can be re-derived and reviewed:
     uv run python scripts/gen_egmxd.py --catalogue  # (re)write this study's images.json entries
     uv run python scripts/gen_egmxd.py              # write the recipe
     uv run python scripts/gen_egmxd.py --check      # exit 1 if it differs
+
+Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 421 respondents coded 6, 154 have more than six members by HH01..HH18OV), so it is rewritten to read "6 or more", never "6".
 """
 
 from __future__ import annotations
@@ -919,7 +921,10 @@ def recipe() -> dict[str, Any]:
             "religion": "RELIG",
             "religious_attendance": "ATTEND",
         },
-        "persona_label_rewrite": {"RELIG": {1: protestant_label(), 14: SOMETHING_ELSE}},
+        "persona_label_rewrite": {
+            "RELIG": {1: protestant_label(), 14: SOMETHING_ELSE},
+            "HHSIZE": {6: "6 or more"},
+        },
         "persona_missing": {
             "PartyID7": [-1],
             "IDEO20": [-1],

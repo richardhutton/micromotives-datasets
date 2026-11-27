@@ -332,7 +332,7 @@ dropped; 77 and 99 never occur.
 
 PERSONA
 
-As qzd3f_identity (HHSIZE 6, "6 or more", left blank), plus PARTYID7 (party_id): here the outcome is a choice between two
+As qzd3f_identity (HHSIZE 6 reads "6 or more"), plus PARTYID7 (party_id): here the outcome is a choice between two
 candidates of the respondent's own party, not party identity itself.
 
 
@@ -354,6 +354,8 @@ rows.
 ANSWER KEY
 
 {answer_key}
+
+Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 548 respondents coded 6, 260 have more than six members by HH01..HH18OV), so it is rewritten to read "6 or more", never "6".
 """
 
 JEV = """\
@@ -431,9 +433,9 @@ def build() -> dict[str, Any]:
         "respondent_vars": ["PARTY_FILL"],
         "response_recode": {1: 1, 2: 2},
         "missing_codes": [77, 98, 99],
-        "persona_label_rewrite": {"RELIG": {1: RELIG_1}},
-        # HHSIZE 6 is "6 or more" (qzd3f_identity's notes): blank, not exactly six.
-        "persona_missing": {"HHSIZE": [6]},
+        # HHSIZE 6 is "6 or more" (qzd3f_identity's notes), never "6" (rich, 27 Nov 2026).
+        "persona_label_rewrite": {"RELIG": {1: RELIG_1}, "HHSIZE": {6: "6 or more"}},
+        "persona_missing": {},
         "persona_map": PERSONA_MAP,
     }
 

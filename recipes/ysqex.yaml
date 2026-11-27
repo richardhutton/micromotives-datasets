@@ -107,7 +107,7 @@ notes: "Write recipes/ysqex.yaml: feelings about political candidates who are at
   \ etc.)\"),\nwhich is the label the AmeriSpeak crosswalk maps. Rewritten to PG's words. HHSIZE's\nlabels\
   \ are words (\"Two persons\"), which the integer field cannot hold (8972k found this\ndropped household\
   \ size from every row silently); codes 1-5 are rewritten to their own\nnumbers, and code 6 \"Six or\
-  \ more persons\" is left unrendered (133 respondents), because\n\"6\" would claim exactly six.\n\nKept\
+  \ more persons\" to \"6 or more\" (133 respondents), because\n\"6\" would claim exactly six.\n\nKept\
   \ although they sit near the topic: RELIG and ATTEND. The condition names a group a\npersona value can\
   \ also name (RELIG 9 \"Atheist (do not believe in God)\", 10 \"Agnostic (not\nsure if there is a God)\"\
   ), but it states nothing about what any group thinks, so nothing\nfollows by substitution (CONVENTIONS,\
@@ -130,7 +130,10 @@ notes: "Write recipes/ysqex.yaml: feelings about political candidates who are at
   \ false), and no paper with this\nstudy's numbers is in the deposit. tests/test_gen_ysqex.py holds the\
   \ answer keys: the\nbuilt rows reproduce every (arm, outcome) count and mean computed independently\
   \ from the\n.dta (not the .sav the build reads), and every outcome's whole-sample distribution in\n\
-  NORC's unweighted frequency tables, code by code."
+  NORC's unweighted frequency tables, code by code.\n\nRuled 27 Nov 2026 (rich): HHSIZE code 6 is the\
+  \ AmeriSpeak top code, six or more (of the 133 respondents coded 6, 69 have more than six members by\
+  \ HH01..HH18OV; its own value label reads \"Six or more persons\"), so it is rewritten to read \"6 or\
+  \ more\", never \"6\"."
 condition:
   source_var: RND_01
   factors:
@@ -662,6 +665,7 @@ persona_label_rewrite:
     3: '3'
     4: '4'
     5: '5'
+    6: 6 or more
 persona_missing:
   PartyID7:
   - -1

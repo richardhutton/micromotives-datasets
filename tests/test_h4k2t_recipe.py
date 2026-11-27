@@ -117,5 +117,6 @@ def test_partisanship_guess_is_not_built(rec: Recipe) -> None:
 
 
 def test_household_size_top_band_is_not_given_a_number(rec: Recipe) -> None:
+    """Code 6 reads "6 or more", never "6" (rich, 27 Nov 2026)."""
     rewrite = rec.persona_label_rewrite["HHSIZE"]
-    assert rewrite == {c: str(c) for c in range(1, 6)}
+    assert rewrite == {**{c: str(c) for c in range(1, 6)}, 6: "6 or more"}

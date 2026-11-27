@@ -164,6 +164,8 @@ notes: |-
   n_conditions and rows_per_condition only (the order factors and the
   pooling); the parquet is written without --crosscheck.
 
+  Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 426 respondents coded 6, 205 have more than six members by HH01..HH18OV), so it is rewritten to read "6 or more", never "6", and it is no longer declared missing; where these notes say it is left blank or unrendered, that is superseded.
+
 condition:
   source_vars: [P_CONDITION, RND_01, RND_02]
   factors: [reminder, thermometer_first, trust_first]
@@ -472,10 +474,11 @@ persona_label_rewrite:
   # from Q's P_RELIG preload list.
   P_RELIG:
     1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+  # 6 is the AmeriSpeak top code, six or more: it reads "6 or more", never "6" (rich, 27 Nov 2026).
+  HHSIZE:
+    6: "6 or more"
 
-persona_missing:
-  # Unlabelled top code meaning six or more (see notes); "6" would claim exactly six.
-  HHSIZE: [6]
+persona_missing: {}
 
 persona_map:
   age: AGE

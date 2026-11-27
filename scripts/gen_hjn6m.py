@@ -411,8 +411,8 @@ NORC AmeriSpeak, as 52ymc: AGE, GENDER, EDUC5, RACETHNICITY, INCOME, MARITAL, EM
 REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET, PHONESERVICE, PartyID7, IDEO, RELIG,
 ATTEND. Declared missing, each occurs: PartyID7 -1 Unknown (6), IDEO -1 Unknown (61), RELIG 98
 SKIPPED ON WEB (1), ATTEND 98 (3). HHSIZE has no value labels and tops out at 6, which holds
-households of 1 to 13 by the HH01..HH18OV counts (344 people): a top code, declared missing
-rather than rendered as an exact size, as 52ymc. RELIG code 1's label is cut by the .sav limit;
+households of 1 to 13 by the HH01..HH18OV counts (344 people): a top code, rendered "6 or
+more" rather than as an exact size. RELIG code 1's label is cut by the .sav limit;
 restored from Q 776 (apostrophe straightened), as 52ymc.
 
 
@@ -459,6 +459,8 @@ conditions 0 / 1 / 2 hold 16,163 / 16,197 / 16,190 rows, exactly our Person #1 /
 totals, and their task 2 (24,278) is exactly our Q3A + Q3B. So assignment and responses
 agree; the run FAILS on structure only (3 slot "conditions" against our 12,151 profiles, 3
 pooled tasks against our 12). Built without --crosscheck.
+
+Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 344 respondents coded 6, 133 have more than six members by HH01..HH18OV), so it is rewritten to read "6 or more", never "6".
 """
 
 PERSONA_MAP = {
@@ -522,14 +524,14 @@ def build() -> dict[str, Any]:
                     "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, "
                     "Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah's Witness, etc.)"
                 )
-            }
+            },
+            "HHSIZE": {6: "6 or more"},
         },
         "persona_missing": {
             "PartyID7": [-1],
             "IDEO": [-1],
             "RELIG": [98],
             "ATTEND": [98],
-            "HHSIZE": [6],
         },
         "persona_map": PERSONA_MAP,
     }

@@ -318,6 +318,8 @@ ANSWER KEY
 SocSci210 (crosscheck, 26 Nov 2026) contains only the framing experiment (P_EXP: Q4_1 and
 Q4_3A); the conjoint is not in it at all (see my275_frame). No independent reference exists
 for these rows; the run is reported, not compared.
+
+Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 430 respondents coded 6, 193 have more than six members by HH01..HH18OV), so it is rewritten to read "6 or more", never "6".
 """
 
 PERSONA_MAP = {
@@ -391,7 +393,8 @@ def build() -> dict[str, Any]:
             "RELIG": {
                 1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, "
                 "Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
-            }
+            },
+            "HHSIZE": {6: "6 or more"},
         },
         "persona_map": PERSONA_MAP,
     }

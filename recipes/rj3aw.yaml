@@ -104,6 +104,8 @@ notes: |-
   actual manipulation (party x issue x stance of the profile shown) is not in
   their conditions at all. The run FAILS on that structure only.
 
+  Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 108 respondents coded 6, 63 have more than six members by HH01..HH18OV), so it is rewritten to read "6 or more", never "6".
+
 condition:
   source_vars: [P_PARTY, P_ISSUE1, P_STANCE1]
   factors: [candidate_party, issue, extremity, justification]
@@ -1029,6 +1031,11 @@ respondent_vars: [P_ISSUE1, P_ISSUE2, P_ISSUE3]
 missing_codes: [77, 98, 99]
 # Every outcome declares its own recode; this default is never reached.
 response_recode: {1: 1}
+
+persona_label_rewrite:
+  # 6 is the AmeriSpeak top code, six or more: it reads "6 or more", never "6" (rich, 27 Nov 2026).
+  HHSIZE:
+    6: "6 or more"
 
 persona_map:
   age: AGE

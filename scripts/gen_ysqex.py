@@ -156,7 +156,7 @@ Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah's Witness, etc.)"
 which is the label the AmeriSpeak crosswalk maps. Rewritten to PG's words. HHSIZE's
 labels are words ("Two persons"), which the integer field cannot hold (8972k found this
 dropped household size from every row silently); codes 1-5 are rewritten to their own
-numbers, and code 6 "Six or more persons" is left unrendered (133 respondents), because
+numbers, and code 6 "Six or more persons" to "6 or more" (133 respondents), because
 "6" would claim exactly six.
 
 Kept although they sit near the topic: RELIG and ATTEND. The condition names a group a
@@ -195,6 +195,8 @@ study's numbers is in the deposit. tests/test_gen_ysqex.py holds the answer keys
 built rows reproduce every (arm, outcome) count and mean computed independently from the
 .dta (not the .sav the build reads), and every outcome's whole-sample distribution in
 NORC's unweighted frequency tables, code by code.
+
+Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 133 respondents coded 6, 69 have more than six members by HH01..HH18OV; its own value label reads "Six or more persons"), so it is rewritten to read "6 or more", never "6".
 """
 
 from __future__ import annotations
@@ -549,7 +551,7 @@ def recipe() -> dict[str, Any]:
         },
         "persona_label_rewrite": {
             "RELIG": {1: protestant_label()},
-            "HHSIZE": {i: str(i) for i in range(1, 6)},
+            "HHSIZE": {**{i: str(i) for i in range(1, 6)}, 6: "6 or more"},
         },
         "persona_missing": {
             "PartyID7": [-1],

@@ -504,6 +504,18 @@ true to what that respondent was asked; neither claims a precision the source di
 not record. Anything comparing income ACROSS sources must use band intervals, not
 label equality.
 
+## Household size top codes
+
+Ruled 27 Nov 2026 (rich). When a panel stores "six or more" as code 6, as NORC
+AmeriSpeak's HHSIZE does, the recipe rewrites the code to "6 or more"
+(`persona_label_rewrite: HHSIZE: {6: "6 or more"}`). Rendering it as "6" would say
+the person lives with exactly six people, and declaring it missing throws a real
+answer away. `household_size` is therefore text: a count reads as its digits, a
+label of the form "<n> or more" is kept, and any other label is still dropped. Before
+rewriting, show for each deposit that the code is a top code, from its own value
+labels or by checking the respondents coded 6 against the household member counts.
+KnowledgePanel's PPHHSIZE is a true count and is left alone.
+
 ## Image conditions
 
 Ruled 26 Oct 2026. An image experiment is built exactly like a text one (CLAUDE.md,

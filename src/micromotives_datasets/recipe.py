@@ -820,6 +820,17 @@ class Recipe(BaseModel):
     source: str = Field(description="socsci210 | tess | dataverse | innovation_panel | bes")
     title: str | None = None
     data_file: str = Field(description="Filename of the data file inside data/raw/<study_id>/.")
+    min_respondent_age: int = Field(
+        default=16,
+        ge=10,
+        le=16,
+        description="The youngest age the deposit's sample could hold. QC rule 20 "
+        "fails any persona age below it, because an impossible age is how a decoding "
+        "defect shows (DEL's wave 3 rendered 1,735 adults as minors). Lower it ONLY "
+        "for a declared teen panel, citing the sample in the notes: rich ruled on 27 "
+        "Nov 2026 that the SocSci210 rebuild keeps the AmeriSpeak Teen studies "
+        "(yc2qb, ef6my, nprqu, 4w9pz) with their real ages.",
+    )
     licence: str | None = Field(
         default=None,
         description="The deposit's licence, as the deposit itself states it — e.g. "

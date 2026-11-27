@@ -121,6 +121,8 @@ notes: |-
   'You read "<statement>" and then were asked: "<instruction>"', which for
   arms 2-3 leaves out the question itself ("Do you agree or disagree ...")
   and for every arm leaves out the other five statements on the grid.
+
+  Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 160 respondents coded 6, 55 have more than six members by HH01..HH18OV), so it is rewritten to read "6 or more", never "6", and it is no longer declared missing; where these notes say it is left blank or unrendered, that is superseded.
 condition:
   source_var: P_STYLE
   factors: [instruction]
@@ -347,14 +349,15 @@ persona_label_rewrite:
   RELIG:
     1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
     14: "Something else"
+  # 6 is the AmeriSpeak top code, six or more: it reads "6 or more", never "6" (rich, 27 Nov 2026).
+  HHSIZE:
+    6: "6 or more"
 
-# HHSIZE 6 is "6 or more" (see notes, PERSONA): left blank rather than claiming exactly six.
 persona_missing:
   PartyID7: [-1]
   IDEO: [-1]
   RELIG: [98]
   ATTEND: [98]
-  HHSIZE: [6]
 
 persona_map:
   age: AGE

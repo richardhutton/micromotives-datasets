@@ -120,6 +120,8 @@ notes: |-
   cannot be matched to a complete build, so comparable_to_socsci210 is false and
   the numbers here are checked against the .dta directly.
 
+  Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 65 respondents coded 6, 22 have more than six members by HH01..HH18OV), so it is rewritten to read "6 or more", never "6".
+
 condition:
   source_var: DOV_EXP_KMEC
   factors: [college]
@@ -300,6 +302,9 @@ response_recode: {1: 1}
 persona_label_rewrite:
   RELIG:
     1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+  # 6 is the AmeriSpeak top code, six or more: it reads "6 or more", never "6" (rich, 27 Nov 2026).
+  HHSIZE:
+    6: "6 or more"
 
 persona_missing:
   ATTEND: [98]

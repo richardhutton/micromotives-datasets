@@ -12,10 +12,12 @@ beside it). Every judgement is made here, in code, so each recipe can be re-deri
 and reviewed:
 
     uv run python scripts/gen_UKP1.py --catalogue   # this study's images.json entries
-    uv run python scripts/gen_UKP1.py               # derived wide CSVs + the three recipes
+    uv run python scripts/gen_UKP1.py               # derived wide CSVs + the four recipes
     uv run python scripts/gen_UKP1.py --check       # exit 1 if any recipe or CSV differs
 
-Study 2 (lager multipacks) is NOT built: see `STUDY2_BLOCKED`.
+Study 2 (lager multipacks) is UKP1_multipack.yaml. Its pictures include eleven pairs with
+identical labels drawn at two scales; which file each page used is the author's statement of
+27 Nov 2026 (`AUTHOR_TWIN_RULE`), applied in `match()`.
 """
 
 from __future__ import annotations
@@ -24,6 +26,7 @@ import argparse
 import json
 import re
 import sys
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from typing import Any
 
@@ -36,8 +39,13 @@ sys.path.insert(0, str(REPO / "src"))
 STUDY = "UKP1"
 RAW = REPO / "data" / "raw" / STUDY
 UNZ = RAW / "unz"
-PICS = "unz/Materials/Images study 1 single drinks"
-DRINKS = {"Lager": "lager", "Wine": "wine", "Vodka": "vodka"}
+PICS = {
+    "Lager": "unz/Materials/Images study 1 single drinks/Lager",
+    "Wine": "unz/Materials/Images study 1 single drinks/Wine",
+    "Vodka": "unz/Materials/Images study 1 single drinks/Vodka",
+    "Multipack": "unz/Materials/Images study 2 multipacks",
+}
+DRINKS = {"Lager": "lager", "Wine": "wine", "Vodka": "vodka", "Multipack": "multipack"}
 ORDA = "https://doi.org/10.15131/shef.data.22502977"
 LICENCE = (
     "Shared by the author on request: Inge Kersbergen sent the data, code and materials "
@@ -50,18 +58,24 @@ IMAGE_LICENCE = (
     "photograph above a price label the authors set; the photographs' own terms are not stated."
 )
 
-STUDY2_BLOCKED = (
-    "Study 2 (90 people, lager multipacks, `Proportional pricing multipack_for_repository.csv`) "
-    "is not built. Its wording is known (OSF vy4k9 states the same vignette for lager), but "
-    "eleven of its pictures have a twin with an identical label that differs only in how large "
-    "the pack is drawn: `<brand>_440x4.png` / `<brand>_440x4small.png` for Budweiser, Carling, "
-    "Fosters, Heineken, Kronenbourg and Stella, and `<brand>_568x4_SP.png` / "
-    "`..._SPsmall.png` (Carlsberg's `Carlsberg_568_4_SP` / `_SPsmall`) for Budweiser, "
-    "Carlsberg, Carlsberg Export, Heineken, Kronenbourg and Stella. The data record each "
-    "product's brand, size, pack quantity and prices, all identical between twins, and the "
-    "trial sheet names no files, so which picture a screen showed cannot be read from the "
-    "deposit. Ask the author which file each trial used before building it."
+# Study 2's pictures include eleven pairs with identical labels, one drawn at a smaller
+# scale: `<brand>_440x4.png` / `..._440x4small.png` (Budweiser, Carling, Fosters, Heineken,
+# Kronenbourg, Stella) and `<brand>_568x4_SP.png` / `..._SPsmall.png` (Budweiser, Carlsberg
+# (`Carlsberg_568_4_SP`), Carlsberg Export, Heineken, Kronenbourg, Stella). The data cannot
+# tell them apart. Inge Kersbergen's answer to rich, 27 Nov 2026, word for word:
+AUTHOR_TWIN_RULE = (
+    "I tried to match the visual height of individual products across both images presented, "
+    "which is why some products have different images. The smaller one used when the product "
+    "was the smaller quantity, paired with a higher quantity multipack (trial type 1). And the "
+    "larger one used when they're the higher quantity, paired with a single product (in trial "
+    "type 3), or in trials where the pack quantity is the same (trial type 2)."
 )
+# Her clause NUMBERS do not follow the deposit: the data's Trial_type, the trial sheet and the
+# codebook all code 1 = size difference only (equal pack quantities), 2 = quantity difference
+# only, 3 = size and quantity difference. Her DESCRIPTIONS are unambiguous and are what is
+# applied, from each page's own pack quantities: the smaller-drawn file when the product is
+# the smaller pack quantity beside a larger multipack of the same brand; the normal file when
+# the quantities are equal or the product is the larger quantity.
 
 # --- the price labels, word-for-word --------------------------------------------------
 # Every picture is a product photograph above a label the authors set: name (bold, may
@@ -410,6 +424,266 @@ LABELS: dict[tuple[str, str], tuple[str, str, str, str]] = {
     ("Vodka", "Vladivar_70_PP20.png"): ("Vladivar", "70cl 37.5%", "£15.72", "£22.45/ltr"),
     ("Vodka", "Vladivar_70_PP35.png"): ("Vladivar", "70cl 37.5%", "£14.98", "£21.40/ltr"),
     ("Vodka", "Vladivar_70_SP.png"): ("Vladivar", "70cl 37.5%", "£13.49", "£19.27/ltr"),
+    # Multipack (study 2): all 98 read by eye on 27 Nov 2026, as above. Size and strength
+    # sit on two lines here and are joined with a space, as study 1 prints them on one.
+    ("Multipack", "Budweiser_440x10_PP.png"): ("Budweiser", "10x440ml 4.5%", "£9.85", "£2.24/ltr"),
+    ("Multipack", "Budweiser_440x10_PP4.png"): (
+        "Budweiser",
+        "10x440ml 4.5%",
+        "£10.15",
+        "£2.31/ltr",
+    ),
+    ("Multipack", "Budweiser_440x10_SP.png"): ("Budweiser", "10x440ml 4.5%", "£7.95", "£1.81/ltr"),
+    ("Multipack", "Budweiser_440x15_PP.png"): ("Budweiser", "15x440ml 4.5%", "£16.90", "£2.56/ltr"),
+    ("Multipack", "Budweiser_440x15_SP.png"): ("Budweiser", "15x440ml 4.5%", "£14.00", "£2.12/ltr"),
+    ("Multipack", "Budweiser_440x4.png"): ("Budweiser", "4x440ml 4.5%", "£4.50", "£2.56/ltr"),
+    ("Multipack", "Budweiser_440x4small.png"): ("Budweiser", "4x440ml 4.5%", "£4.50", "£2.56/ltr"),
+    ("Multipack", "Budweiser_568x4_PP.png"): (
+        "Budweiser",
+        "4x568ml/pint 4.5%",
+        "£5.80",
+        "£2.56/ltr",
+    ),
+    ("Multipack", "Budweiser_568x4_SP.png"): (
+        "Budweiser",
+        "4x568ml/pint 4.5%",
+        "£5.25",
+        "£2.31/ltr",
+    ),
+    ("Multipack", "Budweiser_568x4_SPsmall.png"): (
+        "Budweiser",
+        "4x568ml/pint 4.5%",
+        "£5.25",
+        "£2.31/ltr",
+    ),
+    ("Multipack", "CamdenHells_330x12_PP.png"): (
+        "Camden Hells",
+        "12x330ml 4.6%",
+        "£18.00",
+        "£4.55/ltr",
+    ),
+    ("Multipack", "CamdenHells_330x12_SP.png"): (
+        "Camden Hells",
+        "12x330ml 4.6%",
+        "£16.00",
+        "£4.04/ltr",
+    ),
+    ("Multipack", "CamdenHells_330x4.png"): ("Camden Hells", "4x330ml 4.6%", "£6.00", "£4.55/ltr"),
+    ("Multipack", "CamdenHells_660_PP.png"): ("Camden Hells", "660ml 4.6%", "£2.65", "£4.04/ltr"),
+    ("Multipack", "CamdenHells_660_SP.png"): ("Camden Hells", "660ml 4.6%", "£2.50", "£3.79/ltr"),
+    ("Multipack", "Carling_440x10.png"): ("Carling", "10x440ml 4%", "£8.00", "£1.82/ltr"),
+    ("Multipack", "Carling_440x18_PP.png"): ("Carling", "18x440ml 4%", "£16.25", "£2.05/ltr"),
+    ("Multipack", "Carling_440x18_PP10.png"): ("Carling", "18x440ml 4%", "£14.40", "£1.82/ltr"),
+    ("Multipack", "Carling_440x18_SP.png"): ("Carling", "18x440ml 4%", "£13.00", "£1.64/ltr"),
+    ("Multipack", "Carling_440x4.png"): ("Carling", "4x440ml 4%", "£3.60", "£2.05/ltr"),
+    ("Multipack", "Carling_440x4small.png"): ("Carling", "4x440ml 4%", "£3.60", "£2.05/ltr"),
+    ("Multipack", "CarlsbergExport_440x10_PP.png"): (
+        "Carlsberg Export",
+        "10x440ml 4.8%",
+        "£10.15",
+        "£2.31/ltr",
+    ),
+    ("Multipack", "CarlsbergExport_440x10_SP.png"): (
+        "Carlsberg Export",
+        "10x440ml 4.8%",
+        "£9.45",
+        "£2.15/ltr",
+    ),
+    ("Multipack", "CarlsbergExport_440x4.png"): (
+        "Carlsberg Export",
+        "4x440ml 4.8%",
+        "£4.25",
+        "£2.41/ltr",
+    ),
+    ("Multipack", "CarlsbergExport_568x4_PP.png"): (
+        "Carlsberg Export",
+        "4x568ml/pint 4.8%",
+        "£5.50",
+        "£2.41/ltr",
+    ),
+    ("Multipack", "CarlsbergExport_568x4_SP.png"): (
+        "Carlsberg Export",
+        "4x568ml/pint 4.8%",
+        "£5.25",
+        "£2.31/ltr",
+    ),
+    ("Multipack", "CarlsbergExport_568x4_SPsmall.png"): (
+        "Carlsberg Export",
+        "4x568ml/pint 4.8%",
+        "£5.25",
+        "£2.31/ltr",
+    ),
+    ("Multipack", "Carlsberg_440x10.png"): ("Carlsberg", "10x440ml 3.8%", "£9.00", "£2.05/ltr"),
+    ("Multipack", "Carlsberg_440x10_PP.png"): ("Carlsberg", "10x440ml 3.8%", "£9.15", "£2.08/ltr"),
+    ("Multipack", "Carlsberg_440x18_PP.png"): ("Carlsberg", "18x440ml 3.8%", "£16.25", "£2.05/ltr"),
+    ("Multipack", "Carlsberg_440x18_SP.png"): ("Carlsberg", "18x440ml 3.8%", "£11.95", "£1.51/ltr"),
+    ("Multipack", "Carlsberg_440x4.png"): ("Carlsberg", "4x440ml 3.8%", "£3.75", "£2.13/ltr"),
+    ("Multipack", "Carlsberg_568_4_PP.png"): (
+        "Carlsberg",
+        "4x568ml/pint 3.8%",
+        "£4.85",
+        "£2.13/ltr",
+    ),
+    ("Multipack", "Carlsberg_568_4_SP.png"): (
+        "Carlsberg",
+        "4x568ml/pint 3.8%",
+        "£4.75",
+        "£2.08/ltr",
+    ),
+    ("Multipack", "Carlsberg_568_4_SPsmall.png"): (
+        "Carlsberg",
+        "4x568ml/pint 3.8%",
+        "£4.75",
+        "£2.08/ltr",
+    ),
+    ("Multipack", "Cobra_330x4.png"): ("Cobra", "4x330ml 4.5%", "£4.60", "£3.49/ltr"),
+    ("Multipack", "Cobra_620_PP.png"): ("Cobra", "620ml 4.5%", "£2.15", "£3.49/ltr"),
+    ("Multipack", "Cobra_620_SP.png"): ("Cobra", "620ml 4.5%", "£2.00", "£3.23/ltr"),
+    ("Multipack", "Corona_330x12_PP.png"): ("Corona", "12x330ml 4.5%", "£15.00", "£3.79/ltr"),
+    ("Multipack", "Corona_330x12_SP.png"): ("Corona", "12x330ml 4.5%", "£11.00", "£2.78/ltr"),
+    ("Multipack", "Corona_330x4.png"): ("Corona", "4x330ml 4.5%", "£5.00", "£3.79/ltr"),
+    ("Multipack", "Estrella_330x12_PP.png"): (
+        "Estrella Damm",
+        "12x330ml 4.6%",
+        "£16.50",
+        "£4.17/ltr",
+    ),
+    ("Multipack", "Estrella_330x12_SP.png"): (
+        "Estrella Damm",
+        "12x330ml 4.6%",
+        "£14.00",
+        "£3.54/ltr",
+    ),
+    ("Multipack", "Estrella_330x4.png"): ("Estrella Damm", "4x330ml 4.6%", "£5.50", "£4.17/ltr"),
+    ("Multipack", "Estrella_660_PP.png"): ("Estrella Damm", "660ml 4.6%", "£2.35", "£3.54/ltr"),
+    ("Multipack", "Estrella_660_PP4.png"): ("Estrella Damm", "660ml 4.6%", "£2.75", "£4.17/ltr"),
+    ("Multipack", "Estrella_660_SP.png"): ("Estrella Damm", "660ml 4.6%", "£2.20", "£3.33/ltr"),
+    ("Multipack", "Fosters_440x18_PP.png"): ("Fosters", "18x440ml 4%", "£15.75", "£1.99/ltr"),
+    ("Multipack", "Fosters_440x18_SP.png"): ("Fosters", "18x440ml 4%", "£13.00", "£1.64/ltr"),
+    ("Multipack", "Fosters_440x4.png"): ("Fosters", "4x440ml 4%", "£3.50", "£1.99/ltr"),
+    ("Multipack", "Fosters_440x4small.png"): ("Fosters", "4x440ml 4%", "£3.50", "£1.99/ltr"),
+    ("Multipack", "Heineken_330x12.png"): ("Heineken", "12x330ml 5%", "£12.00", "£3.03/ltr"),
+    ("Multipack", "Heineken_440x15_PP.png"): ("Heineken", "15x440ml 5%", "£17.80", "£2.70/ltr"),
+    ("Multipack", "Heineken_440x15_PP4.png"): ("Heineken", "15x440ml 5%", "£14.50", "£2.20/ltr"),
+    ("Multipack", "Heineken_440x15_SP.png"): ("Heineken", "15x440ml 5%", "£14.00", "£2.12/ltr"),
+    ("Multipack", "Heineken_440x4.png"): ("Heineken", "4x440ml 5%", "£4.75", "£2.70/ltr"),
+    ("Multipack", "Heineken_440x4small.png"): ("Heineken", "4x440ml 5%", "£4.75", "£2.70/ltr"),
+    ("Multipack", "Heineken_568x4_PP.png"): ("Heineken", "4x568ml/pint 5%", "£6.15", "£2.70/ltr"),
+    ("Multipack", "Heineken_568x4_SP.png"): ("Heineken", "4x568ml/pint 5%", "£5.00", "£2.20/ltr"),
+    ("Multipack", "Heineken_568x4_SPsmall.png"): (
+        "Heineken",
+        "4x568ml/pint 5%",
+        "£5.00",
+        "£2.20/ltr",
+    ),
+    ("Multipack", "Heineken_650_PP.png"): ("Heineken", "650ml 5%", "£1.95", "£3.03/ltr"),
+    ("Multipack", "Heineken_650_SP.png"): ("Heineken", "650ml 5%", "£1.80", "£2.77/ltr"),
+    ("Multipack", "Kronenbourg_440x15_PP.png"): (
+        "Kronenbourg",
+        "15x440ml 5%",
+        "£16.90",
+        "£2.56/ltr",
+    ),
+    ("Multipack", "Kronenbourg_440x15_PP4.png"): (
+        "Kronenbourg",
+        "15x440ml 5%",
+        "£15.25",
+        "£2.31/ltr",
+    ),
+    ("Multipack", "Kronenbourg_440x15_SP.png"): (
+        "Kronenbourg",
+        "15x440ml 5%",
+        "£14.00",
+        "£2.12/ltr",
+    ),
+    ("Multipack", "Kronenbourg_440x4.png"): ("Kronenbourg", "4x440ml 5%", "£4.50", "£2.56/ltr"),
+    ("Multipack", "Kronenbourg_440x4small.png"): (
+        "Kronenbourg",
+        "4x440ml 5%",
+        "£4.50",
+        "£2.56/ltr",
+    ),
+    ("Multipack", "Kronenbourg_568x4_PP.png"): (
+        "Kronenbourg",
+        "4x568ml/pint 5%",
+        "£5.80",
+        "£2.56/ltr",
+    ),
+    ("Multipack", "Kronenbourg_568x4_SP.png"): (
+        "Kronenbourg",
+        "4x568ml/pint 5%",
+        "£5.25",
+        "£2.31/ltr",
+    ),
+    ("Multipack", "Kronenbourg_568x4_SPsmall.png"): (
+        "Kronenbourg",
+        "4x568ml/pint 5%",
+        "£5.25",
+        "£2.31/ltr",
+    ),
+    ("Multipack", "Peroni_330x12_PP.png"): ("Peroni", "12x330ml 5.1%", "£19.50", "£4.93/ltr"),
+    ("Multipack", "Peroni_330x12_SP.png"): ("Peroni", "12x330ml 5.1%", "£16.50", "£4.17/ltr"),
+    ("Multipack", "Peroni_330x4.png"): ("Peroni", "4x330ml 5.1%", "£6.50", "£4.93/ltr"),
+    ("Multipack", "Peroni_620_PP.png"): ("Peroni", "620ml 5.1%", "£3.05", "£4.93/ltr"),
+    ("Multipack", "Peroni_620_SP.png"): ("Peroni", "620ml 5.1%", "£2.00", "£3.23/ltr"),
+    ("Multipack", "SanMiguel_660_PP.png"): ("San Miguel", "660ml 5%", "£2.00", "£3.03/ltr"),
+    ("Multipack", "SanMiguel_660_PP4.png"): ("San Miguel", "660ml 5%", "£2.25", "£3.41/ltr"),
+    ("Multipack", "SanMiguel_660_SP.png"): ("San Miguel", "660ml 5%", "£1.45", "£2.23/ltr"),
+    ("Multipack", "San_Miguel_330x12_PP.png"): ("San Miguel", "12x330ml 5%", "£13.50", "£3.41/ltr"),
+    ("Multipack", "San_Miguel_330x12_SP.png"): ("San Miguel", "12x330ml 5%", "£12.00", "£3.03/ltr"),
+    ("Multipack", "San_Miguel_330x4.png"): ("San Miguel", "4x330ml 5%", "£4.50", "£3.41/ltr"),
+    ("Multipack", "Sol_330x12_PP.png"): ("Sol", "12x330ml 4.2%", "£11.25", "£2.84/ltr"),
+    ("Multipack", "Sol_330x12_SP.png"): ("Sol", "12x330ml 4.2%", "£9.00", "£2.27/ltr"),
+    ("Multipack", "Sol_330x4.png"): ("Sol", "4x330ml 4.2%", "£3.75", "£2.84/ltr"),
+    ("Multipack", "Sol_650_PP.png"): ("Sol", "650ml 4.2%", "£1.50", "£2.27/ltr"),
+    ("Multipack", "Sol_650_SP.png"): ("Sol", "650ml 4.2%", "£1.40", "£2.18/ltr"),
+    ("Multipack", "Staropramen_330x12.png"): ("Staropramen", "12x330ml 5%", "£13.00", "£3.28/ltr"),
+    ("Multipack", "Staropramen_660_PP.png"): ("Staropramen", "660ml 5%", "£2.15", "£3.28/ltr"),
+    ("Multipack", "Staropramen_660_SP.png"): ("Staropramen", "660ml 5%", "£1.90", "£2.88/ltr"),
+    ("Multipack", "Stella_440x10_PP.png"): (
+        "Stella Artois",
+        "10x440ml 4.6%",
+        "£10.45",
+        "£2.38/ltr",
+    ),
+    ("Multipack", "Stella_440x10_SP.png"): (
+        "Stella Artois",
+        "10x440ml 4.6%",
+        "£10.00",
+        "£2.27/ltr",
+    ),
+    ("Multipack", "Stella_440x18_PP.png"): (
+        "Stella Artois",
+        "18x440ml 4.6%",
+        "£19.10",
+        "£2.41/ltr",
+    ),
+    ("Multipack", "Stella_440x18_SP.png"): (
+        "Stella Artois",
+        "18x440ml 4.6%",
+        "£16.00",
+        "£2.02/ltr",
+    ),
+    ("Multipack", "Stella_440x4.png"): ("Stella Artois", "4x440ml 4.6%", "£4.25", "£2.41/ltr"),
+    ("Multipack", "Stella_440x4small.png"): ("Stella Artois", "4x440ml 4.6%", "£4.25", "£2.41/ltr"),
+    ("Multipack", "Stella_568x4_PP.png"): (
+        "Stella Artois",
+        "4x568ml/pint 4.6%",
+        "£5.50",
+        "£2.41/ltr",
+    ),
+    ("Multipack", "Stella_568x4_SP.png"): (
+        "Stella Artois",
+        "4x568ml/pint 4.6%",
+        "£5.40",
+        "£2.38/ltr",
+    ),
+    ("Multipack", "Stella_568x4_SPsmall.png"): (
+        "Stella Artois",
+        "4x568ml/pint 4.6%",
+        "£5.40",
+        "£2.38/ltr",
+    ),
 }
 
 # Read by eye from every lager picture (27 Nov 2026): these show a can, every other
@@ -418,9 +692,11 @@ CANS = {
     f
     for _, f in LABELS
     if re.match(r"(Budweiser|Carling|Carlsberg|CarlsbergExport|Fosters|Kronenbourg)_", f)
-    or re.match(r"(Heineken|StellaArtois)_(440|568)", f)
+    or re.match(r"(Heineken|StellaArtois|Stella)_(440|568)", f)
 }
-KIND = {"Lager": "lager", "Wine": "wine", "Vodka": "vodka"}
+KIND = {"Lager": "lager", "Wine": "wine", "Vodka": "vodka", "Multipack": "lager"}
+# Study 2's order columns carry a different block name.
+DO_PREFIX = {"Multipack": "Shopping_task_DO_"}
 
 # The one label whose printed name differs from the data's brand (a typo on the picture).
 PRINTED_NAME = {"Curlandes Chateauneuf du Pape": "Courlandes Chateauneuf du Pape"}
@@ -490,28 +766,55 @@ TABLE1 = {
     "Lager": (70, (47, 23, 0), (13, 23, 27, 7)),
     "Wine": (68, (21, 47, 0), (13, 25, 21, 9)),
     "Vodka": (69, (35, 33, 1), (16, 36, 13, 4)),
+    "Multipack": (90, (58, 31, 1), (12, 33, 32, 13)),
 }
 TABLE2 = {
     "Lager": (0.23, 0.22, 0.03, 0.76),
     "Wine": (1.95, 0.81, 0.51, 3.92),
     "Vodka": (4.25, 4.64, 0.27, 23.48),
 }
+# Study 2, by trial type (1 size only, 2 quantity only, 3 both) and over all trials: the
+# price increase of the product whose price changed, PP minus SP, per brand and trial.
+TABLE2_MULTIPACK = {
+    1: (0.48, 0.35, 0.10, 1.15),
+    2: (2.68, 0.77, 1.40, 4.30),
+    3: (0.63, 0.63, 0.10, 2.20),
+    "all": (1.26, 1.18, 0.10, 4.30),
+}
+
+
+def r2(x: float) -> float:
+    """Round to pence half up, as the paper does (0.475 is printed 0.48)."""
+    return float(Decimal(str(round(x, 9))).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+def stats(s: pd.Series) -> tuple[float, float, float, float]:
+    return (r2(s.mean()), r2(s.std()), r2(s.min()), r2(s.max()))
+
+
+def badge(key: tuple[str, str]) -> str:
+    """The authors' white "<N> pack" badge on every multipack picture (read by eye on all 98:
+    present on every pack, absent on every single bottle, N always the pack quantity)."""
+    m = re.match(r"(\d+)x", LABELS[key][1])
+    return f"{m.group(1)} pack" if m else ""
 
 
 def label_text(key: tuple[str, str]) -> str:
-    return " / ".join(LABELS[key])
+    words = " / ".join(LABELS[key])
+    return f"{badge(key)} / {words}" if badge(key) else words
 
 
 def parse(key: tuple[str, str]) -> dict[str, Any]:
     name, size, price, ppl = LABELS[key]
-    m = re.fullmatch(r"([\d.]+)(ml/pint|ml|cl|l) ([\d.]+)%", size)
+    m = re.fullmatch(r"(?:(\d+)x)?([\d.]+)(ml/pint|ml|cl|l) ([\d.]+)%", size)
     assert m, (key, size)
-    v, unit = float(m.group(1)), m.group(2)
+    v, unit = float(m.group(2)), m.group(3)
     litres = v / 1000 if unit.startswith("ml") else v / 100 if unit == "cl" else v
     return {
         "name": PRINTED_NAME.get(name, name),
+        "qty": int(m.group(1) or 1),
         "litres": round(litres, 4),
-        "abv": float(m.group(3)),
+        "abv": float(m.group(4)),
         "price": float(price[1:]),
         "ppl": float(ppl[1:-4]),
     }
@@ -523,13 +826,61 @@ def _key(s: str) -> str:
 
 def data(drink: str) -> pd.DataFrame:
     f = UNZ / "Data files" / f"Proportional pricing {DRINKS[drink]}_for_repository.csv"
-    return pd.read_csv(f, encoding="latin-1", low_memory=False)
+    d = pd.read_csv(f, encoding="latin-1", low_memory=False)
+    if drink == "Multipack":
+        # Same content, other names: study 2's persona columns are lower case, its sizes are
+        # in ml, and its picture codes read Trial<t>_<p>#<k>_1_1.
+        d = d.rename(
+            columns={
+                "gender": "Gender",
+                "age": "Age",
+                "income": "Income",
+                "Lager_freq": "Drink_freq",
+            }
+        )
+        d["Size"] = d["Product_size"] / 1000
+        d["Picture"] = d["Picture"].str.replace("#", "_", regex=False)
+        d["Brand"] = sheet_brands(d)
+    else:
+        d["Pack_quantity"] = 1
+    return d
+
+
+# The deposit's Brand column is wrong for study 2's trials 29 and 30: it repeats trial 28's
+# Budweiser / Stella Artois (29) and gives Carlsberg / Carlsberg Export (30), while their
+# strengths, sizes, quantities and prices are those of the trial sheet's brands, Carlsberg /
+# Carlsberg Export (29) and Stella Artois / Carlsberg Export (30), and match only those
+# brands' pictures. So brands come from the trial sheet (Brand 1 is products 1-2 when its
+# placement is Left, 3-4 when Right), asserted equal to the data's own Brand everywhere else.
+BRAND_COLUMN_WRONG = {29, 30}
+# Study 2 pictures in the folder that no page shows: an unused price for Budweiser's
+# 10-pack, and the full-size Carling and Fosters 4-packs (both appear only beside an
+# 18-pack, so only their smaller-drawn twins are used). Not catalogued.
+NEVER_SHOWN = {"Multipack": {"Budweiser_440x10_PP.png", "Carling_440x4.png", "Fosters_440x4.png"}}
+
+
+def sheet_brands(d: pd.DataFrame) -> pd.Series:
+    sheet = pd.read_excel(UNZ / "Materials" / "Study 2 trials.xlsx", header=1)
+    brand: dict[tuple[int, int], str] = {}
+    for _, r in sheet.iterrows():
+        b1 = str(r["Brand 1"]).replace("Kronenbourgh", "Kronenbourg")
+        left, right = (b1, r["Brand 2"]) if r["Brand 1 placement"] == "Left" else (r["Brand 2"], b1)
+        for k in (1, 2):
+            brand[(int(r["Trial number"]), k)] = left
+            brand[(int(r["Trial number"]), k + 2)] = right
+    parts = d["Picture"].str.extract(r"Trial(\d+)_(?:SP|PP)_([1-4])_1_1").astype(int)
+    out = pd.Series([brand[(t, k)] for t, k in zip(parts[0], parts[1], strict=True)], index=d.index)
+    differs = set(parts[0][out != d["Brand"]])
+    assert differs == BRAND_COLUMN_WRONG, sorted(differs)
+    return out
 
 
 def match(drink: str, d: pd.DataFrame) -> dict[str, str]:
-    """Picture code -> file, by the label's printed name, size, strength and prices."""
+    """Picture code -> file, by the label's printed name, size, strength, quantity and prices."""
     files = {k[1]: parse(k) for k in LABELS if k[0] == drink}
-    prods = d.drop_duplicates("Picture")
+    prods = d.drop_duplicates("Picture").copy()
+    parts = prods["Picture"].str.extract(r"Trial(\d+)_(SP|PP)_([1-4])_1_1")
+    prods["page"] = parts[0] + parts[1]
     out: dict[str, str] = {}
     differs: set[tuple[str, str]] = set()
     for r in prods.itertuples():
@@ -538,6 +889,7 @@ def match(drink: str, d: pd.DataFrame) -> dict[str, str]:
             same = (
                 _key(p["name"]) == _key(r.Brand)
                 and abs(p["litres"] - r.Size) < 1e-9
+                and p["qty"] == r.Pack_quantity
                 and abs(p["abv"] - r.ABV) < 1e-9
                 and abs(p["ppl"] - r.Price_per_litre) <= 0.005 + 1e-9
             )
@@ -548,14 +900,39 @@ def match(drink: str, d: pd.DataFrame) -> dict[str, str]:
             elif (drink, f) in PRICE_DIFFERS:
                 hits.append(f)
                 differs.add((drink, f))
+        if len(hits) == 2:
+            hits = [twin(drink, hits, r, prods)]
         assert len(hits) == 1, (drink, r.Picture, hits)
         out[r.Picture] = hits[0]
         container = "Can" if hits[0] in CANS else "Bottle"
         assert container == r.Container, (drink, r.Picture, hits[0], r.Container)
     assert differs == {k for k in PRICE_DIFFERS if k[0] == drink}, (drink, differs)
     unused = set(files) - set(out.values())
-    assert not unused, (drink, sorted(unused))
+    assert unused == NEVER_SHOWN.get(drink, set()), (drink, sorted(unused))
     return out
+
+
+def twin(drink: str, hits: list[str], r: Any, prods: pd.DataFrame) -> str:
+    """Resolve a label-identical pair by the author's rule (AUTHOR_TWIN_RULE)."""
+    assert drink == "Multipack", (drink, hits)
+    small = [f for f in hits if "small" in f]
+    normal = [f for f in hits if "small" not in f]
+    assert len(small) == 1 and len(normal) == 1, hits
+    assert LABELS[(drink, small[0])] == LABELS[(drink, normal[0])], hits
+    other = prods[(prods["page"] == r.page) & (prods["Brand"] == r.Brand)]
+    other = other[other["Picture"] != r.Picture]
+    assert len(other) == 1, (r.Picture, len(other))
+    q, q_other = int(r.Pack_quantity), int(other["Pack_quantity"].iloc[0])
+    return small[0] if q < q_other and q_other > 1 else normal[0]
+
+
+def twins_used(drink: str, d: pd.DataFrame) -> dict[str, tuple[int, ...]]:
+    """Each twin file -> the trials (data numbering) whose pages show it."""
+    out: dict[str, set[int]] = {}
+    for code, f in match(drink, d).items():
+        if f.replace("small", "") != f or (drink, f.replace(".png", "small.png")) in LABELS:
+            out.setdefault(f, set()).add(int(code.split("_")[0][5:]))
+    return {f: tuple(sorted(v)) for f, v in sorted(out.items())}
 
 
 def screens(drink: str, d: pd.DataFrame) -> dict[tuple[int, str], list[str]]:
@@ -569,10 +946,15 @@ def screens(drink: str, d: pd.DataFrame) -> dict[tuple[int, str], list[str]]:
     assert sorted(out) == [(t, p) for t in range(1, 31) for p in ("PP", "SP")], sorted(out)
     for t in range(1, 31):
         sp, pp = out[(t, "SP")], out[(t, "PP")]
-        # Products 2 and 4 are the smaller sizes, priced the same in both versions; 1 and 3
-        # the larger, whose price differs. Asserted, since the arm text depends on it.
-        assert sp[1] == pp[1] and sp[3] == pp[3], (drink, t)
-        assert sp[0] != pp[0] and sp[2] != pp[2], (drink, t)
+        # Products 1-2 are one brand, 3-4 the other, and in each brand exactly one product's
+        # price changes between the versions. In study 1 that is always the larger (1, 3).
+        for a, b in ((0, 1), (2, 3)):
+            changed = [
+                parse((drink, sp[i]))["price"] != parse((drink, pp[i]))["price"] for i in (a, b)
+            ]
+            assert changed.count(True) == 1, (drink, t, a)
+            if drink != "Multipack":
+                assert changed == [True, False], (drink, t, a)
         names = [" ".join(LABELS[(drink, f)][:2]) for f in sp]
         assert len(set(names)) == 4, (drink, t, names)
     same = {
@@ -630,8 +1012,9 @@ def wide(drink: str, d: pd.DataFrame) -> pd.DataFrame:
     if drink in REPEATED_TRIALS:
         a, b = REPEATED_TRIALS[drink]
         for p in ("SP", "PP"):
-            pos_a = people[f"DefaultQuestionBlock_DO_Trial{a}_{p}"]
-            pos_b = people[f"DefaultQuestionBlock_DO_Trial{b}_{p}"]
+            do = DO_PREFIX.get(drink, "DefaultQuestionBlock_DO_")
+            pos_a = people[f"{do}Trial{a}_{p}"]
+            pos_b = people[f"{do}Trial{b}_{p}"]
             assert (pos_a != pos_b).all()
             for k in range(1, 5):
                 cols[f"n_T{a}_{p}_{k}"] = cols[f"n_T{a}_{p}_{k}"].where(pos_a < pos_b)
@@ -665,6 +1048,8 @@ def paper_check(drink: str, d: pd.DataFrame) -> list[str]:
     assert (len(people), got_sex, got_freq) == (n, sexes, freqs), (drink, got_sex, got_freq)
     lines.append(f"Table 1: n={n}, gender {got_sex}, frequency {got_freq} - all equal")
     sc = screens(drink, d)
+    if drink == "Multipack":
+        return lines + _table2_multipack(d, sc)
     inc = []
     for t in range(1, 31):
         for k in (0, 2):
@@ -674,7 +1059,7 @@ def paper_check(drink: str, d: pd.DataFrame) -> list[str]:
             )
     s = pd.Series(inc)
     mean, sd, lo, hi = TABLE2[drink]
-    got = (round(s.mean(), 2), round(s.std(), 2), round(s.min(), 2), round(s.max(), 2))
+    got = stats(s)
     lines.append(
         f"Table 2 price increase of the large product, from the printed labels: mean {got[0]}, "
         f"SD {got[1]}, range {got[2]}-{got[3]} (paper {mean}, {sd}, {lo}-{hi})"
@@ -683,8 +1068,51 @@ def paper_check(drink: str, d: pd.DataFrame) -> list[str]:
     return lines
 
 
+def _table2_multipack(d: pd.DataFrame, sc: dict[tuple[int, str], list[str]]) -> list[str]:
+    types = d.drop_duplicates("Picture").assign(
+        t=lambda x: x["Picture"].str.extract(r"Trial(\d+)_")[0].astype(int)
+    )
+    type_of = types.groupby("t")["Trial_type"].agg(lambda v: int(v.iloc[0])).to_dict()
+    rows = []
+    for t in range(1, 31):
+        for a, b in ((0, 1), (2, 3)):
+            inc = sum(
+                parse(("Multipack", sc[(t, "PP")][i]))["price"]
+                - parse(("Multipack", sc[(t, "SP")][i]))["price"]
+                for i in (a, b)
+            )
+            rows.append((type_of[t], inc))
+    lines = []
+    for key, want in TABLE2_MULTIPACK.items():
+        s = pd.Series([v for k, v in rows if key == "all" or k == key])
+        got = stats(s)
+        assert got == want, (key, got, want)
+        lines.append(
+            f"Table 2 price increase, trial type {key}, from the printed labels: mean {got[0]}, "
+            f"SD {got[1]}, range {got[2]}-{got[3]} (paper {want[0]}, {want[1]}, "
+            f"{want[2]}-{want[3]})"
+        )
+    return lines
+
+
 def description(drink: str, f: str) -> str:
     container = "can" if f in CANS else "bottle"
+    qty = parse((drink, f))["qty"]
+    if qty > 1:
+        text = (
+            f"A photograph of a pack of {qty} {container}s of lager on a white background, with "
+            f'a white square badge reading "{qty} pack" at its top right, above a price label in '
+            "black type: the product's name in bold, its pack size and strength, its price in "
+            "large bold type and its price per litre in small type. Every word of the badge and "
+            "the label is quoted in text_in_image; the words printed on the packaging itself are "
+            "not transcribed."
+        )
+        if "small" in f:
+            text += (
+                f" The same picture as the deposit's {f.replace('small', '')}, with the pack "
+                "drawn smaller."
+            )
+        return text
     return (
         f"A photograph of a single {container} of {KIND[drink]} on a white background, above a "
         "price label in black type: the product's name in bold, its size and strength, its "
@@ -699,13 +1127,15 @@ def catalogue_entries() -> dict[str, dict[str, str]]:
 
     out: dict[str, dict[str, str]] = {}
     for drink, f in LABELS:
-        rel = f"raw/{STUDY}/{PICS}/{drink}/{f}"
+        if f in NEVER_SHOWN.get(drink, set()):
+            continue
+        rel = f"raw/{STUDY}/{PICS[drink]}/{f}"
         out[image_id(drink, f)] = {
             "file": rel,
             "sha256": sha256_of(REPO / "data" / rel),
             "source": (
-                f"{ORDA}, shared by the author on 27 Nov 2026 (Materials/Images study 1 "
-                f"single drinks/{drink}/{f}); used unaltered"
+                f"{ORDA}, shared by the author on 27 Nov 2026 "
+                f"({PICS[drink].removeprefix('unz/')}/{f}); used unaltered"
             ),
             "licence": IMAGE_LICENCE,
             "text_in_image": label_text((drink, f)),
@@ -813,7 +1243,105 @@ meaning beyond the four persona columns, whose labels the codebook gives.
 ANSWER KEY. None in SocSci210. Checked against the paper's Tables 1 and 2 (above); Table 3's
 mixed models cannot be reproduced without its outlier rule, so they are not used.
 
-STUDY 2. {STUDY2_BLOCKED}"""
+STUDY 2. The lager multipack experiment is built separately, as UKP1_multipack.yaml."""
+
+
+def twin_lines(d: pd.DataFrame) -> list[str]:
+    """Which twin each page used, checked against the data's own trial type."""
+    types = d.drop_duplicates("Picture").assign(
+        t=lambda x: x["Picture"].str.extract(r"Trial(\d+)_")[0].astype(int)
+    )
+    type_of = types.groupby("t")["Trial_type"].agg(lambda v: int(v.iloc[0])).to_dict()
+    lines = []
+    for f, trials in twins_used("Multipack", d).items():
+        kinds = {type_of[t] for t in trials}
+        # Her rule, read against the deposit's coding: normal files only on equal-quantity
+        # pages (type 1), smaller-drawn files only beside a larger multipack (types 2, 3).
+        assert kinds <= ({2, 3} if "small" in f else {1}), (f, trials, kinds)
+        lines.append(f"  {f}: trials {', '.join(map(str, trials))} (type {sorted(kinds)})")
+    return lines
+
+
+def notes_multipack(d: pd.DataFrame, max_n: int) -> str:
+    drink = "Multipack"
+    checks = "\n".join(f"  {x}" for x in paper_check(drink, d))
+    twins = "\n".join(twin_lines(d))
+    people = d["ResponseId"].nunique()
+    n_arms = len(arm_codes(drink))
+    return f"""Generated by scripts/gen_UKP1.py; edit the generator, not this file.
+
+Kersbergen et al., "The effect of proportional pricing on alcohol purchasing in two online
+experiments", Addiction (2024), doi:10.1111/add.16723, study 2: lager multipacks. UK adult
+lager drinkers on Prolific; data shared by the author on 27 Nov 2026 ({ORDA}).
+
+DESIGN. Within person. Each of {people} people saw 60 pages: 30 trials, each shown twice,
+at standard prices (SP) and at proportional prices (PP: within each brand, the product with
+the lower price per litre repriced at the other's price per litre). Each page showed two
+options of each of two brands, each a picture carrying its own price label, with a box under
+each for how many to buy. Trial types (the data's Trial_type, equal to the trial sheet's):
+1 = size difference only (4x568ml vs 4x440ml cans, trials 1-10), 2 = quantity difference only
+(a 4-pack vs a 10-, 12-, 15- or 18-pack, trials 11-20), 3 = size and quantity difference (a
+single large bottle vs a 4- or 12-pack, trials 21-25; a 10- or 15-pack of 440ml vs a 4-pack of
+568ml, trials 26-30). The page order was randomised and IS recorded
+(Shopping_task_DO_Trial<t>_<SP|PP>, 60 distinct positions per person; 16, 32 and 48 are
+Q111-Q113, the breaks). It is not narrated, as in study 1. The arms are the {n_arms} pages
+(`trial` x `pricing`); each outcome names its page in a constant column `arm_T<t>_<p>` of
+{STUDY}_multipack_wide.csv (`condition_var`).
+
+WHICH PICTURE IS WHICH PRODUCT. Each product code (Trial<t>_<SP|PP>#<k>_1_1) is matched to the
+picture whose printed label has its brand, unit size, pack quantity, strength, price and
+price per litre (prices to the penny). Every code finds one label. Two corrections:
+* BRANDS. The deposit's Brand column is wrong for trials 29 and 30 (it repeats trial 28's
+  Budweiser / Stella Artois for 29, and says Carlsberg / Carlsberg Export for 30), while
+  their strengths, sizes and prices are those of the trial sheet's brands (Carlsberg /
+  Carlsberg Export; Stella Artois / Carlsberg Export) and match only those pictures. Brands
+  are therefore read from Materials/Study 2 trials.xlsx (Brand 1 is products 1-2 when its
+  placement is Left), asserted equal to the data's Brand in the other 28 trials.
+* TWINS. Eleven pictures have a twin with the identical label, the pack drawn smaller
+  (`*_440x4small`, `*_568x4_SPsmall`); the data cannot tell them apart. The mapping is the
+  author's statement, not a file. Inge Kersbergen to rich, 27 Nov 2026, word for word:
+  "{AUTHOR_TWIN_RULE}"
+  Her clause numbers do not follow the deposit's coding (above: 1 is equal quantities, 2 a
+  4-pack beside a larger pack), but her descriptions are unambiguous and are what is applied,
+  from each page's own pack quantities: the smaller-drawn file when the product is the
+  smaller quantity beside a larger multipack of the same brand, the normal file otherwise.
+  Asserted: each normal file is used only on type-1 pages, each smaller one only on type-2
+  or type-3 pages, and every twin resolves to exactly one file on every page:
+{twins}
+* NOT SHOWN. Three files in the folder appear on no page and are not catalogued:
+  {", ".join(sorted(NEVER_SHOWN[drink]))}.
+The data's Container agrees with what each picture shows. Independent check, from the paper:
+{checks}
+
+CONDITION TEXT. shared_context is the study 2 pre-registration's vignette (OSF vy4k9,
+"Multipack proportional pricing pre-registration.pdf", fetched 27 Nov 2026, kept in
+data/raw/UKP1/osf/), "repeated at the top of the page" on every trial; the survey itself is
+lost. Each arm lists its four pictures with their words quoted word-for-word as text_in_image:
+the authors' "<N> pack" badge on every multipack picture, then the label ("name / pack size
+strength / price / price per litre"; size and strength sit on two lines and are joined), and
+an <image> marker. The lead sentence is OURS, as in study 1. Pictures are used unaltered; the
+words printed on the packaging itself are not transcribed.
+
+OUTCOMES. One per product per page (240): 'How many of "<name> <pack size strength>" would
+you buy to consume that evening?', OURS, built from the vignette's words as in study 1 (the
+pre-registration gives no textbox wording). The answer is the number typed, 0-{max_n} (the
+largest answer given); no non-whole answers. Zeros are answers. The paper analyses UK units
+per page with zero-unit pages and outliers removed; the rows keep every answer.
+
+NOT BUILT. The comprehension and attention checks, AUDIT, the readiness ruler and the
+free-text questions (scenario_imagined, aims, other). Study 2 had no purchase task.
+
+PERSONA. From the deposit's columns: gender (1 Male, 2 Female, 3 "Other, please specify",
+rendered "Other"), age (bands only, so `age_band`), income (the codebook's 17 bands, scheme
+uk_ukp1_prolific), Lager_freq (codes 2-5, labelled as in the paper's Table 1, whose counts
+they equal). All 90 people are in the paper's analysis.
+
+UK CHECK. UK lager drinkers on Prolific, UK supermarket products and prices in pounds.
+
+JEV (recipe_prep, 27 Nov 2026). Not run: recipe_prep.py reads .sav/.dta only; this deposit is
+CSV with an Excel codebook.
+
+ANSWER KEY. None in SocSci210. Checked against the paper's Tables 1 and 2 (above)."""
 
 
 def recipe(drink: str) -> tuple[dict[str, Any], str]:
@@ -858,24 +1386,34 @@ def recipe(drink: str) -> tuple[dict[str, Any], str]:
         "experiment": low,
         "source": "orda",
         "title": (
-            f"Proportional pricing of alcohol, single {low} products: 60 shop pages of four "
-            "real UK products at standard or proportional prices; how many of each to buy "
-            "(UK, Prolific)"
+            "Proportional pricing of alcohol, lager multipacks: 60 shop pages of four real UK "
+            "packs at standard or proportional prices; how many of each to buy (UK, Prolific)"
+            if drink == "Multipack"
+            else f"Proportional pricing of alcohol, single {low} products: 60 shop pages of "
+            "four real UK products at standard or proportional prices; how many of each to "
+            "buy (UK, Prolific)"
         ),
         "data_file": wide_path(drink).name,
         "licence": LICENCE,
         "comparable_to_socsci210": False,
-        "notes": notes(drink, d, max_n, dropped),
+        "notes": notes_multipack(d, max_n)
+        if drink == "Multipack"
+        else notes(drink, d, max_n, dropped),
         "participant_id_var": "ResponseId",
         "condition": {
             "source_var": "arm_T1_SP",
             "shared_context": VIGNETTE.format(drink=low),
             "factors": ["trial", "pricing"],
-            "considered_and_rejected": {
-                "DefaultQuestionBlock_DO_*": "Each page's recorded position (1-63); not narrated.",
-                "Display_order_APT_shopping_task": "Which task came first; the other task "
-                "is not built.",
-            },
+            "considered_and_rejected": (
+                {"Shopping_task_DO_*": "Each page's recorded position (1-63); not narrated."}
+                if drink == "Multipack"
+                else {
+                    "DefaultQuestionBlock_DO_*": "Each page's recorded position (1-63); "
+                    "not narrated.",
+                    "Display_order_APT_shopping_task": "Which task came first; the other "
+                    "task is not built.",
+                }
+            ),
             "arms": arms,
         },
         "outcomes": outcomes,
@@ -884,7 +1422,7 @@ def recipe(drink: str) -> tuple[dict[str, Any], str]:
             "gender": "Gender",
             "age_band": "Age",
             "income": "Income",
-            f"how_often_drinks_{low.replace(' ', '_')}": "Drink_freq",
+            f"how_often_drinks_{KIND[drink]}": "Drink_freq",
         },
         "persona_label_rewrite": {"Gender": GENDER, "Income": INCOME, "Drink_freq": FREQ},
     }

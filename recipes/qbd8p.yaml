@@ -133,6 +133,8 @@ notes: |-
   instead: the .dta's own counts per arm and item (rows below) and both
   questionnaire versions (above). Independent reference: none exists.
 
+  Ruled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 157 respondents coded 6, 64 have more than six members by HH01..HH18OV; its own value label reads "Six or more persons"), so it is rewritten to read "6 or more", never "6", and it is no longer declared missing; where these notes say it is left blank or unrendered, that is superseded.
+
 condition:
   source_var: P_VORA
   factors: [policy]
@@ -202,20 +204,17 @@ persona_missing:
   IDEO: [-1]
   RELIG: [98]
   ATTEND: [98]
-  # "Six or more persons": a top code, left empty rather than rendered as six.
-  HHSIZE: [6]
 
 persona_label_rewrite:
-  # HHSIZE's labels are words ("Two persons"), which the integer field cannot
-  # hold, so without this every row lost household size silently (as 8972k).
-  # Each label is its own number written as a digit; code 6 "Six or more
-  # persons" is declared missing above, never "6".
+  # HHSIZE's labels are words ("Two persons"): each is rewritten to its own digit,
+  # and code 6 "Six or more persons" to "6 or more", never "6" (rich, 27 Nov 2026).
   HHSIZE:
     1: "1"
     2: "2"
     3: "3"
     4: "4"
     5: "5"
+    6: "6 or more"
   # Severed in the .dta; restored from the AmeriSpeak religion list (as 5vm8g, hgmu6).
   RELIG:
     1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"

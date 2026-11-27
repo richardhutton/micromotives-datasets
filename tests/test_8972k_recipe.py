@@ -83,10 +83,10 @@ def test_outcomes_and_scale(rec: Recipe) -> None:
 
 
 def test_household_size_top_band_is_not_given_a_number(rec: Recipe) -> None:
-    """The top band, "Six or more persons", must never be given an exact count."""
+    """The top band, "Six or more persons", reads "6 or more", never an exact count
+    (rich, 27 Nov 2026)."""
     rewrite = rec.persona_label_rewrite["HHSIZE"]
-    assert rewrite == {c: str(c) for c in range(1, 6)}
-    assert 6 not in rewrite
+    assert rewrite == {**{c: str(c) for c in range(1, 6)}, 6: "6 or more"}
 
 
 def test_no_fertility_answer_in_the_persona(rec: Recipe) -> None:
