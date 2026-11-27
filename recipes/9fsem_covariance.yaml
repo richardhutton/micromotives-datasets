@@ -1,0 +1,425 @@
+study_id: 9fsem
+experiment: covariance
+source: tess
+title: "Motivated numeracy: interpreting a 2x2 results table on five policies (Stagnaro, TESS 1451)"
+data_file: s2715_client_20220527 - with PID.dta
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set): they hold 3 of the 5 topics, with paraphrased
+# stimuli and no table; see ANSWER KEY. Build without --crosscheck.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 1451 (Stagnaro; NORC AmeriSpeak, project 9089.104), "Scientific
+  Information 2021", fielded December 2021 - January 2022 (Q dated 12/3/2021;
+  project report 20220218). Deposit OSF 9fsem, Stagnaro1451.zip. Two .dta files
+  with the same 2,184 CaseIds: "9089.104_TESS_Stagnaro_client.dta" and the later
+  "s2715_client_20220527 - with PID.dta". They agree on every column except
+  P_IDEO20 (ideology preload), which the later file fills for 765 more people
+  and never contradicts; the later file is used.
+  Q = "[9089.104] TESS - Stagnaro_vFINALprog.docx" (textutil). The "simple"
+  version agrees with it word-for-word on Q11-Q20 (checked by script). The
+  .docx media are the AmeriSpeak and NORC logos only; no charts. The results
+  tables are Word text tables, not pictures.
+  The condition and outcome blocks were written by a one-off extraction script
+  from Q's text (not kept; this file is the source of truth).
+
+
+  DESIGN
+
+  P_EXP (1-10): five policy topics (gun ban, taxes on high earners, government
+  run healthcare, civilian police oversight, sanctuary cities) x which result
+  the table supports. Within a topic the two arms are identical except that the
+  table's two column headings are swapped (odd codes: "Increase ... | Decrease
+  ..."; even: "Decrease ... | Increase ..."), so the same numbers (223/75 and
+  107/21) support a decrease in the outcome (odd) or an increase (even), as
+  P_EXP's labels say. One respondent, one arm, one item (Q11-Q20 by arm).
+  Factors: topic (guns | taxes | healthcare | police | immigration), result
+  (decrease | increase): what the table actually supports.
+
+
+  CONDITION TEXT
+
+  The arm's screen, Q11-Q20, word-for-word: the instruction, three paragraphs,
+  the "Please indicate..." sentence, then the table. "[SPACE]" markers become
+  paragraph breaks. The table is rendered one row per line, cells joined by " | "
+  (layout of ours; every word and number is Q's), the heading row starting with
+  Q's own "Results" cell. Typography: trailing spaces trimmed.
+  Not narrated: the topic slider (Q1.x) and the numeracy block (Q2-Q10) came
+  first; they are different questions in a fixed place, not part of the
+  manipulation (ruling (a)). They are built in 9fsem_pre.
+
+
+  OUTCOMES (1 task)
+
+  0: "What result does the study support?" with Q's two options, numbered by us
+  in Q's order (1 = decrease, 2 = increase, matching the data codes), and
+  "(the options were shown in a random order)": Q says "RANDOMIZE RESPONSE
+  OPTIONS" and the file records no order (CONVENTIONS, "Choice sets"). Nominal.
+  Its right answer is implied by the table, never stated, so it is the
+  experiment's outcome and not a recall check (ruling (d)); the study measures
+  whether people read the table correctly when it cuts against their politics.
+  Dropped: 98 SKIPPED ON WEB (11 rows across Q14, Q16, Q17, Q18, Q20); no 77
+  or 99 occurs.
+
+
+  PERSONA
+
+  AmeriSpeak profile as 52ymc/9tv2b: AGE, GENDER, EDUC5, RACETHNICITY,
+  INCOME, MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO,
+  INTERNET, PHONESERVICE, PartyID7, P_IDEO20 (ideology preload, 5-point),
+  RELIG, ATTEND. RELIG and ATTEND are the in-survey merged items (asked only
+  when the panel preload was missing, as Q says). Declared missing, each
+  checked against the file: P_IDEO20 is blank for 40 (no code); PartyID7 -1
+  does not occur; RELIG and ATTEND carry no 77/98/99. GENDER 0 Unknown does
+  not occur. HHSIZE 6 is the AmeriSpeak top code "6 or more" (no value label;
+  241 people): left blank, never rendered as 6 (rich's ruling (h)).
+  RELIG code 1's label is cut by the .dta limit; restored word-for-word from
+  Q's P_RELIG list; code 14 "Something else" as in the file (Q's "- please
+  specific:" is scripting).
+
+  JEV (recipe_prep, 27 Nov 2026; --file "with PID"). Assignment: P_EXP (0.94),
+  accepted. Persona: accepted AGE, GENDER, EDUC5, RACETHNICITY, EMPLOY, MARITAL,
+  HHSIZE, RELIG (0.96), INCOME (0.85; runner-up INCOME9 0.11; the 18-band
+  INCOME is the finer measure of the same construct). Region REGION4 (0.48 vs
+  REGION9 0.39), REVIEW: accepted, as every AmeriSpeak recipe. Labels: every
+  77/98/99 on the outcomes called a non-answer (0.98-1.00), accepted. ATTEND
+  'SKIPPED ON WEB' REVIEW (Jev: answer 0.30 vs non_answer 0.46, regex
+  disagrees): it is a non-answer; moot, as no ATTEND 98 occurs. Not asked by Jev
+  (capped at 40 of 71): Q20 and the demographic columns; checked by hand
+  (Q20's labels are the same as Q19's). Section 4 found no questionnaire
+  (quex.txt is not in its search path); Q was read by hand: P_EXP and the
+  RANDOMIZE lines are the only directives touching what a respondent saw.
+  JEV CHANGED A DECISION: no.
+
+
+  UK CHECK
+
+  Not a fit test: a Base-set study. US policy topics.
+
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): the table question needs a proportion comparison, so it is not a recall check; all 10 arms and every table cell word-for-word.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 27 Nov 2026): 3 tasks (taxes, healthcare, immigration),
+  6 conditions (P_EXP 3-6, 9-10), 1,314 rows (ours 2,173); gun control and police oversight
+  (P_EXP 1, 2, 7, 8) are absent. Their stimulus is a paraphrase ("An experiment
+  tested whether...recorded in a contingency table...") with NO table, so their
+  two arms per topic carry the same words and the manipulation is not in their
+  text at all; their option wording is also paraphrased. Counts per arm match
+  ours exactly where present (P_EXP 3: 204; 4: 217; 5: 228; 6: 215; 9: 225;
+  10: 225). The run FAILS on scope; built without --crosscheck.
+
+condition:
+  source_var: P_EXP
+  factors: [topic, result]
+  considered_and_rejected:
+    ORDER1: "ORDER1-9 record the order of the numeracy items Q2-Q10, asked before the stimulus; not this design"
+    ORDER2: "ORDER1-9 record the order of the numeracy items Q2-Q10, asked before the stimulus; not this design"
+    ORDER3: "ORDER1-9 record the order of the numeracy items Q2-Q10, asked before the stimulus; not this design"
+    ORDER4: "ORDER1-9 record the order of the numeracy items Q2-Q10, asked before the stimulus; not this design"
+    ORDER5: "ORDER1-9 record the order of the numeracy items Q2-Q10, asked before the stimulus; not this design"
+    ORDER6: "ORDER1-9 record the order of the numeracy items Q2-Q10, asked before the stimulus; not this design"
+    ORDER7: "ORDER1-9 record the order of the numeracy items Q2-Q10, asked before the stimulus; not this design"
+    ORDER8: "ORDER1-9 record the order of the numeracy items Q2-Q10, asked before the stimulus; not this design"
+    ORDER9: "ORDER1-9 record the order of the numeracy items Q2-Q10, asked before the stimulus; not this design"
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {topic: guns, result: decrease}
+      text: |-
+        Please read the following description of an experiment that looked at gun bans and crime and do your best to answer the question below.
+
+        A city government is trying to decide whether to pass a law banning private citizens from carrying concealed handguns in public. Government officials are unsure whether the law will be more likely to decrease crime by reducing the number of people carrying weapons or increase crime by making it harder for law-abiding citizens to defend themselves from violent criminals.
+
+        To address this question, researchers divided cities into two groups: one consisting of cities that had recently enacted bans on concealed weapons, and another that had no such bans. They then observed the number of cities that experienced decreases in crime and the number of cities that experienced increases in crime in the next year.
+
+        In each group, the number of cities that experienced a decrease in crime and the number of cities that experienced an increase in crime is recorded below. The total number of cities in each of the two groups is not exactly the same, but this does not prevent assessment of the results.
+
+        Please indicate whether the research shows that cities that enacted a ban on carrying concealed handguns were more likely to have a decrease or an increase in crime than cities without bans.
+
+        Results | Increase in crime | Decrease in crime
+        Cities that did ban carrying concealed handguns in public | 223 | 75
+        Cities that did not ban carrying concealed handguns in public | 107 | 21
+      items:
+        0:
+          outcome_var: Q11
+          outcome_question: |-
+            What result does the study support?
+            (1) Cities that enacted a ban on carrying concealed handguns were more likely to have a decrease in crime than cities without bans.
+            (2) Cities that enacted a ban on carrying concealed handguns were more likely to have an increase in crime than cities without bans.
+            (the options were shown in a random order)
+    - raw: 2
+      condition_num: 1
+      factors: {topic: guns, result: increase}
+      text: |-
+        Please read the following description of an experiment that looked at gun bans and crime and do your best to answer the question below.
+
+        A city government is trying to decide whether to pass a law banning private citizens from carrying concealed handguns in public. Government officials are unsure whether the law will be more likely to decrease crime by reducing the number of people carrying weapons or increase crime by making it harder for law-abiding citizens to defend themselves from violent criminals.
+
+        To address this question, researchers divided cities into two groups: one consisting of cities that had recently enacted bans on concealed weapons, and another that had no such bans. They then observed the number of cities that experienced decreases in crime and the number of cities that experienced increases in crime in the next year.
+
+        In each group, the number of cities that experienced a decrease in crime and the number of cities that experienced an increase in crime is recorded below. The total number of cities in each of the two groups is not exactly the same, but this does not prevent assessment of the results.
+
+        Please indicate whether the research shows that cities that enacted a ban on carrying concealed handguns were more likely to have a decrease or an increase in crime than cities without bans.
+
+        Results | Decrease in crime | Increase in crime
+        Cities that did ban carrying concealed handguns in public | 223 | 75
+        Cities that did not ban carrying concealed handguns in public | 107 | 21
+      items:
+        0:
+          outcome_var: Q12
+          outcome_question: |-
+            What result does the study support?
+            (1) Cities that enacted a ban on carrying concealed handguns were more likely to have a decrease in crime than cities without bans.
+            (2) Cities that enacted a ban on carrying concealed handguns were more likely to have an increase in crime than cities without bans.
+            (the options were shown in a random order)
+    - raw: 3
+      condition_num: 2
+      factors: {topic: taxes, result: decrease}
+      text: |-
+        Please read the following depiction of an experiment that looks at taxation laws and city funds and do your best to answer the question below.
+
+        A city government is trying to decide whether to pass a law increasing taxes on residents earning over $250k a year. Government officials are unsure whether the law will be more likely to decrease city funds by driving high earning residents out of the city or increase city funds by securing more taxes from those high earners who stay.
+
+        To address this question, researchers divided cities into two groups: one consisting of cities that had recently enacted a tax increase on residents earning over $250k, and another that had no such tax increase. They then observed the number of cities that experienced decreases in city funds and the number of cities that experienced increases in city funds in the next year.
+
+        In each group, the number of cities that experienced a decrease in funds and the number of cities that experienced an increase in funds is recorded below. The total number of cities in each of the two groups is not exactly the same, but this does not prevent assessment of the results.
+
+        Please indicate whether the research shows that cities that enacted a tax increase on high earning residents were more likely to have a decrease or an increase in funds than cities without a tax increase.
+
+        Results | Increase in funds | Decrease in funds
+        Cities that did have a tax increase on high earning residents | 223 | 75
+        Cities that did not have a tax increase on high earning residents | 107 | 21
+      items:
+        0:
+          outcome_var: Q13
+          outcome_question: |-
+            What result does the study support?
+            (1) Cities that enacted a tax increase on high earning residents were more likely to have a decrease in funds than cities without a tax increase.
+            (2) Cities that enacted a tax increase on high earning residents were more likely to have an increase in funds than cities without a tax increase.
+            (the options were shown in a random order)
+    - raw: 4
+      condition_num: 3
+      factors: {topic: taxes, result: increase}
+      text: |-
+        Please read the following depiction of an experiment that looks at taxation laws and city funds and do your best to answer the question below.
+
+        A city government is trying to decide whether to pass a law increasing taxes on residents earning over $250k a year. Government officials are unsure whether the law will be more likely to decrease city funds by driving high earning residents out of the city or increase city funds by securing more taxes from those high earners who stay.
+
+        To address this question, researchers divided cities into two groups: one consisting of cities that had recently enacted a tax increase on residents earning over $250k, and another that had no such tax increase. They then observed the number of cities that experienced decreases in city funds and the number of cities that experienced increases in city funds in the next year.
+
+        In each group, the number of cities that experienced a decrease in funds and the number of cities that experienced an increase in funds is recorded below. The total number of cities in each of the two groups is not exactly the same, but this does not prevent assessment of the results.
+
+        Please indicate whether the research shows that cities that enacted a tax increase on high earning residents were more likely to have a decrease or an increase in funds than cities without a tax increase.
+
+        Results | Decrease in funds | Increase in funds
+        Cities that did have a tax increase on high earning residents | 223 | 75
+        Cities that did not have a tax increase on high earning residents | 107 | 21
+      items:
+        0:
+          outcome_var: Q14
+          outcome_question: |-
+            What result does the study support?
+            (1) Cities that enacted a tax increase on high earning residents were more likely to have a decrease in funds than cities without a tax increase.
+            (2) Cities that enacted a tax increase on high earning residents were more likely to have an increase in funds than cities without a tax increase.
+            (the options were shown in a random order)
+    - raw: 5
+      condition_num: 4
+      factors: {topic: healthcare, result: decrease}
+      text: |-
+        Please read the following depiction of an experiment that looks at government run healthcare and overall public health and do your best to answer the question below.
+
+        A city government is trying to decide whether to pass a law centralizing all healthcare, making it tax-funded and city-run. Government officials are unsure whether the law will be more likely to decrease overall public health by removing choices and competition in the healthcare market or increase overall public health by decreasing costs while increasing access to covered services.
+
+        To address this question, researchers divided cities into two groups: one consisting of cities that had recently enacted tax-funded centralized healthcare laws, and another that had no such laws. They then observed the number of cities that experienced decreases in overall public health and the number of cities that experienced increases in overall public health in the next year.
+
+        In each group, the number of cities that experienced a decrease in overall public health and the number of cities that experienced an increase in overall public health is recorded below. The total number of cities in each of the two groups is not exactly the same, but this does not prevent assessment of the results.
+
+        Please indicate whether the research shows that cities that enacted a government run healthcare law were more likely to have a decrease or an increase in overall public health than cities without such a law.
+
+        Results | Increase in overall public health | Decrease in overall public health
+        Cities that did enact a government run healthcare law | 223 | 75
+        Cities that did not enact a government run healthcare law | 107 | 21
+      items:
+        0:
+          outcome_var: Q15
+          outcome_question: |-
+            What result does the study support?
+            (1) Cities that enact a government run healthcare law were more likely to have a decrease in overall public health than cities without such a law.
+            (2) Cities that enact a government run healthcare law were more likely to have an increase in overall public health than cities without such a law.
+            (the options were shown in a random order)
+    - raw: 6
+      condition_num: 5
+      factors: {topic: healthcare, result: increase}
+      text: |-
+        Please read the following depiction of an experiment that looks at government run healthcare and overall public health and do your best to answer the question below.
+
+        A city government is trying to decide whether to pass a law centralizing all healthcare, making it tax-funded and city-run. Government officials are unsure whether the law will be more likely to decrease overall public health by removing choices and competition in the healthcare market or increase overall public health by decreasing costs while increasing access to covered services.
+
+        To address this question, researchers divided cities into two groups: one consisting of cities that had recently enacted tax-funded centralized healthcare laws, and another that had no such laws. They then observed the number of cities that experienced decreases in overall public health and the number of cities that experienced increases in overall public health in the next year.
+
+        In each group, the number of cities that experienced a decrease in overall public health and the number of cities that experienced an increase in overall public health is recorded below. The total number of cities in each of the two groups is not exactly the same, but this does not prevent assessment of the results.
+
+        Please indicate whether the research shows that cities that enacted a government run healthcare law were more likely to have a decrease or an increase in overall public health than cities without such a law.
+
+        Results | Decrease in overall public health | Increase in overall public health
+        Cities that did enact a government run healthcare law | 223 | 75
+        Cities that did not enact a government run healthcare law | 107 | 21
+      items:
+        0:
+          outcome_var: Q16
+          outcome_question: |-
+            What result does the study support?
+            (1) Cities that enact a government run healthcare law were more likely to have a decrease in overall public health than cities without such a law.
+            (2) Cities that enact a government run healthcare law were more likely to have an increase in overall public health than cities without such a law.
+            (the options were shown in a random order)
+    - raw: 7
+      condition_num: 6
+      factors: {topic: police, result: decrease}
+      text: |-
+        Please read the following depiction of an experiment that looks at policing regulation and crime and do your best to answer the question below.
+
+        A city government is trying to decide whether to pass a law allowing more civilian oversight and regulation of the police. Government officials are unsure whether the law will be more likely to decrease crime by holding officers accountable and signaling more support for underserved communities or increase crime by making it harder for police to carry out regular duties and to hire more officers overall.
+
+        To address this question, researchers divided cities into two groups: one consisting of cities that had recently enacted civilian oversight laws, and another that had no such laws. They then observed the number of cities that experienced decreases in crime and the number of cities that experienced increases in crime in the next year.
+
+        In each group, the number of cities that experienced a decrease in crime and the number of cities that experienced an increase in crime is recorded below. The total number of cities in each of the two groups is not exactly the same, but this does not prevent assessment of the results.
+
+        Please indicate whether the research shows that cities that enacted a civilian oversight law for police were more likely to have a decrease or an increase in crime than cities without such a law.
+
+        Results | Increase in crime | Decrease in crime
+        Cities that did enact a civilian oversight law for police | 223 | 75
+        Cities that did not enact a civilian oversight law for police | 107 | 21
+      items:
+        0:
+          outcome_var: Q17
+          outcome_question: |-
+            What result does the study support?
+            (1) Cities that enacted a civilian oversight law for police were more likely to have a decrease in crime than cities without such a law.
+            (2) Cities that enacted a civilian oversight law for police were more likely to have an increase in crime than cities without such a law.
+            (the options were shown in a random order)
+    - raw: 8
+      condition_num: 7
+      factors: {topic: police, result: increase}
+      text: |-
+        Please read the following depiction of an experiment that looks at policing regulation and crime and do your best to answer the question below.
+
+        A city government is trying to decide whether to pass a law allowing more civilian oversight and regulation of the police. Government officials are unsure whether the law will be more likely to decrease crime by holding officers accountable and signaling more support for underserved communities or increase crime by making it harder for police to carry out regular duties and to hire more officers overall.
+
+        To address this question, researchers divided cities into two groups: one consisting of cities that had recently enacted civilian oversight laws, and another that had no such laws. They then observed the number of cities that experienced decreases in crime and the number of cities that experienced increases in crime in the next year.
+
+        In each group, the number of cities that experienced a decrease in crime and the number of cities that experienced an increase in crime is recorded below. The total number of cities in each of the two groups is not exactly the same, but this does not prevent assessment of the results.
+
+        Please indicate whether the research shows that cities that enacted a civilian oversight law for police were more likely to have a decrease or an increase in crime than cities without such a law.
+
+        Results | Decrease in crime | Increase in crime
+        Cities that did enact a civilian oversight law for police | 223 | 75
+        Cities that did not enact a civilian oversight law for police | 107 | 21
+      items:
+        0:
+          outcome_var: Q18
+          outcome_question: |-
+            What result does the study support?
+            (1) Cities that enacted a civilian oversight law for police were more likely to have a decrease in crime than cities without such a law.
+            (2) Cities that enacted a civilian oversight law for police were more likely to have an increase in crime than cities without such a law.
+            (the options were shown in a random order)
+    - raw: 9
+      condition_num: 8
+      factors: {topic: immigration, result: decrease}
+      text: |-
+        Please read the following depiction of an experiment that looks at immigrant sanctuary cities and local employment and do your best to answer the question below.
+
+        A city government is trying to decide whether to pass a law that would designate the city a “sanctuary city” and resist the deportation of non-violent illegal immigrants. Government officials are unsure whether the law will be more likely to decrease employment rates of local residents by creating more competition for jobs with a cheaper labor supply or increase employment rates of local residents by growing the local economy and creating new jobs.
+
+        To address this question, researchers divided cities into two groups: one consisting of cities that had recently enacted sanctuary city laws, and another that had no such laws. They then observed the number of cities that experienced decreases in local resident employment and the number of cities that experienced increases in local resident employment in the next year.
+
+        In each group, the number of cities that experienced a decrease in local resident employment and the number of cities that experienced an increase in local resident employment is recorded below. The total number of cities in each of the two groups is not exactly the same, but this does not prevent assessment of the results.
+
+        Please indicate whether the research shows that cities that enacted sanctuary city laws were more likely to have a decrease or an increase in local resident employment than cities without such laws enacted.
+
+        Results | Increase in local resident employment | Decrease in local resident employment
+        Cities that did enact sanctuary city laws | 223 | 75
+        Cities that did not enact sanctuary city laws | 107 | 21
+      items:
+        0:
+          outcome_var: Q19
+          outcome_question: |-
+            What result does the study support?
+            (1) Cities that enacted sanctuary city laws were more likely to have a decrease in local resident employment than cities without such laws.
+            (2) Cities that enacted sanctuary city laws were more likely to have an increase in local resident employment than cities without such laws.
+            (the options were shown in a random order)
+    - raw: 10
+      condition_num: 9
+      factors: {topic: immigration, result: increase}
+      text: |-
+        Please read the following depiction of an experiment that looks at immigrant sanctuary cities and local employment and do your best to answer the question below.
+
+        A city government is trying to decide whether to pass a law that would designate the city a “sanctuary city” and resist the deportation of non-violent illegal immigrants. Government officials are unsure whether the law will be more likely to decrease employment rates of local residents by creating more competition for jobs with a cheaper labor supply or increase employment rates of local residents by growing the local economy and creating new jobs.
+
+        To address this question, researchers divided cities into two groups: one consisting of cities that had recently enacted sanctuary city laws, and another that had no such laws. They then observed the number of cities that experienced decreases in local resident employment and the number of cities that experienced increases in local resident employment in the next year.
+
+        In each group, the number of cities that experienced a decrease in local resident employment and the number of cities that experienced an increase in local resident employment is recorded below. The total number of cities in each of the two groups is not exactly the same, but this does not prevent assessment of the results.
+
+        Please indicate whether the research shows that cities that enacted sanctuary city laws were more likely to have a decrease or an increase in local resident employment than cities without such laws enacted.
+
+        Results | Decrease in local resident employment | Increase in local resident employment
+        Cities that did enact sanctuary city laws | 223 | 75
+        Cities that did not enact sanctuary city laws | 107 | 21
+      items:
+        0:
+          outcome_var: Q20
+          outcome_question: |-
+            What result does the study support?
+            (1) Cities that enacted sanctuary city laws were more likely to have a decrease in local resident employment than cities without such laws.
+            (2) Cities that enacted sanctuary city laws were more likely to have an increase in local resident employment than cities without such laws.
+            (the options were shown in a random order)
+
+outcomes:
+  - var: Q11
+    task_num: 0
+    question: |-
+      What result does the study support?
+      (1) Cities that enacted a ban on carrying concealed handguns were more likely to have a decrease in crime than cities without bans.
+      (2) Cities that enacted a ban on carrying concealed handguns were more likely to have an increase in crime than cities without bans.
+      (the options were shown in a random order)
+    scale: {min: 1, max: 2, nominal: true}
+
+missing_codes: [77, 98, 99]
+response_recode: {1: 1, 2: 2}
+
+persona_label_rewrite:
+  # Cut by the .dta label limit; restored word-for-word from Q's P_RELIG list.
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+
+persona_missing:
+  # 6 is the AmeriSpeak top code "6 or more" (no value label): left blank.
+  HHSIZE: [6]
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PartyID7
+  ideology: P_IDEO20
+  religion: RELIG
+  religious_attendance: ATTEND

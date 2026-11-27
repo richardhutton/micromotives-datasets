@@ -22,6 +22,7 @@ GENERATORS = {
     "gen_hjn6m": "hjn6m",
     "gen_4gczb": "4gczb",
     "gen_qzd3f_candidates": "qzd3f",
+    "gen_4nyuc": "4nyuc",
 }
 
 

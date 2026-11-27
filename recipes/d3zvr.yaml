@@ -1,0 +1,427 @@
+study_id: d3zvr
+source: tess
+title: "Judging Others' Values based on Political Affiliation (Molden, TESS 088)"
+data_file: "Data and Materials/unzipped/8041.088_TESS 088_Molden.dta"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). The crosscheck PASSES (rows, rows per condition,
+# responses); their tasks pool each arm's three items, see ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 088 (Daniel C. Molden, Northwestern University; NORC AmeriSpeak,
+  project 8041.088), fielded July 29 - August 13, 2021 in an omnibus whose
+  blocks 1-3 were randomised in order (prog). The .dta has 2,013 rows, CaseId
+  unique; it is the deposit's only data file. Deposit OSF d3zvr: "Data and
+  Materials/MoldenS82.zip", unpacked to "Data and Materials/unzipped/" (the
+  .dta, .csv, codebook, project report, the simple and prog questionnaires,
+  "S82 description.docx", the proposal). Proposal/MoldenS82.pdf is the
+  proposal too; neither is used for wording.
+  Line citations: Q = unzipped/8041.088_TESS 088_Molden_vFINALsimple.txt and
+  P = ..._vFINALprog.txt (textutil from the .docx), 1-based. Both .docx files
+  embed only image1.jpeg and image2.png, the same two files (identical sizes)
+  as every 2021 NORC TESS cover page (the NORC and AmeriSpeak logos on the
+  title page); no picture or chart sits in the experiment.
+
+
+  DESIGN
+
+  P_COND (Q 48-147; 403/408/404/395/403, no blanks): five conditions of an
+  "experimental-causal-chain" design (proposal). Each arm reads its own
+  introduction screen (T088_INTRO1-5) and then rates three characteristics
+  on one grid (T088_1-5), 1 Not important .. 5 Very important.
+    1 relationship: social-contact intro; party / living / religion
+    2 values: values intro; party / living / religion
+    3 goals: goals intro; party / living / religion
+    4 goals_to_values: goals, traits, beliefs intro + values; goals /
+      personality traits / beliefs
+    5 values_to_relationship: values, traits, beliefs intro + social
+      contact; personality traits / values / beliefs
+  raw n -> condition_num n-1. One factor, `condition`, with those five
+  names. "GRID ITEMS, RANDOMIZE" (Q 81 etc.); the proposal says "the
+  presentation order does not need to be recorded", and the file holds no
+  order variable, so the order is unrecorded.
+
+
+  CONDITION TEXT
+
+  Each arm, word-for-word: its introduction screen (Q 50, 55, 60, 65-67,
+  72-74; arms 4 and 5 have two paragraphs, P's "[SPACE]"), then the grid
+  question, narrated as asked because the question's own wording is part of
+  the manipulation (ruling e): ADDED 'You were asked: "..."' around the
+  stem, then the arm's three characteristics in Q's A-B-C order, then the
+  ADDED clause "(the characteristics were shown in a random order)"
+  (CONVENTIONS, "Choice sets whose on-screen order was randomised and not
+  recorded").
+  LEFT OUT: "Switching subjects." (Q 45), the omnibus transition shown only
+  when this block was not first; P's <u>..</u> underlining of "values",
+  "goals", "personality traits", "beliefs" (rendered as plain words; typography,
+  not words).
+  Typography: curly apostrophes kept as Q prints them (Q mixes ' and ’ in
+  arm 2's "Someone's religion"; kept per arm), double spaces collapsed,
+  trailing spaces removed. No other words added.
+
+
+  OUTCOMES (7 tasks, one per characteristic; each arm answers three)
+
+  task 0  the political party someone supports (arms 1-3: T088_1A/2A/3A)
+  task 1  what someone does for a living (arms 1-3: T088_1B/2B/3B)
+  task 2  someone's religion (arms 1-3: T088_1C/2C/3C)
+  task 3  the goals that people generally possess (arm 4: T088_4A)
+  task 4  people's general personality traits (arm 4: T088_4B; arm 5:
+          T088_5A)
+  task 5  people's general beliefs about how the world works (arm 4:
+          T088_4C; arm 5: T088_5C)
+  task 6  people's general values (arm 5: T088_5B)
+  Each cell's question is that arm's stem, the characteristic as Q prints it
+  for that arm, and the ADDED sentence "Report only your answer for this
+  characteristic." (CONVENTIONS, "One stem, several labelled answer fields").
+  1 Not important .. 5 Very important, stored as coded. 77/98/99 missing (98
+  occurs 14 times across the 15 cells). A task an arm did not see carries an
+  empty recode there.
+
+
+  PERSONA
+
+  NORC AmeriSpeak, as 8khwt / qzd3f: AGE, GENDER, EDUC5, RACETHNICITY,
+  INCOME, MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO,
+  INTERNET, PHONESERVICE, PartyID7, IDEO, RELIG, ATTEND. Declared missing:
+  PartyID7 -1 Unknown (7), IDEO -1 Unknown (31), RELIG 98 (15), ATTEND 98
+  (16). GENDER's 0 Unknown does not occur. HHSIZE has no value labels and
+  tops out at 6, which is "6 or more" (of the 205 coded 6, the file's own
+  HH01 + HH25 + HH612 + HH1317 + HH18OV exceeds six for many, up to 14), so
+  code 6 is declared in persona_missing and left blank, never "6".
+  RELIG code 1's label is cut off in the file ("... Presbyterian, Pent");
+  restored from Q's P_RELIG list (Q 378).
+  KEPT DELIBERATELY: party_id, religion and attendance, although tasks 0 and
+  2 ask how much ANOTHER person's party or religion matters. The thing judged
+  is the importance of a characteristic in others, not the respondent's own
+  party or faith; the condition names no persona category; these are
+  ordinary predictors (as IP 9.16's ruling).
+  NOT USED: the Public Affairs profile items PA006 (interest), PA0011 (is one
+  party more conservative), PA0014A (2016 turnout), requested by the
+  proposal as covariates; no persona field exists for them.
+
+
+  JEV (recipe_prep, 27 Nov 2026)
+
+  Accepted: P_COND as the assignment (0.97); AGE, GENDER, EDUC5,
+  RACETHNICITY, EMPLOY, MARITAL, HHSIZE (0.99-1.00); INCOME (0.88); RELIG
+  (0.96); every non-answer verdict on the outcomes (77/98/99) and on
+  PartyID7/IDEO ("Unknown").
+  REVIEW: region REGION4 (0.48, a close call against REGION9); kept, as every
+  AmeriSpeak recipe and the crosswalk. ATTEND "SKIPPED ON WEB" (REVIEW,
+  non_answer 0.42): accepted as a non-answer, it is the panel's skip code (16
+  rows) and the regex agrees. GENDER "Unknown" (REVIEW, 0.82): does not occur.
+  Jev did not flag HHSIZE 6 (it has no label to judge); its top code is a
+  decision made by hand from the HH counts (above).
+  Jev's capped pass did not judge 14 columns (STATE .. HH18OV); read by hand,
+  no missing code occurs in the mapped ones.
+  Section 4: four directives quex did not parse, none gating stimulus text
+  ("BLOCK 2 NOT SHOWN FIRST" gates "Switching subjects.", left out; the
+  three MISSING ones gate the RELIG/ATTEND/PA re-asks, persona only).
+  JEV CHANGED A DECISION: no.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a SocSci210 Base-set study, built on its own
+  terms. US party labels in the first item ("Democratic, Republican,
+  Independent").
+
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): every line word-for-word; all 15 cells equal the data; party and religion in the persona are not the thing judged.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck and ss_stim, 27 Nov 2026): the crosscheck PASSES on
+  rows (6,025), rows per condition and the response distribution; task
+  counts differ (reported, not failed). Ours: 6,025 rows from 2,011
+  participants, 5 conditions, 7 tasks. Theirs: 5 conditions x 5 tasks, one
+  task per arm, each POOLING that arm's three items. Their text is a one-line
+  paraphrase ('You were asked to rate to what extent the characteristic ...
+  influences ...'), with no introduction screen, the item named being the
+  first of the three for every row, and the proposal's scale labels ("1
+  means no influence and 5 means a great deal of influence"), not the fielded
+  "Not important" .. "Very important". Their response totals per arm (e.g.
+  arm 1: 520/288/232/122/46) are the sums of our three cells.
+condition:
+  source_var: P_COND
+  factors: [condition]
+  considered_and_rejected:
+    WEIGHT: "post-stratification weight, not an assignment"
+  arms:
+    # Q 50, Q 78-84
+    - raw: 1
+      condition_num: 0
+      factors: {condition: relationship}
+      text: |-
+        Some characteristics other people possess could play a large role in how much social contact you want to have with them. These characteristics would change whether you want to have any kind of relationship with someone. Other characteristics may not play any role in determining whether you would want to have a relationship with someone.
+
+        You were asked: "How important are the following personal characteristics for whether you would want to have any kind of relationship with that person?"
+        The political party someone supports (e.g., Democratic, Republican, Independent)
+        What someone does for a living
+        Someone’s religion
+        (the characteristics were shown in a random order)
+      items:
+        0:
+          outcome_var: T088_1A
+          outcome_question: |-
+            How important are the following personal characteristics for whether you would want to have any kind of relationship with that person?
+            The political party someone supports (e.g., Democratic, Republican, Independent)
+            Report only your answer for this characteristic.
+        1:
+          outcome_var: T088_1B
+          outcome_question: |-
+            How important are the following personal characteristics for whether you would want to have any kind of relationship with that person?
+            What someone does for a living
+            Report only your answer for this characteristic.
+        2:
+          outcome_var: T088_1C
+          outcome_question: |-
+            How important are the following personal characteristics for whether you would want to have any kind of relationship with that person?
+            Someone’s religion
+            Report only your answer for this characteristic.
+        3: {response_recode: {}}
+        4: {response_recode: {}}
+        5: {response_recode: {}}
+        6: {response_recode: {}}
+    # Q 55, Q 95-101
+    - raw: 2
+      condition_num: 1
+      factors: {condition: values}
+      text: |-
+        Sometimes we want to get an idea about someone else's basic values – the things that are generally most important to them and that they prioritize over time. Some characteristics other people possess could play a large role in what you think about their values. These characteristics would change what you think their values are. Other characteristics may not play any role in determining what you think someone’s values are.
+
+        You were asked: "How important are the following personal characteristics for what you think about that person’s values?"
+        The political party someone supports (e.g., Democratic, Republican, Independent)
+        What someone does for a living
+        Someone's religion
+        (the characteristics were shown in a random order)
+      items:
+        0:
+          outcome_var: T088_2A
+          outcome_question: |-
+            How important are the following personal characteristics for what you think about that person’s values?
+            The political party someone supports (e.g., Democratic, Republican, Independent)
+            Report only your answer for this characteristic.
+        1:
+          outcome_var: T088_2B
+          outcome_question: |-
+            How important are the following personal characteristics for what you think about that person’s values?
+            What someone does for a living
+            Report only your answer for this characteristic.
+        2:
+          outcome_var: T088_2C
+          outcome_question: |-
+            How important are the following personal characteristics for what you think about that person’s values?
+            Someone's religion
+            Report only your answer for this characteristic.
+        3: {response_recode: {}}
+        4: {response_recode: {}}
+        5: {response_recode: {}}
+        6: {response_recode: {}}
+    # Q 60, Q 112-118
+    - raw: 3
+      condition_num: 2
+      factors: {condition: goals}
+      text: |-
+        Sometimes we want to get an idea about someone else's basic goals – the things that they generally want to accomplish and that they spend lots of time and energy on. Some characteristics other people possess could play a large role in what you think about their goals. These characteristics would change what you think their goals are. Other characteristics may not play any role in determining what you think someone’s goals are.
+
+        You were asked: "How important are the following personal characteristics for what you think about that person’s goals?"
+        The political party someone supports (e.g., Democratic, Republican, Independent)
+        What someone does for a living
+        Someone’s religion
+        (the characteristics were shown in a random order)
+      items:
+        0:
+          outcome_var: T088_3A
+          outcome_question: |-
+            How important are the following personal characteristics for what you think about that person’s goals?
+            The political party someone supports (e.g., Democratic, Republican, Independent)
+            Report only your answer for this characteristic.
+        1:
+          outcome_var: T088_3B
+          outcome_question: |-
+            How important are the following personal characteristics for what you think about that person’s goals?
+            What someone does for a living
+            Report only your answer for this characteristic.
+        2:
+          outcome_var: T088_3C
+          outcome_question: |-
+            How important are the following personal characteristics for what you think about that person’s goals?
+            Someone’s religion
+            Report only your answer for this characteristic.
+        3: {response_recode: {}}
+        4: {response_recode: {}}
+        5: {response_recode: {}}
+        6: {response_recode: {}}
+    # Q 65-67, Q 129-135
+    - raw: 4
+      condition_num: 3
+      factors: {condition: goals_to_values}
+      text: |-
+        We can describe people using a variety of different characteristics. Some of these characteristics involve goals – the things that people generally want to accomplish and that they spend lots of time and energy on. Some of these characteristics involve personality traits – people’s general temperament and disposition. And some of these characteristics involve beliefs – what people generally think is true or not true about the world.
+
+        Some characteristics other people possess could play a large role in what you think about their basic values – the things that are generally most important to them and that they prioritize over time. These characteristics would change what you think their values are. Other characteristics may not play any role in determining what you think someone’s values are.
+
+        You were asked: "How important are the following personal characteristics for what you think about that person’s values?"
+        The goals that people generally possess
+        People’s general personality traits
+        People’s general beliefs about how the world works
+        (the characteristics were shown in a random order)
+      items:
+        0: {response_recode: {}}
+        1: {response_recode: {}}
+        2: {response_recode: {}}
+        3:
+          outcome_var: T088_4A
+          outcome_question: |-
+            How important are the following personal characteristics for what you think about that person’s values?
+            The goals that people generally possess
+            Report only your answer for this characteristic.
+        4:
+          outcome_var: T088_4B
+          outcome_question: |-
+            How important are the following personal characteristics for what you think about that person’s values?
+            People’s general personality traits
+            Report only your answer for this characteristic.
+        5:
+          outcome_var: T088_4C
+          outcome_question: |-
+            How important are the following personal characteristics for what you think about that person’s values?
+            People’s general beliefs about how the world works
+            Report only your answer for this characteristic.
+        6: {response_recode: {}}
+    # Q 72-74, Q 147-153
+    - raw: 5
+      condition_num: 4
+      factors: {condition: values_to_relationship}
+      text: |-
+        We can describe people using a variety of different characteristics. Some of these characteristics involve values – the things that people generally feel are important to them and that they prioritize. Some of these characteristics involve personality traits – people’s general temperament and disposition. And some of these characteristics involve beliefs – what people generally think is true or not true about the world.
+
+        Some characteristics other people possess could play a large role in how much social contact you want to have with them. These characteristics would change whether you want to have any kind of relationship with someone. Other characteristics may not play any role in determining whether you would want to have a relationship with someone.
+
+        You were asked: "How important are the following personal characteristics for whether you would want to have any kind of relationship with that person?"
+        People’s general personality traits
+        People’s general values
+        People’s general beliefs about how the world works
+        (the characteristics were shown in a random order)
+      items:
+        0: {response_recode: {}}
+        1: {response_recode: {}}
+        2: {response_recode: {}}
+        3: {response_recode: {}}
+        4:
+          outcome_var: T088_5A
+          outcome_question: |-
+            How important are the following personal characteristics for whether you would want to have any kind of relationship with that person?
+            People’s general personality traits
+            Report only your answer for this characteristic.
+        5:
+          outcome_var: T088_5C
+          outcome_question: |-
+            How important are the following personal characteristics for whether you would want to have any kind of relationship with that person?
+            People’s general beliefs about how the world works
+            Report only your answer for this characteristic.
+        6:
+          outcome_var: T088_5B
+          outcome_question: |-
+            How important are the following personal characteristics for whether you would want to have any kind of relationship with that person?
+            People’s general values
+            Report only your answer for this characteristic.
+
+# Each outcome's question below is its first arm's; every arm that answers it
+# overrides question and variable (see the arms).
+outcomes:
+  - var: T088_1A
+    task_num: 0
+    question: |-
+      How important are the following personal characteristics for whether you would want to have any kind of relationship with that person?
+      The political party someone supports (e.g., Democratic, Republican, Independent)
+      Report only your answer for this characteristic.
+    scale: {min: 1, max: 5, min_label: "Not important", max_label: "Very important"}
+  - var: T088_1B
+    task_num: 1
+    question: |-
+      How important are the following personal characteristics for whether you would want to have any kind of relationship with that person?
+      What someone does for a living
+      Report only your answer for this characteristic.
+    scale: {min: 1, max: 5, min_label: "Not important", max_label: "Very important"}
+  - var: T088_1C
+    task_num: 2
+    question: |-
+      How important are the following personal characteristics for whether you would want to have any kind of relationship with that person?
+      Someone’s religion
+      Report only your answer for this characteristic.
+    scale: {min: 1, max: 5, min_label: "Not important", max_label: "Very important"}
+  - var: T088_4A
+    task_num: 3
+    question: |-
+      How important are the following personal characteristics for what you think about that person’s values?
+      The goals that people generally possess
+      Report only your answer for this characteristic.
+    scale: {min: 1, max: 5, min_label: "Not important", max_label: "Very important"}
+  - var: T088_4B
+    task_num: 4
+    question: |-
+      How important are the following personal characteristics for what you think about that person’s values?
+      People’s general personality traits
+      Report only your answer for this characteristic.
+    scale: {min: 1, max: 5, min_label: "Not important", max_label: "Very important"}
+  - var: T088_4C
+    task_num: 5
+    question: |-
+      How important are the following personal characteristics for what you think about that person’s values?
+      People’s general beliefs about how the world works
+      Report only your answer for this characteristic.
+    scale: {min: 1, max: 5, min_label: "Not important", max_label: "Very important"}
+  - var: T088_5B
+    task_num: 6
+    question: |-
+      How important are the following personal characteristics for whether you would want to have any kind of relationship with that person?
+      People’s general values
+      Report only your answer for this characteristic.
+    scale: {min: 1, max: 5, min_label: "Not important", max_label: "Very important"}
+
+missing_codes: [77, 98, 99]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+# RELIG 1's label is cut off in the file; the full wording is Q's own P_RELIG list (Q 378).
+persona_label_rewrite:
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+
+# HHSIZE 6 is "6 or more" (see notes, PERSONA): left blank rather than claiming exactly six.
+persona_missing:
+  PartyID7: [-1]
+  IDEO: [-1]
+  RELIG: [98]
+  ATTEND: [98]
+  HHSIZE: [6]
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PartyID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND

@@ -1,0 +1,418 @@
+study_id: mp3dr
+source: tess
+title: "Rationales for Workplace Diversity Policies (Bielby, TESS2 118)"
+data_file: TESS2 118_Bielby_Client.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS2 118 (William Bielby; Knowledge Networks / GfK KnowledgePanel, SNO
+  16484), fielded 5-20 October 2012 (response rate report). The .sav has
+  4,175 rows, CaseID unique; PPETHM holds only White, Black and Hispanic
+  (an oversample design: weight2 is "for race comparisons"). Deposit OSF
+  mp3dr, Bielby276.zip (the .sav, the questionnaire "TESS2 118 - Bielby
+  Survey.docx", the response rate report and the GfK methodology), already
+  unpacked beside it. Bielby276.pdf is the proposal, not used for wording.
+
+  Line citations are 1-based line numbers in
+    Q = "TESS2 118 - Bielby Survey.txt" (textutil from the .docx; quex.txt
+        is the same text).
+  PICTURES: word/media/image1.png is referenced only from header2.xml (the
+  page letterhead); no word/charts/. No picture carries a manipulation.
+
+
+  DESIGN
+
+  XTESS118 (Q 43-62): 1 Overcome discrimination/Race focus (705), 2 Create
+  Diversity/Race focus (687), 3 No rationale/Race focus (674), 4-6 the same
+  three for Gender focus (683 / 688 / 738). raw k -> condition_num k-1
+  (SocSci210's numbering of the DATA; see ANSWER KEY). Factors: focus (race
+  | gender), rationale (discrimination | diversity | none).
+  Routing checked: E2_1R..E2_8R are non-blank for every raw 1-3 respondent
+  and blank for every raw 4-6 one; E2_1G..E2_8GA the reverse.
+
+
+  CONDITION TEXT
+
+  THE MANIPULATION SITS IN THE QUESTION (ruling (e), as ejms3, k9bwj): the
+  rationale is a clause opening each of the eight items E2_1..E2_8 (Q
+  94-404), and focus changes the items' own words (racial / gender
+  inequality, racial minorities / women, minority / female employees). Each
+  (arm, item) cell is 'You were asked: "<item as that arm read it>"' (ADDED:
+  'You were asked: ' and the quotation marks). Items 2-8 are preceded by the
+  display Q prints after E2_1 for every arm, "The following questions ask
+  your views about specific things a company might do." (Q 110 / 283), word-for-word; E2_1 came before it and its cell does not carry
+  it. Earlier items are not narrated (each item stands with its own screen,
+  as k9bwj and ejms3). Arm.text is the E2_1 cell; E2_2..E2_8 are per-item
+  condition_text overrides. Where an item's words do not depend on focus
+  (E2_3, E2_4, E2_6, E2_7) the race and gender "none" cells are identical,
+  as fielded; both declare condition_text (QC rule 1's declared-same
+  exemption).
+  FILL JOIN (riskiest wording call): Q writes each item as
+  "[IF 1:In order to minimize racial discrimination/IF 2:...][IF 3:S/IF 1 or
+  2:s]ome companies ...", so the rationale clause and the lower-case "s"
+  are printed with no separator between them. Rendered as "<clause>, some
+  companies ..." (ADDED: the comma and space), the only grammatical reading;
+  the screen's exact separator cannot be confirmed from the deposit (the
+  .sav labels write "[Minimize racial discrimination/Create racial
+  diversity] Some companies"). Q's stray spaces after "IF XTESS118 = 2:" (E2_4R,
+  E2_2G, E2_5G, E2_8G_A) are typography. E2_7R's directive is misspelt "IF
+  XTESS 118= 1"; read as arm 1, like every other item.
+
+
+  OUTCOMES (8 tasks)
+
+  tasks 0-7  E2_1..E2_8, race focus E2_kR, gender focus E2_1G..E2_5G,
+             E2_6GA, E2_7G, E2_8GA (outcome_var per gender cell; the .sav
+             names the questionnaire's E2_6G_A / E2_8G_A as E2_6GA / E2_8GA;
+             their labels and wording match the other items). 1 Strongly
+             favor .. 5 Strongly oppose, mid "Neither favor nor oppose" (Q's
+             options), stored as coded. Question: the item in the arm's own
+             wording (outcome_question per cell).
+  Missing: -1 Refused.
+  NOT BUILT:
+  - S1-S4, I1-I4 (Q 65-87): why there are poor people, a grid asked of
+    everyone BEFORE any arm text (Order_S1..Order_I4 record its random
+    order). Nothing distinguishes the arms there; not part of the
+    experiment.
+  - R1-R5 / G1-G4 (Q 235-257 / 408-426): explanations of racial / sex
+    differences in jobs and income, asked after all eight items, in a
+    recorded random order. A row for them would have to narrate the eight
+    earlier questions; as ejms3's Q5-Q7, not built. (Q prints their scale
+    as codes 1-3 under four labels; the .sav codes 1-4.)
+  - VOTE, Q14: KN items asked of all after the experiment; not outcomes.
+
+
+  PERSONA
+
+  KN KnowledgePanel profile (PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP,
+  PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET) and the
+  merged public-affairs items PARTY7, IDEO, REL1, REL2 (Q 454-640; merged
+  values under these names). Declared missing, each occurs: IDEO -1 (26),
+  REL1 -1 (14), REL2 -1 (14). PARTY7 has no missing code in the file.
+  PPHHSIZE is a plain count (1-15, no top code).
+
+
+  JEV (recipe_prep, 27 Nov 2026)
+
+  Assignment: XTESS118 (0.96), accepted; its value labels are bare digits,
+  so the cell meanings come from Q's table (Q 43-62).
+  Persona accepted: age PPAGE, gender PPGENDER, income PPINCIMP, ethnicity
+  PPETHM, employment PPWORK, marital PPMARIT, religion REL1, household_size
+  PPHHSIZE (0.97-1.00).
+  OVERRULED: education, Jev PPEDUC (0.97); PPEDUCAT kept for consistency
+  with every KN recipe here (the same profile item, coarser).
+  REVIEW, accepted: region PPREG4 (0.55, runner-up ppreg9).
+  Labels: VOTE "Unsure" non_answer (0.96), disagreeing with the regex; VOTE
+  is not built. CAPPED: 44 columns (the order variables and every PP
+  profile column) not asked in the labels pass; read by hand (no missing
+  codes occur in the mapped PP columns).
+  Directives REVIEW: "xtess118=1-3 for E2_1R to R5" (unclear 0.20) and
+  "xtess118=4-6 for E2_1G to G4" (routing_only 0.44) are block routing,
+  confirmed in the data (above); "XTESS 118= 1" (unclear 0.52) is E2_7R's
+  misspelt fill, read as arm 1.
+  Jev changed no decision.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set (SocSci210, stage 1) study. US
+  workplace diversity policy; the race items name "racial minorities", the
+  attribution grids African Americans.
+
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): all 48 item texts word-for-word; 0 mismatches on 32,997 rows; SocSci210's wording is one arm out of place. The comma before 'some companies' is ours (no source shows the separator).
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 27 Nov 2026): 6 conditions x 8 tasks. Their DATA by
+  condition equal ours exactly (E2_1 per condition 700 / 679 / 669 / 674 /
+  686 / 735, and every response count matches raw 1-6 in order). Their TEXT
+  is shifted against it: condition 0 (raw 1, Overcome discrimination) is
+  given the no-rationale wording "Some companies ...", condition 1 (raw 2,
+  Create diversity) the discrimination clause and condition 2 (raw 3, No
+  rationale) the diversity clause, and the same in the gender arms. They
+  also recode the 5-point scale to 1, 2, 3, 5, 7 on a 1-7 scale, write
+  "Some" with a capital after the clause, and leave out E2_6GA and E2_8GA
+  for the gender arms (tasks 5 and 7 empty in conditions 3-5).
+  Crosscheck (27 Nov 2026): conditions 0-2 rows equal exactly (5,581 /
+  5,424 / 5,340) and tasks 0-4 and 6 equal exactly; conditions 3-5 and tasks
+  5 and 7 differ only by the two gender items they omit (our 32,997 - their
+  28,839 = 4,158 = E2_6GA's 2,077 + E2_8GA's 2,081 answered rows);
+  responses differ by their 1-7 recode. FAILS on those; built without --crosscheck.
+
+condition:
+  source_var: XTESS118
+  factors: [focus, rationale]
+  considered_and_rejected:
+    Order_S1: "Order_S1..I4 record the random order of the poverty-attribution grid, asked of everyone before any arm text; that grid is not built (see notes)"
+    Order_S2: "as Order_S1: position of S2 in the pre-treatment poverty grid, which is not built"
+    Order_S3: "as Order_S1: position of S3 in the pre-treatment poverty grid, which is not built"
+    Order_S4: "as Order_S1: position of S4 in the pre-treatment poverty grid, which is not built"
+    Order_I1: "as Order_S1: position of I1 in the pre-treatment poverty grid, which is not built"
+    Order_I2: "as Order_S1: position of I2 in the pre-treatment poverty grid, which is not built"
+    Order_I3: "as Order_S1: position of I3 in the pre-treatment poverty grid, which is not built"
+    Order_I4: "as Order_S1: position of I4 in the pre-treatment poverty grid, which is not built"
+    Order_R1: "Order_R1..R5 / Order_G1..G4 record the random order of the post-treatment attribution grids, which are not built (see notes)"
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {focus: race, rationale: discrimination}
+      text: "You were asked: \"In order to minimize racial discrimination, some companies implement policies to address racial inequality in the workplace. What is your opinion of these efforts?\""
+      items:
+        0:
+          outcome_question: "In order to minimize racial discrimination, some companies implement policies to address racial inequality in the workplace. What is your opinion of these efforts?"
+        1:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to minimize racial discrimination, some companies actively recruit racial minorities to apply for job openings. What is your opinion of this practice?\""
+          outcome_question: "In order to minimize racial discrimination, some companies actively recruit racial minorities to apply for job openings. What is your opinion of this practice?"
+        2:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to minimize racial discrimination, some companies offer voluntary diversity training to their employees. What is your opinion of this practice?\""
+          outcome_question: "In order to minimize racial discrimination, some companies offer voluntary diversity training to their employees. What is your opinion of this practice?"
+        3:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to minimize racial discrimination, some companies have mandatory diversity training of all employees. What is your opinion of this practice?\""
+          outcome_question: "In order to minimize racial discrimination, some companies have mandatory diversity training of all employees. What is your opinion of this practice?"
+        4:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to minimize racial discrimination, some companies provide minority employees with mentors who can assist them with job and career challenges. What is your opinion of this practice?\""
+          outcome_question: "In order to minimize racial discrimination, some companies provide minority employees with mentors who can assist them with job and career challenges. What is your opinion of this practice?"
+        5:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to minimize racial discrimination, some companies try to reduce subjectivity in their employment practices by relying on formal criteria for making decisions about hiring and promotion. What is your opinion of this practice?\""
+          outcome_question: "In order to minimize racial discrimination, some companies try to reduce subjectivity in their employment practices by relying on formal criteria for making decisions about hiring and promotion. What is your opinion of this practice?"
+        6:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to minimize racial discrimination, some companies have a special office or committee that identifies barriers to diversity and works to remove those barriers. What is your opinion of this practice?\""
+          outcome_question: "In order to minimize racial discrimination, some companies have a special office or committee that identifies barriers to diversity and works to remove those barriers. What is your opinion of this practice?"
+        7:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to minimize racial discrimination, some companies establish numerical goals for increasing the number of racial minorities in jobs in which they have been underrepresented. What is your opinion of this practice?\""
+          outcome_question: "In order to minimize racial discrimination, some companies establish numerical goals for increasing the number of racial minorities in jobs in which they have been underrepresented. What is your opinion of this practice?"
+    - raw: 2
+      condition_num: 1
+      factors: {focus: race, rationale: diversity}
+      text: "You were asked: \"In order to create a workplace with more racial diversity, some companies implement policies to address racial inequality in the workplace. What is your opinion of these efforts?\""
+      items:
+        0:
+          outcome_question: "In order to create a workplace with more racial diversity, some companies implement policies to address racial inequality in the workplace. What is your opinion of these efforts?"
+        1:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to create a workplace with more racial diversity, some companies actively recruit racial minorities to apply for job openings. What is your opinion of this practice?\""
+          outcome_question: "In order to create a workplace with more racial diversity, some companies actively recruit racial minorities to apply for job openings. What is your opinion of this practice?"
+        2:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to create a workplace with more racial diversity, some companies offer voluntary diversity training to their employees. What is your opinion of this practice?\""
+          outcome_question: "In order to create a workplace with more racial diversity, some companies offer voluntary diversity training to their employees. What is your opinion of this practice?"
+        3:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to create a workplace with more racial diversity, some companies have mandatory diversity training of all employees. What is your opinion of this practice?\""
+          outcome_question: "In order to create a workplace with more racial diversity, some companies have mandatory diversity training of all employees. What is your opinion of this practice?"
+        4:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to create a workplace with more racial diversity, some companies provide minority employees with mentors who can assist them with job and career challenges. What is your opinion of this practice?\""
+          outcome_question: "In order to create a workplace with more racial diversity, some companies provide minority employees with mentors who can assist them with job and career challenges. What is your opinion of this practice?"
+        5:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to create a workplace with more racial diversity, some companies try to reduce subjectivity in their employment practices by relying on formal criteria for making decisions about hiring and promotion. What is your opinion of this practice?\""
+          outcome_question: "In order to create a workplace with more racial diversity, some companies try to reduce subjectivity in their employment practices by relying on formal criteria for making decisions about hiring and promotion. What is your opinion of this practice?"
+        6:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to create a workplace with more racial diversity, some companies have a special office or committee that identifies barriers to diversity and works to remove those barriers. What is your opinion of this practice?\""
+          outcome_question: "In order to create a workplace with more racial diversity, some companies have a special office or committee that identifies barriers to diversity and works to remove those barriers. What is your opinion of this practice?"
+        7:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to create a workplace with more racial diversity, some companies establish numerical goals for increasing the number of racial minorities in jobs in which they have been underrepresented. What is your opinion of this practice?\""
+          outcome_question: "In order to create a workplace with more racial diversity, some companies establish numerical goals for increasing the number of racial minorities in jobs in which they have been underrepresented. What is your opinion of this practice?"
+    - raw: 3
+      condition_num: 2
+      factors: {focus: race, rationale: none}
+      text: "You were asked: \"Some companies implement policies to address racial inequality in the workplace. What is your opinion of these efforts?\""
+      items:
+        0:
+          outcome_question: "Some companies implement policies to address racial inequality in the workplace. What is your opinion of these efforts?"
+        1:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"Some companies actively recruit racial minorities to apply for job openings. What is your opinion of this practice?\""
+          outcome_question: "Some companies actively recruit racial minorities to apply for job openings. What is your opinion of this practice?"
+        2:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"Some companies offer voluntary diversity training to their employees. What is your opinion of this practice?\""
+          outcome_question: "Some companies offer voluntary diversity training to their employees. What is your opinion of this practice?"
+        3:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"Some companies have mandatory diversity training of all employees. What is your opinion of this practice?\""
+          outcome_question: "Some companies have mandatory diversity training of all employees. What is your opinion of this practice?"
+        4:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"Some companies provide minority employees with mentors who can assist them with job and career challenges. What is your opinion of this practice?\""
+          outcome_question: "Some companies provide minority employees with mentors who can assist them with job and career challenges. What is your opinion of this practice?"
+        5:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"Some companies try to reduce subjectivity in their employment practices by relying on formal criteria for making decisions about hiring and promotion. What is your opinion of this practice?\""
+          outcome_question: "Some companies try to reduce subjectivity in their employment practices by relying on formal criteria for making decisions about hiring and promotion. What is your opinion of this practice?"
+        6:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"Some companies have a special office or committee that identifies barriers to diversity and works to remove those barriers. What is your opinion of this practice?\""
+          outcome_question: "Some companies have a special office or committee that identifies barriers to diversity and works to remove those barriers. What is your opinion of this practice?"
+        7:
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"Some companies establish numerical goals for increasing the number of racial minorities in jobs in which they have been underrepresented. What is your opinion of this practice?\""
+          outcome_question: "Some companies establish numerical goals for increasing the number of racial minorities in jobs in which they have been underrepresented. What is your opinion of this practice?"
+    - raw: 4
+      condition_num: 3
+      factors: {focus: gender, rationale: discrimination}
+      text: "You were asked: \"In order to minimize gender discrimination, some companies implement policies to address gender inequality in the workplace. What is your opinion of these efforts?\""
+      items:
+        0:
+          outcome_var: E2_1G
+          outcome_question: "In order to minimize gender discrimination, some companies implement policies to address gender inequality in the workplace. What is your opinion of these efforts?"
+        1:
+          outcome_var: E2_2G
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to minimize gender discrimination, some companies actively recruit women to apply for job openings. What is your opinion of this practice?\""
+          outcome_question: "In order to minimize gender discrimination, some companies actively recruit women to apply for job openings. What is your opinion of this practice?"
+        2:
+          outcome_var: E2_3G
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to minimize gender discrimination, some companies offer voluntary diversity training to their employees. What is your opinion of this practice?\""
+          outcome_question: "In order to minimize gender discrimination, some companies offer voluntary diversity training to their employees. What is your opinion of this practice?"
+        3:
+          outcome_var: E2_4G
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to minimize gender discrimination, some companies have mandatory diversity training of all employees. What is your opinion of this practice?\""
+          outcome_question: "In order to minimize gender discrimination, some companies have mandatory diversity training of all employees. What is your opinion of this practice?"
+        4:
+          outcome_var: E2_5G
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to minimize gender discrimination, some companies provide female employees with mentors who can assist them with job and career challenges. What is your opinion of this practice?\""
+          outcome_question: "In order to minimize gender discrimination, some companies provide female employees with mentors who can assist them with job and career challenges. What is your opinion of this practice?"
+        5:
+          outcome_var: E2_6GA
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to minimize gender discrimination, some companies try to reduce subjectivity in their employment practices by relying on formal criteria for making decisions about hiring and promotion. What is your opinion of this practice?\""
+          outcome_question: "In order to minimize gender discrimination, some companies try to reduce subjectivity in their employment practices by relying on formal criteria for making decisions about hiring and promotion. What is your opinion of this practice?"
+        6:
+          outcome_var: E2_7G
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to minimize gender discrimination, some companies have a special office or committee that identifies barriers to diversity and works to remove those barriers. What is your opinion of this practice?\""
+          outcome_question: "In order to minimize gender discrimination, some companies have a special office or committee that identifies barriers to diversity and works to remove those barriers. What is your opinion of this practice?"
+        7:
+          outcome_var: E2_8GA
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to minimize gender discrimination, some companies establish numerical goals for increasing the number of women in jobs in which they have been underrepresented. What is your opinion of this practice?\""
+          outcome_question: "In order to minimize gender discrimination, some companies establish numerical goals for increasing the number of women in jobs in which they have been underrepresented. What is your opinion of this practice?"
+    - raw: 5
+      condition_num: 4
+      factors: {focus: gender, rationale: diversity}
+      text: "You were asked: \"In order to create a workplace with more gender diversity, some companies implement policies to address gender inequality in the workplace. What is your opinion of these efforts?\""
+      items:
+        0:
+          outcome_var: E2_1G
+          outcome_question: "In order to create a workplace with more gender diversity, some companies implement policies to address gender inequality in the workplace. What is your opinion of these efforts?"
+        1:
+          outcome_var: E2_2G
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to create a workplace with more gender diversity, some companies actively recruit women to apply for job openings. What is your opinion of this practice?\""
+          outcome_question: "In order to create a workplace with more gender diversity, some companies actively recruit women to apply for job openings. What is your opinion of this practice?"
+        2:
+          outcome_var: E2_3G
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to create a workplace with more gender diversity, some companies offer voluntary diversity training to their employees. What is your opinion of this practice?\""
+          outcome_question: "In order to create a workplace with more gender diversity, some companies offer voluntary diversity training to their employees. What is your opinion of this practice?"
+        3:
+          outcome_var: E2_4G
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to create a workplace with more gender diversity, some companies have mandatory diversity training of all employees. What is your opinion of this practice?\""
+          outcome_question: "In order to create a workplace with more gender diversity, some companies have mandatory diversity training of all employees. What is your opinion of this practice?"
+        4:
+          outcome_var: E2_5G
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to create a workplace with more gender diversity, some companies provide female employees with mentors who can assist them with job and career challenges. What is your opinion of this practice?\""
+          outcome_question: "In order to create a workplace with more gender diversity, some companies provide female employees with mentors who can assist them with job and career challenges. What is your opinion of this practice?"
+        5:
+          outcome_var: E2_6GA
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to create a workplace with more gender diversity, some companies try to reduce subjectivity in their employment practices by relying on formal criteria for making decisions about hiring and promotion. What is your opinion of this practice?\""
+          outcome_question: "In order to create a workplace with more gender diversity, some companies try to reduce subjectivity in their employment practices by relying on formal criteria for making decisions about hiring and promotion. What is your opinion of this practice?"
+        6:
+          outcome_var: E2_7G
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to create a workplace with more gender diversity, some companies have a special office or committee that identifies barriers to diversity and works to remove those barriers. What is your opinion of this practice?\""
+          outcome_question: "In order to create a workplace with more gender diversity, some companies have a special office or committee that identifies barriers to diversity and works to remove those barriers. What is your opinion of this practice?"
+        7:
+          outcome_var: E2_8GA
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"In order to create a workplace with more gender diversity, some companies establish numerical goals for increasing the number of women in jobs in which they have been underrepresented. What is your opinion of this practice?\""
+          outcome_question: "In order to create a workplace with more gender diversity, some companies establish numerical goals for increasing the number of women in jobs in which they have been underrepresented. What is your opinion of this practice?"
+    - raw: 6
+      condition_num: 5
+      factors: {focus: gender, rationale: none}
+      text: "You were asked: \"Some companies implement policies to address gender inequality in the workplace. What is your opinion of these efforts?\""
+      items:
+        0:
+          outcome_var: E2_1G
+          outcome_question: "Some companies implement policies to address gender inequality in the workplace. What is your opinion of these efforts?"
+        1:
+          outcome_var: E2_2G
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"Some companies actively recruit women to apply for job openings. What is your opinion of this practice?\""
+          outcome_question: "Some companies actively recruit women to apply for job openings. What is your opinion of this practice?"
+        2:
+          outcome_var: E2_3G
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"Some companies offer voluntary diversity training to their employees. What is your opinion of this practice?\""
+          outcome_question: "Some companies offer voluntary diversity training to their employees. What is your opinion of this practice?"
+        3:
+          outcome_var: E2_4G
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"Some companies have mandatory diversity training of all employees. What is your opinion of this practice?\""
+          outcome_question: "Some companies have mandatory diversity training of all employees. What is your opinion of this practice?"
+        4:
+          outcome_var: E2_5G
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"Some companies provide female employees with mentors who can assist them with job and career challenges. What is your opinion of this practice?\""
+          outcome_question: "Some companies provide female employees with mentors who can assist them with job and career challenges. What is your opinion of this practice?"
+        5:
+          outcome_var: E2_6GA
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"Some companies try to reduce subjectivity in their employment practices by relying on formal criteria for making decisions about hiring and promotion. What is your opinion of this practice?\""
+          outcome_question: "Some companies try to reduce subjectivity in their employment practices by relying on formal criteria for making decisions about hiring and promotion. What is your opinion of this practice?"
+        6:
+          outcome_var: E2_7G
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"Some companies have a special office or committee that identifies barriers to diversity and works to remove those barriers. What is your opinion of this practice?\""
+          outcome_question: "Some companies have a special office or committee that identifies barriers to diversity and works to remove those barriers. What is your opinion of this practice?"
+        7:
+          outcome_var: E2_8GA
+          condition_text: "The following questions ask your views about specific things a company might do.\n\nYou were asked: \"Some companies establish numerical goals for increasing the number of women in jobs in which they have been underrepresented. What is your opinion of this practice?\""
+          outcome_question: "Some companies establish numerical goals for increasing the number of women in jobs in which they have been underrepresented. What is your opinion of this practice?"
+
+outcomes:
+  - var: E2_1R
+    task_num: 0
+    question: "Some companies implement policies to address racial inequality in the workplace. What is your opinion of these efforts?"
+    scale: {min: 1, max: 5, min_label: "Strongly favor", mid_label: "Neither favor nor oppose", max_label: "Strongly oppose"}
+  - var: E2_2R
+    task_num: 1
+    question: "Some companies actively recruit racial minorities to apply for job openings. What is your opinion of this practice?"
+    scale: {min: 1, max: 5, min_label: "Strongly favor", mid_label: "Neither favor nor oppose", max_label: "Strongly oppose"}
+  - var: E2_3R
+    task_num: 2
+    question: "Some companies offer voluntary diversity training to their employees. What is your opinion of this practice?"
+    scale: {min: 1, max: 5, min_label: "Strongly favor", mid_label: "Neither favor nor oppose", max_label: "Strongly oppose"}
+  - var: E2_4R
+    task_num: 3
+    question: "Some companies have mandatory diversity training of all employees. What is your opinion of this practice?"
+    scale: {min: 1, max: 5, min_label: "Strongly favor", mid_label: "Neither favor nor oppose", max_label: "Strongly oppose"}
+  - var: E2_5R
+    task_num: 4
+    question: "Some companies provide minority employees with mentors who can assist them with job and career challenges. What is your opinion of this practice?"
+    scale: {min: 1, max: 5, min_label: "Strongly favor", mid_label: "Neither favor nor oppose", max_label: "Strongly oppose"}
+  - var: E2_6R
+    task_num: 5
+    question: "Some companies try to reduce subjectivity in their employment practices by relying on formal criteria for making decisions about hiring and promotion. What is your opinion of this practice?"
+    scale: {min: 1, max: 5, min_label: "Strongly favor", mid_label: "Neither favor nor oppose", max_label: "Strongly oppose"}
+  - var: E2_7R
+    task_num: 6
+    question: "Some companies have a special office or committee that identifies barriers to diversity and works to remove those barriers. What is your opinion of this practice?"
+    scale: {min: 1, max: 5, min_label: "Strongly favor", mid_label: "Neither favor nor oppose", max_label: "Strongly oppose"}
+  - var: E2_8R
+    task_num: 7
+    question: "Some companies establish numerical goals for increasing the number of racial minorities in jobs in which they have been underrepresented. What is your opinion of this practice?"
+    scale: {min: 1, max: 5, min_label: "Strongly favor", mid_label: "Neither favor nor oppose", max_label: "Strongly oppose"}
+
+missing_codes: [-1]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+persona_missing:
+  IDEO: [-1]
+  REL1: [-1]
+  REL2: [-1]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: PARTY7
+  ideology: IDEO
+  religion: REL1
+  religious_attendance: REL2

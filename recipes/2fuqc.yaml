@@ -1,0 +1,377 @@
+study_id: 2fuqc
+source: tess
+title: "Self-Enhancement and Expectations of Political Cynicism (Style, TESS 110)"
+data_file: "TESS Style Data.dta"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). The crosscheck PASSES (rows, rows per condition,
+# responses); their one task pools the six statements, see ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 110 (Hillary Style, Stony Brook University; the second block of the
+  Bolsen / Style / Patel omnibus, TESS 109 110 111; NORC AmeriSpeak project 9089), fielded July 8 - August 2, 2022.
+  "TESS Style Data.dta" has 1,601 rows, CaseId unique; it holds this study's
+  items only (the Bolsen and Patel blocks are not in it). Deposit OSF 2fuqc:
+  styleM7.zip, whose eight files sit loose in data/raw/2fuqc/ already (same
+  names and sizes). "M7-Style description.docx" is the proposal, not used for
+  wording.
+  Line citations: Q = "TESS Bolsen Style Patel Simple Questionnaire.docx", P =
+  "... Final Programmed Questionnaire.docx" (textutil to .txt in the maker's
+  scratchpad; 1-based lines of those conversions). Both questionnaires embed
+  only image1.jpeg and image2.png, the NORC/AmeriSpeak cover logos (the same
+  files as every 2021-22 NORC TESS deposit); no picture in the experiment.
+  Derived from both questionnaires and checked equal: the three screens'
+  words are identical in Q (166-219) and P (580-642).
+
+  OMNIBUS: blocks 1-3 (Bolsen, Style, Patel) ran in a randomised order (P
+  "RANDOMIZE BLOCKS 1 thru 3 PROTECT AND RECORD BLOCK ORDER"); the order is
+  not in this file. So some respondents read a Bolsen paragraph on pronouns
+  before this block and some did not, unrecorded; another study's stimulus,
+  not this design, and not rendered (as 3pcdm's Martin block).
+
+
+  DESIGN
+
+  P_STYLE (Q 166-219): 1 Control (546), 2 Condition 1 (532), 3 Condition 2
+  (523), no blanks. One factor, instruction: sincere (the plain question),
+  best_impression ("Please select the answer that you believe will make the
+  best impression on others ..."), worst_impression ("... the worst
+  impression ..."). raw n -> condition_num n-1. Each arm rated the same six
+  statements about politicians, Agree / Disagree, on one grid; "GRID ITEMS,
+  RANDOMIZED", no order variable in the file.
+
+
+  CONDITION TEXT
+
+  The question's own wording is the manipulation (ruling e), so every arm
+  carries its screen narrated as asked: ADDED 'You were asked: "' .. '"'
+  around the instruction (arms 2-3) and the stem, a blank line where P has
+  "[SPACE]"; then the six statements in Q's order, word-for-word; then the
+  ADDED clause "(the statements were shown in a random order)". The control
+  arm saw the same screen without the instruction, so it carries the stem
+  and statements, not the no-stimulus sentinel.
+  Typography: none changed (Q's en dashes kept).
+
+
+  OUTCOMES (6 tasks, one per statement, A-F in Q's order)
+
+  Each cell's question is that arm's instruction (arms 2-3), the stem, the
+  statement, and the ADDED sentence "Report only your answer for this
+  statement." (CONVENTIONS, "One stem, several labelled answer fields").
+  1 Agree, 2 Disagree, stored as coded. 77/98/99 missing (98 occurs).
+
+
+  PERSONA
+
+  NORC AmeriSpeak, as d3zvr / 8khwt: AGE, GENDER, EDUC5, RACETHNICITY,
+  INCOME, MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO,
+  INTERNET, PHONESERVICE, PartyID7, IDEO, RELIG, ATTEND. Declared missing:
+  PartyID7 -1 Unknown (3), IDEO -1 Unknown (21), RELIG 98 (2), ATTEND 98 (9).
+  GENDER's 0 Unknown does not occur. RELIG code 1's label is cut off in the
+  file ("... Presbyterian, Pent"), restored from the AmeriSpeak P_RELIG list
+  (as d3zvr; this omnibus's questionnaire does not print it); RELIG 14
+  "Something else, please specify:" is a real answer (Jev 0.91), its
+  boilerplate removed. HHSIZE has no value labels and tops out at 6, "6 or
+  more" (160 rows): left blank, never "6".
+  The outcomes are cynicism about politicians; party and ideology are
+  ordinary predictors here, not the thing judged.
+  NOT USED: the public-affairs profile items in the file (PA006, PA008,
+  PA009, PA012A-K); no persona field exists for them.
+
+
+  JEV (recipe_prep, 27 Nov 2026)
+
+  Accepted: P_STYLE as the assignment (0.96); AGE, GENDER, RACETHNICITY,
+  EMPLOY, MARITAL, HHSIZE (1.00); EDUC5 (0.98); RELIG (0.99); INCOME (0.87);
+  RELIG 14 as a real answer with boilerplate (0.91).
+  REVIEW: region REGION4 (0.36, a close call); kept, as every AmeriSpeak
+  recipe and the crosswalk.
+  OVERRULED: ATTEND "SKIPPED ON WEB" (REVIEW, Jev answer 0.35, the regex
+  non_answer): declared missing. It is the panel's web-skip code (P's
+  refusal note), not a frequency of attendance.
+  Not used: PA009 "Please specify:" (REVIEW, 0.66): not a persona field.
+  Jev's capped pass did not judge 34 columns (PartyID7, IDEO and every
+  profile column); their labels were read by hand (above).
+  JEV CHANGED A DECISION: no.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a SocSci210 Base-set study, built on its own
+  terms. The statements are about politicians in general and name no
+  country.
+
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): no block-order variable exists; all arms carry the question; all 18 cells equal the data.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck and ss_stim, 27 Nov 2026): the crosscheck PASSES on
+  rows (9,528), rows per condition (3,256 / 3,170 / 3,102) and the response
+  distribution (6,576 Agree, 2,952 Disagree); task counts differ (reported,
+  not failed). Ours: 9,528 rows from 1,598 participants, 3 conditions, 6
+  tasks. Theirs POOL the six statements into one task, and their text reads
+  'You read "<statement>" and then were asked: "<instruction>"', which for
+  arms 2-3 leaves out the question itself ("Do you agree or disagree ...")
+  and for every arm leaves out the other five statements on the grid.
+condition:
+  source_var: P_STYLE
+  factors: [instruction]
+  considered_and_rejected:
+    WEIGHT: "post-stratification weight, not an assignment"
+  arms:
+    # S1
+    - raw: 1
+      condition_num: 0
+      factors: {instruction: sincere}
+      text: |-
+        You were asked: "Do you agree or disagree with the following statements?"
+        Politicians are only interested in getting and maintaining power.
+        Politicians pretend to care more about people than they really do.
+        Our political leaders are prepared to lie to us whenever it suits their purposes.
+        No one can hope to stay honest once they enter politics.
+        Almost all politicians will sell out their ideals or break their promises if it will increase their power.
+        All politicians are bad – some are just worse than others.
+        (the statements were shown in a random order)
+      items:
+        0:
+          outcome_var: S1A
+          outcome_question: |-
+            Do you agree or disagree with the following statements?
+            Politicians are only interested in getting and maintaining power.
+            Report only your answer for this statement.
+        1:
+          outcome_var: S1B
+          outcome_question: |-
+            Do you agree or disagree with the following statements?
+            Politicians pretend to care more about people than they really do.
+            Report only your answer for this statement.
+        2:
+          outcome_var: S1C
+          outcome_question: |-
+            Do you agree or disagree with the following statements?
+            Our political leaders are prepared to lie to us whenever it suits their purposes.
+            Report only your answer for this statement.
+        3:
+          outcome_var: S1D
+          outcome_question: |-
+            Do you agree or disagree with the following statements?
+            No one can hope to stay honest once they enter politics.
+            Report only your answer for this statement.
+        4:
+          outcome_var: S1E
+          outcome_question: |-
+            Do you agree or disagree with the following statements?
+            Almost all politicians will sell out their ideals or break their promises if it will increase their power.
+            Report only your answer for this statement.
+        5:
+          outcome_var: S1F
+          outcome_question: |-
+            Do you agree or disagree with the following statements?
+            All politicians are bad – some are just worse than others.
+            Report only your answer for this statement.
+    # S2
+    - raw: 2
+      condition_num: 1
+      factors: {instruction: best_impression}
+      text: |-
+        You were asked: "Please select the answer that you believe will make the best impression on others – even if this answer does not actually describe your true feelings.
+
+        Do you agree or disagree with the following statements?"
+        Politicians are only interested in getting and maintaining power.
+        Politicians pretend to care more about people than they really do.
+        Our political leaders are prepared to lie to us whenever it suits their purposes.
+        No one can hope to stay honest once they enter politics.
+        Almost all politicians will sell out their ideals or break their promises if it will increase their power.
+        All politicians are bad – some are just worse than others.
+        (the statements were shown in a random order)
+      items:
+        0:
+          outcome_var: S2A
+          outcome_question: |-
+            Please select the answer that you believe will make the best impression on others – even if this answer does not actually describe your true feelings.
+            Do you agree or disagree with the following statements?
+            Politicians are only interested in getting and maintaining power.
+            Report only your answer for this statement.
+        1:
+          outcome_var: S2B
+          outcome_question: |-
+            Please select the answer that you believe will make the best impression on others – even if this answer does not actually describe your true feelings.
+            Do you agree or disagree with the following statements?
+            Politicians pretend to care more about people than they really do.
+            Report only your answer for this statement.
+        2:
+          outcome_var: S2C
+          outcome_question: |-
+            Please select the answer that you believe will make the best impression on others – even if this answer does not actually describe your true feelings.
+            Do you agree or disagree with the following statements?
+            Our political leaders are prepared to lie to us whenever it suits their purposes.
+            Report only your answer for this statement.
+        3:
+          outcome_var: S2D
+          outcome_question: |-
+            Please select the answer that you believe will make the best impression on others – even if this answer does not actually describe your true feelings.
+            Do you agree or disagree with the following statements?
+            No one can hope to stay honest once they enter politics.
+            Report only your answer for this statement.
+        4:
+          outcome_var: S2E
+          outcome_question: |-
+            Please select the answer that you believe will make the best impression on others – even if this answer does not actually describe your true feelings.
+            Do you agree or disagree with the following statements?
+            Almost all politicians will sell out their ideals or break their promises if it will increase their power.
+            Report only your answer for this statement.
+        5:
+          outcome_var: S2F
+          outcome_question: |-
+            Please select the answer that you believe will make the best impression on others – even if this answer does not actually describe your true feelings.
+            Do you agree or disagree with the following statements?
+            All politicians are bad – some are just worse than others.
+            Report only your answer for this statement.
+    # S3
+    - raw: 3
+      condition_num: 2
+      factors: {instruction: worst_impression}
+      text: |-
+        You were asked: "Please select the answer that you believe will make the worst impression on others – even if this answer does not actually describe your true feelings.
+
+        Do you agree or disagree with the following statements?"
+        Politicians are only interested in getting and maintaining power.
+        Politicians pretend to care more about people than they really do.
+        Our political leaders are prepared to lie to us whenever it suits their purposes.
+        No one can hope to stay honest once they enter politics.
+        Almost all politicians will sell out their ideals or break their promises if it will increase their power.
+        All politicians are bad – some are just worse than others.
+        (the statements were shown in a random order)
+      items:
+        0:
+          outcome_var: S3A
+          outcome_question: |-
+            Please select the answer that you believe will make the worst impression on others – even if this answer does not actually describe your true feelings.
+            Do you agree or disagree with the following statements?
+            Politicians are only interested in getting and maintaining power.
+            Report only your answer for this statement.
+        1:
+          outcome_var: S3B
+          outcome_question: |-
+            Please select the answer that you believe will make the worst impression on others – even if this answer does not actually describe your true feelings.
+            Do you agree or disagree with the following statements?
+            Politicians pretend to care more about people than they really do.
+            Report only your answer for this statement.
+        2:
+          outcome_var: S3C
+          outcome_question: |-
+            Please select the answer that you believe will make the worst impression on others – even if this answer does not actually describe your true feelings.
+            Do you agree or disagree with the following statements?
+            Our political leaders are prepared to lie to us whenever it suits their purposes.
+            Report only your answer for this statement.
+        3:
+          outcome_var: S3D
+          outcome_question: |-
+            Please select the answer that you believe will make the worst impression on others – even if this answer does not actually describe your true feelings.
+            Do you agree or disagree with the following statements?
+            No one can hope to stay honest once they enter politics.
+            Report only your answer for this statement.
+        4:
+          outcome_var: S3E
+          outcome_question: |-
+            Please select the answer that you believe will make the worst impression on others – even if this answer does not actually describe your true feelings.
+            Do you agree or disagree with the following statements?
+            Almost all politicians will sell out their ideals or break their promises if it will increase their power.
+            Report only your answer for this statement.
+        5:
+          outcome_var: S3F
+          outcome_question: |-
+            Please select the answer that you believe will make the worst impression on others – even if this answer does not actually describe your true feelings.
+            Do you agree or disagree with the following statements?
+            All politicians are bad – some are just worse than others.
+            Report only your answer for this statement.
+
+outcomes:
+  - var: S1A
+    task_num: 0
+    question: |-
+      Do you agree or disagree with the following statements?
+      Politicians are only interested in getting and maintaining power.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 2, min_label: "Agree", max_label: "Disagree"}
+  - var: S1B
+    task_num: 1
+    question: |-
+      Do you agree or disagree with the following statements?
+      Politicians pretend to care more about people than they really do.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 2, min_label: "Agree", max_label: "Disagree"}
+  - var: S1C
+    task_num: 2
+    question: |-
+      Do you agree or disagree with the following statements?
+      Our political leaders are prepared to lie to us whenever it suits their purposes.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 2, min_label: "Agree", max_label: "Disagree"}
+  - var: S1D
+    task_num: 3
+    question: |-
+      Do you agree or disagree with the following statements?
+      No one can hope to stay honest once they enter politics.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 2, min_label: "Agree", max_label: "Disagree"}
+  - var: S1E
+    task_num: 4
+    question: |-
+      Do you agree or disagree with the following statements?
+      Almost all politicians will sell out their ideals or break their promises if it will increase their power.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 2, min_label: "Agree", max_label: "Disagree"}
+  - var: S1F
+    task_num: 5
+    question: |-
+      Do you agree or disagree with the following statements?
+      All politicians are bad – some are just worse than others.
+      Report only your answer for this statement.
+    scale: {min: 1, max: 2, min_label: "Agree", max_label: "Disagree"}
+
+missing_codes: [77, 98, 99]
+response_recode: {1: 1, 2: 2}
+
+# RELIG 1's label is cut off in the file (AmeriSpeak P_RELIG list wording, as d3zvr);
+# 14 is a real answer wearing the "please specify" instruction.
+persona_label_rewrite:
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+    14: "Something else"
+
+# HHSIZE 6 is "6 or more" (see notes, PERSONA): left blank rather than claiming exactly six.
+persona_missing:
+  PartyID7: [-1]
+  IDEO: [-1]
+  RELIG: [98]
+  ATTEND: [98]
+  HHSIZE: [6]
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PartyID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND

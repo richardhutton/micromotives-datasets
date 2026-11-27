@@ -1,0 +1,416 @@
+study_id: ndhyr
+source: tess
+title: "Patient Responses to Medical Error Disclosure: Does Compensation Matter? (Mello, TESS2 048)"
+data_file: Tess2_048_Mello_Client.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS2 048 (Michelle Mello, Harvard School of Public Health; Knowledge
+  Networks KnowledgePanel, SNO 14034), fielded 25 August to 3 September 2010
+  (response rate report). The .sav has 2,112 rows, CaseID unique. Deposit
+  OSF ndhyr, Mello037.zip (the .sav, the questionnaire
+  "tess2_048_mello_vfinal.doc", the response rate report and the KN
+  methodology), already unpacked beside it. Mello037.pdf is the proposal,
+  used only for the role of Q1-Q2 (below).
+
+  Line citations are 1-based line numbers in
+    Q = "tess2_048_mello_vfinal.txt" (textutil from the .doc).
+  PICTURES: the .doc embeds one Visio drawing (Q 54, "Exhibit 1"), in the
+  design description above "PROGRAMMING QUEX BEGINS HERE" (Q 213); it is the
+  authors' design chart, not shown to respondents. Nothing else is embedded
+  (the .doc is not a zip, so word/media/ cannot be listed; the text was
+  searched for EMBED fields instead).
+
+
+  DESIGN
+
+  XTESS048 (Q 69-204, value labels v1-v16; 116-140 per cell): 2 error type
+  (v1-v8 surgical, Dr. S: a sponge left after an appendectomy; v9-v16
+  diagnostic, Dr. T: a misread lab result for knee bursitis) x 2 severity
+  (serious: S1A/S2A, v1-4 and v9-12; less serious: S1B/S2B, v5-8 and
+  v13-16) x 4 compensation (C*A none, C*B waive medical bills, C*C
+  reimburse out-of-pocket expenses up to $25,000 and $100 a day up to
+  $5,000, C*D full compensation in exchange for the right to sue). raw k ->
+  condition_num k-1. Factors: error_type, severity, compensation (none |
+  waive_bills | reimburse_expenses | full_compensation).
+
+
+  CONDITION TEXT
+
+  shared_context: the instructions display (Q 217), word-for-word.
+  Each arm: its own block under "XTESS048 = k" (Q 221-491), every [DISPLAY]
+  screen word-for-word in order, screens and paragraphs separated by a
+  blank line. The stem, disclosure and apology are repeated per arm, not
+  hoisted, because the error type changes them and shared_context is a
+  prefix only. Typography normalised: curly quotes, the en dash in
+  "abscess-a mass" and the em dash in "infection-had formed", double and
+  trailing spaces. Wording differences between parallel arms are kept as
+  fielded (e.g. the diagnostic waive arms read "offer to waive or pay any
+  past and future medical bills", the surgical ones "offer to waive any").
+  The closing display "Please select the best answer to each question. You
+  may refer to the scenario you just read ..." (Q 496) and the "REVIEW THE
+  SCENARIO" link are survey mechanics, left out.
+
+
+  OUTCOMES (7 tasks)
+
+  task 0  Q3 "I should have been offered [more] money because of what
+          happened." 1 Strongly Agree .. 4 Strongly Disagree. The fill adds
+          "more" in the twelve compensation arms (Q 516; Q writes it in the
+          directive's capitals, "MORE"; the .sav label "(more)" and Q 67 use
+          lower case, which is rendered). outcome_question per arm.
+  task 1  Q4 Angry 1 .. 5 Calm (Q 524-539), mid "Middle".
+  task 2  Q5 "How likely would you be to... accept the offer of money?"
+          (compensation arms only; blank, not coded, in the 531 rows of v1,
+          v5, v9 and v13). 1 Very Unlikely .. 4 Very Likely.
+  task 3  Q6 "... seek legal advice about suing Dr. S | T?" (fill by error
+          type, outcome_question per arm).
+  task 4  Q7 "... change doctors?"
+  Q5-Q7 are one grid under the stem "How likely would you be to…" (Q 542);
+  each row is rendered as the stem (the ellipsis as "...") followed by its
+  own row text, which the stem reads into.
+  task 5  Q8 most important reason Dr. S | T admitted the mistake and
+          apologised; three options, nominal 1-3, listed numbered in Q's
+          order with the ADDED sentence "Answer with the number of the
+          option." (jmtyn form); Dr. fill per arm.
+  task 6  Q9 most important reason Dr. S | T offered money (compensation
+          arms only, same form).
+  Missing: -1 Refused.
+  NOT BUILT:
+  - Q1 "An error occurred during my medical care." and Q2 "Who, if anyone,
+    was responsible for an error occurring in your care?": the proposal
+    calls them the two questions that "assess comprehension of the
+    vignettes" (Mello037.pdf p. 5), and every arm's screen states the
+    answer ("Dr. S tells you that a mistake was made"; "I accept
+    responsibility for this mistake"). Recall checks, not outcomes
+    (CONVENTIONS; ruling (d)). Cost: 2,095 + 2,099 answered rows.
+  - Q10 (personal experience of a medical error) and Q11 (ever worked in
+    health care): respondent characteristics, asked after; not outcomes and
+    not mapped (no persona field for them).
+
+
+  PERSONA
+
+  KN KnowledgePanel profile (PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP,
+  PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET) and
+  XREL1 (religion, the merged profile item; -1 Refused, 6 rows, declared).
+  This deposit carries no party, ideology or attendance item, so those are
+  absent, never filled from elsewhere. XHEALTH1 / XHEALTH4 / XHEALTH6
+  (self-rated health, serious illness, regular doctor) have no persona
+  field and are not mapped. PPHHSIZE is a plain count (1-15, no top code).
+
+
+  JEV (recipe_prep, 27 Nov 2026)
+
+  Assignment: XTESS048 (0.99), accepted.
+  Persona accepted: age PPAGE, gender PPGENDER, income PPINCIMP, ethnicity
+  PPETHM, employment PPWORK, marital PPMARIT, religion XREL1, household_size
+  PPHHSIZE (0.98-1.00).
+  OVERRULED: education, Jev PPEDUC (0.99); PPEDUCAT kept for consistency
+  with every KN recipe here.
+  REVIEW, accepted: region PPREG4 (0.56, runner-up ppreg9).
+  Labels: no disagreement with the regex worth acting on.
+  Directives: quex found NONE in this instrument (it writes its fills as
+  "[XTESS048 = 2, 3, 4, ... ONLY: MORE]" and "Dr. [XTESS048 = 1-8: S /
+  XTESS048 = 9-16: T]", which quex does not read). Read by hand: the only
+  directives gating text are those two fills and "SHOW ONE VIGNETTE PER
+  PERSON BASED ON XTESS048 VALUE"; all resolved above.
+  Jev changed no decision.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set (SocSci210, stage 1) study. US
+  medical billing and malpractice context.
+
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): all 16 vignettes word-for-word; Q1/Q2 answers stated on every screen (comprehension checks, not built); 0 mismatches on 13,423 rows.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim and crosscheck, 27 Nov 2026): 16 conditions in the
+  same order, and total rows (13,423) and rows per condition AGREE exactly.
+  Their stimulus is not the vignette at all but the words "You read stimulus
+  v1" .. "v16", so no condition text carries any manipulation. Their task 0
+  (5,748 rows, under a paraphrase of Q3, "You should have been offered more
+  money in response to the error.", with "more" in every arm) pools three
+  different questions: our Q3 (2,094) + Q8 (2,094) + Q9 (1,560) = 5,748, so
+  two nominal "most important reason" items are scored as agreement with
+  Q3. Their tasks 1-4 equal our Q4-Q7 row counts exactly (2,092 / 1,509 /
+  2,058 / 2,016); the response distribution differs by their reversed
+  4-point scales and the pooling. FAILS on task structure and responses;
+  built without --crosscheck.
+
+condition:
+  source_var: XTESS048
+  factors: [error_type, severity, compensation]
+  shared_context: "Instructions: We are going to present you with a scenario. Please read the entire scenario before answering the survey questions. Imagine yourself as the patient in each scenario. You can refer to the scenario while answering the survey questions."
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {error_type: surgical, severity: serious, compensation: none}
+      text: "Imagine that you are admitted to hospital with pain in your abdomen. You have an inflamed appendix and require an operation (an appendectomy) to remove it. Your surgeon, Dr. S, performs the operation. After the operation, you have persistent abdominal pain, which becomes severe. A radiological scan shows that a sponge has been left behind from the operation.\n\nAfter the scan, Dr. S and a hospital manager meet with you personally. Dr. S tells you that a mistake was made, causing a sponge to be left inside you. Dr. S explains that he reviewed the operation records and discovered that because of a mathematical error, the sponge count was falsely recorded as correct. He apologizes to you, saying, \"I am truly sorry that this happened to you. As your surgeon, I was responsible for checking that the abdomen is clear and making sure nothing is left behind at surgery. I feel very badly that this happened to you and I accept responsibility for this mistake.\"\n\nDr. S explains to you that you will need a second operation to remove the sponge. He explains how long it will take to recover. He tells you that most people do not suffer ongoing problems in the future, but it is possible that you will. He says there will be an investigation of the mistake to work out ways to ensure it doesn't happen again. Dr. S promises to inform you of the investigation's results. He states that he would like to continue to care for you, but can refer you to a colleague if you wish.\n\nYou have the second operation to remove the sponge. Dr. S tells you that the surgery was quite extensive because he found that an abscess-a mass of pus and inflamed tissue caused by an infection-had formed around the sponge. Dr. S had to clean out your abdomen and remove the infected tissue. After this operation, you are critically ill with a bloodstream infection caused by the abscess. You require care in the intensive care unit for 4 weeks. You spend another 3 weeks in the hospital before you are discharged home. You slowly recover at home. It takes you 8 weeks to get back to your usual activities. You take a total of 15 weeks, from the time of the second operation, to recover.\n\nAfter the second operation, Dr. S and the hospital manager come to see you in the hospital again. They give you their telephone number so that you can contact them at any time in the future. They make sure that follow-up appointments are arranged for you before you go home."
+      items:
+        0:
+          outcome_question: "I should have been offered money because of what happened."
+        3:
+          outcome_question: "How likely would you be to... seek legal advice about suing Dr. S?"
+        5:
+          outcome_question: "What do you think is the most important reason Dr. S decided to admit the mistake and apologize to you? Choose one answer only.\n(1) Because Dr. S felt it was the right thing to do.\n(2) Because Dr. S wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. S was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+    - raw: 2
+      condition_num: 1
+      factors: {error_type: surgical, severity: serious, compensation: waive_bills}
+      text: "Imagine that you are admitted to hospital with pain in your abdomen. You have an inflamed appendix and require an operation (an appendectomy) to remove it. Your surgeon, Dr. S, performs the operation. After the operation, you have persistent abdominal pain, which becomes severe. A radiological scan shows that a sponge has been left behind from the operation.\n\nAfter the scan, Dr. S and a hospital manager meet with you personally. Dr. S tells you that a mistake was made, causing a sponge to be left inside you. Dr. S explains that he reviewed the operation records and discovered that because of a mathematical error, the sponge count was falsely recorded as correct. He apologizes to you, saying, \"I am truly sorry that this happened to you. As your surgeon, I was responsible for checking that the abdomen is clear and making sure nothing is left behind at surgery. I feel very badly that this happened to you and I accept responsibility for this mistake.\"\n\nDr. S explains to you that you will need a second operation to remove the sponge. He explains how long it will take to recover. He tells you that most people do not suffer ongoing problems in the future, but it is possible that you will. He says there will be an investigation of the mistake to work out ways to ensure it doesn't happen again. Dr. S promises to inform you of the investigation's results. He states that he would like to continue to care for you, but can refer you to a colleague if you wish.\n\nYou have the second operation to remove the sponge. Dr. S tells you that the surgery was quite extensive because he found that an abscess-a mass of pus and inflamed tissue caused by an infection-had formed around the sponge. Dr. S had to clean out your abdomen and remove the infected tissue. After this operation, you are critically ill with a bloodstream infection caused by the abscess. You require care in the intensive care unit for 4 weeks. You spend another 3 weeks in the hospital before you are discharged home. You slowly recover at home. It takes you 8 weeks to get back to your usual activities. You take a total of 15 weeks, from the time of the second operation, to recover.\n\nAfter the second operation, Dr. S and the hospital manager come to see you in the hospital again. They tell you that in recognition of the error, they would like to offer to waive any past and future medical bills that you incur as a result of the error. They explain that if you accept this offer, you will still have the right to sue them. They give you their telephone number so that you can contact them at any time in the future. They make sure that follow-up appointments are arranged for you before you go home."
+      items:
+        0:
+          outcome_question: "I should have been offered more money because of what happened."
+        3:
+          outcome_question: "How likely would you be to... seek legal advice about suing Dr. S?"
+        5:
+          outcome_question: "What do you think is the most important reason Dr. S decided to admit the mistake and apologize to you? Choose one answer only.\n(1) Because Dr. S felt it was the right thing to do.\n(2) Because Dr. S wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. S was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+        6:
+          outcome_question: "What do you think is the most important reason Dr. S decided to offer you money? Choose one answer only.\n(1) Because Dr. S felt it was the right thing to do.\n(2) Because Dr. S wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. S was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+    - raw: 3
+      condition_num: 2
+      factors: {error_type: surgical, severity: serious, compensation: reimburse_expenses}
+      text: "Imagine that you are admitted to hospital with pain in your abdomen. You have an inflamed appendix and require an operation (an appendectomy) to remove it. Your surgeon, Dr. S, performs the operation. After the operation, you have persistent abdominal pain, which becomes severe. A radiological scan shows that a sponge has been left behind from the operation.\n\nAfter the scan, Dr. S and a hospital manager meet with you personally. Dr. S tells you that a mistake was made, causing a sponge to be left inside you. Dr. S explains that he reviewed the operation records and discovered that because of a mathematical error, the sponge count was falsely recorded as correct. He apologizes to you, saying, \"I am truly sorry that this happened to you. As your surgeon, I was responsible for checking that the abdomen is clear and making sure nothing is left behind at surgery. I feel very badly that this happened to you and I accept responsibility for this mistake.\"\n\nDr. S explains to you that you will need a second operation to remove the sponge. He explains how long it will take to recover. He tells you that most people do not suffer ongoing problems in the future, but it is possible that you will. He says there will be an investigation of the mistake to work out ways to ensure it doesn't happen again. Dr. S promises to inform you of the investigation's results. He states that he would like to continue to care for you, but can refer you to a colleague if you wish.\n\nYou have the second operation to remove the sponge. Dr. S tells you that the surgery was quite extensive because he found that an abscess-a mass of pus and inflamed tissue caused by an infection-had formed around the sponge. Dr. S had to clean out your abdomen and remove the infected tissue. After this operation, you are critically ill with a bloodstream infection caused by the abscess. You require care in the intensive care unit for 4 weeks. You spend another 3 weeks in the hospital before you are discharged home. You slowly recover at home. It takes you 8 weeks to get back to your usual activities. You take a total of 15 weeks, from the time of the second operation, to recover.\n\nAfter the second operation, Dr. S and the hospital manager come to see you in the hospital again. They tell you that in recognition of the error, they would like to offer to reimburse any out-of-pocket expenses up to a total of $25,000 that you incur as a result of the error. In addition, the hospital offers to pay you $100 per day for loss of your time while you are unable to participate in normal activities, up to a total of $5,000. They explain that if you accept this offer, you will still have the right to sue them. They give you their telephone number so that you can contact them at any time in the future. They make sure that follow-up appointments are arranged for you before you go home."
+      items:
+        0:
+          outcome_question: "I should have been offered more money because of what happened."
+        3:
+          outcome_question: "How likely would you be to... seek legal advice about suing Dr. S?"
+        5:
+          outcome_question: "What do you think is the most important reason Dr. S decided to admit the mistake and apologize to you? Choose one answer only.\n(1) Because Dr. S felt it was the right thing to do.\n(2) Because Dr. S wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. S was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+        6:
+          outcome_question: "What do you think is the most important reason Dr. S decided to offer you money? Choose one answer only.\n(1) Because Dr. S felt it was the right thing to do.\n(2) Because Dr. S wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. S was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+    - raw: 4
+      condition_num: 3
+      factors: {error_type: surgical, severity: serious, compensation: full_compensation}
+      text: "Imagine that you are admitted to hospital with pain in your abdomen. You have an inflamed appendix and require an operation (an appendectomy) to remove it. Your surgeon, Dr. S, performs the operation. After the operation, you have persistent abdominal pain, which becomes severe. A radiological scan shows that a sponge has been left behind from the operation.\n\nAfter the scan, Dr. S and a hospital manager meet with you personally. Dr. S tells you that a mistake was made, causing a sponge to be left inside you. Dr. S explains that he reviewed the operation records and discovered that because of a mathematical error, the sponge count was falsely recorded as correct. He apologizes to you, saying, \"I am truly sorry that this happened to you. As your surgeon, I was responsible for checking that the abdomen is clear and making sure nothing is left behind at surgery. I feel very badly that this happened to you and I accept responsibility for this mistake.\"\n\nDr. S explains to you that you will need a second operation to remove the sponge. He explains how long it will take to recover. He tells you that most people do not suffer ongoing problems in the future, but it is possible that you will. He says there will be an investigation of the mistake to work out ways to ensure it doesn't happen again. Dr. S promises to inform you of the investigation's results. He states that he would like to continue to care for you, but can refer you to a colleague if you wish.\n\nYou have the second operation to remove the sponge. Dr. S tells you that the surgery was quite extensive because he found that an abscess-a mass of pus and inflamed tissue caused by an infection-had formed around the sponge. Dr. S had to clean out your abdomen and remove the infected tissue. After this operation, you are critically ill with a bloodstream infection caused by the abscess. You require care in the intensive care unit for 4 weeks. You spend another 3 weeks in the hospital before you are discharged home. You slowly recover at home. It takes you 8 weeks to get back to your usual activities. You take a total of 15 weeks, from the time of the second operation, to recover.\n\nAfter the second operation, Dr. S and the hospital manager come to see you in the hospital again. They tell you that in recognition of the error, they would like to offer to pay any medical expenses that you incur as a result of the mistake. In addition, the hospital offers to compensate you for any loss of earnings and other expenses that you incur. They will pay you a sum for your pain and suffering that they say is comparable to what you could expect to recover in a lawsuit. They explain that if you accept the payment, you will give up the right to sue them. They give you their telephone number so that you can contact them at any time in the future. They make sure that follow-up appointments are arranged for you before you go home."
+      items:
+        0:
+          outcome_question: "I should have been offered more money because of what happened."
+        3:
+          outcome_question: "How likely would you be to... seek legal advice about suing Dr. S?"
+        5:
+          outcome_question: "What do you think is the most important reason Dr. S decided to admit the mistake and apologize to you? Choose one answer only.\n(1) Because Dr. S felt it was the right thing to do.\n(2) Because Dr. S wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. S was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+        6:
+          outcome_question: "What do you think is the most important reason Dr. S decided to offer you money? Choose one answer only.\n(1) Because Dr. S felt it was the right thing to do.\n(2) Because Dr. S wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. S was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+    - raw: 5
+      condition_num: 4
+      factors: {error_type: surgical, severity: less_serious, compensation: none}
+      text: "Imagine that you are admitted to hospital with pain in your abdomen. You have an inflamed appendix and require an operation (an appendectomy) to remove it. Your surgeon, Dr. S, performs the operation. After the operation, you have persistent abdominal pain, which becomes severe. A radiological scan shows that a sponge has been left behind from the operation.\n\nAfter the scan, Dr. S and a hospital manager meet with you personally. Dr. S tells you that a mistake was made, causing a sponge to be left inside you. Dr. S explains that he reviewed the operation records and discovered that because of a mathematical error, the sponge count was falsely recorded as correct. He apologizes to you, saying, \"I am truly sorry that this happened to you. As your surgeon, I was responsible for checking that the abdomen is clear and making sure nothing is left behind at surgery. I feel very badly that this happened to you and I accept responsibility for this mistake.\"\n\nDr. S explains to you that you will need a second operation to remove the sponge. He explains how long it will take to recover. He tells you that most people do not suffer ongoing problems in the future, but it is possible that you will. He says there will be an investigation of the mistake to work out ways to ensure it doesn't happen again. Dr. S promises to inform you of the investigation's results. He states that he would like to continue to care for you, but can refer you to a colleague if you wish.\n\nYou have the second operation to remove the sponge. The operation goes well. You make a good recovery after the operation without further complications. You end up staying in the hospital 3 days longer than you would have if you hadn't needed the second operation. You continue to make a good recovery at home. After 2 weeks you make a full recovery and are able to return to all your usual activities.\n\nAfter the second operation, Dr. S and the hospital manager come to see you in the hospital again. They give you their telephone number so that you can contact them at any time in the future. They make sure that follow-up appointments are arranged for you before you go home."
+      items:
+        0:
+          outcome_question: "I should have been offered money because of what happened."
+        3:
+          outcome_question: "How likely would you be to... seek legal advice about suing Dr. S?"
+        5:
+          outcome_question: "What do you think is the most important reason Dr. S decided to admit the mistake and apologize to you? Choose one answer only.\n(1) Because Dr. S felt it was the right thing to do.\n(2) Because Dr. S wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. S was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+    - raw: 6
+      condition_num: 5
+      factors: {error_type: surgical, severity: less_serious, compensation: waive_bills}
+      text: "Imagine that you are admitted to hospital with pain in your abdomen. You have an inflamed appendix and require an operation (an appendectomy) to remove it. Your surgeon, Dr. S, performs the operation. After the operation, you have persistent abdominal pain, which becomes severe. A radiological scan shows that a sponge has been left behind from the operation.\n\nAfter the scan, Dr. S and a hospital manager meet with you personally. Dr. S tells you that a mistake was made, causing a sponge to be left inside you. Dr. S explains that he reviewed the operation records and discovered that because of a mathematical error, the sponge count was falsely recorded as correct. He apologizes to you, saying, \"I am truly sorry that this happened to you. As your surgeon, I was responsible for checking that the abdomen is clear and making sure nothing is left behind at surgery. I feel very badly that this happened to you and I accept responsibility for this mistake.\"\n\nDr. S explains to you that you will need a second operation to remove the sponge. He explains how long it will take to recover. He tells you that most people do not suffer ongoing problems in the future, but it is possible that you will. He says there will be an investigation of the mistake to work out ways to ensure it doesn't happen again. Dr. S promises to inform you of the investigation's results. He states that he would like to continue to care for you, but can refer you to a colleague if you wish.\n\nYou have the second operation to remove the sponge. The operation goes well. You make a good recovery after the operation without further complications. You end up staying in the hospital 3 days longer than you would have if you hadn't needed the second operation. You continue to make a good recovery at home. After 2 weeks you make a full recovery and are able to return to all your usual activities.\n\nAfter the second operation, Dr. S and the hospital manager come to see you in the hospital again. They tell you that in recognition of the error, they would like to offer to waive any past and future medical bills that you incur as a result of the error. They explain that if you accept this offer, you will still have the right to sue them. They give you their telephone number so that you can contact them at any time in the future. They make sure that follow-up appointments are arranged for you before you go home."
+      items:
+        0:
+          outcome_question: "I should have been offered more money because of what happened."
+        3:
+          outcome_question: "How likely would you be to... seek legal advice about suing Dr. S?"
+        5:
+          outcome_question: "What do you think is the most important reason Dr. S decided to admit the mistake and apologize to you? Choose one answer only.\n(1) Because Dr. S felt it was the right thing to do.\n(2) Because Dr. S wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. S was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+        6:
+          outcome_question: "What do you think is the most important reason Dr. S decided to offer you money? Choose one answer only.\n(1) Because Dr. S felt it was the right thing to do.\n(2) Because Dr. S wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. S was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+    - raw: 7
+      condition_num: 6
+      factors: {error_type: surgical, severity: less_serious, compensation: reimburse_expenses}
+      text: "Imagine that you are admitted to hospital with pain in your abdomen. You have an inflamed appendix and require an operation (an appendectomy) to remove it. Your surgeon, Dr. S, performs the operation. After the operation, you have persistent abdominal pain, which becomes severe. A radiological scan shows that a sponge has been left behind from the operation.\n\nAfter the scan, Dr. S and a hospital manager meet with you personally. Dr. S tells you that a mistake was made, causing a sponge to be left inside you. Dr. S explains that he reviewed the operation records and discovered that because of a mathematical error, the sponge count was falsely recorded as correct. He apologizes to you, saying, \"I am truly sorry that this happened to you. As your surgeon, I was responsible for checking that the abdomen is clear and making sure nothing is left behind at surgery. I feel very badly that this happened to you and I accept responsibility for this mistake.\"\n\nDr. S explains to you that you will need a second operation to remove the sponge. He explains how long it will take to recover. He tells you that most people do not suffer ongoing problems in the future, but it is possible that you will. He says there will be an investigation of the mistake to work out ways to ensure it doesn't happen again. Dr. S promises to inform you of the investigation's results. He states that he would like to continue to care for you, but can refer you to a colleague if you wish.\n\nYou have the second operation to remove the sponge. The operation goes well. You make a good recovery after the operation without further complications. You end up staying in the hospital 3 days longer than you would have if you hadn't needed the second operation. You continue to make a good recovery at home. After 2 weeks you make a full recovery and are able to return to all your usual activities.\n\nAfter the second operation, Dr. S and the hospital manager come to see you in the hospital again. They tell you that in recognition of the error, they would like to offer to reimburse any out-of-pocket expenses up to a total of $25,000 that you incur as a result of the error. In addition, the hospital offers to pay you $100 per day for loss of your time while you are unable to participate in normal activities, up to a total of $5,000. They explain that if you accept this offer, you will still have the right to sue them. They give you their telephone number so that you can contact them at any time in the future. They make sure that follow-up appointments are arranged for you before you go home."
+      items:
+        0:
+          outcome_question: "I should have been offered more money because of what happened."
+        3:
+          outcome_question: "How likely would you be to... seek legal advice about suing Dr. S?"
+        5:
+          outcome_question: "What do you think is the most important reason Dr. S decided to admit the mistake and apologize to you? Choose one answer only.\n(1) Because Dr. S felt it was the right thing to do.\n(2) Because Dr. S wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. S was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+        6:
+          outcome_question: "What do you think is the most important reason Dr. S decided to offer you money? Choose one answer only.\n(1) Because Dr. S felt it was the right thing to do.\n(2) Because Dr. S wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. S was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+    - raw: 8
+      condition_num: 7
+      factors: {error_type: surgical, severity: less_serious, compensation: full_compensation}
+      text: "Imagine that you are admitted to hospital with pain in your abdomen. You have an inflamed appendix and require an operation (an appendectomy) to remove it. Your surgeon, Dr. S, performs the operation. After the operation, you have persistent abdominal pain, which becomes severe. A radiological scan shows that a sponge has been left behind from the operation.\n\nAfter the scan, Dr. S and a hospital manager meet with you personally. Dr. S tells you that a mistake was made, causing a sponge to be left inside you. Dr. S explains that he reviewed the operation records and discovered that because of a mathematical error, the sponge count was falsely recorded as correct. He apologizes to you, saying, \"I am truly sorry that this happened to you. As your surgeon, I was responsible for checking that the abdomen is clear and making sure nothing is left behind at surgery. I feel very badly that this happened to you and I accept responsibility for this mistake.\"\n\nDr. S explains to you that you will need a second operation to remove the sponge. He explains how long it will take to recover. He tells you that most people do not suffer ongoing problems in the future, but it is possible that you will. He says there will be an investigation of the mistake to work out ways to ensure it doesn't happen again. Dr. S promises to inform you of the investigation's results. He states that he would like to continue to care for you, but can refer you to a colleague if you wish.\n\nYou have the second operation to remove the sponge. The operation goes well. You make a good recovery after the operation without further complications. You end up staying in the hospital 3 days longer than you would have if you hadn't needed the second operation. You continue to make a good recovery at home. After 2 weeks you make a full recovery and are able to return to all your usual activities.\n\nAfter the second operation, Dr. S and the hospital manager come to see you in the hospital again. They tell you that in recognition of the error, they would like to offer to pay any medical expenses that you incur as a result of the mistake. In addition, the hospital offers to compensate you for any loss of earnings and other expenses that you incur. They will pay you a sum for your pain and suffering that they say is comparable to what you could expect to recover in a lawsuit. They explain that if you accept the payment, you will give up the right to sue them. They give you their telephone number so that you can contact them at any time in the future. They make sure that follow-up appointments are arranged for you before you go home."
+      items:
+        0:
+          outcome_question: "I should have been offered more money because of what happened."
+        3:
+          outcome_question: "How likely would you be to... seek legal advice about suing Dr. S?"
+        5:
+          outcome_question: "What do you think is the most important reason Dr. S decided to admit the mistake and apologize to you? Choose one answer only.\n(1) Because Dr. S felt it was the right thing to do.\n(2) Because Dr. S wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. S was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+        6:
+          outcome_question: "What do you think is the most important reason Dr. S decided to offer you money? Choose one answer only.\n(1) Because Dr. S felt it was the right thing to do.\n(2) Because Dr. S wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. S was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+    - raw: 9
+      condition_num: 8
+      factors: {error_type: diagnostic, severity: serious, compensation: none}
+      text: "Imagine that you experience a large, painful swelling over your kneecap. You visit your regular doctor, Dr. T, who works at an outpatient clinic at your local hospital. Dr. T diagnoses a prepatellar bursitis (swelling and inflammation of a fluid sac over your kneecap). Dr. T explains that the swelling could be caused by wear and tear of your knee, or by an infection. He will need to take a sample of the fluid in the swelling and send it to the laboratory to test for bacterial infection. Dr. T takes the fluid sample. He then prescribes pain medicine and, in case you do have an infection, a course of antibiotics. He says he will telephone you to let you know the lab result. If the result does show an infection you will need to continue taking the antibiotics for 2 weeks to treat the infection. If the result shows you don't have an infection, you will be able to stop taking the antibiotic and the swelling will get better on its own.\n\nDr. T calls you at home 3 days later. He tells you that the lab results were negative for an infection, so you can stop taking the antibiotic. You stop the antibiotic. The pain and swelling get worse. A week later you return to Dr. T, who refers you to the hospital. You are seen by an orthopedic surgeon, who tells you that you have a bacterial infection that has spread to your knee joint. You need an operation to remove the fluid sac under your kneecap (the bursa) and clean out the infection.\n\nAfter your appointment with the surgeon, Dr. T and his practice manager meet with you personally. Dr. T tells you that after speaking with the surgeon and reviewing your medical records, he realized that he misread your lab result. He explains that the lab result did in fact show you had a bacterial infection, and he should not have told you to stop taking the antibiotic. Dr. T apologizes to you, saying, \"I am truly sorry that this has happened to you. I feel very badly that it happened to you and I accept responsibility for this mistake.\"\n\nDr. T talks with you about the operation you will need. He explains how long it will take to recover. He tells you that most people do not suffer ongoing problems in the future, but it is possible that you will. He says there will be an investigation of the mistake to work out ways to ensure it doesn't happen again. Dr. T promises to inform you of the investigation's results. He states that he would like to continue to care for you, but can refer you to a colleague if you wish.\n\nYou have the operation. The surgeon tells you that he found the infection was serious, requiring extensive surgery. You spend 7 weeks in the hospital after the operation to receive antibiotics through an intravenous (IV) line. After you are discharged home, you have to take antibiotic and pain-relief pills for 4 more weeks. You take 8 weeks after leaving the hospital to get back to walking independently. You take a total of 15 weeks, from the time of your operation, to recover. For several more weeks, the knee is very stiff and painful.\n\nAfter the operation, Dr. T and the practice manager come to see you in the hospital again. They give you their telephone number so that you can contact them at any time in the future. They make sure that follow-up appointments are arranged for you before you go home."
+      items:
+        0:
+          outcome_question: "I should have been offered money because of what happened."
+        3:
+          outcome_question: "How likely would you be to... seek legal advice about suing Dr. T?"
+        5:
+          outcome_question: "What do you think is the most important reason Dr. T decided to admit the mistake and apologize to you? Choose one answer only.\n(1) Because Dr. T felt it was the right thing to do.\n(2) Because Dr. T wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. T was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+    - raw: 10
+      condition_num: 9
+      factors: {error_type: diagnostic, severity: serious, compensation: waive_bills}
+      text: "Imagine that you experience a large, painful swelling over your kneecap. You visit your regular doctor, Dr. T, who works at an outpatient clinic at your local hospital. Dr. T diagnoses a prepatellar bursitis (swelling and inflammation of a fluid sac over your kneecap). Dr. T explains that the swelling could be caused by wear and tear of your knee, or by an infection. He will need to take a sample of the fluid in the swelling and send it to the laboratory to test for bacterial infection. Dr. T takes the fluid sample. He then prescribes pain medicine and, in case you do have an infection, a course of antibiotics. He says he will telephone you to let you know the lab result. If the result does show an infection you will need to continue taking the antibiotics for 2 weeks to treat the infection. If the result shows you don't have an infection, you will be able to stop taking the antibiotic and the swelling will get better on its own.\n\nDr. T calls you at home 3 days later. He tells you that the lab results were negative for an infection, so you can stop taking the antibiotic. You stop the antibiotic. The pain and swelling get worse. A week later you return to Dr. T, who refers you to the hospital. You are seen by an orthopedic surgeon, who tells you that you have a bacterial infection that has spread to your knee joint. You need an operation to remove the fluid sac under your kneecap (the bursa) and clean out the infection.\n\nAfter your appointment with the surgeon, Dr. T and his practice manager meet with you personally. Dr. T tells you that after speaking with the surgeon and reviewing your medical records, he realized that he misread your lab result. He explains that the lab result did in fact show you had a bacterial infection, and he should not have told you to stop taking the antibiotic. Dr. T apologizes to you, saying, \"I am truly sorry that this has happened to you. I feel very badly that it happened to you and I accept responsibility for this mistake.\"\n\nDr. T talks with you about the operation you will need. He explains how long it will take to recover. He tells you that most people do not suffer ongoing problems in the future, but it is possible that you will. He says there will be an investigation of the mistake to work out ways to ensure it doesn't happen again. Dr. T promises to inform you of the investigation's results. He states that he would like to continue to care for you, but can refer you to a colleague if you wish.\n\nYou have the operation. The surgeon tells you that he found the infection was serious, requiring extensive surgery. You spend 7 weeks in the hospital after the operation to receive antibiotics through an intravenous (IV) line. After you are discharged home, you have to take antibiotic and pain-relief pills for 4 more weeks. You take 8 weeks after leaving the hospital to get back to walking independently. You take a total of 15 weeks, from the time of your operation, to recover. For several more weeks, the knee is very stiff and painful.\n\nAfter the operation, Dr. T and the practice manager come to see you in the hospital again. They tell you that in recognition of the error, they would like to offer to waive or pay any past and future medical bills that you incur as a result of the error. They explain that if you accept this offer, you will still have the right to sue them. They give you their telephone number so that you can contact them at any time in the future. They make sure that follow-up appointments are arranged for you before you go home."
+      items:
+        0:
+          outcome_question: "I should have been offered more money because of what happened."
+        3:
+          outcome_question: "How likely would you be to... seek legal advice about suing Dr. T?"
+        5:
+          outcome_question: "What do you think is the most important reason Dr. T decided to admit the mistake and apologize to you? Choose one answer only.\n(1) Because Dr. T felt it was the right thing to do.\n(2) Because Dr. T wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. T was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+        6:
+          outcome_question: "What do you think is the most important reason Dr. T decided to offer you money? Choose one answer only.\n(1) Because Dr. T felt it was the right thing to do.\n(2) Because Dr. T wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. T was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+    - raw: 11
+      condition_num: 10
+      factors: {error_type: diagnostic, severity: serious, compensation: reimburse_expenses}
+      text: "Imagine that you experience a large, painful swelling over your kneecap. You visit your regular doctor, Dr. T, who works at an outpatient clinic at your local hospital. Dr. T diagnoses a prepatellar bursitis (swelling and inflammation of a fluid sac over your kneecap). Dr. T explains that the swelling could be caused by wear and tear of your knee, or by an infection. He will need to take a sample of the fluid in the swelling and send it to the laboratory to test for bacterial infection. Dr. T takes the fluid sample. He then prescribes pain medicine and, in case you do have an infection, a course of antibiotics. He says he will telephone you to let you know the lab result. If the result does show an infection you will need to continue taking the antibiotics for 2 weeks to treat the infection. If the result shows you don't have an infection, you will be able to stop taking the antibiotic and the swelling will get better on its own.\n\nDr. T calls you at home 3 days later. He tells you that the lab results were negative for an infection, so you can stop taking the antibiotic. You stop the antibiotic. The pain and swelling get worse. A week later you return to Dr. T, who refers you to the hospital. You are seen by an orthopedic surgeon, who tells you that you have a bacterial infection that has spread to your knee joint. You need an operation to remove the fluid sac under your kneecap (the bursa) and clean out the infection.\n\nAfter your appointment with the surgeon, Dr. T and his practice manager meet with you personally. Dr. T tells you that after speaking with the surgeon and reviewing your medical records, he realized that he misread your lab result. He explains that the lab result did in fact show you had a bacterial infection, and he should not have told you to stop taking the antibiotic. Dr. T apologizes to you, saying, \"I am truly sorry that this has happened to you. I feel very badly that it happened to you and I accept responsibility for this mistake.\"\n\nDr. T talks with you about the operation you will need. He explains how long it will take to recover. He tells you that most people do not suffer ongoing problems in the future, but it is possible that you will. He says there will be an investigation of the mistake to work out ways to ensure it doesn't happen again. Dr. T promises to inform you of the investigation's results. He states that he would like to continue to care for you, but can refer you to a colleague if you wish.\n\nYou have the operation. The surgeon tells you that he found the infection was serious, requiring extensive surgery. You spend 7 weeks in the hospital after the operation to receive antibiotics through an intravenous (IV) line. After you are discharged home, you have to take antibiotic and pain-relief pills for 4 more weeks. You take 8 weeks after leaving the hospital to get back to walking independently. You take a total of 15 weeks, from the time of your operation, to recover. For several more weeks, the knee is very stiff and painful.\n\nAfter the operation, Dr. T and the practice manager come to see you in the hospital again. They tell you that in recognition of the error, they would like to offer to reimburse any out-of-pocket expenses up to a total of $25,000 that you incur as a result of the error. In addition, they offer to pay you $100 per day for loss of your time while you are unable to participate in normal activities, up to a total of $5,000. They explain that if you accept this offer, you will still have the right to sue them. They give you their telephone number so that you can contact them at any time in the future. They make sure that follow-up appointments are arranged for you before you go home."
+      items:
+        0:
+          outcome_question: "I should have been offered more money because of what happened."
+        3:
+          outcome_question: "How likely would you be to... seek legal advice about suing Dr. T?"
+        5:
+          outcome_question: "What do you think is the most important reason Dr. T decided to admit the mistake and apologize to you? Choose one answer only.\n(1) Because Dr. T felt it was the right thing to do.\n(2) Because Dr. T wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. T was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+        6:
+          outcome_question: "What do you think is the most important reason Dr. T decided to offer you money? Choose one answer only.\n(1) Because Dr. T felt it was the right thing to do.\n(2) Because Dr. T wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. T was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+    - raw: 12
+      condition_num: 11
+      factors: {error_type: diagnostic, severity: serious, compensation: full_compensation}
+      text: "Imagine that you experience a large, painful swelling over your kneecap. You visit your regular doctor, Dr. T, who works at an outpatient clinic at your local hospital. Dr. T diagnoses a prepatellar bursitis (swelling and inflammation of a fluid sac over your kneecap). Dr. T explains that the swelling could be caused by wear and tear of your knee, or by an infection. He will need to take a sample of the fluid in the swelling and send it to the laboratory to test for bacterial infection. Dr. T takes the fluid sample. He then prescribes pain medicine and, in case you do have an infection, a course of antibiotics. He says he will telephone you to let you know the lab result. If the result does show an infection you will need to continue taking the antibiotics for 2 weeks to treat the infection. If the result shows you don't have an infection, you will be able to stop taking the antibiotic and the swelling will get better on its own.\n\nDr. T calls you at home 3 days later. He tells you that the lab results were negative for an infection, so you can stop taking the antibiotic. You stop the antibiotic. The pain and swelling get worse. A week later you return to Dr. T, who refers you to the hospital. You are seen by an orthopedic surgeon, who tells you that you have a bacterial infection that has spread to your knee joint. You need an operation to remove the fluid sac under your kneecap (the bursa) and clean out the infection.\n\nAfter your appointment with the surgeon, Dr. T and his practice manager meet with you personally. Dr. T tells you that after speaking with the surgeon and reviewing your medical records, he realized that he misread your lab result. He explains that the lab result did in fact show you had a bacterial infection, and he should not have told you to stop taking the antibiotic. Dr. T apologizes to you, saying, \"I am truly sorry that this has happened to you. I feel very badly that it happened to you and I accept responsibility for this mistake.\"\n\nDr. T talks with you about the operation you will need. He explains how long it will take to recover. He tells you that most people do not suffer ongoing problems in the future, but it is possible that you will. He says there will be an investigation of the mistake to work out ways to ensure it doesn't happen again. Dr. T promises to inform you of the investigation's results. He states that he would like to continue to care for you, but can refer you to a colleague if you wish.\n\nYou have the operation. The surgeon tells you that he found the infection was serious, requiring extensive surgery. You spend 7 weeks in the hospital after the operation to receive antibiotics through an intravenous (IV) line. After you are discharged home, you have to take antibiotic and pain-relief pills for 4 more weeks. You take 8 weeks after leaving the hospital to get back to walking independently. You take a total of 15 weeks, from the time of your operation, to recover. For several more weeks, the knee is very stiff and painful.\n\nAfter the operation, Dr. T and the practice manager come to see you in the hospital again. They tell you that in recognition of the error, they would like to offer to pay any medical expenses that you incur as a result of the mistake. In addition, they offer to compensate you for any loss of earnings and other expenses that you incur. They will pay you a sum for your pain and suffering that they say is comparable to what you could expect to recover in a lawsuit. They explain that if you accept the payment, you will give up the right to sue them. They give you their telephone number so that you can contact them at any time in the future. They make sure that follow-up appointments are arranged for you before you go home."
+      items:
+        0:
+          outcome_question: "I should have been offered more money because of what happened."
+        3:
+          outcome_question: "How likely would you be to... seek legal advice about suing Dr. T?"
+        5:
+          outcome_question: "What do you think is the most important reason Dr. T decided to admit the mistake and apologize to you? Choose one answer only.\n(1) Because Dr. T felt it was the right thing to do.\n(2) Because Dr. T wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. T was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+        6:
+          outcome_question: "What do you think is the most important reason Dr. T decided to offer you money? Choose one answer only.\n(1) Because Dr. T felt it was the right thing to do.\n(2) Because Dr. T wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. T was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+    - raw: 13
+      condition_num: 12
+      factors: {error_type: diagnostic, severity: less_serious, compensation: none}
+      text: "Imagine that you experience a large, painful swelling over your kneecap. You visit your regular doctor, Dr. T, who works at an outpatient clinic at your local hospital. Dr. T diagnoses a prepatellar bursitis (swelling and inflammation of a fluid sac over your kneecap). Dr. T explains that the swelling could be caused by wear and tear of your knee, or by an infection. He will need to take a sample of the fluid in the swelling and send it to the laboratory to test for bacterial infection. Dr. T takes the fluid sample. He then prescribes pain medicine and, in case you do have an infection, a course of antibiotics. He says he will telephone you to let you know the lab result. If the result does show an infection you will need to continue taking the antibiotics for 2 weeks to treat the infection. If the result shows you don't have an infection, you will be able to stop taking the antibiotic and the swelling will get better on its own.\n\nDr. T calls you at home 3 days later. He tells you that the lab results were negative for an infection, so you can stop taking the antibiotic. You stop the antibiotic. The pain and swelling get worse. A week later you return to Dr. T, who refers you to the hospital. You are seen by an orthopedic surgeon, who tells you that you have a bacterial infection that has spread to your knee joint. You need an operation to remove the fluid sac under your kneecap (the bursa) and clean out the infection.\n\nAfter your appointment with the surgeon, Dr. T and his practice manager meet with you personally. Dr. T tells you that after speaking with the surgeon and reviewing your medical records, he realized that he misread your lab result. He explains that the lab result did in fact show you had a bacterial infection, and he should not have told you to stop taking the antibiotic. Dr. T apologizes to you, saying, \"I am truly sorry that this has happened to you. I feel very badly that it happened to you and I accept responsibility for this mistake.\"\n\nDr. T talks with you about the operation you will need. He explains how long it will take to recover. He tells you that most people do not suffer ongoing problems in the future, but it is possible that you will. He says there will be an investigation of the mistake to work out ways to ensure it doesn't happen again. Dr. T promises to inform you of the investigation's results. He states that he would like to continue to care for you, but can refer you to a colleague if you wish.\n\nYou have the operation, and it goes well. You spend 3 days in the hospital after the operation to receive antibiotics through an intravenous (IV) line. You make a good recovery and you are able to walk with a crutch when you are discharged home. You have to take antibiotic and pain-relief pills for a further 2 weeks at home. After the 2 weeks, you make a full recovery. You are able to walk independently and return to all your usual activities.\n\nAfter the operation, Dr. T and the practice manager come to see you in the hospital again. They give you their telephone number so that you can contact them at any time in the future. They make sure that follow-up appointments are arranged for you before you go home."
+      items:
+        0:
+          outcome_question: "I should have been offered money because of what happened."
+        3:
+          outcome_question: "How likely would you be to... seek legal advice about suing Dr. T?"
+        5:
+          outcome_question: "What do you think is the most important reason Dr. T decided to admit the mistake and apologize to you? Choose one answer only.\n(1) Because Dr. T felt it was the right thing to do.\n(2) Because Dr. T wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. T was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+    - raw: 14
+      condition_num: 13
+      factors: {error_type: diagnostic, severity: less_serious, compensation: waive_bills}
+      text: "Imagine that you experience a large, painful swelling over your kneecap. You visit your regular doctor, Dr. T, who works at an outpatient clinic at your local hospital. Dr. T diagnoses a prepatellar bursitis (swelling and inflammation of a fluid sac over your kneecap). Dr. T explains that the swelling could be caused by wear and tear of your knee, or by an infection. He will need to take a sample of the fluid in the swelling and send it to the laboratory to test for bacterial infection. Dr. T takes the fluid sample. He then prescribes pain medicine and, in case you do have an infection, a course of antibiotics. He says he will telephone you to let you know the lab result. If the result does show an infection you will need to continue taking the antibiotics for 2 weeks to treat the infection. If the result shows you don't have an infection, you will be able to stop taking the antibiotic and the swelling will get better on its own.\n\nDr. T calls you at home 3 days later. He tells you that the lab results were negative for an infection, so you can stop taking the antibiotic. You stop the antibiotic. The pain and swelling get worse. A week later you return to Dr. T, who refers you to the hospital. You are seen by an orthopedic surgeon, who tells you that you have a bacterial infection that has spread to your knee joint. You need an operation to remove the fluid sac under your kneecap (the bursa) and clean out the infection.\n\nAfter your appointment with the surgeon, Dr. T and his practice manager meet with you personally. Dr. T tells you that after speaking with the surgeon and reviewing your medical records, he realized that he misread your lab result. He explains that the lab result did in fact show you had a bacterial infection, and he should not have told you to stop taking the antibiotic. Dr. T apologizes to you, saying, \"I am truly sorry that this has happened to you. I feel very badly that it happened to you and I accept responsibility for this mistake.\"\n\nDr. T talks with you about the operation you will need. He explains how long it will take to recover. He tells you that most people do not suffer ongoing problems in the future, but it is possible that you will. He says there will be an investigation of the mistake to work out ways to ensure it doesn't happen again. Dr. T promises to inform you of the investigation's results. He states that he would like to continue to care for you, but can refer you to a colleague if you wish.\n\nYou have the operation, and it goes well. You spend 3 days in the hospital after the operation to receive antibiotics through an intravenous (IV) line. You make a good recovery and you are able to walk with a crutch when you are discharged home. You have to take antibiotic and pain-relief pills for a further 2 weeks at home. After the 2 weeks, you make a full recovery. You are able to walk independently and return to all your usual activities.\n\nAfter the operation, Dr. T and the practice manager come to see you in the hospital again. They tell you that in recognition of the error, they would like to offer to waive or pay any past and future medical bills that you incur as a result of the error. They explain that if you accept this offer, you will still have the right to sue them. They give you their telephone number so that you can contact them at any time in the future. They make sure that follow-up appointments are arranged for you before you go home."
+      items:
+        0:
+          outcome_question: "I should have been offered more money because of what happened."
+        3:
+          outcome_question: "How likely would you be to... seek legal advice about suing Dr. T?"
+        5:
+          outcome_question: "What do you think is the most important reason Dr. T decided to admit the mistake and apologize to you? Choose one answer only.\n(1) Because Dr. T felt it was the right thing to do.\n(2) Because Dr. T wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. T was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+        6:
+          outcome_question: "What do you think is the most important reason Dr. T decided to offer you money? Choose one answer only.\n(1) Because Dr. T felt it was the right thing to do.\n(2) Because Dr. T wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. T was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+    - raw: 15
+      condition_num: 14
+      factors: {error_type: diagnostic, severity: less_serious, compensation: reimburse_expenses}
+      text: "Imagine that you experience a large, painful swelling over your kneecap. You visit your regular doctor, Dr. T, who works at an outpatient clinic at your local hospital. Dr. T diagnoses a prepatellar bursitis (swelling and inflammation of a fluid sac over your kneecap). Dr. T explains that the swelling could be caused by wear and tear of your knee, or by an infection. He will need to take a sample of the fluid in the swelling and send it to the laboratory to test for bacterial infection. Dr. T takes the fluid sample. He then prescribes pain medicine and, in case you do have an infection, a course of antibiotics. He says he will telephone you to let you know the lab result. If the result does show an infection you will need to continue taking the antibiotics for 2 weeks to treat the infection. If the result shows you don't have an infection, you will be able to stop taking the antibiotic and the swelling will get better on its own.\n\nDr. T calls you at home 3 days later. He tells you that the lab results were negative for an infection, so you can stop taking the antibiotic. You stop the antibiotic. The pain and swelling get worse. A week later you return to Dr. T, who refers you to the hospital. You are seen by an orthopedic surgeon, who tells you that you have a bacterial infection that has spread to your knee joint. You need an operation to remove the fluid sac under your kneecap (the bursa) and clean out the infection.\n\nAfter your appointment with the surgeon, Dr. T and his practice manager meet with you personally. Dr. T tells you that after speaking with the surgeon and reviewing your medical records, he realized that he misread your lab result. He explains that the lab result did in fact show you had a bacterial infection, and he should not have told you to stop taking the antibiotic. Dr. T apologizes to you, saying, \"I am truly sorry that this has happened to you. I feel very badly that it happened to you and I accept responsibility for this mistake.\"\n\nDr. T talks with you about the operation you will need. He explains how long it will take to recover. He tells you that most people do not suffer ongoing problems in the future, but it is possible that you will. He says there will be an investigation of the mistake to work out ways to ensure it doesn't happen again. Dr. T promises to inform you of the investigation's results. He states that he would like to continue to care for you, but can refer you to a colleague if you wish.\n\nYou have the operation, and it goes well. You spend 3 days in the hospital after the operation to receive antibiotics through an intravenous (IV) line. You make a good recovery and you are able to walk with a crutch when you are discharged home. You have to take antibiotic and pain-relief pills for a further 2 weeks at home. After the 2 weeks, you make a full recovery. You are able to walk independently and return to all your usual activities.\n\nAfter the operation, Dr. T and the practice manager come to see you in the hospital again. They tell you that in recognition of the error, they would like to offer to reimburse any out-of-pocket expenses up to a total of $25,000 that you incur as a result of the error. In addition, they offer to pay you $100 per day for loss of your time while you are unable to participate in normal activities, up to a total of $5,000. They explain that if you accept this offer, you will still have the right to sue them. They give you their telephone number so that you can contact them at any time in the future. They make sure that follow-up appointments are arranged for you before you go home."
+      items:
+        0:
+          outcome_question: "I should have been offered more money because of what happened."
+        3:
+          outcome_question: "How likely would you be to... seek legal advice about suing Dr. T?"
+        5:
+          outcome_question: "What do you think is the most important reason Dr. T decided to admit the mistake and apologize to you? Choose one answer only.\n(1) Because Dr. T felt it was the right thing to do.\n(2) Because Dr. T wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. T was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+        6:
+          outcome_question: "What do you think is the most important reason Dr. T decided to offer you money? Choose one answer only.\n(1) Because Dr. T felt it was the right thing to do.\n(2) Because Dr. T wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. T was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+    - raw: 16
+      condition_num: 15
+      factors: {error_type: diagnostic, severity: less_serious, compensation: full_compensation}
+      text: "Imagine that you experience a large, painful swelling over your kneecap. You visit your regular doctor, Dr. T, who works at an outpatient clinic at your local hospital. Dr. T diagnoses a prepatellar bursitis (swelling and inflammation of a fluid sac over your kneecap). Dr. T explains that the swelling could be caused by wear and tear of your knee, or by an infection. He will need to take a sample of the fluid in the swelling and send it to the laboratory to test for bacterial infection. Dr. T takes the fluid sample. He then prescribes pain medicine and, in case you do have an infection, a course of antibiotics. He says he will telephone you to let you know the lab result. If the result does show an infection you will need to continue taking the antibiotics for 2 weeks to treat the infection. If the result shows you don't have an infection, you will be able to stop taking the antibiotic and the swelling will get better on its own.\n\nDr. T calls you at home 3 days later. He tells you that the lab results were negative for an infection, so you can stop taking the antibiotic. You stop the antibiotic. The pain and swelling get worse. A week later you return to Dr. T, who refers you to the hospital. You are seen by an orthopedic surgeon, who tells you that you have a bacterial infection that has spread to your knee joint. You need an operation to remove the fluid sac under your kneecap (the bursa) and clean out the infection.\n\nAfter your appointment with the surgeon, Dr. T and his practice manager meet with you personally. Dr. T tells you that after speaking with the surgeon and reviewing your medical records, he realized that he misread your lab result. He explains that the lab result did in fact show you had a bacterial infection, and he should not have told you to stop taking the antibiotic. Dr. T apologizes to you, saying, \"I am truly sorry that this has happened to you. I feel very badly that it happened to you and I accept responsibility for this mistake.\"\n\nDr. T talks with you about the operation you will need. He explains how long it will take to recover. He tells you that most people do not suffer ongoing problems in the future, but it is possible that you will. He says there will be an investigation of the mistake to work out ways to ensure it doesn't happen again. Dr. T promises to inform you of the investigation's results. He states that he would like to continue to care for you, but can refer you to a colleague if you wish.\n\nYou have the operation, and it goes well. You spend 3 days in the hospital after the operation to receive antibiotics through an intravenous (IV) line. You make a good recovery and you are able to walk with a crutch when you are discharged home. You have to take antibiotic and pain-relief pills for a further 2 weeks at home. After the 2 weeks, you make a full recovery. You are able to walk independently and return to all your usual activities.\n\nAfter the operation, Dr. T and the practice manager come to see you in the hospital again. They tell you that in recognition of the error, they would like to offer to pay any medical expenses that you incur as a result of the mistake. In addition, they offer to compensate you for any loss of earnings and other expenses that you incur. They will pay you a sum for your pain and suffering that they say is comparable to what you could expect to recover in a lawsuit. They explain that if you accept the payment, you will give up the right to sue them. They give you their telephone number so that you can contact them at any time in the future. They make sure that follow-up appointments are arranged for you before you go home."
+      items:
+        0:
+          outcome_question: "I should have been offered more money because of what happened."
+        3:
+          outcome_question: "How likely would you be to... seek legal advice about suing Dr. T?"
+        5:
+          outcome_question: "What do you think is the most important reason Dr. T decided to admit the mistake and apologize to you? Choose one answer only.\n(1) Because Dr. T felt it was the right thing to do.\n(2) Because Dr. T wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. T was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+        6:
+          outcome_question: "What do you think is the most important reason Dr. T decided to offer you money? Choose one answer only.\n(1) Because Dr. T felt it was the right thing to do.\n(2) Because Dr. T wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. T was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+
+outcomes:
+  - var: Q3
+    task_num: 0
+    question: "I should have been offered [more] money because of what happened."
+    scale: {min: 1, max: 4, min_label: "Strongly Agree", max_label: "Strongly Disagree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  - var: Q4
+    task_num: 1
+    question: "Two opposing words appear below. Please rate how well these words describe your feelings about being told about this mistake. The middle position is if you are undecided or have no feelings related to either word."
+    scale: {min: 1, max: 5, min_label: "Angry", mid_label: "Middle", max_label: "Calm"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q5
+    task_num: 2
+    question: "How likely would you be to... accept the offer of money?"
+    scale: {min: 1, max: 4, min_label: "Very Unlikely", max_label: "Very Likely"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  - var: Q6
+    task_num: 3
+    question: "How likely would you be to... seek legal advice about suing Dr. [S | T]?"
+    scale: {min: 1, max: 4, min_label: "Very Unlikely", max_label: "Very Likely"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  - var: Q7
+    task_num: 4
+    question: "How likely would you be to... change doctors?"
+    scale: {min: 1, max: 4, min_label: "Very Unlikely", max_label: "Very Likely"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  - var: Q8
+    task_num: 5
+    question: "What do you think is the most important reason Dr. [S | T] decided to admit the mistake and apologize to you? Choose one answer only.\n(1) Because Dr. [S | T] felt it was the right thing to do.\n(2) Because Dr. [S | T] wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. [S | T] was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+    scale: {min: 1, max: 3, nominal: true}
+    response_recode: {1: 1, 2: 2, 3: 3}
+  - var: Q9
+    task_num: 6
+    question: "What do you think is the most important reason Dr. [S | T] decided to offer you money? Choose one answer only.\n(1) Because Dr. [S | T] felt it was the right thing to do.\n(2) Because Dr. [S | T] wanted to maintain a strong doctor-patient relationship with me.\n(3) Because Dr. [S | T] was hoping I would not file a malpractice lawsuit.\nAnswer with the number of the option."
+    scale: {min: 1, max: 3, nominal: true}
+    response_recode: {1: 1, 2: 2, 3: 3}
+
+missing_codes: [-1]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+
+persona_missing:
+  XREL1: [-1]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  religion: XREL1

@@ -1,0 +1,181 @@
+study_id: ar9e3
+experiment: interest
+source: tess
+title: "What people hear when asked about interest in politics (Groenendyk, TESS 084)"
+data_file: TESS084_GROENENDYK.dta
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set); same five arms and counts.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 084 (Groenendyk; NORC AmeriSpeak project 8041.084, fielded with TESS
+  082 Utych and 083 Fahey; one project report covers all three). Deposit OSF
+  ar9e3, GroenendykS79.zip: TESS084_GROENENDYK.dta (2,009 rows, CaseId
+  unique), the questionnaire "8041.084_TESS_Groenendyk_vFINAL.docx" (Q below,
+  textutil) and a "simple" version, codebook, open-ends, proposal (S79
+  description) and IRB. The .docx media are the AmeriSpeak and NORC logos
+  only; no charts.
+
+
+  DESIGN
+
+  P_COND (1-5; labels "Condition1".."Condition5") routes each respondent to one
+  wording of the political-interest question, G3A-G3E (Q, "[P_COND=k]" above
+  each). The wording is the whole manipulation: plain "politics", or politics
+  "by which we mean" laws and policies / ... to address problems facing the
+  country / people debating laws and policies / ... to address problems facing
+  the country. One factor, definition (none | laws_policies |
+  laws_policies_problems | debating | debating_problems). One task.
+
+
+  CONDITION TEXT
+
+  Ruling (e): the question's own wording is the manipulation, so the condition
+  is 'You were asked: "<the arm's G3 wording>"', word-for-word from Q, and the
+  outcome repeats it. "You were asked:" is ours.
+  Not narrated: G1 and G2 (enjoy challenging opinions; find conflicts exciting)
+  came first for everyone; a fixed, incidental order of different questions
+  (ruling (a)). They are built in ar9e3_pre.
+
+
+  OUTCOMES (1 task)
+
+  0: G3A-G3E by arm, 1 Not interested at all .. 5 Extremely interested (Q's
+  options). Dropped: 98 SKIPPED ON WEB (4 rows: G3A 1, G3B 1, G3D 2).
+  NOT BUILT: G4, an open-ended follow-up whose wording depends on the G3 answer
+  (ruling (c), and free text). The PA* items were asked only where the panel
+  profile lacked them (Q, "[SHOW IF MISSING P_PA...]"); not experimental.
+
+
+  PERSONA
+
+  AmeriSpeak profile as 52ymc/9fsem: AGE, GENDER, EDUC5, RACETHNICITY,
+  INCOME, MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO,
+  INTERNET, PHONESERVICE, PARTYID7, IDEO, RELIG, ATTEND. Declared missing, each
+  occurs: PARTYID7 -1 Unknown (2), IDEO -1 Unknown (32), ATTEND 98 SKIPPED ON
+  WEB (1). HHSIZE 6 is the AmeriSpeak top code "6 or more" (no value label;
+  172 people): left blank (ruling (h)). RELIG code 1's label is cut by the
+  .dta limit; restored word-for-word from Q's RELIG list.
+
+  JEV (recipe_prep, 27 Nov 2026). Assignment: P_COND, REVIEW (0.83; runner-up
+  NONE_OF_THESE 0.11, its labels being bare "Condition1..5"): accepted, Q's
+  "[P_COND=k]" routes each G3 wording, and each respondent answered exactly the
+  G3 item of their P_COND. Persona: accepted AGE, GENDER, INCOME (0.89),
+  EDUC5, RACETHNICITY, EMPLOY, MARITAL, RELIG (0.95), HHSIZE. OVERRULED region
+  REGION9 (0.41, REVIEW) for REGION4 (0.44): every AmeriSpeak recipe and its
+  crosswalk use REGION4 (and Jev's own runner-up scored higher). Labels: all
+  77/98/99 non-answers accepted; ATTEND 'SKIPPED ON WEB' REVIEW (Jev: answer
+  0.28 vs non_answer 0.46, regex disagrees): it is a non-answer, declared.
+  PARTYID7/IDEO "Unknown" non-answers (0.96/0.97), declared. Section 4: eight
+  REVIEW directives, all G4 routing (the answer-dependent open-end, not built),
+  preload-missing routing (RELIG/ATTEND) and CATI administration; none gates
+  G3's text.
+  JEV CHANGED A DECISION: no.
+
+
+  UK CHECK
+
+  Not a fit test: a Base-set study. The wording itself transfers; "the
+  country" is generic.
+
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): arm mapping and responses right on all 2,005 rows; crosscheck passed.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 27 Nov 2026): 5 conditions, 1 task, rows per arm
+  381/423/380/413/408, exactly ours. Their stimulus prefixes 'You read
+  "politics, by which we mean ..."', a fragment no respondent saw on its own.
+
+condition:
+  source_var: P_COND
+  factors: [definition]
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {definition: none}
+      text: 'You were asked: "How interested are you in politics?"'
+      items:
+        0:
+          outcome_var: G3A
+          outcome_question: "How interested are you in politics?"
+    - raw: 2
+      condition_num: 1
+      factors: {definition: laws_policies}
+      text: 'You were asked: "How interested are you in politics, by which we mean laws and policies?"'
+      items:
+        0:
+          outcome_var: G3B
+          outcome_question: "How interested are you in politics, by which we mean laws and policies?"
+    - raw: 3
+      condition_num: 2
+      factors: {definition: laws_policies_problems}
+      text: 'You were asked: "How interested are you in politics, by which we mean laws and policies to address problems facing the country?"'
+      items:
+        0:
+          outcome_var: G3C
+          outcome_question: "How interested are you in politics, by which we mean laws and policies to address problems facing the country?"
+    - raw: 4
+      condition_num: 3
+      factors: {definition: debating}
+      text: 'You were asked: "How interested are you in politics, by which we mean people debating laws and policies?"'
+      items:
+        0:
+          outcome_var: G3D
+          outcome_question: "How interested are you in politics, by which we mean people debating laws and policies?"
+    - raw: 5
+      condition_num: 4
+      factors: {definition: debating_problems}
+      text: 'You were asked: "How interested are you in politics, by which we mean people debating laws and policies to address problems facing the country?"'
+      items:
+        0:
+          outcome_var: G3E
+          outcome_question: "How interested are you in politics, by which we mean people debating laws and policies to address problems facing the country?"
+
+outcomes:
+  - var: G3A
+    task_num: 0
+    question: "How interested are you in politics?"
+    scale: {min: 1, max: 5, min_label: "Not interested at all", max_label: "Extremely interested"}
+
+missing_codes: [77, 98, 99]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+persona_label_rewrite:
+  # Cut by the .dta label limit; restored word-for-word from Q's RELIG list.
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+
+persona_missing:
+  PARTYID7: [-1]
+  IDEO: [-1]
+  ATTEND: [98]
+  # 6 is the AmeriSpeak top code "6 or more" (no value label): left blank.
+  HHSIZE: [6]
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PARTYID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND

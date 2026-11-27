@@ -1,0 +1,323 @@
+study_id: qmfy4
+source: tess
+title: "Why Hillary Rodham Became Hillary Clinton: Consequences of Non-Traditional Last Name Choice in Marriage (Shafer, TESS2 032)"
+data_file: tess2_032_shafer_final_data.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+comparable_to_socsci210: true
+participant_id_var: caseid
+
+notes: |-
+  TESS2 032 (Emily Fitzgibbons Shafer, Stanford University; Knowledge Networks
+  KnowledgePanel, SNO 13546), questionnaire dated March 2010; dt_start runs 21
+  April to 10 May 2010. The .sav has 2,592 rows, caseid unique, every one in
+  XTESS032 1-6. Deposit OSF qmfy4: Shafer012.zip (the .sav, the fielded
+  questionnaire TESS2_032_Shafer_FINAL.doc, the response-rate report and the
+  panel methodology; the same files also sit loose in data/raw/qmfy4/) and
+  Shafer012.pdf (the proposal). The questionnaire is a binary .doc; the
+  study-details page leaves "Multi-Media" blank and the stimulus is a short
+  text paragraph ("SHOW CONDITION TEXT SELECTED IN YELLOW FONT HERE": a
+  highlight, not a picture).
+
+  Line citations are 1-based line numbers in
+    Q = TESS2_032_Shafer_FINAL.txt (textutil from the .doc; identical to
+        quex.txt).
+
+
+  DESIGN
+
+  XTESS032 (DATA-ONLY, 1-6; 430 / 442 / 427 / 425 / 446 / 422). Q 61-71 give
+  each code's paragraph. 3 x 2: Carol's last name (Sherman, own; Sherman-Cook,
+  hyphenated; Cook, husband's) x situation (1-3 late to work because she is
+  caring for Bill's mother; 4-6 extra hours at work, Bill picking up the
+  housework). QDUMMY (DATA-ONLY, the opening sentence shown) agrees with
+  XTESS032 in every row. raw k -> condition_num k-1. Factors: situation
+  (late_for_work_caring | extra_hours_at_work), last_name (own | hyphenated |
+  husbands).
+
+
+  CONDITION TEXT
+
+  The [DISPLAY] screen (Q 58) word-for-word, then the arm's paragraph
+  (Q 61-71) word-for-word, separated by a blank line; the bracketed
+  "[CONDITION k (XTESS032=k)]" tags and the yellow-font instruction are
+  scripting. Double spaces after full stops normalised. No words of ours.
+  Every outcome Q1-Q6 shows the paragraph again at the top of its screen (Q
+  74 etc.), so every task carries the arm's text.
+
+
+  OUTCOMES (6 tasks)
+
+  0  Q1 how committed Carol is as an employee, 1 Extremely .. 5 Not at all.
+  1  Q2 how capable as an employee, same scale.
+  2  Q3 how committed as a wife.
+  3  Q4 how capable as a wife.
+  4  Q5A (arms 1-3; Q 122) days per week Carol should be allowed to be late
+     before being written up; Q5B (arms 4-6; Q 136) days per week her husband
+     should be okay with her working extra hours. Each arm answered only its
+     own (Q 117, 131), so one task with the wording set per arm (item-level
+     outcome_question), as SocSci210 also pools them. The options are the
+     numbers 0-5, stored as codes 1-6; recoded to the number of days, 0-5.
+  5  Q6A (arms 1-3; Q 150) how justified her boss would be in firing her;
+     Q6B (arms 4-6; Q 163) how justified her husband would be in filing for
+     divorce; 1 Extremely justified .. 5 Not at all justified. Q6B's stray
+     tab ("continued <tab>her") normalised to a space.
+  Missing: blank (refused or skipped) on every item, 7-33 per item; the
+  routed-away arm is blank too.
+  NOT BUILT: Q7_SCREEN1/2 (currently / ever married), Q7 (spouse's
+  education) and Q8 (what you and your spouse did about last names). They
+  are facts about the respondent's own marriage, not judgements the
+  vignette could move, and Q7/Q8's wording depends on the respondent's own
+  earlier answer ("your current / most recent spouse"), which a row may not
+  state (ruling c).
+
+
+  PERSONA
+
+  Knowledge Networks profile (PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP,
+  PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET) and the
+  sample variables xparty7, xideo, xrel1, xrel2, as every KN recipe here
+  (gx6hp, jmtyn). No PP* field holds -1 or -2 (both labelled, neither
+  occurs). xparty7 1-7 in every row; xideo blank in 9, xrel1 blank in 5,
+  xrel2 blank in 499 (not asked when REL1 is None, Q 372): the persona leaves
+  those empty. No labelled missing code occurs on a mapped field, so none is
+  declared. PPHHSIZE is Knowledge Networks' count (1-12), not AmeriSpeak's
+  top-coded HHSIZE, and is kept as is.
+
+
+  JEV (recipe_prep, 27 Nov 2026)
+
+  Accepted: XTESS032 as the assignment (0.85; runner-up QDUMMY 0.09, which is
+  the same assignment written as the opening sentence); PPAGE, PPGENDER,
+  PPINCIMP, PPETHM, PPWORK, PPMARIT, xrel1, PPHHSIZE (0.97-1.00). Every
+  Refused / Not asked / Missing label a non-answer (none occurs).
+  OVERRULED or REVIEW:
+  - education PPEDUC (0.95) overruled for PPEDUCAT, the field the persona
+    crosswalk and every KN recipe use (sh4px, gx6hp).
+  - region PPREG4 (0.48, REVIEW, runner-up ppreg9 0.39): PPREG4 kept, as every
+    KN recipe.
+  - "Dummy" labels on xparty7 / xideo / xrel2 (REVIEW, 0.49-0.58 non_answer):
+    no row carries them; nothing to decide.
+  - PPSTATEN 'ID' (REVIEW, disagrees with the regex): Idaho, a real state;
+    PPSTATEN is not mapped.
+  - xrel1 "Other non-Christian, please specify:" answer_with_boilerplate
+    (0.96): accepted (see persona_label_rewrite).
+  - Section 4: the Q7_SCREEN1/2 = "YES" fills (REVIEW) gate Q7/Q8's wording,
+    not stimulus text; Q7/Q8 are not built.
+  - CAPPED: Q7_SCREEN1/2, DUMQ7/8, Q7, Q8 not asked about; none is built.
+  Jev changed no decision.
+
+
+  UK CHECK
+
+  Base set (stage 1). The vignette (a married woman's surname, lateness at
+  work for caring, overtime and the housework) carries nothing US-specific;
+  "written up by her boss" is American idiom. The surname question itself is
+  as live in the UK as in the US.
+
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): all 6 arms and per-arm item wording word-for-word; arm and response right on all 15,408 rows; the Q5 day recode follows the labels.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 27 Nov 2026): 6 conditions, 6 tasks, the same items,
+  Q5A/Q5B pooled as task 4 and Q6A/Q6B as task 5, as here. Their text is the
+  vignette alone, without the screen's opening instruction, and their
+  question wording is paraphrased ("How committed do you think Carol is as an
+  employee?" for Q's "Please rate how committed you think Carol is as an
+  employee."). Their scales are reversed (task 0 response 5 = 462 = our 1
+  "Extremely committed"); Q5's 0-5 matches ours.
+  Crosscheck (27 Nov 2026): n_rows (15,408), n_conditions and rows per task
+  all equal ours; rows per condition and the response distribution DIFF. The
+  distribution differs only by their reversal. Rows per condition differ by
+  4-18 per arm with the six-arm total equal: about 1% of their rows sit in a
+  different arm from the one XTESS032 records (task 0: their condition 0 has
+  425 rows, distribution 32/50/228/101/14 reversed; XTESS032 = 1 has 429,
+  32/51/230/102/14). This build follows XTESS032, which QDUMMY confirms row by
+  row. FAIL, so built without --crosscheck. QC: PASS, no warnings.
+
+condition:
+  source_var: XTESS032
+  factors: [situation, last_name]
+  considered_and_rejected:
+    QDUMMY: "DATA-ONLY holder of the opening sentence shown; the same assignment as XTESS032 in every row"
+  arms:
+    # Q 61-71, CONDITION 1
+    - raw: 1
+      condition_num: 0
+      factors: {situation: late_for_work_caring, last_name: own}
+      text: |-
+        Please read the following short paragraph and answer all corresponding questions.
+
+        Carol Sherman is married to Bill Cook. Carol has been late to her office job on several occasions because she is currently caring for Bill’s mother who has a serious, but non-life threatening illness. Her fellow employees are starting to feel burdened as they are picking up her slack.
+      items:
+        4:
+          outcome_var: Q5A
+          outcome_question: "How many days per week do you think Carol should be allowed to be late before getting written up by her boss?"
+          scale: {min: 0, max: 5}
+          response_recode: {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5}
+        5:
+          outcome_var: Q6A
+          outcome_question: "How justified do you think Carol’s boss would be in firing her if she continued her behavior despite being warned?"
+          scale: {min: 1, max: 5, min_label: "Extremely justified", mid_label: "Somewhat justified", max_label: "Not at all justified"}
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+    # Q 61-71, CONDITION 2
+    - raw: 2
+      condition_num: 1
+      factors: {situation: late_for_work_caring, last_name: hyphenated}
+      text: |-
+        Please read the following short paragraph and answer all corresponding questions.
+
+        Carol Sherman-Cook is married to Bill Cook. Carol has been late to her office job on several occasions because she is currently caring for Bill’s mother who has a serious, but non-life threatening illness. Her fellow employees are starting to feel burdened as they are picking up her slack.
+      items:
+        4:
+          outcome_var: Q5A
+          outcome_question: "How many days per week do you think Carol should be allowed to be late before getting written up by her boss?"
+          scale: {min: 0, max: 5}
+          response_recode: {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5}
+        5:
+          outcome_var: Q6A
+          outcome_question: "How justified do you think Carol’s boss would be in firing her if she continued her behavior despite being warned?"
+          scale: {min: 1, max: 5, min_label: "Extremely justified", mid_label: "Somewhat justified", max_label: "Not at all justified"}
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+    # Q 61-71, CONDITION 3
+    - raw: 3
+      condition_num: 2
+      factors: {situation: late_for_work_caring, last_name: husbands}
+      text: |-
+        Please read the following short paragraph and answer all corresponding questions.
+
+        Carol Cook is married to Bill Cook. Carol has been late to her office job on several occasions because she is currently caring for Bill’s mother who has a serious, but non-life threatening illness. Her fellow employees are starting to feel burdened as they are picking up her slack.
+      items:
+        4:
+          outcome_var: Q5A
+          outcome_question: "How many days per week do you think Carol should be allowed to be late before getting written up by her boss?"
+          scale: {min: 0, max: 5}
+          response_recode: {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5}
+        5:
+          outcome_var: Q6A
+          outcome_question: "How justified do you think Carol’s boss would be in firing her if she continued her behavior despite being warned?"
+          scale: {min: 1, max: 5, min_label: "Extremely justified", mid_label: "Somewhat justified", max_label: "Not at all justified"}
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+    # Q 61-71, CONDITION 4
+    - raw: 4
+      condition_num: 3
+      factors: {situation: extra_hours_at_work, last_name: own}
+      text: |-
+        Please read the following short paragraph and answer all corresponding questions.
+
+        Carol Sherman is married to Bill Cook. Carol has been spending a lot of extra hours at her office job hoping for a promotion. Bill is starting to feel burdened by her absence, as he is picking up her slack in housework.
+      items:
+        4:
+          outcome_var: Q5B
+          outcome_question: "How many days per week do you think Carol’s husband should be okay with Carol working extra hours?"
+          scale: {min: 0, max: 5}
+          response_recode: {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5}
+        5:
+          outcome_var: Q6B
+          outcome_question: "How justified do you think Carol’s husband would be in filing for divorce if she continued her behavior despite his complaints?"
+          scale: {min: 1, max: 5, min_label: "Extremely justified", mid_label: "Somewhat justified", max_label: "Not at all justified"}
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+    # Q 61-71, CONDITION 5
+    - raw: 5
+      condition_num: 4
+      factors: {situation: extra_hours_at_work, last_name: hyphenated}
+      text: |-
+        Please read the following short paragraph and answer all corresponding questions.
+
+        Carol Sherman-Cook is married to Bill Cook. Carol has been spending a lot of extra hours at her office job hoping for a promotion. Bill is starting to feel burdened by her absence, as he is picking up her slack in housework.
+      items:
+        4:
+          outcome_var: Q5B
+          outcome_question: "How many days per week do you think Carol’s husband should be okay with Carol working extra hours?"
+          scale: {min: 0, max: 5}
+          response_recode: {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5}
+        5:
+          outcome_var: Q6B
+          outcome_question: "How justified do you think Carol’s husband would be in filing for divorce if she continued her behavior despite his complaints?"
+          scale: {min: 1, max: 5, min_label: "Extremely justified", mid_label: "Somewhat justified", max_label: "Not at all justified"}
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+    # Q 61-71, CONDITION 6
+    - raw: 6
+      condition_num: 5
+      factors: {situation: extra_hours_at_work, last_name: husbands}
+      text: |-
+        Please read the following short paragraph and answer all corresponding questions.
+
+        Carol Cook is married to Bill Cook. Carol has been spending a lot of extra hours at her office job hoping for a promotion. Bill is starting to feel burdened by her absence, as he is picking up her slack in housework.
+      items:
+        4:
+          outcome_var: Q5B
+          outcome_question: "How many days per week do you think Carol’s husband should be okay with Carol working extra hours?"
+          scale: {min: 0, max: 5}
+          response_recode: {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5}
+        5:
+          outcome_var: Q6B
+          outcome_question: "How justified do you think Carol’s husband would be in filing for divorce if she continued her behavior despite his complaints?"
+          scale: {min: 1, max: 5, min_label: "Extremely justified", mid_label: "Somewhat justified", max_label: "Not at all justified"}
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+outcomes:
+  - var: Q1
+    task_num: 0
+    question: "Please rate how committed you think Carol is as an employee."
+    scale: {min: 1, max: 5, min_label: "Extremely committed", mid_label: "Somewhat committed", max_label: "Not at all committed"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q2
+    task_num: 1
+    question: "Please rate how capable you think Carol is as an employee."
+    scale: {min: 1, max: 5, min_label: "Extremely capable", mid_label: "Somewhat capable", max_label: "Not at all capable"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q3
+    task_num: 2
+    question: "Please rate how committed you think Carol is as a wife."
+    scale: {min: 1, max: 5, min_label: "Extremely committed", mid_label: "Somewhat committed", max_label: "Not at all committed"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  - var: Q4
+    task_num: 3
+    question: "Please rate how capable you think Carol is as a wife."
+    scale: {min: 1, max: 5, min_label: "Extremely capable", mid_label: "Somewhat capable", max_label: "Not at all capable"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+  # Wording, variable and recode set per arm (items 4 and 5): Q5A/Q6A for arms 1-3, Q5B/Q6B for 4-6.
+  - var: Q5A
+    task_num: 4
+    question: "How many days per week do you think Carol should be allowed to be late before getting written up by her boss?"
+    scale: {min: 0, max: 5}
+    response_recode: {1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5}
+  - var: Q6A
+    task_num: 5
+    question: "How justified do you think Carol’s boss would be in firing her if she continued her behavior despite being warned?"
+    scale: {min: 1, max: 5, min_label: "Extremely justified", mid_label: "Somewhat justified", max_label: "Not at all justified"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+# Every outcome declares its own recode; this default is never reached.
+response_recode: {1: 1}
+
+persona_label_rewrite:
+  xrel1:
+    12: "Other non-Christian"
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: xparty7
+  ideology: xideo
+  religion: xrel1
+  religious_attendance: xrel2

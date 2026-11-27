@@ -1,0 +1,258 @@
+study_id: yn4gf
+source: tess
+title: "Party Composition and Partisan Identity (Ahler, TESS 013)"
+data_file: "Data and Materials/unzipped/TESS13Ahler_4May2018.sav"
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). Two of the three arms are built (the Tell arm cannot
+# be, see DESIGN); the crosscheck FAILS on that and on scope, see ANSWER KEY.
+# Built without --crosscheck.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS 013 (Douglas Ahler; NORC AmeriSpeak, project 8041.013), data
+  delivered 4 May 2018. The .sav has 2,222 rows, CaseId unique. Deposit OSF
+  yn4gf: "Data and Materials/Ahler870.zip", unpacked to "Data and
+  Materials/unzipped/" (the .sav, .sas7bdat, codebook, field report and the
+  fielded questionnaire "8041_TESS013_Ahler_v8clean.docx").
+  Proposal/Ahler870.pdf is the proposal, not used for wording.
+  Line citations: Q = unzipped/8041_TESS013_Ahler_v8clean.txt (textutil from
+  the .docx), 1-based. The .docx embeds two pictures (image1.png,
+  image2.png), the NORC/AmeriSpeak cover logos; nothing in the experiment.
+
+  SAMPLE: fielded only to weak and leaning partisans, PARTYID7 2, 3
+  (Democrats) or 5, 6 (Republicans) on the panel profile (Q 255; every row
+  in the file is one of those four). That is a property of who answered.
+  Party decides which version of the estimation screen and of the Q6 fills a
+  respondent saw; Q6A_INS records it (1 Democrats, 2 Republicans) and agrees
+  with PARTYID7 in every row.
+
+
+  DESIGN
+
+  P_TESS13 (Q 216-220): 1 Ask (717), 2 Tell (751), 3 Control (754).
+  Ask: the respondent estimated three shares of their own party (Q1_D_1 or
+  Q1_R_1, Q 340-369), then answered the identity items Q4-Q6.
+  Tell: the same estimates, then a feedback screen (Q2, Q 373-478), then
+  Q4-Q6. Control: Q4-Q6 first, the estimates last (Q 565-594).
+
+  THE TELL ARM IS NOT BUILT (751 respondents). Its feedback screen is computed
+  from the respondent's own estimates: "There are more Democrats who are
+  atheist or agnostic than you think. 14% of Democrats are atheist or
+  agnostic. You underestimated their share by [(abs(1_D_a response) - 14) /
+  .14]%." (Q 379-415; the same for Republicans, Q 433-469). Each line's
+  direction, and the percentage, are the respondent's own earlier answer
+  restated, so no row could render the screen without stating it (ruling c:
+  never state a respondent's own earlier answer). The deposit holds the
+  estimates, so the screen is reproducible; it is the rule, not the data, that
+  stops it. Raw code 2 is left undeclared, so those rows are not melted.
+
+  Built: raw 3 (Control) -> condition_num 0, raw 1 (Ask) -> condition_num 1.
+  One factor, estimates (asked_first | none).
+
+
+  CONDITION TEXT
+
+  Control: the sentinel "No stimulus was shown; the question was asked of
+  everyone." (nothing preceded Q4-Q6).
+  Ask: the estimation screen narrated as asked, never as answered
+  (CONVENTIONS, "Narrating what the respondent did"): ADDED 'You were
+  asked: "' before the screen's intro (Q 343), then its party version by the
+  fill on Q6A_INS: the question line (Q 345 or 361) and its three items in Q's
+  order (Q 349-353 or 365-369), then the ADDED clause "(the items were shown
+  in a random order)" ("[RANDOMIZE GRID ITEMS]", no order variable in the
+  file). The intro's "We’ll provide answers later in the survey so you can
+  see how you did." is the screen's own sentence; in this arm the answers came
+  after every outcome (Q 719-821), so the row does not mention them.
+  Typography: double spaces collapsed. No other words added.
+
+
+  OUTCOMES (5 tasks)
+
+  task 0  Q4 (Q 482-488), "Do you think of yourself as a Democrat, a
+          Republican, an independent, or what?", options listed with our
+          (1)-(4) numbering, nominal. 4 "Other, please specify:" is a real
+          answer (Jev answer_with_boilerplate 0.92).
+  task 1  Q6_a (Q 523-529), 1 It upsets me a lot .. 4 It doesn’t upset me at all.
+  task 2  Q6_b (Q 533-540), 1 Strongly connected .. 5 Strongly disconnected.
+  task 3  Q6_c (Q 544-551), 1 All of the time .. 5 Never.
+  task 4  Q6_d (Q 555-562), 1 Very happy .. 5 Very sad.
+  Q6's "[P_PARTYID7=2,3: Democrats; P_PARTYID7=5,6: Republicans]" fill is
+  resolved per respondent from Q6A_INS (the deposit's own record of that
+  fill). Missing: 77, 98, 99 (98 occurs).
+
+  NOT BUILT:
+  - Q5_a / Q5_b / Q5_c (Q 491-519): the branched strength and leaning items,
+    each asked only given the answer to Q4 (Democrat / Republican /
+    independent or other). Routed follow-ups that only make sense given an
+    earlier answer (ruling c). SocSci210 builds them as their task 0.
+  - Q1 (the share estimates): in the Ask arm they are the stimulus narrated
+    above; in Control they come after every outcome.
+  - Q2/Q3 (feedback and "reaction to this information"): the Tell arm, and
+    the end-of-survey feedback in Ask and Control, after every outcome.
+  - Q6PA (interest in politics), Q14A (2016 turnout), Q15A (2016 vote,
+    routed by Q14A): the panel's public-affairs profile, asked after the
+    experiment; Q14A/Q15A are reports of the respondent's own past.
+  - D3-D5, RELIG, BORN, ATTEND: profile re-asks for those missing them.
+
+
+  PERSONA
+
+  NORC AmeriSpeak, as qzd3f: AGE, GENDER, EDUC, RACETHNICITY, INCOME,
+  MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET,
+  PHONESERVICE, IDEO, RELIG, ATTEND. RELIG code 1's label is cut off in the
+  .sav; restored from Q's P_RELIG list (Q 187). RELIG 14 "Something else -
+  Please Specify:" is a real answer, its boilerplate removed. RELIG 98
+  occurs (2), declared. IDEO 8 "Haven't thought much about it" is an offered
+  answer and kept (as qzd3f). IDEO and ATTEND carry no missing code here.
+  HHSIZE has no value labels and tops out at 6, which is "6 or more" (148
+  rows): left blank, never "6" (as qzd3f).
+  LEFT OUT: PARTYID7 (party_id). The outcomes ARE partisan identification
+  (Q4) and identity strength (Q6), and PARTYID7 is the panel's
+  strength-of-partisanship ladder, the same construct (domain rule; as
+  qzd3f). Which party the respondent leans to is still in every row of the
+  Ask arm and every Q6 row, through the fill.
+
+
+  JEV (recipe_prep, 27 Nov 2026)
+
+  Accepted: P_TESS13 as the assignment (0.99); AGE, GENDER, INCOME,
+  RACETHNICITY, EMPLOY, MARITAL, RELIG, HHSIZE (1.00); EDUC (0.98); Q4
+  "Other, please specify:" as a real answer (0.92); every non-answer verdict
+  (77/98/99).
+  OVERRULED: region REGION9 (REVIEW, 0.46, a close call) -> REGION4, as every
+  AmeriSpeak recipe and the crosswalk.
+  Jev's capped pass did not judge 73 columns, among them Q6_A-D, IDEO, RELIG,
+  ATTEND and every profile column; their labels were read by hand (above).
+  Section 4: 28 directives quex did not parse; all are routing on P_TESS13,
+  PARTYID7 and the respondent's own Q1 estimates. The ones that gate stimulus
+  text are the Tell arm's feedback lines, which are why that arm is not built
+  (DESIGN); the party fills are resolved from Q6A_INS. Three were not judged
+  (cap); they are the same end-of-survey feedback routing, read by hand.
+  JEV CHANGED A DECISION: no.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a SocSci210 Base-set study, built on its own
+  terms. US parties throughout.
+
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): no Ask row states the respondent's estimates; the Tell arm cannot be shown without them, so it is left out; 400 rows rebuilt, 0 differences.
+
+
+  ANSWER KEY
+
+  SocSci210 (crosscheck and ss_stim, 27 Nov 2026): 3 conditions x 2 tasks,
+  11,050 rows; the crosscheck FAILS (rows, conditions, rows per condition,
+  responses), so the parquet was written without --crosscheck. Ours: 7,317
+  rows from 1,467 participants, 2 conditions (Control 3,762, Ask 3,555), 5
+  tasks. Their task 0 POOLS Q5_a, Q5_b and Q5_c (2,210 rows), which we do not
+  build (routed by Q4); their task 1 POOLS Q6_a-d (8,840, all three arms). Their condition text is
+  the question alone, with no stimulus in any arm (the Ask arm's estimation
+  screen and the Tell arm's feedback are absent), so their three arms read
+  identically. They leave out Q4.
+condition:
+  source_var: P_TESS13
+  factors: [estimates]
+  considered_and_rejected:
+    PARTYID7: "panel party; decides the estimation screen's party version and the Q6 fills (resolved via Q6A_INS), not randomised"
+    Q2D_A_INS: "Q2D_*_INS and Q2R_*_INS hold the Tell arm's computed feedback percentages; that arm is not built (notes, DESIGN)"
+    Q2D_A_INS_2: "the *_2 inserts hold the end-of-survey feedback in Ask and Control, after every outcome"
+    WEIGHT1: "post-stratification weight, not an assignment"
+  arms:
+    - raw: 3
+      condition_num: 0
+      factors: {estimates: none}
+      text: "No stimulus was shown; the question was asked of everyone."
+    # Q 340-369
+    - raw: 1
+      condition_num: 1
+      factors: {estimates: asked_first}
+      text: |-
+        You were asked: "We are interested in who Americans think supporters of the major political parties are. Please take your best guesses below. We’ll provide answers later in the survey so you can see how you did.
+
+        [IF Q6A_INS=1: What percentage of Democrats do you think are…?"
+        Atheist or agnostic
+        “Millennials” (age 18-34)
+        Non-white; IF Q6A_INS=2: What percentage of Republicans do you think…?"
+        are Evangelical Christians
+        are age 65 or older
+        earn at least $250,000 per year]
+        (the items were shown in a random order)
+
+outcomes:
+  # Q 482-488
+  - var: Q4
+    task_num: 0
+    question: |-
+      Do you think of yourself as a Democrat, a Republican, an independent, or what?
+      (1) Democrat; (2) Republican; (3) Independent; (4) Other, please specify:
+    scale: {min: 1, max: 4, nominal: true}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  # Q 523-529
+  - var: Q6_A
+    task_num: 1
+    question: |-
+      When people criticize [IF Q6A_INS=1: Democrats; IF Q6A_INS=2: Republicans]…
+    scale: {min: 1, max: 4, min_label: "It upsets me a lot", max_label: "It doesn’t upset me at all"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  # Q 533-540
+  - var: Q6_B
+    task_num: 2
+    question: |-
+      When I meet [IF Q6A_INS=1: Democrats; IF Q6A_INS=2: Republicans], I feel…
+    scale: {min: 1, max: 5, min_label: "Strongly connected to them", max_label: "Strongly disconnected from them"}
+  # Q 544-551
+  - var: Q6_C
+    task_num: 3
+    question: |-
+      When talking about [IF Q6A_INS=1: Democrats; IF Q6A_INS=2: Republicans], I use the term “we” instead of “they” …
+    scale: {min: 1, max: 5, min_label: "All of the time", max_label: "Never"}
+  # Q 555-562
+  - var: Q6_D
+    task_num: 4
+    question: |-
+      When [IF Q6A_INS=1: Democrats; IF Q6A_INS=2: Republicans] do well in the polls, I feel…
+    scale: {min: 1, max: 5, min_label: "Very happy", max_label: "Very sad"}
+
+respondent_vars: [Q6A_INS]
+
+missing_codes: [77, 98, 99]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+# RELIG 1's label is cut off in the .sav; the full wording is Q's own P_RELIG list (Q 187).
+# RELIG 14 is a real answer wearing the "please specify" instruction.
+persona_label_rewrite:
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+    14: "Something else"
+
+# HHSIZE 6 is "6 or more" (see notes, PERSONA): left blank rather than claiming exactly six.
+persona_missing:
+  RELIG: [98]
+  HHSIZE: [6]
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND

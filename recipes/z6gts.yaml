@@ -1,0 +1,377 @@
+study_id: z6gts
+source: tess
+title: "An Experiment in the Measurement of Social and Economic Ideology (Jackson, TESS2 044)"
+data_file: TESS2_044_Jackson_Client.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+comparable_to_socsci210: true
+participant_id_var: CaseID
+
+notes: |-
+  TESS2 044 (Natalie Jackson, University of Oklahoma; Knowledge Networks
+  KnowledgePanel, SNO 13977), questionnaire dated July 2010; tm_start runs 27
+  July to 9 August 2010. The .sav has 1,108 rows, CaseID unique, every one in
+  XTESS044 1-2. Deposit OSF z6gts: Jackson002.zip (the .sav, the fielded
+  questionnaire tess2_044_jackson_vfinal.doc, the response-rate report and
+  the panel methodology; the same files also sit loose in data/raw/z6gts/)
+  and Jackson002.pdf (the proposal). The questionnaire is a binary .doc of
+  text and response lists; no stimulus picture.
+
+  Line citations are 1-based line numbers in
+    Q = tess2_044_jackson_vfinal.txt (textutil from the .doc; identical to
+        quex.txt).
+
+
+  DESIGN
+
+  XTESS044 (Samvar, Q 22: 1 = Control, 2 = Experimental; .sav labels agree; 558 /
+  550). The manipulation is the questions themselves (Q 57): the control
+  track is asked one overall ideology question (Q1, Q 61-64); the
+  experimental track is asked an economic-ideology question (Q1A) and a
+  social-ideology question (Q1B), in random order ("RANDOMIZE AND RECORD
+  ORDER OF Q1A AND Q1B", Q 77), and then an overall one (Q1C, "ALWAYS
+  LAST"). Everything after (Q2-Q18) was asked of everyone. One factor,
+  `ideology_items`: one_overall | economic_social_then_overall. raw 1 ->
+  condition_num 0, raw 2 -> 1.
+
+
+  CONDITION TEXT
+
+  Ruling (e): the question wording is the manipulation, so each arm's
+  condition narrates what it was asked and the outcome repeats the question.
+  ADDED, ours: "You were asked: " (both arms), "You were asked:" above the
+  two bulleted questions and "Then you were asked: " before Q1C; the bullet
+  marks and the straight quotation marks around each question are ours too.
+  Inside the quotation marks every word is Q's (Q1 Q 64, Q1A Q 80, Q1B Q
+  93, Q1C Q 105); double spaces normalised; Q's own curly quotes around
+  “Economic issues” and “Social issues” kept. The response options are not
+  narrated (the outcome carries the scale). Earlier answers are never stated
+  (ruling c): the narration says what was asked, not what was answered.
+
+  RECORDED ORDER RENDERED. Q1A and Q1B are listed in each respondent's own
+  order (ruling a, CONVENTIONS "Repeated measures within one block": the
+  order is recorded and readable). Q1AQ1C_ord1 / _ord2 hold WHICH question
+  sat first / second (1 = Q1a, 2 = Q1b, value labels; 259 Q1a-first, 291
+  Q1b-first; ord3 = Q1c always). They are passed as item-level
+  line_order_vars, which want the POSITION of each bullet. For a two-item
+  order the two readings coincide: if Q1A was first, ord1 = 1 and ord2 = 2,
+  so Q1A sits at 1 and Q1B at 2; if Q1B was first, ord1 = 2 and ord2 = 1, so
+  Q1A sits at 2 and Q1B at 1. (A permutation of two is its own inverse; this
+  would NOT hold for three or more items.) The order is rendered on every
+  task of arm 1, since every outcome follows all three questions.
+
+
+  OUTCOMES (18 tasks)
+
+  0  overall ideology: Q1 (arm 0) / Q1C (arm 1, item-level outcome_var and
+     wording), 1 Strongly liberal .. 7 Strongly conservative. Code 8 "I
+     don't think of my views in these terms" (58 + 60 rows) is DROPPED: it
+     says the liberal-conservative scale does not apply to the respondent,
+     not where they sit on it (as gx6hp drops "Not eligible to vote"); a
+     nominal 1-8 would throw away the ordering of the other 92%. See JEV.
+  1  Q2 government services, 1 many fewer .. 4 right amount .. 7 many more.
+  2  Q3 government jobs and standard of living (1) .. each person get ahead
+     on their own (7).
+  3  Q4 abortion, four statements enumerated in the question, numbered by us
+     in Q's order (with "Answer with the number of the option.", ours);
+     ordinal 1 never permitted .. 4 always as personal choice.
+  4  Q5 homosexuals in the Armed Forces, 1 Should be allowed, 2 Should not.
+  5  Q6 aid to Blacks, 1 help themselves .. 4 Neutral .. 7 government effort.
+  6  Q7 affirmative action necessary, 1 Strongly disagree .. 7 Strongly agree
+     (Q's question states the scale itself).
+  7-10 Q8-Q11, four statements, 1 Strongly disagree .. 7 Strongly agree. Q
+     prints the statement alone with the scale, no stem; the question is the
+     statement word-for-word.
+  11 Q12 right direction (1) / wrong track (2); Q's ellipsis kept.
+  12 Q13 most important issue, nominal 1-14, options enumerated as above;
+     14 "Other (please specify)" kept as an answer (Q13_Other, its free text,
+     not built).
+  13 Q14 registered to vote, 1 Yes 2 No; 3 Don't know dropped (25).
+  14 Q15 interest in politics, 1 Very .. 4 Not at all interested.
+  15-17 Q16-Q18 political acts in the past 12 months, 1 Yes 2 No; 3 Don't
+     know dropped (21 / 8 / 25).
+  Missing: -1 Refused on every item, dropped.
+  Q2-Q7 and Q8-Q11 were each shown in a recorded random order (Q 118, 214)
+  (Q2Q7_ord*, Q8Q11_ord*): incidental orders of different questions, not
+  narrated (ruling a), declared in considered_and_rejected.
+  NOT BUILT: Q1A and Q1B as outcomes (experimental arm only, no contrast with
+  the control arm; their own randomised order is a within-arm question-order
+  experiment whose first-asked cell has no preceding stimulus to state; 1,090
+  answered rows less code 8, a candidate for a later build); Q13_Other (free
+  text).
+
+
+  PERSONA
+
+  Knowledge Networks profile (PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP,
+  PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET) and the
+  sample variables XPARTY7, XREL1, XREL2. IDEOLOGY (XIDEO) IS LEFT OUT: task
+  0 asks the respondent's own liberal-conservative self-placement, and
+  XIDEO is the panel's answer to almost the same question ("In general, do
+  you think of yourself as ... Extremely liberal .. Extremely conservative"),
+  so the answer would be read off the persona (the domain rule, as EFXNLX
+  drops the referendum vote). Declared missing, each exercised: XREL1 -1
+  Refused (4), XREL2 -1 Refused (8); XREL2 is blank (155) where REL1 is None (Q 499).
+  No PP* field holds -1 or -2. XREL1 code 12 reads "Other non-Christian"
+  here (no "please specify"). PPHHSIZE is Knowledge Networks' count (1-11),
+  not AmeriSpeak's top-coded HHSIZE.
+
+
+  JEV (recipe_prep, 27 Nov 2026)
+
+  Accepted: XTESS044 as the assignment (0.97, runner-up NONE_OF_THESE 0.02);
+  PPAGE, PPGENDER, PPINCIMP, PPETHM, PPWORK, PPMARIT, XREL1, PPHHSIZE (1.00);
+  every Refused and Don't know label a non-answer.
+  OVERRULED or REVIEW:
+  - education PPEDUC (0.97) overruled for PPEDUCAT, as every KN recipe.
+  - region PPREG4 (0.64, REVIEW, runner-up ppreg9 0.27): PPREG4 kept.
+  - "I don't think of my views in these terms" on Q1, Q1A, Q1B, Q1C: Jev
+    non_answer (0.49-0.52, REVIEW, disagreeing with the regex, which called
+    it an answer). Accepted: dropped, for the reason under OUTCOMES. A close
+    call, flagged for the checker.
+  - Q13 "Other (please specify):" answer_with_boilerplate (0.80, REVIEW):
+    accepted, kept as option 14.
+  - CAPPED: the 24 PP* columns were not asked about; their labels were read
+    by hand (only "Not asked" / "REFUSED", neither occurring).
+  - Section 4 found no directives; the two RANDOMIZE lines were read by hand
+    (DESIGN, OUTCOMES).
+  Jev changed no decision.
+
+
+  UK CHECK
+
+  Base set (stage 1). American political vocabulary throughout (liberal /
+  conservative, aid to Blacks, affirmative action, gays in the US Armed
+  Forces in 2010, "the U.S." in Q13). The design (asking economic and social
+  ideology separately before an overall placement) transfers; the items do
+  not read naturally in Britain.
+
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): Q1A/Q1B order matches the recorded slots in all 486 treatment rows; the earlier questions are the manipulation, so narrating them is right; every response equals the .sav.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 27 Nov 2026): one condition (their 1) and two tasks,
+  Q1A (544 rows) and Q1B (543), the experimental arm's two component
+  questions, each "You read" its own question and is then asked it again.
+  They have no control arm, none of the overall placements (Q1, Q1C) that
+  carry the contrast, and none of Q2-Q18. Their 1-7 response distribution
+  does not match Q1A's codes 1-7 in the .sav in any direction (their code 1
+  = 59; the .sav has 12 Strongly liberal and 62 Strongly conservative), and
+  their counts exceed the 476 / 474 codes 1-7, so they appear to keep code 8
+  folded into the scale. Not comparable.
+  Crosscheck (27 Nov 2026): every count DIFFERS (ours 19,509 rows, 2
+  conditions, 18 tasks; theirs 1,087, 1, 2) for the reasons above. FAIL, so
+  built without --crosscheck. QC: PASS, no warnings.
+
+condition:
+  source_var: XTESS044
+  factors: [ideology_items]
+  considered_and_rejected:
+    Q2Q7_ord1: "order of Q2-Q7, six different questions shown in a recorded random order to everyone after the manipulation; incidental, not narrated (ruling a)"
+    Q2Q7_ord2: "order of Q2-Q7, six different questions shown in a recorded random order to everyone after the manipulation; incidental, not narrated (ruling a)"
+    Q2Q7_ord3: "order of Q2-Q7, six different questions shown in a recorded random order to everyone after the manipulation; incidental, not narrated (ruling a)"
+    Q2Q7_ord4: "order of Q2-Q7, six different questions shown in a recorded random order to everyone after the manipulation; incidental, not narrated (ruling a)"
+    Q2Q7_ord5: "order of Q2-Q7, six different questions shown in a recorded random order to everyone after the manipulation; incidental, not narrated (ruling a)"
+    Q2Q7_ord6: "order of Q2-Q7, six different questions shown in a recorded random order to everyone after the manipulation; incidental, not narrated (ruling a)"
+    Q8Q11_ord1: "order of Q8-Q11, four different statements shown in a recorded random order to everyone; incidental, not narrated (ruling a)"
+    Q8Q11_ord2: "order of Q8-Q11, four different statements shown in a recorded random order to everyone; incidental, not narrated (ruling a)"
+    Q8Q11_ord3: "order of Q8-Q11, four different statements shown in a recorded random order to everyone; incidental, not narrated (ruling a)"
+    Q8Q11_ord4: "order of Q8-Q11, four different statements shown in a recorded random order to everyone; incidental, not narrated (ruling a)"
+    Q1AQ1C_ord3: "always Q1c (Q: Q1C ALWAYS LAST); constant"
+  arms:
+    # CONTROL TRACK (Q 45)
+    - raw: 1
+      condition_num: 0
+      factors: {ideology_items: one_overall}
+      text: |-
+        You were asked: "On a scale of political ideology, individuals can be arranged from strongly liberal to strongly conservative. Which of the following categories best describes your views?"
+    # EXPERIMENTAL TRACK (Q 55-77); Q1A/Q1B in each respondent's recorded order (items below)
+    - raw: 2
+      condition_num: 1
+      factors: {ideology_items: economic_social_then_overall}
+      text: &exp |-
+        You were asked:
+        • "On a scale of political ideology, individuals can be arranged from strongly liberal to strongly conservative. When thinking about your views on economic issues, which of the following categories best describes your views? “Economic issues” are questions of how to distribute resources among people within a society."
+        • "On a scale of political ideology, individuals can be arranged from strongly liberal to strongly conservative. When thinking about your views on social issues, which of the following categories best describes your views? “Social issues” are problems that affect many or all members of society, and often involve cultural or moral values."
+        Then you were asked: "Now, considering your responses to the previous two questions, which of the following categories best describes your views overall?"
+      items:
+        0:
+          outcome_var: Q1C
+          outcome_question: "Now, considering your responses to the previous two questions, which of the following categories best describes your views overall?"
+          condition_text: *exp
+          line_order_vars: [Q1AQ1C_ord1, Q1AQ1C_ord2]
+        1:
+          condition_text: *exp
+          line_order_vars: [Q1AQ1C_ord1, Q1AQ1C_ord2]
+        2:
+          condition_text: *exp
+          line_order_vars: [Q1AQ1C_ord1, Q1AQ1C_ord2]
+        3:
+          condition_text: *exp
+          line_order_vars: [Q1AQ1C_ord1, Q1AQ1C_ord2]
+        4:
+          condition_text: *exp
+          line_order_vars: [Q1AQ1C_ord1, Q1AQ1C_ord2]
+        5:
+          condition_text: *exp
+          line_order_vars: [Q1AQ1C_ord1, Q1AQ1C_ord2]
+        6:
+          condition_text: *exp
+          line_order_vars: [Q1AQ1C_ord1, Q1AQ1C_ord2]
+        7:
+          condition_text: *exp
+          line_order_vars: [Q1AQ1C_ord1, Q1AQ1C_ord2]
+        8:
+          condition_text: *exp
+          line_order_vars: [Q1AQ1C_ord1, Q1AQ1C_ord2]
+        9:
+          condition_text: *exp
+          line_order_vars: [Q1AQ1C_ord1, Q1AQ1C_ord2]
+        10:
+          condition_text: *exp
+          line_order_vars: [Q1AQ1C_ord1, Q1AQ1C_ord2]
+        11:
+          condition_text: *exp
+          line_order_vars: [Q1AQ1C_ord1, Q1AQ1C_ord2]
+        12:
+          condition_text: *exp
+          line_order_vars: [Q1AQ1C_ord1, Q1AQ1C_ord2]
+        13:
+          condition_text: *exp
+          line_order_vars: [Q1AQ1C_ord1, Q1AQ1C_ord2]
+        14:
+          condition_text: *exp
+          line_order_vars: [Q1AQ1C_ord1, Q1AQ1C_ord2]
+        15:
+          condition_text: *exp
+          line_order_vars: [Q1AQ1C_ord1, Q1AQ1C_ord2]
+        16:
+          condition_text: *exp
+          line_order_vars: [Q1AQ1C_ord1, Q1AQ1C_ord2]
+        17:
+          condition_text: *exp
+          line_order_vars: [Q1AQ1C_ord1, Q1AQ1C_ord2]
+
+outcomes:
+  - var: Q1
+    task_num: 0
+    question: "On a scale of political ideology, individuals can be arranged from strongly liberal to strongly conservative. Which of the following categories best describes your views?"
+    scale: {min: 1, max: 7, min_label: "Strongly liberal", mid_label: "Middle of the road", max_label: "Strongly conservative"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: Q2
+    task_num: 1
+    question: "Where would you place yourself on this scale?"
+    scale: {min: 1, max: 7, min_label: "Government should provide many fewer services", mid_label: "Government provides the right amount of services", max_label: "Government should provide many more services"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: Q3
+    task_num: 2
+    question: "Where would you place yourself on this scale?"
+    scale: {min: 1, max: 7, min_label: "Government should make sure that people have jobs and a minimum standard of living", max_label: "Government should let each person get ahead on their own"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: Q4
+    task_num: 3
+    question: "Which one of these statements best describes your opinion regarding abortion?\n(1) By law, abortion should never be permitted\n(2) The law should permit abortion only in case of rape, incest, or when the woman’s life is in danger\n(3) The law should permit abortion for reasons other than rape, incest, or danger to the woman’s life, but only after the need for the abortion has been clearly established.\n(4) By law, a woman should always be able to obtain an abortion as a matter of personal choice.\nAnswer with the number of the option."
+    scale: {min: 1, max: 4, min_label: "By law, abortion should never be permitted", max_label: "By law, a woman should always be able to obtain an abortion as a matter of personal choice."}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  - var: Q5
+    task_num: 4
+    question: "Do you think that homosexuals should be allowed to serve in the United States Armed Forces or don’t you think so?"
+    scale: {min: 1, max: 2, min_label: "Should be allowed", max_label: "Should not be allowed"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q6
+    task_num: 5
+    question: "Where would you place yourself on this scale?"
+    scale: {min: 1, max: 7, min_label: "Blacks should help themselves", mid_label: "Neutral", max_label: "Government should make every effort to improve the social and economic position of Blacks"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: Q7
+    task_num: 6
+    question: "On a scale from 1 to 7, where 1 is strongly disagree and 7 is strongly agree, do you agree or disagree that affirmative action programs are necessary to make up for past discrimination?"
+    scale: {min: 1, max: 7, min_label: "Strongly disagree", mid_label: "Neither agree nor disagree", max_label: "Strongly agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: Q8
+    task_num: 7
+    question: "The best way to get ahead in life is to work hard and do what you are told to do."
+    scale: {min: 1, max: 7, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: Q9
+    task_num: 8
+    question: "We are all better off when we compete as individuals."
+    scale: {min: 1, max: 7, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: Q10
+    task_num: 9
+    question: "Society works best if power is shared equally."
+    scale: {min: 1, max: 7, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: Q11
+    task_num: 10
+    question: "No matter how hard we try, the course of our lives is largely determined by forces beyond our control."
+    scale: {min: 1, max: 7, min_label: "Strongly disagree", max_label: "Strongly agree"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+  - var: Q12
+    task_num: 11
+    question: "Do you feel things in this country…"
+    scale: {min: 1, max: 2, min_label: "Are generally going in the right direction", max_label: "Have gotten off on the wrong track"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q13
+    task_num: 12
+    question: "In your opinion, what is the most important issue facing the U.S. today?\n(1) Taxes\n(2) Education\n(3) War on terrorism\n(4) Situation in Iraq\n(5) Economy\n(6) Healthcare\n(7) Jobs\n(8) Foreign policy\n(9) Race relations\n(10) Environment\n(11) Immigration\n(12) Situation in Afghanistan\n(13) Energy\n(14) Other (please specify)\nAnswer with the number of the option."
+    scale: {min: 1, max: 14, nominal: True}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14}
+  - var: Q14
+    task_num: 13
+    question: "Are you currently registered to vote?"
+    scale: {min: 1, max: 2, min_label: "Yes", max_label: "No"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q15
+    task_num: 14
+    question: "In general, how interested are you in politics and public affairs?"
+    scale: {min: 1, max: 4, min_label: "Very interested", max_label: "Not at all interested"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  - var: Q16
+    task_num: 15
+    question: "In the past 12 months, have you contacted a government official?"
+    scale: {min: 1, max: 2, min_label: "Yes", max_label: "No"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q17
+    task_num: 16
+    question: "In the past 12 months, have you volunteered or worked for a political candidate, issue, or cause?"
+    scale: {min: 1, max: 2, min_label: "Yes", max_label: "No"}
+    response_recode: {1: 1, 2: 2}
+  - var: Q18
+    task_num: 17
+    question: "In the past 12 months, have you commented about politics on a message board or Internet site?"
+    scale: {min: 1, max: 2, min_label: "Yes", max_label: "No"}
+    response_recode: {1: 1, 2: 2}
+
+# Every outcome declares its own recode; this default is never reached.
+response_recode: {1: 1}
+
+persona_missing:
+  XREL1: [-1]
+  XREL2: [-1]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: XPARTY7
+  religion: XREL1
+  religious_attendance: XREL2

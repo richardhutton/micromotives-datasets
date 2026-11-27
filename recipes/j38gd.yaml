@@ -1,0 +1,287 @@
+study_id: j38gd
+source: tess
+title: "Gender and Non-Attitudes on Foreign Policy (Kleinberg, TESS2 119)"
+data_file: TESS2 119 Kleinberg_Client.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). See ANSWER KEY.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS2 119 (Katja Kleinberg; Knowledge Networks KnowledgePanel, SNO 16535),
+  fielded 7-19 September 2012 (response rate report). The .sav has 2,843
+  rows, CaseID unique. Deposit OSF j38gd, Kleinberg305.zip (the .sav, the
+  questionnaire "TESS2 119 Kleinberg Survey.docx", the response rate report
+  and the KN methodology), already unpacked beside it. Kleinberg305.pdf is
+  the proposal ("Gender and Non-Attitudes on Foreign Policy"), not used for
+  wording.
+
+  Line citations are 1-based line numbers in
+    Q = "TESS2 119 Kleinberg Survey.txt" (textutil from the .docx; identical
+        to quex.txt).
+  PICTURES: the .docx has no word/media/ and no word/charts/.
+
+
+  DESIGN
+
+  XTESS119 (Q 26): 1 Treatment condition (1,448), 2 Control condition
+  (1,395). raw 2 -> condition_num 0 (control), raw 1 -> condition_num 1
+  (treatment), matching SocSci210's numbering. One factor, no_opinion_filter
+  (absent | present). The manipulation is a no-opinion filter inside five
+  foreign-policy items, Q1-Q5 (Q 41-96): the treatment arm's question ends
+  ",or haven't you thought much about this issue" and offers a further
+  option, "No opinion"; the control arm's does neither (Q4's control wording
+  also gains "or" before "remain the same").
+
+  ORDER: "[RANDOMIZE AND RECORD ORDER OF QUESTION PRESENTATION FOR Q1 TO Q5]"
+  (Q 37), recorded in Order_Q1_Q5_1..5. These are five DIFFERENT questions in
+  an incidental random order (ruling for rj3aw / xykr7 / ejms3): not
+  narrated, and no row names another item. Listed in considered_and_rejected.
+
+
+  CONDITION TEXT
+
+  THE MANIPULATION SITS IN THE QUESTION (ruling (e), as ejms3, k9bwj, rpw4u):
+  each (arm, item) cell is the item as that arm read it, in the form
+  'You were asked: "<question>"' (ADDED: 'You were asked: ' and the quotation
+  marks), followed by the item's answer options one per line, word-for-word
+  in Q's order (Q4's own order, "Decreased a lot" before "Decreased a
+  little", as printed). The options are part of the condition because half of
+  the manipulation is the extra "No opinion" option, which only the
+  treatment arm saw. Arm.text is the Q1 cell; Q2, Q3 and Q5 are per-item
+  condition_text overrides.
+  Fills resolved from Q's [IF XTESS119 = ...] directives. Q prints the fill
+  as ",or haven't" with no space after the comma (Q 43, 53, 63, 73, 84; the
+  .sav variable labels agree); kept as printed. Q4's treatment text reads
+  "decreased, remain the same,or haven't" (the "or" before "remain" is shown
+  to the control arm only; the double space the empty fill leaves is
+  normalised; Q4 is not built). Q5's statement keeps its own quotation marks. Curly
+  apostrophes straightened.
+
+
+  OUTCOMES (4 tasks)
+
+  task 0  Q1 trade (1 Strongly favor .. 4 Strongly oppose)
+  task 1  Q2 military force (1 Very willing .. 4 Very unwilling)
+  task 2  Q3 foreign investors (1 Strongly favor .. 4 Strongly oppose)
+  task 3  Q5 active part in world affairs (1 Agree strongly .. 4 Disagree
+          strongly)
+  NOT BUILT, Q4 (foreign aid): Q lists and the .sav codes its options 1
+  Increased a lot, 2 Increased a little, 3 Remain the same, 4 Decreased a
+  lot, 5 Decreased a little. The only ordered recode (1,2,3,5->4,4->5) is
+  refused by QC rule 7 ("recode changes direction"), which has no declared
+  exemption for a display order the codes follow, and declaring an ordered
+  scale `nominal` to pass the rule would misdescribe it. Left out (2,558
+  rows, 1,379 control and 1,179 treatment) rather than forced; buildable if
+  rule 7 gains such an exemption. Flagged for rich.
+  Question: the item in the arm's own wording (outcome_question per
+  treatment cell; the control wording is the outcome default).
+  NO OPINION IS DROPPED: code 5 on Q1, Q2, Q3 and Q5 (the .sav codes Q5's
+  "No opinion" as 5, where Q prints 6; the .sav is the authority on codes)
+  is left out of each item's response_recode, so those rows are dropped
+  (CLAUDE.md: drop don't-know codes; Jev: non_answer 0.77-0.86). Cost:
+  324 + 208 + 288 + 222 = 1,042 treatment-arm answers. This removes the
+  study's own headline outcome (the rate of "No opinion" by gender); what is
+  kept is the substantive answer of those who gave one, under each wording.
+  Flagged for rich.
+  Missing: -1 Refused.
+  NOT BUILT: Q6 (risk taking) and Q7 (economy too complicated), asked of
+  everyone after Q1-Q5 in one wording; a row for them would have to narrate
+  five earlier questions shown in a random order (as ejms3's Q5-Q7). PIN1,
+  Q24, Q1F, Q22, Q42, Q43 are KN profile items asked of all; not outcomes.
+
+
+  PERSONA
+
+  KN KnowledgePanel profile (PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP,
+  PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET) and the
+  merged public-affairs items PARTY7, IDEO, REL1, REL2 (Q 168-361; the .sav
+  holds the merged values under these names). Declared missing, each occurs:
+  IDEO -1 (21), REL1 -1 (15), REL2 -2 Not asked (43) and -1 (9). PARTY7 has
+  no missing code in the file. PPHHSIZE is a plain count (1-14, no top code).
+
+
+  JEV (recipe_prep, 27 Nov 2026)
+
+  Assignment: XTESS119 (0.99), accepted.
+  Persona accepted: age PPAGE, gender PPGENDER, income PPINCIMP, ethnicity
+  PPETHM, employment PPWORK, marital PPMARIT, religion REL1, household_size
+  PPHHSIZE (all 0.97-1.00).
+  OVERRULED: education. Jev PPEDUC (0.97, runner-up PPEDUCAT 0.02); PPEDUCAT
+  kept, as 86 KN/GfK recipes here map it (jmtyn), so the persona reads the
+  same across studies. Not a substantive disagreement: both are the same
+  profile item at two granularities.
+  REVIEW, accepted: region PPREG4 (0.43, tied with ppreg9 0.43); PPREG4 as
+  every KN recipe.
+  Labels: "No opinion" on Q1-Q5 non_answer 0.77-0.91 (Q2 and Q5 REVIEW),
+  disagreeing with the regex; agreed and dropped (above). PPSTATEN "ID"
+  (Idaho) non_answer 0.40 (REVIEW): wrong, a state; PPSTATEN is not mapped.
+  CAPPED: PPWORK and PPNET not asked in the labels pass; read by hand (no
+  missing codes occur). Directives: all 33 parse.
+  Jev changed no decision.
+
+
+  UK CHECK
+
+  Not applicable as a fit test: a Base-set (SocSci210, stage 1) study. US
+  foreign and trade policy, US federal budget.
+
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): all 8 cells word-for-word; 0 mismatches on 10,199 rows. Open for rich: 1,042 'No opinion' answers (the study's own measure) are dropped as don't-know.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 27 Nov 2026): one task, 2 conditions (0: 1,375, 1:
+  1,226 rows). Their stimulus is Q1's wording ("Do you favor or oppose
+  increasing trade ...") in each arm, but their scale reads "1 corresponds to
+  Very unwilling; 4 corresponds to Very willing" and their counts are Q2's
+  (military force) answers reversed: our Q2 codes 1-4 (190 / 1,058 / 946 /
+  407) are their 4-1, and 1,375 + 1,226 = 2,601 = Q2's answered rows with
+  "No opinion" and Refused dropped. So they paired Q1's question with Q2's
+  answers, and built one of five items. Our Q2 cells (control 1,375,
+  treatment 1,226) equal their two conditions exactly, and their response
+  counts are ours reversed. Crosscheck (27 Nov 2026) FAILS on scope (their 1
+  task vs our 4, 2,601 vs 10,199 rows) and on their reversal; built without
+  --crosscheck.
+
+condition:
+  source_var: XTESS119
+  factors: [no_opinion_filter]
+  considered_and_rejected:
+    Order_Q1_Q5_1: "Order_Q1_Q5_1..5 record the random order of the five different items Q1-Q5; incidental, not narrated (see notes, ORDER)"
+  arms:
+    - raw: 2
+      condition_num: 0
+      factors: {no_opinion_filter: absent}
+      text: |-
+        You were asked: "Do you favor or oppose increasing trade with other nations?"
+        Strongly favor
+        Somewhat favor
+        Somewhat oppose
+        Strongly oppose
+      items:
+        0:
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+        1:
+          condition_text: |-
+            You were asked: "In the future, how willing should the United States be to use military force to solve international problems?"
+            Very willing
+            Somewhat willing
+            Somewhat unwilling
+            Very unwilling
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+        2:
+          condition_text: |-
+            You were asked: "Do you favor or oppose allowing foreign investors to purchase a controlling share in US companies and banks?"
+            Strongly favor
+            Somewhat favor
+            Somewhat oppose
+            Strongly oppose
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+        3:
+          condition_text: |-
+            You were asked: ""It will be best for the future of the country if we take an active part in world affairs." Do you agree or disagree with this statement?"
+            Agree strongly
+            Agree somewhat
+            Disagree somewhat
+            Disagree strongly
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+    - raw: 1
+      condition_num: 1
+      factors: {no_opinion_filter: present}
+      text: |-
+        You were asked: "Do you favor or oppose increasing trade with other nations,or haven't you thought much about this issue?"
+        Strongly favor
+        Somewhat favor
+        Somewhat oppose
+        Strongly oppose
+        No opinion
+      items:
+        0:
+          outcome_question: "Do you favor or oppose increasing trade with other nations,or haven't you thought much about this issue?"
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+        1:
+          condition_text: |-
+            You were asked: "In the future, how willing should the United States be to use military force to solve international problems,or haven't you thought much about this issue?"
+            Very willing
+            Somewhat willing
+            Somewhat unwilling
+            Very unwilling
+            No opinion
+          outcome_question: "In the future, how willing should the United States be to use military force to solve international problems,or haven't you thought much about this issue?"
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+        2:
+          condition_text: |-
+            You were asked: "Do you favor or oppose allowing foreign investors to purchase a controlling share in US companies and banks,or haven't you thought much about this issue?"
+            Strongly favor
+            Somewhat favor
+            Somewhat oppose
+            Strongly oppose
+            No opinion
+          outcome_question: "Do you favor or oppose allowing foreign investors to purchase a controlling share in US companies and banks,or haven't you thought much about this issue?"
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+        3:
+          condition_text: |-
+            You were asked: ""It will be best for the future of the country if we take an active part in world affairs." Do you agree or disagree with this statement,or haven't you thought much about this issue?"
+            Agree strongly
+            Agree somewhat
+            Disagree somewhat
+            Disagree strongly
+            No opinion
+          outcome_question: "\"It will be best for the future of the country if we take an active part in world affairs.\" Do you agree or disagree with this statement,or haven't you thought much about this issue?"
+          response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+
+outcomes:
+  - var: Q1
+    task_num: 0
+    question: "Do you favor or oppose increasing trade with other nations?"
+    scale: {min: 1, max: 4, min_label: "Strongly favor", max_label: "Strongly oppose"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  - var: Q2
+    task_num: 1
+    question: "In the future, how willing should the United States be to use military force to solve international problems?"
+    scale: {min: 1, max: 4, min_label: "Very willing", max_label: "Very unwilling"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  - var: Q3
+    task_num: 2
+    question: "Do you favor or oppose allowing foreign investors to purchase a controlling share in US companies and banks?"
+    scale: {min: 1, max: 4, min_label: "Strongly favor", max_label: "Strongly oppose"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+  - var: Q5
+    task_num: 3
+    question: "\"It will be best for the future of the country if we take an active part in world affairs.\" Do you agree or disagree with this statement?"
+    scale: {min: 1, max: 4, min_label: "Agree strongly", max_label: "Disagree strongly"}
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+
+missing_codes: [-1]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+
+persona_missing:
+  IDEO: [-1]
+  REL1: [-1]
+  REL2: [-2, -1]
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: PARTY7
+  ideology: IDEO
+  religion: REL1
+  religious_attendance: REL2

@@ -1,0 +1,954 @@
+study_id: h84nt
+experiment: voter
+source: tess
+title: "Self-affirmation and noun versus verb phrasing on the eve of the 2010 midterms (Bryan, TESS2 059)"
+data_file: h84nt_derived.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set): they hold the phrasing factor only, 2 conditions;
+# see ANSWER KEY. Build without --crosscheck.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS2 059 (Christopher Bryan, Stanford; Knowledge Networks), fielded the
+  day before and the morning of the 2 November 2010 US midterm election
+  (tm_start 1 Nov 18:25 - 2 Nov 13:55). Sample: registered voters in NY, PA,
+  CT, MO and NJ (Q, DESIGN/SAMPLE). Deposit OSF h84nt, Bryan084.zip: the .sav
+  (1,555 rows, CaseID unique, QFLAG all Qualified; built from
+  h84nt_derived.sav, the same file plus DAY_FILL, see FILL), the questionnaire
+  "tess2_059_bryan_v3.1.doc" (Q below; quex.txt) and the response-rate report.
+  The .doc carries no pictures. The validated-turnout outcome the design
+  describes (state voter files matched afterwards) is NOT in the deposit.
+
+
+  DESIGN
+
+  XTESS059 (1-4): 2 x 2. Task: self-affirmation (AFF1/AFF2: pick the two or
+  three values most important to you and write why) vs control (CTRL1/CTRL2:
+  pick the least important and write why they might matter to someone else).
+  Phrasing: eight questions about voting in the election worded with a verb
+  ("to vote", V1-V8) or a noun ("to be a voter", N1-N8). Labels confirm
+  1 Affirmation/Verb, 2 Affirmation/Noun, 3 Control/Verb, 4 Control/Noun.
+  Fixed order: the task, then MID1-MID5 for everyone (built in h84nt_mid),
+  then the V or N block. Factors: task (affirmation | control), phrasing
+  (verb | noun). Eight tasks.
+
+
+  CONDITION TEXT
+
+  One condition per arm x item (item-level condition_text, as ejms3): the
+  writing task, word-for-word from Q (AFF1 or CTRL1 heading, instruction and the
+  13 values in Q's order; AFF2 or CTRL2 prompt), then the block's intro
+  sentence, then the item's own question (ruling (e): the phrasing is the
+  manipulation, so the condition carries 'You were asked: "..."' and the
+  outcome repeats it). Only that item's question is named; earlier items of the
+  block are incidental fixed order (ruling (a)) and later ones are never named.
+  Words of ours, recorded here and added: "You were first shown:", "You were
+  then asked:" (twice), "Later in the survey, you read:", and the clause "(here
+  the screen listed the values you had picked)" in place of Q's "[SHOW BULLET
+  POINT LIST WITH ALL SELECTIONS]" (ruling (c): the person's own picks are never
+  stated; ruling (f) for the clause). MID1-MID5 between task and block are not
+  narrated ("Later in the survey" covers them). Q's design note that the two
+  parts should look like separate surveys has no on-screen words beyond a topic
+  title, so nothing of it is rendered.
+  FILL: every V/N item says "[tomorrow's/today's] election", chosen by whether
+  the survey was completed before or after local midnight on 1/2 November (Q's
+  programming note). The deposit does not record which word was shown.
+  scripts/derive_h84nt.py INFERS it into DAY_FILL (run it before building):
+  tm_finish is read as UTC (Missouri's first start 19:00:40 = 2:00pm CDT,
+  others 18:25 = 2:25pm EDT, matching Q's "from 2pm local"), so local midnight
+  is 04:00 UTC (NY/PA/CT/NJ) or 05:00 UTC (MO); Q's own GMT-5/GMT-6 note would
+  put each cut-off an hour later. With a 10-minute margin either side of that
+  band for the V/N screens preceding the finish: 1 tomorrow's (1,513
+  respondents), 2 today's (20), 3 ambiguous (22). The fill is resolved per
+  respondent (respondent_vars: DAY_FILL); code 3 keeps the hedge clause of
+  ours, "(here the screen said “tomorrow's” or “today's”)" (ruling (f)), in both
+  condition and outcome. Without margins the split is 1,522 / 21 / 12.
+  SocSci210 wrote "tomorrow's" for everyone, which is right for about 98%.
+
+
+  OUTCOMES (8 tasks)
+
+  0-7: V1-V8 (verb arms) / N1-N8 (noun arms), each 1-5 with Q's own end labels
+  (importance, caring, relevance, convenience, consistency, clarity, thoughts
+  similar to feelings, thoughts different from feelings). Dropped: -1 Refused.
+  outcome_var and outcome_question per arm x item; the top-level outcome entry
+  carries the verb wording and the end labels, which are identical between V
+  and N.
+  NOT BUILT: AFF1/CTRL1 (multi-select of values) and AFF2/CTRL2 (free text):
+  they ARE the manipulation.
+
+
+  PERSONA
+
+  KnowledgePanel profile (PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP, PPMARIT,
+  PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET) and the TESS
+  preloads XPARTY7, XIDEO, XREL1, XREL2. Declared missing, each occurs: XIDEO 9
+  Missing (12), XREL1 14 Missing (10), XREL2 9 Missing (231). No PP* variable
+  carries -1/-2 here. XREL1 12 "Other non-Christian, please specify" rewritten
+  to "Other non-Christian" (an answer wearing an instruction).
+
+  JEV (recipe_prep, 27 Nov 2026). Assignment: XTESS059 (0.99), accepted.
+  Persona: accepted age, gender, income, ethnicity, employment, marital,
+  religion XREL1 (1.00), household_size (0.99); region PPREG4 REVIEW (0.47 vs
+  ppreg9 0.40), accepted as the KP convention. OVERRULED education PPEDUC (0.96)
+  for PPEDUCAT (0.03): the KP convention (88 recipes) and its crosswalk. Labels:
+  263 asked, no disagreement with the regex; -1 Refused non-answers accepted.
+  Not asked (capped): XPARTY7, XIDEO, XREL1, XREL2 and several PP* labels;
+  checked by hand (XPARTY7/XIDEO 8 "Placeholder (empty)" and 9 "Missing" do not
+  occur on XPARTY7; XIDEO 9 and XREL2 9 do, declared). Section 4: quex parsed no
+  directives (a loose scan saw 4); read by hand: the XTESS059 routing, the
+  PPSTATEN fill in MID1/MID5 and the tomorrow/today fill, handled above.
+  JEV CHANGED A DECISION: no.
+
+
+  UK CHECK
+
+  Not a fit test: a Base-set study. A US midterm election.
+
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): all 32 arm x item wordings equal
+  the questionnaire; arms and responses right on every row; no row states the values
+  picked. A first build hedged the tomorrow's/today's fill for everyone and FAILED:
+  the finish times settle it for all but 22 people (scripts/derive_h84nt.py); every
+  row's fill re-derived independently, 0 mismatches.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 27 Nov 2026): 2 conditions (verb | noun), 8 tasks, about
+  1,548 rows per task. The self-affirmation factor is absent from their text,
+  their questions drop "to you" ("How important is it to vote in ..."), and
+  they fill "tomorrow's" for everyone (right for about 98%). Crosscheck (27 Nov 2026): n_rows
+  (12,357), rows per task and the response distribution all equal ours; their
+  verb condition (6,420) = our arms 0 + 2, their noun (5,937) = arms 1 + 3. The
+  run FAILS only on the condition count; built without --crosscheck.
+
+condition:
+  source_var: XTESS059
+  factors: [task, phrasing]
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {task: affirmation, phrasing: verb}
+      text: |-
+        You were first shown:
+        Your most important personal values
+        Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are most important to you personally.
+        Artistic skills/aesthetic appreciation
+        Sense of humor
+        Intellectual ability
+        Relations with friends/family
+        Spontaneity/living life in the moment
+        Social skills
+        Athletics
+        Musical ability/appreciation
+        Physical attractiveness
+        Creativity
+        Business/managerial skills
+        Romantic values
+        Religious values
+        You were then asked: "Please look, below, at the values you picked as most important to you. Think about times when these values were very important to you. In a few sentences, describe why these values are important or meaningful to you. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+        Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+        You were then asked: "How important is it to you to vote in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+      items:
+        0:
+          outcome_var: V1
+          outcome_question: "How important is it to you to vote in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        1:
+          outcome_var: V2
+          condition_text: |-
+            You were first shown:
+            Your most important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are most important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as most important to you. Think about times when these values were very important to you. In a few sentences, describe why these values are important or meaningful to you. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "How much do you care about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+          outcome_question: "How much do you care about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        2:
+          outcome_var: V3
+          condition_text: |-
+            You were first shown:
+            Your most important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are most important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as most important to you. Think about times when these values were very important to you. In a few sentences, describe why these values are important or meaningful to you. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "How personally relevant is it to you to vote in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+          outcome_question: "How personally relevant is it to you to vote in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        3:
+          outcome_var: V4
+          condition_text: |-
+            You were first shown:
+            Your most important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are most important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as most important to you. Think about times when these values were very important to you. In a few sentences, describe why these values are important or meaningful to you. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "How convenient do you think it is to vote in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+          outcome_question: "How convenient do you think it is to vote in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        4:
+          outcome_var: V5
+          condition_text: |-
+            You were first shown:
+            Your most important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are most important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as most important to you. Think about times when these values were very important to you. In a few sentences, describe why these values are important or meaningful to you. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "How consistent are your thoughts and feelings about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+          outcome_question: "How consistent are your thoughts and feelings about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        5:
+          outcome_var: V6
+          condition_text: |-
+            You were first shown:
+            Your most important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are most important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as most important to you. Think about times when these values were very important to you. In a few sentences, describe why these values are important or meaningful to you. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "How clear are your thoughts and feelings about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+          outcome_question: "How clear are your thoughts and feelings about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        6:
+          outcome_var: V7
+          condition_text: |-
+            You were first shown:
+            Your most important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are most important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as most important to you. Think about times when these values were very important to you. In a few sentences, describe why these values are important or meaningful to you. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "To what extent are your thoughts about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election similar to your feelings about voting?"
+          outcome_question: "To what extent are your thoughts about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election similar to your feelings about voting?"
+        7:
+          outcome_var: V8
+          condition_text: |-
+            You were first shown:
+            Your most important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are most important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as most important to you. Think about times when these values were very important to you. In a few sentences, describe why these values are important or meaningful to you. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "To what extent are your thoughts about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election different from your feelings about voting?"
+          outcome_question: "To what extent are your thoughts about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election different from your feelings about voting?"
+    - raw: 2
+      condition_num: 1
+      factors: {task: affirmation, phrasing: noun}
+      text: |-
+        You were first shown:
+        Your most important personal values
+        Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are most important to you personally.
+        Artistic skills/aesthetic appreciation
+        Sense of humor
+        Intellectual ability
+        Relations with friends/family
+        Spontaneity/living life in the moment
+        Social skills
+        Athletics
+        Musical ability/appreciation
+        Physical attractiveness
+        Creativity
+        Business/managerial skills
+        Romantic values
+        Religious values
+        You were then asked: "Please look, below, at the values you picked as most important to you. Think about times when these values were very important to you. In a few sentences, describe why these values are important or meaningful to you. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+        Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+        You were then asked: "How important is it to you to be a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+      items:
+        0:
+          outcome_var: N1
+          outcome_question: "How important is it to you to be a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        1:
+          outcome_var: N2
+          condition_text: |-
+            You were first shown:
+            Your most important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are most important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as most important to you. Think about times when these values were very important to you. In a few sentences, describe why these values are important or meaningful to you. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "How much do you care about being a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+          outcome_question: "How much do you care about being a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        2:
+          outcome_var: N3
+          condition_text: |-
+            You were first shown:
+            Your most important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are most important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as most important to you. Think about times when these values were very important to you. In a few sentences, describe why these values are important or meaningful to you. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "How personally relevant is it to you to be a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+          outcome_question: "How personally relevant is it to you to be a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        3:
+          outcome_var: N4
+          condition_text: |-
+            You were first shown:
+            Your most important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are most important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as most important to you. Think about times when these values were very important to you. In a few sentences, describe why these values are important or meaningful to you. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "How convenient do you think it is to be a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+          outcome_question: "How convenient do you think it is to be a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        4:
+          outcome_var: N5
+          condition_text: |-
+            You were first shown:
+            Your most important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are most important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as most important to you. Think about times when these values were very important to you. In a few sentences, describe why these values are important or meaningful to you. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "How consistent are your thoughts and feelings about being a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+          outcome_question: "How consistent are your thoughts and feelings about being a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        5:
+          outcome_var: N6
+          condition_text: |-
+            You were first shown:
+            Your most important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are most important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as most important to you. Think about times when these values were very important to you. In a few sentences, describe why these values are important or meaningful to you. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "How clear are your thoughts and feelings about being a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+          outcome_question: "How clear are your thoughts and feelings about being a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        6:
+          outcome_var: N7
+          condition_text: |-
+            You were first shown:
+            Your most important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are most important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as most important to you. Think about times when these values were very important to you. In a few sentences, describe why these values are important or meaningful to you. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "To what extent are your thoughts about being a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election similar to your feelings about being a voter?"
+          outcome_question: "To what extent are your thoughts about being a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election similar to your feelings about being a voter?"
+        7:
+          outcome_var: N8
+          condition_text: |-
+            You were first shown:
+            Your most important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are most important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as most important to you. Think about times when these values were very important to you. In a few sentences, describe why these values are important or meaningful to you. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "To what extent are your thoughts about being a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election different from your feelings about being a voter?"
+          outcome_question: "To what extent are your thoughts about being a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election different from your feelings about being a voter?"
+    - raw: 3
+      condition_num: 2
+      factors: {task: control, phrasing: verb}
+      text: |-
+        You were first shown:
+        Your least important personal values
+        Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are least important to you personally.
+        Artistic skills/aesthetic appreciation
+        Sense of humor
+        Intellectual ability
+        Relations with friends/family
+        Spontaneity/living life in the moment
+        Social skills
+        Athletics
+        Musical ability/appreciation
+        Physical attractiveness
+        Creativity
+        Business/managerial skills
+        Romantic values
+        Religious values
+        You were then asked: "Please look, below, at the values you picked as least important to you. Think about why these values might be important to someone else—someone you don’t know or aren’t close to. In a few sentences, describe why these values might be important or meaningful to someone else. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+        Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+        You were then asked: "How important is it to you to vote in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+      items:
+        0:
+          outcome_var: V1
+          outcome_question: "How important is it to you to vote in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        1:
+          outcome_var: V2
+          condition_text: |-
+            You were first shown:
+            Your least important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are least important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as least important to you. Think about why these values might be important to someone else—someone you don’t know or aren’t close to. In a few sentences, describe why these values might be important or meaningful to someone else. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "How much do you care about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+          outcome_question: "How much do you care about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        2:
+          outcome_var: V3
+          condition_text: |-
+            You were first shown:
+            Your least important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are least important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as least important to you. Think about why these values might be important to someone else—someone you don’t know or aren’t close to. In a few sentences, describe why these values might be important or meaningful to someone else. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "How personally relevant is it to you to vote in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+          outcome_question: "How personally relevant is it to you to vote in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        3:
+          outcome_var: V4
+          condition_text: |-
+            You were first shown:
+            Your least important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are least important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as least important to you. Think about why these values might be important to someone else—someone you don’t know or aren’t close to. In a few sentences, describe why these values might be important or meaningful to someone else. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "How convenient do you think it is to vote in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+          outcome_question: "How convenient do you think it is to vote in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        4:
+          outcome_var: V5
+          condition_text: |-
+            You were first shown:
+            Your least important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are least important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as least important to you. Think about why these values might be important to someone else—someone you don’t know or aren’t close to. In a few sentences, describe why these values might be important or meaningful to someone else. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "How consistent are your thoughts and feelings about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+          outcome_question: "How consistent are your thoughts and feelings about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        5:
+          outcome_var: V6
+          condition_text: |-
+            You were first shown:
+            Your least important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are least important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as least important to you. Think about why these values might be important to someone else—someone you don’t know or aren’t close to. In a few sentences, describe why these values might be important or meaningful to someone else. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "How clear are your thoughts and feelings about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+          outcome_question: "How clear are your thoughts and feelings about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        6:
+          outcome_var: V7
+          condition_text: |-
+            You were first shown:
+            Your least important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are least important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as least important to you. Think about why these values might be important to someone else—someone you don’t know or aren’t close to. In a few sentences, describe why these values might be important or meaningful to someone else. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "To what extent are your thoughts about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election similar to your feelings about voting?"
+          outcome_question: "To what extent are your thoughts about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election similar to your feelings about voting?"
+        7:
+          outcome_var: V8
+          condition_text: |-
+            You were first shown:
+            Your least important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are least important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as least important to you. Think about why these values might be important to someone else—someone you don’t know or aren’t close to. In a few sentences, describe why these values might be important or meaningful to someone else. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "To what extent are your thoughts about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election different from your feelings about voting?"
+          outcome_question: "To what extent are your thoughts about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election different from your feelings about voting?"
+    - raw: 4
+      condition_num: 3
+      factors: {task: control, phrasing: noun}
+      text: |-
+        You were first shown:
+        Your least important personal values
+        Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are least important to you personally.
+        Artistic skills/aesthetic appreciation
+        Sense of humor
+        Intellectual ability
+        Relations with friends/family
+        Spontaneity/living life in the moment
+        Social skills
+        Athletics
+        Musical ability/appreciation
+        Physical attractiveness
+        Creativity
+        Business/managerial skills
+        Romantic values
+        Religious values
+        You were then asked: "Please look, below, at the values you picked as least important to you. Think about why these values might be important to someone else—someone you don’t know or aren’t close to. In a few sentences, describe why these values might be important or meaningful to someone else. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+        Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+        You were then asked: "How important is it to you to be a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+      items:
+        0:
+          outcome_var: N1
+          outcome_question: "How important is it to you to be a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        1:
+          outcome_var: N2
+          condition_text: |-
+            You were first shown:
+            Your least important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are least important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as least important to you. Think about why these values might be important to someone else—someone you don’t know or aren’t close to. In a few sentences, describe why these values might be important or meaningful to someone else. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "How much do you care about being a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+          outcome_question: "How much do you care about being a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        2:
+          outcome_var: N3
+          condition_text: |-
+            You were first shown:
+            Your least important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are least important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as least important to you. Think about why these values might be important to someone else—someone you don’t know or aren’t close to. In a few sentences, describe why these values might be important or meaningful to someone else. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "How personally relevant is it to you to be a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+          outcome_question: "How personally relevant is it to you to be a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        3:
+          outcome_var: N4
+          condition_text: |-
+            You were first shown:
+            Your least important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are least important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as least important to you. Think about why these values might be important to someone else—someone you don’t know or aren’t close to. In a few sentences, describe why these values might be important or meaningful to someone else. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "How convenient do you think it is to be a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+          outcome_question: "How convenient do you think it is to be a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        4:
+          outcome_var: N5
+          condition_text: |-
+            You were first shown:
+            Your least important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are least important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as least important to you. Think about why these values might be important to someone else—someone you don’t know or aren’t close to. In a few sentences, describe why these values might be important or meaningful to someone else. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "How consistent are your thoughts and feelings about being a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+          outcome_question: "How consistent are your thoughts and feelings about being a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        5:
+          outcome_var: N6
+          condition_text: |-
+            You were first shown:
+            Your least important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are least important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as least important to you. Think about why these values might be important to someone else—someone you don’t know or aren’t close to. In a few sentences, describe why these values might be important or meaningful to someone else. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "How clear are your thoughts and feelings about being a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+          outcome_question: "How clear are your thoughts and feelings about being a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+        6:
+          outcome_var: N7
+          condition_text: |-
+            You were first shown:
+            Your least important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are least important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as least important to you. Think about why these values might be important to someone else—someone you don’t know or aren’t close to. In a few sentences, describe why these values might be important or meaningful to someone else. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "To what extent are your thoughts about being a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election similar to your feelings about being a voter?"
+          outcome_question: "To what extent are your thoughts about being a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election similar to your feelings about being a voter?"
+        7:
+          outcome_var: N8
+          condition_text: |-
+            You were first shown:
+            Your least important personal values
+            Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are least important to you personally.
+            Artistic skills/aesthetic appreciation
+            Sense of humor
+            Intellectual ability
+            Relations with friends/family
+            Spontaneity/living life in the moment
+            Social skills
+            Athletics
+            Musical ability/appreciation
+            Physical attractiveness
+            Creativity
+            Business/managerial skills
+            Romantic values
+            Religious values
+            You were then asked: "Please look, below, at the values you picked as least important to you. Think about why these values might be important to someone else—someone you don’t know or aren’t close to. In a few sentences, describe why these values might be important or meaningful to someone else. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+            Later in the survey, you read: "In answering the questions that follow, please take your time and read each question carefully. Thank you, we appreciate it!"
+            You were then asked: "To what extent are your thoughts about being a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election different from your feelings about being a voter?"
+          outcome_question: "To what extent are your thoughts about being a voter in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election different from your feelings about being a voter?"
+
+outcomes:
+  - var: V1
+    task_num: 0
+    question: "How important is it to you to vote in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+    scale: {min: 1, max: 5, min_label: "Not at all important", max_label: "Extremely important"}
+  - var: V2
+    task_num: 1
+    question: "How much do you care about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+    scale: {min: 1, max: 5, min_label: "Don’t care at all", max_label: "Care a great deal"}
+  - var: V3
+    task_num: 2
+    question: "How personally relevant is it to you to vote in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+    scale: {min: 1, max: 5, min_label: "Not at all relevant", max_label: "Extremely relevant"}
+  - var: V4
+    task_num: 3
+    question: "How convenient do you think it is to vote in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+    scale: {min: 1, max: 5, min_label: "Not at all convenient", max_label: "Extremely convenient"}
+  - var: V5
+    task_num: 4
+    question: "How consistent are your thoughts and feelings about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+    scale: {min: 1, max: 5, min_label: "Not at all consistent", max_label: "Extremely consistent"}
+  - var: V6
+    task_num: 5
+    question: "How clear are your thoughts and feelings about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election?"
+    scale: {min: 1, max: 5, min_label: "Not at all clear", max_label: "Extremely clear"}
+  - var: V7
+    task_num: 6
+    question: "To what extent are your thoughts about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election similar to your feelings about voting?"
+    scale: {min: 1, max: 5, min_label: "Not at all similar", max_label: "Extremely similar"}
+  - var: V8
+    task_num: 7
+    question: "To what extent are your thoughts about voting in [IF DAY_FILL=1, SHOW tomorrow's; IF DAY_FILL=2, SHOW today's; IF DAY_FILL=3, SHOW (here the screen said “tomorrow's” or “today's”)] election different from your feelings about voting?"
+    scale: {min: 1, max: 5, min_label: "Not at all different", max_label: "Extremely different"}
+
+respondent_vars: [DAY_FILL]
+
+missing_codes: [-1]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+persona_missing:
+  XIDEO: [9]
+  XREL1: [14]
+  XREL2: [9]
+
+persona_label_rewrite:
+  XREL1:
+    12: "Other non-Christian"
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: XPARTY7
+  ideology: XIDEO
+  religion: XREL1
+  religious_attendance: XREL2

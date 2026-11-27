@@ -1,0 +1,155 @@
+study_id: h84nt
+experiment: mid
+source: tess
+title: "Self-affirmation and noun versus verb phrasing on the eve of the 2010 midterms (Bryan, TESS2 059): items after the writing task"
+data_file: Tess2_059_Bryan_Client.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# SocSci210 holds only the V/N block (see h84nt_voter).
+comparable_to_socsci210: false
+
+notes: |-
+  TESS2 059 (Bryan; Knowledge Networks). Sources, persona and JEV as
+  h84nt_voter (read its notes first).
+
+
+  DESIGN
+
+  MID1-MID5 came straight after the writing task and before the phrasing
+  block, so only the task factor can reach them: XTESS059 1-2 (affirmation)
+  and 3-4 (control) are one arm each (raws). One factor, task.
+
+
+  CONDITION TEXT
+
+  The writing task exactly as in h84nt_voter ("You were first shown:", AFF1 or
+  CTRL1, "You were then asked:" AFF2 or CTRL2, and the clause "(here the
+  screen listed the values you had picked)"; all ours except Q's words).
+
+
+  OUTCOMES (3 tasks)
+
+  0: MID2, already voted in the 2010 midterm election, 1 Yes 2 No, nominal.
+  1: MID4, think of yourself as the kind of person who votes, 1 Not at all ..
+  5 Very much.
+  2: MID5, care about the state's main race. Q words it per state from
+  PPSTATEN (NY governor; PA, CT, MO senate; NJ "the 2010 midterm election");
+  every respondent lives in one of the five (PPSTATEN 21/23/16/43/22), and the
+  fill is resolved per respondent through respondent_vars, word-for-word.
+  1 Not at all .. 5 Very much.
+  Dropped: -1 Refused (MID2 6, MID4 6, MID5 6).
+  NOT BUILT: MID1 (registered to vote in your state) and MID3 (comfort with
+  English): the sample screens Q's design names, not responses to anything.
+
+
+  UK CHECK
+
+  Not a fit test: a Base-set study.
+
+  JEV CHANGED A DECISION: no.
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): arms and responses right on all
+  4,647 rows; MID5 state names correct for all five states.
+
+condition:
+  source_var: XTESS059
+  factors: [task]
+  arms:
+    - raws: [1, 2]
+      condition_num: 0
+      factors: {task: affirmation}
+      text: |-
+        You were first shown:
+        Your most important personal values
+        Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are most important to you personally.
+        Artistic skills/aesthetic appreciation
+        Sense of humor
+        Intellectual ability
+        Relations with friends/family
+        Spontaneity/living life in the moment
+        Social skills
+        Athletics
+        Musical ability/appreciation
+        Physical attractiveness
+        Creativity
+        Business/managerial skills
+        Romantic values
+        Religious values
+        You were then asked: "Please look, below, at the values you picked as most important to you. Think about times when these values were very important to you. In a few sentences, describe why these values are important or meaningful to you. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+    - raws: [3, 4]
+      condition_num: 1
+      factors: {task: control}
+      text: |-
+        You were first shown:
+        Your least important personal values
+        Below is a list of personal values, some of which may be important to you, some of which may be unimportant to you. Please select the two or three values from the list below that are least important to you personally.
+        Artistic skills/aesthetic appreciation
+        Sense of humor
+        Intellectual ability
+        Relations with friends/family
+        Spontaneity/living life in the moment
+        Social skills
+        Athletics
+        Musical ability/appreciation
+        Physical attractiveness
+        Creativity
+        Business/managerial skills
+        Romantic values
+        Religious values
+        You were then asked: "Please look, below, at the values you picked as least important to you. Think about why these values might be important to someone else—someone you don’t know or aren’t close to. In a few sentences, describe why these values might be important or meaningful to someone else. Don’t worry about how well it’s written. Write as much or as little as you wish but please take your time." (here the screen listed the values you had picked)
+
+outcomes:
+  - var: MID2
+    task_num: 0
+    question: |-
+      Have you already voted in the 2010 midterm election?
+      (1) Yes
+      (2) No
+    scale: {min: 1, max: 2, nominal: true}
+    response_recode: {1: 1, 2: 2}
+  - var: MID4
+    task_num: 1
+    question: To what extent do you think of yourself as the kind of person who votes in elections?
+    scale: {min: 1, max: 5, min_label: "Not at all", max_label: "Very much"}
+  - var: MID5
+    task_num: 2
+    question: "How much do you care about [IF PPSTATEN=21, SHOW the New York gubernatorial election between Andrew Cuomo and Carl Paladino; IF PPSTATEN=23, SHOW the Pennsylvania senate election between Joe Sestak and Pat Toomey; IF PPSTATEN=16, SHOW the Connecticut senate election between Richard Blumenthal and Linda McMahon; IF PPSTATEN=43, SHOW the Missouri senate election between Robin Carnahan and Roy Blunt; IF PPSTATEN=22, SHOW the 2010 midterm election]?"
+    scale: {min: 1, max: 5, min_label: "Not at all", max_label: "Very much"}
+
+respondent_vars: [PPSTATEN]
+
+missing_codes: [-1]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+persona_missing:
+  XIDEO: [9]
+  XREL1: [14]
+  XREL2: [9]
+
+persona_label_rewrite:
+  XREL1:
+    12: "Other non-Christian"
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: XPARTY7
+  ideology: XIDEO
+  religion: XREL1
+  religious_attendance: XREL2

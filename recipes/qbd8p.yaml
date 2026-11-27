@@ -1,0 +1,241 @@
+study_id: qbd8p
+source: tess
+title: "Complexity and Carbon Policy (Vora, TESS 124)"
+data_file: s3223_client_VORA.dta
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# Not in SocSci210 (a 2023 TESS study, "TESS extra" in base_set.json); there is
+# no SocSci210 answer key. See ANSWER KEY.
+comparable_to_socsci210: false
+participant_id_var: CaseId
+
+notes: |-
+  TESS 124 (Vora; NORC AmeriSpeak project 9089.124), fielded in one omnibus
+  with TESS 125 (Connors) and 133 (Ollerenshaw). STARTDT runs 2 to 12
+  November 2023. The .dta has 1,683 rows, CaseId unique, every one in P_VORA
+  1-2; P_ORDER ("The position of this block") is 1 for everyone, so the Vora
+  block came first, after only the health preload HL001. Deposit OSF qbd8p:
+  VoraM28.zip (the .dta, codebook, the omnibus questionnaire in programmed and
+  simple versions, the methods report, the proposal descriptions and IRB
+  letter; the same files also sit loose in data/raw/qbd8p/). Only the VORA
+  section is used (Q 284-288, 379-597).
+
+  Line citations are 1-based line numbers in
+    Q = "TESS 124 Vora 125 Connors 133 Ollerenshaw Final Programmed
+        Questionnaire.txt" (textutil from the .docx, the wording authority);
+    S = the Simple Questionnaire .txt, likewise.
+  Both .docx files hold two pictures, word/media/image1.jpeg and image2.png:
+  the NORC / AmeriSpeak logos of the cover page. The stimulus is text only.
+
+
+  DESIGN
+
+  P_VORA (preload, Q 284-288: 1 Classic version, 2 New version; .dta
+  labels agree; 837 / 846). Classic (VORA_DISPLAY1, Q 379-392): an emission
+  fee on every purchase with the money rebated equally to every resident.
+  New (VORA_DISPLAY2, Q 396-413): a weekly cash reward below average
+  emissions and a surcharge above it. One factor, `policy`:
+  fee_and_rebate | reward_and_surcharge. raw 1 -> condition_num 0, raw 2 ->
+  1.
+
+
+  CONDITION TEXT
+
+  The arm's display screen word-for-word, paragraph by paragraph as Q's
+  [SPACE] markers separate them, without the markup (<unbold>, <u>, <i>) and
+  without the screen's last line, "Please note: We are hiding the Continue
+  button for 30 seconds so you can have time to read through the policy."
+  (Q 392, 413), which is survey mechanics (S omits it too). Q's own text is
+  kept as printed, including "0.05 per unit" without a dollar sign where Q
+  has none (arm 1's fee, arm 2's surcharge) and "$0.05 per unit" where it
+  has one (arm 2's reward). Double spaces normalised. S agrees word for word
+  except that it runs "unitof" together where Q's underline tag ends; Q's
+  "unit of" is used. No words of ours.
+  Each outcome screen repeats the same policy text in a grey box under
+  "Below is the policy we just showed you…" (Q 422-462 etc.), so every task
+  carries the arm's text.
+
+
+  OUTCOMES (4 tasks)
+
+  0  VORA1 support or oppose this policy, 1 Strongly Oppose .. 4 Neutral .. 7
+     Strongly Support.
+  1  VORA2 effect on greenhouse gas emissions, 1 Drastically Decrease .. 4 No
+     Effect .. 7 Drastically Increase.
+  2  VORA3 effect on low-earning people, 1 Very Harmful .. 4 No Effect .. 7
+     Very Helpful.
+  3  VORA4 effect on you, same scale.
+  Missing: 98 SKIPPED ON WEB (4-7 per item), dropped.
+  The four screens were shown in a recorded random order (ORDERA-D, Q 416):
+  incidental order of four different questions, not narrated (ruling a),
+  declared in considered_and_rejected. The *_TIMER_TOTALTIME columns are
+  screen timings, not answers.
+
+
+  PERSONA
+
+  NORC AmeriSpeak, as 5vm8g: AGE, GENDER, EDUC5, RACETHNICITY, INCOME,
+  MARITAL, EMPLOY, REGION4, HHSIZE, HOME_TYPE, HOUSING, METRO, INTERNET,
+  PHONESERVICE, PartyID7, IDEO, RELIG, ATTEND. Declared missing, each
+  exercised: PartyID7 -1 Unknown (5), IDEO -1 Unknown (28), RELIG 98 (4),
+  ATTEND 98 (1), and HHSIZE 6 "Six or more persons" (157), a top code that
+  is left empty rather than rendered as a household of six (ruling h).
+  HHSIZE's labels 1-5 are words ("One person, I live by myself", "Two
+  persons" ..), which the integer field cannot hold; they are rewritten to
+  the digit each names (as 8972k), or every row would lose household size
+  (the first build did: 1,683 of 1,683 blank).
+  RELIG code 1's label is severed in the .dta ("... Presbyterian, Pent");
+  restored from the AmeriSpeak religion list as 5vm8g and hgmu6.
+
+
+  JEV (recipe_prep, 27 Nov 2026)
+
+  Accepted: P_VORA as the assignment (0.98, runner-up NONE_OF_THESE 0.01);
+  AGE, GENDER, EDUC5 (0.99), RACETHNICITY, EMPLOY, MARITAL, HHSIZE (1.00),
+  INCOME (0.92, runner-up INCOME4), RELIG (0.95, runner-up RELIG_OE, its
+  free text). Every SKIPPED ON WEB / Unknown label on the outcomes,
+  PartyID7, IDEO and RELIG a non-answer.
+  OVERRULED or REVIEW:
+  - region REGION4 (0.52, REVIEW, runner-up REGION9 0.36): REGION4 kept, as
+    every AmeriSpeak recipe and its crosswalk.
+  - ATTEND 98 'SKIPPED ON WEB': Jev called it an ANSWER (0.46, REVIEW,
+    disagreeing with the regex). Overruled: it is NORC's code for a web
+    respondent who left the item blank (Q 332: "98 IMPLICIT
+    REFUSAL, WEB SKIP"), so it is declared missing (1 row).
+  - GENDER 'Unknown' non_answer (0.83, REVIEW): the code does not occur.
+  - HHSIZE 6 "Six or more persons": Jev did not flag it; declared missing as
+    a top code (ruling h).
+  - Section 4: the four unparsed directives belong to the Ollerenshaw block
+    and the religion preload routing; none gates Vora stimulus text.
+  - CAPPED: HH01-HH18OV and P_ORDER not asked about; none is mapped.
+  Jev changed no decision.
+
+
+  UK CHECK
+
+  Base set (stage 1; base_set.json: "'$1 per gallon of gas', so base set").
+  Dollars and gallons; the policy itself (a carbon fee and dividend against a
+  reward-and-surcharge scheme) would read the same in Britain.
+
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): both arms word-for-word; arm and response right on all 6,709 rows; HHSIZE 1-5 as digits, 6 blank.
+
+
+  ANSWER KEY
+
+  Not in SocSci210 (a 2023 deposit), so there is no SocSci210 answer key,
+  and the deposit holds no published table to check against. Checked
+  instead: the .dta's own counts per arm and item (rows below) and both
+  questionnaire versions (above). Independent reference: none exists.
+
+condition:
+  source_var: P_VORA
+  factors: [policy]
+  considered_and_rejected:
+    ORDERA: "position 1 of the recorded random order of VORA1-VORA4, four different questions after the same screen; incidental, not narrated (ruling a)"
+    ORDERB: "position 2 of the same order; not narrated"
+    ORDERC: "position 3 of the same order; not narrated"
+    ORDERD: "position 4 of the same order; not narrated"
+    P_ORDER: "position of the Vora block in the omnibus; 1 for every respondent"
+  arms:
+    # VORA_DISPLAY1 (Q 379-392)
+    - raw: 1
+      condition_num: 0
+      factors: {policy: fee_and_rebate}
+      text: |-
+        Please consider the following policy meant to help address climate change:
+        
+        On every purchase you make, you will pay an emission fee based on the level of emissions of that purchase. The emission fee is 0.05 per unit of greenhouse gas emissions. The more you emit, the more fees you pay.
+        
+        A gallon of gas (1 gallon = 20 units of emissions) would be $1 more expensive with the emission fee in place.
+        
+        The total money raised from these fees would be collected nationally, and then every week distributed equally to each resident. This cash rebate will vary week by week, but each individual always gets the same amount as anyone else: the money raised that week divided by the population.
+        
+        For the government, the policy is inexpensive, simple to set up, and budget-neutral by design. It will not cost the government money. It will not add money to government budgets.
+    # VORA_DISPLAY2 (Q 396-413)
+    - raw: 2
+      condition_num: 1
+      factors: {policy: reward_and_surcharge}
+      text: |-
+        Please consider the following policy meant to help address climate change:
+        
+        If your personal emissions are below the national average level, you will be rewarded weekly in cash $0.05 per unit of emissions you avoided below that week’s average. The less you emit, the bigger your reward.
+        
+        A low emitter earns a $1 reward for every gallon of gas (1 gallon = 20 units of emissions) that they conserve.
+        
+        If your personal emissions are above the national average level, you will pay a surcharge of 0.05 per unit, but only for each unit you emit beyond that week’s average. The more you emit above it, the more total surcharge you pay.
+        
+        A high emitter pays no surcharges until exceeding the average, after which a gallon of gas (1 gallon = 20 units of emissions) would be $1 more expensive.
+        
+        The policy automatically adjusts to any family size, so it is fair to families.
+        
+        For the government, the policy is inexpensive, simple to set up, and budget-neutral by design. It will not cost the government money. It will not add money to government budgets.
+
+outcomes:
+  - var: VORA1
+    task_num: 0
+    question: "Would you support or oppose this policy?"
+    scale: {min: 1, max: 7, min_label: "Strongly Oppose", mid_label: "Neutral", max_label: "Strongly Support"}
+  - var: VORA2
+    task_num: 1
+    question: "How do you think this policy would affect greenhouse gas emissions?"
+    scale: {min: 1, max: 7, min_label: "Drastically Decrease", mid_label: "No Effect", max_label: "Drastically Increase"}
+  - var: VORA3
+    task_num: 2
+    question: "What effect do you think this policy would have on low-earning people?"
+    scale: {min: 1, max: 7, min_label: "Very Harmful", mid_label: "No Effect", max_label: "Very Helpful"}
+  - var: VORA4
+    task_num: 3
+    question: "What effect do you think the policy would have on you?"
+    scale: {min: 1, max: 7, min_label: "Very Harmful", mid_label: "No Effect", max_label: "Very Helpful"}
+
+missing_codes: [98]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+
+persona_missing:
+  PartyID7: [-1]
+  IDEO: [-1]
+  RELIG: [98]
+  ATTEND: [98]
+  # "Six or more persons": a top code, left empty rather than rendered as six.
+  HHSIZE: [6]
+
+persona_label_rewrite:
+  # HHSIZE's labels are words ("Two persons"), which the integer field cannot
+  # hold, so without this every row lost household size silently (as 8972k).
+  # Each label is its own number written as a digit; code 6 "Six or more
+  # persons" is declared missing above, never "6".
+  HHSIZE:
+    1: "1"
+    2: "2"
+    3: "3"
+    4: "4"
+    5: "5"
+  # Severed in the .dta; restored from the AmeriSpeak religion list (as 5vm8g, hgmu6).
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PartyID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND

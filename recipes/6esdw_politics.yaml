@@ -1,0 +1,151 @@
+study_id: 6esdw
+experiment: politics
+source: tess
+title: "Political priming and the discussion-network name generator (Lee, TESS3 214): political items"
+data_file: 6esdw_derived.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# SocSci210 holds only the name-generator task (see 6esdw_namegen); these
+# outcomes are not in it. Build without --crosscheck.
+comparable_to_socsci210: false
+
+notes: |-
+  TESS3 214 (Lee; GfK KnowledgePanel), September-October 2016. Sources, data
+  file and design as in 6esdw_namegen (read its notes first); this recipe
+  builds the political items whose PLACE in the survey the design randomised.
+
+
+  DESIGN
+
+  XTESS214 (1-8). Blocks A and C (codes 1, 3, 5, 7) asked Q1, Q2, the ideology
+  and party questions, Q4 and Q3 first, before anything else in the study.
+  Blocks B (2, 6) and D (4, 8) asked them after the name generator and its
+  follow-ups, the generator worded about "important matters" (B) or
+  "government, elections and politics" (D) (Q, section V). Fortnight (codes 1-4
+  vs 5-8) is when the survey ran, not a treatment (see 6esdw_namegen).
+  Three arms, one factor, name_generator_before: none | important | political.
+
+
+  CONDITION TEXT
+
+  Arm 0 (Blocks A, C): the sentinel "No stimulus was shown; the question was
+  asked of everyone." These items formed the opening block, in a fixed order; no arm text preceded them.
+  Arms 1-2: 'Earlier in this survey, you were asked: "<the Q6 stem>"', the
+  stem word-for-word as programmed (see 6esdw_namegen, "Q6 STEM WORDING").
+  Added words of ours, recorded here: "Earlier in this survey, you were asked:".
+  It is true for everyone in the arm and names no answer. The follow-ups that
+  came between (Q8-Q17) are not narrated: which of them a person met depended on
+  whether they named anyone (ruling (c)).
+
+
+  OUTCOMES (3 tasks)
+
+  0: Q1, registered to vote (1 at present address, 2 at a different address,
+  3 not registered); options listed, nominal. Code 4 "Not sure" dropped (a
+  non-answer: Jev 0.98, agreed) — 38 rows.
+  1: Q2, interest in politics, 1 Very interested .. 4 Not at all interested.
+  2: Q3, how often you discuss politics with friends, relatives or fellow
+  workers, 1 Often .. 4 Never.
+  -1 Refused dropped (5, 1, 5).
+  NOT BUILT: Q4 (select-all, no multi-select convention here); IDEO and the
+  party items (persona, and routed).
+
+
+  PERSONA
+
+  As 6esdw_namegen (same map, missing codes and label restore; same two known
+  vocabulary warnings, income top bands and the GfK religion list). Here IDEO was
+  asked right after Q2, so it follows the name generator in arms 1-2 only.
+
+  JEV (recipe_prep, 27 Nov 2026): see 6esdw_namegen; the one verdict specific to
+  this recipe is Q1 "Not sure" as a non-answer, accepted.
+  JEV CHANGED A DECISION: no.
+
+
+  UK CHECK
+
+  Not a fit test: a Base-set study. Q1 is a US voter-registration item.
+
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): the six narrated stems word-for-word in questionnaire order; rows match the file's own frequencies.
+
+
+  ANSWER KEY
+
+  None: SocSci210 does not carry these outcomes. Row counts reconcile to the
+  file's own frequencies (Q1 1-3: 1,288; Q2 1-4: 1,330; Q3 1-4: 1,326).
+
+condition:
+  source_var: XTESS214
+  factors: [name_generator_before]
+  considered_and_rejected:
+    DOV_ASSIGN: "randomises the order of the Democrat/Republican options in PARTY1 and Q16 only; not the experiment"
+    source_file: "which deposit file a row came from (derive script); a fieldwork batch, not a treatment"
+  arms:
+    - raws: [1, 3, 5, 7]
+      condition_num: 0
+      factors: {name_generator_before: none}
+      text: "No stimulus was shown; the question was asked of everyone."
+    - raws: [2, 6]
+      condition_num: 1
+      factors: {name_generator_before: important}
+      text: |-
+        Earlier in this survey, you were asked: "From time to time, most people discuss important matters with other people. Looking back over the last month – who are the people with whom you discussed matters important to you? Just tell us their first names or initials."
+    - raws: [4, 8]
+      condition_num: 2
+      factors: {name_generator_before: political}
+      text: |-
+        Earlier in this survey, you were asked: "From time to time, most people discuss government, elections and politics with other people. Looking back over the last month – who are the people with whom you discussed matters political to you? Just tell us their first names or initials."
+
+outcomes:
+  - var: Q1
+    task_num: 0
+    question: |-
+      Are you currently registered to vote in the November 2016 General elections in the U.S.?
+      (1) Yes, I am registered to vote at my present address
+      (2) Yes, I am registered to vote at a different address
+      (3) No, I am not registered to vote
+    scale: {min: 1, max: 3, nominal: true}
+    response_recode: {1: 1, 2: 2, 3: 3}
+  - var: Q2
+    task_num: 1
+    question: How interested would you say you personally are in politics?
+    scale: {min: 1, max: 4, min_label: "Very interested", max_label: "Not at all interested"}
+  - var: Q3
+    task_num: 2
+    question: When you get together with your friends, relatives or fellow workers, how often do you discuss politics?
+    scale: {min: 1, max: 4, min_label: "Often", max_label: "Never"}
+
+missing_codes: [-1]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4}
+
+persona_missing:
+  IDEO: [-1]
+  DOV_REL1: [-1]
+  DOV_REL2: [-1]
+
+persona_label_rewrite:
+  DOV_REL1:
+    2: "Evangelical or Protestant Christian (Baptist, Lutheran, Methodist, Presbyterian, Episcopalian, Pentecostal, Church of Christ, etc.)"
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  ideology: IDEO
+  religion: DOV_REL1
+  religious_attendance: DOV_REL2

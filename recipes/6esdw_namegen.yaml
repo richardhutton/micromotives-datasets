@@ -1,0 +1,265 @@
+study_id: 6esdw
+experiment: namegen
+source: tess
+title: "Political priming and the discussion-network name generator (Lee, TESS3 214)"
+data_file: 6esdw_derived.sav
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# In SocSci210 (Base set). Its structure differs (8 conditions, a binary
+# response, the proposal's wording); see ANSWER KEY. Build without --crosscheck.
+comparable_to_socsci210: true
+
+notes: |-
+  TESS3 214 (Lee; GfK KnowledgePanel), September-October 2016. Deposit OSF
+  6esdw, Lee817.zip: two .sav files, the fielded questionnaire
+  "310.209.00976.1_TESS3234Lee_Final.docx" (Q below; textutil, data/raw/6esdw/
+  quex.txt), the response-rate report and GfK methodology. The questionnaire's
+  only picture is the header logo (word/_rels/header1.xml.rels); no charts.
+
+  DATA FILE. TESS3_214_Lee_Combined_Final_Data.sav (1,055 respondents, arms 1-8,
+  8 Sep - 5 Oct 2016) and TESS3_214_Lee_Extra_Interviews.sav (276 more, arms 5-8
+  only, 27-28 Sep 2016) hold disjoint CaseIDs. scripts/derive_6esdw.py stacks
+  them into 6esdw_derived.sav (1,331 rows), drops every free-text column (the
+  names respondents typed, Q8, Q10) and adds `names_count` (see OUTCOMES) and
+  `source_file`. Run it before building.
+  The "Extra Interviews" file is part of the same study (same instrument, same
+  XTESS214 codes 5-8), fielded to top up the around-the-debate arms.
+
+
+  DESIGN
+
+  XTESS214 (1-8) crosses three things (Q, section I and Table 1):
+    political priming: Blocks A and C asked Q1, Q2, the ideology and party
+      questions, Q4 and Q3 BEFORE the name generator; Blocks B and D asked the
+      name generator (and its follow-ups Q8-Q17) first and those questions after.
+    name generator: Blocks A/B ask about "important matters" (Q6a/Q7a), C/D about
+      "government, elections and politics" (Q6b/Q7b).
+    timing: codes 1-4 fielded before the first presidential debate (8-13 Sep),
+      5-8 around it (27 Sep - 4 Oct).
+  Timing is WHEN the survey ran, not anything a respondent was shown, so it is
+  not a factor here: codes 1 and 5 are one arm, and so on (raws). Background
+  belongs in data/catalog/backgrounds.json, never in the condition
+  (CONVENTIONS, "Background"); a row cannot say which fortnight it came from.
+  Four arms: priming (yes | no) x topic (important | political).
+  XTESS214 labels "Yes/Important Matters/..." confirm 1=Block A etc.
+  The order of blocks within a respondent is fixed by XTESS214 (Q, section V),
+  so the priming narration is fixed per arm and needs no order variable.
+
+
+  CONDITION TEXT
+
+  Blocks B and D (no priming): ruling (e) — the question's own wording is the
+  manipulation, so the condition is 'You were asked: "<the Q6 stem>"' and the
+  outcome repeats it.
+  Blocks A and C (priming): the questions asked before the name generator,
+  each stem word-for-word from Q in the order Q section V gives (Q1, Q2, IDEO,
+  PARTY1a/b, Q4, Q3), then the Q6 stem. Words of ours, recorded here and added:
+    "You were first asked these questions, among others:"
+    "You were then asked:"
+  "among others" because every respondent also met one routed party follow-up
+  (PARTY2, PARTY3 or PARTY4) whose wording would reveal their answer, so it is
+  not named (ruling (c)). Answer options are not listed; no earlier answer is
+  stated. PARTY1a and PARTY1b share the stem and differ only in option order
+  (DOV_ASSIGN), so one stem stands for both.
+  Q6 STEM WORDING: Q's Q6a prints "Looking back over the last last month"; the
+  data file's own label for the programmed Q6 (one template filled from
+  ins_txt/ins_txt1 for both topics) reads "over the last month", as does Q6b in
+  Q. The programmed wording is used for both arms. The label is truncated after
+  "first name"; the rest ("first names or initials.") is Q's.
+
+
+  OUTCOMES (1 task)
+
+  0: names_count, the number of names the respondent gave, 0-6: Q6 offered a
+  name box or "I have not discussed <topic> with anyone in the last month."; after
+  each name, Q7 asked "Anyone else?" up to five times (Q7_1..Q7_5), so at most
+  six names (Q9 offers six slots). Derived by scripts/derive_6esdw.py and
+  verified there against the typed name strings for all 1,331 respondents.
+  Six is an exact count of names given, not a top-code of a larger network
+  claimed by the respondent. Three people refused a later "Anyone else?" screen
+  (Q7_2/Q7_3 = -1); their count is the names they had given, which is what they
+  did.
+  The outcome question is the Q6 stem word-for-word, then words of ours,
+  recorded here and added: "(The screen offered a box to “Please type his or her
+  name or initial” or the choice “I have not discussed <topic> with anyone in the
+  last month.”; after each name it asked “Anyone else?”.)" and "How many people
+  did you name? Answer with the number." — the quoted parts are Q's own.
+  NOT BUILT: Q8 (free text); Insert_Q9 (select-all topics, no multi-select
+  convention, and its list differs by fortnight); Q9-Q16 (about one person the
+  respondent named, filled with that name: ruling (c)); Q17 (asked only of
+  those who named no one: ruling (c)). Q1-Q3 are the second recipe,
+  6esdw_politics. Q4 is select-all (no convention).
+
+
+  PERSONA
+
+  GfK KnowledgePanel profile (PPAGE, PPGENDER, PPEDUCAT, PPETHM, PPINCIMP,
+  PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT), plus IDEO,
+  DOV_REL1 and DOV_REL2. IDEO was asked inside this survey, after the name
+  generator in Blocks B and D, so for half the rows it is post-treatment (a
+  self-placement on a seven-point scale, unlikely to move, but noted).
+  Party identification is NOT mapped: the file holds PARTY1a/PARTY1b (split by
+  DOV_ASSIGN) and three routed strength/lean items, and no combined party
+  variable; combining them would be our construction.
+  DOV_REL1 code 2's label is truncated in the .sav ("... Church of Ch"); it is
+  restored from Q's DOV_REL1 table word-for-word (persona_label_rewrite).
+  Missing codes that occur: IDEO -1 (16), DOV_REL1 -1 (5), DOV_REL2 -1 (2). No
+  KP profile variable carries -1/-2 in this file.
+  QC WARNS (known, pending corpus-wide): this GfK religion list has no
+  crosswalk scheme yet (as ztwqy, h6zk9, a42yg, cug34, sdq2z, yv2ta), and
+  PPINCIMP's 2016 top bands "$200,000 to $249,999" / "$250,000 or more" fall
+  outside the income vocabulary. Both need scripts/persona_harmonise.py, which
+  edits data/catalog/ and is not a maker's to run.
+
+  JEV (recipe_prep, 27 Nov 2026; run on the Combined file, the derive script
+  did not exist yet). Assignment: XTESS214 (0.92), accepted. Persona: accepted
+  age, gender, income, ethnicity, employment, marital, household_size; region
+  PPREG4 was flagged REVIEW (0.48 vs ppreg9 0.43), accepted as the corpus
+  convention (PPREG4 in 92 recipes). OVERRULED education PPEDUC (0.98) for
+  PPEDUCAT (0.02): the corpus convention for KP (88 recipes) and the crosswalk
+  it feeds. OVERRULED religion REL1 (0.98) for DOV_REL1: REL1 was only asked
+  when the panel profile XREL1 was missing; DOV_REL1 merges the two (Q). Labels:
+  Q1 "Not sure" called a non-answer (0.98, disagreeing with the regex):
+  accepted in 6esdw_politics. The REVIEW flags on Q6/Q7_k "Please type his or
+  her name" / "Add additional name" (answer_with_boilerplate) do not apply:
+  those columns are read only through names_count. Jev saw 40 of 136 columns
+  for labels (capped); IDEO, DOV_REL1/2 and the PP* labels were checked by
+  hand. Section 4 found no questionnaire (quex.txt is not in its search path);
+  Q was read by hand: its only fills are the topic insert (resolved per arm)
+  and the named-person fills (outcomes not built).
+  JEV CHANGED A DECISION: no.
+
+
+  UK CHECK
+
+  Not a fit test: a Base-set (SocSci210 rebuild) study. US election context in
+  the priming questions.
+
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): names_count recomputed two ways for all 1,331; the derive script only stacks, drops free text and counts; arms word-for-word with the fielded 'last month'.
+
+
+  ANSWER KEY
+
+  SocSci210 (ss_stim, 27 Nov 2026): 8 conditions (one per XTESS214 code), one
+  task, 1,496 rows, responses 1/2 only. Their stimulus is the PROPOSAL's wording
+  ("Looking back over the last six months, please list up to five people"),
+  which was not fielded: Q asks about the last month and accepts up to six
+  names. 1,496 exceeds the 1,331 respondents in both files together; their
+  1/2 split (755/741) matches no single column here (Q6 is 992/339). Their 8
+  conditions carry 2 distinct strings: the priming order is missing on their
+  side, and their split by fortnight is not a stimulus. The run FAILS on every
+  count; built without --crosscheck.
+
+condition:
+  source_var: XTESS214
+  factors: [priming, topic]
+  considered_and_rejected:
+    DOV_ASSIGN: "randomises the order of the Democrat/Republican options in PARTY1 and Q16 only; not the experiment"
+    source_file: "which deposit file a row came from (derive script); a fieldwork batch, not a treatment"
+  arms:
+    - raws: [1, 5]
+      condition_num: 0
+      factors: {priming: "yes", topic: important}
+      text: |-
+        You were first asked these questions, among others:
+        "Are you currently registered to vote in the November 2016 General elections in the U.S.?"
+        "How interested would you say you personally are in politics?"
+        "In general, do you think of yourself as…"
+        "Generally speaking, do you think of yourself as a..."
+        "In the last month, from which one of the following sources do you get information about politics? Please select all sources that you have used."
+        "When you get together with your friends, relatives or fellow workers, how often do you discuss politics?"
+        You were then asked: "From time to time, most people discuss important matters with other people. Looking back over the last month – who are the people with whom you discussed matters important to you? Just tell us their first names or initials."
+      items:
+        0:
+          outcome_var: names_count
+          outcome_question: |-
+            From time to time, most people discuss important matters with other people. Looking back over the last month – who are the people with whom you discussed matters important to you? Just tell us their first names or initials.
+            (The screen offered a box to “Please type his or her name or initial” or the choice “I have not discussed important matters with anyone in the last month.”; after each name it asked “Anyone else?”.)
+            How many people did you name? Answer with the number.
+    - raws: [2, 6]
+      condition_num: 1
+      factors: {priming: "no", topic: important}
+      text: |-
+        You were asked: "From time to time, most people discuss important matters with other people. Looking back over the last month – who are the people with whom you discussed matters important to you? Just tell us their first names or initials."
+      items:
+        0:
+          outcome_var: names_count
+          outcome_question: |-
+            From time to time, most people discuss important matters with other people. Looking back over the last month – who are the people with whom you discussed matters important to you? Just tell us their first names or initials.
+            (The screen offered a box to “Please type his or her name or initial” or the choice “I have not discussed important matters with anyone in the last month.”; after each name it asked “Anyone else?”.)
+            How many people did you name? Answer with the number.
+    - raws: [3, 7]
+      condition_num: 2
+      factors: {priming: "yes", topic: political}
+      text: |-
+        You were first asked these questions, among others:
+        "Are you currently registered to vote in the November 2016 General elections in the U.S.?"
+        "How interested would you say you personally are in politics?"
+        "In general, do you think of yourself as…"
+        "Generally speaking, do you think of yourself as a..."
+        "In the last month, from which one of the following sources do you get information about politics? Please select all sources that you have used."
+        "When you get together with your friends, relatives or fellow workers, how often do you discuss politics?"
+        You were then asked: "From time to time, most people discuss government, elections and politics with other people. Looking back over the last month – who are the people with whom you discussed matters political to you? Just tell us their first names or initials."
+      items:
+        0:
+          outcome_var: names_count
+          outcome_question: |-
+            From time to time, most people discuss government, elections and politics with other people. Looking back over the last month – who are the people with whom you discussed matters political to you? Just tell us their first names or initials.
+            (The screen offered a box to “Please type his or her name or initial” or the choice “I have not discussed government, elections and politics with anyone in the last month.”; after each name it asked “Anyone else?”.)
+            How many people did you name? Answer with the number.
+    - raws: [4, 8]
+      condition_num: 3
+      factors: {priming: "no", topic: political}
+      text: |-
+        You were asked: "From time to time, most people discuss government, elections and politics with other people. Looking back over the last month – who are the people with whom you discussed matters political to you? Just tell us their first names or initials."
+      items:
+        0:
+          outcome_var: names_count
+          outcome_question: |-
+            From time to time, most people discuss government, elections and politics with other people. Looking back over the last month – who are the people with whom you discussed matters political to you? Just tell us their first names or initials.
+            (The screen offered a box to “Please type his or her name or initial” or the choice “I have not discussed government, elections and politics with anyone in the last month.”; after each name it asked “Anyone else?”.)
+            How many people did you name? Answer with the number.
+
+outcomes:
+  - var: names_count
+    task_num: 0
+    question: |-
+      From time to time, most people discuss important matters with other people. Looking back over the last month – who are the people with whom you discussed matters important to you? Just tell us their first names or initials.
+      (The screen offered a box to “Please type his or her name or initial” or the choice “I have not discussed important matters with anyone in the last month.”; after each name it asked “Anyone else?”.)
+      How many people did you name? Answer with the number.
+    scale: {min: 0, max: 6}
+
+missing_codes: [-1]
+response_recode: {0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6}
+
+persona_missing:
+  IDEO: [-1]
+  DOV_REL1: [-1]
+  DOV_REL2: [-1]
+
+persona_label_rewrite:
+  DOV_REL1:
+    2: "Evangelical or Protestant Christian (Baptist, Lutheran, Methodist, Presbyterian, Episcopalian, Pentecostal, Church of Christ, etc.)"
+
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  ideology: IDEO
+  religion: DOV_REL1
+  religious_attendance: DOV_REL2

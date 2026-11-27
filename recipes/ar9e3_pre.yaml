@@ -1,0 +1,90 @@
+study_id: ar9e3
+experiment: pre
+source: tess
+title: "What people hear when asked about interest in politics (Groenendyk, TESS 084): conflict items"
+data_file: TESS084_GROENENDYK.dta
+licence: >-
+  none stated on the OSF deposit, as for every TESS deposit built here (TESS
+  archived its projects without reuse terms and has since suspended
+  operations). Not re-checked against the OSF API for this node in this build.
+  So there is no explicit grant of redistribution rights for this deposit, and
+  none should be assumed.
+
+# SocSci210 holds only the G3 task (see ar9e3_interest).
+comparable_to_socsci210: false
+
+notes: |-
+  TESS 084 (Groenendyk; NORC AmeriSpeak). Sources, persona and JEV as
+  ar9e3_interest (read its notes first).
+
+  DESIGN: G1 and G2 opened the survey for everyone, before the P_COND
+  manipulation (Q, "START OF GROEN QUESTIONS"). Nothing was shown before them,
+  so every row carries the no-stimulus sentinel; P_COND 1-5 map to one arm.
+
+  OUTCOMES (2 tasks): G1 "I enjoy challenging the opinions of others." and G2
+  "I find conflicts exciting" (no full stop in Q), each under Q's stem "How
+  much do you agree or disagree with the following statement?", 1 Strongly
+  Agree .. 5 Strongly Disagree. Dropped: 98 SKIPPED ON WEB (G1 5, G2 6).
+
+  UK CHECK: not a fit test (Base set); both items are general.
+  JEV CHANGED A DECISION: no.
+
+  CHECKED (27 Nov 2026, independent Sonnet checker): G1/G2 asked before assignment for everyone; responses right on all 4,007 rows.
+
+condition:
+  source_var: P_COND
+  factors: []
+  arms:
+    - raws: [1, 2, 3, 4, 5]
+      condition_num: 0
+      factors: {}
+      text: "No stimulus was shown; the question was asked of everyone."
+
+outcomes:
+  - var: G1
+    task_num: 0
+    question: |-
+      How much do you agree or disagree with the following statement?
+      I enjoy challenging the opinions of others.
+    scale: {min: 1, max: 5, min_label: "Strongly Agree", max_label: "Strongly Disagree"}
+  - var: G2
+    task_num: 1
+    question: |-
+      How much do you agree or disagree with the following statement?
+      I find conflicts exciting
+    scale: {min: 1, max: 5, min_label: "Strongly Agree", max_label: "Strongly Disagree"}
+
+missing_codes: [77, 98, 99]
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+persona_label_rewrite:
+  # Cut by the .dta label limit; restored word-for-word from Q's RELIG list.
+  RELIG:
+    1: "Protestant (Baptist, Methodist, Non-denominational, Lutheran, Presbyterian, Pentecostal, Episcopalian, Reformed, Church of Christ, Jehovah’s Witness, etc.)"
+
+persona_missing:
+  PARTYID7: [-1]
+  IDEO: [-1]
+  ATTEND: [98]
+  # 6 is the AmeriSpeak top code "6 or more" (no value label): left blank.
+  HHSIZE: [6]
+
+persona_map:
+  age: AGE
+  gender: GENDER
+  education: EDUC5
+  ethnicity: RACETHNICITY
+  income: INCOME
+  marital_status: MARITAL
+  employment: EMPLOY
+  region: REGION4
+  household_size: HHSIZE
+  housing_type: HOME_TYPE
+  housing_ownership: HOUSING
+  urban_rural: METRO
+  internet_access: INTERNET
+  phone_service: PHONESERVICE
+  party_id: PARTYID7
+  ideology: IDEO
+  religion: RELIG
+  religious_attendance: ATTEND
