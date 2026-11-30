@@ -165,6 +165,17 @@ def socsci210_eval_studies() -> set[str]:
     return {r["id"] for r in rows if r["set"] == "Eval"}
 
 
+def socsci210_base_studies() -> set[str]:
+    """Our rebuild of SocSci210's training studies: the base set's Base rows."""
+    rows = json.loads(SOCSCI210_EVAL_SET.read_text())["rows"]
+    return {r["id"] for r in rows if r["set"] == "Base"}
+
+
+def only_studies(frame: pd.DataFrame, studies: set[str]) -> pd.DataFrame:
+    """Rows of the named studies only."""
+    return frame[frame["study"].isin(studies)]
+
+
 def without_studies(held: pd.DataFrame, studies: set[str]) -> pd.DataFrame:
     """Held-out rows minus the named studies. Applied to EVAL only: the studies stay
     held out (never trained on), they are just not scored in this export."""
@@ -223,6 +234,14 @@ def main() -> None:
         "apply (rich, 26 Nov 2026)",
     )
     parser.add_argument(
+        "--socsci210-only",
+        action="store_true",
+        help="stage 1 of the two-stage plan: train only on our SocSci210 rebuild (the "
+        "base set's Base studies on the seen side) and score only SocSci210's 40 held-out "
+        "studies. Base studies the main split holds out stay out of train, so the later "
+        "UK eval stays clean (rich, 27 Nov 2026)",
+    )
+    parser.add_argument(
         "--fraction",
         type=float,
         default=1.0,
@@ -245,6 +264,10 @@ def main() -> None:
         folder += "_quotes"
     if args.without_socsci210_eval:
         folder += "_ukeval"
+    if args.socsci210_only:
+        if args.without_socsci210_eval:
+            sys.exit("--socsci210-only scores the SocSci210 eval; it cannot go without it")
+        folder += "_socsci210"
     out = EXPORTS / args.version / folder
     if out.exists():
         sys.exit(f"{out} exists: a version is never overwritten; use a new version")
@@ -268,6 +291,9 @@ def main() -> None:
         sys.exit("rows on neither side are not exactly the excluded studies")
     train = rows[rows["side"] == "train"].drop(columns="side")
     held = rows[rows["side"] == "eval"].drop(columns="side")
+    if args.socsci210_only:
+        train = only_studies(train, socsci210_base_studies())
+        held = only_studies(held, socsci210_eval_studies())
     if args.fraction != 1.0:
         train = sample_respondents(train, args.fraction)
     if args.without_socsci210_eval:
@@ -324,6 +350,7 @@ def main() -> None:
         "includes_ukds": bool((rows.loc[~excluded, "source"] == "innovation_panel").any()),
         "includes_researchbox": bool((rows.loc[~excluded, "source"] == "researchbox").any()),
         "eval_without_socsci210_held_out": args.without_socsci210_eval,
+        "socsci210_only": args.socsci210_only,
         "train": summary(train) | {"sha256": _sha256(out / "train.parquet")},
         "eval": summary(held) | {"sha256": _sha256(out / "eval.parquet")},
     }

@@ -85,6 +85,20 @@ def test_socsci210_eval_studies_are_the_forty_held_out() -> None:
     assert built <= unseen
 
 
+def test_only_studies_keeps_exactly_the_named_studies() -> None:
+    """--socsci210-only keeps the named studies and nothing else."""
+    frame = pd.DataFrame({"study": ["3muqx", "ukds_6849:9.10", "dehmv", "ysqex"]})
+    assert list(export.only_studies(frame, {"3muqx", "dehmv"})["study"]) == ["3muqx", "dehmv"]
+    assert len(export.only_studies(frame, set())) == 0
+
+
+def test_socsci210_base_and_eval_sets_do_not_overlap() -> None:
+    """Stage 1 trains on Base and scores Eval: a study in both would leak into its own eval."""
+    base, held = export.socsci210_base_studies(), export.socsci210_eval_studies()
+    assert base and len(held) == 40
+    assert not base & held
+
+
 def test_rows_with_no_persona_are_left_out():
     """A blank, whitespace-only or missing persona_text is no persona; any text is one."""
     import pandas as pd
