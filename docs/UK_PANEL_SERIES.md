@@ -326,7 +326,8 @@ alongside their record; the loader splits them into the two tables.
 - Chat with any of the 1,062, or put an idea to the whole group.
 - Run a new experiment on the panel.
 - Check the panel against what the same people really did in the experiments they took part in.
-  For that, these 1,062 stay out of the stage-2 training rows.
+  The profiles are not an eval set, so the 1,062 are not held out of training (rich, 30 Nov
+  2026); a model that has learned from these people may simulate them better.
 - **Next-wave prediction.** Give the model a person's waves up to year *t*; predict their answers
   in year *t*+1; score against what they said. Their own year-to-year consistency is the ceiling,
   as Park's two-week retest was. "Nothing changes" (last year's answer) is the baseline to beat;
