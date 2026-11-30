@@ -343,7 +343,9 @@ def build(n: int, least: int) -> list[dict]:
                 continue
             for label, var in FACTS.items():
                 col = f"{w}_{var}"
-                if col in df.columns and wv == latest[h]:
+                # Waves run oldest first, so each fact ends up from the most recent wave in
+                # the window that records it (wave 17 leaves some people's age and sex empty).
+                if col in df.columns:
                     num = pd.to_numeric(row[col], errors="coerce")
                     if not pd.isna(num) and num >= 0:
                         facts[h][label] = {
