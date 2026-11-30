@@ -123,6 +123,7 @@ TOPIC_OF = {m: t for t, ms in TOPICS.items() for m in ms}
 FACTS = {
     "Age": "dvage",
     "Sex": "sex",
+    "Ethnicity": "racel_dv",
     "Region": "gor_dv",
     "Work": "jbstat",
     "Qualification": "hiqual_dv",
@@ -132,6 +133,9 @@ FACTS = {
 # Counts are written as numbers. nchild_dv labels 0 alone ("none in this hh"), which would
 # otherwise make one person's count text and another's a digit.
 COUNT_FACTS = {"Age", "Children in household"}
+# Ethnic group is asked when a person joins, usually before the five-year window, so it is
+# taken from the latest wave that records it in any year.
+LIFETIME_FACTS = {"Ethnicity"}
 
 NON_ANSWER = re.compile(
     r"^(not mentioned|no(ne)? mentioned|not applicable|does not apply|inapplicable"
@@ -220,7 +224,45 @@ CHECK_SCREEN = re.compile(
 def clean_question(text: str) -> str:
     """Drop the program's fill conditions and print scrap; keep the words."""
     text = SCRAP.sub("", FILL.sub("", text))
-    return re.sub(r"\s+", " ", text).strip()
+    return drop_repeated_tail(re.sub(r"\s+", " ", text).strip())
+
+
+# Interviewer template the questionnaire fills at run time ("[TITLE] at [FIRM]",
+# "{if MULTIJOBSTOTAL > 1?", "I I we", "child children", "on interview date"), and the
+# program's own validation messages ("can't be greater than your current age", "Hard
+# check", "//" comments). We cannot fill a template without guessing, so the question is
+# left out.
+TEMPLATE = re.compile(
+    r"[\[\]{}]|//|\bI I\b|\bchild children\b|\binterview date\b|\b(hard|soft) check\b"
+    r"|\b(can'?t|cannot) be (greater|earlier|later|more|less)\b",
+    re.I,
+)
+# A value label that tells the interviewer what to do ("Write in age") is not an answer;
+# the answer itself is in another variable.
+INSTRUCTION = re.compile(
+    r"^(write in|type in|enter|please (write|type|enter|specify)|specify)\b", re.I
+)
+WORD = re.compile(r"[\w']+")
+
+
+def drop_repeated_tail(text: str) -> str:
+    """Remove a closing run of four or more words that repeats the words just before it.
+
+    pdftotext joins a question's two routed wordings: "Even though you may not want to
+    move, do you expect you will move in the coming year Do you expect you will move in
+    the coming year ?". The second copy is cut; nothing else is changed.
+    """
+    tokens = text.split()
+    norm = [" ".join(WORD.findall(t.lower())) for t in tokens]
+    for k in range(len(tokens) // 2, 3, -1):
+        tail = [x for x in norm[-k:] if x]
+        head = [x for x in norm[:-k] if x]
+        if len(tail) < 4:
+            continue
+        if head[-len(tail) :] == tail:
+            kept = " ".join(tokens[:-k]).rstrip(" ,")
+            return kept + "?" if text.rstrip().endswith("?") and not kept.endswith("?") else kept
+    return text
 
 
 # The approved topics and kind of each experiment, kept by the service
@@ -333,6 +375,21 @@ def build(n: int, least: int) -> list[dict]:
     needed = {wv for h in chosen for wv in range(latest[h] - WINDOW + 1, latest[h] + 1)}
     survey: dict[str, dict[str, dict]] = defaultdict(dict)  # person -> var -> answer
     facts: dict[str, dict] = defaultdict(dict)
+    for wv in sorted(WAVE_NUM.values()):  # oldest first; the window pass below overwrites
+        w = WAVES[wv - 1]
+        for label in sorted(LIFETIME_FACTS):
+            col = f"{w}_{FACTS[label]}"
+            reader = pd.io.stata.StataReader(files[w])
+            if col not in reader.variable_labels():
+                continue
+            d = pd.read_stata(files[w], columns=["pidp", col], convert_categoricals=False)
+            d = d[d["pidp"].astype(int).map(person_hash).isin(chosen) & (d[col] >= 0)]
+            labels = pd.io.stata.StataReader(files[w]).value_labels().get(col, {})
+            for pidp, code in zip(d["pidp"], d[col], strict=True):
+                facts[person_hash(int(pidp))][label] = {
+                    "value": str(labels.get(int(code), int(code))),
+                    "source": {"wave": wv, "year": YEAR[wv], "variable": FACTS[label]},
+                }
     stats = defaultdict(int)
     for wv in sorted(needed):
         w = WAVES[wv - 1]
@@ -370,13 +427,14 @@ def build(n: int, least: int) -> list[dict]:
                     or not text
                     or FED_FORWARD.search(text)
                     or CHECK_SCREEN.search(text.strip())
+                    or TEMPLATE.search(text)
                 ):
                     continue  # not a core module, no wording to show, or a fed-forward check
                 num = pd.to_numeric(row[col], errors="coerce")
                 if pd.isna(row[col]) or (not pd.isna(num) and num < 0):
                     continue
                 answer = str(ds.label(col, row[col])).strip().rstrip(",")
-                if not answer or NON_ANSWER.match(answer):
+                if not answer or NON_ANSWER.match(answer) or INSTRUCTION.match(answer):
                     continue
                 levels = [v for k, v in ds.value_labels.get(col, {}).items() if k > 0]
                 if len(levels) < 2 and re.fullmatch(r"no|none", answer, re.I):
