@@ -316,9 +316,21 @@ alongside their record; the app's loader stores them however the app decides.
   | | Widowed | 6.3% | 67 |
   | | Separated | 2.3% | 24 |
 
-- **Still to decide.** Party (the census doesn't ask; 2024 general election results are one
-  source); Scotland (the panel covers it, these targets don't); the achieved column, filled in
-  once the 1,062 are picked.
+- **Decided** (rich, 30 Nov 2026). England and Wales only, so Scotland is left out to fit
+  the targets. No party quota. Each person has at least five experiments and was last
+  interviewed in wave 11 (2019) or later. From wave 13 on, there are too few people with
+  no qualifications (167 for 190 places). Before wave 11, the questionnaires are in a
+  layout the profile builder cannot yet read, so profiles come out thin.
+- **Categories merged to fit the panel.** The panel cannot tell census Level 1 from Level 2
+  ("GCSE etc"), or Apprenticeship from Other ("Other qualification"), so each pair is one
+  quota: 233 and 87 places. Marital status is legal status, as the census counts it. For
+  people living as a couple it comes from the legal-status questions of the same wave.
+- **Achieved.** 1,062 picked from 3,385 eligible people by `scripts/select_panel.py`. The
+  hardest group goes first, then swaps close the gaps. Every category hits its target
+  except two age bands: 18–24 has 108 of 111 and 65+ has 251 of 248. Attributes are read
+  from the same five-year window as the profile, so each profile states the values it was
+  chosen on. The profiles are built by `scripts/build_panel_profiles.py --selection
+  data/profiles/panel_selection.json`.
 - The census service (`micromotives-service/docs/CENSUS.md`) fits the same census tables, joint
   as well as single, for its own pool.
 

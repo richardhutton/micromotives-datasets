@@ -163,6 +163,9 @@ TEXT_STOP = re.compile(
 )
 
 
+SENTENCE_END = re.compile(r"(?<=[.!?:])\s+")
+
+
 def questionnaire_text(wave: int) -> list[str]:
     TEXT_CACHE.mkdir(parents=True, exist_ok=True)
     cached = TEXT_CACHE / f"w{wave}.txt"
@@ -204,12 +207,61 @@ def wording(wave: int) -> dict[str, tuple[str, str]]:
         if var not in found:
             found[var] = (module_base(module), text)
         i = j
-    return found
+    return join_grid_stems(found)
 
 
-# Print scrap from the web-rendered questionnaires: "447 of 739 12/04/2022, 14:50 Ip14. ...
+ITEM_WORDS = 8  # a grid item ("Your house/flat.") is short and asks nothing itself
+
+
+def is_item(text: str) -> bool:
+    return bool(text) and "?" not in text and len(text.split()) <= ITEM_WORDS
+
+
+def join_grid_stems(found: dict[str, tuple[str, str]]) -> dict[str, tuple[str, str]]:
+    """Give each later item of a grid the stem its first item carries.
+
+    The questionnaire prints a grid's stem once, on the first item, followed by that
+    item's own label ("... aspects of your current situation. Your health."); later items
+    carry only their label ("Your house/flat."). An item takes the stem of the nearest
+    earlier variable in questionnaire order whose name shares its first five letters and
+    whose text is a stem (longer than an item) followed by a short label. The words are the
+    survey's own; an item with no such stem is left as it is.
+    """
+    order = list(found)
+    # Page footers on the web questionnaires would otherwise split a label off its stem.
+    found = {v: (m, SCRAP.sub("", t).strip()) for v, (m, t) in found.items()}
+    out = dict(found)
+    for n, var in enumerate(order):
+        module, text = found[var]
+        if not is_item(text):
+            continue
+        for prev in reversed(order[:n]):
+            if prev[:5] != var[:5]:
+                break
+            head = found[prev][1]
+            if is_item(head):
+                continue
+            parts = SENTENCE_END.split(head)
+            stem = " ".join(parts[:-1])
+            label = parts[-1]
+            # The first label may end in a question mark ("Your occupation?").
+            if (
+                len(parts) > 1
+                and len(label.split()) <= ITEM_WORDS
+                and len(stem.split()) > ITEM_WORDS
+            ):
+                out[var] = (module, stem + " " + text)
+            break
+    return out
+
+
+# Print scrap from the web-rendered questionnaires: "447 of 739 12/04/2022, 14:50 Ip14. ..."
+# or "485 of 693 01-May-20, 04:01 PM Ip12. ...
 # http://...", and a bare page number left at the end of a question.
-SCRAP = re.compile(r"\b\d+ of \d+ \d\d/\d\d/\d{4}, \d\d:\d\d .*?https?://\S+|\s\d{1,4}$")
+SCRAP = re.compile(
+    r"\b\d+ of \d+ (?:\d\d/\d\d/\d{4}|\d\d-[A-Za-z]{3}-\d\d), \d\d:\d\d(?: [AP]M)? .*?https?://\S+"
+    r"|\s\d{1,4}$"
+)
 # A fed-forward check ("since [ff_IntDate]", "still [ff_jbsize] people?") confirms last
 # year's answer; out of the interview its yes or no says nothing.
 FED_FORWARD = re.compile(r"\[ff_|\{ff_", re.I)
@@ -233,7 +285,7 @@ def clean_question(text: str) -> str:
 # check", "//" comments). We cannot fill a template without guessing, so the question is
 # left out.
 TEMPLATE = re.compile(
-    r"[\[\]{}]|//|\bI I\b|\bchild children\b|\binterview date\b|\b(hard|soft) check\b"
+    r"[\[\]{}]|//|\bSource (UKHLS|BHPS)\b|\bOptions \d|\bM issing\b|https?://|\bIp\d\d\.|\bI I\b|\bchild children\b|\binterview date\b|\b(hard|soft) check\b"
     r"|\b(can'?t|cannot) be (greater|earlier|later|more|less)\b",
     re.I,
 )
@@ -273,8 +325,6 @@ TOPIC_LABELS: dict[str, dict] = (
     if TOPIC_FILE.exists()
     else {}
 )
-
-SENTENCE_END = re.compile(r"(?<=[.!?:])\s+")
 
 
 def split_intro(shown: list[str]) -> tuple[str | None, list[str]]:
@@ -358,7 +408,22 @@ def choose(rows: pd.DataFrame, latest: dict[str, int], n: int, least: int) -> li
 # ── Build ───────────────────────────────────────────────────────────────────
 
 
-def build(n: int, least: int) -> list[dict]:
+# Fact values are labelled from the latest wave's label set, so one code reads the same for
+# everyone: older waves label some codes differently ("retired" against "Retired") or not
+# at all (racel_dv in several waves). A code the latest wave lacks keeps its own wave's label.
+_LATEST_LABELS: dict[str, dict] = {}
+
+
+def fact_label(var: str, code: int, own: dict) -> str:
+    if not _LATEST_LABELS:
+        w = WAVES[-1]
+        vl = pd.io.stata.StataReader(STATA / f"{w}_indresp_ip.dta").value_labels()
+        _LATEST_LABELS.update({k[len(w) + 1 :]: v for k, v in vl.items() if k.startswith(f"{w}_")})
+    latest = _LATEST_LABELS.get(var, {})
+    return str(latest.get(code) or own.get(code) or code).strip()
+
+
+def build(n: int, least: int, people: list[str] | None = None) -> list[dict]:
     files = {w: STATA / f"{w}_indresp_ip.dta" for w in WAVES}
     ids: dict[int, set[int]] = {}
     for w, f in files.items():
@@ -369,7 +434,7 @@ def build(n: int, least: int) -> list[dict]:
     latest = {h: max(k for k, s in ids.items() if p in s) for h, p in pid_of.items()}
 
     rows = experiment_rows()
-    chosen = choose(rows, latest, n, least)
+    chosen = people if people is not None else choose(rows, latest, n, least)
     meta = experiment_meta()
 
     needed = {wv for h in chosen for wv in range(latest[h] - WINDOW + 1, latest[h] + 1)}
@@ -387,7 +452,7 @@ def build(n: int, least: int) -> list[dict]:
             labels = pd.io.stata.StataReader(files[w]).value_labels().get(col, {})
             for pidp, code in zip(d["pidp"], d[col], strict=True):
                 facts[person_hash(int(pidp))][label] = {
-                    "value": str(labels.get(int(code), int(code))),
+                    "value": fact_label(FACTS[label], int(code), labels),
                     "source": {"wave": wv, "year": YEAR[wv], "variable": FACTS[label]},
                 }
     stats = defaultdict(int)
@@ -412,7 +477,7 @@ def build(n: int, least: int) -> list[dict]:
                             "value": (
                                 str(int(num))
                                 if label in COUNT_FACTS
-                                else str(ds.label(col, row[col]))
+                                else fact_label(var, int(num), ds.value_labels.get(col, {}))
                             ),
                             "source": {"wave": wv, "year": YEAR[wv], "variable": var},
                         }
@@ -440,8 +505,8 @@ def build(n: int, least: int) -> list[dict]:
                 if len(levels) < 2 and re.fullmatch(r"no|none", answer, re.I):
                     continue  # an unticked checklist box
                 question = clean_question(text)
-                if not question:
-                    continue
+                if len(question.split()) < 4:
+                    continue  # a lead-in or grid label with no stem ("Are you...")
                 prev = survey[h].get(var)
                 if prev is None or prev["wave"] < wv:
                     survey[h][var] = {
@@ -573,9 +638,19 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--n", type=int, default=3)
     ap.add_argument("--min-experiments", type=int, default=5)
+    ap.add_argument(
+        "--selection",
+        type=Path,
+        help="build exactly these people: a panel_selection.json from select_panel.py",
+    )
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    profiles = build(args.n, args.min_experiments)
+    people = (
+        [p["id"] for p in json.loads(args.selection.read_text())["people"]]
+        if args.selection
+        else None
+    )
+    profiles = build(args.n, args.min_experiments, people)
     for p in profiles:
         (OUT / f"{p['id']}.json").write_text(json.dumps(p, indent=2, ensure_ascii=False))
         (OUT / f"{p['id']}.md").write_text(render(p))
