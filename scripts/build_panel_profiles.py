@@ -295,11 +295,15 @@ def experiment_meta() -> dict[str, dict]:
     return meta
 
 
-def choose(rows: pd.DataFrame, latest: dict[str, int], n: int) -> list[str]:
-    """People interviewed in the latest wave, spread evenly from most experiments to fewest."""
+def choose(rows: pd.DataFrame, latest: dict[str, int], n: int, least: int) -> list[str]:
+    """People interviewed in the latest wave with at least `least` experiments, spread evenly
+    from most experiments to fewest."""
     last = max(latest.values())
     per = rows.groupby("person")["experiment"].nunique()
-    pool = sorted((p for p in per.index if latest.get(p) == last), key=lambda p: (-per[p], p))
+    pool = sorted(
+        (p for p in per.index if latest.get(p) == last and per[p] >= least),
+        key=lambda p: (-per[p], p),
+    )
     if n >= len(pool):
         return pool
     step = (len(pool) - 1) / max(n - 1, 1)
@@ -309,7 +313,7 @@ def choose(rows: pd.DataFrame, latest: dict[str, int], n: int) -> list[str]:
 # ── Build ───────────────────────────────────────────────────────────────────
 
 
-def build(n: int) -> list[dict]:
+def build(n: int, least: int) -> list[dict]:
     files = {w: STATA / f"{w}_indresp_ip.dta" for w in WAVES}
     ids: dict[int, set[int]] = {}
     for w, f in files.items():
@@ -320,7 +324,7 @@ def build(n: int) -> list[dict]:
     latest = {h: max(k for k, s in ids.items() if p in s) for h, p in pid_of.items()}
 
     rows = experiment_rows()
-    chosen = choose(rows, latest, n)
+    chosen = choose(rows, latest, n, least)
     meta = experiment_meta()
 
     needed = {wv for h in chosen for wv in range(latest[h] - WINDOW + 1, latest[h] + 1)}
@@ -498,9 +502,10 @@ def render(p: dict) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--n", type=int, default=3)
+    ap.add_argument("--min-experiments", type=int, default=10)
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-    profiles = build(args.n)
+    profiles = build(args.n, args.min_experiments)
     for p in profiles:
         (OUT / f"{p['id']}.json").write_text(json.dumps(p, indent=2, ensure_ascii=False))
         (OUT / f"{p['id']}.md").write_text(render(p))
