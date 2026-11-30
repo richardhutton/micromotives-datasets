@@ -129,6 +129,9 @@ FACTS = {
     "Marital status": "mastat_dv",
     "Children in household": "nchild_dv",
 }
+# Counts are written as numbers. nchild_dv labels 0 alone ("none in this hh"), which would
+# otherwise make one person's count text and another's a digit.
+COUNT_FACTS = {"Age", "Children in household"}
 
 NON_ANSWER = re.compile(
     r"^(not mentioned|no(ne)? mentioned|not applicable|does not apply|inapplicable"
@@ -349,7 +352,11 @@ def build(n: int, least: int) -> list[dict]:
                     num = pd.to_numeric(row[col], errors="coerce")
                     if not pd.isna(num) and num >= 0:
                         facts[h][label] = {
-                            "value": str(ds.label(col, row[col])),
+                            "value": (
+                                str(int(num))
+                                if label in COUNT_FACTS
+                                else str(ds.label(col, row[col]))
+                            ),
                             "source": {"wave": wv, "year": YEAR[wv], "variable": var},
                         }
             for col in df.columns:
@@ -429,7 +436,10 @@ def build(n: int, least: int) -> list[dict]:
             survey[h].values(),
             key=lambda a: (list(TOPICS).index(a["topic"]), a["module"], -a["year"]),
         )
-        f = facts[h]
+        f = {label: facts[h][label] for label in FACTS if label in facts[h]}
+        missing = [label for label in FACTS if label not in f]
+        if missing:
+            raise SystemExit(f"{h}: no wave in the window records {', '.join(missing)}")
         card = " · ".join(
             v
             for v in (
