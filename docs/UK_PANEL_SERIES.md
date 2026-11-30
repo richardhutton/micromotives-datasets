@@ -125,10 +125,16 @@ are the User Guide's.
 - **Numeracy:** compound growth as savings or sea level (9.42)
 - **How questions are asked:** satisfaction layout (9.20, w9) and the order experiments above
 
-Two kinds: experiments about people (what they think and do when something changes:
-automation, tax, immigration, ageing, flexible working, windfalls, consent) and experiments
-about measurement (does wording, order or layout change the answer). The first kind carries the
-why; the second matters most for distortions.
+Three kinds, by what was changed (agreed 30 Nov 2026; full list in
+`micromotives-service/docs/specs/topics-spec.md`):
+
+- **Scenario** (17): the situation the person faced, or a real choice they made: automation,
+  consent, the immigrant applicant, windfalls, time and risk, ageing, flexible working, housework.
+  These carry the why.
+- **Wording** (9): how the same thing was asked: environmental tax, the list experiments, alcohol,
+  occupation or profession, compound growth.
+- **Order** (12): what was asked before, or the layout: the health scales, caring, fertility,
+  family contact, British identity, satisfaction layout. These matter most for distortions.
 
 ### How the experiments sit against the life interview
 
@@ -155,7 +161,7 @@ clearest case: the thinnest part of the interview and the richest part of the ex
 
 ## Part 4. The profiles
 
-- **Shape.** melange's `PersonRecord` (`melange/lib/interviews/record.ts`), person type 3:
+- **Shape.** The micromotives app's `PersonRecord` (`melange/lib/interviews/record.ts`), person type 3:
   - facts at a glance, from the latest wave, each with its panel item, wave and wording
   - answers grouped by wave, then topic: question in the questionnaire's wording, answer as its
     label, wave, year
@@ -165,10 +171,98 @@ clearest case: the thinnest part of the interview and the richest part of the ex
   its whole topic where the topic would give it away.
 - **Left out.** Interview admin, contact details, the proxy interview, don't-knows and
   refusals, unticked checklist boxes.
-- **Where they go.** Built on the Mac, then bulk-loaded into melange by a script outside the
+- **Where they go.** Built on the Mac, then bulk-loaded into the micromotives app by a script outside the
   web app (`melange/docs/profiles-and-training/uk-life-interview-design.md`, "Person
   profiles"). UKDS approved this use.
 - **First step.** Build one profile and check it before building the rest.
+
+### Experiments in micromotives: storing, prompting and testing
+
+The survey answers live on the profile, in `evidence`. The experiments live in two tables of
+their own, because they are used three different ways.
+
+**1. Storing: each experiment once, each answer as a reference.**
+
+```
+panel_experiments                one row per experiment (38)
+  id · User Guide number (e.g. 9.10) · title · wave · year · topic
+  · kind: scenario | wording | order
+  · intro: the text every version shares, stored once
+  · versions: each version's id and the text that varies (scenario 1, 2, 3 …)
+  · questions: each question's id, wording and answer format
+
+panel_experiment_answers         one row per person per answer
+  profile_id → profiles · experiment_id → panel_experiments
+  · version_id (what they saw) · question_id (what they were asked) · answer
+```
+
+No text is repeated per answer. The housework vignette's intro is stored once, not three times
+per person; an answer points at the version and the question.
+
+**2. Prompting: plain words, after the survey answers, as Park did** (appendix section 3).
+
+- Each experiment is written out compactly: the intro once, then each version the person saw
+  with only its varying text, and their answer. "In 2013 you were asked how couples share
+  housework. Scenario 1: … You answered 7 of 7. Scenario 2: …"
+- The experiment being tested is always left out.
+- Which experiments go in is decided by topic, below. Order experiments stay out by default:
+  they mostly repeat answers already in the survey section and say little about the person. All
+  are stored either way.
+
+**Retrieving experiments by topic, through the service.** The service labels text with ten fixed
+topics (`POST /v1/topics`; `micromotives-service/docs/API.md` section 8, spec
+`micromotives-service/docs/specs/topics-spec.md`). The same call labels both sides, so a topic
+means the same thing on each.
+
+```
+once, at load                     each time a profile is asked something
+──────────────                    ──────────────────────────────────────
+each panel experiment             the request (question, new experiment, message)
+  → its stored topics                → POST /v1/topics → matched topics
+    (approved, 30 Nov 2026)
+                 └──────────── match in code ────────────┘
+                                      ↓
+            the person's own experiments whose topics overlap
+```
+
+1. **The experiments carry their topics.** All 38 were labelled and Rich approved them on 30 Nov
+   2026; the approved topics are stored with each experiment in `panel_experiments`, with the
+   topics `version` and the Jev model and prompt. They live in the service's
+   `data/topics/panel-experiments.json`.
+2. **The request is labelled when it arrives.** The app sends the text the profile is about to
+   respond to (a question, a new experiment's condition and outcome, a discussion message) to
+   `POST /v1/topics` and gets back `matched`. One call per request, shared by every profile
+   answering it. Cache by text and `version`.
+3. **Match in code.** Each profile pulls its own *scenario* experiments with at least one topic in
+   `matched`, and its *wording* experiments that share one too, shown as the version the person
+   saw. *Order* experiments are left out.
+4. **Fall back** to all of the person's *scenario* experiments when `matched` is empty (a brand,
+   a product, a public figure), when the service fails (503 `topics_unavailable` or a timeout),
+   or when a profile is hydrated before it has been asked anything. A person has at most a few
+   dozen, so they all fit.
+5. **Leave out the experiment being tested**, whatever matches.
+6. **When `confident` is false**, use `matched` anyway and log the request: one topic sat near the
+   line.
+7. **Relabel when the topics change.** At start-up, compare each stored label's `version` with
+   `GET /v1/topics`; an older version is stale, and those experiments are labelled again before
+   any matching.
+
+A run can narrow further, by topic or by year, without touching what is stored.
+
+**3. Testing: the real answers are the ground truth.**
+
+- When an experiment is rerun on the panel, the simulated answers sit in
+  `population_experiment_runs` and the real ones in `panel_experiment_answers`, both linked to
+  the same profiles.
+- Comparing them is one query: person by person, version by version, question by question.
+- The same comparison gives the distortion measures (Park's eight) at the group level.
+
+The panel experiments are kept apart from `population_experiments`: those are experiments a user
+designs and runs on simulated people; these are what real people did. Mixing them would blur
+the record of real behaviour with simulation output.
+
+The profile builder (`scripts/build_panel_profiles.py`) writes each person's experiments
+alongside their record; the loader splits them into the two tables.
 
 ## Part 5. A British panel of 1,062
 
@@ -250,3 +344,108 @@ clearest case: the thinnest part of the interview and the richest part of the ex
 5. Behaviour as part of the profile: a person's other experiment answers describe them.
 6. Distortions: Park's eight measures, scored on all of the above.
 7. US to UK: train on the SocSci210 rebuild, test on British people.
+
+---
+
+## Appendix A. An example profile
+
+**Every answer here is invented.** The question wordings are word-for-word from the Innovation
+Panel questionnaires and the experiment texts from our built conditions; the person, their facts
+and their answers are made up to show the shape. No real respondent appears in this document
+(UKDS data never enters git). A real profile is built locally, to a gitignored file, for reading
+on the Mac.
+
+### What is stored
+
+```
+profiles                       (micromotives; person type 3)
+  name          Panel member ip_3f9a1c2e7b04
+  card          58 · Yorkshire and the Humber · In paid work · Owns with a mortgage · Married
+  evidence      facts + survey answers (below)
+
+panel_experiments              one row per experiment (38)
+panel_experiment_answers       one row per person per answer, linked to the profile
+```
+
+### Facts at a glance (from the latest wave, each with its source)
+
+| Fact | Value | Source |
+|---|---|---|
+| Age | 58 | wave 17 (2024), derived age |
+| Sex | Female | wave 17 (2024) |
+| Region | Yorkshire and the Humber | wave 17 (2024) |
+| Work | In paid employment (full or part-time) | wave 17 (2024), JBSTAT |
+| Home | Owned with a mortgage | wave 17 (2024) |
+| Marital status | Married | wave 17 (2024) |
+| Waves taken part in | 2009 to 2024, 14 of 16 | panel record |
+
+### Survey answers (most recent answer to each question, last five years)
+
+Grouped by topic. One line per question: the questionnaire's wording, the answer, the year.
+
+**Work**
+- And of these, which one best describes your current employment situation? → In paid
+  employment (full or part-time) (2024)
+
+**Money**
+- How well would you say you yourself are managing financially these days? → Just about getting
+  by (2024)
+- Looking ahead, how do you think you will be financially a year from now? → About the same (2024)
+
+**Health and wellbeing**
+- In general, would you say your health is… → Good (2024)
+- Have you recently lost much sleep over worry? → Rather more than usual (2024)
+- How dissatisfied or satisfied are you with… your health → Mostly satisfied (2024)
+- …the amount of leisure time you have → Somewhat dissatisfied (2024)
+
+**Caring**
+- Is there anyone living with you who is sick, disabled or elderly whom you look after or give
+  special help to? → Yes (2024)
+
+A question asked only in an earlier wave, within the five years, carries that wave's year.
+
+### Experiments taken part in (all, each with its year)
+
+**Automation and jobs** (experiment 9.30, wave 14, 2021)
+- Shown: "Experts predict that in the next 20 years, 50% of all jobs now being done by humans
+  could be done by new technology (e.g., robots, artificial intelligence, or algorithms)."
+- Asked: When you think about your own work or organisation, to what extent do you agree or
+  disagree with the following statements? My job could be replaced by new technology.
+- Answered: 2 (1 = Totally disagree, 5 = Totally agree)
+
+**Spending a windfall** (experiment 9.34, wave 15, 2022)
+- Asked: "Imagine you unexpectedly received a one-time payment of £2500 today. How much of it
+  would you spend over the next 3 months?"
+- Answered: £400
+
+**Successful ageing** (experiment 9.18, wave 17, 2024)
+- Shown: "We are interested in how people view the ageing process. Three different imaginary
+  people will be described and you will be asked how successfully you think they are ageing.
+  There are no right or wrong answers! Margaret is 75 years old and has diabetes. She has
+  difficulties climbing stairs, has no problems remembering, and opens food packaging easily.
+  She sees her family and friends rarely, and often volunteers."
+- Asked: How successfully is Margaret ageing?
+- Answered: 6 (0 = Not successfully, 10 = Very successfully)
+
+### How it reaches the model (Park's format)
+
+Tagged blocks, survey answers as question and answer, experiments at the end in plain words.
+When the profile is tested on an experiment, that experiment is left out.
+
+```
+<facts>
+Age: 58 · Sex: Female · Region: Yorkshire and the Humber · ...
+</facts>
+
+<survey_answers>
+Q (2024): How well would you say you yourself are managing financially these days?
+A: Just about getting by
+...
+</survey_answers>
+
+<experiments>
+In 2021 you were shown: "Experts predict that in the next 20 years, 50% of all jobs ..."
+and asked whether your job could be replaced by new technology. You answered 2 of 5.
+...
+</experiments>
+```
