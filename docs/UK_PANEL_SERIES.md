@@ -178,26 +178,27 @@ clearest case: the thinnest part of the interview and the richest part of the ex
 
 ### Experiments in micromotives: storing, prompting and testing
 
-The survey answers live on the profile, in `evidence`. The experiments live in two tables of
-their own, because they are used three different ways.
+These are requirements. How the app stores them (tables, columns, migrations) is for the agent
+working in the app to investigate and decide against its own schema.
 
-**1. Storing: each experiment once, each answer as a reference.**
+**1. Storing: what has to be kept, and what has to be possible.**
 
-```
-panel_experiments                one row per experiment (38)
-  id · User Guide number (e.g. 9.10) · title · wave · year · topic
-  · kind: scenario | wording | order
-  · intro: the text every version shares, stored once
-  · versions: each version's id and the text that varies (scenario 1, 2, 3 …)
-  · questions: each question's id, wording and answer format
+Kept, for each experiment, once:
+- its User Guide number, title, wave and year
+- its topics (approved, with the topics `version` and Jev model) and its kind: scenario, wording
+  or order
+- the text every version shares (the intro), each version's varying text, and each question with
+  its wording and answer format
 
-panel_experiment_answers         one row per person per answer
-  profile_id → profiles · experiment_id → panel_experiments
-  · version_id (what they saw) · question_id (what they were asked) · answer
-```
+Kept, for each person's answer:
+- which profile, which experiment, which version they saw, which question, and their answer
 
-No text is repeated per answer. The housework vignette's intro is stored once, not three times
-per person; an answer points at the version and the question.
+Must be possible:
+- no experiment text repeated per answer: the housework intro once, not three times per person
+- a person's experiments, filtered by topic, kind and year, for a prompt
+- everyone who took part in one experiment, by version, for comparing with a run
+- relabelling every experiment's topics when the topics version changes
+- the survey answers stay on the profile (`evidence`); experiments are kept apart from it
 
 **2. Prompting: plain words, after the survey answers, as Park did** (appendix section 3).
 
@@ -226,7 +227,7 @@ each panel experiment             the request (question, new experiment, message
 ```
 
 1. **The experiments carry their topics.** All 38 were labelled and Rich approved them on 30 Nov
-   2026; the approved topics are stored with each experiment in `panel_experiments`, with the
+   2026; the approved topics are stored with each experiment, with the
    topics `version` and the Jev model and prompt. They live in the service's
    `data/topics/panel-experiments.json`.
 2. **The request is labelled when it arrives.** The app sends the text the profile is about to
@@ -252,17 +253,17 @@ A run can narrow further, by topic or by year, without touching what is stored.
 **3. Testing: the real answers are the ground truth.**
 
 - When an experiment is rerun on the panel, the simulated answers sit in
-  `population_experiment_runs` and the real ones in `panel_experiment_answers`, both linked to
+  `population_experiment_runs` and the real ones with the panel experiments, both linked to
   the same profiles.
 - Comparing them is one query: person by person, version by version, question by question.
 - The same comparison gives the distortion measures (Park's eight) at the group level.
 
-The panel experiments are kept apart from `population_experiments`: those are experiments a user
-designs and runs on simulated people; these are what real people did. Mixing them would blur
-the record of real behaviour with simulation output.
+Requirement: the panel experiments are kept apart from `population_experiments`. Those are
+experiments a user designs and runs on simulated people; these are what real people did, and
+the record of real behaviour must not blur with simulation output.
 
 The profile builder (`scripts/build_panel_profiles.py`) writes each person's experiments
-alongside their record; the loader splits them into the two tables.
+alongside their record; the app's loader stores them however the app decides.
 
 ## Part 5. A British panel of 1,062
 
@@ -359,13 +360,13 @@ on the Mac.
 ### What is stored
 
 ```
-profiles                       (micromotives; person type 3)
+profile                        (micromotives; person type 3)
   name          Panel member ip_3f9a1c2e7b04
   card          58 · Yorkshire and the Humber · In paid work · Owns with a mortgage · Married
   evidence      facts + survey answers (below)
 
-panel_experiments              one row per experiment (38)
-panel_experiment_answers       one row per person per answer, linked to the profile
+experiments                    each experiment once; each answer linked to the profile
+                               (storage decided in the app, Part 4)
 ```
 
 ### Facts at a glance (from the latest wave, each with its source)
