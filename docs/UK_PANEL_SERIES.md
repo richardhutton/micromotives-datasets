@@ -101,6 +101,58 @@ Source: UK Data Service SN 6849, *Understanding Society: Innovation Panel, Waves
 - **Linking.** Each person carries a one-way hash of their panel ID, made the same way in every
   build and in `scripts/build_profiles.py`. The raw ID is never stored.
 
+### The experiments by topic
+
+26 experiments in the User Guide, built as 38 (some split by question set or by mode). Numbers
+are the User Guide's.
+
+- **Work and the economy:** automation and jobs (9.30, w14); flexible working stigma (9.39,
+  w16); spending a £500 or £2,500 windfall (9.34, w15); money now or later, and risk, with one
+  in ten paid for real (9.13, w6 and w7)
+- **Money and tax:** willingness to pay environmental taxes, ten wordings (9.14, w7); consent to
+  link tax records (9.25, w11 and w15)
+- **Immigration:** an applicant's right to remain, in the respondent's area or Glasgow (9.26,
+  w11); hidden attitudes to migrants, by list count (9.16, w8 and w9)
+- **Family and home:** dividing the housework (9.10, w5 and w6); fertility expectations (9.9, w4
+  and w5); contact with parents and children (9.23, w10)
+- **Ageing and health:** what ageing well means (9.18, w9 and w17); GHQ-12, ReQoL-10 and EQ-5D
+  (9.24, w11; 9.31, w14); drinking (9.36, w15); caring (9.47, w17)
+- **Identity:** British and national identity (9.38, w15); occupation or profession (9.4, w2);
+  sexual identity, by list count (9.17, w8 and w9)
+- **Environment:** green taxes (9.14); compound growth framed as sea-level rise (9.42, w16)
+- **Privacy and data sharing:** tax records (9.25), Twitter data (9.33, w15), an in-home sensor
+  (9.49, w17)
+- **Numeracy:** compound growth as savings or sea level (9.42)
+- **How questions are asked:** satisfaction layout (9.20, w9) and the order experiments above
+
+Two kinds: experiments about people (what they think and do when something changes:
+automation, tax, immigration, ageing, flexible working, windfalls, consent) and experiments
+about measurement (does wording, order or layout change the answer). The first kind carries the
+why; the second matters most for distortions.
+
+### How the experiments sit against the life interview
+
+The UK life interview (`melange/docs/profiles-and-training/uk-life-interview-design.md`) gives
+the why people state, section by section. The experiments mostly add depth on the same ground,
+as cause and effect, and extend into a few areas the interview never reaches.
+
+| UK Voices section | Experiments on the same ground | What they add |
+|---|---|---|
+| 1. Life stories and trajectories | Fertility expectations; family contact and fertility history; occupation or profession | Depth: family plans and identity under different prompts |
+| 2. Neighbourhood and belonging | Right to remain (own area or Glasgow); British and national identity; immigration by list count | Depth: belonging and attitudes to others, including views people may not say out loud |
+| 3. Daily lives | Housework division; caring; flexible working stigma | Depth: what people judge fair at home and at work |
+| 4. Money and finances | Windfall spending; money now or later and risk, for real stakes; environmental tax | Strong depth: the interview gives money 5 minutes; the experiments show money behaviour |
+| 5. Health and wellbeing | Successful ageing; GHQ, ReQoL and EQ-5D; alcohol | Depth: what ageing well means, and wellbeing on standard measures |
+| 6. Future and wider world | Automation and jobs; green taxes; sea-level framing | Depth: responses to a threatened future, which the interview asks about only in general |
+
+Extension, ground the interview does not cover: privacy and data sharing, numeracy, sexual
+identity measured indirectly, and how sensitive people's answers are to wording, order and
+layout.
+
+So in a profile the survey waves give the what, the interview (for people who sit one) gives the
+why in their own words, and the experiments give the why as cause and effect. Money is the
+clearest case: the thinnest part of the interview and the richest part of the experiments.
+
 ## Part 4. The profiles
 
 - **Shape.** melange's `PersonRecord` (`melange/lib/interviews/record.ts`), person type 3:
