@@ -355,28 +355,29 @@ def test_every_route_to_typesafe_names_its_source() -> None:
     )
 
 
-def test_the_typesafe_gate_actually_refuses() -> None:
+def test_the_typesafe_gate_actually_refuses(monkeypatch: pytest.MonkeyPatch) -> None:
     """A gate nobody has watched refuse is not known to refuse.
 
-    Checks the real function rather than re-implementing its logic, and checks
-    the permitted path too — a gate that refuses everything would pass a
-    one-sided test while breaking the project.
+    `RESTRICTED` is empty since rich confirmed UKDS approved Jev (30 Nov 2026), so the
+    refusal is exercised with a stand-in entry. Checks the real function rather than
+    re-implementing its logic, and checks the permitted path too: a gate that refuses
+    everything would pass a one-sided test while breaking the project.
     """
     from micromotives_datasets import jev
 
-    assert "ukds" in jev.RESTRICTED, "the UKDS entry has been removed from jev.RESTRICTED"
-
+    monkeypatch.setitem(jev.RESTRICTED, "restricted_example", "a stand-in licence reason")
     with pytest.raises(jev.LicenceRefusedError) as refused:
-        jev.client("ukds")
-    assert "End User Licence" in str(refused.value)
+        jev.client("restricted_example")
+    assert "a stand-in licence reason" in str(refused.value)
+    with pytest.raises(jev.LicenceRefusedError):
+        jev.client("tess+restricted_example")
 
-    # A permitted source must get PAST the licence gate. Where the key and SDK are
-    # present it gets a client; where they are not it fails with a different error.
-    # Either is proof the gate let it through (this test used to demand the error,
-    # so it failed on any machine where Jev is set up).
-    try:
-        jev.client("tess")
-    except jev.LicenceRefusedError:
-        pytest.fail("a cleared source was refused by the licence gate")
-    except Exception:
-        pass
+    # Permitted sources must get PAST the licence gate. Where the key and SDK are
+    # present they get a client; where they are not they fail with a different error.
+    for source in ("tess", "ukds"):
+        try:
+            jev.client(source)
+        except jev.LicenceRefusedError:
+            pytest.fail(f"{source!r} was refused by the licence gate")
+        except Exception:
+            pass

@@ -213,8 +213,9 @@ A source is done only when **all** of these hold:
   derived rows MAY go to rich's private Hugging Face repo and to a RunPod Secure
   Cloud pod (EU region, MFA, SSH key only, no persistent volume, terminated after
   each run) for fine-tuning; the trained model stays private and is never
-  published. That permission names nothing else — not Jev, Voyage, public repos or
-  other clouds. It covers the AI coding assistant **only on questionnaire text and
+  published. rich confirmed on 30 Nov 2026 that UKDS also approved Jev and the
+  micromotives app (person profiles that reach Anthropic's API); `jev.RESTRICTED` is
+  empty since. Voyage, public repos and other clouds remain unapproved. It covers the AI coding assistant **only on questionnaire text and
   summary counts, not respondent-level data**, so the rule below still holds.
   **This session is such a service.** For UKDS, "merge and read rows" means the
   condition and outcome text (transcribed from public questionnaires) plus

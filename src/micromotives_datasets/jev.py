@@ -62,18 +62,10 @@ class LicenceRefusedError(RuntimeError):
 
 
 RESTRICTED: dict[str, str] = {
-    "ukds": (
-        "UK Data Service safeguarded data, used under the End User Licence (CD137 "
-        "v16.00). Clause 4: 'Not to give access to the Data Collection(s), in whole or "
-        "in part, or to any Dataset(s) derived from the Data Collection(s)... except to "
-        "Registered Users.' The EUL's own definitions put the instrument INSIDE the "
-        "collection — 'Data Collection: The Dataset(s), Documentation, Metadata...', "
-        "where Documentation is 'data-level documentation i.e. about individual "
-        "databases or data files'. Variable labels and value labels ARE data-level "
-        "documentation, so the exact thing this module sends is the exact thing clause 4 "
-        "forbids sharing. There is no instrument-text-only carve-out of the kind "
-        "CLAUDE.md permits for TESS deposits. Map UKDS allocation variables by hand."
-    ),
+    # Empty since 30 Nov 2026. `ukds` stood here, citing EUL clause 4, until rich
+    # confirmed UKDS had approved this use: "we are allowed we ask for approval a
+    # wile ago and it was fine". The gate stays, so a future restricted source has
+    # somewhere to go and the call sites keep declaring what they send.
 }
 """Sources whose material must never reach TypeSafe. Absence is not permission.
 
