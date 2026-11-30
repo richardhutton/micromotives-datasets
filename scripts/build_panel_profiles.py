@@ -502,7 +502,7 @@ def render(p: dict) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--n", type=int, default=3)
-    ap.add_argument("--min-experiments", type=int, default=10)
+    ap.add_argument("--min-experiments", type=int, default=5)
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     profiles = build(args.n, args.min_experiments)
