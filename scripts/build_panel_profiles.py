@@ -40,11 +40,15 @@ import re
 import subprocess
 import warnings
 from collections import defaultdict
+from functools import cache
 from pathlib import Path
 
 import pandas as pd
 import yaml
 
+from micromotives_datasets.persona.crosswalk import Crosswalk
+from micromotives_datasets.persona.render import render as render_persona
+from micromotives_datasets.schema import Persona
 from micromotives_datasets.sources import spss
 
 warnings.filterwarnings("ignore")
@@ -136,6 +140,46 @@ COUNT_FACTS = {"Age", "Children in household"}
 # Ethnic group is asked when a person joins, usually before the five-year window, so it is
 # taken from the latest wave that records it in any year.
 LIFETIME_FACTS = {"Ethnicity"}
+# The persona block as the training rows carry it (recipes/ukds_6849_*.yaml persona_map):
+# each fact's label from its own wave's file, harmonised by the crosswalk, rendered by the
+# pipeline's renderer, then Wave and Year. Built by the same functions, so the profile
+# reads exactly as the model saw this panel in training.
+PERSONA_FIELD = {
+    "Age": "age",
+    "Sex": "sex",
+    "Ethnicity": "ethnicity",
+    "Region": "region",
+    "Work": "employment",
+    "Qualification": "education",
+    "Marital status": "marital_status",
+    "Children in household": "own_children_in_household",
+}
+
+
+@cache
+def _crosswalk() -> Crosswalk:
+    return Crosswalk.load()
+
+
+def persona_text(raw: dict[str, str], wave: int) -> str:
+    cw = _crosswalk()
+    fields: dict = {}
+    extra: dict[str, str] = {}
+    known = set(Persona.model_fields) - {"extra"}
+    for label, field in PERSONA_FIELD.items():
+        if label not in raw:
+            continue
+        value = cw.apply(field, raw[label])
+        if field == "age":
+            fields[field] = int(float(value))
+        elif field in known:
+            fields[field] = value
+        else:
+            extra[field] = value
+    extra["wave"] = str(wave)
+    extra["year"] = str(YEAR[wave])
+    return render_persona(Persona(**fields, extra=extra))
+
 
 NON_ANSWER = re.compile(
     r"^(not mentioned|no(ne)? mentioned|not applicable|does not apply|inapplicable"
@@ -440,6 +484,7 @@ def build(n: int, least: int, people: list[str] | None = None) -> list[dict]:
     needed = {wv for h in chosen for wv in range(latest[h] - WINDOW + 1, latest[h] + 1)}
     survey: dict[str, dict[str, dict]] = defaultdict(dict)  # person -> var -> answer
     facts: dict[str, dict] = defaultdict(dict)
+    raw: dict[str, dict[str, str]] = defaultdict(dict)  # person -> fact -> own-wave label
     for wv in sorted(WAVE_NUM.values()):  # oldest first; the window pass below overwrites
         w = WAVES[wv - 1]
         for label in sorted(LIFETIME_FACTS):
@@ -451,6 +496,7 @@ def build(n: int, least: int, people: list[str] | None = None) -> list[dict]:
             d = d[d["pidp"].astype(int).map(person_hash).isin(chosen) & (d[col] >= 0)]
             labels = pd.io.stata.StataReader(files[w]).value_labels().get(col, {})
             for pidp, code in zip(d["pidp"], d[col], strict=True):
+                raw[person_hash(int(pidp))][label] = str(labels.get(int(code), int(code)))
                 facts[person_hash(int(pidp))][label] = {
                     "value": fact_label(FACTS[label], int(code), labels),
                     "source": {"wave": wv, "year": YEAR[wv], "variable": FACTS[label]},
@@ -473,6 +519,7 @@ def build(n: int, least: int, people: list[str] | None = None) -> list[dict]:
                 if col in df.columns:
                     num = pd.to_numeric(row[col], errors="coerce")
                     if not pd.isna(num) and num >= 0:
+                        raw[h][label] = ds.label(col, row[col])
                         facts[h][label] = {
                             "value": (
                                 str(int(num))
@@ -585,6 +632,7 @@ def build(n: int, least: int, people: list[str] | None = None) -> list[dict]:
                 "latest_wave": latest[h],
                 "window_years": WINDOW,
                 "facts": f,
+                "persona": persona_text(raw[h], latest[h]),
                 "answers": answers,
                 "experiments": experiments,
             }
@@ -599,6 +647,10 @@ def render(p: dict) -> str:
         p["card"],
         "",
         f"Source: {p['source']}. Waves: " + ", ".join(f"{w} ({YEAR[w]})" for w in p["waves"]),
+        "",
+        "## Persona",
+        "",
+        p["persona"],
         "",
         "## Facts",
         "",
