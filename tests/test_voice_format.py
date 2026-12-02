@@ -1,0 +1,171 @@
+"""The voice model's prompt formats (src/micromotives_datasets/voice_format.py)."""
+
+from __future__ import annotations
+
+import json
+import random
+from pathlib import Path
+
+import pytest
+
+from micromotives_datasets import voice_format as vf
+
+XW = vf.load_crosswalk()
+PROFILES = sorted(
+    (Path(__file__).resolve().parents[1] / "data" / "profiles" / "panel").glob("ip_*.json")
+)
+
+FULL = {
+    "age_band": "40-49",
+    "gender": "female",
+    "region": "East Midlands",
+    "education": "Degree or other higher education",
+    "work": "working",
+    "ethnicity": "White",
+    "marital_status": "divorced",
+}
+
+
+def test_persona_line_fixed_order_and_skips_blanks() -> None:
+    shuffled = dict(reversed(list(FULL.items())))
+    assert vf.persona_line(shuffled) == (
+        "40-49, female, East Midlands, Degree or other higher education, working, White, divorced"
+    )
+    thin = {**FULL, "ethnicity": None, "marital_status": ""}
+    line = vf.persona_line(thin)
+    assert "None" not in line and "null" not in line and not line.endswith(", ")
+    assert line == "40-49, female, East Midlands, Degree or other higher education, working"
+
+
+@pytest.mark.parametrize(
+    ("age", "band"),
+    [
+        (17, None),
+        (18, "18-29"),
+        (29, "18-29"),
+        (30, "30-39"),
+        (69, "60-69"),
+        (70, "70+"),
+        (95, "70+"),
+    ],
+)
+def test_age_band_edges(age: int, band: str | None) -> None:
+    assert vf.age_band(age, XW["age_band"]["bands"]) == band
+
+
+def test_profile_facts_map_and_unknown_labels_stay_blank() -> None:
+    facts = {
+        "Age": {"value": "47"},
+        "Sex": {"value": "Female"},
+        "Ethnicity": {"value": "Indian (Asian or Asian British)"},
+        "Region": {"value": "London"},
+        "Work": {"value": "Paid employment(ft/pt)"},
+        "Qualification": {"value": "Other higher degree"},
+        "Marital status": {"value": "Living as couple"},
+    }
+    assert vf.persona_from_profile(facts, XW) == {
+        "age_band": "40-49",
+        "gender": "female",
+        "region": "London",
+        "education": "Degree or other higher education",
+        "work": "working",
+        "ethnicity": "Asian",
+        "marital_status": "living with partner",
+    }
+    # A label the crosswalk does not know is a blank, never a guess.
+    odd = {**facts, "Work": {"value": "Astronaut"}, "Region": {"value": "Atlantis"}}
+    p = vf.persona_from_profile(odd, XW)
+    assert p["work"] is None and p["region"] is None
+
+
+def test_label_match_ignores_case() -> None:
+    assert vf.persona_from_profile({"Work": {"value": "retired"}}, XW)["work"] == "retired"
+
+
+@pytest.mark.slow
+@pytest.mark.skipif(not PROFILES, reason="profiles not built")
+def test_every_built_profile_maps_every_fact() -> None:
+    for f in PROFILES:
+        p = vf.persona_from_profile(json.loads(f.read_text())["facts"], XW)
+        missing = [k for k, v in p.items() if v is None]
+        assert not missing, f"{f.name}: {missing}"
+
+
+def test_relabel_speakers_in_order_of_appearance() -> None:
+    prior = (
+        "[...]\nS0235: hello\nUNKMULTI: [laughs]\nS0198: oh\nS0235: right\nnot a turn: kept as is"
+    )
+    assert vf.relabel_speakers(prior) == [
+        "[...]",
+        "Speaker 1: hello",
+        "Speaker 2: [laughs]",
+        "Speaker 3: oh",
+        "Speaker 1: right",
+        "not a turn: kept as is",
+    ]
+    assert vf.relabel_speakers("") == []
+
+
+def test_no_corpus_code_reaches_a_prompt() -> None:
+    row = {
+        "source": "bnc",
+        "persona": FULL,
+        "register": "spoken",
+        "context": "at home with close family or friends",
+        "prior": "S0235: did you go in though\nUNKFEMALE: was it cold",
+        "text": "no it was freezing",
+        "bland": "No, it was very cold.",
+    }
+    exs = vf.training_examples(row, random.Random(0), dropout=0.0)
+    assert [e["task"] for e in exs] == ["chat", "restyle"]
+    for e in exs:
+        assert "S0235" not in e["prompt"] and "UNK" not in e["prompt"]
+        assert e["target"] == "no it was freezing"
+    assert exs[0]["prompt"].endswith("Speaker 2: was it cold\nTask: reply")
+    assert exs[1]["prompt"].endswith("Plain: No, it was very cold.\nTask: restyle")
+
+
+def test_bnc_row_without_bland_gives_chat_only() -> None:
+    row = {
+        "source": "bnc",
+        "persona": FULL,
+        "register": "spoken",
+        "context": "c",
+        "prior": "",
+        "text": "t",
+    }
+    exs = vf.training_examples(row, random.Random(0), dropout=0.0)
+    assert [e["task"] for e in exs] == ["chat"]
+    assert "Conversation:" not in exs[0]["prompt"]
+
+
+def test_bes_quote_explains_with_answer_and_writes_without() -> None:
+    base = {
+        "source": "bes",
+        "persona": FULL,
+        "register": "written",
+        "context": "Q?",
+        "prior": "",
+        "text": "t",
+    }
+    with_answer = vf.training_examples({**base, "answer": "Conservative"}, random.Random(0), 0.0)[0]
+    assert with_answer["prompt"].endswith("Question: Q?\nAnswer: Conservative\nTask: explain")
+    without = vf.training_examples(base, random.Random(0), 0.0)[0]
+    assert without["prompt"].endswith("Question: Q?\nTask: write")
+
+
+def test_runtime_quote_has_the_trained_shape() -> None:
+    bes = vf.quote_prompt(FULL, "Q?", "Yes")
+    run = vf.runtime_quote_prompt(FULL, "You are shown a new product.", "Q?", "Yes")
+    # Same lines in the same order; only the question text differs.
+    assert [ln.split(":")[0] for ln in bes.split("\n")] == [
+        ln.split(":")[0] for ln in run.split("\n") if not ln.startswith("Q?")
+    ]
+
+
+def test_dropout_blanks_only_filled_fields_and_rate_zero_is_identity() -> None:
+    assert vf.drop_fields(FULL, 0.0, random.Random(1)) == FULL
+    every = vf.drop_fields(FULL, 1.0, random.Random(1))
+    assert all(v is None for v in every.values())
+    thin = {**FULL, "ethnicity": None}
+    assert vf.drop_fields(thin, 0.0, random.Random(1))["ethnicity"] is None

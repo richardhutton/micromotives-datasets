@@ -1,5 +1,5 @@
 {
- "_about": "Unified persona for the voice dataset (docs/VOICE_DATASET_SPEC.md, Step 3). Merge-only: a category exists only where every source can supply it. Agreed with rich 2 Dec 2026. Keys are each source's own codes or labels.",
+ "_about": "Unified persona for the voice dataset (docs/VOICE_DATASET_SPEC.md, Step 3). Merge-only: a category exists only where every source can supply it. Agreed with rich 2 Dec 2026. Keys are each source's own codes or labels. The ip_*_labels maps are the same Innovation Panel mappings keyed by label (wave-17 label set), because profile JSON stores fact labels, not codes; matching is case-insensitive.",
  "age_band": {
   "bands": [
    "18-29",
@@ -33,6 +33,10 @@
   "ip_sex": {
    "1": "male",
    "2": "female"
+  },
+  "ip_sex_labels": {
+   "Male": "male",
+   "Female": "female"
   }
  },
  "region": {
@@ -85,7 +89,15 @@
    "5": "GCSE or below",
    "9": "GCSE or below"
   },
-  "_notes": "Postgraduate merged into degree (the Innovation Panel does not split them). IP 'Other higher degree' (HND, nursing, teaching) goes with degree, as BES's own p_edlevel does for nursing, teaching and university diplomas (rich, 2 Dec)."
+  "_notes": "Postgraduate merged into degree (the Innovation Panel does not split them). IP 'Other higher degree' (HND, nursing, teaching) goes with degree, as BES's own p_edlevel does for nursing, teaching and university diplomas (rich, 2 Dec).",
+  "ip_hiqual_dv_labels": {
+   "Degree": "Degree or other higher education",
+   "Other higher degree": "Degree or other higher education",
+   "A-level etc": "A level or equivalent",
+   "GCSE etc": "GCSE or below",
+   "Other qualification": "GCSE or below",
+   "No qualification": "GCSE or below"
+  }
  },
  "work": {
   "levels": [
@@ -212,6 +224,23 @@
     "jev": "retired",
     "conf": 0.37
    }
+  },
+  "ip_jbstat_labels": {
+   "Self employed": "working",
+   "Paid employment(ft/pt)": "working",
+   "On maternity leave": "working",
+   "Govt training scheme": "working",
+   "Unpaid, family business": "working",
+   "On apprenticeship": "working",
+   "Temporarily laid off/short time working": "working",
+   "On shared parental leave": "working",
+   "On adoption leave": "working",
+   "Full-time student": "student",
+   "Retired": "retired",
+   "Unemployed": "not working",
+   "Family care or home": "not working",
+   "LT sick or disabled": "not working",
+   "Doing something else": "not working"
   }
  },
  "ethnicity": {
@@ -264,7 +293,28 @@
    "97": "Other"
   },
   "bnc": null,
-  "_notes": "Census 2021 groups; Roma (IP 18) counted as White and Arab as Other, as the census does."
+  "_notes": "Census 2021 groups; Roma (IP 18) counted as White and Arab as Other, as the census does.",
+  "ip_racel_dv_labels": {
+   "British/English/Scottish/Welsh/Northern Irish/White British/White Scottish (White)": "White",
+   "Irish (White)": "White",
+   "Gypsy or Irish Traveller (White)": "White",
+   "Any Other White Background (White)": "White",
+   "Roma": "White",
+   "Mixed: White and Black Caribbean": "Mixed",
+   "Mixed: White and Black African": "Mixed",
+   "Mixed: White and Asian": "Mixed",
+   "Mixed: Any Other Mixed Background": "Mixed",
+   "Indian (Asian or Asian British)": "Asian",
+   "Pakistani (Asian or Asian British)": "Asian",
+   "Bangladeshi (Asian or Asian British)": "Asian",
+   "Chinese (Asian or Asian British)": "Asian",
+   "Any Other Asian Background (Asian or Asian British)": "Asian",
+   "Caribbean (Black/Africa/Caribbean/Black British)": "Black",
+   "African (Black/African/Caribbean/Black British)": "Black",
+   "Any Other Black Background (Black/African/Caribbean/Black British)": "Black",
+   "Arab (Other Ethnic Group)": "Other",
+   "Any Other Ethnic Group (Other Ethnic Group)": "Other"
+  }
  },
  "marital_status": {
   "levels": [
@@ -298,6 +348,18 @@
    "9": "widowed"
   },
   "bnc": null,
-  "_notes": "BES 'in a relationship, not living together' counts as single, as the Innovation Panel records it (rich, 2 Dec)."
+  "_notes": "BES 'in a relationship, not living together' counts as single, as the Innovation Panel records it (rich, 2 Dec).",
+  "ip_mastat_dv_labels": {
+   "Married": "married or civil partnership",
+   "In a registered same-sex civil partnership": "married or civil partnership",
+   "Living as couple": "living with partner",
+   "Single and never married/in civil partnership": "single",
+   "Separated but legally married": "separated",
+   "Separated from civil partner": "separated",
+   "Divorced": "divorced",
+   "A former civil partner": "divorced",
+   "Widowed": "widowed",
+   "A surviving civil partner": "widowed"
+  }
  }
 }

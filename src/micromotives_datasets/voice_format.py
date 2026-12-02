@@ -1,0 +1,220 @@
+"""The voice model's prompt formats: one definition for training and for run time.
+
+docs/VOICE_FORMAT.md describes these in words. The export that writes the training examples
+and whatever calls the voice model at run time (micromotives-service) must both build prompts
+with these functions, so the model is never given a prompt in a form it did not learn. A
+second implementation elsewhere would drift silently; that is the reason this file ships with
+the dataset.
+
+Three prompt shapes:
+
+- **chat** (BNC generate, and chat at run time): persona, register, context, the conversation
+  so far, ``Task: reply``.
+- **restyle** (BNC only): the same, plus the plain line, ``Task: restyle``.
+- **quote** (BES, and run-time quotes): persona, register, the question, the person's answer
+  where there is one, ``Task: explain``; ``Task: write`` when there is no closed answer.
+"""
+
+from __future__ import annotations
+
+import json
+import random
+import re
+from pathlib import Path
+from typing import Any
+
+CROSSWALK_PATH = (
+    Path(__file__).resolve().parents[2] / "data" / "catalog" / "voice_persona_crosswalk.json"
+)
+
+# Fixed order of the persona line. Blanks are skipped, never printed as "null".
+PERSONA_FIELDS = (
+    "age_band",
+    "gender",
+    "region",
+    "education",
+    "work",
+    "ethnicity",
+    "marital_status",
+)
+
+# Run-time settings. Draft values, for rich to confirm (docs/VOICE_FORMAT.md, "Open").
+CHAT_REGISTER = "spoken"
+QUOTE_REGISTER = "written"
+CHAT_CONTEXT = "talking with a stranger"
+
+_SPEAKER_CODE = re.compile(r"^(S\d{4}|UNK[A-Z]*)$")
+CUT = "[...]"
+
+
+def load_crosswalk(path: Path = CROSSWALK_PATH) -> dict[str, Any]:
+    return dict(json.loads(path.read_text(encoding="utf-8")))
+
+
+# --------------------------------------------------------------------------
+# persona
+# --------------------------------------------------------------------------
+
+
+def persona_line(persona: dict[str, Any]) -> str:
+    """The persona as one line, fields in a fixed order, blanks skipped."""
+    return ", ".join(str(persona[f]) for f in PERSONA_FIELDS if persona.get(f))
+
+
+def age_band(age: int, bands: list[str]) -> str | None:
+    """An exact age as one of the unified bands; None under 18."""
+    if age < 18:
+        return None
+    for band in bands[:-1]:
+        lo, hi = (int(x) for x in band.split("-"))
+        if lo <= age <= hi:
+            return band
+    return bands[-1]
+
+
+def _by_label(table: dict[str, str], label: str | None) -> str | None:
+    if not label:
+        return None
+    wanted = label.strip().lower()
+    return next((v for k, v in table.items() if k.strip().lower() == wanted), None)
+
+
+def persona_from_profile(facts: dict[str, Any], xw: dict[str, Any] | None = None) -> dict[str, Any]:
+    """An Innovation Panel profile's facts in the voice model's persona scheme.
+
+    `facts` is a profile's "facts" block (data/profiles/panel/ip_*.json): each value is the
+    panel's label, e.g. {"Work": {"value": "Paid employment(ft/pt)", ...}}. A label the
+    crosswalk does not know becomes a blank, never a guess.
+    """
+    xw = xw or load_crosswalk()
+
+    def val(name: str) -> str | None:
+        f = facts.get(name)
+        return f.get("value") if isinstance(f, dict) else f
+
+    age = val("Age")
+    region = val("Region")
+    return {
+        "age_band": age_band(int(age), xw["age_band"]["bands"]) if age else None,
+        "gender": _by_label(xw["gender"]["ip_sex_labels"], val("Sex")),
+        "region": region if region in xw["region"]["regions"] else None,
+        "education": _by_label(xw["education"]["ip_hiqual_dv_labels"], val("Qualification")),
+        "work": _by_label(xw["work"]["ip_jbstat_labels"], val("Work")),
+        "ethnicity": _by_label(xw["ethnicity"]["ip_racel_dv_labels"], val("Ethnicity")),
+        "marital_status": _by_label(
+            xw["marital_status"]["ip_mastat_dv_labels"], val("Marital status")
+        ),
+    }
+
+
+def drop_fields(persona: dict[str, Any], rate: float, rng: random.Random) -> dict[str, Any]:
+    """Field dropout for training: blank each filled field with probability `rate`.
+
+    Ethnicity and marital status exist for BES and the profiles but never for BNC, so without
+    this their presence alone would mark a row as written BES. The rate is not yet chosen.
+    """
+    return {k: (None if v and rng.random() < rate else v) for k, v in persona.items()}
+
+
+# --------------------------------------------------------------------------
+# conversation
+# --------------------------------------------------------------------------
+
+
+def relabel_speakers(prior: str) -> list[str]:
+    """BNC `prior` lines with corpus codes replaced by "Speaker 1", "Speaker 2"... in order of
+    first appearance. At run time the user is simply "Speaker 1", so no corpus code ever
+    reaches a prompt. The cut marker `[...]` is kept as its own line.
+    """
+    names: dict[str, str] = {}
+    out = []
+    for line in prior.split("\n") if prior else []:
+        if line == CUT:
+            out.append(CUT)
+            continue
+        code, sep, text = line.partition(": ")
+        if sep and _SPEAKER_CODE.match(code):
+            names.setdefault(code, f"Speaker {len(names) + 1}")
+            out.append(f"{names[code]}: {text}")
+        else:
+            out.append(line)
+    return out
+
+
+def _head(persona: dict[str, Any], register: str) -> list[str]:
+    return [f"Persona: {persona_line(persona)}", f"Register: {register}"]
+
+
+def chat_prompt(
+    persona: dict[str, Any], context: str, conversation: list[str], register: str = CHAT_REGISTER
+) -> str:
+    """Persona, register, context, the conversation so far (already "Speaker N: …" lines)."""
+    lines = [*_head(persona, register), f"Context: {context}"]
+    if conversation:
+        lines += ["Conversation:", *conversation]
+    lines.append("Task: reply")
+    return "\n".join(lines)
+
+
+def restyle_prompt(
+    persona: dict[str, Any], context: str, conversation: list[str], plain: str, register: str
+) -> str:
+    lines = chat_prompt(persona, context, conversation, register).split("\n")[:-1]
+    return "\n".join([*lines, f"Plain: {plain}", "Task: restyle"])
+
+
+def quote_prompt(
+    persona: dict[str, Any], question: str, answer: str | None, register: str = QUOTE_REGISTER
+) -> str:
+    """BES rows and run-time quotes. With an answer, the task is to explain it; without one
+    (most important issue), the task is to answer in their own words."""
+    lines = [*_head(persona, register), f"Question: {question}"]
+    if answer:
+        lines += [f"Answer: {answer}", "Task: explain"]
+    else:
+        lines.append("Task: write")
+    return "\n".join(lines)
+
+
+# --------------------------------------------------------------------------
+# training examples from dataset rows
+# --------------------------------------------------------------------------
+
+
+def training_examples(
+    row: dict[str, Any], rng: random.Random, dropout: float
+) -> list[dict[str, str]]:
+    """The examples one dataset row produces: chat (+ restyle when a bland line exists) for
+    BNC, quote for BES. The target is always the person's own words."""
+    persona = drop_fields(row["persona"], dropout, rng)
+    if row["source"] == "bnc":
+        conv = relabel_speakers(row["prior"])
+        out = [
+            {"task": "chat", "prompt": chat_prompt(persona, row["context"], conv, row["register"])}
+        ]
+        if row.get("bland"):
+            out.append(
+                {
+                    "task": "restyle",
+                    "prompt": restyle_prompt(
+                        persona, row["context"], conv, row["bland"], row["register"]
+                    ),
+                }
+            )
+    else:
+        out = [
+            {
+                "task": "quote",
+                "prompt": quote_prompt(persona, row["context"], row.get("answer"), row["register"]),
+            }
+        ]
+    for ex in out:
+        ex["target"] = row["text"]
+    return out
+
+
+def runtime_quote_prompt(persona: dict[str, Any], condition: str, outcome: str, answer: str) -> str:
+    """A run-time quote: the experiment's condition and outcome stand where BES has its
+    question, and the experiment model's answer where BES has the person's closed answer."""
+    question = f"{condition.strip()}\n{outcome.strip()}" if condition.strip() else outcome.strip()
+    return quote_prompt(persona, question, answer, QUOTE_REGISTER)
