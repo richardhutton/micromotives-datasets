@@ -39,7 +39,7 @@ JEV_PRICE_IN = 0.042 / 1e6
 
 def bland_one(client: anthropic.Anthropic, row: dict[str, Any], model: str) -> dict[str, Any]:
     conv = vf.relabel_speakers(row["prior"])
-    msg = client.messages.create(
+    msg = client.messages.create(  # type: ignore[call-overload]  # plain-dict params
         model=model,
         max_tokens=2000,
         thinking={"type": "disabled"},
