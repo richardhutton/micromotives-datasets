@@ -100,6 +100,17 @@ def repair_pound(label: str) -> str:
     return label.replace("Â£", "£")
 
 
+def repair_text(text: str) -> str:
+    """Undo double encoding (UTF-8 read as Latin-1: "Â£", "Ã©") when the whole string decodes
+    cleanly. Typography only; the words are untouched (CLAUDE.md)."""
+    if not re.search("[\u00c2\u00c3]", text):
+        return text
+    try:
+        return text.encode("latin1").decode("utf8")
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        return text
+
+
 def shingles(text: str, k: int = 4) -> set[str]:
     t = f" {norm(text)} "
     return {t[i : i + k] for i in range(max(1, len(t) - k + 1))}
@@ -314,7 +325,7 @@ def main() -> None:
         for pid, raw in zip(strings["id"], strings[col], strict=True):
             if raw is None or (isinstance(raw, float) and np.isnan(raw)):
                 continue
-            text = str(raw).strip()
+            text = repair_text(str(raw).strip())
             if is_non_answer(text):
                 drops["non-answer"] += 1
                 continue

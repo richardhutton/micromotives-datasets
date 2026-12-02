@@ -186,8 +186,12 @@ def test_runtime_quote_has_the_trained_shape() -> None:
 
 def test_dropout_blanks_only_filled_fields_and_rate_zero_is_identity() -> None:
     assert vf.drop_fields(FULL, NONE, random.Random(1)) == FULL
-    every = vf.drop_fields(FULL, dict.fromkeys(FULL, 1.0), random.Random(1))
-    assert all(v is None for v in every.values())
+    # A draw that would blank everything keeps the persona whole (never an empty Persona line).
+    assert vf.drop_fields(FULL, dict.fromkeys(FULL, 1.0), random.Random(1)) == FULL
+    one = {"age_band": "40-49"}
+    assert vf.drop_fields(one, {"age_band": 1.0}, random.Random(1)) == one
+    some = vf.drop_fields(FULL, {"ethnicity": 1.0}, random.Random(1))
+    assert some["ethnicity"] is None and some["age_band"] == "40-49"
     thin = {**FULL, "ethnicity": None}
     assert vf.drop_fields(thin, NONE, random.Random(1))["ethnicity"] is None
 

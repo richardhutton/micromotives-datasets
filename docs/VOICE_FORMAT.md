@@ -182,8 +182,8 @@ placeholders, and copying a name across is easy.
 
 ## For the training run: loss averaging
 
-The two sources are balanced by **words** (BNC about 1.39M, BES about 1.50M), not by examples:
-BNC gives about 27,000 examples (chat plus restyle) and BES about 129,000. Average the loss over
+The two sources are balanced by **words** (train: BNC about 1.39M, BES about 1.02M), not by
+examples: BNC gives about 13,000 examples (one per row) and BES about 104,000. Average the loss over
 target tokens, not per example. Averaged per example, each short BES answer would weigh as much
 as a 120-word BNC stretch, and BES would dominate the voice again.
 

@@ -330,11 +330,12 @@ rows also cost almost as much to train as long ones, since every row carries a f
 
 | Source | Selection | Rows | Words |
 |---|---|---|---|
-| BNC | up to 40 rows per speaker, sampled at random | about 19,300 | about 2.0M |
-| BES | all 8+ word answers, plus about 44,000 single-use short ones (70/30) | about 146,000 | about 1.8M |
+| BNC | quotas raked to the census from a 40-row base; unfamiliar settings first; no speaker over 15% of their region's rows | 13,017 train | 1.39M |
+| BES | 8+ word answers and single-use short ones, sampled by age and education towards the census | 103,683 train | 1.02M |
 
-Both are capped per person (40 rows per BNC speaker, 15 per BES respondent), so no individual
-dominates.
+Built figures (2 Dec, after the checker's fixes). The BNC weighting gives some speakers more
+than 40 rows (68 of 602; the largest gives 281, 2.2% of train); the regional cap bounds them.
+BES is capped at 15 rows per respondent.
 
 **Splits.** 5% of people in each source are held out for evaluation, by person, never by row. A
 speaker is held out when a SHA-256 of `{source}:{speaker_id}` falls in the lowest 5%. All of a
@@ -473,9 +474,10 @@ build alone.
 10. **BES half built 2 Dec (`scripts/build_voice_bes.py`, questions in
     `data/catalog/bes_voice_questions.json`).** 129,057 rows, 1.50M words, 55,653 respondents
     (eval 6,772 rows from 2,771 respondents); 39,115 rows carry a closed answer. BNC (1.39M) and
-    BES (1.50M) are close, so no evening up is needed. **Weighted 2 Dec (rich):** BES is now
+    BES (1.50M) were close before weighting. **Weighted 2 Dec (rich):** BES is now
     sampled by age band and education towards Census 2021 at about 1.06M words, as BNC was:
-    110,748 rows, 1.09M words, 51,364 respondents (eval 5,670 rows). Aged 18-29 went from 9% to
+    109,308 rows, 1.07M words, 51,328 respondents (eval 5,625 rows), after the checker's
+    fixes below. Aged 18-29 went from 9% to
     15% (census 19%; the young give few answers, so the census is reachable only at about
     0.8M words), 60+ from 47% to 33%, GCSE or below from 27% to 43%. Still open:
     - **Held back for want of a question (rich: no question, no row).** About 14,000 answers of
@@ -502,6 +504,14 @@ build alone.
     Known leftovers: 24 plain lines still carry a sound marker such as [laughs]; 21 rows have
     no topic (context is the setting alone). `eval_full` rows outside the headline eval have no
     plain line, so per-group reporting covers chat only.
+    **Checker (2 Dec, separate agent on Sonnet) and fixes:** no leaks, prompt shapes, BES
+    wording, dropout and balance all passed. Fixed: 152 plain lines with a placeholder or marker
+    the original lacks (`[detail]`, `[date]`, `[slur]`, `[Name]`) and 3 more than 15% longer than
+    the original (one opened with an invented sentence) lose their plain line; 2 multi-paragraph
+    plain lines folded onto one line; 34 BES answers with double-encoded characters ("Â£")
+    repaired; dropout never blanks a whole persona; `ReasonForvoteOth` (5,059 rows, the "Other"
+    write-in under a question about a card of reasons the model never sees) excluded (rich).
+    Now 13,151 rows with a plain line (12,758 Haiku, 393 Sonnet), 582 chat only.
 
 ### After training
 

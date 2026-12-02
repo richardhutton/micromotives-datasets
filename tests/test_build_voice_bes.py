@@ -97,3 +97,15 @@ def test_cell_factors_never_exceed_what_a_cell_has() -> None:
     f = b.cell_factors(cw, 2000, T2)
     assert all(0 < v <= 1.0 for v in f.values())
     assert f[("young", "deg")] == 1.0  # the thin group gives everything it has
+
+
+def test_mojibake_repaired_and_clean_text_untouched() -> None:
+    assert b.repair_text("costs Â£500 a month") == "costs £500 a month"
+    assert b.repair_text("cafÃ© culture") == "café culture"
+    assert b.repair_text("plain text, no change") == "plain text, no change"
+    assert b.repair_text("£500 already fine") == "£500 already fine"
+
+
+def test_reason_for_vote_other_is_excluded() -> None:
+    assert "ReasonForvoteOth" not in QCAT["questions"]
+    assert "ReasonForvoteOth" in QCAT["_excluded"]

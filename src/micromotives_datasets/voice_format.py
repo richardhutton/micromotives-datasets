@@ -130,8 +130,11 @@ def dropout_rates(source: str) -> dict[str, float]:
 def drop_fields(
     persona: dict[str, Any], rates: dict[str, float], rng: random.Random
 ) -> dict[str, Any]:
-    """Field dropout for training: blank each filled field with its own probability."""
-    return {k: (None if v and rng.random() < rates.get(k, 0.0) else v) for k, v in persona.items()}
+    """Field dropout for training: blank each filled field with its own probability. A draw
+    that would blank every filled field keeps the persona whole: a run-time persona is never
+    empty, so the model should never meet an empty one."""
+    out = {k: (None if v and rng.random() < rates.get(k, 0.0) else v) for k, v in persona.items()}
+    return out if any(out.values()) or not any(persona.values()) else dict(persona)
 
 
 # --------------------------------------------------------------------------

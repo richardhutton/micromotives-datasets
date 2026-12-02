@@ -26,6 +26,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -71,8 +72,29 @@ def failed(rec: dict[str, Any]) -> bool:
     return rec.get("bland") is None or min(rec["all_points_kept"], rec["nothing_added"]) < THRESHOLD
 
 
+LONG_GUARD = 1.15  # a plain line well over the original's length has added content (checker)
+_BRACKET = re.compile(r"\[[^\]]+\]")
+
+
 def too_short(bland: str, text: str) -> bool:
     return len(bland.split()) < LENGTH_GUARD * len(text.split())
+
+
+def rejected(bland: str, text: str) -> str | None:
+    """Why a plain line that passed Jev is still unusable, or None. Checks Jev missed
+    (checker, 2 Dec 2026): a bracketed token the original lacks is an invented placeholder or
+    marker; far longer than the original means content was added."""
+    if too_short(bland, text):
+        return "length guard"
+    if len(bland.split()) > LONG_GUARD * len(text.split()):
+        return "longer than original"
+    if set(_BRACKET.findall(bland)) - set(_BRACKET.findall(text)):
+        return "invented placeholder or marker"
+    return None
+
+
+def one_line(bland: str) -> str:
+    return " ".join(bland.split())
 
 
 def submit(which: str) -> None:
@@ -166,14 +188,15 @@ def merge() -> None:
         for i, base in rows.items():
             got = best.get(i)
             row = base
-            if got and too_short(got["bland"], base["text"]):
+            why = rejected(got["bland"], base["text"]) if got else None
+            if why:
                 got = None
-                counts["length guard"] = counts.get("length guard", 0) + 1
+                counts[why] = counts.get(why, 0) + 1
             if got:
                 setting = row["context"].split(";")[0]
                 row = {
                     **row,
-                    "bland": got["bland"],
+                    "bland": one_line(got["bland"]),
                     "topic": got["topic"],
                     "context": f"{setting}; {got['topic']}" if got.get("topic") else setting,
                     "bland_model": got["model"],
