@@ -393,13 +393,13 @@ to keep the averages and lose the spread (Bisbee et al.).
 
 ## Still open
 
-2. **The town-to-region table** (`data/catalog/bnc2014_regions.json`) needs rich's check.
-3. **BNC skews young and educated.** 41% of speakers are 18–29 and 61% have a degree; only six
+1. **The town-to-region table** (`data/catalog/bnc2014_regions.json`) needs rich's check.
+2. **BNC skews young and educated.** 41% of speakers are 18–29 and 61% have a degree; only ten
    are not working. Decide whether to weight BNC rows towards under-represented groups.
-4. **Permissions.** Is training on BES text, and sending it to a model for blanding, covered by
+3. **Permissions.** Is training on BES text, and sending it to a model for blanding, covered by
    what BES agreed? The BNC licence is for research use.
-5. **The blanding cost**, once the final row count is fixed (about 19,000 BNC rows).
-6. **The BNC cap of 40 rows per speaker** needs confirming.
+4. **The blanding cost**, once the final row count is fixed (about 19,000 BNC rows).
+5. **The BNC cap of 40 rows per speaker** needs confirming.
 
 ## Out of scope
 
