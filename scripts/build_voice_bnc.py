@@ -37,6 +37,7 @@ OUT = REPO / "data" / "processed" / "voice"
 TARGET_WORDS = 100
 MIN_WORDS = 30
 MIN_CONTENT = 3
+PRIOR_CAP = 250  # words of other speakers kept, most recent first
 HOLDOUT = 0.05
 
 BREAK = "\x00"  # marks a long pause or an interrupting event inside a turn
@@ -162,6 +163,20 @@ def value(x: str | None) -> str | None:
     return None if x.lower() in BLANK else x
 
 
+def cap_prior(turns: list[str], cap: int = PRIOR_CAP) -> list[str]:
+    """Keep whole turns from the end until the next would pass `cap` words; mark a cut."""
+    kept: list[str] = []
+    total = 0
+    for t in reversed(turns):
+        n = len(t.split(": ", 1)[-1].split())
+        if total + n > cap:
+            break
+        kept.append(t)
+        total += n
+    kept.reverse()
+    return (["[...]"] if len(kept) < len(turns) else []) + kept
+
+
 def persona(s: ET.Element) -> dict:
     g = s.findtext
     occupation = value(g("occupation"))
@@ -235,7 +250,10 @@ def chunk(root: ET.Element, drops: Counter) -> list[dict]:
                             "register": "spoken",
                             "context": context,
                             "topic": None,
-                            "prior": "\n".join(row["prior"]),
+                            "prior": "\n".join(cap_prior(row["prior"])),
+                            "prior_uncapped_words": sum(
+                                len(t.split(": ", 1)[-1].split()) for t in row["prior"]
+                            ),
                             "persona": p,
                             "text": text,
                             "bland": None,
@@ -283,13 +301,35 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     with (OUT / "bnc_rows.jsonl").open("w", encoding="utf-8") as fh:
         for r in rows:
-            fh.write(json.dumps({k: v for k, v in r.items() if k != "words"}, ensure_ascii=False))
+            fh.write(
+                json.dumps(
+                    {k: v for k, v in r.items() if k not in ("words", "prior_uncapped_words")},
+                    ensure_ascii=False,
+                )
+            )
             fh.write("\n")
 
     per = Counter(r["speaker_id"] for r in rows)
     wc = [r["words"] for r in rows]
     q = statistics.quantiles(wc, n=20)
     cw = [len(r["context"].split()) for r in rows]
+
+    def pw(r: dict) -> int:
+        return sum(
+            len(t.split(": ", 1)[-1].split()) for t in r["prior"].split("\n") if t != "[...]"
+        )
+
+    def dist(xs: list[float], fmt: str = "g") -> str:
+        q = statistics.quantiles(xs, n=20)
+        return (
+            f"min {min(xs):{fmt}}, 5% {q[0]:{fmt}}, median {statistics.median(xs):{fmt}}, "
+            f"95% {q[-1]:{fmt}}, max {max(xs):{fmt}}"
+        )
+
+    before = [r["prior_uncapped_words"] for r in rows]
+    after = [pw(r) for r in rows]
+    cut = sum(1 for r in rows if r["prior"].startswith("[...]"))
+    ratio = [r["words"] / (len(r["context"].split()) + pw(r) + r["words"]) for r in rows]
     over = sum(1 for w in wc if w > 150)
     capped = sum(min(v, 200) for v in per.values())
     ev = {r["speaker_id"] for r in rows if r["split"] == "eval"}
@@ -304,6 +344,11 @@ def main() -> None:
         f"- Speaker words per row: min {min(wc)}, 5% {q[0]:g}, median {statistics.median(wc):g}, "
         f"95% {q[-1]:g}, max {max(wc)}; over 150 words {over:,} ({over / len(wc):.1%})",
         f"- Rows with empty prior: {sum(1 for r in rows if not r['prior']):,}",
+        f"- Prior words before the {PRIOR_CAP}-word cap: {dist(before)}",
+        f"- Prior words after the cap: {dist(after)}",
+        f"- Cap applied: {cut:,} rows ({cut / len(rows):.1%}); of these, nothing kept "
+        f"{sum(1 for r in rows if r['prior'] == '[...]'):,}",
+        f"- Text share of prompt words (context + prior + text): {dist(ratio, '.2f')}",
         "- Context words: "
         + ", ".join(
             f"{k} {v:g}"

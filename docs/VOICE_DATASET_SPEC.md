@@ -197,3 +197,20 @@ SUVQ). It is now "{setting}; {topic}", at most about 15 words:
   close friends" reads "with close family or friends", never "with family".
 - The fallback topic also splits on full stops (some headers are sentences) and keeps at most
   10 words. Until `topic` is filled, context runs to 21 words at most (median 11).
+
+## Change, 2 December 2026: cap prior at 250 words, most recent kept
+
+Rich's feature request. The target stretch stays at 100 to 150 of the speaker's words.
+`prior` is counted from the end backwards, keeping whole turns until the next would take it
+past 250 words; kept turns are stored in order, one per line, speaker ID prefixed. If any turn
+was cut, `prior` starts with a single line `[...]`.
+
+| Field | BNC | BES |
+|---|---|---|
+| context | setting; topic | the question asked |
+| prior | up to 250 words of other speakers, most recent kept | empty |
+| text | 100 to 150 words of the target's speech | the written answer as given |
+
+Report: prior words before and after the cap, share of rows capped, and text words as a share
+of context + prior + text. When the last turn alone passes 250 words, nothing is kept and
+`prior` is just `[...]` (10 rows).
