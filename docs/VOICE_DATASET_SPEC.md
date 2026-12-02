@@ -185,7 +185,8 @@ Rulings (rich, 2 December):
 
 BNC region is mostly the speaker's dialect area, which may differ from where they live. For a
 voice model that is arguably the better signal. The town-to-region table for speakers without a
-dialect area was written by hand and is in `data/catalog/bnc2014_regions.json`.
+dialect area was written by hand and checked by rich (2 December); it is in
+`data/catalog/bnc2014_regions.json`.
 
 ### `persona_source`: kept, never prompted
 
@@ -393,13 +394,12 @@ to keep the averages and lose the spread (Bisbee et al.).
 
 ## Still open
 
-1. **The town-to-region table** (`data/catalog/bnc2014_regions.json`) needs rich's check.
-2. **BNC skews young and educated.** 41% of speakers are 18–29 and 61% have a degree; only ten
+1. **BNC skews young and educated.** 41% of speakers are 18–29 and 61% have a degree; only ten
    are not working. Decide whether to weight BNC rows towards under-represented groups.
-3. **Permissions.** Is training on BES text, and sending it to a model for blanding, covered by
+2. **Permissions.** Is training on BES text, and sending it to a model for blanding, covered by
    what BES agreed? The BNC licence is for research use.
-4. **The blanding cost**, once the final row count is fixed (about 19,000 BNC rows).
-5. **The BNC cap of 40 rows per speaker** needs confirming.
+3. **The blanding cost**, once the final row count is fixed (about 19,000 BNC rows).
+4. **The BNC cap of 40 rows per speaker** needs confirming.
 
 ## Out of scope
 
