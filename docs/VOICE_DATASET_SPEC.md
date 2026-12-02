@@ -406,6 +406,63 @@ to keep the averages and lose the spread (Bisbee et al.).
 - **BNC cap: 40 rows per speaker** as the baseline.
 - **Length guard: 50%**, checked against the full length-ratio statistics after the pass.
 
+## Known gaps: not built, not decided, or not yet matched
+
+Written on 2 December after rich found the first of these only by asking. Each one is a place
+where the design as written does not yet hold end to end. Nothing here is solved by the dataset
+build alone.
+
+### At run time: what the voice model is given
+
+1. **Nothing turns a profile into a persona line yet.** The crosswalk rules exist
+   (`data/catalog/voice_persona_crosswalk.json`), but no code applies them. It must be one shared
+   function, used both by the export that builds the training examples and by whatever calls the
+   voice model at run time. Two separate versions would drift apart silently, and the model would
+   be given personas in a form it never learned. Where it lives (this repo or micromotives-service)
+   is undecided.
+2. **The run-time quote prompt has a shape the model never trains on.** At run time a quote is
+   asked for with persona, condition, outcome and the experiment model's answer. BES training rows
+   have persona and question, plus the party for vote questions. No training row contains an
+   experiment condition, and most contain no closed answer at all (most-important-issue has none).
+   So the closest training shape is "question in, reason out", and the model would meet
+   "condition plus outcome plus answer" for the first time in production. How to close this is
+   undecided. Options include shaping BES rows to the run-time format (the question as the
+   outcome, the closed answer where BES has one) and testing on held-out rows before relying on it.
+3. **The chat prompt is not defined.** BNC rows train with `prior` lines prefixed by corpus
+   speaker codes (`S0235: …`) and a context of "setting; topic". In chat, the other speaker is the
+   user. Nothing yet says how the user's messages are written into `prior`, what speaker code they
+   get, or what goes in the context when there is no recording setting.
+4. **Register at run time is not set.** Chat should presumably be `spoken` and quotes `written`,
+   but this is not written down or tested.
+5. **Restyle at run time has no source of plain content.** The design says a profile's own survey
+   answers or experiment answers can be supplied as plain content for the model to voice. Those
+   are question-and-answer pairs, not plain sentences. Nothing says who turns them into the plain
+   line, or how.
+
+### In the training examples
+
+6. **The persona-line template is not written.** Step 8 says one fixed template; it does not
+   exist yet.
+7. **Field dropout is not implemented**, and its rate is not chosen.
+8. **The BNC weighting is agreed in principle but not designed.** How many rows each group gets is
+   to be worked out and shown to rich before the build.
+9. **BNC is missing whole fields.** No BNC speaker has ethnicity or marital status, and 67 of 630
+   have no region. Field dropout makes this tolerable; it does not fill the gap.
+
+### In the build
+
+10. **The BES half is not built.** The per-wave question wordings are not yet extracted for every
+    question, and wave 18's wording is unconfirmed (`question_source: "label"`).
+11. **The blanding pass is not designed.** The model, the prompt, the meaning-check method and its
+    threshold are not chosen, and the cost is not priced. BNC's `topic` depends on this pass;
+    until then context uses the header's first topics, which often don't describe the stretch.
+
+### After training
+
+12. **The voice model's base model and training run are not chosen or costed.**
+13. **No evaluation tooling exists.** The style-embedding model has not been tried on this data,
+    and the spread-within-group test is described but not built.
+
 ## Still open
 
 1. **The blanding cost** for about 19,000 BNC rows, priced before anything runs.
