@@ -41,8 +41,9 @@ Target: the speaker's own stretch (`text`).
   "Speaker 1", "Speaker 2"… in order of first appearance. At run time the user is "Speaker 1".
 - `[...]` as the first conversation line means earlier turns were cut (the 250-word cap).
 - With no other speakers in the stretch, the `Conversation:` block is left out.
-- At run time the context is the fixed setting "talking with a stranger", plus a topic if one is
-  known (draft; see "Open").
+- At run time the app chooses the setting for each conversation, because people talk differently
+  to family than to a stranger (rich, 2 December). The default for a user chatting with a profile
+  is "talking with a stranger", plus a topic if one is known: `runtime_chat_prompt`.
 
 ## Restyle: BNC rows only
 
@@ -103,14 +104,19 @@ The experiment model is unaffected: it keeps the exact age and the profile's own
 the training examples are written. Without it, having ethnicity and marital status would mark a
 row as BES, since BNC never records them. The rate is not chosen yet.
 
+## Settings the model has seen little of
+
+BNC recordings by relationship: close family, partners and very close friends 911; friends and
+wider family 263; colleagues 35; acquaintances 29; strangers 8. The default run-time setting is
+the one the model has heard least, so the export weights up the colleague, acquaintance and
+stranger recordings (rich, 2 December). The relationship labels stay as the BNC recorded them.
+
 ## Open, for rich
 
-1. **The run-time chat context.** "talking with a stranger" is a draft. The BNC's matching
-   relationship ("Strangers") covers only 7 recordings, so the model has seen little of it.
-2. **The dropout rate.**
-3. **Markers at run time.** The model will write `[laughs]` and the like in chat. Show them, turn
+1. **The dropout rate.**
+2. **Markers at run time.** The model will write `[laughs]` and the like in chat. Show them, turn
    them into something else, or strip them before display?
-4. **Condition length.** An experiment condition is usually much longer than a BES question. The
+3. **Condition length.** An experiment condition is usually much longer than a BES question. The
    quote prompt has the right shape, but whether the model copes with long questions has to be
    tested on held-out data before it is relied on.
-5. **Restyle at run time** still needs a source of plain content (Known gaps, item 5).
+4. **Restyle at run time** still needs a source of plain content (Known gaps, item 5).

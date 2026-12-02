@@ -38,7 +38,9 @@ PERSONA_FIELDS = (
     "marital_status",
 )
 
-# Run-time settings. Draft values, for rich to confirm (docs/VOICE_FORMAT.md, "Open").
+# Run-time settings (rich, 2 Dec 2026). Voice changes with who you are talking to, so the chat
+# setting is chosen by the app for each conversation; this is the default for a user chatting
+# with a profile.
 CHAT_REGISTER = "spoken"
 QUOTE_REGISTER = "written"
 CHAT_CONTEXT = "talking with a stranger"
@@ -218,3 +220,16 @@ def runtime_quote_prompt(persona: dict[str, Any], condition: str, outcome: str, 
     question, and the experiment model's answer where BES has the person's closed answer."""
     question = f"{condition.strip()}\n{outcome.strip()}" if condition.strip() else outcome.strip()
     return quote_prompt(persona, question, answer, QUOTE_REGISTER)
+
+
+def runtime_chat_prompt(
+    persona: dict[str, Any],
+    conversation: list[str],
+    setting: str = CHAT_CONTEXT,
+    topic: str | None = None,
+) -> str:
+    """Chat at run time. `conversation` is "Speaker N: …" lines with the user as Speaker 1.
+    The app picks `setting` for the conversation (default: talking with a stranger); the topic,
+    when known, follows it as in training ("setting; topic")."""
+    context = f"{setting}; {topic}" if topic else setting
+    return chat_prompt(persona, context, conversation, CHAT_REGISTER)

@@ -398,6 +398,10 @@ to keep the averages and lose the spread (Bisbee et al.).
 - **BNC weighting: yes.** Under-represented groups (older, no degree, not working) contribute more
   rows per speaker and over-represented groups fewer, around the 40-row baseline. The resulting
   mix is shown to rich before the build.
+- **Chat setting chosen at run time; less familiar settings weighted up.** Voice changes with who
+  you are talking to, so the app picks the setting per conversation (default "talking with a
+  stranger"). BNC is dominated by family talk (911 of 1,251 recordings) and has 8 with strangers,
+  so the weighting also raises recordings with colleagues, acquaintances and strangers.
 - **Permissions: yes.** Training on BES's open-ended text and sending BNC text to a model for
   blanding are both covered (rich).
 - **BNC cap: 40 rows per speaker** as the baseline.

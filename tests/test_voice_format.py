@@ -169,3 +169,12 @@ def test_dropout_blanks_only_filled_fields_and_rate_zero_is_identity() -> None:
     assert all(v is None for v in every.values())
     thin = {**FULL, "ethnicity": None}
     assert vf.drop_fields(thin, 0.0, random.Random(1))["ethnicity"] is None
+
+
+def test_runtime_chat_uses_the_chosen_setting_and_default() -> None:
+    conv = ["Speaker 1: hello, how are you?"]
+    default = vf.runtime_chat_prompt(FULL, conv)
+    assert "Context: talking with a stranger\n" in default and "Register: spoken" in default
+    chosen = vf.runtime_chat_prompt(FULL, conv, setting="with colleagues", topic="the new rota")
+    assert "Context: with colleagues; the new rota\n" in chosen
+    assert chosen.endswith("Speaker 1: hello, how are you?\nTask: reply")
