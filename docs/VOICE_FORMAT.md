@@ -157,7 +157,7 @@ swear in chat when the person would.
 - **Meaning check:** Jev, for each pair: does the plain version keep every point and add
   nothing? The threshold is set from a first sample.
 - **Cost:** about 20,000 Haiku calls, roughly $3 through the Batch API; Sonnet for failures,
-  roughly $3 if 5% fail; Jev's per-call price is not known here.
+  roughly $3 if 5% fail; Jev's cost for the meaning checks is fine by rich, to be double-checked on the first sample.
 
 One point in the instruction is open:
 1. **Placeholders.** It keeps `[name]` and the like, because they are content. At run time the

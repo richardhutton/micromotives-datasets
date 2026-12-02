@@ -469,7 +469,7 @@ build alone.
 
 ## Still open
 
-1. **The blanding cost** is agreed in principle (Haiku, about $3; Sonnet for failures, about $3). Jev's cost for the meaning check is not known here.
+1. **The blanding cost** is agreed in principle (Haiku, about $3; Sonnet for failures, about $3). Jev's cost for the meaning check is fine by rich, to be double-checked on the first sample.
 
 ## Out of scope
 
