@@ -1,0 +1,70 @@
+"""BES half of the voice dataset (scripts/build_voice_bes.py)."""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+
+import build_voice_bes as b
+
+QCAT = json.loads(b.QUESTIONS.read_text(encoding="utf-8"))
+
+
+def test_non_answers_caught_and_real_answers_kept() -> None:
+    for t in ("__NA__", "None", "nothing.", "Don’t know", "DON'T KNOW", "-99"):
+        assert b.is_non_answer(t), t
+    for t in ("None of them are honest", "Nothing ever changes here", "no deal brexit"):
+        assert not b.is_non_answer(t), t
+
+
+def test_wording_key_ignores_case_and_punctuation_only() -> None:
+    assert b.norm("Cost of living!") == b.norm("cost of  living") == "cost of living"
+    assert b.norm("cost of living") != b.norm("cost of housing")
+
+
+def test_pound_repaired() -> None:
+    assert b.repair_pound("Â£20,000 to Â£24,999 per year") == ("£20,000 to £24,999 per year")
+
+
+def test_education_carried_forward_only_from_earlier_waves_and_only_25_plus() -> None:
+    levels = {
+        1: "GCSE or below",
+        3: "A level or equivalent",
+        5: None,
+        7: "Degree or other higher education",
+    }
+    assert b.carry_education(levels, 5, 40) == ("A level or equivalent", 3)
+    assert b.carry_education(levels, 5, 24) == (None, None)
+    assert b.carry_education(levels, 3, 40) == ("A level or equivalent", None)
+    assert b.carry_education({5: None, 7: "x"}, 5, 40) == (None, None)  # never from a later wave
+
+
+def test_near_duplicates_catch_small_variants_but_not_other_wordings() -> None:
+    texts = [
+        "the state of the nhs at the moment",
+        "the state of the nhs at the momment",
+        "immigration is far too high now",
+        "housing costs for young families",
+    ]
+    hit = b.near_duplicates(texts)
+    assert {0, 1} <= hit
+    assert 2 not in hit and 3 not in hit
+
+
+def test_split_is_stable_and_about_five_percent() -> None:
+    assert b.split_of("123") == b.split_of("123")
+    share = sum(b.split_of(str(i)) == "eval" for i in range(20_000)) / 20_000
+    assert 0.04 < share < 0.06
+
+
+def test_every_built_question_has_wording_for_each_wave_and_no_held_back_one() -> None:
+    for q, spec in QCAT["questions"].items():
+        waves = ["all"] if spec["waves"] == "all" else [str(w) for w in spec["waves"]]
+        for w in waves:
+            assert spec["wording"][w].strip(), (q, w)
+        assert spec["source"] in {"questionnaire", "label"}
+    assert "conwinreasonopen" not in QCAT["questions"]
+    assert 18 not in QCAT["questions"]["changeViewDetail"]["waves"]

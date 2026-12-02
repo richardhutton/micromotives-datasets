@@ -470,8 +470,21 @@ build alone.
 
 ### In the build
 
-10. **The BES half is not built.** The per-wave question wordings are not yet extracted for every
-    question, and wave 18's wording is unconfirmed (`question_source: "label"`).
+10. **BES half built 2 Dec (`scripts/build_voice_bes.py`, questions in
+    `data/catalog/bes_voice_questions.json`).** 129,057 rows, 1.50M words, 55,653 respondents
+    (eval 6,772 rows from 2,771 respondents); 39,115 rows carry a closed answer. BNC (1.39M) and
+    BES (1.50M) are close, so no evening up is needed. Still open:
+    - **Held back for want of a question (rich: no question, no row).** About 14,000 answers of
+      8+ words: what changed your view in waves 18, 19, 28 and 29; the EU leavers/remainers
+      things (W7); long-run issue (W25); global issues (W23); vaccine fears (W22). Their wording
+      is in neither the codebook nor the waves 1-20 questionnaire. The per-wave questionnaires
+      need a free BES login; if rich downloads them, these can be added.
+    - **Wave 18 vote reasons** (18,589 rows) use the variable label as the wording
+      (`question_source: "label"`), to be confirmed from the same questionnaires.
+    - `conwinreasonopen` was listed here as "why a party will win" by mistake: it is the
+      "other, please specify" box for the information behind a constituency estimate, and is
+      excluded.
+    - A vote-reason row whose party is missing, "don't know" or a non-vote is dropped (241).
 11. **The blanding pass: designed 2 Dec, not yet run.** Claude Haiku 5.5 through the Batch API
     (about $3), Sonnet 5.5 for pairs failing the meaning check (about $3 at a 5% failure rate),
     Jev for the meaning check. The instruction is `PLAIN_INSTRUCTION` in `voice_format.py`, the
