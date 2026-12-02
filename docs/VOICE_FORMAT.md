@@ -147,6 +147,10 @@ stranger recordings (rich, 2 December). The relationship labels stay as the BNC 
 training, and as the run-time content step's final "say it plainly" step. Same text, same model,
 so the voice model's input at run time looks like what it trained on.
 
+**Swearing stays in the voice** (rich, 2 December: "it's part of English life"). The plain line
+neutralises it, so the voice model learns to put it back for people who swear, and profiles
+swear in chat when the person would.
+
 - **Model: Claude Haiku 5.5** (rich, 2 December), run through the Batch API for the dataset.
   Pairs that fail the meaning check are redone once with Claude Sonnet 5.5.
 - **Output:** `{"bland": "...", "topic": "..."}`; the topic (at most six words) only for BNC.
@@ -155,11 +159,10 @@ so the voice model's input at run time looks like what it trained on.
 - **Cost:** about 20,000 Haiku calls, roughly $3 through the Batch API; Sonnet for failures,
   roughly $3 if 5% fail; Jev's per-call price is not known here.
 
-Two points in the instruction are open:
+One point in the instruction is open:
 1. **Placeholders.** It keeps `[name]` and the like, because they are content. At run time the
    content step writes real names, so training shows `[name]` where chat shows "Sarah".
-2. **Swearing.** It replaces swearing with a neutral word, so the voice model learns to put it
-   back for people who swear, and profiles will swear in chat.
+
 
 ## Decisions on the run-time formats
 
