@@ -125,3 +125,54 @@ The persona line is built from the persona fields in a fixed order, skipping bla
 
 - The BES issue categories; the model learns from the words.
 - Any correction or cleaning of the original text beyond stripping markup.
+
+## Change, 2 December 2026: chunk BNC rows by speaker stretch, not by turn
+
+Rich's feature request, replacing "one row per speaker turn" in Step 1.
+
+**Problem.** One-turn rows are too short for a persona to show in the text (four of five
+samples were under 15 words). The voice model needs a real sample of one person's speech per row.
+
+**Chunking rule.** For each conversation, for each speaker:
+- Walk the speaker's turns in order.
+- Gather turns into one row until the speaker's own word count reaches 100 to 150 words.
+- Close the row early and start a new one at a long pause (`<pause dur="long"/>`) or an
+  `<event/>` that interrupts the recording.
+- Collect every other speaker's turns that fall inside the stretch into `prior`, in order,
+  prefixed with their speaker ID.
+- Drop a row where the speaker has under 30 words.
+- Drop a row where fewer than three of the speaker's words are content words (anything beyond
+  fillers and backchannel such as yeah, mm, okay, I know, right).
+
+**New field.** `prior`: the other speakers' turns inside the stretch, as a single string, one
+turn per line, each prefixed with the speaker ID. Empty for BES rows.
+
+**Text cleaning.**
+- `<anon type="name"/>` → [name]; other anon types → [place], [number], etc.
+- `<vocal desc="laugh"/>` → [laughs]; other vocals → [cough], [sigh], etc.
+- `<unclear>word</unclear>` → the word; `<unclear/>` → drop.
+- `<trunc>` → keep the fragment.
+- `<pause/>` → drop within a row (long pauses already split rows).
+- `<event/>` → drop.
+
+**Persona fix.** For speakers whose occupation is student, set occupation to "student" and
+leave class, class_original and social_grade blank. The BNC assigns grade E to students, which
+should not be learned as a voice signal.
+
+**Bland text.** Generate bland for the whole row text as now. The length guard applies to the
+full stretch.
+
+**Report.** Rows per speaker (min, median, max) after chunking; speaker word count per row;
+rows dropped by the 30-word rule and by the backchannel rule; twenty random rows with prior
+and text shown together.
+
+**How the build reads the gaps** (`scripts/build_voice_bnc.py`):
+- Interrupting events are "abrupt end" and "recording skips"; the 500-odd other event
+  descriptions (sounds, overlap markers) are dropped without splitting.
+- Vocals "misc" and "nonsense" name no sound and are dropped.
+- Student: occupation "student", "PhD student", "Uni Student", "Student at university",
+  "student, full time". Not "Student Nurse", "Student advisor" or "student (just graduated)".
+- A row closes once the speaker reaches 100 words; one long turn can take it past 150.
+- `prior` holds only others' turns between the speaker's first and last turn in the row.
+- Speakers outside the metadata table (UNKFEMALE etc.) appear in `prior` only.
+- Region is blank until towns are mapped to regions.

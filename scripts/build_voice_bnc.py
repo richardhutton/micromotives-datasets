@@ -1,0 +1,288 @@
+"""Voice dataset, BNC2014 half: chunk each speaker's talk into 100-150-word stretches.
+
+Spec: docs/VOICE_DATASET_SPEC.md, "BNC chunking" (rich, 2 Dec 2026). One row is a
+stretch of one speaker's consecutive turns within a conversation. The other speakers'
+turns that fall inside the stretch (between the speaker's first and last turn in it) go
+to `prior`, one per line, prefixed with their speaker ID.
+
+- A row closes once the speaker's own words reach 100; a single long turn can carry it
+  past 150, and the report shows how often.
+- A long pause, or an event that interrupts the recording ("abrupt end", "recording
+  skips"), closes the row at that point, even mid-turn. Other events are dropped.
+- Rows under 30 of the speaker's words, or with fewer than three content words, are
+  dropped.
+- Speakers outside the metadata table (UNKFEMALE and the like) appear in `prior` only.
+
+`bland` is left empty: it is generated in a later, paid step.
+
+Writes data/processed/voice/bnc_rows.jsonl and data/processed/voice/bnc_report.md
+(both gitignored) and prints the report's counts.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import random
+import re
+import statistics
+import xml.etree.ElementTree as ET
+from collections import Counter
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[1]
+SRC = REPO / "data" / "raw" / "bnc2014" / "extracted" / "spoken"
+OUT = REPO / "data" / "processed" / "voice"
+
+TARGET_WORDS = 100
+MIN_WORDS = 30
+MIN_CONTENT = 3
+HOLDOUT = 0.05
+
+BREAK = "\x00"  # marks a long pause or an interrupting event inside a turn
+INTERRUPT_EVENTS = {"abrupt end", "recording skips"}
+ANON = {
+    "name": "[name]",
+    "place": "[place]",
+    "address": "[address]",
+    "telephoneNumber": "[phone number]",
+    "email": "[email]",
+    "socialMediaName": "[social media name]",
+    "dateOfBirth": "[date of birth]",
+    "financialDetails": "[financial details]",
+    "miscPersonalInfo": "[personal info]",
+}
+VOCAL = {
+    "laugh": "[laughs]",
+    "cough": "[cough]",
+    "sigh": "[sigh]",
+    "gasp": "[gasp]",
+    "yawn": "[yawn]",
+    "whistle": "[whistle]",
+    "sneeze": "[sneeze]",
+}  # "misc" and "nonsense" name no sound, so they are dropped
+FILLER = {
+    "yeah", "yes", "yep", "yeh", "no", "nah", "mm", "mhm", "mm-hm", "hmm", "okay", "ok",
+    "right", "oh", "ah", "er", "erm", "um", "uh", "uhu", "huh", "aye", "alright", "so",
+    "well", "like", "really", "sure", "cool", "yay", "wow",
+}  # fmt: skip
+NSSEC = {
+    "1_1": "Large employers and higher managerial and administrative occupations",
+    "1_2": "Higher professional occupations",
+    "2": "Lower managerial, administrative and professional occupations",
+    "3": "Intermediate occupations",
+    "4": "Small employers and own account workers",
+    "5": "Lower supervisory and technical occupations",
+    "6": "Semi-routine occupations",
+    "7": "Routine occupations",
+    "8": "Never worked and long-term unemployed",
+}
+EDQUAL = {
+    "1_primary": "Primary",
+    "2_secondary": "Secondary",
+    "3_sixthform": "Sixth-form",
+    "4_graduate": "Graduate",
+    "5_postgrad": "Postgrad",
+}
+STUDENT = re.compile(r"^(phd |uni )?student( at university|, full time)?$", re.I)
+BLANK = {"", "unknown", "unspecified", "n/a"}
+
+
+def clean(u: ET.Element) -> str:
+    parts: list[str] = [u.text or ""]
+    for el in u:
+        tag = el.tag
+        if tag == "anon":
+            parts.append(f" {ANON.get(el.get('type', ''), '[personal info]')} ")
+        elif tag == "vocal":
+            parts.append(f" {VOCAL[el.get('desc', '')]} " if el.get("desc") in VOCAL else " ")
+        elif tag == "pause":
+            parts.append(f" {BREAK} " if el.get("dur") == "long" else " ")
+        elif tag == "event":
+            parts.append(f" {BREAK} " if el.get("desc") in INTERRUPT_EVENTS else " ")
+        elif tag in ("unclear", "trunc"):
+            parts.append(f" {''.join(el.itertext())} ")
+        else:
+            parts.append(f" {''.join(el.itertext())} ")
+        parts.append(el.tail or "")
+    return " ".join("".join(parts).split())
+
+
+def words(text: str) -> list[str]:
+    return [w for w in text.split() if not (w.startswith("[") and w.endswith("]"))]
+
+
+def content_words(text: str) -> int:
+    t = re.sub(r"\bi know\b", " ", " ".join(words(text)).lower())
+    return sum(1 for w in re.findall(r"[a-z'\-]+", t) if w.strip("'-") not in FILLER)
+
+
+def value(x: str | None) -> str | None:
+    x = (x or "").strip()
+    return None if x.lower() in BLANK else x
+
+
+def persona(s: ET.Element) -> dict:
+    g = s.findtext
+    occupation = value(g("occupation"))
+    student = bool(occupation and STUDENT.match(occupation))
+    age = value(g("exactage"))
+    rng = value(g("agerange"))
+    nssec = value(g("nssec"))
+    return {
+        "age": int(age) if age and age.isdigit() else None,
+        "age_range": rng.replace("_", "-") if rng else None,
+        "gender": {"F": "female", "M": "male"}.get(g("gender") or ""),
+        "nationality": value(g("nat")),
+        "first_language": value(g("l1")),
+        "accent": value(g("dialect_rep")),
+        "lives_in": value(g("hab_city")),
+        "region": None,  # town -> region not mapped yet
+        "education": EDQUAL.get(g("edqual") or ""),
+        "occupation": "student" if student else occupation,
+        "social_grade": None if student else value(g("socgrade")),
+        "class": None if student else NSSEC.get(nssec or ""),
+        "class_original": None if student or nssec not in NSSEC else f"nssec {nssec}",
+        "income_band": None,
+        "party": None,
+        "eu_ref_vote": None,
+        "work": None,
+    }
+
+
+def split_of(speaker: str) -> str:
+    h = int(hashlib.sha256(f"bnc:{speaker}".encode()).hexdigest(), 16)
+    return "eval" if (h % 10_000) / 10_000 < HOLDOUT else "train"
+
+
+def chunk(root: ET.Element, drops: Counter) -> list[dict]:
+    header = root.find("header")
+    topics = " ".join(((header.findtext("topics") if header is not None else "") or "").split())
+    speakers = {s.get("id"): s for s in root.iter("speaker")}
+    turns = [(u.get("n"), u.get("who"), clean(u)) for u in root.iter("u")]
+    rows = []
+    for sid, s in speakers.items():
+        p = persona(s)
+        row: dict | None = None
+        pending: list[str] = []
+
+        def close(sid: str = sid, p: dict = p) -> None:
+            nonlocal row
+            if row is not None:
+                text = " ".join(row["own"]).strip()
+                n = len(words(text))
+                if n < MIN_WORDS:
+                    drops["under 30 words"] += 1
+                elif content_words(text) < MIN_CONTENT:
+                    drops["backchannel only"] += 1
+                else:
+                    rows.append(
+                        {
+                            "source": "bnc",
+                            "speaker_id": sid,
+                            "conversation_id": root.get("id"),
+                            "turns": f"{row['start']}-{row['end']}",
+                            "wave": None,
+                            "register": "spoken",
+                            "context": topics or "conversation",
+                            "prior": "\n".join(row["prior"]),
+                            "persona": p,
+                            "text": text,
+                            "bland": None,
+                            "split": split_of(sid),
+                            "words": n,
+                        }
+                    )
+            row = None
+
+        for n, who, text in turns:
+            pieces = [x.strip() for x in text.split(BREAK)]
+            if who != sid:
+                if row is not None:
+                    if len(pieces) > 1:
+                        close()  # an interruption inside someone else's turn ends the stretch
+                        pending = []
+                    elif pieces[0]:
+                        pending.append(f"{who}: {pieces[0]}")
+                continue
+            for i, piece in enumerate(pieces):
+                if i > 0:
+                    close()
+                    pending = []
+                if not piece:
+                    continue
+                if row is None:
+                    row = {"start": n, "end": n, "own": [], "prior": []}
+                    pending = []
+                row["prior"] += pending
+                pending = []
+                row["own"].append(piece)
+                row["end"] = n
+                if len(words(" ".join(row["own"]))) >= TARGET_WORDS:
+                    close()
+        close()
+    return rows
+
+
+def main() -> None:
+    files = sorted((SRC / "untagged").glob("*.xml"))
+    drops: Counter = Counter()
+    rows: list[dict] = []
+    for f in files:
+        rows += chunk(ET.parse(f).getroot(), drops)
+    OUT.mkdir(parents=True, exist_ok=True)
+    with (OUT / "bnc_rows.jsonl").open("w", encoding="utf-8") as fh:
+        for r in rows:
+            fh.write(json.dumps({k: v for k, v in r.items() if k != "words"}, ensure_ascii=False))
+            fh.write("\n")
+
+    per = Counter(r["speaker_id"] for r in rows)
+    wc = [r["words"] for r in rows]
+    q = statistics.quantiles(wc, n=20)
+    over = sum(1 for w in wc if w > 150)
+    capped = sum(min(v, 200) for v in per.values())
+    ev = {r["speaker_id"] for r in rows if r["split"] == "eval"}
+    lines = [
+        "# BNC2014 voice rows: report",
+        "",
+        f"- Conversations {len(files):,}; rows {len(rows):,}; speakers with rows {len(per)}",
+        f"- Dropped: under 30 words {drops['under 30 words']:,}; "
+        f"backchannel only {drops['backchannel only']:,}",
+        f"- Rows per speaker: min {min(per.values())}, median {statistics.median(per.values()):g}, "
+        f"max {max(per.values())}; after the 200 cap {capped:,} rows",
+        f"- Speaker words per row: min {min(wc)}, 5% {q[0]:g}, median {statistics.median(wc):g}, "
+        f"95% {q[-1]:g}, max {max(wc)}; over 150 words {over:,} ({over / len(wc):.1%})",
+        f"- Rows with empty prior: {sum(1 for r in rows if not r['prior']):,}",
+        f"- Eval speakers {len(ev)} ({sum(1 for r in rows if r['split'] == 'eval'):,} rows)",
+        "",
+        "## Twenty random rows",
+        "",
+    ]
+    rnd = random.Random(2026)
+    for r in rnd.sample(rows, 20):
+        p = r["persona"]
+        who = ", ".join(
+            str(v)
+            for v in (p["gender"], p["age"] or p["age_range"], p["accent"], p["occupation"])
+            if v
+        )
+        lines += [
+            f"### {r['conversation_id']} {r['speaker_id']} turns {r['turns']} ({r['words']} words)",
+            f"Persona: {who}",
+            "",
+            "Prior:",
+            "```",
+            r["prior"] or "(none)",
+            "```",
+            "Text:",
+            "```",
+            r["text"],
+            "```",
+            "",
+        ]
+    (OUT / "bnc_report.md").write_text("\n".join(lines), encoding="utf-8")
+    print("\n".join(lines[:9]))
+
+
+if __name__ == "__main__":
+    main()
