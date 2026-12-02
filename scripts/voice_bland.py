@@ -18,7 +18,7 @@ import random
 import statistics
 from collections import Counter
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import anthropic
 
@@ -29,9 +29,9 @@ REPO = Path(__file__).resolve().parents[1]
 VOICE = REPO / "data" / "processed" / "voice"
 SEED = 20261202
 
-# Claude Haiku 5.5, prompts under 100K tokens: $0.10 / $0.50 per million input / output
-# tokens (claude-api skill, models.md, 2 Dec 2026). Batch would halve this.
-PRICE_IN, PRICE_OUT = 0.10 / 1e6, 0.50 / 1e6
+# Per million input / output tokens (claude-api skill, models.md, 2 Dec 2026): Haiku 5.5
+# $0.10 / $0.50 (prompts under 100K tokens), Sonnet 5.5 $2 / $10. Batch would halve these.
+PRICES = {vf.PLAIN_MODEL: (0.10 / 1e6, 0.50 / 1e6), vf.PLAIN_FALLBACK_MODEL: (2 / 1e6, 10 / 1e6)}
 # Jev: $0.042 per million input tokens, output free (docs.typesafe.ai/pricing, 2 Dec 2026).
 # Its input is estimated at 1.3 tokens per word, since the SDK does not report usage.
 JEV_PRICE_IN = 0.042 / 1e6
@@ -39,14 +39,25 @@ JEV_PRICE_IN = 0.042 / 1e6
 
 def bland_one(client: anthropic.Anthropic, row: dict[str, Any], model: str) -> dict[str, Any]:
     conv = vf.relabel_speakers(row["prior"])
-    msg = client.messages.create(  # type: ignore[call-overload]  # plain-dict params
+    system = f"{vf.PLAIN_INSTRUCTION}\n\n{vf.TOPIC_INSTRUCTION}"
+    if model == vf.PLAIN_MODEL:
+        # Haiku 5.5: thinking off, the tool forced.
+        extra: dict[str, Any] = {
+            "thinking": {"type": "disabled"},
+            "tool_choice": {"type": "tool", "name": vf.PLAIN_TOOL["name"]},
+        }
+    else:
+        # Sonnet 5.5 rejects a forced tool and thinking "disabled" (claude-api skill,
+        # models.md): thinking off via "between_tools" at low effort, and asked to use the tool.
+        extra = {"thinking": {"type": "between_tools"}, "output_config": {"effort": "low"}}
+        system += f"\n\nAnswer by calling {vf.PLAIN_TOOL['name']}."
+    msg = client.messages.create(
         model=model,
         max_tokens=2000,
-        thinking={"type": "disabled"},
-        system=f"{vf.PLAIN_INSTRUCTION}\n\n{vf.TOPIC_INSTRUCTION}",
-        tools=[vf.PLAIN_TOOL],
-        tool_choice={"type": "tool", "name": vf.PLAIN_TOOL["name"]},
+        system=system,
+        tools=[cast(Any, vf.PLAIN_TOOL)],
         messages=[{"role": "user", "content": vf.plain_request(conv, row["text"])}],
+        **extra,
     )
     out = next(b.input for b in msg.content if b.type == "tool_use")
     return {
@@ -62,6 +73,8 @@ def bland_one(client: anthropic.Anthropic, row: dict[str, Any], model: str) -> d
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pilot", type=int, required=True)
+    ap.add_argument("--model", default=vf.PLAIN_MODEL)
+    ap.add_argument("--out", default="bland_pilot.jsonl")
     args = ap.parse_args()
 
     rows = [json.loads(line) for line in (VOICE / "bnc_selected.jsonl").open(encoding="utf-8")]
@@ -72,7 +85,7 @@ def main() -> None:
     cli = jev.client("bnc2014")
     out = []
     for i, row in enumerate(sample, 1):
-        b = bland_one(client, row, vf.PLAIN_MODEL)
+        b = bland_one(client, row, args.model)
         kept, added = jev.plain_meaning_check(cli, b["conversation"], row["text"], b["bland"])
         out.append(
             {
@@ -88,14 +101,15 @@ def main() -> None:
         )
         print(f"{i}/{len(sample)}", end="\r", flush=True)
 
-    with (VOICE / "bland_pilot.jsonl").open("w", encoding="utf-8") as fh:
+    with (VOICE / args.out).open("w", encoding="utf-8") as fh:
         for r in out:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
 
     ratio = [len(r["bland"].split()) / len(r["text"].split()) for r in out]
     tin, tout = sum(r["in_tokens"] for r in out), sum(r["out_tokens"] for r in out)
     jev_words = sum(len((r["conversation"] + r["text"] + r["bland"]).split()) for r in out)
-    cost_h = tin * PRICE_IN + tout * PRICE_OUT
+    price_in, price_out = PRICES[args.model]
+    cost_h = tin * price_in + tout * price_out
     cost_j = jev_words * 1.3 * JEV_PRICE_IN
     q = statistics.quantiles(ratio, n=10)
     print(f"\n{len(out)} rows; stop reasons {dict(Counter(r['stop_reason'] for r in out))}")
@@ -109,8 +123,8 @@ def main() -> None:
             f"{k}: min {v[0]:.2f}, 10th {v[len(v) // 10]:.2f}, median {v[len(v) // 2]:.2f}, "
             f"under 0.5: {sum(x < 0.5 for x in v)}, under 0.8: {sum(x < 0.8 for x in v)}"
         )
-    print(f"Haiku tokens in {tin:,} out {tout:,}: ${cost_h:.4f}; Jev about ${cost_j:.4f}")
-    print(f"per row: Haiku ${cost_h / len(out):.5f} (direct; Batch halves it)")
+    print(f"{args.model} tokens in {tin:,} out {tout:,}: ${cost_h:.4f}; Jev about ${cost_j:.4f}")
+    print(f"per row: model ${cost_h / len(out):.5f} (direct; Batch halves it)")
 
 
 if __name__ == "__main__":
