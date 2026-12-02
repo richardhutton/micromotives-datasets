@@ -1167,3 +1167,48 @@ def kind_of_experiment(
         },
     )
     return _verdict(r.answers["kind"])
+
+
+def plain_meaning_check(cli: Any, conversation: str, said: str, plain: str) -> tuple[float, float]:
+    """Does a plain-English rewrite of what someone said keep its meaning? (voice dataset)
+
+    Returns (all_points_kept, nothing_added), each a `Noul`: two yes/no questions, kept
+    apart because they fail differently: a rewrite can drop a point, or bring in something
+    the speaker never said (often from the earlier conversation). The blanding pass keeps a
+    pair only when both are high; the threshold is set from the pilot sample, and failures
+    are redone with the stronger model, never accepted silently (docs/VOICE_DATASET_SPEC.md).
+
+    Sends BNC2014 transcript text, which the design permits (rich, 2 Dec 2026).
+    """
+    from typesafe_sdk import Noul
+
+    state = (
+        (f"Earlier in the conversation:\n{conversation}\n\n" if conversation else "")
+        + f"What the speaker said:\n{said}\n\nPlain-English rewrite:\n{plain}\n\n"
+        "The rewrite is meant to change only HOW it was said (fillers, dialect, slang, "
+        "swearing, false starts, sound markers such as [laughs]), never WHAT was said. "
+        "Placeholders such as [name] and [place] are kept on purpose."
+    )
+    r = cli.system_one(
+        state=state,
+        questions={
+            "all_points_kept": Noul(
+                instructions=(
+                    "Every point the speaker made is still in the rewrite: no statement, "
+                    "question, opinion, fact or detail of theirs has been dropped or "
+                    "summarised away."
+                )
+            ),
+            "nothing_added": Noul(
+                instructions=(
+                    "The rewrite contains nothing the speaker did not say: no fact, opinion, "
+                    "explanation or detail added, including anything said only by someone "
+                    "else earlier in the conversation."
+                )
+            ),
+        },
+    )
+    return (
+        float(r.answers["all_points_kept"].noul),
+        float(r.answers["nothing_added"].noul),
+    )

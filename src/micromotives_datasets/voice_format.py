@@ -304,3 +304,31 @@ TOPIC_INSTRUCTION = (
     "Also give the topic of this stretch: at most six words naming what it is about, "
     "taken from what was said."
 )
+
+
+PLAIN_TOOL = {
+    "name": "plain_version",
+    "description": "Return the plain-English version of what the person said.",
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "bland": {"type": "string", "description": "The plain-English version."},
+            "topic": {
+                "type": "string",
+                "description": "At most six words naming what the stretch is about.",
+            },
+        },
+        "required": ["bland", "topic"],
+    },
+}
+
+
+def plain_request(conversation: list[str], said: str) -> str:
+    """The user message for the plain-English step: the earlier conversation (already
+    "Speaker N: …" lines, for understanding only) and what this person said. The same shape
+    serves the blanding pass and the run-time content step."""
+    parts = []
+    if conversation:
+        parts += ["Earlier conversation (for understanding only):", *conversation, ""]
+    parts += ["What this person said:", said]
+    return "\n".join(parts)
