@@ -87,6 +87,46 @@ EDQUAL = {
 STUDENT = re.compile(r"^(phd |uni )?student( at university|, full time)?$", re.I)
 BLANK = {"", "unknown", "unspecified", "n/a"}
 
+# Setting, from the header's rec_loc (445 free-text values) and relationships (a fixed
+# list). First matching place wins; a location naming only a town gives no place.
+# The relationship categories are the BNC's own, merged as recorded: "Close family,
+# partners, very close friends" is one category, so it is never split into "family".
+PLACES = [
+    (r"printing house|public house|warehouse", "at work"),
+    (r"\bpub\b|caf[eé]\b", "in a cafe, pub or restaurant"),
+    (r"walk|footpath", "out and about"),
+    (r"campervan|\bcar\b|\bbus\b|train|journey|driv|\bm\d+\b", "on a journey"),
+    (r"holiday|cottage|lodge|hotel|staying in|centre parcs", "on holiday"),
+    (r"home|house|kitchen|bedroom|flat\b|living ?room|sitting room|lounge|dining|halls|accom", "at home"),
+    (r"office|\bwork|business|printing house|court\b|treatment room", "at work"),
+    (r"pub|bar\b|restaurant|bistro|caf|coffee|tea shop|nando|spoons|chip shop|canteen", "in a cafe, pub or restaurant"),
+    (r"classroom|school|college|universit|faculty|library", "at a school or university"),
+    (r"park|countryside|square|street|farm|garden|yard|terrace|shopping", "out and about"),
+]  # fmt: skip
+RELATIONSHIP = {
+    "close family, partners, very close friends": "with close family or friends",
+    "friends, wider family circle": "with friends or wider family",
+    "colleagues": "with colleagues",
+    "acquaintances": "with acquaintances",
+    "aquaintances": "with acquaintances",
+    "aquaintences": "with acquaintances",
+    "strangers": "with strangers",
+    "friends and one stranger": "with friends and a stranger",
+}
+
+
+def setting(rec_loc: str, relationships: str) -> str:
+    place = next((label for pat, label in PLACES if re.search(pat, rec_loc, re.I)), None)
+    who = RELATIONSHIP.get(relationships.strip().lower())
+    return " ".join(x for x in (place, who) if x) or "conversation"
+
+
+def first_topics(topics: str, n: int = 3, cap: int = 10) -> str:
+    # Some headers are sentences rather than lists, so split on full stops too, and
+    # keep at most `cap` words.
+    items = [t.strip(" .") for t in re.split(r"[,;.]", topics) if t.strip(" .")]
+    return " ".join(", ".join(items[:n]).split()[:cap])
+
 
 def clean(u: ET.Element) -> str:
     parts: list[str] = [u.text or ""]
@@ -157,7 +197,16 @@ def split_of(speaker: str) -> str:
 
 def chunk(root: ET.Element, drops: Counter) -> list[dict]:
     header = root.find("header")
-    topics = " ".join(((header.findtext("topics") if header is not None else "") or "").split())
+
+    def head(tag: str) -> str:
+        return " ".join(((header.findtext(tag) if header is not None else "") or "").split())
+
+    # Fallback until the blanding pass supplies a topic for the stretch itself.
+    context = "; ".join(
+        x
+        for x in (setting(head("rec_loc"), head("relationships")), first_topics(head("topics")))
+        if x
+    )
     speakers = {s.get("id"): s for s in root.iter("speaker")}
     turns = [(u.get("n"), u.get("who"), clean(u)) for u in root.iter("u")]
     rows = []
@@ -184,7 +233,8 @@ def chunk(root: ET.Element, drops: Counter) -> list[dict]:
                             "turns": f"{row['start']}-{row['end']}",
                             "wave": None,
                             "register": "spoken",
-                            "context": topics or "conversation",
+                            "context": context,
+                            "topic": None,
                             "prior": "\n".join(row["prior"]),
                             "persona": p,
                             "text": text,
@@ -239,6 +289,7 @@ def main() -> None:
     per = Counter(r["speaker_id"] for r in rows)
     wc = [r["words"] for r in rows]
     q = statistics.quantiles(wc, n=20)
+    cw = [len(r["context"].split()) for r in rows]
     over = sum(1 for w in wc if w > 150)
     capped = sum(min(v, 200) for v in per.values())
     ev = {r["speaker_id"] for r in rows if r["split"] == "eval"}
@@ -253,6 +304,16 @@ def main() -> None:
         f"- Speaker words per row: min {min(wc)}, 5% {q[0]:g}, median {statistics.median(wc):g}, "
         f"95% {q[-1]:g}, max {max(wc)}; over 150 words {over:,} ({over / len(wc):.1%})",
         f"- Rows with empty prior: {sum(1 for r in rows if not r['prior']):,}",
+        "- Context words: "
+        + ", ".join(
+            f"{k} {v:g}"
+            for k, v in zip(
+                ["min", "median", "95%", "max"],
+                [min(cw), statistics.median(cw), statistics.quantiles(cw, n=20)[-1], max(cw)],
+                strict=True,
+            )
+        )
+        + f"; no place found {sum(1 for r in rows if not any(r['context'].startswith(lbl) for _, lbl in PLACES)):,} rows",
         f"- Eval speakers {len(ev)} ({sum(1 for r in rows if r['split'] == 'eval'):,} rows)",
         "",
         "## Twenty random rows",
@@ -269,6 +330,7 @@ def main() -> None:
         lines += [
             f"### {r['conversation_id']} {r['speaker_id']} turns {r['turns']} ({r['words']} words)",
             f"Persona: {who}",
+            f"Context: {r['context']}",
             "",
             "Prior:",
             "```",

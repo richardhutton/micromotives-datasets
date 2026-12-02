@@ -176,3 +176,24 @@ and text shown together.
 - `prior` holds only others' turns between the speaker's first and last turn in the row.
 - Speakers outside the metadata table (UNKFEMALE etc.) appear in `prior` only.
 - Region is blank until towns are mapped to regions.
+
+## Change, 2 December 2026: context describes the row, not the recording
+
+Rich's bug report. `context` was the header's whole topic list (over 1,000 characters on
+SUVQ). It is now "{setting}; {topic}", at most about 15 words:
+- **Setting**, from the header's `rec_loc` and `relationships`, as a short phrase ("at home
+  with close family or friends").
+- **Topic of the stretch**: preferred, a topic of at most six words that the blanding model
+  writes from `prior` and `text`, stored as `topic`. Fallback until then: the first three
+  items of the header topics list.
+- The full header topic list stays out of the row; look it up by `conversation_id`.
+- Report: context length in words, and twenty rows showing context, prior and text.
+
+**How the build reads it** (`scripts/build_voice_bnc.py`):
+- `rec_loc` has 445 free-text values. An ordered list of patterns maps them to one of: at
+  home, at work, in a cafe, pub or restaurant, at a school or university, on a journey, on
+  holiday, out and about. A location naming only a town (19 values) gives no place.
+- `relationships` uses the BNC's own categories as recorded, so "Close family, partners, very
+  close friends" reads "with close family or friends", never "with family".
+- The fallback topic also splits on full stops (some headers are sentences) and keeps at most
+  10 words. Until `topic` is filled, context runs to 21 words at most (median 11).
