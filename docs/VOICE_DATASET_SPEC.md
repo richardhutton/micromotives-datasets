@@ -14,6 +14,19 @@ Build one master persona → text dataset from two sources, to train a single vo
 
 One file, one schema, one training run.
 
+### What the voice model is for (rich, 2 December 2026)
+
+1. **Chat with profiles.** It speaks as a profile (for example one of the 1,062 Innovation Panel
+   profiles). BNC teaches how people sound in conversation.
+2. **Quotes for experiment answers.** The experiment model answers the outcome. The voice model,
+   given persona, condition, outcome and the answer, writes the person's reason in their own
+   words. BES teaches this: its open-ended answers are real people's reasons in their own words.
+   Quotes written this way are added to the experiment dataset, labelled synthetic.
+3. **On-policy distillation.** The experiment model is then trained to give the answer and the
+   quote, with the voice model as teacher scoring its own outputs token by token. Token-level
+   distillation needs the two models to share a tokenizer, so the voice model is fine-tuned
+   from the same base model as the experiment model.
+
 ## Inputs
 
 **BNC2014**
