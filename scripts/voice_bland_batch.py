@@ -16,7 +16,8 @@ Stages, each resumable; state lives in data/processed/voice/bland/ (gitignored):
 - Failures (and rows where Haiku did not answer) are redone once with Sonnet 5.5 and checked
   again. A row failing twice gets no bland line: it gives a chat example only, never a
   restyle example built on a plain line that changes the meaning.
-- merge writes bnc_blanded.jsonl: each row with `bland`, `topic`, `bland_model` and the Jev
+- merge applies the 50% length guard (a plain line under half the original's words is
+  dropped) and writes bnc_blanded.jsonl: each row with `bland`, `topic`, `bland_model` and the Jev
   scores, and the context's topic replaced by the written topic.
 """
 
@@ -63,8 +64,15 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
     return [json.loads(line) for line in path.open(encoding="utf-8")] if path.exists() else []
 
 
+LENGTH_GUARD = 0.5  # a plain line under half the original's words has lost content (spec)
+
+
 def failed(rec: dict[str, Any]) -> bool:
     return rec.get("bland") is None or min(rec["all_points_kept"], rec["nothing_added"]) < THRESHOLD
+
+
+def too_short(bland: str, text: str) -> bool:
+    return len(bland.split()) < LENGTH_GUARD * len(text.split())
 
 
 def submit(which: str) -> None:
@@ -158,6 +166,9 @@ def merge() -> None:
         for i, base in rows.items():
             got = best.get(i)
             row = base
+            if got and too_short(got["bland"], base["text"]):
+                got = None
+                counts["length guard"] = counts.get("length guard", 0) + 1
             if got:
                 setting = row["context"].split(";")[0]
                 row = {

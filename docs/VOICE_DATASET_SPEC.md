@@ -492,11 +492,16 @@ build alone.
       "other, please specify" box for the information behind a constituency estimate, and is
       excluded.
     - A vote-reason row whose party is missing, "don't know" or a non-vote is dropped (241).
-11. **The blanding pass: designed 2 Dec, not yet run.** Claude Haiku 5.5 through the Batch API
-    (about $3), Sonnet 5.5 for pairs failing the meaning check (about $3 at a 5% failure rate),
-    Jev for the meaning check. The instruction is `PLAIN_INSTRUCTION` in `voice_format.py`, the
-    same one the run-time content step uses. Placeholders are kept and swearing stays in the
-    voice (`docs/VOICE_FORMAT.md`). Until it runs, BNC context uses the header's first topics.
+11. **The blanding pass: done 2 Dec** (`scripts/voice_bland_batch.py`). Haiku 5.5 through the
+    Batch API on all 13,733 BNC rows ($1.77); Jev failed 789 (5.7%); Sonnet 5.5 redid them
+    ($2.04) and rescued 407, of which the length guard then removed 11; 45 plain lines in all
+    were under half the original's words and were dropped. Result: 13,306 rows with a plain
+    line (12,910 Haiku, 396 Sonnet), 427 without (chat only). Plain lines are 86% of the
+    original's words (median); interjections fell from 5.8 to 0.9 per 100 words. Whole pass
+    with pilots and Jev: about $4.50. The written topic replaces the header topics in context.
+    Known leftovers: 24 plain lines still carry a sound marker such as [laughs]; 21 rows have
+    no topic (context is the setting alone). `eval_full` rows outside the headline eval have no
+    plain line, so per-group reporting covers chat only.
 
 ### After training
 
