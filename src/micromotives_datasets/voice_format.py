@@ -289,6 +289,10 @@ PLAIN_INSTRUCTION = "\n".join(
         " you know), false starts, repeated words, dialect spellings, slang and swearing"
         " (replace with a neutral word of the same meaning), and sound markers such as"
         " [laughs].",
+        "- Exclamations, reactions and backchannel (oh, ah, wow, yay, oh no, oh dear, right,"
+        " yeah, Jesus or God as an exclamation) are how they spoke. Drop them, unless one is"
+        " an answer the listener needs (a yes or no that answers a question): write that"
+        " plainly, once.",
         "- Keep placeholders for removed personal details exactly as written: [name], [place],"
         " [number], [address], [email], [date], [detail].",
         "- Use the earlier conversation only to understand what they meant. Never bring in"

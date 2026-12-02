@@ -154,10 +154,21 @@ swear in chat when the person would.
 - **Model: Claude Haiku 5.5** (rich, 2 December), run through the Batch API for the dataset.
   Pairs that fail the meaning check are redone once with Claude Sonnet 5.5.
 - **Output:** `{"bland": "...", "topic": "..."}`; the topic (at most six words) only for BNC.
-- **Meaning check:** Jev, for each pair: does the plain version keep every point and add
-  nothing? The threshold is set from a first sample.
-- **Cost:** about 20,000 Haiku calls, roughly $3 through the Batch API; Sonnet for failures,
-  roughly $3 if 5% fail; Jev for the meaning checks costs about $0.35 (about 400 input tokens a pair at $0.042 per million input tokens, output free; docs.typesafe.ai/pricing, 2 Dec 2026).
+- **Meaning check:** Jev asks two yes/no questions of each pair: every point kept, and nothing
+  added. A pair fails if either is under 0.2, and goes to Sonnet. Set on 2 December from a
+  calibration on 10 pilot pairs with broken copies made on purpose (`scripts/jev_plain_calibration.py`):
+  Jev scored every broken copy below its original, 10 of 10 both ways. Added content scored
+  0.03-0.08 against originals at 0.37-0.90. Dropped points (0.01-0.38) overlap a little with
+  faithful rewrites that leave out a small aside.
+- **Pilot (2 December, 50 rows).** The first instruction left most interjections in ("Oh Jesus",
+  "Yes, no", "Oh no, oh no"); Sonnet did the same, so the fix was the instruction, not the model.
+  A bullet on exclamations and backchannel took interjections in the plain lines from 100 to 4
+  (originals 223); plain lines are now 86% of the original's length (median). 6 of 50 pairs
+  fail the check, including one where "I bet you sighed" became "Yes, I sighed", which Jev
+  scored 0.08.
+- **Cost:** about 13,700 BNC rows (train and eval), about $1.80 on Haiku through the Batch API
+  (pilot: $0.00026 a row direct); Sonnet for the roughly 12% that fail, about $4 through the
+  Batch API (pilot: $0.005 a row direct); Jev for the meaning checks costs about $0.35 (about 400 input tokens a pair at $0.042 per million input tokens, output free; docs.typesafe.ai/pricing, 2 Dec 2026).
 
 **Placeholders stay in the plain line** (rich, 2 December). `[name]`, `[place]` and the rest are
 content: a specific person, a specific place. At run time the content step writes real names,
