@@ -455,9 +455,11 @@ build alone.
 
 10. **The BES half is not built.** The per-wave question wordings are not yet extracted for every
     question, and wave 18's wording is unconfirmed (`question_source: "label"`).
-11. **The blanding pass is not designed.** The model, the prompt, the meaning-check method and its
-    threshold are not chosen, and the cost is not priced. BNC's `topic` depends on this pass;
-    until then context uses the header's first topics, which often don't describe the stretch.
+11. **The blanding pass: designed 2 Dec, not yet run.** Claude Haiku 5.5 through the Batch API
+    (about $3), Sonnet 5.5 for pairs failing the meaning check (about $3 at a 5% failure rate),
+    Jev for the meaning check. The instruction is `PLAIN_INSTRUCTION` in `voice_format.py`, the
+    same one the run-time content step uses. Placeholders and swearing are open
+    (`docs/VOICE_FORMAT.md`). Until it runs, BNC context uses the header's first topics.
 
 ### After training
 
@@ -467,7 +469,7 @@ build alone.
 
 ## Still open
 
-1. **The blanding cost** for about 19,000 BNC rows, priced before anything runs.
+1. **The blanding cost** is agreed in principle (Haiku, about $3; Sonnet for failures, about $3). Jev's cost for the meaning check is not known here.
 
 ## Out of scope
 

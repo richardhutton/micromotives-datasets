@@ -264,3 +264,42 @@ def runtime_restyle_prompt(
     under the same instruction as the training bland lines (docs/VOICE_FORMAT.md)."""
     context = f"{setting}; {topic}" if topic else setting
     return restyle_prompt(persona, context, conversation, plain, CHAT_REGISTER)
+
+
+# --------------------------------------------------------------------------
+# the plain-English instruction: blanding in training AND the run-time content step
+# --------------------------------------------------------------------------
+
+# One instruction, one model, for both uses (rich, 2 Dec 2026), so the plain line the voice
+# model gets at run time looks like the bland lines it trained on. Two points are open for
+# rich (docs/VOICE_FORMAT.md): placeholders, and swearing.
+PLAIN_MODEL = "claude-haiku-5-5"
+PLAIN_FALLBACK_MODEL = "claude-sonnet-5-5"  # only for pairs that fail the meaning check
+
+# One bullet per line; the exact text sent is "\n".join(...), so wrapping here changes nothing.
+PLAIN_INSTRUCTION = "\n".join(
+    [
+        "Rewrite what this person said as plain, neutral standard English.",
+        "",
+        "- Keep every point they make, in the order they make it. Add nothing, drop nothing,"
+        " and don't summarise.",
+        "- Keep their perspective: first person stays first person, and questions stay questions.",
+        "- Remove what belongs to how they spoke, not what they meant: fillers (erm, like,"
+        " you know), false starts, repeated words, dialect spellings, slang and swearing"
+        " (replace with a neutral word of the same meaning), and sound markers such as"
+        " [laughs].",
+        "- Keep placeholders for removed personal details exactly as written: [name], [place],"
+        " [number], [address], [email], [date], [detail].",
+        "- Use the earlier conversation only to understand what they meant. Never bring in"
+        " anything that only someone else said.",
+        "- Write complete sentences, but no longer than needed. Don't add politeness, hedges"
+        " or explanation.",
+        "- If part of what they said is too fragmentary to follow, keep its content as plainly"
+        " as possible rather than guess.",
+    ]
+)
+
+TOPIC_INSTRUCTION = (
+    "Also give the topic of this stretch: at most six words naming what it is about, "
+    "taken from what was said."
+)

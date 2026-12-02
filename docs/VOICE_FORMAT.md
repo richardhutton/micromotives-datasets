@@ -141,6 +141,26 @@ wider family 263; colleagues 35; acquaintances 29; strangers 8. The default run-
 the one the model has heard least, so the export weights up the colleague, acquaintance and
 stranger recordings (rich, 2 December). The relationship labels stay as the BNC recorded them.
 
+## The plain-English instruction
+
+`PLAIN_INSTRUCTION` in `voice_format.py` is used twice: to write the bland lines for BNC rows in
+training, and as the run-time content step's final "say it plainly" step. Same text, same model,
+so the voice model's input at run time looks like what it trained on.
+
+- **Model: Claude Haiku 5.5** (rich, 2 December), run through the Batch API for the dataset.
+  Pairs that fail the meaning check are redone once with Claude Sonnet 5.5.
+- **Output:** `{"bland": "...", "topic": "..."}`; the topic (at most six words) only for BNC.
+- **Meaning check:** Jev, for each pair: does the plain version keep every point and add
+  nothing? The threshold is set from a first sample.
+- **Cost:** about 20,000 Haiku calls, roughly $3 through the Batch API; Sonnet for failures,
+  roughly $3 if 5% fail; Jev's per-call price is not known here.
+
+Two points in the instruction are open:
+1. **Placeholders.** It keeps `[name]` and the like, because they are content. At run time the
+   content step writes real names, so training shows `[name]` where chat shows "Sarah".
+2. **Swearing.** It replaces swearing with a neutral word, so the voice model learns to put it
+   back for people who swear, and profiles will swear in chat.
+
 ## Decisions on the run-time formats
 
 None at present. Decided on 2 December:
