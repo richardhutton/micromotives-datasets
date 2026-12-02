@@ -262,7 +262,11 @@ learned. But if it adds or drops a point, the restyle task teaches the model to 
 content. Reconstructing text from a paraphrase is known to cause invented content (TinyStyler,
 citing Jangra et al. 2022). So **every pair is checked automatically for meaning, not just a
 sample**, and pairs that fail are regenerated or dropped. A length guard rejects a bland under
-half the length of its text.
+half the length of its text. Fillers and repeats are only about a tenth of a typical BNC stretch
+(a median of 89% of its words are content), so a faithful bland should come out at roughly three
+quarters of the original or more, and the guard catches only gross losses; the meaning check
+catches the rest. After the pass, the report gives the bland-to-text length ratio across all
+rows, and anything that doesn't fit that picture is flagged (rich, 2 December).
 
 **BES rows get no bland line and no restyle task** (rich, 2 December). BES answers are typed
 into a form, so they are already close to standard English, and their voice lies in the choice
@@ -392,15 +396,19 @@ to keep the averages and lose the spread (Bisbee et al.).
 - **Quotes against real reasons.** Compare run-time quotes with real BES reasons for spread and
   wording, and check that each quote fits its answer and invents nothing outside the condition.
 
+## Decided on 2 December
+
+- **BNC weighting: yes.** Under-represented groups (older, no degree, not working) contribute more
+  rows per speaker and over-represented groups fewer, around the 40-row baseline. The resulting
+  mix is shown to rich before the build.
+- **Permissions: yes.** Training on BES's open-ended text and sending BNC text to a model for
+  blanding are both covered (rich).
+- **BNC cap: 40 rows per speaker** as the baseline.
+- **Length guard: 50%**, checked against the full length-ratio statistics after the pass.
+
 ## Still open
 
-1. **BNC skews young and educated.** 41% of speakers are 18–29 and 61% have a degree; only ten
-   are not working. Decide whether to weight BNC rows towards under-represented groups.
-2. **Permissions.** Is training a model on BES's open-ended text covered by what BES agreed? Is
-   sending BNC text to a model for blanding covered by the BNC's research licence?
-3. **The blanding cost**, once the final row count is fixed (about 19,000 BNC rows).
-4. **The BNC cap of 40 rows per speaker** needs confirming.
-5. **The bland length guard** (reject a bland under half the length of its text) needs confirming.
+1. **The blanding cost** for about 19,000 BNC rows, priced before anything runs.
 
 ## Out of scope
 
