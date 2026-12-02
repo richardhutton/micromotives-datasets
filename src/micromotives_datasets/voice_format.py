@@ -273,7 +273,7 @@ def runtime_restyle_prompt(
 # One instruction, one model, for both uses (rich, 2 Dec 2026), so the plain line the voice
 # model gets at run time looks like the bland lines it trained on. Swearing is neutralised
 # here so the voice model learns to put it back for people who swear (rich: "it's part of
-# English life"). Placeholders are open (docs/VOICE_FORMAT.md).
+# English life"). Placeholders are kept (rich).
 PLAIN_MODEL = "claude-haiku-5-5"
 PLAIN_FALLBACK_MODEL = "claude-sonnet-5-5"  # only for pairs that fail the meaning check
 

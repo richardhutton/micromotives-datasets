@@ -159,9 +159,10 @@ swear in chat when the person would.
 - **Cost:** about 20,000 Haiku calls, roughly $3 through the Batch API; Sonnet for failures,
   roughly $3 if 5% fail; Jev for the meaning checks costs about $0.35 (about 400 input tokens a pair at $0.042 per million input tokens, output free; docs.typesafe.ai/pricing, 2 Dec 2026).
 
-One point in the instruction is open:
-1. **Placeholders.** It keeps `[name]` and the like, because they are content. At run time the
-   content step writes real names, so training shows `[name]` where chat shows "Sarah".
+**Placeholders stay in the plain line** (rich, 2 December). `[name]`, `[place]` and the rest are
+content: a specific person, a specific place. At run time the content step writes real names,
+which the voice model passes through; it learns where names sit in a sentence from the
+placeholders, and copying a name across is easy.
 
 
 ## Decisions on the run-time formats

@@ -458,8 +458,8 @@ build alone.
 11. **The blanding pass: designed 2 Dec, not yet run.** Claude Haiku 5.5 through the Batch API
     (about $3), Sonnet 5.5 for pairs failing the meaning check (about $3 at a 5% failure rate),
     Jev for the meaning check. The instruction is `PLAIN_INSTRUCTION` in `voice_format.py`, the
-    same one the run-time content step uses. Placeholders and swearing are open
-    (`docs/VOICE_FORMAT.md`). Until it runs, BNC context uses the header's first topics.
+    same one the run-time content step uses. Placeholders are kept and swearing stays in the
+    voice (`docs/VOICE_FORMAT.md`). Until it runs, BNC context uses the header's first topics.
 
 ### After training
 
