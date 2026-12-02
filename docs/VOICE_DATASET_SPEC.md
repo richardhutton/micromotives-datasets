@@ -393,9 +393,6 @@ to keep the averages and lose the spread (Bisbee et al.).
 
 ## Still open
 
-1. **Five BNC occupations** have no work status yet: "Semi-Retired Manager"; "unemployed/ Some
-   part-time private TEFL teacher/ Semi-retired"; "student (just graduated)"; "Carer". (Paid care
-   work, or an unpaid carer?)
 2. **The town-to-region table** (`data/catalog/bnc2014_regions.json`) needs rich's check.
 3. **BNC skews young and educated.** 41% of speakers are 18–29 and 61% have a degree; only six
    are not working. Decide whether to weight BNC rows towards under-represented groups.
