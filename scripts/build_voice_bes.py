@@ -12,9 +12,12 @@ bes_report.md (gitignored: respondent text). Prints aggregate counts only.
 - Persona from the panel wave the answer was written in. Education alone is carried forward
   from the latest earlier wave when missing and the person is 25+ (`education_from_wave`).
 - Under-18s dropped; rows with no age at that wave are dropped too (adulthood unproven).
-- Selection: every answer of 8+ words; of 3-7 word answers, only wordings one person wrote
+- Pool: every answer of 8+ words; of 3-7 word answers, only wordings one person wrote
   (exact after lower-casing and stripping punctuation, and no near-duplicate by character
-  shingles), sampled to SHORT_TARGET. At most 15 rows per respondent, long answers first.
+  shingles). Written to bes_pool.jsonl.
+- Weighting (rich, 2 Dec 2026): the pool is sampled cell by cell (age band x education) to
+  raked shares that approach Census 2021, at about TARGET_WORDS for train; eval is weighted
+  the same way at the same proportion. Then at most 15 rows per respondent, long answers first.
 - Split: 5% of respondents held out, by SHA-256 of "bes:{id}".
 
     uv run scripts/build_voice_bes.py
@@ -43,7 +46,7 @@ OUT = REPO / "data" / "processed" / "voice"
 
 LONG_WORDS = 8
 MIN_WORDS = 3
-SHORT_TARGET = 44_000
+TARGET_WORDS = 1_060_000  # rich, 2 Dec 2026: weighted towards the census at about 1.06M words
 PER_PERSON = 15
 HOLDOUT = 0.05
 NEAR_DUP = 0.8  # Jaccard on character 4-gram shingles
@@ -133,6 +136,74 @@ def near_duplicates(texts: list[str], threshold: float = NEAR_DUP) -> set[int]:
                 if inter / (len(sh[i]) + len(sh[j]) - inter) >= threshold:
                     hit.update((i, j))
     return hit
+
+
+# Census 2021, England and Wales adults, as in scripts/select_voice_bnc.py (ten-year age bands
+# split from the census's own bands, so approximate).
+TARGETS: dict[str, dict[str, float]] = {
+    "age_band": {
+        "18-29": 10.5 + 17.1 / 2,
+        "30-39": 17.1 / 2 + 16.4 / 2,
+        "40-49": 16.4 / 2 + 16.8 / 2,
+        "50-59": 16.8 / 2 + 15.9 / 2,
+        "60-69": 15.9 / 2 + 23.4 * 0.30,
+        "70+": 23.4 * 0.70,
+    },
+    "education": {
+        "Degree or other higher education": 34.7,
+        "A level or equivalent": 17.3,
+        "GCSE or below": 12.3 + 9.6 + 5.4 + 2.8 + 17.9,
+    },
+}
+CELL_FIELDS = ("age_band", "education")
+
+
+def cell_factors(
+    cell_words: dict[tuple[Any, ...], int],
+    total_words: float,
+    targets: dict[str, dict[str, float]] = TARGETS,
+    rounds: int = 200,
+) -> dict[tuple[Any, ...], float]:
+    """The share of each (age band, education) cell's words to keep, raked so the kept words
+    approach the census shares and sum to `total_words`. A share never exceeds 1: a cell
+    cannot give more than it has, which is where the census stops being reachable."""
+    f = dict.fromkeys(cell_words, 1.0)
+    for _ in range(rounds):
+        for i, field in enumerate(CELL_FIELDS):
+            t = targets[field]
+            tot: dict[Any, float] = defaultdict(float)
+            for k, w in cell_words.items():
+                if k[i] in t:
+                    tot[k[i]] += f[k] * w
+            got, tsum = sum(tot.values()), sum(t.values())
+            for k in cell_words:
+                if k[i] in t and tot[k[i]]:
+                    f[k] *= ((t[k[i]] / tsum) / (tot[k[i]] / got)) ** 0.5
+        cur = sum(f[k] * w for k, w in cell_words.items())
+        f = {k: min(1.0, v * total_words / cur) for k, v in f.items()}
+    return f
+
+
+def weighted_pick(
+    rows: list[dict[str, Any]], total_words: float, seed: int = SEED
+) -> list[dict[str, Any]]:
+    """Rows sampled cell by cell to the raked shares, in a fixed shuffled order."""
+    cells: dict[tuple[Any, ...], list[dict[str, Any]]] = defaultdict(list)
+    for r in rows:
+        cells[tuple(r["persona"][f] for f in CELL_FIELDS)].append(r)
+    cw = {k: sum(words(r["text"]) for r in rs) for k, rs in cells.items()}
+    f = cell_factors(cw, total_words)
+    out = []
+    for k, rs in sorted(cells.items(), key=lambda kv: str(kv[0])):
+        rs = rs[:]
+        random.Random(f"{seed}:{k}").shuffle(rs)
+        budget, used = f[k] * cw[k], 0
+        for r in rs:
+            if used >= budget:
+                break
+            out.append(r)
+            used += words(r["text"])
+    return out
 
 
 def split_of(pid: str) -> str:
@@ -329,12 +400,23 @@ def main() -> None:
     single = [r for r in short if key_count[norm(r["text"])] == 1]
     near = near_duplicates([r["text"] for r in single])
     unique_short = [r for i, r in enumerate(single) if i not in near]
-    rng = random.Random(SEED)
-    rng.shuffle(unique_short)
-    short_pool = unique_short[:SHORT_TARGET]
+    OUT.mkdir(parents=True, exist_ok=True)
+    with (OUT / "bes_pool.jsonl").open("w", encoding="utf-8") as fh:
+        for r in long + unique_short:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    pool = long + unique_short
+    ptrain = [r for r in pool if r["split"] == "train"]
+    peval = [r for r in pool if r["split"] == "eval"]
+    eval_words = (
+        TARGET_WORDS
+        * sum(words(r["text"]) for r in peval)
+        / max(1, sum(words(r["text"]) for r in ptrain))
+    )
+    picked = weighted_pick(ptrain, TARGET_WORDS) + weighted_pick(peval, eval_words)
+    short_pool = [r for r in picked if words(r["text"]) < LONG_WORDS]
 
     by: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    for r in long + short_pool:
+    for r in picked:
         by[r["speaker_id"]].append(r)
     selected: list[dict[str, Any]] = []
     capped = 0
@@ -364,7 +446,7 @@ def main() -> None:
         f"Answers kept after filtering: {len(rows):,} ({len(long):,} of 8+ words, "
         f"{len(short):,} of 3-7).",
         f"Short answers: {len(single):,} single-use wordings, {len(near):,} of them with a "
-        f"near-duplicate, {len(unique_short):,} left, {len(short_pool):,} sampled.",
+        f"near-duplicate, {len(unique_short):,} left; {len(short_pool):,} picked by the weighting.",
         f"Per-person cap of {PER_PERSON}: {capped:,} rows removed.",
         f"Selected: {len(selected):,} rows, {wc(selected):,} words, "
         f"{len(by):,} respondents. Train {len(tr):,} rows ({wc(tr):,} words); "

@@ -473,12 +473,19 @@ build alone.
 10. **BES half built 2 Dec (`scripts/build_voice_bes.py`, questions in
     `data/catalog/bes_voice_questions.json`).** 129,057 rows, 1.50M words, 55,653 respondents
     (eval 6,772 rows from 2,771 respondents); 39,115 rows carry a closed answer. BNC (1.39M) and
-    BES (1.50M) are close, so no evening up is needed. Still open:
+    BES (1.50M) are close, so no evening up is needed. **Weighted 2 Dec (rich):** BES is now
+    sampled by age band and education towards Census 2021 at about 1.06M words, as BNC was:
+    110,748 rows, 1.09M words, 51,364 respondents (eval 5,670 rows). Aged 18-29 went from 9% to
+    15% (census 19%; the young give few answers, so the census is reachable only at about
+    0.8M words), 60+ from 47% to 33%, GCSE or below from 27% to 43%. Still open:
     - **Held back for want of a question (rich: no question, no row).** About 14,000 answers of
       8+ words: what changed your view in waves 18, 19, 28 and 29; the EU leavers/remainers
       things (W7); long-run issue (W25); global issues (W23); vaccine fears (W22). Their wording
       is in neither the codebook nor the waves 1-20 questionnaire. The per-wave questionnaires
-      need a free BES login; if rich downloads them, these can be added.
+      need a free BES login; if rich downloads them, these can be added. Checked 2 Dec: the
+      wave downloads (.sav) carry only short labels, and BES's documentation PDFs are combined
+      codebooks with the same gaps, so the published material is exhausted. Only an email to
+      BES could recover these.
     - **Wave 18 vote reasons** (18,589 rows) use the variable label as the wording
       (`question_source: "label"`), to be confirmed from the same questionnaires.
     - `conwinreasonopen` was listed here as "why a party will win" by mistake: it is the

@@ -68,3 +68,32 @@ def test_every_built_question_has_wording_for_each_wave_and_no_held_back_one() -
         assert spec["source"] in {"questionnaire", "label"}
     assert "conwinreasonopen" not in QCAT["questions"]
     assert 18 not in QCAT["questions"]["changeViewDetail"]["waves"]
+
+
+T2 = {"age_band": {"young": 50, "old": 50}, "education": {"deg": 50, "gcse": 50}}
+
+
+def test_cell_factors_reach_targets_when_supply_allows() -> None:
+    cw = {
+        ("young", "deg"): 1000,
+        ("young", "gcse"): 1000,
+        ("old", "deg"): 3000,
+        ("old", "gcse"): 3000,
+    }
+    f = b.cell_factors(cw, 2000, T2)
+    kept = {k: f[k] * w for k, w in cw.items()}
+    young = kept[("young", "deg")] + kept[("young", "gcse")]
+    assert abs(sum(kept.values()) - 2000) < 1
+    assert abs(young / 2000 - 0.5) < 0.01
+
+
+def test_cell_factors_never_exceed_what_a_cell_has() -> None:
+    cw = {
+        ("young", "deg"): 100,
+        ("young", "gcse"): 100,
+        ("old", "deg"): 3000,
+        ("old", "gcse"): 3000,
+    }
+    f = b.cell_factors(cw, 2000, T2)
+    assert all(0 < v <= 1.0 for v in f.values())
+    assert f[("young", "deg")] == 1.0  # the thin group gives everything it has
