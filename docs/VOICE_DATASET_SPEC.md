@@ -446,8 +446,13 @@ build alone.
 6. **Drafted 2 Dec in `voice_format.py`.** The persona-line template was not written. Step 8 says one fixed template; it does not
    exist yet.
 7. **Field dropout: done (2 Dec), 30% for ethnicity and marital status on BES rows, 10% for other fields.**
-8. **The BNC weighting is agreed in principle but not designed.** How many rows each group gets is
-   to be worked out and shown to rich before the build.
+8. **BNC weighting: option A chosen (rich, 2 Dec).** Per-speaker quotas raked towards Census 2021
+   on age band and education (age bands split from the census's own bands, so approximate); every
+   colleague, acquaintance and stranger row taken first. About 13.4k train rows, 1.43M words:
+   18-29 39%→22%, degree 64%→48%, GCSE or below 11%→31% (census 48%; capped by BNC's 70 such
+   speakers). If BNC (1.4M) and BES (1.8M) need evening up, take fewer BES short answers rather
+   than adding BNC rows back. For more GCSE-or-below speech later, the Spoken BNC1994 is the
+   candidate source (not to be touched now). Region table shown to rich before the build.
 9. **BNC is missing whole fields.** No BNC speaker has ethnicity or marital status, and 67 of 630
    have no region. Field dropout makes this tolerable; it does not fill the gap.
 
