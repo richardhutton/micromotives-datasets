@@ -458,7 +458,12 @@ build alone.
    (one speaker) is dropped. Built by `scripts/select_voice_bnc.py`
    (`data/processed/voice/bnc_selected.jsonl`): 13,017 train rows, 1.39M words, 602 speakers; the
    cap cut 418 rows from 10 speakers in Wales, the North East, the East Midlands, Yorkshire and
-   the Humber, and the South West. Eval speakers are kept whole.
+   the Humber, and the South West. Eval (5% of speakers by hash, 27 speakers): the headline eval
+   is quota-matched the same way (716 rows, 5.2% of rows; no region cap, as most regions have
+   one or two eval speakers); all 2,769 of their rows are kept as `eval_full`
+   (`bnc_eval_full.jsonl`), used only for per-group reporting (rich). With 27 speakers the
+   headline eval matches the training mix only roughly (one speaker aged 70+, four with GCSE or
+   below).
 9. **BNC is missing whole fields.** No BNC speaker has ethnicity or marital status, and 67 of 630
    have no region. Field dropout makes this tolerable; it does not fill the gap.
 

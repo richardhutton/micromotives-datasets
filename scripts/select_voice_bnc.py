@@ -1,7 +1,8 @@
 """Choose the BNC training rows for the voice dataset: option A (rich, 2 Dec 2026).
 
 Reads data/processed/voice/bnc_rows.jsonl (scripts/build_voice_bnc.py) and writes
-data/processed/voice/bnc_selected.jsonl plus bnc_selection_report.md (both gitignored).
+data/processed/voice/bnc_selected.jsonl (train + quota-matched eval), bnc_eval_full.jsonl and
+bnc_selection_report.md (all gitignored).
 
 1. **Quotas.** Each train speaker's row quota starts at 40 and is raked towards Census 2021
    (England and Wales adults) on age band and education, weights kept within 0.25-4, at least
@@ -13,7 +14,11 @@ data/processed/voice/bnc_selected.jsonl plus bnc_selection_report.md (both gitig
    trimming one speaker shrinks the region's total.
 4. **Northern Ireland** (one speaker) is dropped (rich).
 
-Eval speakers (split "eval") are left out of the weighting and kept whole.
+Eval speakers (split "eval", 5% of speakers by hash) go through the same quotas and setting
+order, raked on their own, to give the headline eval set with the training mix (rich, 2 Dec).
+The region cap is not applied to them: with 27 speakers most regions have one or two, and a 15%
+cap would empty them. All their rows are also written whole to bnc_eval_full.jsonl, used only
+for per-group reporting (rich).
 
     uv run scripts/select_voice_bnc.py
 """
@@ -158,9 +163,22 @@ def main() -> None:
     after = region_cap(before, region)
     selected = [r for s in by for r in order[s][: after[s]]]
 
+    eby: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in evals:
+        eby[r["speaker_id"]].append(r)
+    epersona = {s: rs[0]["persona"] for s, rs in eby.items()}
+    eorder = {s: ordered(rs, s) for s, rs in eby.items()}
+    equota = quotas({s: len(rs) for s, rs in eby.items()}, epersona)
+    eval_rows = [
+        r for s, rs in eby.items() for r in eorder[s][: take(sum(map(unfamiliar, rs)), equota[s])]
+    ]
+
     with (VOICE / "bnc_selected.jsonl").open("w", encoding="utf-8") as fh:
-        for r in selected + evals:
+        for r in selected + eval_rows:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
+    with (VOICE / "bnc_eval_full.jsonl").open("w", encoding="utf-8") as fh:
+        for r in evals:
+            fh.write(json.dumps({**r, "split": "eval_full"}, ensure_ascii=False) + "\n")
 
     def words(rs: list[dict[str, Any]]) -> int:
         return sum(len(r["text"].split()) for r in rs)
@@ -169,7 +187,10 @@ def main() -> None:
         "# BNC selection (option A)",
         "",
         f"Train: {len(selected):,} rows, {words(selected):,} words, {len(by)} speakers. "
-        f"Eval kept whole: {len(evals):,} rows. Northern Ireland dropped.",
+        f"Eval (headline, quota-matched): {len(eval_rows):,} rows, {words(eval_rows):,} words, "
+        f"{len(eby)} speakers ({100 * len(eval_rows) / (len(selected) + len(eval_rows)):.1f}% "
+        f"of rows). eval_full (per-group reporting only): {len(evals):,} rows. "
+        "Northern Ireland dropped.",
         "",
         "Census age bands are approximate (ten-year bands split from the census's own).",
         "",
