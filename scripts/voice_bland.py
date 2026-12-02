@@ -37,7 +37,8 @@ PRICES = {vf.PLAIN_MODEL: (0.10 / 1e6, 0.50 / 1e6), vf.PLAIN_FALLBACK_MODEL: (2 
 JEV_PRICE_IN = 0.042 / 1e6
 
 
-def bland_one(client: anthropic.Anthropic, row: dict[str, Any], model: str) -> dict[str, Any]:
+def request_params(row: dict[str, Any], model: str) -> dict[str, Any]:
+    """The Messages API parameters for one row; the same for direct calls and the Batch API."""
     conv = vf.relabel_speakers(row["prior"])
     system = f"{vf.PLAIN_INSTRUCTION}\n\n{vf.TOPIC_INSTRUCTION}"
     if model == vf.PLAIN_MODEL:
@@ -51,23 +52,35 @@ def bland_one(client: anthropic.Anthropic, row: dict[str, Any], model: str) -> d
         # models.md): thinking off via "between_tools" at low effort, and asked to use the tool.
         extra = {"thinking": {"type": "between_tools"}, "output_config": {"effort": "low"}}
         system += f"\n\nAnswer by calling {vf.PLAIN_TOOL['name']}."
-    msg = client.messages.create(
-        model=model,
-        max_tokens=2000,
-        system=system,
-        tools=[cast(Any, vf.PLAIN_TOOL)],
-        messages=[{"role": "user", "content": vf.plain_request(conv, row["text"])}],
+    return {
+        "model": model,
+        "max_tokens": 2000,
+        "system": system,
+        "tools": [vf.PLAIN_TOOL],
+        "messages": [{"role": "user", "content": vf.plain_request(conv, row["text"])}],
         **extra,
-    )
-    out = next(b.input for b in msg.content if b.type == "tool_use")
+    }
+
+
+def parse(msg: Any) -> dict[str, Any] | None:
+    """The tool call's bland and topic, or None when the model did not call the tool."""
+    out = next((b.input for b in msg.content if b.type == "tool_use"), None)
+    if not out or not out.get("bland"):
+        return None
     return {
         "bland": out["bland"],
-        "topic": out["topic"],
+        "topic": out.get("topic"),
         "stop_reason": msg.stop_reason,
         "in_tokens": msg.usage.input_tokens,
         "out_tokens": msg.usage.output_tokens,
-        "conversation": "\n".join(conv),
     }
+
+
+def bland_one(client: anthropic.Anthropic, row: dict[str, Any], model: str) -> dict[str, Any]:
+    msg = client.messages.create(**cast(Any, request_params(row, model)))
+    out = parse(msg)
+    assert out is not None, "no tool call"
+    return {**out, "conversation": "\n".join(vf.relabel_speakers(row["prior"]))}
 
 
 def main() -> None:
