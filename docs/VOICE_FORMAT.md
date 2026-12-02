@@ -55,6 +55,29 @@ Task: restyle
 ```
 Target: the same `text`. Built only when the row has a `bland` line, so never for BES.
 
+### Chat at run time is restyle (rich, 2 December)
+
+The voice model doesn't know a profile's real views: its prompt carries only the persona and the
+conversation. So chat runs in two steps, and the second is this restyle prompt:
+
+1. **Content.** A model that knows the profile's real record (its survey answers and the
+   experiments the topic matching pulls in) decides *what* this person would say, in plain
+   English.
+2. **Voice.** `runtime_restyle_prompt(persona, conversation, plain, setting, topic)` asks the voice
+   model to say it the way this person would. It has exactly the shape of the BNC restyle
+   examples, so the facts come from the person's record and the voice from real speech. This is
+   what the dataset was for from the start: translating standard English into English voice.
+
+**The plain line at run time must look like the bland lines in training.** The bland lines are
+written by the blanding model under one instruction (neutral standard English, no fillers, every
+point kept, nothing added). If the content step writes plain text in a different style (longer,
+more formal, in lists), the voice model gets input unlike what it learned from. So the content
+step's final "say it plainly" instruction is the blanding instruction itself, run by the same
+model. Both live in one place when the blanding pass is built.
+
+`runtime_chat_prompt` (chat without a plain line) stays for turns that need no facts from the
+record, such as small talk, but restyle is the main chat path.
+
 ## Quote: BES rows, and quotes at run time
 
 With the person's closed answer:
@@ -118,11 +141,12 @@ wider family 263; colleagues 35; acquaintances 29; strangers 8. The default run-
 the one the model has heard least, so the export weights up the colleague, acquaintance and
 stranger recordings (rich, 2 December). The relationship labels stay as the BNC recorded them.
 
-## Open, for rich
+## Decisions on the run-time formats
 
-1. **Markers at run time.** The model will write `[laughs]` and the like in chat. Show them, turn
-   them into something else, or strip them before display?
-2. **Condition length.** An experiment condition is usually much longer than a BES question. The
-   quote prompt has the right shape, but whether the model copes with long questions has to be
-   tested on held-out data before it is relied on.
-3. **Restyle at run time** still needs a source of plain content (Known gaps, item 5).
+None at present. Decided on 2 December:
+- **Markers in chat output** are kept in what the model writes; the app decides how to show them
+  (for example *(laughs)*).
+- **Long experiment conditions in quotes** are tested on held-out experiment rows (condition,
+  outcome and a real answer) before quotes are switched on: each quote must fit its answer and
+  invent nothing outside the condition.
+- **Restyle at run time** gets its plain content from the content step above.

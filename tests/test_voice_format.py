@@ -194,3 +194,13 @@ def test_runtime_chat_uses_the_chosen_setting_and_default() -> None:
     chosen = vf.runtime_chat_prompt(FULL, conv, setting="with colleagues", topic="the new rota")
     assert "Context: with colleagues; the new rota\n" in chosen
     assert chosen.endswith("Speaker 1: hello, how are you?\nTask: reply")
+
+
+def test_runtime_restyle_has_the_trained_restyle_shape() -> None:
+    conv = ["Speaker 1: what do you think about the NHS?"]
+    run = vf.runtime_restyle_prompt(FULL, conv, "I think it is underfunded.", topic="the NHS")
+    trained = vf.restyle_prompt(
+        FULL, "talking with a stranger; the NHS", conv, "I think it is underfunded.", "spoken"
+    )
+    assert run == trained
+    assert run.endswith("Plain: I think it is underfunded.\nTask: restyle")

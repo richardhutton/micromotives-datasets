@@ -39,7 +39,7 @@ simulated.
 | Source | Task | What the model learns | Used for |
 |---|---|---|---|
 | BNC | generate | Given who the speaker is, the setting and topic, and what the others just said, produce what they said next, with real speech habits (fillers, false starts, `[laughs]`, trailing off). | chat |
-| BNC | restyle | Given the plain content, say it the way this person said it. | chat: when a profile has something specific to say (its own survey answer, how it answered an experiment), the content is supplied and the model voices it |
+| BNC | restyle | Given the plain content, say it the way this person said it. | chat at run time: a content step that knows the profile's real answers writes what they would say in plain English, and the voice model says it in their voice (`docs/VOICE_FORMAT.md`) |
 | BES | generate | Given who the person is and the question (plus the party, for vote questions), write their own reason: what they focus on, the words they choose, how long and blunt they are. | run-time quotes, and opinion turns in chat |
 
 BES has no restyle task. Its answers were typed into a form in fairly standard English, so a
@@ -251,7 +251,7 @@ publishes each wave's questionnaire, so these are to be confirmed and replaced.
 
 ## Step 5: Bland text
 
-**BNC rows only.** For every BNC row, a model writes a plain version of `text`: same meaning, neutral standard English,
+**BNC rows only.** The blanding instruction is also the run-time content step's "say it plainly" instruction, run by the same model, so the plain text the voice model gets in chat looks like what it trained on. For every BNC row, a model writes a plain version of `text`: same meaning, neutral standard English,
 no dialect, slang, fillers, false starts or markers. It goes in `bland`. For BNC rows the same
 pass writes `topic`.
 
@@ -435,10 +435,11 @@ build alone.
    get, or what goes in the context when there is no recording setting.
 4. **Drafted 2 Dec: chat is spoken, quotes written.** Register at run time was not set. Chat should presumably be `spoken` and quotes `written`,
    but this is not written down or tested.
-5. **Restyle at run time has no source of plain content.** The design says a profile's own survey
-   answers or experiment answers can be supplied as plain content for the model to voice. Those
-   are question-and-answer pairs, not plain sentences. Nothing says who turns them into the plain
-   line, or how.
+5. **Solved 2 Dec: chat at run time is restyle.** A content step that knows the profile's real
+   record writes what the person would say in plain English; the voice model restyles it
+   (`runtime_restyle_prompt`). Its plain line must be written under the same instruction, by the
+   same model, as the training bland lines. Before this, restyle at run time had no source of
+   plain content, and chat replies could not reflect the profile's real views.
 
 ### In the training examples
 

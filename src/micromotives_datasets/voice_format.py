@@ -249,3 +249,18 @@ def runtime_chat_prompt(
     when known, follows it as in training ("setting; topic")."""
     context = f"{setting}; {topic}" if topic else setting
     return chat_prompt(persona, context, conversation, CHAT_REGISTER)
+
+
+def runtime_restyle_prompt(
+    persona: dict[str, Any],
+    conversation: list[str],
+    plain: str,
+    setting: str = CHAT_CONTEXT,
+    topic: str | None = None,
+) -> str:
+    """Chat at run time, step two. The content step (a model that knows the profile's real
+    answers) has decided WHAT the person says, in plain English; this asks the voice model to
+    say it the way they would. Same shape as the BNC restyle examples. `plain` must be written
+    under the same instruction as the training bland lines (docs/VOICE_FORMAT.md)."""
+    context = f"{setting}; {topic}" if topic else setting
+    return restyle_prompt(persona, context, conversation, plain, CHAT_REGISTER)
