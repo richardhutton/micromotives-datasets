@@ -15,6 +15,8 @@ PROFILES = sorted(
     (Path(__file__).resolve().parents[1] / "data" / "profiles" / "panel").glob("ip_*.json")
 )
 
+NONE: dict[str, float] = {}
+
 FULL = {
     "age_band": "40-49",
     "gender": "female",
@@ -116,7 +118,7 @@ def test_no_corpus_code_reaches_a_prompt() -> None:
         "text": "no it was freezing",
         "bland": "No, it was very cold.",
     }
-    exs = vf.training_examples(row, random.Random(0), dropout=0.0)
+    exs = vf.training_examples(row, random.Random(0), NONE)
     assert [e["task"] for e in exs] == ["chat", "restyle"]
     for e in exs:
         assert "S0235" not in e["prompt"] and "UNK" not in e["prompt"]
@@ -134,7 +136,7 @@ def test_bnc_row_without_bland_gives_chat_only() -> None:
         "prior": "",
         "text": "t",
     }
-    exs = vf.training_examples(row, random.Random(0), dropout=0.0)
+    exs = vf.training_examples(row, random.Random(0), NONE)
     assert [e["task"] for e in exs] == ["chat"]
     assert "Conversation:" not in exs[0]["prompt"]
 
@@ -148,9 +150,11 @@ def test_bes_quote_explains_with_answer_and_writes_without() -> None:
         "prior": "",
         "text": "t",
     }
-    with_answer = vf.training_examples({**base, "answer": "Conservative"}, random.Random(0), 0.0)[0]
+    with_answer = vf.training_examples({**base, "answer": "Conservative"}, random.Random(0), NONE)[
+        0
+    ]
     assert with_answer["prompt"].endswith("Question: Q?\nAnswer: Conservative\nTask: explain")
-    without = vf.training_examples(base, random.Random(0), 0.0)[0]
+    without = vf.training_examples(base, random.Random(0), NONE)[0]
     assert without["prompt"].endswith("Question: Q?\nTask: write")
 
 
@@ -164,11 +168,23 @@ def test_runtime_quote_has_the_trained_shape() -> None:
 
 
 def test_dropout_blanks_only_filled_fields_and_rate_zero_is_identity() -> None:
-    assert vf.drop_fields(FULL, 0.0, random.Random(1)) == FULL
-    every = vf.drop_fields(FULL, 1.0, random.Random(1))
+    assert vf.drop_fields(FULL, NONE, random.Random(1)) == FULL
+    every = vf.drop_fields(FULL, dict.fromkeys(FULL, 1.0), random.Random(1))
     assert all(v is None for v in every.values())
     thin = {**FULL, "ethnicity": None}
-    assert vf.drop_fields(thin, 0.0, random.Random(1))["ethnicity"] is None
+    assert vf.drop_fields(thin, NONE, random.Random(1))["ethnicity"] is None
+
+
+def test_dropout_rates_are_higher_for_bes_only_fields_on_bes_rows() -> None:
+    bes, bnc = vf.dropout_rates("bes"), vf.dropout_rates("bnc")
+    assert bes["ethnicity"] == bes["marital_status"] == 0.30
+    assert bes["age_band"] == bnc["ethnicity"] == bnc["region"] == 0.10
+    # Over many BES rows, ethnicity is dropped about three times as often as age band.
+    rng = random.Random(7)
+    kept = [vf.drop_fields(FULL, bes, rng) for _ in range(20000)]
+    eth = sum(p["ethnicity"] is None for p in kept) / len(kept)
+    age = sum(p["age_band"] is None for p in kept) / len(kept)
+    assert 0.28 < eth < 0.32 and 0.08 < age < 0.12
 
 
 def test_runtime_chat_uses_the_chosen_setting_and_default() -> None:

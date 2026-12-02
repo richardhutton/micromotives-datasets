@@ -100,9 +100,16 @@ The experiment model is unaffected: it keeps the exact age and the profile's own
 
 ## Field dropout
 
-`drop_fields(persona, rate, rng)` blanks each filled field with probability `rate`, applied when
-the training examples are written. Without it, having ethnicity and marital status would mark a
-row as BES, since BNC never records them. The rate is not chosen yet.
+Applied when the training examples are written (`dropout_rates`, `drop_fields`; rich, 2
+December):
+- **30%** for ethnicity and marital status on BES rows. BNC never records them and BES always
+  does, so without this their presence would mark a row as a written BES answer, and every
+  profile (which always has them) would pull chat towards BES style.
+- **10%** for every other field, on every row: light practice for real personas with a gap,
+  kept low because each dropped field is information lost.
+
+Check after training: the same profile with and without ethnicity and marital status should give
+the same style. If it doesn't, raise the BES rate.
 
 ## Settings the model has seen little of
 
@@ -113,10 +120,9 @@ stranger recordings (rich, 2 December). The relationship labels stay as the BNC 
 
 ## Open, for rich
 
-1. **The dropout rate.**
-2. **Markers at run time.** The model will write `[laughs]` and the like in chat. Show them, turn
+1. **Markers at run time.** The model will write `[laughs]` and the like in chat. Show them, turn
    them into something else, or strip them before display?
-3. **Condition length.** An experiment condition is usually much longer than a BES question. The
+2. **Condition length.** An experiment condition is usually much longer than a BES question. The
    quote prompt has the right shape, but whether the model copes with long questions has to be
    tested on held-out data before it is relied on.
-4. **Restyle at run time** still needs a source of plain content (Known gaps, item 5).
+3. **Restyle at run time** still needs a source of plain content (Known gaps, item 5).

@@ -109,13 +109,28 @@ def persona_from_profile(facts: dict[str, Any], xw: dict[str, Any] | None = None
     }
 
 
-def drop_fields(persona: dict[str, Any], rate: float, rng: random.Random) -> dict[str, Any]:
-    """Field dropout for training: blank each filled field with probability `rate`.
+# Field dropout rates (rich, 2 Dec 2026). BNC never records ethnicity or marital status while
+# BES and the profiles always do, so on BES rows those two are dropped often enough that having
+# them stops meaning "written BES answer". Every other field is dropped lightly everywhere, as
+# practice for real personas with a gap. Checked after training: the same profile with and
+# without the two fields should give the same style; if not, raise the BES rate.
+DROPOUT_BES_ONLY_FIELDS = 0.30
+DROPOUT_OTHER = 0.10
+BES_ONLY_FIELDS = ("ethnicity", "marital_status")
 
-    Ethnicity and marital status exist for BES and the profiles but never for BNC, so without
-    this their presence alone would mark a row as written BES. The rate is not yet chosen.
-    """
-    return {k: (None if v and rng.random() < rate else v) for k, v in persona.items()}
+
+def dropout_rates(source: str) -> dict[str, float]:
+    return {
+        f: DROPOUT_BES_ONLY_FIELDS if source == "bes" and f in BES_ONLY_FIELDS else DROPOUT_OTHER
+        for f in PERSONA_FIELDS
+    }
+
+
+def drop_fields(
+    persona: dict[str, Any], rates: dict[str, float], rng: random.Random
+) -> dict[str, Any]:
+    """Field dropout for training: blank each filled field with its own probability."""
+    return {k: (None if v and rng.random() < rates.get(k, 0.0) else v) for k, v in persona.items()}
 
 
 # --------------------------------------------------------------------------
@@ -184,11 +199,12 @@ def quote_prompt(
 
 
 def training_examples(
-    row: dict[str, Any], rng: random.Random, dropout: float
+    row: dict[str, Any], rng: random.Random, rates: dict[str, float] | None = None
 ) -> list[dict[str, str]]:
     """The examples one dataset row produces: chat (+ restyle when a bland line exists) for
     BNC, quote for BES. The target is always the person's own words."""
-    persona = drop_fields(row["persona"], dropout, rng)
+    rates = dropout_rates(row["source"]) if rates is None else rates
+    persona = drop_fields(row["persona"], rates, rng)
     if row["source"] == "bnc":
         conv = relabel_speakers(row["prior"])
         out = [

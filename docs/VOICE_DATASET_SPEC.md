@@ -444,7 +444,7 @@ build alone.
 
 6. **Drafted 2 Dec in `voice_format.py`.** The persona-line template was not written. Step 8 says one fixed template; it does not
    exist yet.
-7. **Field dropout is implemented (`drop_fields`); its rate is not chosen.**
+7. **Field dropout: done (2 Dec), 30% for ethnicity and marital status on BES rows, 10% for other fields.**
 8. **The BNC weighting is agreed in principle but not designed.** How many rows each group gets is
    to be worked out and shown to rich before the build.
 9. **BNC is missing whole fields.** No BNC speaker has ethnicity or marital status, and 67 of 630
