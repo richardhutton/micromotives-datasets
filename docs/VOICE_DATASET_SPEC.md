@@ -214,3 +214,43 @@ was cut, `prior` starts with a single line `[...]`.
 Report: prior words before and after the cap, share of rows capped, and text words as a share
 of context + prior + text. When the last turn alone passes 250 words, nothing is kept and
 `prior` is just `[...]` (10 rows).
+
+## Change, 2 December 2026: one fixed spelling for every bracketed marker
+
+Rich's feature request. Markers are ordinary text to the tokenizer, so each has exactly one
+spelling: lowercase, square brackets, third-person present, a word of its own, never attached
+to a word. No marker is invented for anything not in the source markup.
+
+| Source markup | Output |
+|---|---|
+| `<vocal desc="laugh"/>` | [laughs] |
+| `<vocal desc="cough"/>` | [coughs] |
+| `<vocal desc="sigh"/>` | [sighs] |
+| `<vocal desc="yawn"/>` | [yawns] |
+| `<vocal desc="gasp"/>` | [gasps] |
+| `<vocal desc="sneeze"/>` | [sneezes] |
+| `<vocal desc="whistle"/>` | [whistles] |
+| `<vocal desc="misc"/>` | drop |
+| `<anon type="name"/>` | [name] (all nameType values) |
+| `<anon type="place"/>` | [place] |
+| `<anon type="telephoneNumber"/>` | [number] |
+| `<anon type="address"/>` | [address] |
+| `<anon type="email"/>` | [email] |
+| `<anon type="dateOfBirth"/>` | [date] |
+| all other `<anon>` types | [detail] |
+| `<unclear>word</unclear>` | the word |
+| `<unclear/>` | drop |
+| `<trunc>` | keep the fragment, no marker |
+| `<pause dur="long"/>` | row boundary, no marker |
+| `<pause dur="short"/>` | drop |
+| `<event/>` | drop |
+| `<shift new="singing"/>` … `<shift new="normal"/>` | keep the words, no marker |
+| `<foreign lang="...">` | keep the words, no marker |
+
+**Generation note.** At inference, stop on a token limit or end-of-sequence, never on `]`, so a
+marker mid-quote does not cut the output short.
+
+**Check.** The build fails on any bracketed token in `text` or `prior` outside the Output
+column (plus `[...]`, the first line of a capped prior). Mutation-tested: emitting `[laugh]`
+fails the build. The report counts each marker in text and prior. `<vocal desc="nonsense"/>`,
+which the table does not list, is dropped like misc.

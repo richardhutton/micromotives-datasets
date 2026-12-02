@@ -42,26 +42,29 @@ HOLDOUT = 0.05
 
 BREAK = "\x00"  # marks a long pause or an interrupting event inside a turn
 INTERRUPT_EVENTS = {"abrupt end", "recording skips"}
+# One spelling per marker (rich, 2 Dec 2026): lowercase, square brackets, third-person
+# present, a word of its own. The tokenizer sees markers as ordinary text, so any variant
+# would split the signal. Nothing outside these tables is ever emitted.
 ANON = {
     "name": "[name]",
     "place": "[place]",
+    "telephoneNumber": "[number]",
     "address": "[address]",
-    "telephoneNumber": "[phone number]",
     "email": "[email]",
-    "socialMediaName": "[social media name]",
-    "dateOfBirth": "[date of birth]",
-    "financialDetails": "[financial details]",
-    "miscPersonalInfo": "[personal info]",
+    "dateOfBirth": "[date]",
 }
+ANON_OTHER = "[detail]"
 VOCAL = {
     "laugh": "[laughs]",
-    "cough": "[cough]",
-    "sigh": "[sigh]",
-    "gasp": "[gasp]",
-    "yawn": "[yawn]",
-    "whistle": "[whistle]",
-    "sneeze": "[sneeze]",
-}  # "misc" and "nonsense" name no sound, so they are dropped
+    "cough": "[coughs]",
+    "sigh": "[sighs]",
+    "yawn": "[yawns]",
+    "gasp": "[gasps]",
+    "sneeze": "[sneezes]",
+    "whistle": "[whistles]",
+}  # "misc" and "nonsense" are dropped
+CUT = "[...]"  # first line of a capped prior
+MARKERS = {*ANON.values(), ANON_OTHER, *VOCAL.values()}
 FILLER = {
     "yeah", "yes", "yep", "yeh", "no", "nah", "mm", "mhm", "mm-hm", "hmm", "okay", "ok",
     "right", "oh", "ah", "er", "erm", "um", "uh", "uhu", "huh", "aye", "alright", "so",
@@ -134,7 +137,7 @@ def clean(u: ET.Element) -> str:
     for el in u:
         tag = el.tag
         if tag == "anon":
-            parts.append(f" {ANON.get(el.get('type', ''), '[personal info]')} ")
+            parts.append(f" {ANON.get(el.get('type', ''), ANON_OTHER)} ")
         elif tag == "vocal":
             parts.append(f" {VOCAL[el.get('desc', '')]} " if el.get("desc") in VOCAL else " ")
         elif tag == "pause":
@@ -174,7 +177,7 @@ def cap_prior(turns: list[str], cap: int = PRIOR_CAP) -> list[str]:
         kept.append(t)
         total += n
     kept.reverse()
-    return (["[...]"] if len(kept) < len(turns) else []) + kept
+    return ([CUT] if len(kept) < len(turns) else []) + kept
 
 
 def persona(s: ET.Element) -> dict:
@@ -298,6 +301,15 @@ def main() -> None:
     rows: list[dict] = []
     for f in files:
         rows += chunk(ET.parse(f).getroot(), drops)
+    # Fail the build on any bracketed token that is not a declared marker.
+    found: Counter = Counter()
+    for r in rows:
+        for field in ("text", "prior"):
+            for tok in re.findall(r"\S*\[[^\]]*\]\S*", r[field]):
+                found[(field, tok)] += 1
+    stray = {k: v for k, v in found.items() if k[1] not in MARKERS and k != ("prior", CUT)}
+    if stray:
+        raise SystemExit(f"undeclared bracketed tokens: {sorted(stray.items())[:20]}")
     OUT.mkdir(parents=True, exist_ok=True)
     with (OUT / "bnc_rows.jsonl").open("w", encoding="utf-8") as fh:
         for r in rows:
@@ -359,6 +371,11 @@ def main() -> None:
             )
         )
         + f"; no place found {sum(1 for r in rows if not any(r['context'].startswith(lbl) for _, lbl in PLACES)):,} rows",
+        "- Markers (text / prior): "
+        + "; ".join(
+            f"{m} {found[('text', m)]:,} / {found[('prior', m)]:,}"
+            for m in [*VOCAL.values(), *ANON.values(), ANON_OTHER, CUT]
+        ),
         f"- Eval speakers {len(ev)} ({sum(1 for r in rows if r['split'] == 'eval'):,} rows)",
         "",
         "## Twenty random rows",
