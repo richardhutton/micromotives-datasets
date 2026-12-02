@@ -452,7 +452,13 @@ build alone.
    18-29 39%→22%, degree 64%→48%, GCSE or below 11%→31% (census 48%; capped by BNC's 70 such
    speakers). If BNC (1.4M) and BES (1.8M) need evening up, take fewer BES short answers rather
    than adding BNC rows back. For more GCSE-or-below speech later, the Spoken BNC1994 is the
-   candidate source (not to be touched now). Region table shown to rich before the build.
+   candidate source (not to be touched now); the regions it would need to add *speakers* (not
+   rows) for are East Midlands, North East, South East and Scotland (rich). No region weighting
+   (rich). A cap holds every speaker to at most 15% of their region's rows, and Northern Ireland
+   (one speaker) is dropped. Built by `scripts/select_voice_bnc.py`
+   (`data/processed/voice/bnc_selected.jsonl`): 13,017 train rows, 1.39M words, 602 speakers; the
+   cap cut 418 rows from 10 speakers in Wales, the North East, the East Midlands, Yorkshire and
+   the Humber, and the South West. Eval speakers are kept whole.
 9. **BNC is missing whole fields.** No BNC speaker has ethnicity or marital status, and 67 of 630
    have no region. Field dropout makes this tolerable; it does not fill the gap.
 
