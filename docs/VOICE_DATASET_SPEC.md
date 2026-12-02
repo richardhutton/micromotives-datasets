@@ -182,6 +182,12 @@ and class. Where the BNC occupation is student, social grade and class are left 
 the BNC gives students grade E.
 
 For BES, persona and persona_source come from the panel wave the answer was written in.
+Rulings for BES (2 December):
+- **Education carried forward**, and only education: when the answer's wave has no education
+  value and the person is 25 or over, the most recent earlier wave's value is used, and the row
+  records it in `education_from_wave`. Education rarely changes after 25. Party, work and income
+  are never carried forward, because they move.
+- **Encoding**: the panel file's labels are read so that "£" comes out as "£", never "Â£".
 
 ### Field dropout at training time
 
@@ -215,13 +221,22 @@ At most about 15 words.
 - The full header topic list is never stored on the row; it can be looked up by
   `conversation_id`.
 
-**BES:** the question asked, as a short phrase. For questions about a vote, it also includes the
-party they chose, because "why did you vote Labour" needs Labour to make sense. That is the vote
-at that wave, which can differ from party identification (kept in `persona_source`).
+**BES:** the question as respondents saw it, word for word from the BES questionnaire for that
+wave (`data/raw/bes_panel/bes_questions.pdf`), never the Strings file's internal variable label.
+Wording can change by wave (the EU question was reworded in wave 15), so it is taken per question
+per wave. These questions are short already, so they are not shortened. For questions about a
+vote, the context also gives the party they chose, because "why did you vote Labour" needs
+Labour to make sense: "What is the main reason you plan to vote for this party? (Conservative)".
+That is the vote at that wave, which can differ from party identification (kept in
+`persona_source`).
+
+Where a wave's questionnaire is not in our PDF (wave 18, for one), the wording comes from the
+variable label and the row records `question_source: "label"` (otherwise `"questionnaire"`). BES
+publishes each wave's questionnaire, so these are to be confirmed and replaced.
 
 ## Step 5: Bland text
 
-For every row, a model writes a plain version of `text`: same meaning, neutral standard English,
+**BNC rows only.** For every BNC row, a model writes a plain version of `text`: same meaning, neutral standard English,
 no dialect, slang, fillers, false starts or markers. It goes in `bland`. For BNC rows the same
 pass writes `topic`.
 
@@ -234,7 +249,14 @@ citing Jangra et al. 2022). So **every pair is checked automatically for meaning
 sample**, and pairs that fail are regenerated or dropped. A length guard rejects a bland under
 half the length of its text.
 
-This is the one paid step. It runs only after rich approves a dollar figure.
+**BES rows get no bland line and no restyle task** (rich, 2 December). BES answers are typed
+into a form, so they are already close to standard English, and their voice lies in the choice
+of words and the argument, which a bland line keeps. Restyle on BES would teach the model to copy
+its input. BES is used for the generate task only, which is already the shape of a run-time
+quote: persona and question in, the person's own reason out.
+
+This is the one paid step, now about 19,000 BNC rows. It runs only after rich approves a dollar
+figure.
 
 ## Step 6: Output rows
 
@@ -268,7 +290,7 @@ between turns. Output goes to `data/processed/voice/`, which is gitignored.
  "persona_source":{"age":58,"party":"Labour","eu_ref_vote":"leave",
    "income_band":"£20,000 to £24,999","class":"Routine occupations","class_original":"70"},
  "text":"Cost of living. Everything's gone up and wages haven't, can't make ends meet on what I get.",
- "bland":"The cost of living. Prices have risen but wages have not, and I cannot cover my expenses on my income.",
+ "bland":null,"question_source":"questionnaire",
  "split":"train"}
 ```
 
@@ -300,7 +322,7 @@ held-out person's rows go to eval. The training set is shuffled.
 
 ## Step 8: Training examples
 
-Each row produces two training examples. The prompt is masked out of the loss, so the model is
+Each BNC row produces two training examples (generate and restyle); each BES row produces one (generate). The prompt is masked out of the loss, so the model is
 trained only on the target.
 
 **Generate**
@@ -365,7 +387,7 @@ to keep the averages and lose the spread (Bisbee et al.).
    are not working. Decide whether to weight BNC rows towards under-represented groups.
 4. **Permissions.** Is training on BES text, and sending it to a model for blanding, covered by
    what BES agreed? The BNC licence is for research use.
-5. **The blanding cost**, once the final row count is fixed (about 165,000 rows).
+5. **The blanding cost**, once the final row count is fixed (about 19,000 BNC rows).
 6. **The BNC cap of 40 rows per speaker** needs confirming.
 
 ## Out of scope
