@@ -10,7 +10,8 @@ Three prompt shapes:
 
 - **chat** (BNC generate, and chat at run time): persona, register, context, the conversation
   so far, ``Task: reply``.
-- **restyle** (BNC only): the same, plus the plain line, ``Task: restyle``.
+- **restyle** (BNC only): the same, plus the plain line, ``Task: restyle``. Each BNC row
+  gives one example, restyle or chat (``RESTYLE_SHARE``).
 - **quote** (BES, and run-time quotes): persona, register, the question, the person's answer
   where there is one, ``Task: explain``; ``Task: write`` when there is no closed answer.
 """
@@ -198,27 +199,39 @@ def quote_prompt(
 # --------------------------------------------------------------------------
 
 
+# Each BNC row gives ONE example (rich, 2 Dec 2026): giving both chat and restyle would train
+# on every stretch twice and tip the word balance to about 73% speech. Restyle is the main chat
+# path at run time, so it takes most rows; chat without a plain line stays for small talk.
+RESTYLE_SHARE = 0.7
+
+
 def training_examples(
     row: dict[str, Any], rng: random.Random, rates: dict[str, float] | None = None
 ) -> list[dict[str, str]]:
-    """The examples one dataset row produces: chat (+ restyle when a bland line exists) for
-    BNC, quote for BES. The target is always the person's own words."""
+    """The example one dataset row produces: for BNC, restyle (with probability
+    RESTYLE_SHARE, when the row has a bland line) or else chat; for BES, quote. The target is
+    always the person's own words."""
     rates = dropout_rates(row["source"]) if rates is None else rates
     persona = drop_fields(row["persona"], rates, rng)
     if row["source"] == "bnc":
         conv = relabel_speakers(row["prior"])
-        out = [
-            {"task": "chat", "prompt": chat_prompt(persona, row["context"], conv, row["register"])}
-        ]
-        if row.get("bland"):
-            out.append(
+        restyle = rng.random() < RESTYLE_SHARE
+        if row.get("bland") and restyle:
+            out = [
                 {
                     "task": "restyle",
                     "prompt": restyle_prompt(
                         persona, row["context"], conv, row["bland"], row["register"]
                     ),
                 }
-            )
+            ]
+        else:
+            out = [
+                {
+                    "task": "chat",
+                    "prompt": chat_prompt(persona, row["context"], conv, row["register"]),
+                }
+            ]
     else:
         out = [
             {

@@ -55,6 +55,10 @@ Task: restyle
 ```
 Target: the same `text`. Built only when the row has a `bland` line, so never for BES.
 
+**One example per BNC row** (rich, 2 December): restyle for 70% of rows (when the row has a
+plain line), chat for the rest, drawn per row from a fixed seed. Giving both would train on
+every stretch twice and tip the word balance to about 73% speech.
+
 ### Chat at run time is restyle (rich, 2 December)
 
 The voice model doesn't know a profile's real views: its prompt carries only the persona and the

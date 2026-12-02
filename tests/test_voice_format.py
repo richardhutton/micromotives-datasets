@@ -118,13 +118,30 @@ def test_no_corpus_code_reaches_a_prompt() -> None:
         "text": "no it was freezing",
         "bland": "No, it was very cold.",
     }
-    exs = vf.training_examples(row, random.Random(0), NONE)
-    assert [e["task"] for e in exs] == ["chat", "restyle"]
-    for e in exs:
+    seen = {}
+    for seed in range(40):
+        (e,) = vf.training_examples(row, random.Random(seed), NONE)
         assert "S0235" not in e["prompt"] and "UNK" not in e["prompt"]
         assert e["target"] == "no it was freezing"
-    assert exs[0]["prompt"].endswith("Speaker 2: was it cold\nTask: reply")
-    assert exs[1]["prompt"].endswith("Plain: No, it was very cold.\nTask: restyle")
+        seen[e["task"]] = e["prompt"]
+    assert seen["chat"].endswith("Speaker 2: was it cold\nTask: reply")
+    assert seen["restyle"].endswith("Plain: No, it was very cold.\nTask: restyle")
+
+
+def test_each_bnc_row_gives_one_example_mostly_restyle() -> None:
+    row = {
+        "source": "bnc",
+        "persona": FULL,
+        "register": "spoken",
+        "context": "c",
+        "prior": "",
+        "text": "t",
+        "bland": "T.",
+    }
+    rng = random.Random(3)
+    tasks = [e["task"] for _ in range(5000) for e in vf.training_examples(row, rng, NONE)]
+    assert len(tasks) == 5000
+    assert 0.67 < tasks.count("restyle") / len(tasks) < 0.73
 
 
 def test_bnc_row_without_bland_gives_chat_only() -> None:
