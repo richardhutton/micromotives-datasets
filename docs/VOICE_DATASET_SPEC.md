@@ -469,7 +469,7 @@ build alone.
 
 ## Still open
 
-1. **The blanding cost** is agreed in principle (Haiku, about $3; Sonnet for failures, about $3). Jev's cost for the meaning check is fine by rich, to be double-checked on the first sample.
+1. **The blanding cost** is agreed in principle (Haiku, about $3; Sonnet for failures, about $3). Jev for the meaning check costs about $0.35 (about 400 input tokens a pair at $0.042 per million input tokens, output free; docs.typesafe.ai/pricing, 2 Dec 2026).
 
 ## Out of scope
 
