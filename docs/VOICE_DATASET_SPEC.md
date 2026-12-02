@@ -18,14 +18,17 @@ One file, one schema, one training run.
 
 1. **Chat with profiles.** It speaks as a profile (for example one of the 1,062 Innovation Panel
    profiles). BNC teaches how people sound in conversation.
-2. **Quotes for experiment answers.** The experiment model answers the outcome. The voice model,
-   given persona, condition, outcome and the answer, writes the person's reason in their own
-   words. BES teaches this: its open-ended answers are real people's reasons in their own words.
-   Quotes written this way are added to the experiment dataset, labelled synthetic.
-3. **On-policy distillation.** The experiment model is then trained to give the answer and the
-   quote, with the voice model as teacher scoring its own outputs token by token. Token-level
-   distillation needs the two models to share a tokenizer, so the voice model is fine-tuned
-   from the same base model as the experiment model.
+2. **Quotes for experiment answers, at run time.** The experiment model answers the outcome.
+   Then the voice model, given persona, condition, outcome and that answer, writes the person's
+   reason in their own words, only for the respondents someone is looking at. BES teaches this:
+   its open-ended answers are real people's reasons in their own words.
+
+Decided 2 December 2026 (rich): quotes are generated at run time by the voice model. They are
+**not** added to the experiment dataset and there is **no on-policy distillation**, so the
+experiment model trains only on real answers and never on synthetic text (no model collapse, no
+inherited tells). Serving two models is accepted. The November runtime notes still apply: a
+sample of quotes per segment, more on demand, checks on every quote, each respondent's quote
+cached so it never changes, always labelled simulated.
 
 ## Inputs
 
