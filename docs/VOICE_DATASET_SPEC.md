@@ -396,10 +396,11 @@ to keep the averages and lose the spread (Bisbee et al.).
 
 1. **BNC skews young and educated.** 41% of speakers are 18–29 and 61% have a degree; only ten
    are not working. Decide whether to weight BNC rows towards under-represented groups.
-2. **Permissions.** Is training on BES text, and sending it to a model for blanding, covered by
-   what BES agreed? The BNC licence is for research use.
+2. **Permissions.** Is training a model on BES's open-ended text covered by what BES agreed? Is
+   sending BNC text to a model for blanding covered by the BNC's research licence?
 3. **The blanding cost**, once the final row count is fixed (about 19,000 BNC rows).
 4. **The BNC cap of 40 rows per speaker** needs confirming.
+5. **The bland length guard** (reject a bland under half the length of its text) needs confirming.
 
 ## Out of scope
 
