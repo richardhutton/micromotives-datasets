@@ -33,6 +33,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 SRC = REPO / "data" / "raw" / "bnc2014" / "extracted" / "spoken"
 OUT = REPO / "data" / "processed" / "voice"
+REGIONS = json.loads((REPO / "data" / "catalog" / "bnc2014_regions.json").read_text())
 
 TARGET_WORDS = 100
 MIN_WORDS = 30
@@ -125,11 +126,17 @@ def setting(rec_loc: str, relationships: str) -> str:
     return " ".join(x for x in (place, who) if x) or "conversation"
 
 
-def first_topics(topics: str, n: int = 3, cap: int = 10) -> str:
-    # Some headers are sentences rather than lists, so split on full stops too, and
-    # keep at most `cap` words.
-    items = [t.strip(" .") for t in re.split(r"[,;.]", topics) if t.strip(" .")]
-    return " ".join(", ".join(items[:n]).split()[:cap])
+def first_topics(topics: str, n: int = 3, prose: int = 5) -> str:
+    """The first n items of the header list; empty when the header is prose, not a list.
+
+    Prose means one of the first n items runs past `prose` words ("ANON and ANON telling
+    Grannie about their camping trip"); the context then falls back to the setting alone.
+    """
+    items = [t.strip(" .") for t in re.split(r"[,;]", topics) if t.strip(" .")]
+    first = items[:n]
+    if not first or any(len(t.split()) > prose for t in first):
+        return ""
+    return ", ".join(first)
 
 
 def clean(u: ET.Element) -> str:
@@ -195,7 +202,9 @@ def persona(s: ET.Element) -> dict:
         "first_language": value(g("l1")),
         "accent": value(g("dialect_rep")),
         "lives_in": value(g("hab_city")),
-        "region": None,  # town -> region not mapped yet
+        # The speaker's dialect area where given, else the town they live in.
+        "region": REGIONS["dialect_l4"].get(g("dialect_l4") or "")
+        or REGIONS["towns"].get((g("hab_city") or "").strip()),
         "education": EDQUAL.get(g("edqual") or ""),
         "occupation": "student" if student else occupation,
         "social_grade": None if student else value(g("socgrade")),
