@@ -192,6 +192,9 @@ def main() -> None:
         f"of rows). eval_full (per-group reporting only): {len(evals):,} rows. "
         "Northern Ireland dropped.",
         "",
+        f"The headline eval rests on {len(eby)} speakers: use it for run-to-run comparison, not "
+        "for population fit. Group-level fit comes from eval_full.",
+        "",
         "Census age bands are approximate (ten-year bands split from the census's own).",
         "",
         "## Region cap (15% of a region's rows per speaker)",

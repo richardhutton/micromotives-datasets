@@ -463,7 +463,8 @@ build alone.
    one or two eval speakers); all 2,769 of their rows are kept as `eval_full`
    (`bnc_eval_full.jsonl`), used only for per-group reporting (rich). With 27 speakers the
    headline eval matches the training mix only roughly (one speaker aged 70+, four with GCSE or
-   below).
+   below). So the headline eval is for run-to-run comparison, not population fit; group-level
+   fit comes from `eval_full` (rich).
 9. **BNC is missing whole fields.** No BNC speaker has ethnicity or marital status, and 67 of 630
    have no region. Field dropout makes this tolerable; it does not fill the gap.
 
