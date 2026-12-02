@@ -34,6 +34,19 @@ Run-time quotes follow the November design: a small sample per segment, more on 
 checks on every quote, each respondent's quote cached so it never changes, always labelled
 simulated.
 
+### What each source teaches
+
+| Source | Task | What the model learns | Used for |
+|---|---|---|---|
+| BNC | generate | Given who the speaker is, the setting and topic, and what the others just said, produce what they said next, with real speech habits (fillers, false starts, `[laughs]`, trailing off). | chat |
+| BNC | restyle | Given the plain content, say it the way this person said it. | chat: when a profile has something specific to say (its own survey answer, how it answered an experiment), the content is supplied and the model voices it |
+| BES | generate | Given who the person is and the question (plus the party, for vote questions), write their own reason: what they focus on, the words they choose, how long and blunt they are. | run-time quotes, and opinion turns in chat |
+
+BES has no restyle task. Its answers were typed into a form in fairly standard English, so a
+bland version came out almost identical to the original and the model would learn to copy its
+input. BES voice is in the choice of words and the argument, which only the generate task can
+teach, because there the model has to find the words itself.
+
 ## Inputs
 
 **BNC2014.** Spoken BNC2014 XML, from corpora.lancs.ac.uk/bnc2014/signup.php, held in
@@ -187,7 +200,8 @@ Rulings for BES (2 December):
   value and the person is 25 or over, the most recent earlier wave's value is used, and the row
   records it in `education_from_wave`. Education rarely changes after 25. Party, work and income
   are never carried forward, because they move.
-- **Encoding**: the panel file's labels are read so that "£" comes out as "£", never "Â£".
+- **Encoding**: the panel file stores its income labels double-encoded, so they read as "Â£"
+  whatever encoding is chosen. They are repaired on read so that "£" comes out as "£".
 
 ### Field dropout at training time
 
