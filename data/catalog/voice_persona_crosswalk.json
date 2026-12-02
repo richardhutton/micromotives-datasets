@@ -1,0 +1,60 @@
+{
+ "_about": "Unified persona for the voice dataset (docs/VOICE_DATASET_SPEC.md, Step 3). Merge-only: a category exists only where every source can supply it. Agreed with rich 2 Dec 2026. Keys are each source's own codes or labels.",
+ "age_band": {
+  "bands": ["18-29", "30-39", "40-49", "50-59", "60-69", "70+"],
+  "rule": "From exact age where the source has it; else from BNC agerange. Under 18 is dropped.",
+  "bnc_agerange": {"19_29": "18-29", "30_39": "30-39", "40_49": "40-49", "50_59": "50-59", "60_69": "60-69", "70_79": "70+", "80_89": "70+", "90_99": "70+"}
+ },
+ "gender": {
+  "bnc_gender": {"F": "female", "M": "male"},
+  "bes_gender": {"1": "male", "2": "female"},
+  "ip_sex": {"1": "male", "2": "female"}
+ },
+ "region": {
+  "regions": ["North East", "North West", "Yorkshire and the Humber", "East Midlands", "West Midlands", "East of England", "London", "South East", "South West", "Wales", "Scotland", "Northern Ireland"],
+  "bnc": "data/catalog/bnc2014_regions.json (dialect_l4, else hab_city)",
+  "bes_gor": {"East": "East of England"},
+  "ip_gor_dv": "labels used as given"
+ },
+ "education": {
+  "levels": ["Degree or other higher education", "A level or equivalent", "GCSE or below"],
+  "bnc_edqual": {"5_postgrad": "Degree or other higher education", "4_graduate": "Degree or other higher education", "3_sixthform": "A level or equivalent", "2_secondary": "GCSE or below", "1_primary": "GCSE or below"},
+  "bes_p_edlevel": {"5": "Degree or other higher education", "4": "Degree or other higher education", "3": "A level or equivalent", "2": "GCSE or below", "1": "GCSE or below", "0": "GCSE or below"},
+  "ip_hiqual_dv": {"1": "Degree or other higher education", "2": "Degree or other higher education", "3": "A level or equivalent", "4": "GCSE or below", "5": "GCSE or below", "9": "GCSE or below"},
+  "_notes": "Postgraduate merged into degree (the Innovation Panel does not split them). IP 'Other higher degree' (HND, nursing, teaching) goes with degree, as BES's own p_edlevel does for nursing, teaching and university diplomas (rich, 2 Dec)."
+ },
+ "work": {
+  "levels": ["working", "student", "retired", "not working"],
+  "bes_p_work_stat": {"1": "working", "2": "working", "3": "working", "4": "student", "5": "retired", "6": "not working", "7": "not working", "8": "not working"},
+  "ip_jbstat": {"1": "working", "2": "working", "5": "working", "9": "working", "10": "working", "11": "working", "12": "working", "13": "working", "14": "working", "15": "working", "7": "student", "4": "retired", "3": "not working", "6": "not working", "8": "not working", "97": "not working"},
+  "bnc_occupation": "free text, mapped by rule in scripts/build_voice_bnc.py (work_status); the exceptions below were set by hand",
+  "bnc_occupation_exceptions": {
+   "Student Nurse": "student",
+   "Student advisor": "working",
+   "Maternity Leave": "working",
+   "Carer/ Freelance Illustrator and writer": "working",
+   "Young Carer Community Development Worker": "working",
+   "Person Centered Co-Ordinater | in Learning Disabilitie (Adults)": "working",
+   "Semi-Retired Manager": null,
+   "unemployed/ Some part-time private TEFL teacher/ Semi-retired": null,
+   "student (just graduated)": null,
+   "Part rime sales assistant/ Student": "student",
+   "Carer": null
+  },
+  "_notes": "Unemployed merged into not working (BNC cannot tell unemployed from caring or illness; rich, 2 Dec). Maternity leave counts as working, as in the census employment rule used for the panel. null = left blank pending rich's review."
+ },
+ "ethnicity": {
+  "levels": ["White", "Mixed", "Asian", "Black", "Other"],
+  "bes_p_ethnicity2": {"1": "White", "2": "White", "3": "White", "4": "White", "5": "Mixed", "6": "Mixed", "7": "Mixed", "8": "Mixed", "9": "Asian", "10": "Asian", "11": "Asian", "12": "Asian", "13": "Asian", "14": "Black", "15": "Black", "16": "Black", "17": "Other", "18": "Other"},
+  "ip_racel_dv": {"1": "White", "2": "White", "3": "White", "4": "White", "18": "White", "5": "Mixed", "6": "Mixed", "7": "Mixed", "8": "Mixed", "9": "Asian", "10": "Asian", "11": "Asian", "12": "Asian", "13": "Asian", "14": "Black", "15": "Black", "16": "Black", "17": "Other", "97": "Other"},
+  "bnc": null,
+  "_notes": "Census 2021 groups; Roma (IP 18) counted as White and Arab as Other, as the census does."
+ },
+ "marital_status": {
+  "levels": ["married or civil partnership", "living with partner", "single", "separated", "divorced", "widowed"],
+  "bes_p_marital": {"1": "married or civil partnership", "2": "married or civil partnership", "3": "separated", "4": "living with partner", "5": "single", "6": "single", "7": "divorced", "8": "widowed"},
+  "ip_mastat_dv": {"2": "married or civil partnership", "3": "married or civil partnership", "10": "living with partner", "1": "single", "4": "separated", "7": "separated", "5": "divorced", "8": "divorced", "6": "widowed", "9": "widowed"},
+  "bnc": null,
+  "_notes": "BES 'in a relationship, not living together' counts as single, as the Innovation Panel records it (rich, 2 Dec)."
+ }
+}

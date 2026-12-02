@@ -34,6 +34,7 @@ REPO = Path(__file__).resolve().parents[1]
 SRC = REPO / "data" / "raw" / "bnc2014" / "extracted" / "spoken"
 OUT = REPO / "data" / "processed" / "voice"
 REGIONS = json.loads((REPO / "data" / "catalog" / "bnc2014_regions.json").read_text())
+XWALK = json.loads((REPO / "data" / "catalog" / "voice_persona_crosswalk.json").read_text())
 
 TARGET_WORDS = 100
 MIN_WORDS = 30
@@ -187,7 +188,61 @@ def cap_prior(turns: list[str], cap: int = PRIOR_CAP) -> list[str]:
     return ([CUT] if len(kept) < len(turns) else []) + kept
 
 
+def age_band(age: int | None, agerange: str | None) -> str | None:
+    if age is not None:
+        return next(
+            (b for b in XWALK["age_band"]["bands"][:-1] if int(b[:2]) <= age <= int(b[3:])), "70+"
+        )
+    return XWALK["age_band"]["bnc_agerange"].get(agerange or "")
+
+
+def is_minor(age: int | None, agerange: str | None) -> bool:
+    if age is not None:
+        return age < 18
+    return agerange in ("0_10", "11_18")
+
+
+def work_status(occupation: str | None) -> str | None:
+    """BNC records only free-text occupation; this reads it as one of the unified work levels."""
+    if occupation is None or occupation.lower() in ("n/a", "-"):
+        return None
+    exceptions = XWALK["work"]["bnc_occupation_exceptions"]
+    if occupation in exceptions:
+        return exceptions[occupation]
+    if re.search(r"retire", occupation, re.I):
+        return "retired"
+    if re.search(r"\bstudent\b", occupation, re.I):
+        return "student"
+    if re.search(r"unemploy|housewife|full time mum", occupation, re.I):
+        return "not working"
+    return "working"
+
+
+def unified(s: ET.Element) -> dict | None:
+    """The persona the prompt carries, in the scheme shared with BES and the profiles.
+
+    None for a speaker under 18: no profile is a minor (rich, 2 Dec 2026).
+    """
+    g = s.findtext
+    raw_age = value(g("exactage"))
+    age = int(raw_age) if raw_age and raw_age.isdigit() else None
+    rng = value(g("agerange"))
+    if is_minor(age, rng):
+        return None
+    return {
+        "age_band": age_band(age, rng),
+        "gender": XWALK["gender"]["bnc_gender"].get(g("gender") or ""),
+        "region": REGIONS["dialect_l4"].get(g("dialect_l4") or "")
+        or REGIONS["towns"].get((g("hab_city") or "").strip()),
+        "education": XWALK["education"]["bnc_edqual"].get(g("edqual") or ""),
+        "work": work_status(value(g("occupation"))),
+        "ethnicity": None,  # not recorded by the BNC
+        "marital_status": None,  # not recorded by the BNC
+    }
+
+
 def persona(s: ET.Element) -> dict:
+    """Everything the BNC records about the speaker, kept as metadata (not in the prompt)."""
     g = s.findtext
     occupation = value(g("occupation"))
     student = bool(occupation and STUDENT.match(occupation))
@@ -210,10 +265,6 @@ def persona(s: ET.Element) -> dict:
         "social_grade": None if student else value(g("socgrade")),
         "class": None if student else NSSEC.get(nssec or ""),
         "class_original": None if student or nssec not in NSSEC else f"nssec {nssec}",
-        "income_band": None,
-        "party": None,
-        "eu_ref_vote": None,
-        "work": None,
     }
 
 
@@ -238,11 +289,15 @@ def chunk(root: ET.Element, drops: Counter) -> list[dict]:
     turns = [(u.get("n"), u.get("who"), clean(u)) for u in root.iter("u")]
     rows = []
     for sid, s in speakers.items():
-        p = persona(s)
+        p = unified(s)
+        if p is None:
+            drops["speaker under 18"] += 1
+            continue
+        meta = persona(s)
         row: dict | None = None
         pending: list[str] = []
 
-        def close(sid: str = sid, p: dict = p) -> None:
+        def close(sid: str = sid, p: dict = p, meta: dict = meta) -> None:
             nonlocal row
             if row is not None:
                 text = " ".join(row["own"]).strip()
@@ -267,6 +322,7 @@ def chunk(root: ET.Element, drops: Counter) -> list[dict]:
                                 len(t.split(": ", 1)[-1].split()) for t in row["prior"]
                             ),
                             "persona": p,
+                            "persona_source": meta,
                             "text": text,
                             "bland": None,
                             "split": split_of(sid),
@@ -331,6 +387,7 @@ def main() -> None:
             fh.write("\n")
 
     per = Counter(r["speaker_id"] for r in rows)
+    speakers = {r["speaker_id"]: r["persona"] for r in rows}
     wc = [r["words"] for r in rows]
     q = statistics.quantiles(wc, n=20)
     cw = [len(r["context"].split()) for r in rows]
@@ -359,7 +416,21 @@ def main() -> None:
         "",
         f"- Conversations {len(files):,}; rows {len(rows):,}; speakers with rows {len(per)}",
         f"- Dropped: under 30 words {drops['under 30 words']:,}; "
-        f"backchannel only {drops['backchannel only']:,}",
+        f"backchannel only {drops['backchannel only']:,}; "
+        f"speakers under 18 (per recording) {drops['speaker under 18']:,}",
+        "- Persona fields filled (speakers): "
+        + "; ".join(
+            f"{k} {sum(1 for q in speakers.values() if q[k]) / len(speakers):.0%}"
+            for k in next(iter(speakers.values()))
+        ),
+        *(
+            f"  - {k}: "
+            + ", ".join(
+                f"{v or 'blank'} {n}"
+                for v, n in Counter(q[k] for q in speakers.values()).most_common()
+            )
+            for k in ("age_band", "education", "work", "region")
+        ),
         f"- Rows per speaker: min {min(per.values())}, median {statistics.median(per.values()):g}, "
         f"max {max(per.values())}; after the 200 cap {capped:,} rows",
         f"- Speaker words per row: min {min(wc)}, 5% {q[0]:g}, median {statistics.median(wc):g}, "
@@ -393,11 +464,7 @@ def main() -> None:
     rnd = random.Random(2026)
     for r in rnd.sample(rows, 20):
         p = r["persona"]
-        who = ", ".join(
-            str(v)
-            for v in (p["gender"], p["age"] or p["age_range"], p["accent"], p["occupation"])
-            if v
-        )
+        who = ", ".join(str(v) for v in p.values() if v)
         lines += [
             f"### {r['conversation_id']} {r['speaker_id']} turns {r['turns']} ({r['words']} words)",
             f"Persona: {who}",

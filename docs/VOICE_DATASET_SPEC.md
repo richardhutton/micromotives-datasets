@@ -121,6 +121,35 @@ One schema for both sources. Fields a source lacks stay blank. Never fill a blan
 
 For BES, join on respondent id and wave, so the persona is as the person was when they wrote.
 
+### Unified persona (agreed with rich, 2 December 2026)
+
+Supersedes the table above for what goes in the prompt. The voice model speaks as a profile,
+so `persona` holds only fields the profiles carry at chat time, in one scheme shared by BNC, BES
+and the Innovation Panel profiles. Everything else a source records (accent, town, occupation,
+social grade, class, party, EU vote, income) moves to `persona_source`, kept for analysis and
+never put in the prompt. Merge-only: a category exists only where every source can supply it.
+The mapping is `data/catalog/voice_persona_crosswalk.json`.
+
+| Field | Categories |
+|---|---|
+| age_band | 18-29, 30-39, 40-49, 50-59, 60-69, 70+ |
+| gender | female, male |
+| region | the 12 ONS regions (BES "East" = East of England) |
+| education | Degree or other higher education; A level or equivalent; GCSE or below |
+| work | working; student; retired; not working |
+| ethnicity | White, Mixed, Asian, Black, Other (census groups) |
+| marital_status | married or civil partnership; living with partner; single; separated; divorced; widowed |
+
+Rich's rulings: HND-type qualifications ("Other higher degree") count as degree level, as BES's
+own education level already does; postgraduate merges into degree; unemployed merges into not
+working; BES "in a relationship, not living together" counts as single. Under-18s are dropped
+(no profile is a minor). BNC has no ethnicity or marital status, and its work status is read from
+free-text occupation by rule, with listed exceptions.
+
+**Field dropout at training time.** Ethnicity and marital status exist for BES and the profiles
+but never for BNC, so their presence would signal "written BES answer". The export blanks
+persona fields at random so that a field being present carries no information about the source.
+
 ## Step 4: Context
 
 Short, at most about 15 words.
