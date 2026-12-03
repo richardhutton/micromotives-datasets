@@ -103,6 +103,21 @@ All are listed in the export's README and accepted for the first run (rich):
   ethnicity and marital status (the speech data never has them); quote prompts keep them.
   `voice_format.py` does this; training data is unchanged.
 
+## Decided: train on a base model as well as an instruct model (rich, 3 Dec 2026)
+
+Train each model twice, same export and settings: once on the instruct model (as now) and once
+on its base model (the same weights before instruction and preference training). Compare the
+evaluation scores. This applies to the experiment model and to the voice model.
+
+Why: preference training is known to narrow models towards moderate, agreeable answers and to
+worsen calibration. The experiment model must match how varied real people are, and the voice
+model must not sound like an assistant. Kolluri et al. (the SocSci210 work) did not test a base
+model, so the instruct run stays the like-for-like comparison with them and the base run is new.
+
+What changes on the training side: a base model has no chat template, so prompts need a plain
+format (prompt, then the answer) and "train on the answer only" must mask by position instead
+of by the template's assistant marker.
+
 ## Not decided
 
 - The base model and size for the voice model. It may not need the 14B the experiment model
