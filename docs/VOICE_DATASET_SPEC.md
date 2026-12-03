@@ -519,6 +519,14 @@ build alone.
     tokens are not stripped, so invented ones are still rejected). Small meaning slips Jev
     passes (the checker found 4 in 14 random plain lines) are accepted (rich). After: 13,024
     BNC rows, 12,510 with a plain line, 514 chat only.
+    **Third round (3 Dec, rich):** a free local word check added on every bland text (rejects
+    one with four or more words found nowhere in the speech or conversation, or missing over
+    30% of the speaker's words; catches about 90% of a planted added sentence, rejects about 5%
+    of good texts). A mix of writers (Gemini, Sonnet, Opus) was tried for variety and dropped
+    after side-by-side reads: Gemini slipped in 7 of 20, Sonnet 4-6, Haiku 1-2. Haiku only.
+    After: 13,024 BNC rows, 11,879 with a bland text (11,577 Haiku, 302 Sonnet redo), 1,145
+    chat only; train has 7,875 restyle and 4,507 chat examples. Spent on the tries: Gemini
+    $3.79, Sonnet mix $3.34; the Opus and Sonnet batches were cancelled unprocessed.
     **Independent review (3 Dec, fresh agent on Sonnet) and fixes:** personas, closed answers and
     BES wording recomputed from the raw files with 0 mismatches; no leaks. Fixed: the manifest is
     now written by the export; 2,876 BES answers with Windows-1252 bytes or UTF-8 mojibake
