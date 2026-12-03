@@ -23,7 +23,7 @@ independent review and rich's go (3 Dec). `manifest.json` holds the sha256 of ev
 
 | File | Examples | Use |
 |---|---|---|
-| `train.parquet` | 115,804 | training |
+| `train.parquet` | 115,797 | training |
 | `eval.parquet` | 6,284 | headline eval, for comparing runs |
 | `eval_full.parquet` | 2,769 | BNC only, every row of the held-out speakers, for per-group reporting |
 | `VOICE_FORMAT.md`, `voice_format.py` | | the prompt formats; run-time code must build prompts with the same file |
