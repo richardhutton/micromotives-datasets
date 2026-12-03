@@ -37,6 +37,7 @@ PRICES = {
     # Gemini 3.8 Flash introductory rate to 31 Dec 2026 (doubles after); GPT-5.4 mini, OpenAI
     # docs. Both checked 3 Dec 2026.
     "gemini-3.8-flash": (0.75 / 1e6, 3.75 / 1e6),
+    "claude-opus-5-5": (4 / 1e6, 20 / 1e6),
     "gpt-5.4-mini": (0.75 / 1e6, 4.50 / 1e6),
 }
 # Jev: $0.042 per million input tokens, output free (docs.typesafe.ai/pricing, 2 Dec 2026).
@@ -54,6 +55,11 @@ def request_params(row: dict[str, Any], model: str) -> dict[str, Any]:
             "thinking": {"type": "disabled"},
             "tool_choice": {"type": "tool", "name": vf.PLAIN_TOOL["name"]},
         }
+    elif model == "claude-opus-5-5":
+        # Opus 5.5: thinking cannot be turned off and a forced tool returns a 400 (claude-api
+        # skill, models.md); lowest effort, asked to use the tool.
+        extra = {"output_config": {"effort": "low"}}
+        system += f"\n\nAnswer by calling {vf.PLAIN_TOOL['name']}."
     else:
         # Sonnet 5.5 rejects a forced tool and thinking "disabled" (claude-api skill,
         # models.md): thinking off via "between_tools" at low effort, and asked to use the tool.
@@ -61,7 +67,7 @@ def request_params(row: dict[str, Any], model: str) -> dict[str, Any]:
         system += f"\n\nAnswer by calling {vf.PLAIN_TOOL['name']}."
     return {
         "model": model,
-        "max_tokens": 2000,
+        "max_tokens": 4000 if model == "claude-opus-5-5" else 2000,
         "system": system,
         "tools": [vf.PLAIN_TOOL],
         "messages": [{"role": "user", "content": vf.plain_request(conv, row["text"])}],

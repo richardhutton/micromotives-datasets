@@ -49,12 +49,16 @@ THRESHOLD = 0.2
 MODELS = {
     "haiku": vf.PLAIN_MODEL,
     "sonnet": vf.PLAIN_FALLBACK_MODEL,  # redo of Haiku's failures (2 Dec)
-    "gemini": "gemini-3.8-flash",
+    "gemini": "gemini-3.8-flash",  # tried 3 Dec, dropped: slipped in 7 of 20 against Haiku's 2
     "sonnet_mix": vf.PLAIN_FALLBACK_MODEL,
+    "opus": "claude-opus-5-5",
+    "sonnet_mix2": vf.PLAIN_FALLBACK_MODEL,
 }
 # Which model writes each row's bland text (rich, 3 Dec 2026): several writers, so the voice
 # model copes with plain input from any of them. Fixed per row by its id.
-MIX = (("haiku", 60), ("gemini", 30), ("sonnet_mix", 10))
+# Gemini's 30% went to Opus and Sonnet, 15% each (rich, 3 Dec); the haiku and sonnet_mix
+# ranges are unchanged, so those rows keep their writer.
+MIX = (("haiku", 60), ("opus", 15), ("sonnet_mix2", 15), ("sonnet_mix", 10))
 
 
 def assigned(row_key: str) -> str:
@@ -120,8 +124,29 @@ _COMMON_WORDS = (
 # Informal words a faithful rewrite replaces ("cos" -> "because", "mate" -> "friend"): their
 # absence from the plain line is not missing content.
 _SLANG = "cos coz cause gonna wanna gotta dunno innit ain mate mates lads bloke quid telly loo"
-_COMMON = frozenset(_COMMON_WORDS.split()) | frozenset(_SLANG.split())
-_SWAP = {"pounds": "quid", "children": "kids", "mother": "mum", "father": "dad"}
+# Formal wording some writers use more than others (Gemini especially: "cannot", "however",
+# "regarding"). Style, not content, so not counted as new words (rich, 3 Dec 2026).
+_FORMAL = (
+    "cannot however regarding someone anyone everyone person such while during completely "
+    "simply similar many therefore although perhaps extremely rather somewhat unable able "
+    "certain various several additionally particularly"
+)
+_COMMON = frozenset(_COMMON_WORDS.split()) | frozenset(_SLANG.split()) | frozenset(_FORMAL.split())
+_SWAP = {
+    "pounds": "quid",
+    "children": "kids",
+    "child": "kid",
+    "mother": "mum",
+    "father": "dad",
+    "television": "telly",
+    "telephone": "phone",
+    "telephoned": "phoned",
+    "cigarettes": "fags",
+    "friend": "mate",
+    "friends": "mates",
+    "grandmother": "nan",
+    "toilet": "loo",
+}
 
 
 def _words(t: str) -> list[str]:
@@ -186,8 +211,8 @@ def submit(which: str) -> None:
     rows = load_rows()
     if which == "haiku":
         ids = list(rows)
-    elif which == "sonnet_mix":
-        ids = [i for i in rows if assigned(i) == "sonnet_mix"]
+    elif which in ("sonnet_mix", "sonnet_mix2", "opus"):
+        ids = [i for i in rows if assigned(i) == which]
     elif which == "gemini":
         run_direct("gemini", [i for i in rows if assigned(i) == "gemini"], rows)
         return
@@ -308,7 +333,7 @@ def merge() -> None:
     rows = load_rows()
     passed: dict[str, dict[str, dict[str, Any]]] = {}
     topics: dict[str, str] = {}  # the written topic, kept even when the plain line is not
-    for which in ("haiku", "gemini", "sonnet_mix", "sonnet"):
+    for which in ("haiku", "opus", "sonnet_mix2", "sonnet_mix", "sonnet"):
         for rec in read_jsonl(STATE / f"checked_{which}.jsonl"):
             if rec.get("topic") and rec["id"] not in topics:
                 topics[rec["id"]] = rec["topic"]
