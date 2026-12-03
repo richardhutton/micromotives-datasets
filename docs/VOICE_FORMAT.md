@@ -189,9 +189,15 @@ instruction:
 Reply with JSON only: {"bland": "<the plain-English version>", "topic": "<at most six words>"}.
 ```
 
-Writers (rich, 3 December): Claude Haiku 5.5 for 60% of BNC rows, Gemini 3.8 Flash for 30%,
-Claude Sonnet 5.5 for 10%, chosen per row by a fixed hash. A text that fails Jev or a rule
-falls back to the row's Haiku text.
+Writer (rich, 3 December): Claude Haiku 5.5 for every row; Sonnet 5.5 only redoes Haiku's
+failures. A mix of writers was tried for variety and dropped: in side-by-side reads of 20 rows,
+Gemini 3.8 Flash slipped in 7, Sonnet in 4-6, Haiku in 1-2. Stronger models interpret and fill
+gaps, which restyle must not learn.
+
+Every bland text also passes a free local word check (`scripts/voice_bland_batch.py`): too many
+words found nowhere in what was said or the conversation, or too many of the speaker's words
+missing, and it is rejected. Calibrated by breaking 1,500 texts on purpose: it catches about
+90% of an added sentence and half of a deleted one, and also rejects about 5% of good texts.
 
 **Swearing stays in the voice** (rich, 2 December: "it's part of English life"). The plain line
 neutralises it, so the voice model learns to put it back for people who swear, and profiles

@@ -56,9 +56,11 @@ MODELS = {
 }
 # Which model writes each row's bland text (rich, 3 Dec 2026): several writers, so the voice
 # model copes with plain input from any of them. Fixed per row by its id.
-# Gemini's 30% went to Opus and Sonnet, 15% each (rich, 3 Dec); the haiku and sonnet_mix
-# ranges are unchanged, so those rows keep their writer.
-MIX = (("haiku", 60), ("opus", 15), ("sonnet_mix2", 15), ("sonnet_mix", 10))
+# Haiku only (rich, 3 Dec 2026). A mix of writers was tried for variety: Gemini 3.8 Flash
+# slipped in 7 of 20 hand-read bland texts and Sonnet in 4-6, against Haiku's 1-2; stronger
+# models interpret and fill gaps, which restyle must not learn. Faithful input wins over
+# variety. The Opus and Sonnet mix batches were cancelled before any request completed.
+MIX = (("haiku", 100),)
 
 
 def assigned(row_key: str) -> str:

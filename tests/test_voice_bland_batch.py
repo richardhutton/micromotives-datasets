@@ -78,13 +78,5 @@ def test_local_check_catches_dropped_content() -> None:
     assert vbb.rejected("We went to the pub because of a birthday.", SAID) is not None
 
 
-def test_mix_shares_about_60_30_10() -> None:
-    from collections import Counter
-
-    c = Counter(vbb.assigned(f"b{i}") for i in range(20_000))
-    assert 0.58 < c["haiku"] / 20_000 < 0.62
-    assert 0.13 < c["opus"] / 20_000 < 0.17
-    assert 0.13 < c["sonnet_mix2"] / 20_000 < 0.17
-    assert 0.08 < c["sonnet_mix"] / 20_000 < 0.12
-    assert "gemini" not in c
-    assert vbb.assigned("b1") == vbb.assigned("b1")
+def test_every_row_is_written_by_haiku() -> None:
+    assert {vbb.assigned(f"b{i}") for i in range(5_000)} == {"haiku"}
