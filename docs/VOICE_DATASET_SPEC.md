@@ -513,6 +513,14 @@ build alone.
     write-in under a question about a card of reasons the model never sees) excluded (rich).
     Now 13,151 rows with a plain line (12,758 Haiku, 393 Sonnet), 582 chat only.
 
+### In the app, after training (rich, 3 Dec)
+
+- **Markers to emoji.** Sound markers have one fixed spelling, so the app maps them after the
+  model writes (for example [laughs] to a laughing face) and stores the raw text.
+- **Placeholders in output.** The model learned from text with `[name]`, `[place]` and the like.
+  Restyle copies real names from the plain line, but plain chat may write "[name]". The app
+  needs a rule: a vague word in its place, or regenerate.
+
 ### After training
 
 12. **The voice model's base model and training run are not chosen or costed.**
