@@ -182,12 +182,8 @@ What this person said:
 no it was freezing
 ```
 
-Claude models return the answer through a tool call (`PLAIN_TOOL`: `bland` and `topic`).
-Gemini 3.8 Flash, which has no such tool here, gets one more line at the end of the
-instruction:
-```
-Reply with JSON only: {"bland": "<the plain-English version>", "topic": "<at most six words>"}.
-```
+The answer comes back through a tool call (`PLAIN_TOOL`: `bland` and `topic`). Every bland
+text in the dataset was written by Claude Haiku 5.5, or by Sonnet 5.5 redoing a Haiku failure.
 
 Writer (rich, 3 December): Claude Haiku 5.5 for every row; Sonnet 5.5 only redoes Haiku's
 failures. A mix of writers was tried for variety and dropped: in side-by-side reads of 20 rows,
@@ -218,11 +214,11 @@ swear in chat when the person would.
   (originals 223); plain lines are now 86% of the original's length (median). 6 of 50 pairs
   fail the check, including one where "I bet you sighed" became "Yes, I sighed", which Jev
   scored 0.08.
-- **What the check misses (independent review, 3 December).** Jev catches gross errors but not
-  small ones: a hand read of 36 plain lines that passed found small meaning slips in about 28%
-  and content changes in about 14% (a dropped phrase, an added word, once a reversed meaning).
-  Accepted for the first run (rich); measured after training. About 1,200 topics also run past
-  six words.
+- **What the checks miss (independent reviews, 3 December).** Jev and the local word check
+  catch gross errors but not small ones. Hand reads of bland texts that passed: 36 read before
+  the local word check found small slips in about 28% and content changes in about 14%; 20 read
+  after it found slips in 3 (2 of them content). Accepted for the first run (rich); measured
+  after training. About 1,200 topics also run past the six words asked for.
 - **Cost:** about 13,700 BNC rows (train and eval), about $1.80 on Haiku through the Batch API
   (pilot: $0.00026 a row direct); Sonnet for the roughly 12% that fail, about $4 through the
   Batch API (pilot: $0.005 a row direct); Jev for the meaning checks costs about $0.35 (about 400 input tokens a pair at $0.042 per million input tokens, output free; docs.typesafe.ai/pricing, 2 Dec 2026).
