@@ -23,8 +23,8 @@ independent review and rich's go (3 Dec). `manifest.json` holds the sha256 of ev
 
 | File | Examples | Use |
 |---|---|---|
-| `train.parquet` | 115,882 | training |
-| `eval.parquet` | 6,286 | headline eval, for comparing runs |
+| `train.parquet` | 115,804 | training |
+| `eval.parquet` | 6,284 | headline eval, for comparing runs |
 | `eval_full.parquet` | 2,769 | BNC only, every row of the held-out speakers, for per-group reporting |
 | `VOICE_FORMAT.md`, `voice_format.py` | | the prompt formats; run-time code must build prompts with the same file |
 | `README.md` | | counts and training notes |
@@ -55,7 +55,7 @@ Lengths (rough, 3.6 characters a token): median 73 tokens an example, 99th perce
 - **No `format_row`.** The prompts are built by `voice_format.py` and are already in
   `messages`. Do not rebuild them.
 - **Average the loss over target tokens, not per example.** The two sources are balanced by
-  words (train: BNC 1.32M, BES 1.02M), not examples (BNC about 12,400, BES about 103,500).
+  words (train: BNC 1.32M, BES 1.02M), not examples (BNC about 12,400, BES about 103,400).
   Per-example averaging would let the short BES answers dominate the voice. Please confirm what
   the trainer does now and record it in run.json.
 - **Evaluation is not the experiment metrics.** There is no value to score. To start, report
