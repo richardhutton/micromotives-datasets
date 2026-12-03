@@ -331,7 +331,7 @@ rows also cost almost as much to train as long ones, since every row carries a f
 | Source | Selection | Rows | Words |
 |---|---|---|---|
 | BNC | quotas raked to the census from a 40-row base; unfamiliar settings first; no speaker over 120 rows or 15% of their region's rows | 12,382 train | 1.32M |
-| BES | 8+ word answers and single-use short ones, one copy of each wording, sampled by age and education towards the census | 103,500 train | 1.02M |
+| BES | 8+ word answers and single-use short ones, one copy of each wording, sampled by age and education towards the census | 103,415 train | 1.01M |
 
 Built figures (3 Dec, after the second round of fixes). The BNC weighting gives some speakers
 more than 40 rows; none gives more than 120 (rich, 3 Dec). BES is capped at 15 rows per
@@ -405,7 +405,8 @@ to keep the averages and lose the spread (Bisbee et al.).
   so the weighting also raises recordings with colleagues, acquaintances and strangers.
 - **Permissions: yes.** Training on BES's open-ended text and sending BNC text to a model for
   blanding are both covered (rich).
-- **BNC cap: 40 rows per speaker** as the baseline.
+- **BNC: 40 rows per speaker as the baseline** for the weighted quotas; no speaker gives more
+  than 120 (rich, 3 Dec).
 - **Length guard: 50%**, checked against the full length-ratio statistics after the pass.
 
 ## Known gaps: not built, not decided, or not yet matched
@@ -477,8 +478,8 @@ build alone.
     (eval 6,772 rows from 2,771 respondents); 39,115 rows carry a closed answer. BNC (1.39M) and
     BES (1.50M) were close before weighting. **Weighted 2 Dec (rich):** BES is now
     sampled by age band and education towards Census 2021 at about 1.06M words, as BNC was:
-    109,064 rows, 1.07M words, 51,357 respondents (eval 5,642 rows), after the fixes below;
-    25,929 rows carry a closed answer. Aged 18-29 went from 9% to
+    109,057 rows, 1.07M words, 51,359 respondents (eval 5,642 rows), after the fixes below;
+    25,936 rows carry a closed answer. Aged 18-29 went from 9% to
     15% (census 19%; the young give few answers, so the census is reachable only at about
     0.8M words), 60+ from 47% to 34%, GCSE or below from 27% to 42%. Still open:
     - **Held back for want of a question (rich: no question, no row).** About 14,000 answers of
@@ -520,13 +521,14 @@ build alone.
     BNC rows, 12,510 with a plain line, 514 chat only.
     **Independent review (3 Dec, fresh agent on Sonnet) and fixes:** personas, closed answers and
     BES wording recomputed from the raw files with 0 mismatches; no leaks. Fixed: the manifest is
-    now written by the export; 2,871 BES answers with Windows-1252 bytes or UTF-8 mojibake
-    repaired and curly quotes straightened (typography only); the written topic kept on
+    now written by the export; 2,876 BES answers with Windows-1252 bytes or UTF-8 mojibake
+    repaired (7 that could not be rescued, Cyrillic decoded as Latin-1 or a half-decoded
+    apostrophe, dropped) and curly quotes straightened (typography only); the written topic kept on
     chat-only rows (20 rows now lack one, against 533); chat prompts at run time leave out
     ethnicity and marital status (`docs/VOICE_FORMAT.md`). Accepted (rich): plain lines with
     small meaning slips (the review read 36: about 28% with a slip, 14% changing content, one
     reversing it), to be measured after training; minor plain-line artefacts ("..." for
-    trailing speech, 55 with "er", 22 with a swear word); topics over six words (1,184); BES
+    trailing speech, 55 with "er", 22 with a swear word); topics over six words (1,219); BES
     non-answers and all-caps answers (about 1%); a few mislabelled BNC settings; eval speakers'
     words appearing as other-speaker context in train prompts (masked from the loss).
 

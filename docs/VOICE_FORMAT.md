@@ -130,8 +130,8 @@ The experiment model is unaffected: it keeps the exact age and the profile's own
 Applied when the training examples are written (`dropout_rates`, `drop_fields`; rich, 2
 December):
 - **30%** for ethnicity and marital status on BES rows. BNC never records them and BES always
-  does. Dropout alone does not hide that: 70% of BES prompts still carry them and no BNC prompt
-  does (independent review, 3 December).
+  does. Dropout alone does not hide that: 88% of BES prompts still carry at least one of them
+  and no BNC prompt does (independent review, 3 December).
 - **10%** for every other field, on every row: light practice for real personas with a gap,
   kept low because each dropped field is information lost.
 
@@ -172,6 +172,11 @@ swear in chat when the person would.
   (originals 223); plain lines are now 86% of the original's length (median). 6 of 50 pairs
   fail the check, including one where "I bet you sighed" became "Yes, I sighed", which Jev
   scored 0.08.
+- **What the check misses (independent review, 3 December).** Jev catches gross errors but not
+  small ones: a hand read of 36 plain lines that passed found small meaning slips in about 28%
+  and content changes in about 14% (a dropped phrase, an added word, once a reversed meaning).
+  Accepted for the first run (rich); measured after training. About 1,200 topics also run past
+  six words.
 - **Cost:** about 13,700 BNC rows (train and eval), about $1.80 on Haiku through the Batch API
   (pilot: $0.00026 a row direct); Sonnet for the roughly 12% that fail, about $4 through the
   Batch API (pilot: $0.005 a row direct); Jev for the meaning checks costs about $0.35 (about 400 input tokens a pair at $0.042 per million input tokens, output free; docs.typesafe.ai/pricing, 2 Dec 2026).
@@ -185,7 +190,7 @@ placeholders, and copying a name across is easy.
 ## For the training run: loss averaging
 
 The two sources are balanced by **words** (train: BNC about 1.32M, BES about 1.02M), not by
-examples: BNC gives about 12,400 examples (one per row) and BES about 103,500. Average the loss over
+examples: BNC gives about 12,400 examples (one per row) and BES about 103,400. Average the loss over
 target tokens, not per example. Averaged per example, each short BES answer would weigh as much
 as a 120-word BNC stretch, and BES would dominate the voice again.
 

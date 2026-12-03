@@ -118,6 +118,11 @@ def one_per_wording(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [r for r in rows if id(r) in keep]
 
 
+# Text the repair cannot rescue: a half-decoded apostrophe ("€™") or Cyrillic decoded as
+# Latin-1 (runs of Ð and Ñ). Such rows are dropped. Accented letters in real words ("débâcle")
+# are not matched.
+ENCODING_JUNK = re.compile("\u20ac\u2122|[\u00d0\u00d1]")
+
 _QUOTES = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"'})
 
 
@@ -355,6 +360,9 @@ def main() -> None:
             if raw is None or (isinstance(raw, float) and np.isnan(raw)):
                 continue
             text = repair_text(str(raw).strip())
+            if ENCODING_JUNK.search(text):
+                drops["encoding junk left after repair"] += 1
+                continue
             if is_non_answer(text):
                 drops["non-answer"] += 1
                 continue

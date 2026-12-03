@@ -130,3 +130,10 @@ def test_cp1252_bytes_and_utf8_mojibake_repaired_to_straight_quotes() -> None:
         '"Get Brexit done" \u2013 nothing else'
     )
     assert b.repair_text("it\u2019s fine") == "it's fine"
+
+
+def test_unrescuable_encoding_flagged_but_accented_words_are_not() -> None:
+    assert b.ENCODING_JUNK.search("it wasn€™t fair")
+    assert b.ENCODING_JUNK.search("ÐµÑ‰")
+    for ok in ("a total débâcle", "café prices", "£500 a month", "fiancée"):
+        assert not b.ENCODING_JUNK.search(ok), ok
