@@ -1,25 +1,30 @@
 # Voice model: handoff to micromotives-training
 
-Written 2 December 2026 for the agent that looks after `micromotives-training`. The voice
-dataset is built, checked by a separate agent and uploaded. This note says what it is and
+For the agent that looks after `micromotives-training`. Updated 3 December 2026. The voice
+dataset v2 is built and has passed three independent reviews. This note says what it is and
 what a voice training path needs. That repo's own rules decide how to build it.
 
 ## What the voice model is
 
 A second model, separate from the experiment model (rich: two models to serve is fine). It
-turns plain English into how a given kind of British person would say or write it. At run time
-it does two jobs in micromotives: it restyles a profile's chat replies, and it writes a short
-quote explaining an experiment answer. The design is `docs/VOICE_DATASET_SPEC.md`; the prompt
-formats are `docs/VOICE_FORMAT.md`.
+turns plain English into how a given kind of British person would say or write it. In
+micromotives it does two jobs:
+
+- **Chat.** A content step (another model that knows the profile's real record) decides what
+  the profile says, in plain English. The voice model restyles that into the person's voice.
+- **Quotes.** It writes a short reason explaining an experiment answer, in the person's words.
+
+The design is `docs/VOICE_DATASET_SPEC.md`; the prompt formats are `docs/VOICE_FORMAT.md`.
 
 It does not fit the experiment contract (persona, condition, outcome, response as a single
 value). Its target is free text, so it needs its own path, not a variant of the experiment one.
 
 ## The export
 
-`hf://richhutton/micromotives-exports/voice/v2@voice-v2` (private; v1 is superseded), built
-from the micromotives-datasets commit named in its manifest. NOT YET UPLOADED: v2 waits for an
-independent review and rich's go (3 Dec). `manifest.json` holds the sha256 of every file.
+`hf://richhutton/micromotives-exports/voice/v2@voice-v2` (private). v1 is superseded: do not
+train on it. **v2 is uploaded only when rich says so** (as of 3 Dec it is built locally in
+micromotives-datasets `data/processed/voice/export/`, manifest built from commit 6186f0e).
+`manifest.json` holds the sha256 of every file and the commit it was built from.
 
 | File | Examples | Use |
 |---|---|---|
@@ -27,42 +32,74 @@ independent review and rich's go (3 Dec). `manifest.json` holds the sha256 of ev
 | `eval.parquet` | 6,284 | headline eval, for comparing runs |
 | `eval_full.parquet` | 2,769 | BNC only, every row of the held-out speakers, for per-group reporting |
 | `VOICE_FORMAT.md`, `voice_format.py` | | the prompt formats; run-time code must build prompts with the same file |
-| `README.md` | | counts and training notes |
+| `README.md` | | counts, training notes and known limits: read it |
+
+Train is made of three tasks:
+
+| Task | Source | Examples | What the model learns |
+|---|---|---|---|
+| `quote` | BES survey open answers | 103,415 | write a person's reason, given the question (and their vote, where there is one) |
+| `restyle` | BNC spoken corpus | 7,875 | say a plain-English line the way this person would |
+| `chat` | BNC spoken corpus | 4,507 | reply in a conversation in this person's voice |
+
+Target words in train: BNC 1.32M, BES 1.01M. Eval has 5,642 quote, 422 restyle and 220 chat.
 
 Each row has `messages` ready for a chat template (user = prompt, assistant = target), plus
-`prompt`, `target`, `task` (chat, restyle, quote), `source` (bnc, bes), `split`,
-`speaker_id` (namespaced `bnc:` or `bes:`), `persona` (JSON) and `target_words`.
+`prompt`, `target`, `task`, `source` (bnc, bes), `split`, `speaker_id` (namespaced `bnc:` or
+`bes:`), `persona` (JSON, before dropout), `register`, `context`, `bland_model` and
+`target_words`.
 
 Lengths (rough, 3.6 characters a token): median 73 tokens an example, 99th percentile about
 750, longest about 1,750. The experiment config's `max_seq_length: 2560` covers it.
 
 ## What carries over from the experiment path
 
-- Training on the assistant turn only (`train_on_responses_only`) and the check that the loss
+- Training on the assistant turn only (`train_on_responses_only`), and the check that the loss
   covers the response and its end marker and nothing of the prompt. It works unchanged on
   free-text targets.
 - Pinned export, manifest hash check before reading a row, and a leakage check. For voice the
   unit is the person: no `speaker_id` may be in both train and an eval file. The export already
   asserts this; the training side should check it too, as it does for studies.
-- Field dropout and the restyle/chat split are already applied in the export, with fixed
-  seeds. Training must not resample or filter rows.
-- Score per persona group with the `persona` column, not the prompt: eval prompts carry the
-  same dropout as training. `eval_full` prompts keep header topics and have no plain lines, so
-  compare it between runs, not with training loss.
 
 ## What is different
 
 - **No `format_row`.** The prompts are built by `voice_format.py` and are already in
   `messages`. Do not rebuild them.
-- **Average the loss over target tokens, not per example.** The two sources are balanced by
-  words (train: BNC 1.32M, BES 1.02M), not examples (BNC about 12,400, BES about 103,400).
-  Per-example averaging would let the short BES answers dominate the voice. Please confirm what
-  the trainer does now and record it in run.json.
+- **Do not resample or filter rows.** Field dropout (persona fields blanked at random) and
+  the restyle/chat choice for each BNC row are already applied in the export with fixed
+  seeds, and the mix by age, education and source was set deliberately.
+- **Average the loss over target tokens, not per example.** The sources are balanced by words,
+  not examples (BNC about 12,400 examples, BES about 103,400). Per-example averaging would let
+  the short BES answers dominate the voice. Please confirm what the trainer does and record it
+  in run.json.
 - **Evaluation is not the experiment metrics.** There is no value to score. To start, report
-  per-token loss on `eval` by `task` and `source`, and on `eval_full` by persona group. The
-  style checks (spread within a persona group, style embeddings, marker rate, quotes compared
-  with real BES reasons) are being built in micromotives-datasets and need generations from
-  the trained model.
+  per-token loss on `eval` by `task` and `source`, and on `eval_full` by persona group.
+  - Group by the `persona` column, not the prompt: eval prompts carry the same dropout as
+    training.
+  - `eval_full` rows outside the headline eval have no bland text and keep the recording's
+    long header topics, so their prompts differ from training. Compare `eval_full` between
+    runs, not with training loss.
+  - The headline BNC eval rests on 27 speakers and has no stranger or colleague
+    conversations; use it for run-to-run comparison, not population fit.
+  - The style checks (spread within a persona group, style embeddings, spoken habits leaking
+    into written quotes and back, quotes compared with real BES reasons, and whether restyle
+    keeps the bland text's facts) are being built in micromotives-datasets and need
+    generations from the trained model.
+
+## Things the model will see that it should not copy blindly
+
+All are listed in the export's README and accepted for the first run (rich):
+
+- **Bland text slips.** The bland lines in restyle prompts were written by Claude Haiku 5.5
+  and filtered by an LLM judge and a local word check, but hand reads still find small slips
+  (3 in 20 in the final set). Restyle may learn to drift slightly from its input; the eval
+  checks this.
+- **Markers and placeholders in targets.** Speech targets contain sound markers ([laughs],
+  [sighs]...) and placeholders for removed personal details ([name], [place]...). Both are
+  intended. The app maps markers to emoji and handles placeholders after generation.
+- **Persona at run time differs by job.** Chat and restyle prompts at run time leave out
+  ethnicity and marital status (the speech data never has them); quote prompts keep them.
+  `voice_format.py` does this; training data is unchanged.
 
 ## Not decided
 
