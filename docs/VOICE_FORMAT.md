@@ -153,6 +153,46 @@ stranger recordings (rich, 2 December). The relationship labels stay as the BNC 
 training, and as the run-time content step's final "say it plainly" step. Same text, same model,
 so the voice model's input at run time looks like what it trained on.
 
+
+**The exact prompt** (sent to every bland-text writer; generated from `voice_format.py`):
+
+System instruction:
+```
+Rewrite what this person said as plain, neutral standard English.
+
+- Keep every point they make, in the order they make it. Add nothing, drop nothing, and don't summarise.
+- Keep their perspective: first person stays first person, and questions stay questions.
+- Remove what belongs to how they spoke, not what they meant: fillers (erm, like, you know), false starts, repeated words, dialect spellings, slang and swearing (replace with a neutral word of the same meaning), and sound markers such as [laughs].
+- Exclamations, reactions and backchannel (oh, ah, wow, yay, oh no, oh dear, right, yeah, Jesus or God as an exclamation) are how they spoke. Drop them, unless one is an answer the listener needs (a yes or no that answers a question): write that plainly, once.
+- Keep placeholders for removed personal details exactly as written: [name], [place], [number], [address], [email], [date], [detail].
+- Use the earlier conversation only to understand what they meant. Never bring in anything that only someone else said.
+- Write complete sentences, but no longer than needed. Don't add politeness, hedges or explanation.
+- If part of what they said is too fragmentary to follow, keep its content as plainly as possible rather than guess.
+
+Also give the topic of this stretch: at most six words naming what it is about, taken from what was said.
+```
+
+The message (`plain_request`), for example:
+```
+Earlier conversation (for understanding only):
+Speaker 1: did you go in though
+Speaker 2: was it cold
+
+What this person said:
+no it was freezing
+```
+
+Claude models return the answer through a tool call (`PLAIN_TOOL`: `bland` and `topic`).
+Gemini 3.8 Flash, which has no such tool here, gets one more line at the end of the
+instruction:
+```
+Reply with JSON only: {"bland": "<the plain-English version>", "topic": "<at most six words>"}.
+```
+
+Writers (rich, 3 December): Claude Haiku 5.5 for 60% of BNC rows, Gemini 3.8 Flash for 30%,
+Claude Sonnet 5.5 for 10%, chosen per row by a fixed hash. A text that fails Jev or a rule
+falls back to the row's Haiku text.
+
 **Swearing stays in the voice** (rich, 2 December: "it's part of English life"). The plain line
 neutralises it, so the voice model learns to put it back for people who swear, and profiles
 swear in chat when the person would.
