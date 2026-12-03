@@ -29,6 +29,7 @@ import json
 import re
 import sys
 import time
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any, cast
@@ -45,7 +46,26 @@ VOICE = Path(__file__).resolve().parents[1] / "data" / "processed" / "voice"
 STATE = VOICE / "bland"
 ROWS = VOICE / "bnc_selected.jsonl"
 THRESHOLD = 0.2
-MODELS = {"haiku": vf.PLAIN_MODEL, "sonnet": vf.PLAIN_FALLBACK_MODEL}
+MODELS = {
+    "haiku": vf.PLAIN_MODEL,
+    "sonnet": vf.PLAIN_FALLBACK_MODEL,  # redo of Haiku's failures (2 Dec)
+    "gemini": "gemini-3.8-flash",
+    "sonnet_mix": vf.PLAIN_FALLBACK_MODEL,
+}
+# Which model writes each row's bland text (rich, 3 Dec 2026): several writers, so the voice
+# model copes with plain input from any of them. Fixed per row by its id.
+MIX = (("haiku", 60), ("gemini", 30), ("sonnet_mix", 10))
+
+
+def assigned(row_key: str) -> str:
+    h = int(hashlib.sha256(f"mix:{row_key}".encode()).hexdigest(), 16) % 100
+    for name, share in MIX:
+        if h < share:
+            return name
+        h -= share
+    return MIX[-1][0]
+
+
 JEV_WORKERS = 8
 
 
@@ -81,16 +101,71 @@ def too_short(bland: str, text: str) -> bool:
     return len(bland.split()) < LENGTH_GUARD * len(text.split())
 
 
-def rejected(bland: str, text: str) -> str | None:
+# Local word check (rich, 3 Dec 2026: a free checker run here, not through a paid API).
+# Calibrated by breaking 1,500 accepted plain lines on purpose: NOVEL_MAX catches 93% of an
+# added sentence and COVERAGE_MIN half of a deleted longest sentence; together they also flag
+# about 6% of good lines (mostly fair rewrites such as "fags" to "cigarettes"), accepted.
+NOVEL_MAX = 4
+COVERAGE_MIN = 0.7
+_COMMON_WORDS = (
+    "a an the and or but so if then than that this these those it its is are was were be been "
+    "being am i me my mine we us our you your he him his she her they them their there here "
+    "what which who whom whose when where why how not no yes do does did done have has had "
+    "having will would shall should can could may might must to of in on at by for with about "
+    "as from into over under up down out off very just also too only really quite because "
+    "going want isn don doesn wasn haven aren didn won wouldn couldn shouldn got get said say "
+    "says asked thing things something one ones all right know way though thought until "
+    "whether since else around lot people good bad came come "
+)
+# Informal words a faithful rewrite replaces ("cos" -> "because", "mate" -> "friend"): their
+# absence from the plain line is not missing content.
+_SLANG = "cos coz cause gonna wanna gotta dunno innit ain mate mates lads bloke quid telly loo"
+_COMMON = frozenset(_COMMON_WORDS.split()) | frozenset(_SLANG.split())
+_SWAP = {"pounds": "quid", "children": "kids", "mother": "mum", "father": "dad"}
+
+
+def _words(t: str) -> list[str]:
+    return re.findall(r"[a-z]+", t.lower())
+
+
+def _stem(w: str) -> str:
+    return re.sub(r"(ing|ed|es|s|ly|er)$", "", w) if len(w) > 4 else w
+
+
+def _content(t: str) -> list[str]:
+    return [w for w in _words(t) if w not in _COMMON and w not in bnc.FILLER and len(w) > 2]
+
+
+def novel_words(bland: str, text: str, conversation: str = "") -> list[str]:
+    """Meaningful words in the plain line found nowhere in what was said or the conversation."""
+    have = {_stem(w) for w in _words(f"{text} {conversation}")}
+    return [w for w in _content(bland) if _stem(w) not in have and _SWAP.get(w) not in have]
+
+
+def coverage(bland: str, text: str) -> float:
+    """Share of the speaker's meaningful words that the plain line still has."""
+    orig = [_stem(w) for w in _content(text)]
+    if not orig:
+        return 1.0
+    have = {_stem(w) for w in _words(bland)}
+    return sum(w in have for w in orig) / len(orig)
+
+
+def rejected(bland: str, text: str, conversation: str = "") -> str | None:
     """Why a plain line that passed Jev is still unusable, or None. Checks Jev missed
     (checker, 2 Dec 2026): a bracketed token the original lacks is an invented placeholder or
-    marker; far longer than the original means content was added."""
+    marker; far longer than the original means content was added. The local word check
+    (3 Dec) catches added and dropped content by the words themselves."""
     if too_short(bland, text):
         return "length guard"
     if len(bland.split()) > LONG_GUARD * len(text.split()):
         return "longer than original"
     if set(_BRACKET.findall(bland)) - set(_BRACKET.findall(text)):
         return "invented placeholder or marker"
+    if len(novel_words(bland, text, conversation)) >= NOVEL_MAX:
+        return "local check: new words"
+    if coverage(bland, text) < COVERAGE_MIN:
+        return "local check: words missing"
     return None
 
 
@@ -111,6 +186,11 @@ def submit(which: str) -> None:
     rows = load_rows()
     if which == "haiku":
         ids = list(rows)
+    elif which == "sonnet_mix":
+        ids = [i for i in rows if assigned(i) == "sonnet_mix"]
+    elif which == "gemini":
+        run_direct("gemini", [i for i in rows if assigned(i) == "gemini"], rows)
+        return
     else:
         checked = read_jsonl(STATE / "checked_haiku.jsonl")
         ids = [r["id"] for r in checked if failed(r)]
@@ -123,6 +203,43 @@ def submit(which: str) -> None:
     STATE.mkdir(parents=True, exist_ok=True)
     state.write_text(json.dumps({"id": batch.id, "n": len(reqs), "submitted": time.time()}))
     print(f"submitted {which}: {len(reqs):,} requests, batch {batch.id}")
+
+
+def run_direct(which: str, ids: list[str], rows: dict[str, dict[str, Any]]) -> None:
+    """Non-Anthropic models, called directly (no batch), several at once; resumable: rows
+    already in raw_<which>.jsonl are skipped. A reply that is not usable JSON is recorded with
+    no bland text, so it falls back like any failure."""
+    path = STATE / f"raw_{which}.jsonl"
+    done = {r["id"] for r in read_jsonl(path)}
+    todo = [i for i in ids if i not in done]
+    model = MODELS[which]
+
+    def one(i: str) -> dict[str, Any]:
+        rec: dict[str, Any] = {"id": i, "model": model, "bland": None}
+        try:
+            out = vb.bland_other(rows[i], model)
+        except Exception as e:
+            rec["error"] = type(e).__name__
+            return rec
+        if out:
+            rec.update(out)
+        return rec
+
+    STATE.mkdir(parents=True, exist_ok=True)
+    with path.open("a", encoding="utf-8") as fh, ThreadPoolExecutor(JEV_WORKERS) as pool:
+        for n, f in enumerate(as_completed([pool.submit(one, i) for i in todo]), 1):
+            fh.write(json.dumps(f.result(), ensure_ascii=False) + "\n")
+            fh.flush()
+            if n % 500 == 0:
+                print(f"{which}: {n:,}/{len(todo):,}", flush=True)
+    recs = read_jsonl(path)
+    tin = sum(r.get("in_tokens", 0) for r in recs)
+    tout = sum(r.get("out_tokens", 0) for r in recs)
+    pin, pout = vb.PRICES[model]
+    errs = sum(r["bland"] is None for r in recs)
+    print(
+        f"{which}: {len(recs):,} rows, {errs} without bland, cost about ${tin * pin + tout * pout:.2f}"
+    )
 
 
 def collect(which: str) -> None:
@@ -186,31 +303,39 @@ def check(which: str) -> None:
 
 
 def merge() -> None:
+    """Each row takes the bland text from its assigned model (MIX) when that passes Jev and
+    every rule; otherwise Haiku's, otherwise the Sonnet redo's; otherwise none (chat only)."""
     rows = load_rows()
-    best: dict[str, dict[str, Any]] = {}
+    passed: dict[str, dict[str, dict[str, Any]]] = {}
     topics: dict[str, str] = {}  # the written topic, kept even when the plain line is not
-    for which in ("haiku", "sonnet"):
+    for which in ("haiku", "gemini", "sonnet_mix", "sonnet"):
         for rec in read_jsonl(STATE / f"checked_{which}.jsonl"):
             if rec.get("topic") and rec["id"] not in topics:
                 topics[rec["id"]] = rec["topic"]
             if not failed(rec):
-                best[rec["id"]] = rec
+                passed.setdefault(rec["id"], {})[which] = rec
     out_path = VOICE / "bnc_blanded.jsonl"
-    counts = {"haiku": 0, "sonnet": 0, "none": 0}
+    counts: Counter[str] = Counter()
     with out_path.open("w", encoding="utf-8") as fh:
         for i, base in rows.items():
-            got = best.get(i)
-            row = base
-            why = rejected(clean_plain(got["bland"]), base["text"]) if got else None
-            if why:
-                got = None
-                counts[why] = counts.get(why, 0) + 1
-            setting = row["context"].split(";")[0]
+            conv = "\n".join(vf.relabel_speakers(base["prior"]))
+            got, source = None, None
+            for which in dict.fromkeys((assigned(i), "haiku", "sonnet")):
+                cand = passed.get(i, {}).get(which)
+                if not cand:
+                    continue
+                why = rejected(clean_plain(cand["bland"]), base["text"], conv)
+                if why:
+                    counts[f"rejected ({which}): {why}"] += 1
+                    continue
+                got, source = cand, which
+                break
+            setting = base["context"].split(";")[0]
             topic = got["topic"] if got and got.get("topic") else topics.get(i)
             context = f"{setting}; {topic}" if topic else setting
-            if got:
+            if got and source:
                 row = {
-                    **row,
+                    **base,
                     "bland": clean_plain(got["bland"]),
                     "topic": topic,
                     "context": context,
@@ -218,7 +343,9 @@ def merge() -> None:
                     "all_points_kept": got["all_points_kept"],
                     "nothing_added": got["nothing_added"],
                 }
-                counts["haiku" if got["model"] == vf.PLAIN_MODEL else "sonnet"] += 1
+                counts[f"bland from {got['model']}"] += 1
+                if source != assigned(i):
+                    counts[f"fell back ({assigned(i)} -> {source})"] += 1
             else:
                 row = {
                     **base,
@@ -227,9 +354,11 @@ def merge() -> None:
                     "topic": topic,
                     "context": context,
                 }
-                counts["none"] += 1
+                counts["no bland (chat only)"] += 1
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
-    print(f"merged {len(rows):,} rows: bland from {counts}")
+    print(f"merged {len(rows):,} rows:")
+    for k, v in sorted(counts.items()):
+        print(f"  {k}: {v:,}")
 
 
 def main() -> None:

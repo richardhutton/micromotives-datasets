@@ -31,7 +31,14 @@ SEED = 20261202
 
 # Per million input / output tokens (claude-api skill, models.md, 2 Dec 2026): Haiku 5.5
 # $0.10 / $0.50 (prompts under 100K tokens), Sonnet 5.5 $2 / $10. Batch would halve these.
-PRICES = {vf.PLAIN_MODEL: (0.10 / 1e6, 0.50 / 1e6), vf.PLAIN_FALLBACK_MODEL: (2 / 1e6, 10 / 1e6)}
+PRICES = {
+    vf.PLAIN_MODEL: (0.10 / 1e6, 0.50 / 1e6),
+    vf.PLAIN_FALLBACK_MODEL: (2 / 1e6, 10 / 1e6),
+    # Gemini 3.8 Flash introductory rate to 31 Dec 2026 (doubles after); GPT-5.4 mini, OpenAI
+    # docs. Both checked 3 Dec 2026.
+    "gemini-3.8-flash": (0.75 / 1e6, 3.75 / 1e6),
+    "gpt-5.4-mini": (0.75 / 1e6, 4.50 / 1e6),
+}
 # Jev: $0.042 per million input tokens, output free (docs.typesafe.ai/pricing, 2 Dec 2026).
 # Its input is estimated at 1.3 tokens per word, since the SDK does not report usage.
 JEV_PRICE_IN = 0.042 / 1e6
@@ -76,7 +83,75 @@ def parse(msg: Any) -> dict[str, Any] | None:
     }
 
 
+# Other providers, through the OpenAI-style /chat/completions endpoint micromotives-service
+# already uses (src/micromotives_service/quotes/labs.py): same instruction, JSON reply, low
+# reasoning effort (the service's setting for Gemini 3.8 Flash). rich, 3 Dec 2026: bland text
+# from several providers, so the voice model copes with plain input from any of them.
+OTHER = {
+    "gemini-3.8-flash": (
+        "https://generativelanguage.googleapis.com/v1beta/openai",
+        "GEMINI_API_KEY",
+        "max_tokens",
+        8000,
+    ),
+    "gpt-5.4-mini": ("https://api.openai.com/v1", "OPENAI_API_KEY", "max_completion_tokens", 4000),
+}
+JSON_ASK = (
+    'Reply with JSON only: {"bland": "<the plain-English version>", '
+    '"topic": "<at most six words>"}.'
+)
+
+
+def bland_other(row: dict[str, Any], model: str) -> dict[str, Any] | None:
+    import os
+
+    import httpx
+
+    base, key_env, token_param, max_tokens = OTHER[model]
+    conv = vf.relabel_speakers(row["prior"])
+    body = {
+        "model": model,
+        "messages": [
+            {
+                "role": "system",
+                "content": f"{vf.PLAIN_INSTRUCTION}\n\n{vf.TOPIC_INSTRUCTION}\n\n{JSON_ASK}",
+            },
+            {"role": "user", "content": vf.plain_request(conv, row["text"])},
+        ],
+        "response_format": {"type": "json_object"},
+        "reasoning_effort": "low",
+        token_param: max_tokens,
+    }
+    r = httpx.post(
+        f"{base}/chat/completions",
+        json=body,
+        headers={"Authorization": f"Bearer {os.environ[key_env]}"},
+        timeout=120,
+    )
+    r.raise_for_status()
+    data = r.json()
+    choice = data["choices"][0]
+    try:
+        out = json.loads(choice["message"].get("content") or "")
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(out, dict) or not out.get("bland"):
+        return None
+    usage = data.get("usage") or {}
+    return {
+        "bland": out["bland"],
+        "topic": out.get("topic"),
+        "stop_reason": choice.get("finish_reason"),
+        "in_tokens": int(usage.get("prompt_tokens", 0)),
+        "out_tokens": int(usage.get("completion_tokens", 0)),
+    }
+
+
 def bland_one(client: anthropic.Anthropic, row: dict[str, Any], model: str) -> dict[str, Any]:
+    if model in OTHER:
+        other = bland_other(row, model)
+        assert other is not None, "no JSON reply"
+        return {**other, "conversation": "\n".join(vf.relabel_speakers(row["prior"]))}
     msg = client.messages.create(**cast(Any, request_params(row, model)))
     out = parse(msg)
     assert out is not None, "no tool call"
