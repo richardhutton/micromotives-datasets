@@ -21,7 +21,9 @@ value). Its target is free text, so it needs its own path, not a variant of the 
 
 ## The export
 
-`hf://richhutton/micromotives-exports/voice/v2@voice-v2` (private), uploaded 3 December 2026
+`hf://richhutton/micromotives-exports/voice/v2@voice-v2` (private; in a browser:
+https://huggingface.co/datasets/richhutton/micromotives-exports/tree/voice-v2/voice/v2),
+uploaded 3 December 2026
 with rich's OK, built from micromotives-datasets commit 6186f0e; every file's sha256 was
 checked against `manifest.json` after downloading it back. v1 is superseded: do not train
 on it.
