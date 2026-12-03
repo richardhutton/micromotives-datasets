@@ -17,13 +17,14 @@ value). Its target is free text, so it needs its own path, not a variant of the 
 
 ## The export
 
-`hf://richhutton/micromotives-exports/voice/v1@voice-v1` (private), built from
-micromotives-datasets commit 9865f49. `manifest.json` holds the sha256 of every file.
+`hf://richhutton/micromotives-exports/voice/v2@voice-v2` (private; v1 is superseded), built
+from the micromotives-datasets commit named in its manifest. NOT YET UPLOADED: v2 waits for an
+independent review and rich's go (3 Dec). `manifest.json` holds the sha256 of every file.
 
 | File | Examples | Use |
 |---|---|---|
-| `train.parquet` | 116,700 | training |
-| `eval.parquet` | 6,341 | headline eval, for comparing runs |
+| `train.parquet` | 115,882 | training |
+| `eval.parquet` | 6,286 | headline eval, for comparing runs |
 | `eval_full.parquet` | 2,769 | BNC only, every row of the held-out speakers, for per-group reporting |
 | `VOICE_FORMAT.md`, `voice_format.py` | | the prompt formats; run-time code must build prompts with the same file |
 | `README.md` | | counts and training notes |
@@ -51,7 +52,7 @@ Lengths (rough, 3.6 characters a token): median 73 tokens an example, 99th perce
 - **No `format_row`.** The prompts are built by `voice_format.py` and are already in
   `messages`. Do not rebuild them.
 - **Average the loss over target tokens, not per example.** The two sources are balanced by
-  words (train: BNC 1.39M, BES 1.02M), not examples (BNC about 13,000, BES about 104,000).
+  words (train: BNC 1.32M, BES 1.02M), not examples (BNC about 12,400, BES about 103,500).
   Per-example averaging would let the short BES answers dominate the voice. Please confirm what
   the trainer does now and record it in run.json.
 - **Evaluation is not the experiment metrics.** There is no value to score. To start, report

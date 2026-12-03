@@ -8,7 +8,8 @@ bnc_selection_report.md (all gitignored).
    (England and Wales adults) on age band and education, weights kept within 0.25-4, at least
    5 rows and never more than the speaker has. Region is not weighted (rich).
 2. **Order within a speaker.** Rows with colleagues, acquaintances or strangers come first (all
-   of them, even past the quota), then the speaker's other rows in a fixed shuffled order.
+   of them, even past the quota), then the speaker's other rows in a fixed shuffled order. No
+   speaker gives more than SPEAKER_MAX (120) rows (rich, 3 Dec 2026).
 3. **Region cap.** No speaker gives more than 15% of their region's rows (rich); trimmed from
    the end of their order, so unfamiliar-setting rows go last. Repeated until stable, because
    trimming one speaker shrinks the region's total.
@@ -36,6 +37,7 @@ VOICE = REPO / "data" / "processed" / "voice"
 
 BASE = 40
 MIN_QUOTA = 5
+SPEAKER_MAX = 120  # no speaker gives more than this, unfamiliar rows included (rich, 3 Dec)
 W_MIN, W_MAX = 0.25, 4.0
 STEP_CLIP = 3.0
 REGION_CAP = 0.15
@@ -122,7 +124,7 @@ def ordered(rows: list[dict[str, Any]], seed: str) -> list[dict[str, Any]]:
 
 def take(n_unfamiliar: int, quota: int) -> int:
     """All unfamiliar-setting rows, then family and friends rows up to the quota."""
-    return max(quota, n_unfamiliar)
+    return min(max(quota, n_unfamiliar), SPEAKER_MAX)
 
 
 def region_cap(

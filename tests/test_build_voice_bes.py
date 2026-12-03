@@ -109,3 +109,15 @@ def test_mojibake_repaired_and_clean_text_untouched() -> None:
 def test_reason_for_vote_other_is_excluded() -> None:
     assert "ReasonForvoteOth" not in QCAT["questions"]
     assert "ReasonForvoteOth" in QCAT["_excluded"]
+
+
+def test_one_copy_per_wording_and_distinct_wordings_kept() -> None:
+    rows = [
+        {"speaker_id": "1", "question": "q", "wave": 1, "text": "Cost of living, nothing else."},
+        {"speaker_id": "2", "question": "q", "wave": 1, "text": "cost of living nothing else"},
+        {"speaker_id": "3", "question": "q", "wave": 1, "text": "The cost of living crisis."},
+    ]
+    kept = b.one_per_wording(rows)
+    assert len(kept) == 2
+    assert rows[2] in kept
+    assert b.one_per_wording(list(reversed(rows))) == list(reversed(kept))  # order-free choice

@@ -29,4 +29,17 @@ def test_length_guards() -> None:
 
 
 def test_plain_line_folded_onto_one_line() -> None:
-    assert vbb.one_line("First part.\n\nSecond part.") == "First part. Second part."
+    assert vbb.clean_plain("First part.\n\nSecond part.") == "First part. Second part."
+
+
+def test_sound_markers_stripped_placeholders_kept() -> None:
+    assert vbb.clean_plain("I told [name] [laughs] it was fine. [sighs]") == (
+        "I told [name] it was fine."
+    )
+    assert vbb.clean_plain("We went to [place] on [date].") == "We went to [place] on [date]."
+
+
+def test_invented_tokens_survive_cleaning_so_they_are_rejected() -> None:
+    plain = vbb.clean_plain("He called me an [expletive] [laughs] again.")
+    assert plain == "He called me an [expletive] again."
+    assert vbb.rejected(plain, "he called me a right so-and-so [laughs] again") is not None

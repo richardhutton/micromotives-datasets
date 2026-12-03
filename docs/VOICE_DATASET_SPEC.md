@@ -330,12 +330,12 @@ rows also cost almost as much to train as long ones, since every row carries a f
 
 | Source | Selection | Rows | Words |
 |---|---|---|---|
-| BNC | quotas raked to the census from a 40-row base; unfamiliar settings first; no speaker over 15% of their region's rows | 13,017 train | 1.39M |
-| BES | 8+ word answers and single-use short ones, sampled by age and education towards the census | 103,683 train | 1.02M |
+| BNC | quotas raked to the census from a 40-row base; unfamiliar settings first; no speaker over 120 rows or 15% of their region's rows | 12,382 train | 1.32M |
+| BES | 8+ word answers and single-use short ones, one copy of each wording, sampled by age and education towards the census | 103,500 train | 1.02M |
 
-Built figures (2 Dec, after the checker's fixes). The BNC weighting gives some speakers more
-than 40 rows (68 of 602; the largest gives 281, 2.2% of train); the regional cap bounds them.
-BES is capped at 15 rows per respondent.
+Built figures (3 Dec, after the second round of fixes). The BNC weighting gives some speakers
+more than 40 rows; none gives more than 120 (rich, 3 Dec). BES is capped at 15 rows per
+respondent, and a wording given word for word by several people appears once (rich, 3 Dec).
 
 **Splits.** 5% of people in each source are held out for evaluation, by person, never by row. A
 speaker is held out when a SHA-256 of `{source}:{speaker_id}` falls in the lowest 5%. All of a
@@ -512,6 +512,11 @@ build alone.
     repaired; dropout never blanks a whole persona; `ReasonForvoteOth` (5,059 rows, the "Other"
     write-in under a question about a card of reasons the model never sees) excluded (rich).
     Now 13,151 rows with a plain line (12,758 Haiku, 393 Sonnet), 582 chat only.
+    **Second round (3 Dec, rich):** speakers capped at 120 rows (one had 281); repeated BES
+    wordings kept once; sound markers stripped from plain lines (placeholders and invented
+    tokens are not stripped, so invented ones are still rejected). Small meaning slips Jev
+    passes (the checker found 4 in 14 random plain lines) are accepted (rich). After: 13,024
+    BNC rows, 12,510 with a plain line, 514 chat only.
 
 ### In the app, after training (rich, 3 Dec)
 

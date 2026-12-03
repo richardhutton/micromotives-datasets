@@ -36,6 +36,7 @@ from typing import Any, cast
 import anthropic
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_voice_bnc as bnc
 import voice_bland as vb
 from micromotives_datasets import jev
 from micromotives_datasets import voice_format as vf
@@ -93,8 +94,17 @@ def rejected(bland: str, text: str) -> str | None:
     return None
 
 
-def one_line(bland: str) -> str:
-    return " ".join(bland.split())
+# The corpus's own sound markers (scripts/build_voice_bnc.py VOCAL). Only these are stripped;
+# any other bracketed token in a plain line is left for `rejected` to catch as invented.
+SOUND_MARKERS = set(bnc.VOCAL.values())
+
+
+def clean_plain(bland: str) -> str:
+    """The plain line on one line, with the corpus's sound markers ([laughs], [sighs]...)
+    removed: they belong to how it was said (rich, 3 Dec 2026). Placeholders, and any token the
+    model invented, are left as they are."""
+    kept = _BRACKET.sub(lambda m: " " if m.group(0) in SOUND_MARKERS else m.group(0), bland)
+    return " ".join(kept.split())
 
 
 def submit(which: str) -> None:
@@ -188,7 +198,7 @@ def merge() -> None:
         for i, base in rows.items():
             got = best.get(i)
             row = base
-            why = rejected(got["bland"], base["text"]) if got else None
+            why = rejected(clean_plain(got["bland"]), base["text"]) if got else None
             if why:
                 got = None
                 counts[why] = counts.get(why, 0) + 1
@@ -196,7 +206,7 @@ def merge() -> None:
                 setting = row["context"].split(";")[0]
                 row = {
                     **row,
-                    "bland": one_line(got["bland"]),
+                    "bland": clean_plain(got["bland"]),
                     "topic": got["topic"],
                     "context": f"{setting}; {got['topic']}" if got.get("topic") else setting,
                     "bland_model": got["model"],

@@ -43,3 +43,9 @@ def test_quotas_raise_the_underrepresented_group() -> None:
     persona = {s: {"age_band": "18-29"} for s in avail} | {"old": {"age_band": "70+"}}
     q = sel.quotas(avail, persona, {"age_band": {"18-29": 50, "70+": 50}})
     assert q["old"] > sel.BASE > q["y0"]
+
+
+def test_no_speaker_over_the_ceiling_even_with_many_unfamiliar_rows() -> None:
+    assert sel.take(n_unfamiliar=281, quota=40) == sel.SPEAKER_MAX
+    assert sel.take(n_unfamiliar=10, quota=160) == sel.SPEAKER_MAX
+    assert sel.take(n_unfamiliar=10, quota=40) == 40

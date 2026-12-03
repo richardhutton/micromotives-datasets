@@ -12,7 +12,7 @@ bes_report.md (gitignored: respondent text). Prints aggregate counts only.
 - Persona from the panel wave the answer was written in. Education alone is carried forward
   from the latest earlier wave when missing and the person is 25+ (`education_from_wave`).
 - Under-18s dropped; rows with no age at that wave are dropped too (adulthood unproven).
-- Pool: every answer of 8+ words; of 3-7 word answers, only wordings one person wrote
+- Pool: every answer of 8+ words, one copy of each repeated wording; of 3-7 word answers, only wordings one person wrote
   (exact after lower-casing and stripping punctuation, and no near-duplicate by character
   shingles). Written to bes_pool.jsonl.
 - Weighting (rich, 2 Dec 2026): the pool is sampled cell by cell (age band x education) to
@@ -98,6 +98,23 @@ def is_non_answer(text: str) -> bool:
 def repair_pound(label: str) -> str:
     """The panel file's income labels are double-encoded ("Â£"); repaired on read."""
     return label.replace("Â£", "£")
+
+
+def one_per_wording(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """One row for each wording (the norm key), so a stock answer given word for word by
+    several people appears once (rich, 3 Dec 2026). Which copy is kept is fixed: the one whose
+    respondent, question and wave hash lowest."""
+
+    def rank(r: dict[str, Any]) -> str:
+        return hashlib.sha256(f"{r['speaker_id']}|{r['question']}|{r['wave']}".encode()).hexdigest()
+
+    best: dict[str, dict[str, Any]] = {}
+    for r in rows:
+        k = norm(r["text"])
+        if k not in best or rank(r) < rank(best[k]):
+            best[k] = r
+    keep = {id(r) for r in best.values()}
+    return [r for r in rows if id(r) in keep]
 
 
 def repair_text(text: str) -> str:
@@ -405,7 +422,7 @@ def main() -> None:
             rows.append(row)
 
     # ---- selection ----------------------------------------------------------
-    long = [r for r in rows if words(r["text"]) >= LONG_WORDS]
+    long = one_per_wording([r for r in rows if words(r["text"]) >= LONG_WORDS])
     short = [r for r in rows if words(r["text"]) < LONG_WORDS]
     key_count = Counter(norm(r["text"]) for r in short)
     single = [r for r in short if key_count[norm(r["text"])] == 1]
@@ -415,7 +432,7 @@ def main() -> None:
     with (OUT / "bes_pool.jsonl").open("w", encoding="utf-8") as fh:
         for r in long + unique_short:
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-    pool = long + unique_short
+    pool = one_per_wording(long + unique_short)  # also across the 8-word line
     ptrain = [r for r in pool if r["split"] == "train"]
     peval = [r for r in pool if r["split"] == "eval"]
     eval_words = (
