@@ -348,8 +348,8 @@ The exact prompt formats are in `docs/VOICE_FORMAT.md`, built by
 with the dataset, and the same code builds prompts at run time, so training and run time cannot
 drift apart.
 
-- Each BNC row gives a **chat** example (`Task: reply`) and, when it has a bland line, a
-  **restyle** example (`Task: restyle`).
+- Each BNC row gives ONE example (rich, 2 December): **restyle** (`Task: restyle`) for 70% of
+  rows that have a plain line, **chat** (`Task: reply`) otherwise.
 - Each BES row gives a **quote** example: `Task: explain` when the row has the person's closed
   answer, `Task: write` when it doesn't.
 - The prompt is masked out of the loss; the target is always the person's own words.
@@ -457,15 +457,16 @@ build alone.
    rows) for are East Midlands, North East, South East and Scotland (rich). No region weighting
    (rich). A cap holds every speaker to at most 15% of their region's rows, and Northern Ireland
    (one speaker) is dropped. Built by `scripts/select_voice_bnc.py`
-   (`data/processed/voice/bnc_selected.jsonl`): 13,017 train rows, 1.39M words, 602 speakers; the
-   cap cut 418 rows from 10 speakers in Wales, the North East, the East Midlands, Yorkshire and
-   the Humber, and the South West. Eval (5% of speakers by hash, 27 speakers): the headline eval
-   is quota-matched the same way (716 rows, 5.2% of rows; no region cap, as most regions have
+   (`data/processed/voice/bnc_selected.jsonl`): 12,382 train rows, 1.32M words, 602 speakers, no
+   speaker over 120 rows (rich, 3 Dec); the region cap trims speakers in Wales, the North East,
+   the East Midlands, Yorkshire and the Humber, and the South West. Eval (5% of speakers by hash, 27 speakers): the headline eval
+   is quota-matched the same way (642 rows, 4.9% of rows; no region cap, as most regions have
    one or two eval speakers); all 2,769 of their rows are kept as `eval_full`
    (`bnc_eval_full.jsonl`), used only for per-group reporting (rich). With 27 speakers the
    headline eval matches the training mix only roughly (one speaker aged 70+, four with GCSE or
    below). So the headline eval is for run-to-run comparison, not population fit; group-level
-   fit comes from `eval_full` (rich).
+   fit comes from `eval_full` (rich). The headline eval has no stranger or colleague recordings
+   (54% acquaintances), so the run-time default setting is untested there (accepted, 3 Dec).
 9. **BNC is missing whole fields.** No BNC speaker has ethnicity or marital status, and 67 of 630
    have no region. Field dropout makes this tolerable; it does not fill the gap.
 
@@ -476,10 +477,10 @@ build alone.
     (eval 6,772 rows from 2,771 respondents); 39,115 rows carry a closed answer. BNC (1.39M) and
     BES (1.50M) were close before weighting. **Weighted 2 Dec (rich):** BES is now
     sampled by age band and education towards Census 2021 at about 1.06M words, as BNC was:
-    109,308 rows, 1.07M words, 51,328 respondents (eval 5,625 rows), after the checker's
-    fixes below. Aged 18-29 went from 9% to
+    109,064 rows, 1.07M words, 51,357 respondents (eval 5,642 rows), after the fixes below;
+    25,929 rows carry a closed answer. Aged 18-29 went from 9% to
     15% (census 19%; the young give few answers, so the census is reachable only at about
-    0.8M words), 60+ from 47% to 33%, GCSE or below from 27% to 43%. Still open:
+    0.8M words), 60+ from 47% to 34%, GCSE or below from 27% to 42%. Still open:
     - **Held back for want of a question (rich: no question, no row).** About 14,000 answers of
       8+ words: what changed your view in waves 18, 19, 28 and 29; the EU leavers/remainers
       things (W7); long-run issue (W25); global issues (W23); vaccine fears (W22). Their wording
@@ -501,9 +502,9 @@ build alone.
     line (12,910 Haiku, 396 Sonnet), 427 without (chat only). Plain lines are 86% of the
     original's words (median); interjections fell from 5.8 to 0.9 per 100 words. Whole pass
     with pilots and Jev: about $4.50. The written topic replaces the header topics in context.
-    Known leftovers: 24 plain lines still carry a sound marker such as [laughs]; 21 rows have
-    no topic (context is the setting alone). `eval_full` rows outside the headline eval have no
-    plain line, so per-group reporting covers chat only.
+    `eval_full` rows outside the headline eval have no plain line and keep the header topics, so
+    per-group reporting covers chat only and is not like-for-like with training (accepted,
+    3 Dec; README says so).
     **Checker (2 Dec, separate agent on Sonnet) and fixes:** no leaks, prompt shapes, BES
     wording, dropout and balance all passed. Fixed: 152 plain lines with a placeholder or marker
     the original lacks (`[detail]`, `[date]`, `[slur]`, `[Name]`) and 3 more than 15% longer than
@@ -517,6 +518,17 @@ build alone.
     tokens are not stripped, so invented ones are still rejected). Small meaning slips Jev
     passes (the checker found 4 in 14 random plain lines) are accepted (rich). After: 13,024
     BNC rows, 12,510 with a plain line, 514 chat only.
+    **Independent review (3 Dec, fresh agent on Sonnet) and fixes:** personas, closed answers and
+    BES wording recomputed from the raw files with 0 mismatches; no leaks. Fixed: the manifest is
+    now written by the export; 2,871 BES answers with Windows-1252 bytes or UTF-8 mojibake
+    repaired and curly quotes straightened (typography only); the written topic kept on
+    chat-only rows (20 rows now lack one, against 533); chat prompts at run time leave out
+    ethnicity and marital status (`docs/VOICE_FORMAT.md`). Accepted (rich): plain lines with
+    small meaning slips (the review read 36: about 28% with a slip, 14% changing content, one
+    reversing it), to be measured after training; minor plain-line artefacts ("..." for
+    trailing speech, 55 with "er", 22 with a swear word); topics over six words (1,184); BES
+    non-answers and all-caps answers (about 1%); a few mislabelled BNC settings; eval speakers'
+    words appearing as other-speaker context in train prompts (masked from the loss).
 
 ### In the app, after training (rich, 3 Dec)
 

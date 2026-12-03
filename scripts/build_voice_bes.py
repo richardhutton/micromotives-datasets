@@ -25,6 +25,7 @@ bes_report.md (gitignored: respondent text). Prints aggregate counts only.
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import random
@@ -117,15 +118,26 @@ def one_per_wording(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return [r for r in rows if id(r) in keep]
 
 
+_QUOTES = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"'})
+
+
 def repair_text(text: str) -> str:
-    """Undo double encoding (UTF-8 read as Latin-1: "Â£", "Ã©") when the whole string decodes
-    cleanly. Typography only; the words are untouched (CLAUDE.md)."""
-    if not re.search("[\u00c2\u00c3]", text):
-        return text
-    try:
-        return text.encode("latin1").decode("utf8")
-    except (UnicodeEncodeError, UnicodeDecodeError):
-        return text
+    """Typography only; the words are untouched (CLAUDE.md, rich 3 Dec 2026).
+
+    1. UTF-8 that was read as Latin-1 ("Â£", "Ã©", "â" + two control bytes for a curly
+       apostrophe) is decoded back, when the whole string decodes cleanly.
+    2. Any remaining C1 control byte is Windows-1252 punctuation read as Latin-1 (\x92 is an
+       apostrophe, \x96 a dash) and is mapped to that character.
+    3. Curly quotes become straight ones, the form 99% of answers already use, so the model
+       sees one spelling of an apostrophe.
+    """
+    if re.search("[\u0080-\u00ff]", text):
+        with contextlib.suppress(UnicodeEncodeError, UnicodeDecodeError):
+            text = text.encode("latin1").decode("utf8")
+    text = re.sub(
+        "[\u0080-\u009f]", lambda m: m.group(0).encode("latin1").decode("cp1252", "ignore"), text
+    )
+    return text.translate(_QUOTES)
 
 
 def shingles(text: str, k: int = 4) -> set[str]:

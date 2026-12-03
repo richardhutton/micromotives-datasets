@@ -121,3 +121,12 @@ def test_one_copy_per_wording_and_distinct_wordings_kept() -> None:
     assert len(kept) == 2
     assert rows[2] in kept
     assert b.one_per_wording(list(reversed(rows))) == list(reversed(kept))  # order-free choice
+
+
+def test_cp1252_bytes_and_utf8_mojibake_repaired_to_straight_quotes() -> None:
+    assert b.repair_text("it\x92s too high") == "it's too high"
+    assert b.repair_text("it\u00e2\x80\x99s too high") == "it's too high"
+    assert b.repair_text("\x93Get Brexit done\x94 \x96 nothing else") == (
+        '"Get Brexit done" \u2013 nothing else'
+    )
+    assert b.repair_text("it\u2019s fine") == "it's fine"

@@ -113,7 +113,7 @@ Task: explain
 ```
 
 This changes the dataset row for BES: the closed answer is its own field, `answer`, not text
-added to `context`. About 60,000 BES rows have one (the vote and non-vote reason questions).
+added to `context`. About 26,000 BES rows have one (the vote-reason questions; non-vote reasons have none).
 
 ## From a profile to a persona
 
@@ -130,13 +130,15 @@ The experiment model is unaffected: it keeps the exact age and the profile's own
 Applied when the training examples are written (`dropout_rates`, `drop_fields`; rich, 2
 December):
 - **30%** for ethnicity and marital status on BES rows. BNC never records them and BES always
-  does, so without this their presence would mark a row as a written BES answer, and every
-  profile (which always has them) would pull chat towards BES style.
+  does. Dropout alone does not hide that: 70% of BES prompts still carry them and no BNC prompt
+  does (independent review, 3 December).
 - **10%** for every other field, on every row: light practice for real personas with a gap,
   kept low because each dropped field is information lost.
 
-Check after training: the same profile with and without ethnicity and marital status should give
-the same style. If it doesn't, raise the BES rate.
+**So chat at run time leaves those two fields out** (rich, 3 December): `runtime_chat_prompt`
+and `runtime_restyle_prompt` drop ethnicity and marital status (`CHAT_OMITS`), exactly as in
+every BNC training prompt. Quotes keep them, because the BES rows that train quotes have them.
+The dataset is unchanged by this rule.
 
 ## Settings the model has seen little of
 

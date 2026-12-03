@@ -12,6 +12,8 @@ data/processed/voice/export/ (gitignored):
 - VOICE_FORMAT.md and voice_format.py: the prompt formats, shipped so the training run and
   the run-time code build prompts the same way.
 - README.md: counts and the training notes (average the loss over target tokens).
+- manifest.json: the sha256 of every file above, the version and the commit it was built from
+  (marked -dirty if the working tree had uncommitted changes).
 
 Field dropout is drawn per row from a seed derived from the row, so a re-export gives the
 same prompts. eval_full is BNC only: all rows of the held-out speakers, for per-group
@@ -26,6 +28,7 @@ import json
 import random
 import re
 import shutil
+import subprocess
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -37,6 +40,7 @@ from micromotives_datasets import voice_format as vf
 REPO = Path(__file__).resolve().parents[1]
 VOICE = REPO / "data" / "processed" / "voice"
 OUT = VOICE / "export"
+VERSION = "voice-v2"
 CODE = re.compile(r"^(S\d{4}|UNK[A-Z]+): ", re.M)
 
 
@@ -139,6 +143,13 @@ def main() -> None:
         "- `eval` is the headline set (run-to-run comparison; BNC part rests on 27 speakers).",
         "  `eval_full` (BNC only, every row of the held-out speakers) is for per-group",
         "  reporting, not population fit.",
+        "- Score per persona group with the `persona` column, not the prompt: eval prompts carry",
+        "  the same field dropout as training.",
+        "- `eval_full` rows outside the headline eval have no plain line and keep the recording's",
+        "  header topics in `context`, so their prompts differ from training: use it for",
+        "  per-group comparisons between runs, not as a like-for-like loss.",
+        "- The headline BNC eval (27 speakers) has no stranger or colleague recordings; the",
+        "  run-time default setting is untested there.",
         "- Prompts are built by voice_format.py, shipped here; run-time code must use it too.",
         "- Under the BNC licence and BES's terms, this export stays private.",
         "",
@@ -146,6 +157,23 @@ def main() -> None:
     (OUT / "README.md").write_text("\n".join(lines), encoding="utf-8")
     shutil.copy(REPO / "docs" / "VOICE_FORMAT.md", OUT / "VOICE_FORMAT.md")
     shutil.copy(REPO / "src" / "micromotives_datasets" / "voice_format.py", OUT / "voice_format.py")
+    commit = subprocess.run(
+        ["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=REPO
+    ).stdout.strip()
+    dirty = subprocess.run(
+        ["git", "status", "--porcelain"], capture_output=True, text=True, cwd=REPO
+    ).stdout.strip()
+    manifest = {
+        "dataset": "micromotives voice",
+        "version": VERSION,
+        "built_from_commit": commit + ("-dirty" if dirty else ""),
+        "files": {
+            f.name: hashlib.sha256(f.read_bytes()).hexdigest()
+            for f in sorted(OUT.iterdir())
+            if f.is_file() and f.name != "manifest.json"
+        },
+    }
+    (OUT / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
     print("\n".join(lines))
 
 

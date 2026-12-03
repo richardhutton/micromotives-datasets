@@ -188,8 +188,11 @@ def check(which: str) -> None:
 def merge() -> None:
     rows = load_rows()
     best: dict[str, dict[str, Any]] = {}
+    topics: dict[str, str] = {}  # the written topic, kept even when the plain line is not
     for which in ("haiku", "sonnet"):
         for rec in read_jsonl(STATE / f"checked_{which}.jsonl"):
+            if rec.get("topic") and rec["id"] not in topics:
+                topics[rec["id"]] = rec["topic"]
             if not failed(rec):
                 best[rec["id"]] = rec
     out_path = VOICE / "bnc_blanded.jsonl"
@@ -202,20 +205,28 @@ def merge() -> None:
             if why:
                 got = None
                 counts[why] = counts.get(why, 0) + 1
+            setting = row["context"].split(";")[0]
+            topic = got["topic"] if got and got.get("topic") else topics.get(i)
+            context = f"{setting}; {topic}" if topic else setting
             if got:
-                setting = row["context"].split(";")[0]
                 row = {
                     **row,
                     "bland": clean_plain(got["bland"]),
-                    "topic": got["topic"],
-                    "context": f"{setting}; {got['topic']}" if got.get("topic") else setting,
+                    "topic": topic,
+                    "context": context,
                     "bland_model": got["model"],
                     "all_points_kept": got["all_points_kept"],
                     "nothing_added": got["nothing_added"],
                 }
                 counts["haiku" if got["model"] == vf.PLAIN_MODEL else "sonnet"] += 1
             else:
-                row = {**base, "bland": None, "bland_model": None}
+                row = {
+                    **base,
+                    "bland": None,
+                    "bland_model": None,
+                    "topic": topic,
+                    "context": context,
+                }
                 counts["none"] += 1
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
     print(f"merged {len(rows):,} rows: bland from {counts}")

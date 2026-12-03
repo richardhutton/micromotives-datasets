@@ -220,8 +220,23 @@ def test_runtime_chat_uses_the_chosen_setting_and_default() -> None:
 def test_runtime_restyle_has_the_trained_restyle_shape() -> None:
     conv = ["Speaker 1: what do you think about the NHS?"]
     run = vf.runtime_restyle_prompt(FULL, conv, "I think it is underfunded.", topic="the NHS")
+    chat_persona = {**FULL, "ethnicity": None, "marital_status": None}
     trained = vf.restyle_prompt(
-        FULL, "talking with a stranger; the NHS", conv, "I think it is underfunded.", "spoken"
+        chat_persona,
+        "talking with a stranger; the NHS",
+        conv,
+        "I think it is underfunded.",
+        "spoken",
     )
     assert run == trained
     assert run.endswith("Plain: I think it is underfunded.\nTask: restyle")
+
+
+def test_runtime_chat_never_carries_the_fields_speech_data_lacks_but_quotes_do() -> None:
+    conv = ["Speaker 1: hello"]
+    for p in (vf.runtime_chat_prompt(FULL, conv), vf.runtime_restyle_prompt(FULL, conv, "Hi.")):
+        line = p.split("\n")[0]
+        assert "White" not in line and "divorced" not in line
+        assert line.startswith("Persona: 40-49, female, East Midlands")
+    quote = vf.runtime_quote_prompt(FULL, "", "Q?", "Yes").split("\n")[0]
+    assert "White" in quote and "divorced" in quote

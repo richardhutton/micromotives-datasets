@@ -254,6 +254,17 @@ def runtime_quote_prompt(persona: dict[str, Any], condition: str, outcome: str, 
     return quote_prompt(persona, question, answer, QUOTE_REGISTER)
 
 
+# Chat at run time leaves out the two fields the speech data never has (rich, 3 Dec 2026).
+# BNC records neither ethnicity nor marital status, so in training they only ever appear on
+# written BES rows; a chat prompt carrying them would pull the reply towards survey style.
+# Quotes keep them: that is the job the BES rows train.
+CHAT_OMITS = BES_ONLY_FIELDS
+
+
+def _for_chat(persona: dict[str, Any]) -> dict[str, Any]:
+    return {k: (None if k in CHAT_OMITS else v) for k, v in persona.items()}
+
+
 def runtime_chat_prompt(
     persona: dict[str, Any],
     conversation: list[str],
@@ -264,7 +275,7 @@ def runtime_chat_prompt(
     The app picks `setting` for the conversation (default: talking with a stranger); the topic,
     when known, follows it as in training ("setting; topic")."""
     context = f"{setting}; {topic}" if topic else setting
-    return chat_prompt(persona, context, conversation, CHAT_REGISTER)
+    return chat_prompt(_for_chat(persona), context, conversation, CHAT_REGISTER)
 
 
 def runtime_restyle_prompt(
@@ -279,7 +290,7 @@ def runtime_restyle_prompt(
     say it the way they would. Same shape as the BNC restyle examples. `plain` must be written
     under the same instruction as the training bland lines (docs/VOICE_FORMAT.md)."""
     context = f"{setting}; {topic}" if topic else setting
-    return restyle_prompt(persona, context, conversation, plain, CHAT_REGISTER)
+    return restyle_prompt(_for_chat(persona), context, conversation, plain, CHAT_REGISTER)
 
 
 # --------------------------------------------------------------------------

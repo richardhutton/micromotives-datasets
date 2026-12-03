@@ -46,6 +46,9 @@ Lengths (rough, 3.6 characters a token): median 73 tokens an example, 99th perce
   asserts this; the training side should check it too, as it does for studies.
 - Field dropout and the restyle/chat split are already applied in the export, with fixed
   seeds. Training must not resample or filter rows.
+- Score per persona group with the `persona` column, not the prompt: eval prompts carry the
+  same dropout as training. `eval_full` prompts keep header topics and have no plain lines, so
+  compare it between runs, not with training loss.
 
 ## What is different
 
