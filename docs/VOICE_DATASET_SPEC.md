@@ -539,6 +539,12 @@ build alone.
     trailing speech, 55 with "er", 22 with a swear word); topics over six words (1,219); BES
     non-answers and all-caps answers (about 1%); a few mislabelled BNC settings; eval speakers'
     words appearing as other-speaker context in train prompts (masked from the loss).
+    **v3: the bland writer sees the persona (4 Dec, rich).** The run-time content step knows
+    the profile, so the bland text was rewritten with the speaker's full persona in the message
+    and a rule to use it for meaning only (`docs/VOICE_FORMAT.md`). Same rows, checks and
+    models: Haiku $1.72, Sonnet redo $1.94. After: 13,024 BNC rows, 11,746 with a bland text
+    (11,429 Haiku, 317 Sonnet redo), 1,278 chat only. Hand read of 20: 3 slips, as in v2, one
+    of them a gap filled from the persona ("for my mm" became "for my degree"). BES unchanged.
 
 ### In the app, after training (rich, 3 Dec)
 

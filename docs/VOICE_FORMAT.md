@@ -165,6 +165,7 @@ Rewrite what this person said as plain, neutral standard English.
 - Remove what belongs to how they spoke, not what they meant: fillers (erm, like, you know), false starts, repeated words, dialect spellings, slang and swearing (replace with a neutral word of the same meaning), and sound markers such as [laughs].
 - Exclamations, reactions and backchannel (oh, ah, wow, yay, oh no, oh dear, right, yeah, Jesus or God as an exclamation) are how they spoke. Drop them, unless one is an answer the listener needs (a yes or no that answers a question): write that plainly, once.
 - Keep placeholders for removed personal details exactly as written: [name], [place], [number], [address], [email], [date], [detail].
+- Use the persona to understand what they meant. Write in plain, neutral English, not in their style, and add nothing from the persona that they did not say.
 - Use the earlier conversation only to understand what they meant. Never bring in anything that only someone else said.
 - Write complete sentences, but no longer than needed. Don't add politeness, hedges or explanation.
 - If part of what they said is too fragmentary to follow, keep its content as plainly as possible rather than guess.
@@ -172,8 +173,10 @@ Rewrite what this person said as plain, neutral standard English.
 Also give the topic of this stretch: at most six words naming what it is about, taken from what was said.
 ```
 
-The message (`plain_request`), for example:
+The message (`plain_request(persona, conversation, said)`), for example:
 ```
+Persona: 50-59, male, South East, A level or equivalent, working
+
 Earlier conversation (for understanding only):
 Speaker 1: did you go in though
 Speaker 2: was it cold
@@ -184,6 +187,13 @@ no it was freezing
 
 The answer comes back through a tool call (`PLAIN_TOOL`: `bland` and `topic`). Every bland
 text in the dataset was written by Claude Haiku 5.5, or by Sonnet 5.5 redoing a Haiku failure.
+
+**The writer sees the persona** (rich, 4 December; voice-v3). The run-time content step knows
+the profile, so the training bland text is written the same way: the speaker's full persona
+(before field dropout) leads the message, and the instruction says to use it for meaning only.
+`plain_request` refuses an empty persona. v2's bland text was written without it. Persona words
+turned up as added words in 8 of 13,024 v3 texts, all rejected by the local word check; one hand
+read (below) found a gap filled from the persona that got through.
 
 Writer (rich, 3 December): Claude Haiku 5.5 for every row; Sonnet 5.5 only redoes Haiku's
 failures. A mix of writers was tried for variety and dropped: in side-by-side reads of 20 rows,
@@ -219,6 +229,12 @@ swear in chat when the person would.
   the local word check found small slips in about 28% and content changes in about 14%; 20 read
   after it found slips in 3 (2 of them content). Accepted for the first run (rich); measured
   after training. About 1,200 topics also run past the six words asked for.
+- **v3 (4 December, persona given).** 13,024 rows: Haiku 11,429, Sonnet redo 317, none 1,278
+  (chat only). 727 Haiku texts failed the meaning check (v2: 789); the local word check
+  rejected 667 (v2: 562). 20 hand-read final texts: 3 slips, as in v2. One filled a trailing
+  "for my mm" with "for my degree", from the persona; one rebuilt a broken sentence with a
+  different meaning; one guessed "two or three doors" from "two yo doors". Cost $1.72 Haiku,
+  $1.94 Sonnet, through the Batch API.
 - **Cost:** about 13,700 BNC rows (train and eval), about $1.80 on Haiku through the Batch API
   (pilot: $0.00026 a row direct); Sonnet for the roughly 12% that fail, about $4 through the
   Batch API (pilot: $0.005 a row direct); Jev for the meaning checks costs about $0.35 (about 400 input tokens a pair at $0.042 per million input tokens, output free; docs.typesafe.ai/pricing, 2 Dec 2026).

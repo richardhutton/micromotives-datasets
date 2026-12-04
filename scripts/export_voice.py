@@ -40,7 +40,7 @@ from micromotives_datasets import voice_format as vf
 REPO = Path(__file__).resolve().parents[1]
 VOICE = REPO / "data" / "processed" / "voice"
 OUT = VOICE / "export"
-VERSION = "voice-v2"
+VERSION = "voice-v3"
 CODE = re.compile(r"^(S\d{4}|UNK[A-Z]+): ", re.M)
 
 
@@ -151,10 +151,12 @@ def main() -> None:
         "- The headline BNC eval (27 speakers) has no stranger or colleague recordings; the",
         "  run-time default setting is untested there.",
         "- Known limits, accepted for the first run (rich, 3 Dec 2026):",
-        "  - Plain lines (restyle prompts) were written by Claude Haiku 5.5 and checked by an LLM",
-        "    judge and a local word check, but hand reads still find small meaning slips: about",
-        "    28% before the word check (14% changing content), 3 in 20 after it. Check after",
-        "    training whether restyle output keeps the plain line's facts.",
+        "  - Plain lines (restyle prompts) were written by Claude Haiku 5.5, given the speaker's",
+        "    persona as the run-time content step is (voice-v3, rich 4 Dec 2026), and checked by",
+        "    an LLM judge and a local word check. Hand reads still find small meaning slips: 3 in",
+        "    20 (v2 and v3 alike), one in v3 a gap filled from the persona ('for my mm' became",
+        "    'for my degree'). Check after training whether restyle output keeps the plain line's",
+        "    facts.",
         "  - About 12% of plain lines end a fragment with '...' where the speaker trailed off;",
         "    a few keep 'er' (54) or a swear word (21).",
         "  - BNC topics are meant to be at most six words; about 1,200 run longer.",
