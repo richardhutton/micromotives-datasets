@@ -322,6 +322,8 @@ PLAIN_INSTRUCTION = "\n".join(
         " plainly, once.",
         "- Keep placeholders for removed personal details exactly as written: [name], [place],"
         " [number], [address], [email], [date], [detail].",
+        "- Use the persona to understand what they meant. Write in plain, neutral English,"
+        " not in their style, and add nothing from the persona that they did not say.",
         "- Use the earlier conversation only to understand what they meant. Never bring in"
         " anything that only someone else said.",
         "- Write complete sentences, but no longer than needed. Don't add politeness, hedges"
@@ -354,11 +356,14 @@ PLAIN_TOOL = {
 }
 
 
-def plain_request(conversation: list[str], said: str) -> str:
-    """The user message for the plain-English step: the earlier conversation (already
-    "Speaker N: …" lines, for understanding only) and what this person said. The same shape
-    serves the blanding pass and the run-time content step."""
-    parts = []
+def plain_request(persona: dict[str, Any], conversation: list[str], said: str) -> str:
+    """The user message for the plain-English step: the speaker's persona (full, before any
+    dropout), the earlier conversation (already "Speaker N: …" lines, for understanding only)
+    and what this person said. The same shape serves the blanding pass and the run-time
+    content step, which also knows the persona (rich, 4 Dec 2026)."""
+    line = persona_line(persona)
+    assert line, "plain_request needs a persona"
+    parts = [f"Persona: {line}", ""]
     if conversation:
         parts += ["Earlier conversation (for understanding only):", *conversation, ""]
     parts += ["What this person said:", said]

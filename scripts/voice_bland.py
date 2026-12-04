@@ -70,7 +70,9 @@ def request_params(row: dict[str, Any], model: str) -> dict[str, Any]:
         "max_tokens": 4000 if model == "claude-opus-5-5" else 2000,
         "system": system,
         "tools": [vf.PLAIN_TOOL],
-        "messages": [{"role": "user", "content": vf.plain_request(conv, row["text"])}],
+        "messages": [
+            {"role": "user", "content": vf.plain_request(row["persona"], conv, row["text"])}
+        ],
         **extra,
     }
 
@@ -122,7 +124,7 @@ def bland_other(row: dict[str, Any], model: str) -> dict[str, Any] | None:
                 "role": "system",
                 "content": f"{vf.PLAIN_INSTRUCTION}\n\n{vf.TOPIC_INSTRUCTION}\n\n{JSON_ASK}",
             },
-            {"role": "user", "content": vf.plain_request(conv, row["text"])},
+            {"role": "user", "content": vf.plain_request(row["persona"], conv, row["text"])},
         ],
         "response_format": {"type": "json_object"},
         "reasoning_effort": "low",

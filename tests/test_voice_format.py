@@ -240,3 +240,23 @@ def test_runtime_chat_never_carries_the_fields_speech_data_lacks_but_quotes_do()
         assert line.startswith("Persona: 40-49, female, East Midlands")
     quote = vf.runtime_quote_prompt(FULL, "", "Q?", "Yes").split("\n")[0]
     assert "White" in quote and "divorced" in quote
+
+
+def test_plain_request_leads_with_the_full_persona() -> None:
+    """rich, 4 Dec 2026: the plain-text writer sees the persona, as the run-time content
+    step does. Full persona, before dropout; empty persona refused."""
+    msg = vf.plain_request(FULL, ["Speaker 1: hiya"], "erm yeah I went")
+    lines = msg.split("\n")
+    assert lines[0] == f"Persona: {vf.persona_line(FULL)}"
+    assert lines[1] == ""
+    assert "Earlier conversation (for understanding only):" in lines
+    assert lines[-2:] == ["What this person said:", "erm yeah I went"]
+    no_prior = vf.plain_request(FULL, [], "yeah").split("\n")
+    assert no_prior == [f"Persona: {vf.persona_line(FULL)}", "", "What this person said:", "yeah"]
+    with pytest.raises(AssertionError):
+        vf.plain_request(dict.fromkeys(vf.PERSONA_FIELDS), [], "yeah")
+
+
+def test_plain_instruction_says_not_to_write_in_their_style() -> None:
+    assert "not in their style" in vf.PLAIN_INSTRUCTION
+    assert "add nothing from the persona" in vf.PLAIN_INSTRUCTION

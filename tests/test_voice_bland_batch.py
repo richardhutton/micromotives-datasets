@@ -80,3 +80,24 @@ def test_local_check_catches_dropped_content() -> None:
 
 def test_every_row_is_written_by_haiku() -> None:
     assert {vbb.assigned(f"b{i}") for i in range(5_000)} == {"haiku"}
+
+
+def test_every_plain_request_carries_the_rows_persona() -> None:
+    """The batch and the pilot both build requests here; the persona must reach the writer."""
+    import voice_bland as vb
+
+    persona = {
+        "age_band": "50-59",
+        "gender": "male",
+        "region": "South East",
+        "education": "A level or equivalent",
+        "work": "working",
+        "ethnicity": None,
+        "marital_status": None,
+    }
+    row = {"persona": persona, "prior": [], "text": "erm yeah"}
+    for model in ("claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"):
+        user = vb.request_params(row, model)["messages"][0]["content"]
+        assert user.startswith(
+            "Persona: 50-59, male, South East, A level or equivalent, working\n"
+        ), model
