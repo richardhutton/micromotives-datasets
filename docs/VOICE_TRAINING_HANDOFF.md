@@ -1,7 +1,7 @@
 # Voice model: handoff to micromotives-training
 
-For the agent that looks after `micromotives-training`. Updated 3 December 2026. The voice
-dataset v2 is built and has passed three independent reviews. This note says what it is and
+For the agent that looks after `micromotives-training`. Updated 7 December 2026. The voice
+dataset v3 is built and has passed an independent review. This note says what it is and
 what a voice training path needs. That repo's own rules decide how to build it.
 
 ## What the voice model is
@@ -21,12 +21,16 @@ value). Its target is free text, so it needs its own path, not a variant of the 
 
 ## The export
 
-`hf://richhutton/micromotives-exports/voice/v2@voice-v2` (private; in a browser:
-https://huggingface.co/datasets/richhutton/micromotives-exports/tree/voice-v2/voice/v2),
-uploaded 3 December 2026
-with rich's OK, built from micromotives-datasets commit 6186f0e; every file's sha256 was
-checked against `manifest.json` after downloading it back. v1 is superseded: do not train
-on it.
+`hf://richhutton/micromotives-exports/voice/v3@voice-v3` (private; in a browser:
+https://huggingface.co/datasets/richhutton/micromotives-exports/tree/voice-v3/voice/v3),
+uploaded 7 December 2026 with rich's OK, built from micromotives-datasets commit 308afad;
+every file's sha256 was checked against `manifest.json` after downloading it back. v2 has
+been deleted from the repo and v1 is superseded: train on v3 only. The smoke run that used
+v2 should be rerun on v3.
+
+What changed in v3: the model that wrote the bland text now sees the speaker's full persona,
+as the run-time content step does (rich, 4 December). The BES rows and BNC targets are the
+same as v2; the restyle prompts' Plain lines and the chat prompts' topics are new.
 
 | File | Examples | Use |
 |---|---|---|
@@ -41,10 +45,10 @@ Train is made of three tasks:
 | Task | Source | Examples | What the model learns |
 |---|---|---|---|
 | `quote` | BES survey open answers | 103,415 | write a person's reason, given the question (and their vote, where there is one) |
-| `restyle` | BNC spoken corpus | 7,875 | say a plain-English line the way this person would |
-| `chat` | BNC spoken corpus | 4,507 | reply in a conversation in this person's voice |
+| `restyle` | BNC spoken corpus | 7,810 | say a plain-English line the way this person would |
+| `chat` | BNC spoken corpus | 4,572 | reply in a conversation in this person's voice |
 
-Target words in train: BNC 1.32M, BES 1.01M. Eval has 5,642 quote, 422 restyle and 220 chat.
+Target words in train: BNC 1.32M, BES 1.01M. Eval has 5,642 quote, 414 restyle and 228 chat.
 
 Each row has `messages` ready for a chat template (user = prompt, assistant = target), plus
 `prompt`, `target`, `task`, `source` (bnc, bes), `split`, `speaker_id` (namespaced `bnc:` or
@@ -92,9 +96,10 @@ Lengths (rough, 3.6 characters a token): median 73 tokens an example, 99th perce
 
 All are listed in the export's README and accepted for the first run (rich):
 
-- **Bland text slips.** The bland lines in restyle prompts were written by Claude Haiku 5.5
-  and filtered by an LLM judge and a local word check, but hand reads still find small slips
-  (3 in 20 in the final set). Restyle may learn to drift slightly from its input; the eval
+- **Bland text slips.** The bland lines in restyle prompts were written by Claude Haiku 5.5,
+  given the speaker's persona, and filtered by an LLM judge and a local word check, but hand
+  reads still find small slips (3 in 20). One in v3 filled a gap from the persona ('for my
+  mm' became 'for my degree'). Restyle may learn to drift slightly from its input; the eval
   checks this.
 - **Markers and placeholders in targets.** Speech targets contain sound markers ([laughs],
   [sighs]...) and placeholders for removed personal details ([name], [place]...). Both are
