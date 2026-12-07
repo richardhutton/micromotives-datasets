@@ -151,3 +151,11 @@ def test_written_coverage_forgives_misspellings_but_not_changed_words() -> None:
     assert vbb.coverage(fixed, text) < 1.0  # speech keeps the strict check
     changed = "Illegal immigrants and the people who smuggle them."
     assert vbb.coverage(changed, "illegal imegrants and the bosses who ferry them", True) < 0.7
+
+
+def test_topics_in_another_script_are_dropped() -> None:
+    assert vbb.english_topic("People's活动 and staying in one house") is None
+    assert vbb.english_topic("Author's updated版本 of a textbook") is None
+    assert vbb.english_topic("Jars, sealing lids, and the dog") == "Jars, sealing lids, and the dog"
+    assert vbb.english_topic("Café prices in Zürich") == "Café prices in Zürich"
+    assert vbb.english_topic(None) is None

@@ -369,6 +369,17 @@ def check(which: str) -> None:
     print(f"checked {which}: {len(recs):,} pairs, {nf:,} fail ({100 * nf / len(recs):.1f}%)")
 
 
+# Letters of another script (Chinese, Cyrillic, Arabic...): Haiku wrote two topics half in
+# Chinese ("People's活动"). A topic with any is dropped; the context keeps the setting only.
+_FOREIGN = re.compile(
+    r"[\u0400-\u04ff\u0590-\u06ff\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]"
+)
+
+
+def english_topic(topic: str | None) -> str | None:
+    return None if not topic or _FOREIGN.search(topic) else topic
+
+
 def merge() -> None:
     """Each row takes the bland text from its assigned model (MIX) when that passes Jev and
     every rule; otherwise Haiku's, otherwise the Sonnet redo's; otherwise none (chat only)."""
@@ -402,7 +413,8 @@ def merge() -> None:
                 topic, context = None, base["context"]  # the question is the context
             else:
                 setting = base["context"].split(";")[0]
-                topic = got["topic"] if got and got.get("topic") else topics.get(i)
+                topic = english_topic(got["topic"] if got and got.get("topic") else None)
+                topic = topic or english_topic(topics.get(i))
                 context = f"{setting}; {topic}" if topic else setting
             if got and source:
                 row = {
