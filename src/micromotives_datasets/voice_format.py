@@ -61,7 +61,7 @@ def load_crosswalk(path: Path = CROSSWALK_PATH) -> dict[str, Any]:
 
 def persona_line(persona: dict[str, Any]) -> str:
     """The persona as one line, fields in a fixed order, blanks skipped. Only the plain-English
-    step uses it (plain_request): the v3 bland lines were written from this line."""
+    step uses it (frontier_user_message): the v3 bland lines were written from this line."""
     return ", ".join(str(persona[f]) for f in PERSONA_FIELDS if persona.get(f))
 
 
@@ -331,11 +331,11 @@ def runtime_restyle_prompt(
 # model gets at run time looks like the bland lines it trained on. Swearing is neutralised
 # here so the voice model learns to put it back for people who swear (rich: "it's part of
 # English life"). Placeholders are kept (rich).
-PLAIN_MODEL = "claude-haiku-5-5"
-PLAIN_FALLBACK_MODEL = "claude-sonnet-5-5"  # only for pairs that fail the meaning check
+FRONTIER_MODEL = "claude-haiku-5-5"
+FRONTIER_FALLBACK_MODEL = "claude-sonnet-5-5"  # only for pairs that fail the meaning check
 
 # One bullet per line; the exact text sent is "\n".join(...), so wrapping here changes nothing.
-PLAIN_INSTRUCTION = "\n".join(
+FRONTIER_SYSTEM_PROMPT = "\n".join(
     [
         "Rewrite what this person said as plain, neutral standard English.",
         "",
@@ -363,13 +363,13 @@ PLAIN_INSTRUCTION = "\n".join(
     ]
 )
 
-TOPIC_INSTRUCTION = (
+FRONTIER_TOPIC_PROMPT = (
     "Also give the topic of this stretch: at most six words naming what it is about, "
     "taken from what was said."
 )
 
 
-PLAIN_TOOL = {
+FRONTIER_TOOL = {
     "name": "plain_version",
     "description": "Return the plain-English version of what the person said.",
     "input_schema": {
@@ -386,13 +386,13 @@ PLAIN_TOOL = {
 }
 
 
-def plain_request(persona: dict[str, Any], conversation: list[str], said: str) -> str:
+def frontier_user_message(persona: dict[str, Any], conversation: list[str], said: str) -> str:
     """The user message for the plain-English step: the speaker's persona (full, before any
     dropout), the earlier conversation (already "Speaker N: …" lines, for understanding only)
     and what this person said. The same shape serves the blanding pass and the run-time
     content step, which also knows the persona (rich, 4 Dec 2026)."""
     line = persona_line(persona)
-    assert line, "plain_request needs a persona"
+    assert line, "frontier_user_message needs a persona"
     parts = [f"Persona: {line}", ""]
     if conversation:
         parts += ["Earlier conversation (for understanding only):", *conversation, ""]

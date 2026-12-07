@@ -175,7 +175,7 @@ stranger recordings (rich, 2 December). The relationship labels stay as the BNC 
 
 ## The plain-English instruction
 
-`PLAIN_INSTRUCTION` in `voice_format.py` is used twice: to write the bland lines for BNC rows in
+`FRONTIER_SYSTEM_PROMPT` in `voice_format.py` is used twice: to write the bland lines for BNC rows in
 training, and as the run-time content step's final "say it plainly" step. Same text, same model,
 so the voice model's input at run time looks like what it trained on.
 
@@ -199,7 +199,7 @@ Rewrite what this person said as plain, neutral standard English.
 Also give the topic of this stretch: at most six words naming what it is about, taken from what was said.
 ```
 
-The message (`plain_request(persona, conversation, said)`), for example:
+The message (`frontier_user_message(persona, conversation, said)`), for example:
 ```
 Persona: 50-59, male, South East, A level or equivalent, working
 
@@ -211,13 +211,13 @@ What this person said:
 no it was freezing
 ```
 
-The answer comes back through a tool call (`PLAIN_TOOL`: `bland` and `topic`). Every bland
+The answer comes back through a tool call (`FRONTIER_TOOL`: `bland` and `topic`). Every bland
 text in the dataset was written by Claude Haiku 5.5, or by Sonnet 5.5 redoing a Haiku failure.
 
 **The writer sees the persona** (rich, 4 December; voice-v3). The run-time content step knows
 the profile, so the training bland text is written the same way: the speaker's full persona
 (before field dropout) leads the message, and the instruction says to use it for meaning only.
-`plain_request` refuses an empty persona. v2's bland text was written without it. Persona words
+`frontier_user_message` refuses an empty persona. v2's bland text was written without it. Persona words
 turned up as added words in 8 of 13,024 v3 texts, all rejected by the local word check; one hand
 read (below) found a gap filled from the persona that got through. The writer's message keeps
 the persona on one line (`persona_line`), as the v3 bland text was written; the labelled layout

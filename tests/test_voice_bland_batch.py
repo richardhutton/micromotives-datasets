@@ -82,7 +82,7 @@ def test_every_row_is_written_by_haiku() -> None:
     assert {vbb.assigned(f"b{i}") for i in range(5_000)} == {"haiku"}
 
 
-def test_every_plain_request_carries_the_rows_persona() -> None:
+def test_every_frontier_user_message_carries_the_rows_persona() -> None:
     """The batch and the pilot both build requests here; the persona must reach the writer."""
     import voice_bland as vb
 

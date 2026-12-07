@@ -47,12 +47,12 @@ STATE = VOICE / "bland"
 ROWS = VOICE / "bnc_selected.jsonl"
 THRESHOLD = 0.2
 MODELS = {
-    "haiku": vf.PLAIN_MODEL,
-    "sonnet": vf.PLAIN_FALLBACK_MODEL,  # redo of Haiku's failures (2 Dec)
+    "haiku": vf.FRONTIER_MODEL,
+    "sonnet": vf.FRONTIER_FALLBACK_MODEL,  # redo of Haiku's failures (2 Dec)
     "gemini": "gemini-3.8-flash",  # tried 3 Dec, dropped: slipped in 7 of 20 against Haiku's 2
-    "sonnet_mix": vf.PLAIN_FALLBACK_MODEL,
+    "sonnet_mix": vf.FRONTIER_FALLBACK_MODEL,
     "opus": "claude-opus-5-5",
-    "sonnet_mix2": vf.PLAIN_FALLBACK_MODEL,
+    "sonnet_mix2": vf.FRONTIER_FALLBACK_MODEL,
 }
 # Which model writes each row's bland text (rich, 3 Dec 2026): several writers, so the voice
 # model copes with plain input from any of them. Fixed per row by its id.

@@ -286,21 +286,21 @@ def test_every_prompt_kind_opens_with_the_persona_block() -> None:
         assert p.startswith("\n".join(vf.persona_block(FULL)) + "\nRegister: ")
 
 
-def test_plain_request_leads_with_the_full_persona() -> None:
+def test_frontier_user_message_leads_with_the_full_persona() -> None:
     """rich, 4 Dec 2026: the plain-text writer sees the persona, as the run-time content
     step does. Full persona, before dropout; empty persona refused."""
-    msg = vf.plain_request(FULL, ["Speaker 1: hiya"], "erm yeah I went")
+    msg = vf.frontier_user_message(FULL, ["Speaker 1: hiya"], "erm yeah I went")
     lines = msg.split("\n")
     assert lines[0] == f"Persona: {vf.persona_line(FULL)}"
     assert lines[1] == ""
     assert "Earlier conversation (for understanding only):" in lines
     assert lines[-2:] == ["What this person said:", "erm yeah I went"]
-    no_prior = vf.plain_request(FULL, [], "yeah").split("\n")
+    no_prior = vf.frontier_user_message(FULL, [], "yeah").split("\n")
     assert no_prior == [f"Persona: {vf.persona_line(FULL)}", "", "What this person said:", "yeah"]
     with pytest.raises(AssertionError):
-        vf.plain_request(dict.fromkeys(vf.PERSONA_FIELDS), [], "yeah")
+        vf.frontier_user_message(dict.fromkeys(vf.PERSONA_FIELDS), [], "yeah")
 
 
 def test_plain_instruction_says_not_to_write_in_their_style() -> None:
-    assert "not in their style" in vf.PLAIN_INSTRUCTION
-    assert "add nothing from the persona" in vf.PLAIN_INSTRUCTION
+    assert "not in their style" in vf.FRONTIER_SYSTEM_PROMPT
+    assert "add nothing from the persona" in vf.FRONTIER_SYSTEM_PROMPT

@@ -5,7 +5,7 @@ plus its topic, then Jev's meaning check (docs/VOICE_DATASET_SPEC.md, Step 5).
 
 Pilot mode (approved, under $1): a fixed random sample of train rows from
 data/processed/voice/bnc_selected.jsonl, one direct call each to Claude Haiku 5.5 with
-`PLAIN_INSTRUCTION`, then Jev's two questions on each pair. Writes
+`FRONTIER_SYSTEM_PROMPT`, then Jev's two questions on each pair. Writes
 data/processed/voice/bland_pilot.jsonl and prints length ratios, Jev scores and cost.
 The full pass (Batch API, Sonnet redo for failures) is a separate, later step.
 """
@@ -32,8 +32,8 @@ SEED = 20261202
 # Per million input / output tokens (claude-api skill, models.md, 2 Dec 2026): Haiku 5.5
 # $0.10 / $0.50 (prompts under 100K tokens), Sonnet 5.5 $2 / $10. Batch would halve these.
 PRICES = {
-    vf.PLAIN_MODEL: (0.10 / 1e6, 0.50 / 1e6),
-    vf.PLAIN_FALLBACK_MODEL: (2 / 1e6, 10 / 1e6),
+    vf.FRONTIER_MODEL: (0.10 / 1e6, 0.50 / 1e6),
+    vf.FRONTIER_FALLBACK_MODEL: (2 / 1e6, 10 / 1e6),
     # Gemini 3.8 Flash introductory rate to 31 Dec 2026 (doubles after); GPT-5.4 mini, OpenAI
     # docs. Both checked 3 Dec 2026.
     "gemini-3.8-flash": (0.75 / 1e6, 3.75 / 1e6),
@@ -48,30 +48,30 @@ JEV_PRICE_IN = 0.042 / 1e6
 def request_params(row: dict[str, Any], model: str) -> dict[str, Any]:
     """The Messages API parameters for one row; the same for direct calls and the Batch API."""
     conv = vf.relabel_speakers(row["prior"])
-    system = f"{vf.PLAIN_INSTRUCTION}\n\n{vf.TOPIC_INSTRUCTION}"
-    if model == vf.PLAIN_MODEL:
+    system = f"{vf.FRONTIER_SYSTEM_PROMPT}\n\n{vf.FRONTIER_TOPIC_PROMPT}"
+    if model == vf.FRONTIER_MODEL:
         # Haiku 5.5: thinking off, the tool forced.
         extra: dict[str, Any] = {
             "thinking": {"type": "disabled"},
-            "tool_choice": {"type": "tool", "name": vf.PLAIN_TOOL["name"]},
+            "tool_choice": {"type": "tool", "name": vf.FRONTIER_TOOL["name"]},
         }
     elif model == "claude-opus-5-5":
         # Opus 5.5: thinking cannot be turned off and a forced tool returns a 400 (claude-api
         # skill, models.md); lowest effort, asked to use the tool.
         extra = {"output_config": {"effort": "low"}}
-        system += f"\n\nAnswer by calling {vf.PLAIN_TOOL['name']}."
+        system += f"\n\nAnswer by calling {vf.FRONTIER_TOOL['name']}."
     else:
         # Sonnet 5.5 rejects a forced tool and thinking "disabled" (claude-api skill,
         # models.md): thinking off via "between_tools" at low effort, and asked to use the tool.
         extra = {"thinking": {"type": "between_tools"}, "output_config": {"effort": "low"}}
-        system += f"\n\nAnswer by calling {vf.PLAIN_TOOL['name']}."
+        system += f"\n\nAnswer by calling {vf.FRONTIER_TOOL['name']}."
     return {
         "model": model,
         "max_tokens": 4000 if model == "claude-opus-5-5" else 2000,
         "system": system,
-        "tools": [vf.PLAIN_TOOL],
+        "tools": [vf.FRONTIER_TOOL],
         "messages": [
-            {"role": "user", "content": vf.plain_request(row["persona"], conv, row["text"])}
+            {"role": "user", "content": vf.frontier_user_message(row["persona"], conv, row["text"])}
         ],
         **extra,
     }
@@ -122,9 +122,12 @@ def bland_other(row: dict[str, Any], model: str) -> dict[str, Any] | None:
         "messages": [
             {
                 "role": "system",
-                "content": f"{vf.PLAIN_INSTRUCTION}\n\n{vf.TOPIC_INSTRUCTION}\n\n{JSON_ASK}",
+                "content": f"{vf.FRONTIER_SYSTEM_PROMPT}\n\n{vf.FRONTIER_TOPIC_PROMPT}\n\n{JSON_ASK}",
             },
-            {"role": "user", "content": vf.plain_request(row["persona"], conv, row["text"])},
+            {
+                "role": "user",
+                "content": vf.frontier_user_message(row["persona"], conv, row["text"]),
+            },
         ],
         "response_format": {"type": "json_object"},
         "reasoning_effort": "low",
@@ -169,7 +172,7 @@ def bland_one(client: anthropic.Anthropic, row: dict[str, Any], model: str) -> d
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pilot", type=int, required=True)
-    ap.add_argument("--model", default=vf.PLAIN_MODEL)
+    ap.add_argument("--model", default=vf.FRONTIER_MODEL)
     ap.add_argument("--out", default="bland_pilot.jsonl")
     args = ap.parse_args()
 
