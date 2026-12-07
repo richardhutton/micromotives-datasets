@@ -40,7 +40,7 @@ from micromotives_datasets import voice_format as vf
 REPO = Path(__file__).resolve().parents[1]
 VOICE = REPO / "data" / "processed" / "voice"
 OUT = VOICE / "export"
-VERSION = "voice-v3"
+VERSION = "voice-v4"
 CODE = re.compile(r"^(S\d{4}|UNK[A-Z]+): ", re.M)
 
 
@@ -93,9 +93,10 @@ def check(exs: list[dict[str, Any]]) -> None:
     for e in exs:
         p = e["prompt"]
         assert e["target"].strip(), e["id"]
-        assert p.startswith("Persona: ") and "\nRegister: " in p, e["id"]
+        assert p.startswith("Persona:\n") and "\nRegister: " in p, e["id"]
         assert not CODE.search(p), f"corpus speaker code in prompt {e['id']}"
-        assert "None" not in p.split("\n")[0], f"None in persona {e['id']}"
+        block = p.split("\nRegister: ")[0]
+        assert "None" not in block and ": \n" not in block + "\n", f"blank in persona {e['id']}"
         if e["task"] == "restyle":
             assert "\nPlain: " in p, e["id"]
         if e["source"] == "bes":
@@ -168,6 +169,9 @@ def main() -> None:
         "  - A few BNC settings are mislabelled from the corpus headers (153 just 'conversation').",
         "  - Eval speakers' words can appear in train prompts as the other side of a",
         "    conversation (masked from the loss); no eval target appears in train.",
+        "- The persona is laid out like the experiment persona: 'Persona:' then one",
+        "  'Label: value' line per field (voice-v4, 7 Dec 2026). Only the layout changed from",
+        "  v3; the values, dropout, plain lines and targets are the same.",
         "- Prompts are built by voice_format.py, shipped here; run-time code must use it too.",
         "- Under the BNC licence and BES's terms, this export stays private.",
         "",

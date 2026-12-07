@@ -60,8 +60,38 @@ def load_crosswalk(path: Path = CROSSWALK_PATH) -> dict[str, Any]:
 
 
 def persona_line(persona: dict[str, Any]) -> str:
-    """The persona as one line, fields in a fixed order, blanks skipped."""
+    """The persona as one line, fields in a fixed order, blanks skipped. Only the plain-English
+    step uses it (plain_request): the v3 bland lines were written from this line."""
     return ", ".join(str(persona[f]) for f in PERSONA_FIELDS if persona.get(f))
+
+
+# The persona in training and run-time prompts, laid out like the experiment persona
+# (persona/render.py): one "Label: value" line per field, in render.py's order and with its
+# labels, blanks skipped (voice-v4; micromotives-training request, rich, 7 Dec 2026). Labels are
+# the ones the Innovation Panel experiment rows use (sex, employment), so one profile reads the
+# same way to both models apart from the age band. This file ships without the package, so the
+# table is written out here; tests/test_voice_format.py checks it against render.py.
+PERSONA_LABELS = (
+    ("age_band", "Age"),
+    ("gender", "Sex"),
+    ("ethnicity", "Ethnicity"),
+    ("region", "Region"),
+    ("education", "Education"),
+    ("work", "Employment"),
+    ("marital_status", "Marital status"),
+)
+
+
+def persona_block(persona: dict[str, Any]) -> list[str]:
+    """ "Persona:" then one "Label: value" line per filled field. Values keep the crosswalk's
+    words with the first letter capitalised, as the panel's own labels are ("Male")."""
+    lines = ["Persona:"]
+    for field, label in PERSONA_LABELS:
+        value = persona.get(field)
+        if value:
+            text = str(value)
+            lines.append(f"{label}: {text[:1].upper()}{text[1:]}")
+    return lines
 
 
 def age_band(age: int, bands: list[str]) -> str | None:
@@ -163,7 +193,7 @@ def relabel_speakers(prior: str) -> list[str]:
 
 
 def _head(persona: dict[str, Any], register: str) -> list[str]:
-    return [f"Persona: {persona_line(persona)}", f"Register: {register}"]
+    return [*persona_block(persona), f"Register: {register}"]
 
 
 def chat_prompt(

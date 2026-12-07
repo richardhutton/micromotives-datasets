@@ -11,12 +11,24 @@ Design: `docs/VOICE_DATASET_SPEC.md`. Tests: `tests/test_voice_format.py`.
 ## The parts every prompt shares
 
 ```
-Persona: 40-49, female, East Midlands, Degree or other higher education, working, White, divorced
+Persona:
+Age: 40-49
+Sex: Female
+Ethnicity: White
+Region: East Midlands
+Education: Degree or other higher education
+Employment: Working
+Marital status: Divorced
 Register: spoken
 ```
 
-- **Persona** is the seven unified fields in a fixed order: age band, gender, region, education,
-  work, ethnicity, marital status. Blank fields are left out, never written as "null".
+- **Persona** is laid out like the experiment persona (`persona/render.py`): a `Persona:` line,
+  then one `Label: value` line per field, with render.py's labels and order: Age (the band),
+  Sex, Ethnicity, Region, Education, Employment, Marital status. The labels are the ones the
+  Innovation Panel experiment rows use, so one profile reads the same way to both models apart
+  from the age band. Values are the crosswalk's, first letter capitalised as the panel's own
+  labels are. Blank fields are left out, never written as "null" (voice-v4, 7 December 2026;
+  up to v3 the persona was one unlabelled line).
 - **Register** is `spoken` (BNC, and chat at run time) or `written` (BES, and quotes at run time).
 - Lines are separated by a single line break. The target is always the person's own words, and
   the prompt is masked out of the loss.
@@ -24,7 +36,12 @@ Register: spoken
 ## Chat: BNC rows, and chat at run time
 
 ```
-Persona: 18-29, male, South East, Degree or other higher education, student
+Persona:
+Age: 18-29
+Sex: Male
+Region: South East
+Education: Degree or other higher education
+Employment: Student
 Register: spoken
 Context: at home with friends or wider family; student night at a casino
 Conversation:
@@ -86,7 +103,14 @@ record, such as small talk, but restyle is the main chat path.
 
 With the person's closed answer:
 ```
-Persona: 50-59, male, East of England, GCSE or below, retired, White, married or civil partnership
+Persona:
+Age: 50-59
+Sex: Male
+Ethnicity: White
+Region: East of England
+Education: GCSE or below
+Employment: Retired
+Marital status: Married or civil partnership
 Register: written
 Question: What is the main reason you plan to vote for this party?
 Answer: Conservative
@@ -94,7 +118,8 @@ Task: explain
 ```
 Without one (most important issue, for example):
 ```
-Persona: …
+Persona:
+…
 Register: written
 Question: As far as you’re concerned, what is the SINGLE MOST important issue facing the country at the present time?
 Task: write
@@ -104,7 +129,8 @@ Target: their written answer (`text`).
 **At run time**, the experiment's condition and outcome stand where BES has its question, and
 the experiment model's answer stands where BES has the person's closed answer:
 ```
-Persona: …
+Persona:
+…
 Register: written
 Question: <condition>
 <outcome>
@@ -193,7 +219,9 @@ the profile, so the training bland text is written the same way: the speaker's f
 (before field dropout) leads the message, and the instruction says to use it for meaning only.
 `plain_request` refuses an empty persona. v2's bland text was written without it. Persona words
 turned up as added words in 8 of 13,024 v3 texts, all rejected by the local word check; one hand
-read (below) found a gap filled from the persona that got through.
+read (below) found a gap filled from the persona that got through. The writer's message keeps
+the persona on one line (`persona_line`), as the v3 bland text was written; the labelled layout
+of voice-v4 is for the voice model's prompts only, and the bland text was not written again.
 
 Writer (rich, 3 December): Claude Haiku 5.5 for every row; Sonnet 5.5 only redoes Haiku's
 failures. A mix of writers was tried for variety and dropped: in side-by-side reads of 20 rows,

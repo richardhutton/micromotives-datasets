@@ -235,11 +235,55 @@ def test_runtime_restyle_has_the_trained_restyle_shape() -> None:
 def test_runtime_chat_never_carries_the_fields_speech_data_lacks_but_quotes_do() -> None:
     conv = ["Speaker 1: hello"]
     for p in (vf.runtime_chat_prompt(FULL, conv), vf.runtime_restyle_prompt(FULL, conv, "Hi.")):
-        line = p.split("\n")[0]
-        assert "White" not in line and "divorced" not in line
-        assert line.startswith("Persona: 40-49, female, East Midlands")
-    quote = vf.runtime_quote_prompt(FULL, "", "Q?", "Yes").split("\n")[0]
-    assert "White" in quote and "divorced" in quote
+        block = p.split("\nRegister: ")[0]
+        assert "White" not in block and "Divorced" not in block
+        assert block.startswith("Persona:\nAge: 40-49\nSex: Female\nRegion: East Midlands")
+    quote = vf.runtime_quote_prompt(FULL, "", "Q?", "Yes").split("\nRegister: ")[0]
+    assert "Ethnicity: White" in quote and "Marital status: Divorced" in quote
+
+
+def test_persona_block_labels_order_and_blanks() -> None:
+    """voice-v4: the experiment persona's layout, one labelled line per filled field."""
+    shuffled = dict(reversed(list(FULL.items())))
+    assert vf.persona_block(shuffled) == [
+        "Persona:",
+        "Age: 40-49",
+        "Sex: Female",
+        "Ethnicity: White",
+        "Region: East Midlands",
+        "Education: Degree or other higher education",
+        "Employment: Working",
+        "Marital status: Divorced",
+    ]
+    thin = {**FULL, "ethnicity": None, "marital_status": "", "work": None}
+    block = vf.persona_block(thin)
+    assert not any("None" in x or x.endswith(": ") for x in block)
+    assert [x.split(":")[0] for x in block] == ["Persona", "Age", "Sex", "Region", "Education"]
+    assert vf.persona_block({}) == ["Persona:"]
+
+
+def test_persona_labels_match_the_experiment_renderer() -> None:
+    """The labels and their order are render.py's, so the app renders one profile the same
+    way for both models. voice_format.py ships alone, so it cannot import render.py."""
+    from micromotives_datasets.persona.render import _FIELDS
+
+    order = [label for _, label in _FIELDS]
+    labels = [label for _, label in vf.PERSONA_LABELS]
+    assert set(labels) <= set(order)
+    assert labels == sorted(labels, key=order.index)
+    assert {f for f, _ in vf.PERSONA_LABELS} == set(vf.PERSONA_FIELDS)
+
+
+def test_every_prompt_kind_opens_with_the_persona_block() -> None:
+    conv = ["Speaker 1: hello"]
+    prompts = [
+        vf.chat_prompt(FULL, "at home", conv),
+        vf.restyle_prompt(FULL, "at home", conv, "Hi.", "spoken"),
+        vf.quote_prompt(FULL, "Q?", "Yes"),
+        vf.quote_prompt(FULL, "Q?", None),
+    ]
+    for p in prompts:
+        assert p.startswith("\n".join(vf.persona_block(FULL)) + "\nRegister: ")
 
 
 def test_plain_request_leads_with_the_full_persona() -> None:
