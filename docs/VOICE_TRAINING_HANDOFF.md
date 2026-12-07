@@ -1,7 +1,7 @@
 # Voice model: handoff to micromotives-training
 
 For the agent that looks after `micromotives-training`. Updated 7 December 2026. The voice
-dataset v3 is built and has passed an independent review. This note says what it is and
+dataset is at v4: v3, which passed an independent review, with the persona relaid. This note says what it is and
 what a voice training path needs. That repo's own rules decide how to build it.
 
 ## What the voice model is
@@ -21,12 +21,21 @@ value). Its target is free text, so it needs its own path, not a variant of the 
 
 ## The export
 
-`hf://richhutton/micromotives-exports/voice/v3@voice-v3` (private; in a browser:
-https://huggingface.co/datasets/richhutton/micromotives-exports/tree/voice-v3/voice/v3),
-uploaded 7 December 2026 with rich's OK, built from micromotives-datasets commit 308afad;
-every file's sha256 was checked against `manifest.json` after downloading it back. v2 has
-been deleted from the repo and v1 is superseded: train on v3 only. The smoke run that used
-v2 should be rerun on v3.
+`hf://richhutton/micromotives-exports/voice/v4@voice-v4` (private; in a browser:
+https://huggingface.co/datasets/richhutton/micromotives-exports/tree/voice-v4/voice/v4),
+uploaded 7 December 2026, built from micromotives-datasets commit 1b37fc5; every file's
+sha256 was checked against `manifest.json` after downloading it back. Train on v4. v3 and v2
+stay in the repo so older configs still load; v1 is superseded.
+
+What changed in v4 (micromotives-training's request, agreed with rich, 7 December): the
+persona is laid out like the experiment persona, `Persona:` then one `Label: value` line per
+field with `persona/render.py`'s labels and order (Age, Sex, Ethnicity, Region, Education,
+Employment, Marital status; Sex and Employment as the Innovation Panel rows use), values
+first letter capitalised. Nothing else changed. Checked against v3: the same rows and ids in
+every file, targets and every other column identical, and every prompt identical outside the
+persona block. With the Qwen3 tokenizer and chat template the longest example is 1,382 tokens
+(v3: 1,374) and the mean 138.5 (v3: 123.9), so `max_seq_length: 2560` still covers it. The
+bland text was not written again; its writer's message keeps the one-line persona.
 
 What changed in v3: the model that wrote the bland text now sees the speaker's full persona,
 as the run-time content step does (rich, 4 December). The BES rows and BNC targets are the
@@ -117,14 +126,14 @@ evaluation scores. This applies to the experiment model and to the voice model.
 Why: preference training is known to narrow models towards moderate, agreeable answers and to
 worsen calibration. The experiment model must match how varied real people are, and the voice
 model must not sound like an assistant. Kolluri et al. (the SocSci210 work) did not test a base
-model, so the instruct run stays the like-for-like comparison with them and the base run is new.
+model. rich has since dropped the comparison with them (micromotives-training ledger 20).
 
-What changes on the training side: a base model has no chat template, so prompts need a plain
-format (prompt, then the answer) and "train on the answer only" must mask by position instead
-of by the template's assistant marker.
+On the training side, base models keep the Qwen chat template, and each answer ends with
+`<|endoftext|>`, because the base model never learned to write `<|im_end|>`
+(micromotives-training ledger 18 and 19). This has been tested and works.
 
 ## Not decided
 
-- The base model and size for the voice model. It may not need the 14B the experiment model
-  uses: targets are short and the task is style, not prediction. Rich decides, with a cost.
+- The base model and size for the voice model. A move to Qwen3.5-9B, base and instruct, is
+  proposed for voice and for the experiment model; not yet decided.
 - Epochs and learning rate. A first run should be small and looked at before a full one.
