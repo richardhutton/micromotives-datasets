@@ -1,8 +1,9 @@
 # Voice model: handoff to micromotives-training
 
 For the agent that looks after `micromotives-training`. Updated 7 December 2026. The voice
-dataset is at v4: v3, which passed an independent review, with the persona relaid. This note says what it is and
-what a voice training path needs. That repo's own rules decide how to build it.
+dataset is at v5: v3, which passed an independent review, with the persona relaid (v4)
+and one line and one column renamed (v5). This note says what it is and what a voice
+training path needs. That repo's own rules decide how to build it.
 
 ## What the voice model is
 
@@ -21,11 +22,18 @@ value). Its target is free text, so it needs its own path, not a variant of the 
 
 ## The export
 
-`hf://richhutton/micromotives-exports/voice/v4@voice-v4` (private; in a browser:
-https://huggingface.co/datasets/richhutton/micromotives-exports/tree/voice-v4/voice/v4),
-uploaded 7 December 2026, built from micromotives-datasets commit 1b37fc5; every file's
-sha256 was checked against `manifest.json` after downloading it back. Train on v4. v3 and v2
-stay in the repo so older configs still load; v1 is superseded.
+`hf://richhutton/micromotives-exports/voice/v5@voice-v5` (private; in a browser:
+https://huggingface.co/datasets/richhutton/micromotives-exports/tree/voice-v5/voice/v5),
+uploaded 7 December 2026, built from micromotives-datasets commit 2e33094; every file's
+sha256 was checked against `manifest.json` after downloading it back. Train on v5; the voice
+configs in micromotives-training point at it. v4 has been deleted from the repo; v3, v2 and
+v1 are superseded.
+
+What changed in v5 (rich, 7 December): the restyle line holding the frontier model's version
+of what the person said was `Plain:` and is now `Frontier version:`, and the column naming
+the model that wrote it was `bland_model` and is now `frontier_model`. Nothing else changed:
+checked against v4, the same rows, ids, targets and other columns, and every prompt identical
+apart from that label.
 
 What changed in v4 (micromotives-training's request, agreed with rich, 7 December): the
 persona is laid out like the experiment persona, `Persona:` then one `Label: value` line per
