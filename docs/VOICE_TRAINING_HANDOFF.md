@@ -35,11 +35,11 @@ first letter capitalised. Nothing else changed. Checked against v3: the same row
 every file, targets and every other column identical, and every prompt identical outside the
 persona block. With the Qwen3 tokenizer and chat template the longest example is 1,382 tokens
 (v3: 1,374) and the mean 138.5 (v3: 123.9), so `max_seq_length: 2560` still covers it. The
-bland text was not written again; its writer's message keeps the one-line persona.
+frontier version was not written again; its writer's message keeps the one-line persona.
 
-What changed in v3: the model that wrote the bland text now sees the speaker's full persona,
+What changed in v3: the model that wrote the frontier version now sees the speaker's full persona,
 as the run-time content step does (rich, 4 December). The BES rows and BNC targets are the
-same as v2; the restyle prompts' Plain lines and the chat prompts' topics are new.
+same as v2; the restyle prompts' Frontier versions and the chat prompts' topics are new.
 
 | File | Examples | Use |
 |---|---|---|
@@ -61,7 +61,7 @@ Target words in train: BNC 1.32M, BES 1.01M. Eval has 5,642 quote, 414 restyle a
 
 Each row has `messages` ready for a chat template (user = prompt, assistant = target), plus
 `prompt`, `target`, `task`, `source` (bnc, bes), `split`, `speaker_id` (namespaced `bnc:` or
-`bes:`), `persona` (JSON, before dropout), `register`, `context`, `bland_model` and
+`bes:`), `persona` (JSON, before dropout), `register`, `context`, `frontier_model` and
 `target_words`.
 
 Lengths (rough, 3.6 characters a token): median 73 tokens an example, 99th percentile about
@@ -91,21 +91,21 @@ Lengths (rough, 3.6 characters a token): median 73 tokens an example, 99th perce
   per-token loss on `eval` by `task` and `source`, and on `eval_full` by persona group.
   - Group by the `persona` column, not the prompt: eval prompts carry the same dropout as
     training.
-  - `eval_full` rows outside the headline eval have no bland text and keep the recording's
+  - `eval_full` rows outside the headline eval have no frontier version and keep the recording's
     long header topics, so their prompts differ from training. Compare `eval_full` between
     runs, not with training loss.
   - The headline BNC eval rests on 27 speakers and has no stranger or colleague
     conversations; use it for run-to-run comparison, not population fit.
   - The style checks (spread within a persona group, style embeddings, spoken habits leaking
     into written quotes and back, quotes compared with real BES reasons, and whether restyle
-    keeps the bland text's facts) are being built in micromotives-datasets and need
+    keeps the frontier version's facts) are being built in micromotives-datasets and need
     generations from the trained model.
 
 ## Things the model will see that it should not copy blindly
 
 All are listed in the export's README and accepted for the first run (rich):
 
-- **Bland text slips.** The bland lines in restyle prompts were written by Claude Haiku 5.5,
+- **Frontier version slips.** The frontier versions in restyle prompts were written by Claude Haiku 5.5,
   given the speaker's persona, and filtered by an LLM judge and a local word check, but hand
   reads still find small slips (3 in 20). One in v3 filled a gap from the persona ('for my
   mm' became 'for my degree'). Restyle may learn to drift slightly from its input; the eval

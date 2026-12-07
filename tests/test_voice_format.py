@@ -125,7 +125,7 @@ def test_no_corpus_code_reaches_a_prompt() -> None:
         assert e["target"] == "no it was freezing"
         seen[e["task"]] = e["prompt"]
     assert seen["chat"].endswith("Speaker 2: was it cold\nTask: reply")
-    assert seen["restyle"].endswith("Plain: No, it was very cold.\nTask: restyle")
+    assert seen["restyle"].endswith("Frontier version: No, it was very cold.\nTask: restyle")
 
 
 def test_each_bnc_row_gives_one_example_mostly_restyle() -> None:
@@ -229,7 +229,7 @@ def test_runtime_restyle_has_the_trained_restyle_shape() -> None:
         "spoken",
     )
     assert run == trained
-    assert run.endswith("Plain: I think it is underfunded.\nTask: restyle")
+    assert run.endswith("Frontier version: I think it is underfunded.\nTask: restyle")
 
 
 def test_runtime_chat_never_carries_the_fields_speech_data_lacks_but_quotes_do() -> None:

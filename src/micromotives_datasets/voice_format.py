@@ -49,6 +49,10 @@ CHAT_CONTEXT = "talking with a stranger"
 _SPEAKER_CODE = re.compile(r"^(S\d{4}|UNK[A-Z]*)$")
 CUT = "[...]"
 
+# The line in restyle prompts that holds the frontier model's version of what the person said
+# (voice-v5; called "Plain:" up to v4, renamed by rich on 7 Dec 2026 as confusing).
+FRONTIER_LABEL = "Frontier version:"
+
 
 def load_crosswalk(path: Path = CROSSWALK_PATH) -> dict[str, Any]:
     return dict(json.loads(path.read_text(encoding="utf-8")))
@@ -211,7 +215,7 @@ def restyle_prompt(
     persona: dict[str, Any], context: str, conversation: list[str], plain: str, register: str
 ) -> str:
     lines = chat_prompt(persona, context, conversation, register).split("\n")[:-1]
-    return "\n".join([*lines, f"Plain: {plain}", "Task: restyle"])
+    return "\n".join([*lines, f"{FRONTIER_LABEL} {plain}", "Task: restyle"])
 
 
 def quote_prompt(

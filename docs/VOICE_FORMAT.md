@@ -67,13 +67,13 @@ Target: the speaker's own stretch (`text`).
 The chat prompt with one more line before the task:
 ```
 ...
-Plain: No, it was very cold.
+Frontier version: No, it was very cold.
 Task: restyle
 ```
-Target: the same `text`. Built only when the row has a `bland` line, so never for BES.
+Target: the same `text`. Built only when the row has a frontier version, so never for BES. The line was called `Plain:` up to voice-v4 and the column `bland_model`; rich renamed them on 7 December as confusing (voice-v5).
 
 **One example per BNC row** (rich, 2 December): restyle for 70% of rows (when the row has a
-plain line), chat for the rest, drawn per row from a fixed seed. Giving both would train on
+frontier version), chat for the rest, drawn per row from a fixed seed. Giving both would train on
 every stretch twice and tip the word balance to about 73% speech.
 
 ### Chat at run time is restyle (rich, 2 December)
@@ -89,14 +89,14 @@ conversation. So chat runs in two steps, and the second is this restyle prompt:
    examples, so the facts come from the person's record and the voice from real speech. This is
    what the dataset was for from the start: translating standard English into English voice.
 
-**The plain line at run time must look like the bland lines in training.** The bland lines are
+**The frontier version at run time must look like the frontier versions in training.** The frontier versions are
 written by the blanding model under one instruction (neutral standard English, no fillers, every
 point kept, nothing added). If the content step writes plain text in a different style (longer,
 more formal, in lists), the voice model gets input unlike what it learned from. So the content
 step's final "say it plainly" instruction is the blanding instruction itself, run by the same
 model. Both live in one place when the blanding pass is built.
 
-`runtime_chat_prompt` (chat without a plain line) stays for turns that need no facts from the
+`runtime_chat_prompt` (chat without a frontier version) stays for turns that need no facts from the
 record, such as small talk, but restyle is the main chat path.
 
 ## Quote: BES rows, and quotes at run time
@@ -175,7 +175,7 @@ stranger recordings (rich, 2 December). The relationship labels stay as the BNC 
 
 ## The plain-English instruction
 
-`FRONTIER_SYSTEM_PROMPT` in `voice_format.py` is used twice: to write the bland lines for BNC rows in
+`FRONTIER_SYSTEM_PROMPT` in `voice_format.py` is used twice: to write the frontier versions for BNC rows in
 training, and as the run-time content step's final "say it plainly" step. Same text, same model,
 so the voice model's input at run time looks like what it trained on.
 
@@ -215,25 +215,25 @@ The answer comes back through a tool call (`FRONTIER_TOOL`: `bland` and `topic`)
 text in the dataset was written by Claude Haiku 5.5, or by Sonnet 5.5 redoing a Haiku failure.
 
 **The writer sees the persona** (rich, 4 December; voice-v3). The run-time content step knows
-the profile, so the training bland text is written the same way: the speaker's full persona
+the profile, so the training frontier version is written the same way: the speaker's full persona
 (before field dropout) leads the message, and the instruction says to use it for meaning only.
-`frontier_user_message` refuses an empty persona. v2's bland text was written without it. Persona words
+`frontier_user_message` refuses an empty persona. v2's frontier version was written without it. Persona words
 turned up as added words in 8 of 13,024 v3 texts, all rejected by the local word check; one hand
 read (below) found a gap filled from the persona that got through. The writer's message keeps
-the persona on one line (`persona_line`), as the v3 bland text was written; the labelled layout
-of voice-v4 is for the voice model's prompts only, and the bland text was not written again.
+the persona on one line (`persona_line`), as the v3 frontier version was written; the labelled layout
+of voice-v4 is for the voice model's prompts only, and the frontier version was not written again.
 
 Writer (rich, 3 December): Claude Haiku 5.5 for every row; Sonnet 5.5 only redoes Haiku's
 failures. A mix of writers was tried for variety and dropped: in side-by-side reads of 20 rows,
 Gemini 3.8 Flash slipped in 7, Sonnet in 4-6, Haiku in 1-2. Stronger models interpret and fill
 gaps, which restyle must not learn.
 
-Every bland text also passes a free local word check (`scripts/voice_bland_batch.py`): too many
+Every frontier version also passes a free local word check (`scripts/voice_bland_batch.py`): too many
 words found nowhere in what was said or the conversation, or too many of the speaker's words
 missing, and it is rejected. Calibrated by breaking 1,500 texts on purpose: it catches about
 90% of an added sentence and half of a deleted one, and also rejects about 5% of good texts.
 
-**Swearing stays in the voice** (rich, 2 December: "it's part of English life"). The plain line
+**Swearing stays in the voice** (rich, 2 December: "it's part of English life"). The frontier version
 neutralises it, so the voice model learns to put it back for people who swear, and profiles
 swear in chat when the person would.
 
@@ -248,12 +248,12 @@ swear in chat when the person would.
   faithful rewrites that leave out a small aside.
 - **Pilot (2 December, 50 rows).** The first instruction left most interjections in ("Oh Jesus",
   "Yes, no", "Oh no, oh no"); Sonnet did the same, so the fix was the instruction, not the model.
-  A bullet on exclamations and backchannel took interjections in the plain lines from 100 to 4
-  (originals 223); plain lines are now 86% of the original's length (median). 6 of 50 pairs
+  A bullet on exclamations and backchannel took interjections in the frontier versions from 100 to 4
+  (originals 223); frontier versions are now 86% of the original's length (median). 6 of 50 pairs
   fail the check, including one where "I bet you sighed" became "Yes, I sighed", which Jev
   scored 0.08.
 - **What the checks miss (independent reviews, 3 December).** Jev and the local word check
-  catch gross errors but not small ones. Hand reads of bland texts that passed: 36 read before
+  catch gross errors but not small ones. Hand reads of frontier versions that passed: 36 read before
   the local word check found small slips in about 28% and content changes in about 14%; 20 read
   after it found slips in 3 (2 of them content). Accepted for the first run (rich); measured
   after training. About 1,200 topics also run past the six words asked for.
@@ -267,7 +267,7 @@ swear in chat when the person would.
   (pilot: $0.00026 a row direct); Sonnet for the roughly 12% that fail, about $4 through the
   Batch API (pilot: $0.005 a row direct); Jev for the meaning checks costs about $0.35 (about 400 input tokens a pair at $0.042 per million input tokens, output free; docs.typesafe.ai/pricing, 2 Dec 2026).
 
-**Placeholders stay in the plain line** (rich, 2 December). `[name]`, `[place]` and the rest are
+**Placeholders stay in the frontier version** (rich, 2 December). `[name]`, `[place]` and the rest are
 content: a specific person, a specific place. At run time the content step writes real names,
 which the voice model passes through; it learns where names sit in a sentence from the
 placeholders, and copying a name across is easy.

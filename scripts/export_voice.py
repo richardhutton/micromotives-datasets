@@ -40,7 +40,7 @@ from micromotives_datasets import voice_format as vf
 REPO = Path(__file__).resolve().parents[1]
 VOICE = REPO / "data" / "processed" / "voice"
 OUT = VOICE / "export"
-VERSION = "voice-v4"
+VERSION = "voice-v5"
 CODE = re.compile(r"^(S\d{4}|UNK[A-Z]+): ", re.M)
 
 
@@ -74,7 +74,7 @@ def examples(rows: list[dict[str, Any]], split: str) -> list[dict[str, Any]]:
                     "question": row.get("question"),
                     "question_source": row.get("question_source"),
                     "wave": row.get("wave"),
-                    "bland_model": row.get("bland_model"),
+                    "frontier_model": row.get("bland_model"),
                     "persona": json.dumps(row["persona"], ensure_ascii=False),
                     "prompt": ex["prompt"],
                     "target": ex["target"],
@@ -98,7 +98,7 @@ def check(exs: list[dict[str, Any]]) -> None:
         block = p.split("\nRegister: ")[0]
         assert "None" not in block and ": \n" not in block + "\n", f"blank in persona {e['id']}"
         if e["task"] == "restyle":
-            assert "\nPlain: " in p, e["id"]
+            assert f"\n{vf.FRONTIER_LABEL} " in p, e["id"]
         if e["source"] == "bes":
             assert "\nQuestion: " in p and e["task"] == "quote", e["id"]
 
@@ -146,23 +146,24 @@ def main() -> None:
         "  reporting, not population fit.",
         "- Score per persona group with the `persona` column, not the prompt: eval prompts carry",
         "  the same field dropout as training.",
-        "- `eval_full` rows outside the headline eval have no plain line and keep the recording's",
+        "- `eval_full` rows outside the headline eval have no frontier version and keep the recording's",
         "  header topics in `context`, so their prompts differ from training: use it for",
         "  per-group comparisons between runs, not as a like-for-like loss.",
         "- The headline BNC eval (27 speakers) has no stranger or colleague recordings; the",
         "  run-time default setting is untested there.",
         "- Known limits, accepted for the first run (rich, 3 Dec 2026):",
-        "  - Plain lines (restyle prompts) were written by Claude Haiku 5.5, given the speaker's",
+        "  - The 'Frontier version:' lines (restyle prompts) were written by Claude Haiku 5.5",
+        "    (Sonnet 5.5 for redos; the `frontier_model` column), given the speaker's",
         "    persona as the run-time content step is (voice-v3, rich 4 Dec 2026), and checked by",
         "    an LLM judge and a local word check. Hand reads still find small meaning slips: 3 in",
         "    20 (v2 and v3 alike), one in v3 a gap filled from the persona ('for my mm' became",
-        "    'for my degree'). Check after training whether restyle output keeps the plain line's",
-        "    facts.",
-        "  - About 12% of plain lines end a fragment with '...' where the speaker trailed off;",
+        "    'for my degree'). Check after training whether restyle output keeps the frontier",
+        "    version's facts.",
+        "  - About 12% of frontier versions end a fragment with '...' where the speaker trailed off;",
         "    a few keep 'er' (54) or a swear word (21).",
         "  - BNC topics are meant to be at most six words; about 1,200 run longer.",
-        "  - The local word check also rejects about 5% of good bland texts; those rows give chat",
-        "    examples only. Rows with swearing lose their bland text more often (16% against 8%),",
+        "  - The local word check also rejects about 5% of good frontier versions; those rows give",
+        "    chat examples only. Rows with swearing lose theirs more often (16% against 8%),",
         "    so restyle sees fewer swearing examples; chat still has them.",
         "  - BES answers are kept as written: about 1% are in capitals, a few dozen are",
         "    non-answers such as 'don't know but...'.",
@@ -171,7 +172,10 @@ def main() -> None:
         "    conversation (masked from the loss); no eval target appears in train.",
         "- The persona is laid out like the experiment persona: 'Persona:' then one",
         "  'Label: value' line per field (voice-v4, 7 Dec 2026). Only the layout changed from",
-        "  v3; the values, dropout, plain lines and targets are the same.",
+        "  v3; the values, dropout, frontier versions and targets are the same.",
+        "- The line holding the frontier model's version of what the person said is",
+        "  'Frontier version:' and the column naming its writer is `frontier_model` (voice-v5,",
+        "  7 Dec 2026; up to v4 they were 'Plain:' and `bland_model`). Nothing else changed.",
         "- Prompts are built by voice_format.py, shipped here; run-time code must use it too.",
         "- Under the BNC licence and BES's terms, this export stays private.",
         "",

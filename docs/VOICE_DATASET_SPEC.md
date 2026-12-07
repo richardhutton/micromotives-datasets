@@ -249,7 +249,7 @@ Where a wave's questionnaire is not in our PDF (wave 18, for one), the wording c
 variable label and the row records `question_source: "label"` (otherwise `"questionnaire"`). BES
 publishes each wave's questionnaire, so these are to be confirmed and replaced.
 
-## Step 5: Bland text
+## Step 5: Frontier version
 
 **BNC rows only.** The blanding instruction is also the run-time content step's "say it plainly" instruction, run by the same model, so the plain text the voice model gets in chat looks like what it trained on. For every BNC row, a model writes a plain version of `text`: same meaning, neutral standard English,
 no dialect, slang, fillers, false starts or markers. It goes in `bland`. For BNC rows the same
@@ -268,9 +268,9 @@ quarters of the original or more, and the guard catches only gross losses; the m
 catches the rest. After the pass, the report gives the bland-to-text length ratio across all
 rows, and anything that doesn't fit that picture is flagged (rich, 2 December).
 
-**BES rows get no bland line and no restyle task** (rich, 2 December). BES answers are typed
+**BES rows get no frontier version and no restyle task** (rich, 2 December). BES answers are typed
 into a form, so they are already close to standard English, and their voice lies in the choice
-of words and the argument, which a bland line keeps. Restyle on BES would teach the model to copy
+of words and the argument, which a frontier version keeps. Restyle on BES would teach the model to copy
 its input. BES is used for the generate task only, which is already the shape of a run-time
 quote: persona and question in, the person's own reason out.
 
@@ -349,7 +349,7 @@ with the dataset, and the same code builds prompts at run time, so training and 
 drift apart.
 
 - Each BNC row gives ONE example (rich, 2 December): **restyle** (`Task: restyle`) for 70% of
-  rows that have a plain line, **chat** (`Task: reply`) otherwise.
+  rows that have a frontier version, **chat** (`Task: reply`) otherwise.
 - Each BES row gives a **quote** example: `Task: explain` when the row has the person's closed
   answer, `Task: write` when it doesn't.
 - The prompt is masked out of the loss; the target is always the person's own words.
@@ -439,8 +439,8 @@ build alone.
    but this is not written down or tested.
 5. **Solved 2 Dec: chat at run time is restyle.** A content step that knows the profile's real
    record writes what the person would say in plain English; the voice model restyles it
-   (`runtime_restyle_prompt`). Its plain line must be written under the same instruction, by the
-   same model, as the training bland lines. Before this, restyle at run time had no source of
+   (`runtime_restyle_prompt`). Its frontier version must be written under the same instruction, by the
+   same model, as the training frontier versions. Before this, restyle at run time had no source of
    plain content, and chat replies could not reflect the profile's real views.
 
 ### In the training examples
@@ -498,33 +498,33 @@ build alone.
     - A vote-reason row whose party is missing, "don't know" or a non-vote is dropped (241).
 11. **The blanding pass: done 2 Dec** (`scripts/voice_bland_batch.py`). Haiku 5.5 through the
     Batch API on all 13,733 BNC rows ($1.77); Jev failed 789 (5.7%); Sonnet 5.5 redid them
-    ($2.04) and rescued 407, of which the length guard then removed 11; 45 plain lines in all
+    ($2.04) and rescued 407, of which the length guard then removed 11; 45 frontier versions in all
     were under half the original's words and were dropped. Result: 13,306 rows with a plain
-    line (12,910 Haiku, 396 Sonnet), 427 without (chat only). Plain lines are 86% of the
+    line (12,910 Haiku, 396 Sonnet), 427 without (chat only). Frontier versions are 86% of the
     original's words (median); interjections fell from 5.8 to 0.9 per 100 words. Whole pass
     with pilots and Jev: about $4.50. The written topic replaces the header topics in context.
-    `eval_full` rows outside the headline eval have no plain line and keep the header topics, so
+    `eval_full` rows outside the headline eval have no frontier version and keep the header topics, so
     per-group reporting covers chat only and is not like-for-like with training (accepted,
     3 Dec; README says so).
     **Checker (2 Dec, separate agent on Sonnet) and fixes:** no leaks, prompt shapes, BES
-    wording, dropout and balance all passed. Fixed: 152 plain lines with a placeholder or marker
+    wording, dropout and balance all passed. Fixed: 152 frontier versions with a placeholder or marker
     the original lacks (`[detail]`, `[date]`, `[slur]`, `[Name]`) and 3 more than 15% longer than
-    the original (one opened with an invented sentence) lose their plain line; 2 multi-paragraph
-    plain lines folded onto one line; 34 BES answers with double-encoded characters ("Â£")
+    the original (one opened with an invented sentence) lose their frontier version; 2 multi-paragraph
+    frontier versions folded onto one line; 34 BES answers with double-encoded characters ("Â£")
     repaired; dropout never blanks a whole persona; `ReasonForvoteOth` (5,059 rows, the "Other"
     write-in under a question about a card of reasons the model never sees) excluded (rich).
-    Now 13,151 rows with a plain line (12,758 Haiku, 393 Sonnet), 582 chat only.
+    Now 13,151 rows with a frontier version (12,758 Haiku, 393 Sonnet), 582 chat only.
     **Second round (3 Dec, rich):** speakers capped at 120 rows (one had 281); repeated BES
-    wordings kept once; sound markers stripped from plain lines (placeholders and invented
+    wordings kept once; sound markers stripped from frontier versions (placeholders and invented
     tokens are not stripped, so invented ones are still rejected). Small meaning slips Jev
-    passes (the checker found 4 in 14 random plain lines) are accepted (rich). After: 13,024
-    BNC rows, 12,510 with a plain line, 514 chat only.
-    **Third round (3 Dec, rich):** a free local word check added on every bland text (rejects
+    passes (the checker found 4 in 14 random frontier versions) are accepted (rich). After: 13,024
+    BNC rows, 12,510 with a frontier version, 514 chat only.
+    **Third round (3 Dec, rich):** a free local word check added on every frontier version (rejects
     one with four or more words found nowhere in the speech or conversation, or missing over
     30% of the speaker's words; catches about 90% of a planted added sentence, rejects about 5%
     of good texts). A mix of writers (Gemini, Sonnet, Opus) was tried for variety and dropped
     after side-by-side reads: Gemini slipped in 7 of 20, Sonnet 4-6, Haiku 1-2. Haiku only.
-    After: 13,024 BNC rows, 11,879 with a bland text (11,577 Haiku, 302 Sonnet redo), 1,145
+    After: 13,024 BNC rows, 11,879 with a frontier version (11,577 Haiku, 302 Sonnet redo), 1,145
     chat only; train has 7,875 restyle and 4,507 chat examples. Spent on the tries: Gemini
     $3.79, Sonnet mix $3.34; the Opus and Sonnet batches were cancelled unprocessed.
     **Independent review (3 Dec, fresh agent on Sonnet) and fixes:** personas, closed answers and
@@ -533,16 +533,16 @@ build alone.
     repaired (7 that could not be rescued, Cyrillic decoded as Latin-1 or a half-decoded
     apostrophe, dropped) and curly quotes straightened (typography only); the written topic kept on
     chat-only rows (20 rows now lack one, against 533); chat prompts at run time leave out
-    ethnicity and marital status (`docs/VOICE_FORMAT.md`). Accepted (rich): plain lines with
+    ethnicity and marital status (`docs/VOICE_FORMAT.md`). Accepted (rich): frontier versions with
     small meaning slips (the review read 36: about 28% with a slip, 14% changing content, one
     reversing it), to be measured after training; minor plain-line artefacts ("..." for
     trailing speech, 55 with "er", 22 with a swear word); topics over six words (1,219); BES
     non-answers and all-caps answers (about 1%); a few mislabelled BNC settings; eval speakers'
     words appearing as other-speaker context in train prompts (masked from the loss).
     **v3: the bland writer sees the persona (4 Dec, rich).** The run-time content step knows
-    the profile, so the bland text was rewritten with the speaker's full persona in the message
+    the profile, so the frontier version was rewritten with the speaker's full persona in the message
     and a rule to use it for meaning only (`docs/VOICE_FORMAT.md`). Same rows, checks and
-    models: Haiku $1.72, Sonnet redo $1.94. After: 13,024 BNC rows, 11,746 with a bland text
+    models: Haiku $1.72, Sonnet redo $1.94. After: 13,024 BNC rows, 11,746 with a frontier version
     (11,429 Haiku, 317 Sonnet redo), 1,278 chat only. Hand read of 20: 3 slips, as in v2, one
     of them a gap filled from the persona ("for my mm" became "for my degree"). BES unchanged.
 
@@ -551,7 +551,7 @@ build alone.
 - **Markers to emoji.** Sound markers have one fixed spelling, so the app maps them after the
   model writes (for example [laughs] to a laughing face) and stores the raw text.
 - **Placeholders in output.** The model learned from text with `[name]`, `[place]` and the like.
-  Restyle copies real names from the plain line, but plain chat may write "[name]". The app
+  Restyle copies real names from the frontier version, but plain chat may write "[name]". The app
   needs a rule: a vague word in its place, or regenerate.
 
 ### After training
