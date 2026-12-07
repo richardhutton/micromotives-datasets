@@ -24,8 +24,10 @@ Stages, each resumable; state lives in data/processed/voice/bland/ (gitignored):
 from __future__ import annotations
 
 import argparse
+import difflib
 import hashlib
 import json
+import random
 import re
 import sys
 import time
@@ -44,7 +46,19 @@ from micromotives_datasets import voice_format as vf
 
 VOICE = Path(__file__).resolve().parents[1] / "data" / "processed" / "voice"
 STATE = VOICE / "bland"
-ROWS = VOICE / "bnc_selected.jsonl"
+ROWS = [VOICE / "bnc_selected.jsonl"]
+OUT = VOICE / "bnc_blanded.jsonl"
+# --set extra (voice-v6, rich, 7 Dec 2026): the BNC short pieces and eval_full rows
+# (scripts/voice_short_rows.py) and the BES answers (scripts/voice_bes_rows.py), through the
+# same stages with their own state, as one batch.
+SETS = {
+    "main": (VOICE / "bland", [VOICE / "bnc_selected.jsonl"], VOICE / "bnc_blanded.jsonl"),
+    "extra": (
+        VOICE / "bland_extra",
+        [VOICE / "bnc_extra.jsonl", VOICE / "bes_extra.jsonl"],
+        VOICE / "extra_blanded.jsonl",
+    ),
+}
 THRESHOLD = 0.2
 MODELS = {
     "haiku": vf.FRONTIER_MODEL,
@@ -78,11 +92,14 @@ JEV_WORKERS = 8
 def row_id(row: dict[str, Any]) -> str:
     """Stable id for a row, independent of its position in the file."""
     key = f"{row['speaker_id']}|{row['conversation_id']}|{row['turns']}|{row['text']}"
+    if row.get("source") == "bes":
+        # One respondent can write the same words to two questions; BNC ids are unchanged.
+        key += f"|{row['wave']}|{row['context']}"
     return "b" + hashlib.sha256(key.encode()).hexdigest()[:20]
 
 
 def load_rows() -> dict[str, dict[str, Any]]:
-    rows = [json.loads(line) for line in ROWS.open(encoding="utf-8")]
+    rows = [json.loads(line) for path in ROWS for line in path.open(encoding="utf-8")]
     out = {row_id(r): r for r in rows}
     assert len(out) == len(rows), "row ids collide"
     return out
@@ -100,6 +117,10 @@ def failed(rec: dict[str, Any]) -> bool:
 
 
 LONG_GUARD = 1.15  # a plain line well over the original's length has added content (checker)
+# BES answers are short and often not sentences ("against brexit"), so a faithful frontier
+# version is relatively longer. Provisional: set from the length ratios of the BES batch
+# before merge (voice-v6, rich, 7 Dec 2026).
+BES_LONG_GUARD = 2.0
 _BRACKET = re.compile(r"\[[^\]]+\]")
 
 
@@ -169,29 +190,36 @@ def novel_words(bland: str, text: str, conversation: str = "") -> list[str]:
     return [w for w in _content(bland) if _stem(w) not in have and _SWAP.get(w) not in have]
 
 
-def coverage(bland: str, text: str) -> float:
-    """Share of the speaker's meaningful words that the plain line still has."""
+def _misspelling_of(word: str, have: set[str]) -> bool:
+    """A written word the frontier version spells properly ("goverment", "imegrants"): close
+    in spelling to a word it has. Only for written answers (voice-v6)."""
+    return bool(difflib.get_close_matches(word, have, n=1, cutoff=0.8))
+
+
+def coverage(bland: str, text: str, written: bool = False) -> float:
+    """Share of the speaker's meaningful words that the plain line still has. For a written
+    answer, a misspelled word whose corrected spelling is there counts as kept."""
     orig = [_stem(w) for w in _content(text)]
     if not orig:
         return 1.0
     have = {_stem(w) for w in _words(bland)}
-    return sum(w in have for w in orig) / len(orig)
+    return sum(w in have or (written and _misspelling_of(w, have)) for w in orig) / len(orig)
 
 
-def rejected(bland: str, text: str, conversation: str = "") -> str | None:
+def rejected(bland: str, text: str, conversation: str = "", written: bool = False) -> str | None:
     """Why a plain line that passed Jev is still unusable, or None. Checks Jev missed
     (checker, 2 Dec 2026): a bracketed token the original lacks is an invented placeholder or
     marker; far longer than the original means content was added. The local word check
     (3 Dec) catches added and dropped content by the words themselves."""
     if too_short(bland, text):
         return "length guard"
-    if len(bland.split()) > LONG_GUARD * len(text.split()):
+    if len(bland.split()) > (BES_LONG_GUARD if written else LONG_GUARD) * len(text.split()):
         return "longer than original"
     if set(_BRACKET.findall(bland)) - set(_BRACKET.findall(text)):
         return "invented placeholder or marker"
     if len(novel_words(bland, text, conversation)) >= NOVEL_MAX:
         return "local check: new words"
-    if coverage(bland, text) < COVERAGE_MIN:
+    if coverage(bland, text, written) < COVERAGE_MIN:
         return "local check: words missing"
     return None
 
@@ -301,20 +329,32 @@ def collect(which: str) -> None:
     )
 
 
+def understanding(row: dict[str, Any]) -> str:
+    """What the writer was given to understand the words, for Jev and the local word check:
+    the earlier conversation for speech; the question and their closed answer for BES."""
+    if row.get("source") == "bes":
+        answer = f"\nTheir answer to it: {row['answer']}" if row.get("answer") else ""
+        return f"Question they were answering: {row['context']}{answer}"
+    return "\n".join(vf.relabel_speakers(row["prior"]))
+
+
 def check(which: str) -> None:
     rows = load_rows()
     raw = read_jsonl(STATE / f"raw_{which}.jsonl")
     path = STATE / f"checked_{which}.jsonl"
     done = {r["id"] for r in read_jsonl(path)}
     todo = [r for r in raw if r["id"] not in done]
-    cli = jev.client("bnc2014")
+    sources = {r.get("source") for r in rows.values()}
+    clients = {s: jev.client("bes" if s == "bes" else "bnc2014") for s in sources}
 
     def one(rec: dict[str, Any]) -> dict[str, Any]:
         if rec["bland"] is None:
             return {**rec, "all_points_kept": 0.0, "nothing_added": 0.0}
         row = rows[rec["id"]]
-        conv = "\n".join(vf.relabel_speakers(row["prior"]))
-        kept, added = jev.plain_meaning_check(cli, conv, row["text"], rec["bland"])
+        cli = clients[row.get("source")]
+        kept, added = jev.plain_meaning_check(
+            cli, understanding(row), row["text"], rec["bland"], row.get("source") == "bes"
+        )
         return {**rec, "all_points_kept": kept, "nothing_added": added}
 
     with path.open("a", encoding="utf-8") as fh, ThreadPoolExecutor(JEV_WORKERS) as pool:
@@ -341,25 +381,29 @@ def merge() -> None:
                 topics[rec["id"]] = rec["topic"]
             if not failed(rec):
                 passed.setdefault(rec["id"], {})[which] = rec
-    out_path = VOICE / "bnc_blanded.jsonl"
+    out_path = OUT
     counts: Counter[str] = Counter()
     with out_path.open("w", encoding="utf-8") as fh:
         for i, base in rows.items():
-            conv = "\n".join(vf.relabel_speakers(base["prior"]))
+            conv = understanding(base)
+            bes = base.get("source") == "bes"
             got, source = None, None
             for which in dict.fromkeys((assigned(i), "haiku", "sonnet")):
                 cand = passed.get(i, {}).get(which)
                 if not cand:
                     continue
-                why = rejected(clean_plain(cand["bland"]), base["text"], conv)
+                why = rejected(clean_plain(cand["bland"]), base["text"], conv, bes)
                 if why:
                     counts[f"rejected ({which}): {why}"] += 1
                     continue
                 got, source = cand, which
                 break
-            setting = base["context"].split(";")[0]
-            topic = got["topic"] if got and got.get("topic") else topics.get(i)
-            context = f"{setting}; {topic}" if topic else setting
+            if bes:
+                topic, context = None, base["context"]  # the question is the context
+            else:
+                setting = base["context"].split(";")[0]
+                topic = got["topic"] if got and got.get("topic") else topics.get(i)
+                context = f"{setting}; {topic}" if topic else setting
             if got and source:
                 row = {
                     **base,
@@ -388,13 +432,54 @@ def merge() -> None:
         print(f"  {k}: {v:,}")
 
 
+def cost(which: str) -> None:
+    """What submitting `which` would cost, before anything is sent: input tokens counted
+    exactly by the free token-counting endpoint on a fixed sample of requests and scaled up;
+    output tokens from the earlier Haiku batch's tokens per word of speech. Batch price is
+    half the list price."""
+    rows = load_rows()
+    ids = list(rows)
+    client = anthropic.Anthropic()
+    sample = random.Random(1).sample(ids, min(200, len(ids)))
+    model = MODELS[which]
+
+    def count(i: str) -> int:
+        params = vb.request_params(rows[i], model)
+        keep = ("model", "system", "tools", "messages", "thinking", "tool_choice")
+        res = client.messages.count_tokens(**{k: v for k, v in params.items() if k in keep})
+        return int(res.input_tokens)
+
+    with ThreadPoolExecutor(4) as pool:
+        counted = list(pool.map(count, sample))
+    tin = sum(counted) / len(sample) * len(ids)
+    prev = read_jsonl(VOICE / "bland" / "raw_haiku.jsonl")
+    main_rows = {row_id(r): r for r in read_jsonl(VOICE / "bnc_selected.jsonl")}
+    pw = [
+        (r["out_tokens"], len(main_rows[r["id"]]["text"].split()))
+        for r in prev
+        if r.get("out_tokens") and r["id"] in main_rows
+    ]
+    per_word = sum(t for t, _ in pw) / sum(w for _, w in pw)
+    tout = per_word * sum(len(r["text"].split()) for r in rows.values())
+    pin, pout = vb.PRICES[model]
+    print(
+        f"{which} on {len(ids):,} rows: about {tin:,.0f} input and {tout:,.0f} output tokens; "
+        f"batch cost about ${(tin * pin + tout * pout) / 2:.2f}"
+    )
+
+
 def main() -> None:
+    global STATE, ROWS, OUT
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["submit", "collect", "check", "merge"])
+    ap.add_argument("stage", choices=["submit", "collect", "check", "merge", "cost"])
     ap.add_argument("which", nargs="?", choices=list(MODELS))
+    ap.add_argument("--set", choices=list(SETS), default="main")
     a = ap.parse_args()
+    STATE, ROWS, OUT = SETS[a.set]
     if a.stage == "merge":
         merge()
+    elif a.stage == "cost":
+        cost(a.which or "haiku")
     else:
         {"submit": submit, "collect": collect, "check": check}[a.stage](a.which)
 

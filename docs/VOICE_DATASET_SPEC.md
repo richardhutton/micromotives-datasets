@@ -3,6 +3,14 @@
 Rich's design, brought up to date on 2 December 2026 with every decision made in discussion
 that day. Earlier drafts and the change requests that led here are in git history.
 
+**Voice-v6 (7 December 2026) supersedes parts of this design;** where they disagree, v6 wins.
+The decisions and the sign-off with micromotives-training are in `docs/VOICE_V6_PLAN.md`, the
+formats in `docs/VOICE_FORMAT.md`. In short: one task, `speak` (frontier version in, the
+person's own words out), for chat (spoken, BNC) and for experiment quotes (written, BES);
+no earlier conversation in any prompt and no "reply in the conversation" examples; short BNC
+examples; Haiku frontier versions for BES answers; three BES questions held out; the BES
+`quote` task kept as it was.
+
 ## Purpose
 
 Build one persona → text dataset from two sources and train one voice model on it, so that it
@@ -404,7 +412,8 @@ to keep the averages and lose the spread (Bisbee et al.).
   stranger"). BNC is dominated by family talk (911 of 1,251 recordings) and has 8 with strangers,
   so the weighting also raises recordings with colleagues, acquaintances and strangers.
 - **Permissions: yes.** Training on BES's open-ended text and sending BNC text to a model for
-  blanding are both covered (rich).
+  blanding are both covered (rich). Sending BES open-ended answers, with the persona, to Haiku
+  and Sonnet (Batch API) and to Jev for frontier versions is also covered (rich, 7 Dec 2026).
 - **BNC: 40 rows per speaker as the baseline** for the weighted quotas; no speaker gives more
   than 120 (rich, 3 Dec).
 - **Length guard: 50%**, checked against the full length-ratio statistics after the pass.

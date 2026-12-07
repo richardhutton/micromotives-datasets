@@ -1169,7 +1169,9 @@ def kind_of_experiment(
     return _verdict(r.answers["kind"])
 
 
-def plain_meaning_check(cli: Any, conversation: str, said: str, plain: str) -> tuple[float, float]:
+def plain_meaning_check(
+    cli: Any, conversation: str, said: str, plain: str, written: bool = False
+) -> tuple[float, float]:
     """Does a plain-English rewrite of what someone said keep its meaning? (voice dataset)
 
     Returns (all_points_kept, nothing_added), each a `Noul`: two yes/no questions, kept
@@ -1178,17 +1180,30 @@ def plain_meaning_check(cli: Any, conversation: str, said: str, plain: str) -> t
     pair only when both are high; the threshold is set from the pilot sample, and failures
     are redone with the stronger model, never accepted silently (docs/VOICE_DATASET_SPEC.md).
 
-    Sends BNC2014 transcript text, which the design permits (rich, 2 Dec 2026).
+    Sends BNC2014 transcript text, which the design permits (rich, 2 Dec 2026), and, with
+    `written`, BES open answers, also permitted (rich, 7 Dec 2026). For a written answer
+    `conversation` holds the question it answered, and the note names writing habits; the
+    speech wording is unchanged.
     """
     from typesafe_sdk import Noul
 
-    state = (
-        (f"Earlier in the conversation:\n{conversation}\n\n" if conversation else "")
-        + f"What the speaker said:\n{said}\n\nPlain-English rewrite:\n{plain}\n\n"
-        "The rewrite is meant to change only HOW it was said (fillers, dialect, slang, "
-        "swearing, false starts, sound markers such as [laughs]), never WHAT was said. "
-        "Placeholders such as [name] and [place] are kept on purpose."
-    )
+    if written:
+        state = (
+            (f"{conversation}\n\n" if conversation else "")
+            + f"What the person wrote:\n{said}\n\nPlain-English rewrite:\n{plain}\n\n"
+            "The rewrite is meant to change only HOW it was written (misspellings, capitals, "
+            "punctuation, shorthand, dialect, slang, swearing), and to make complete "
+            "sentences, never WHAT was written. Placeholders such as [name] and [place] are "
+            "kept on purpose."
+        )
+    else:
+        state = (
+            (f"Earlier in the conversation:\n{conversation}\n\n" if conversation else "")
+            + f"What the speaker said:\n{said}\n\nPlain-English rewrite:\n{plain}\n\n"
+            "The rewrite is meant to change only HOW it was said (fillers, dialect, slang, "
+            "swearing, false starts, sound markers such as [laughs]), never WHAT was said. "
+            "Placeholders such as [name] and [place] are kept on purpose."
+        )
     r = cli.system_one(
         state=state,
         questions={

@@ -1,79 +1,72 @@
 # Voice model: handoff to micromotives-training
 
 For the agent that looks after `micromotives-training`. Updated 7 December 2026. The voice
-dataset is at v5: v3, which passed an independent review, with the persona relaid (v4)
-and one line and one column renamed (v5). This note says what it is and what a voice
-training path needs. That repo's own rules decide how to build it.
+dataset is at v6, the redesign agreed in `docs/VOICE_V6_PLAN.md` (checked by you before the
+paid batch). This note says what it is and what a voice training path needs. That repo's own
+rules decide how to build it.
 
 ## What the voice model is
 
-A second model, separate from the experiment model (rich: two models to serve is fine). It
-turns plain English into how a given kind of British person would say or write it. In
-micromotives it does two jobs:
+A second model, separate from the experiment model. It turns plain English written by a
+frontier model into how a given kind of British person would say or write it:
 
-- **Chat.** A content step (another model that knows the profile's real record) decides what
-  the profile says, in plain English. The voice model restyles that into the person's voice.
-- **Quotes.** It writes a short reason explaining an experiment answer, in the person's words.
+- **Chat with a profile.** The frontier model replies as the profile in plain English and keeps
+  its own plain replies as the chat history. Only its last reply goes to the voice model, which
+  says it in the person's spoken voice. The voice model never sees the chat.
+- **A quote for an experiment answer.** The experiment model answers; the frontier model writes
+  the reason in plain English; the voice model writes it as the person would type it.
 
-The design is `docs/VOICE_DATASET_SPEC.md`; the prompt formats are `docs/VOICE_FORMAT.md`.
-
-It does not fit the experiment contract (persona, condition, outcome, response as a single
-value). Its target is free text, so it needs its own path, not a variant of the experiment one.
+The prompt formats are `docs/VOICE_FORMAT.md` (shipped in the export).
 
 ## The export
 
-`hf://richhutton/micromotives-exports/voice/v5@voice-v5` (private; in a browser:
-https://huggingface.co/datasets/richhutton/micromotives-exports/tree/voice-v5/voice/v5),
-uploaded 7 December 2026, built from micromotives-datasets commit 2e33094; every file's
-sha256 was checked against `manifest.json` after downloading it back. Train on v5; the voice
-configs in micromotives-training point at it. v4 has been deleted from the repo; v3, v2 and
-v1 are superseded.
+`hf://richhutton/micromotives-exports/voice/v6@voice-v6` (private; in a browser:
+https://huggingface.co/datasets/richhutton/micromotives-exports/tree/voice-v6/voice/v6),
+uploaded 7 December 2026, built from micromotives-datasets commit COMMIT; every file's sha256
+was checked against `manifest.json` after downloading it back. Train on v6; the voice configs
+point at it. Earlier versions are superseded.
 
-What changed in v5 (rich, 7 December): the restyle line holding the frontier model's version
-of what the person said was `Plain:` and is now `Frontier version:`, and the column naming
-the model that wrote it was `bland_model` and is now `frontier_model`. Nothing else changed:
-checked against v4, the same rows, ids, targets and other columns, and every prompt identical
-apart from that label.
-
-What changed in v4 (micromotives-training's request, agreed with rich, 7 December): the
-persona is laid out like the experiment persona, `Persona:` then one `Label: value` line per
-field with `persona/render.py`'s labels and order (Age, Sex, Ethnicity, Region, Education,
-Employment, Marital status; Sex and Employment as the Innovation Panel rows use), values
-first letter capitalised. Nothing else changed. Checked against v3: the same rows and ids in
-every file, targets and every other column identical, and every prompt identical outside the
-persona block. With the Qwen3 tokenizer and chat template the longest example is 1,382 tokens
-(v3: 1,374) and the mean 138.5 (v3: 123.9), so `max_seq_length: 2560` still covers it. The
-frontier version was not written again; its writer's message keeps the one-line persona.
-
-What changed in v3: the model that wrote the frontier version now sees the speaker's full persona,
-as the run-time content step does (rich, 4 December). The BES rows and BNC targets are the
-same as v2; the restyle prompts' Frontier versions and the chat prompts' topics are new.
+What changed in v6 (rich, 7 December):
+- Two tasks: `speak` and `quote`. Every BNC example is `speak` (the v5 task with the frontier
+  version, renamed); the "reply in the conversation" examples are gone.
+- No prompt carries the earlier conversation.
+- 2,234 short BNC examples in train (10 to 60 words of speech), marked by `length`.
+- BES gains written `speak` examples: Haiku wrote frontier versions for BES answers of 8 or more
+  words; frontier version in, the real written answer out, with the question as context.
+- Three BES questions are held out of training for both tasks (`held_out_question`).
+- `eval_full` has frontier versions for every row (rows that failed the checks are left out).
+- Checked against v5: all 94,818 kept BES quote examples and all 5,642 eval quote examples
+  are identical (id, prompt, target); every v5 BNC example with a frontier version has the same
+  target, frontier version and persona block in v6.
 
 | File | Examples | Use |
 |---|---|---|
-| `train.parquet` | 115,797 | training |
-| `eval.parquet` | 6,284 | headline eval, for comparing runs |
-| `eval_full.parquet` | 2,769 | BNC only, every row of the held-out speakers, for per-group reporting |
-| `VOICE_FORMAT.md`, `voice_format.py` | | the prompt formats; run-time code must build prompts with the same file |
+| `train.parquet` | 117,107 | training |
+| `eval.parquet` | 7,615 | headline eval, for comparing runs |
+| `eval_full.parquet` | 2,592 | BNC `speak` only, the other stretches of the held-out speakers |
+| `VOICE_FORMAT.md`, `voice_format.py` | | the prompt formats; inference code must use the same file |
 | `README.md` | | counts, training notes and known limits: read it |
 
-Train is made of three tasks:
+| Split | BNC `speak` long | BNC `speak` short | BES `speak` | BES `quote` |
+|---|---|---|---|---|
+| train | 11,164 | 2,234 | 8,891 | 94,818 |
+| eval | 582 | 206 | 1,185 (290 held-out questions) | 5,642 (470 held-out questions) |
+| eval_full | 2,563 | 29 | | |
 
-| Task | Source | Examples | What the model learns |
-|---|---|---|---|
-| `quote` | BES survey open answers | 103,415 | write a person's reason, given the question (and their vote, where there is one) |
-| `restyle` | BNC spoken corpus | 7,810 | say a plain-English line the way this person would |
-| `chat` | BNC spoken corpus | 4,572 | reply in a conversation in this person's voice |
+Target words in train: BNC 1.26M, BES 1.00M.
 
-Target words in train: BNC 1.32M, BES 1.01M. Eval has 5,642 quote, 414 restyle and 228 chat.
+Columns: `id`, `source` (bnc, bes), `task` (`speak`, `quote`), `split`, `speaker_id`
+(namespaced), `register` (spoken, written), `context`, `question`, `question_source`, `wave`,
+`frontier_model`, `length` (BNC: short, long), `held_out_question` (BES: true, false),
+`persona` (JSON, before dropout), `prompt`, `target`, `target_words`, `messages`.
 
-Each row has `messages` ready for a chat template (user = prompt, assistant = target), plus
-`prompt`, `target`, `task`, `source` (bnc, bes), `split`, `speaker_id` (namespaced `bnc:` or
-`bes:`), `persona` (JSON, before dropout), `register`, `context`, `frontier_model` and
-`target_words`.
+Lengths with the Qwen3 tokenizer and chat template: longest 2,400 tokens (one BNC example with
+a 1,042-word target; the next is 1,370), mean 110, 99th percentile 359. `max_seq_length: 2560`
+still covers it.
 
-Lengths (rough, 3.6 characters a token): median 73 tokens an example, 99th percentile about
-750, longest about 1,750. The experiment config's `max_seq_length: 2560` covers it.
+**Needed on your side:** `voice/evaluate.py` has `TASKS = ("chat", "restyle", "quote")`; it
+must become `("speak", "quote")`, with its tests. Report `speak` by `register` and `length`,
+and the `held_out_question` rows on their own.
 
 ## What carries over from the experiment path
 
@@ -89,23 +82,20 @@ Lengths (rough, 3.6 characters a token): median 73 tokens an example, 99th perce
 - **No `format_row`.** The prompts are built by `voice_format.py` and are already in
   `messages`. Do not rebuild them.
 - **Do not resample or filter rows.** Field dropout (persona fields blanked at random) and
-  the restyle/chat choice for each BNC row are already applied in the export with fixed
-  seeds, and the mix by age, education and source was set deliberately.
+  are already applied in the export with fixed seeds, and the mix by age, education and
+  source was set deliberately.
 - **Average the loss over target tokens, not per example.** The sources are balanced by words,
-  not examples (BNC about 12,400 examples, BES about 103,400). Per-example averaging would let
+  not examples (BNC about 13,400 examples, BES about 103,700). Per-example averaging would let
   the short BES answers dominate the voice. Please confirm what the trainer does and record it
   in run.json.
 - **Evaluation is not the experiment metrics.** There is no value to score. To start, report
   per-token loss on `eval` by `task` and `source`, and on `eval_full` by persona group.
   - Group by the `persona` column, not the prompt: eval prompts carry the same dropout as
     training.
-  - `eval_full` rows outside the headline eval have no frontier version and keep the recording's
-    long header topics, so their prompts differ from training. Compare `eval_full` between
-    runs, not with training loss.
   - The headline BNC eval rests on 27 speakers and has no stranger or colleague
     conversations; use it for run-to-run comparison, not population fit.
   - The style checks (spread within a persona group, style embeddings, spoken habits leaking
-    into written quotes and back, quotes compared with real BES reasons, and whether restyle
+    into written quotes and back, quotes compared with real BES reasons, and whether `speak`
     keeps the frontier version's facts) are being built in micromotives-datasets and need
     generations from the trained model.
 
@@ -113,15 +103,16 @@ Lengths (rough, 3.6 characters a token): median 73 tokens an example, 99th perce
 
 All are listed in the export's README and accepted for the first run (rich):
 
-- **Frontier version slips.** The frontier versions in restyle prompts were written by Claude Haiku 5.5,
-  given the speaker's persona, and filtered by an LLM judge and a local word check, but hand
-  reads still find small slips (3 in 20). One in v3 filled a gap from the persona ('for my
-  mm' became 'for my degree'). Restyle may learn to drift slightly from its input; the eval
-  checks this.
+- **Frontier version slips.** The frontier versions were written by Claude Haiku 5.5, given
+  the person's persona, and filtered by an LLM judge and a local word check, but hand reads
+  still find small slips (3 to 4 in 20). The model may learn to drift slightly from its
+  input; the eval checks this.
+- **Reactions in frontier versions.** About 12% keep an oh, ah or wow that the frontier model
+  in chat is told to leave out.
 - **Markers and placeholders in targets.** Speech targets contain sound markers ([laughs],
   [sighs]...) and placeholders for removed personal details ([name], [place]...). Both are
   intended. The app maps markers to emoji and handles placeholders after generation.
-- **Persona at run time differs by job.** Chat and restyle prompts at run time leave out
+- **Persona at inference differs by job.** Chat prompts leave out
   ethnicity and marital status (the speech data never has them); quote prompts keep them.
   `voice_format.py` does this; training data is unchanged.
 

@@ -47,32 +47,41 @@ JEV_PRICE_IN = 0.042 / 1e6
 
 def request_params(row: dict[str, Any], model: str) -> dict[str, Any]:
     """The Messages API parameters for one row; the same for direct calls and the Batch API."""
-    conv = vf.relabel_speakers(row["prior"])
-    system = f"{vf.FRONTIER_SYSTEM_PROMPT}\n\n{vf.FRONTIER_TOPIC_PROMPT}"
+    if row.get("source") == "bes":
+        # A written BES answer (voice-v6): the written prompt, no topic, the question and
+        # their closed answer in place of the earlier conversation.
+        system = vf.FRONTIER_WRITTEN_SYSTEM_PROMPT
+        tool = vf.FRONTIER_WRITTEN_TOOL
+        user = vf.frontier_written_message(
+            row["persona"], row["context"], row.get("answer"), row["text"]
+        )
+    else:
+        conv = vf.relabel_speakers(row["prior"])
+        system = f"{vf.FRONTIER_SYSTEM_PROMPT}\n\n{vf.FRONTIER_TOPIC_PROMPT}"
+        tool = vf.FRONTIER_TOOL
+        user = vf.frontier_user_message(row["persona"], conv, row["text"])
     if model == vf.FRONTIER_MODEL:
         # Haiku 5.5: thinking off, the tool forced.
         extra: dict[str, Any] = {
             "thinking": {"type": "disabled"},
-            "tool_choice": {"type": "tool", "name": vf.FRONTIER_TOOL["name"]},
+            "tool_choice": {"type": "tool", "name": tool["name"]},
         }
     elif model == "claude-opus-5-5":
         # Opus 5.5: thinking cannot be turned off and a forced tool returns a 400 (claude-api
         # skill, models.md); lowest effort, asked to use the tool.
         extra = {"output_config": {"effort": "low"}}
-        system += f"\n\nAnswer by calling {vf.FRONTIER_TOOL['name']}."
+        system += f"\n\nAnswer by calling {tool['name']}."
     else:
         # Sonnet 5.5 rejects a forced tool and thinking "disabled" (claude-api skill,
         # models.md): thinking off via "between_tools" at low effort, and asked to use the tool.
         extra = {"thinking": {"type": "between_tools"}, "output_config": {"effort": "low"}}
-        system += f"\n\nAnswer by calling {vf.FRONTIER_TOOL['name']}."
+        system += f"\n\nAnswer by calling {tool['name']}."
     return {
         "model": model,
         "max_tokens": 4000 if model == "claude-opus-5-5" else 2000,
         "system": system,
-        "tools": [vf.FRONTIER_TOOL],
-        "messages": [
-            {"role": "user", "content": vf.frontier_user_message(row["persona"], conv, row["text"])}
-        ],
+        "tools": [tool],
+        "messages": [{"role": "user", "content": user}],
         **extra,
     }
 

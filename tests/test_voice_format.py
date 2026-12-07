@@ -108,7 +108,9 @@ def test_relabel_speakers_in_order_of_appearance() -> None:
     assert vf.relabel_speakers("") == []
 
 
-def test_no_corpus_code_reaches_a_prompt() -> None:
+def test_speak_has_no_earlier_conversation_and_no_corpus_code() -> None:
+    """voice-v6 (rich, 7 Dec 2026): the app gives the voice model only the frontier model's
+    last answer, so a speak prompt never carries the earlier conversation."""
     row = {
         "source": "bnc",
         "persona": FULL,
@@ -118,17 +120,33 @@ def test_no_corpus_code_reaches_a_prompt() -> None:
         "text": "no it was freezing",
         "bland": "No, it was very cold.",
     }
-    seen = {}
     for seed in range(40):
         (e,) = vf.training_examples(row, random.Random(seed), NONE)
+        assert e["task"] == "speak" and e["target"] == "no it was freezing"
         assert "S0235" not in e["prompt"] and "UNK" not in e["prompt"]
-        assert e["target"] == "no it was freezing"
-        seen[e["task"]] = e["prompt"]
-    assert seen["chat"].endswith("Speaker 2: was it cold\nTask: reply")
-    assert seen["restyle"].endswith("Frontier version: No, it was very cold.\nTask: restyle")
+        assert "Conversation:" not in e["prompt"] and "was it cold" not in e["prompt"]
+        assert e["prompt"].endswith(
+            "Context: at home with close family or friends\n"
+            "Frontier version: No, it was very cold.\nTask: speak"
+        )
 
 
-def test_each_bnc_row_gives_one_example_mostly_restyle() -> None:
+def test_bnc_row_without_a_frontier_version_gives_no_example() -> None:
+    row = {
+        "source": "bnc",
+        "persona": FULL,
+        "register": "spoken",
+        "context": "c",
+        "prior": "",
+        "text": "t",
+    }
+    assert vf.training_examples(row, random.Random(0), NONE) == []
+    assert vf.training_examples({**row, "bland": ""}, random.Random(0), NONE) == []
+
+
+def test_dropout_is_the_same_draw_as_before_v6() -> None:
+    """Field dropout is the first draw from the row's rng, so a row keeps the persona fields
+    it had in v5 even though the speak/chat draw is gone."""
     row = {
         "source": "bnc",
         "persona": FULL,
@@ -138,24 +156,11 @@ def test_each_bnc_row_gives_one_example_mostly_restyle() -> None:
         "text": "t",
         "bland": "T.",
     }
-    rng = random.Random(3)
-    tasks = [e["task"] for _ in range(5000) for e in vf.training_examples(row, rng, NONE)]
-    assert len(tasks) == 5000
-    assert 0.67 < tasks.count("restyle") / len(tasks) < 0.73
-
-
-def test_bnc_row_without_bland_gives_chat_only() -> None:
-    row = {
-        "source": "bnc",
-        "persona": FULL,
-        "register": "spoken",
-        "context": "c",
-        "prior": "",
-        "text": "t",
-    }
-    exs = vf.training_examples(row, random.Random(0), NONE)
-    assert [e["task"] for e in exs] == ["chat"]
-    assert "Conversation:" not in exs[0]["prompt"]
+    rates = vf.dropout_rates("bnc")
+    for seed in range(200):
+        (e,) = vf.training_examples(row, random.Random(seed), rates)
+        expected = vf.persona_block(vf.drop_fields(FULL, rates, random.Random(seed)))
+        assert e["prompt"].startswith("\n".join(expected) + "\nRegister: ")
 
 
 def test_bes_quote_explains_with_answer_and_writes_without() -> None:
@@ -208,33 +213,32 @@ def test_dropout_rates_are_higher_for_bes_only_fields_on_bes_rows() -> None:
     assert 0.28 < eth < 0.32 and 0.08 < age < 0.12
 
 
-def test_runtime_chat_uses_the_chosen_setting_and_default() -> None:
-    conv = ["Speaker 1: hello, how are you?"]
-    default = vf.runtime_chat_prompt(FULL, conv)
+def test_runtime_speak_uses_the_chosen_setting_and_default() -> None:
+    default = vf.runtime_speak_prompt(FULL, "Yes, we went.")
     assert "Context: talking with a stranger\n" in default and "Register: spoken" in default
-    chosen = vf.runtime_chat_prompt(FULL, conv, setting="with colleagues", topic="the new rota")
-    assert "Context: with colleagues; the new rota\n" in chosen
-    assert chosen.endswith("Speaker 1: hello, how are you?\nTask: reply")
+    chosen = vf.runtime_speak_prompt(FULL, "Yes.", setting="with colleagues", topic="the rota")
+    assert "Context: with colleagues; the rota\n" in chosen
+    assert chosen.endswith("Frontier version: Yes.\nTask: speak")
 
 
-def test_runtime_restyle_has_the_trained_restyle_shape() -> None:
-    conv = ["Speaker 1: what do you think about the NHS?"]
-    run = vf.runtime_restyle_prompt(FULL, conv, "I think it is underfunded.", topic="the NHS")
+def test_runtime_speak_has_the_trained_shape() -> None:
+    run = vf.runtime_speak_prompt(FULL, "I think it is underfunded.", topic="the NHS")
     chat_persona = {**FULL, "ethnicity": None, "marital_status": None}
-    trained = vf.restyle_prompt(
-        chat_persona,
-        "talking with a stranger; the NHS",
-        conv,
-        "I think it is underfunded.",
-        "spoken",
-    )
-    assert run == trained
-    assert run.endswith("Frontier version: I think it is underfunded.\nTask: restyle")
+    row = {
+        "source": "bnc",
+        "persona": chat_persona,
+        "register": "spoken",
+        "context": "talking with a stranger; the NHS",
+        "prior": "S0001: what about the NHS",
+        "text": "t",
+        "bland": "I think it is underfunded.",
+    }
+    (trained,) = vf.training_examples(row, random.Random(0), NONE)
+    assert run == trained["prompt"]
 
 
 def test_runtime_chat_never_carries_the_fields_speech_data_lacks_but_quotes_do() -> None:
-    conv = ["Speaker 1: hello"]
-    for p in (vf.runtime_chat_prompt(FULL, conv), vf.runtime_restyle_prompt(FULL, conv, "Hi.")):
+    for p in (vf.runtime_speak_prompt(FULL, "Hi."),):
         block = p.split("\nRegister: ")[0]
         assert "White" not in block and "Divorced" not in block
         assert block.startswith("Persona:\nAge: 40-49\nSex: Female\nRegion: East Midlands")
@@ -275,10 +279,8 @@ def test_persona_labels_match_the_experiment_renderer() -> None:
 
 
 def test_every_prompt_kind_opens_with_the_persona_block() -> None:
-    conv = ["Speaker 1: hello"]
     prompts = [
-        vf.chat_prompt(FULL, "at home", conv),
-        vf.restyle_prompt(FULL, "at home", conv, "Hi.", "spoken"),
+        vf.speak_prompt(FULL, "at home", "Hi."),
         vf.quote_prompt(FULL, "Q?", "Yes"),
         vf.quote_prompt(FULL, "Q?", None),
     ]
@@ -291,12 +293,14 @@ def test_frontier_user_message_leads_with_the_full_persona() -> None:
     step does. Full persona, before dropout; empty persona refused."""
     msg = vf.frontier_user_message(FULL, ["Speaker 1: hiya"], "erm yeah I went")
     lines = msg.split("\n")
-    assert lines[0] == f"Persona: {vf.persona_line(FULL)}"
-    assert lines[1] == ""
+    block = vf.persona_block(FULL)
+    # The same labelled block the voice model gets (voice-v6), not the old one-line form.
+    assert lines[: len(block)] == block and block[0] == "Persona:"
+    assert lines[len(block)] == ""
     assert "Earlier conversation (for understanding only):" in lines
     assert lines[-2:] == ["What this person said:", "erm yeah I went"]
     no_prior = vf.frontier_user_message(FULL, [], "yeah").split("\n")
-    assert no_prior == [f"Persona: {vf.persona_line(FULL)}", "", "What this person said:", "yeah"]
+    assert no_prior == [*block, "", "What this person said:", "yeah"]
     with pytest.raises(AssertionError):
         vf.frontier_user_message(dict.fromkeys(vf.PERSONA_FIELDS), [], "yeah")
 
@@ -304,3 +308,82 @@ def test_frontier_user_message_leads_with_the_full_persona() -> None:
 def test_plain_instruction_says_not_to_write_in_their_style() -> None:
     assert "not in their style" in vf.FRONTIER_SYSTEM_PROMPT
     assert "add nothing from the persona" in vf.FRONTIER_SYSTEM_PROMPT
+
+
+def test_frontier_chat_style_matches_the_frontier_version_rules() -> None:
+    """The app's frontier model ends its chat prompt with FRONTIER_CHAT_STYLE, so its answers
+    read like the frontier versions in training (rich, 7 Dec 2026)."""
+    style = vf.FRONTIER_CHAT_STYLE
+    assert style.startswith("Write your answer in plain, neutral standard English.")
+    for rule in ("complete sentences", "fillers", "swearing", "politeness, hedges"):
+        assert rule in style and rule in vf.FRONTIER_SYSTEM_PROMPT
+
+
+BES_ROW = {
+    "source": "bes",
+    "persona": FULL,
+    "register": "written",
+    "context": "Did anything happen?\nAnd, what was that? (Please write in)",
+    "answer": None,
+    "prior": "",
+    "text": "the debate tbh",
+}
+
+
+def test_bes_row_with_a_frontier_version_adds_a_written_speak_example() -> None:
+    """voice-v6: frontier version in, the real written answer out, the question (on one line)
+    as context; the quote example is exactly what it was without the frontier version."""
+    rates = vf.dropout_rates("bes")
+    for seed in range(50):
+        (quote,) = vf.training_examples(BES_ROW, random.Random(seed), rates)
+        both = vf.training_examples({**BES_ROW, "bland": "The debate."}, random.Random(seed), rates)
+        assert both[0] == quote
+        speak = both[1]
+        assert speak["task"] == "speak" and speak["target"] == "the debate tbh"
+        head = quote["prompt"].split("\nRegister: ")[0]
+        assert speak["prompt"] == (
+            f"{head}\nRegister: written\n"
+            "Context: Did anything happen? And, what was that? (Please write in)\n"
+            "Frontier version: The debate.\nTask: speak"
+        )
+
+
+def test_experiment_question_drops_the_answer_instruction() -> None:
+    o = (
+        'Which do you prefer? 1 means "Policy A"; 2 means "Policy B". '
+        "Only return one of 1 or 2, nothing else."
+    )
+    assert vf.experiment_question(o) == (
+        'Which do you prefer? 1 means "Policy A"; 2 means "Policy B".'
+    )
+    o2 = "Would you believe the man or the woman? Options: 1 = Man, 2 = Woman. Only return 1 or 2."
+    assert vf.experiment_question(o2) == "Would you believe the man or the woman?"
+    assert vf.experiment_question("How old are you?\n") == "How old are you?"
+
+
+def test_runtime_written_speak_has_the_trained_written_shape() -> None:
+    p = vf.runtime_written_speak_prompt(FULL, "Why?\nPlease say.", "I trust her.")
+    trained = vf.speak_prompt(FULL, "Why? Please say.", "I trust her.", "written")
+    assert p == trained
+    assert "\nRegister: written\nContext: Why? Please say.\nFrontier version: I trust her.\n" in p
+    # Quotes keep every persona field (chat leaves out ethnicity and marital status).
+    assert p.startswith("\n".join(vf.persona_block(FULL)))
+
+
+def test_frontier_written_message_has_question_answer_and_labelled_persona() -> None:
+    msg = vf.frontier_written_message(FULL, "Why this party?", "Labour", "they care")
+    block = vf.persona_block(FULL)
+    assert msg.split("\n") == [
+        *block,
+        "",
+        "Question they were answering (for understanding only):",
+        "Why this party?",
+        "Their answer to it: Labour",
+        "",
+        "What this person wrote:",
+        "they care",
+    ]
+    assert "Their answer" not in vf.frontier_written_message(FULL, "Q?", None, "x")
+    assert "topic" not in vf.FRONTIER_WRITTEN_TOOL["input_schema"]["properties"]  # type: ignore[index]
+    written = vf.FRONTIER_WRITTEN_SYSTEM_PROMPT
+    assert "wrote" in written and "said" not in written

@@ -99,5 +99,55 @@ def test_every_frontier_user_message_carries_the_rows_persona() -> None:
     for model in ("claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"):
         user = vb.request_params(row, model)["messages"][0]["content"]
         assert user.startswith(
-            "Persona: 50-59, male, South East, A level or equivalent, working\n"
+            "Persona:\nAge: 50-59\nSex: Male\nRegion: South East\n"
+            "Education: A level or equivalent\nEmployment: Working\n\n"
         ), model
+
+
+def test_bes_request_uses_the_written_prompt_and_no_topic() -> None:
+    import voice_bland as vb
+    from micromotives_datasets import voice_format as vf
+
+    persona = {"age_band": "50-59", "gender": "male", "ethnicity": "White"}
+    row = {"source": "bes", "persona": persona, "context": "Q?", "answer": "Labour", "text": "x y"}
+    p = vb.request_params(row, "claude-haiku-5-5")
+    assert p["system"] == vf.FRONTIER_WRITTEN_SYSTEM_PROMPT
+    assert p["tools"] == [vf.FRONTIER_WRITTEN_TOOL]
+    expected = vf.frontier_written_message(persona, "Q?", "Labour", "x y")
+    assert p["messages"][0]["content"] == expected
+    bnc = vb.request_params({"persona": persona, "prior": [], "text": "x"}, "claude-haiku-5-5")
+    assert bnc["tools"] == [vf.FRONTIER_TOOL] and vf.FRONTIER_TOPIC_PROMPT in bnc["system"]
+
+
+def test_bnc_row_ids_unchanged_and_bes_ids_include_the_question() -> None:
+    bnc = {"speaker_id": "S0001", "conversation_id": "S1", "turns": "1-2", "text": "hi"}
+    old = "b" + __import__("hashlib").sha256(b"S0001|S1|1-2|hi").hexdigest()[:20]
+    assert vbb.row_id(bnc) == old
+    bes = {**bnc, "source": "bes", "wave": 1, "context": "Q1"}
+    assert vbb.row_id(bes) != vbb.row_id({**bes, "context": "Q2"})
+
+
+def test_bes_length_limit_is_looser_only_for_written_rows() -> None:
+    text = "against brexit"
+    bland = "They are against Brexit."
+    conv = "Question they were answering: Why? Their answer: X"
+    assert vbb.rejected(bland, text, conv) is not None
+    assert vbb.rejected(bland, text, "", written=True) is None
+
+
+def test_held_out_questions_are_whole_families() -> None:
+    import voice_bes_rows as vbr
+
+    assert vbr.held_out("Have you contacted your MP, or not, since the last General Election?")
+    assert vbr.held_out("Has anything happened in the last few days that has changed your view")
+    assert vbr.held_out("Did anything happen during the election campaign that changed your view")
+    assert not vbr.held_out("What was the main reason you voted for this party?")
+
+
+def test_written_coverage_forgives_misspellings_but_not_changed_words() -> None:
+    text = "illegal imegrants and the goverment"
+    fixed = "Illegal immigrants and the government."
+    assert vbb.coverage(fixed, text, written=True) == 1.0
+    assert vbb.coverage(fixed, text) < 1.0  # speech keeps the strict check
+    changed = "Illegal immigrants and the people who smuggle them."
+    assert vbb.coverage(changed, "illegal imegrants and the bosses who ferry them", True) < 0.7

@@ -28,6 +28,7 @@ import re
 import statistics
 import xml.etree.ElementTree as ET
 from collections import Counter
+from collections.abc import Callable
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
@@ -273,7 +274,15 @@ def split_of(speaker: str) -> str:
     return "eval" if (h % 10_000) / 10_000 < HOLDOUT else "train"
 
 
-def chunk(root: ET.Element, drops: Counter) -> list[dict]:
+def chunk(
+    root: ET.Element,
+    drops: Counter,
+    target: Callable[[], int] = lambda: TARGET_WORDS,
+    min_words: int = MIN_WORDS,
+) -> list[dict]:
+    """One speaker's stretches. `target` gives each stretch its word target and `min_words`
+    the shortest kept; the defaults build the main rows, and scripts/voice_short_rows.py
+    passes a random 10-60 target for the short pieces (voice-v6, rich, 7 Dec 2026)."""
     header = root.find("header")
 
     def head(tag: str) -> str:
@@ -302,8 +311,8 @@ def chunk(root: ET.Element, drops: Counter) -> list[dict]:
             if row is not None:
                 text = " ".join(row["own"]).strip()
                 n = len(words(text))
-                if n < MIN_WORDS:
-                    drops["under 30 words"] += 1
+                if n < min_words:
+                    drops[f"under {min_words} words"] += 1
                 elif content_words(text) < MIN_CONTENT:
                     drops["backchannel only"] += 1
                 else:
@@ -348,13 +357,13 @@ def chunk(root: ET.Element, drops: Counter) -> list[dict]:
                 if not piece:
                     continue
                 if row is None:
-                    row = {"start": n, "end": n, "own": [], "prior": []}
+                    row = {"start": n, "end": n, "own": [], "prior": [], "target": target()}
                     pending = []
                 row["prior"] += pending
                 pending = []
                 row["own"].append(piece)
                 row["end"] = n
-                if len(words(" ".join(row["own"]))) >= TARGET_WORDS:
+                if len(words(" ".join(row["own"]))) >= row["target"]:
                     close()
         close()
     return rows

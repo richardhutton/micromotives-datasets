@@ -2,8 +2,9 @@
 
     uv run scripts/export_voice.py
 
-Reads data/processed/voice/bnc_blanded.jsonl (BNC rows with plain lines; scripts/
-voice_bland_batch.py merge), bnc_eval_full.jsonl and bes_rows.jsonl, and writes
+Reads data/processed/voice/bnc_blanded.jsonl (BNC rows with frontier versions;
+scripts/voice_bland_batch.py merge), extra_blanded.jsonl (voice-v6: the short BNC pieces,
+eval_full and the BES frontier versions; merge --set extra) and bes_rows.jsonl, and writes
 data/processed/voice/export/ (gitignored):
 
 - train.parquet, eval.parquet, eval_full.parquet: one row per training example.
@@ -16,8 +17,8 @@ data/processed/voice/export/ (gitignored):
   (marked -dirty if the working tree had uncommitted changes).
 
 Field dropout is drawn per row from a seed derived from the row, so a re-export gives the
-same prompts. eval_full is BNC only: all rows of the held-out speakers, for per-group
-reporting; the headline eval is `eval`.
+same prompts. eval_full is BNC only: the other stretches of the held-out speakers' speech,
+for per-group reporting; the headline eval is `eval`.
 """
 
 from __future__ import annotations
@@ -29,6 +30,7 @@ import random
 import re
 import shutil
 import subprocess
+import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -37,10 +39,14 @@ import pandas as pd
 
 from micromotives_datasets import voice_format as vf
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import voice_bes_rows as vbr
+import voice_bland_batch as vbb
+
 REPO = Path(__file__).resolve().parents[1]
 VOICE = REPO / "data" / "processed" / "voice"
 OUT = VOICE / "export"
-VERSION = "voice-v5"
+VERSION = "voice-v6"
 CODE = re.compile(r"^(S\d{4}|UNK[A-Z]+): ", re.M)
 
 
@@ -75,6 +81,10 @@ def examples(rows: list[dict[str, Any]], split: str) -> list[dict[str, Any]]:
                     "question_source": row.get("question_source"),
                     "wave": row.get("wave"),
                     "frontier_model": row.get("bland_model"),
+                    "length": row.get("length", "long") if row["source"] == "bnc" else None,
+                    "held_out_question": (
+                        vbr.held_out(row["context"]) if row["source"] == "bes" else None
+                    ),
                     "persona": json.dumps(row["persona"], ensure_ascii=False),
                     "prompt": ex["prompt"],
                     "target": ex["target"],
@@ -97,18 +107,48 @@ def check(exs: list[dict[str, Any]]) -> None:
         assert not CODE.search(p), f"corpus speaker code in prompt {e['id']}"
         block = p.split("\nRegister: ")[0]
         assert "None" not in block and ": \n" not in block + "\n", f"blank in persona {e['id']}"
-        if e["task"] == "restyle":
-            assert f"\n{vf.FRONTIER_LABEL} " in p, e["id"]
+        if e["source"] == "bnc":
+            assert e["task"] == "speak" and f"\n{vf.FRONTIER_LABEL} " in p, e["id"]
+            assert "\nConversation:" not in p and "\nSpeaker " not in p, e["id"]
+            assert e["length"] in ("short", "long"), e["id"]
         if e["source"] == "bes":
-            assert "\nQuestion: " in p and e["task"] == "quote", e["id"]
+            if e["task"] == "quote":
+                assert "\nQuestion: " in p, e["id"]
+            else:
+                assert e["task"] == "speak" and "\nRegister: written\nContext: " in p, e["id"]
+                assert (
+                    f"\n{vf.FRONTIER_LABEL} " in p
+                    and "\n" not in p.split("Context: ")[1].split(f"\n{vf.FRONTIER_LABEL}")[0]
+                ), e["id"]
+            if e["split"] == "train":
+                assert not e["held_out_question"], f"held-out question in train {e['id']}"
+
+
+def load() -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, Any]]]:
+    """BNC, BES and eval_full rows for v6. BNC: the main rows (bnc_blanded.jsonl) plus the
+    short pieces; eval_full: the extra set's eval_full rows, long and short, each with its
+    frontier version where it passed. BES: every row, with a frontier version where one was
+    written and passed; train rows of the held-out questions are dropped."""
+    bnc = read_jsonl(VOICE / "bnc_blanded.jsonl")
+    extra = read_jsonl(VOICE / "extra_blanded.jsonl")
+    extra_bnc = [r for r in extra if r["source"] == "bnc"]
+    bnc += [r for r in extra_bnc if r["split"] in ("train", "eval")]
+    full = [r for r in extra_bnc if r["split"] == "eval_full"]
+    bland = {vbb.row_id(r): r for r in extra if r["source"] == "bes"}
+    bes = []
+    for r in read_jsonl(VOICE / "bes_rows.jsonl"):
+        if r["split"] == "train" and vbr.held_out(r["context"]):
+            continue
+        got = bland.get(vbb.row_id(r))
+        if got and got.get("bland"):
+            r = {**r, "bland": got["bland"], "bland_model": got["bland_model"]}
+        bes.append(r)
+    return bnc, bes, full
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--bnc", default="bnc_blanded.jsonl", help="dry run: bnc_selected.jsonl")
-    bnc = read_jsonl(VOICE / ap.parse_args().bnc)
-    bes = read_jsonl(VOICE / "bes_rows.jsonl")
-    full = read_jsonl(VOICE / "bnc_eval_full.jsonl")
+    argparse.ArgumentParser().parse_args()
+    bnc, bes, full = load()
     splits = {
         "train": examples([r for r in bnc + bes if r["split"] == "train"], "train"),
         "eval": examples([r for r in bnc + bes if r["split"] == "eval"], "eval"),
@@ -146,36 +186,38 @@ def main() -> None:
         "  reporting, not population fit.",
         "- Score per persona group with the `persona` column, not the prompt: eval prompts carry",
         "  the same field dropout as training.",
-        "- `eval_full` rows outside the headline eval have no frontier version and keep the recording's",
-        "  header topics in `context`, so their prompts differ from training: use it for",
-        "  per-group comparisons between runs, not as a like-for-like loss.",
+        "- Two tasks (voice-v6, 7 Dec 2026). `speak`: persona, register, context and the",
+        "  frontier version in, the person's own words out. BNC rows are spoken (context: the",
+        "  setting and topic); BES rows are written (context: the question). `quote`: persona,",
+        "  BES question and closed answer in, their written answer out (unchanged from v5).",
+        "  No prompt carries the earlier conversation; the 'reply in the conversation' examples",
+        "  are gone, and BNC rows without a frontier version give no example.",
+        "- `length` marks BNC `speak` rows short (10 to 60 words of speech, new in v6) or long.",
+        "- Three BES questions are held out of training for both tasks (the two 'changed your",
+        "  view of the parties' questions and 'contacted your MP'); their eval rows carry",
+        "  `held_out_question` = true. Report them on their own: they are questions the model",
+        "  has never seen.",
+        "- `eval_full` is BNC `speak` only: every other stretch of the held-out speakers' speech,",
+        "  long and short, each with a frontier version (rows whose frontier version failed the",
+        "  checks are left out). For per-group reporting, not population fit.",
         "- The headline BNC eval (27 speakers) has no stranger or colleague recordings; the",
         "  run-time default setting is untested there.",
-        "- Known limits, accepted for the first run (rich, 3 Dec 2026):",
-        "  - The 'Frontier version:' lines (restyle prompts) were written by Claude Haiku 5.5",
-        "    (Sonnet 5.5 for redos; the `frontier_model` column), given the speaker's",
-        "    persona as the run-time content step is (voice-v3, rich 4 Dec 2026), and checked by",
-        "    an LLM judge and a local word check. Hand reads still find small meaning slips: 3 in",
-        "    20 (v2 and v3 alike), one in v3 a gap filled from the persona ('for my mm' became",
-        "    'for my degree'). Check after training whether restyle output keeps the frontier",
-        "    version's facts.",
-        "  - About 12% of frontier versions end a fragment with '...' where the speaker trailed off;",
-        "    a few keep 'er' (54) or a swear word (21).",
+        "- Known limits, accepted (rich, 3 and 7 Dec 2026):",
+        "  - Frontier versions were written by Claude Haiku 5.5 (Sonnet 5.5 for redos; the",
+        "    `frontier_model` column) and checked by an LLM judge and a local word check. Hand",
+        "    reads still find small meaning slips, about 3 to 4 in 20 (v6: a subject added,",
+        "    a word dropped, an insult softened to a neutral word).",
+        "  - About 12% of frontier versions keep a reaction (oh, ah, wow) that the frontier model",
+        "    at run time is told to leave out, and about 12% end a fragment with '...'.",
+        "  - Up to v5 Haiku saw the persona as one line of values; from v6 as the labelled block.",
+        "    The older frontier versions are kept.",
         "  - BNC topics are meant to be at most six words; about 1,200 run longer.",
-        "  - The local word check also rejects about 5% of good frontier versions; those rows give",
-        "    chat examples only. Rows with swearing lose theirs more often (16% against 8%),",
-        "    so restyle sees fewer swearing examples; chat still has them.",
+        "  - The local word check rejects some good frontier versions; those rows give no",
+        "    `speak` example (BES rows keep their `quote` example).",
         "  - BES answers are kept as written: about 1% are in capitals, a few dozen are",
-        "    non-answers such as 'don't know but...'.",
+        "    non-answers such as 'don't know but...'. Answers under 8 words have no frontier",
+        "    version.",
         "  - A few BNC settings are mislabelled from the corpus headers (153 just 'conversation').",
-        "  - Eval speakers' words can appear in train prompts as the other side of a",
-        "    conversation (masked from the loss); no eval target appears in train.",
-        "- The persona is laid out like the experiment persona: 'Persona:' then one",
-        "  'Label: value' line per field (voice-v4, 7 Dec 2026). Only the layout changed from",
-        "  v3; the values, dropout, frontier versions and targets are the same.",
-        "- The line holding the frontier model's version of what the person said is",
-        "  'Frontier version:' and the column naming its writer is `frontier_model` (voice-v5,",
-        "  7 Dec 2026; up to v4 they were 'Plain:' and `bland_model`). Nothing else changed.",
         "- Prompts are built by voice_format.py, shipped here; run-time code must use it too.",
         "- Under the BNC licence and BES's terms, this export stays private.",
         "",
