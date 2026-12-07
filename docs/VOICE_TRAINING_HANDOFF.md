@@ -24,7 +24,7 @@ The prompt formats are `docs/VOICE_FORMAT.md` (shipped in the export).
 https://huggingface.co/datasets/richhutton/micromotives-exports/tree/voice-v6/voice/v6),
 uploaded 7 December 2026, built from micromotives-datasets commit 396ec48; every file's sha256
 was checked against `manifest.json` after downloading it back. Train on v6; the voice configs
-point at it. Earlier versions are superseded.
+point at it. Earlier versions (v1 to v5) have been deleted from the repo.
 
 What changed in v6 (rich, 7 December):
 - Two tasks: `speak` and `quote`. Every BNC example is `speak` (the v5 task with the frontier
