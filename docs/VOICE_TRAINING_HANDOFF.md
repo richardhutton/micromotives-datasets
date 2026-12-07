@@ -22,7 +22,7 @@ The prompt formats are `docs/VOICE_FORMAT.md` (shipped in the export).
 
 `hf://richhutton/micromotives-exports/voice/v6@voice-v6` (private; in a browser:
 https://huggingface.co/datasets/richhutton/micromotives-exports/tree/voice-v6/voice/v6),
-uploaded 7 December 2026, built from micromotives-datasets commit COMMIT; every file's sha256
+uploaded 7 December 2026, built from micromotives-datasets commit 11fe6d7; every file's sha256
 was checked against `manifest.json` after downloading it back. Train on v6; the voice configs
 point at it. Earlier versions are superseded.
 
