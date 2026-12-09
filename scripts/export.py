@@ -12,6 +12,7 @@ Writes data/processed/exports/<version>/<split>/ (gitignored: respondent rows):
 
     train.parquet    rows of the seen studies
     eval.parquet     rows of the unseen studies
+    eval_small.parquet  25% of each eval study's participants, all their rows (seed 3407)
     manifest.json    what went in: counts, file hashes, the split file's hash, git commit
 
 Only the unseen-studies split (data/catalog/splits/studies_mapping.json) for now; rich,
@@ -90,6 +91,7 @@ def all_rows() -> pd.DataFrame:
 
 
 SAMPLE_SEED = 3407
+EVAL_SMALL_FRACTION = 0.25
 
 
 def sample_respondents(frame: pd.DataFrame, fraction: float) -> pd.DataFrame:
@@ -364,7 +366,12 @@ def main() -> None:
     shared_people = set(held["participant_id"]) & set(train["participant_id"])
 
     out.mkdir(parents=True)
-    files = {"train.parquet": train, "eval.parquet": held}
+    # A quarter of each eval study's participants with all their rows, for quicker
+    # comparisons; the full eval stays the reference (training's request, 9 Dec 2026).
+    eval_small = sample_respondents(held, EVAL_SMALL_FRACTION)
+    if set(eval_small["study"]) != set(held["study"]):
+        sys.exit("eval_small lost a study")
+    files = {"train.parquet": train, "eval.parquet": held, "eval_small.parquet": eval_small}
     for name, frame in files.items():
         frame.to_parquet(out / name, index=False)
 
@@ -410,6 +417,12 @@ def main() -> None:
         "socsci210_only": args.socsci210_only,
         "train": summary(train) | {"sha256": _sha256(out / "train.parquet")},
         "eval": summary(held) | {"sha256": _sha256(out / "eval.parquet")},
+        "eval_small": summary(eval_small)
+        | {
+            "fraction_of_eval_participants": EVAL_SMALL_FRACTION,
+            "sample_seed": SAMPLE_SEED,
+            "sha256": _sha256(out / "eval_small.parquet"),
+        },
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     keys = ("train", "eval", "excluded_rows", "participants_in_both")
