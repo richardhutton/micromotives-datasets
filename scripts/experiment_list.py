@@ -7,7 +7,8 @@ copies. Both outputs come from one data file so they cannot drift apart:
 
     data/catalog/experiment_list.json   the rows (study metadata only)
     docs/EXPERIMENT_LIST.md             generated Markdown
-    docs/trackers/text_experiments.html generated full-width page
+    docs/trackers/text_general_uk.html generated full-width page (UK and general text
+                                        experiments only; renamed 9 Dec 2026)
 
 Statuses, defined once and used everywhere:
 
@@ -33,7 +34,8 @@ import kind_labels
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "catalog" / "experiment_list.json"
 MD = ROOT / "docs" / "EXPERIMENT_LIST.md"
-HTML = ROOT / "docs" / "trackers" / "text_experiments.html"
+HTML = ROOT / "docs" / "trackers" / "text_general_uk.html"
+MEMBERSHIP = ROOT / "data" / "catalog" / "dataset_membership.json"
 TEMPLATE = ROOT / "scripts" / "experiment_list_template.html"
 
 SOURCES = ["Innovation Panel", "DEL", "TESS", "Harvard Dataverse", "Zenodo", "Other open archives"]
@@ -205,10 +207,17 @@ def text_recipes() -> set[str]:
     # git's pathspec "*" crosses "/", so recipes/images/ would otherwise be included.
     # ResearchBox builds have their own list and page (scripts/researchbox_list.py; rich,
     # 19 Nov 2026), so like image ones they are neither rows here nor counted here.
+    # SocSci210's own studies (US) are a separate dataset with their own pages
+    # (socsci210.html, base_set.html) and are never rows here (rich, 9 Dec 2026).
+    socsci210 = {
+        f"recipes/{r}.yaml"
+        for r, m in json.loads(MEMBERSHIP.read_text())["recipes"].items()
+        if m["dataset"] == "socsci210"
+    }
     return {
         p
         for p in out.stdout.split()
-        if not p.startswith(("recipes/images/", "recipes/researchbox"))
+        if not p.startswith(("recipes/images/", "recipes/researchbox")) and p not in socsci210
     }
 
 
