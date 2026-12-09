@@ -187,3 +187,32 @@ def test_wrong_side_or_dataset_stops_the_export(tmp_path: Path) -> None:
         export.check_sides(pd.DataFrame({"recipe": ["uk2"]}), ok[1], "core", m)
     with pytest.raises(SystemExit):
         export.check_sides(pd.DataFrame({"recipe": ["us1"]}), ok[1], "core", m)
+
+
+def _held() -> pd.DataFrame:
+    rows = [(s, f"{s}{p}") for s, n in {"a": 40, "b": 10, "c": 8}.items() for p in range(n)]
+    return pd.DataFrame(rows, columns=["study", "participant_id"])
+
+
+def test_eval_small_uses_each_studys_share_and_drops_never_scored(tmp_path: Path) -> None:
+    import json
+
+    spec = tmp_path / "s.json"
+    spec.write_text(
+        json.dumps(
+            {"default": 0.25, "core": {"shares": {"a": 0.25, "b": 1.0}, "never_scored": ["c"]}}
+        )
+    )
+    small = export.eval_small_sample(_held(), "core", spec)
+    assert small.groupby("study")["participant_id"].nunique().to_dict() == {"a": 10, "b": 10}
+    other = export.eval_small_sample(_held(), "socsci210", spec)  # no entry: the default
+    assert other.groupby("study")["participant_id"].nunique().to_dict() == {"a": 10, "b": 2, "c": 2}
+
+
+def test_eval_study_without_a_share_stops_the_export(tmp_path: Path) -> None:
+    import json
+
+    spec = tmp_path / "s.json"
+    spec.write_text(json.dumps({"default": 0.25, "core": {"shares": {"a": 0.25, "b": 1.0}}}))
+    with pytest.raises(SystemExit):
+        export.eval_small_sample(_held(), "core", spec)

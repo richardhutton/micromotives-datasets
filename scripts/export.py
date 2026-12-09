@@ -12,7 +12,8 @@ Writes data/processed/exports/<version>/<split>/ (gitignored: respondent rows):
 
     train.parquet    rows of the seen studies
     eval.parquet     rows of the unseen studies
-    eval_small.parquet  25% of each eval study's participants, all their rows (seed 3407)
+    eval_small.parquet  a share of each eval study's participants, all their rows (seed 3407;
+                        shares per study in data/catalog/eval_small_shares.json)
     manifest.json    what went in: counts, file hashes, the split file's hash, git commit
 
 Only the unseen-studies split (data/catalog/splits/studies_mapping.json) for now; rich,
@@ -91,7 +92,28 @@ def all_rows() -> pd.DataFrame:
 
 
 SAMPLE_SEED = 3407
-EVAL_SMALL_FRACTION = 0.25
+EVAL_SMALL_SHARES = ROOT / "data" / "catalog" / "eval_small_shares.json"
+
+
+def eval_small_sample(
+    held: pd.DataFrame, dataset: str, path: Path = EVAL_SMALL_SHARES
+) -> pd.DataFrame:
+    """eval_small.parquet: per eval study, a share of its participants with all their rows in
+    that study (sample_respondents, seed 3407). Shares per study for a dataset listed in the
+    shares file (training's request, 9 Dec 2026), else its `default`. For a listed dataset, a
+    study with no share stops the export, unless it is `never_scored` (then it is left out)."""
+    spec = json.loads(path.read_text())
+    entry = spec.get(dataset)
+    if entry is None:
+        return sample_respondents(held, spec["default"])
+    shares, never = entry["shares"], set(entry.get("never_scored", []))
+    studies = set(held["study"])
+    if missing := sorted(studies - set(shares) - never):
+        sys.exit(f"eval studies with no eval_small share: {missing}")
+    if extra := sorted(set(shares) - studies):
+        sys.exit(f"eval_small shares for studies not in eval: {extra}")
+    parts = [sample_respondents(held[held["study"] == s], share) for s, share in shares.items()]
+    return held.loc[held.index.isin(pd.Index([]).append([p.index for p in parts]))]
 
 
 def sample_respondents(frame: pd.DataFrame, fraction: float) -> pd.DataFrame:
@@ -368,9 +390,7 @@ def main() -> None:
     out.mkdir(parents=True)
     # A quarter of each eval study's participants with all their rows, for quicker
     # comparisons; the full eval stays the reference (training's request, 9 Dec 2026).
-    eval_small = sample_respondents(held, EVAL_SMALL_FRACTION)
-    if set(eval_small["study"]) != set(held["study"]):
-        sys.exit("eval_small lost a study")
+    eval_small = eval_small_sample(held, dataset)
     files = {"train.parquet": train, "eval.parquet": held, "eval_small.parquet": eval_small}
     for name, frame in files.items():
         frame.to_parquet(out / name, index=False)
@@ -419,7 +439,10 @@ def main() -> None:
         "eval": summary(held) | {"sha256": _sha256(out / "eval.parquet")},
         "eval_small": summary(eval_small)
         | {
-            "fraction_of_eval_participants": EVAL_SMALL_FRACTION,
+            "shares_file": {
+                "path": str(EVAL_SMALL_SHARES.relative_to(ROOT)),
+                "sha256": _sha256(EVAL_SMALL_SHARES),
+            },
             "sample_seed": SAMPLE_SEED,
             "sha256": _sha256(out / "eval_small.parquet"),
         },
