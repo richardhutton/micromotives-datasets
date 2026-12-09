@@ -145,3 +145,45 @@ def test_every_catalogued_date_is_iso_at_the_stated_precision() -> None:
         if "/" in v["date"]:
             a, b = v["date"].split("/")
             assert a <= b, recipe
+
+
+def _membership(tmp_path: Path) -> Path:
+    import json
+
+    m = tmp_path / "m.json"
+    m.write_text(
+        json.dumps(
+            {
+                "recipes": {
+                    "uk1": {"dataset": "core", "side": "train"},
+                    "uk2": {"dataset": "core", "side": "eval"},
+                    "us1": {"dataset": "socsci210", "side": "train"},
+                }
+            }
+        )
+    )
+    return m
+
+
+def test_core_export_never_takes_socsci210_rows(tmp_path: Path) -> None:
+    """rich, 9 Dec 2026: the SocSci210 base set is never in the UK (core) dataset."""
+    rows = pd.DataFrame({"recipe": ["uk1", "us1", "uk2", "us1"]})
+    m = _membership(tmp_path)
+    assert set(export.only_dataset(rows, "core", m)["recipe"]) == {"uk1", "uk2"}
+    assert set(export.only_dataset(rows, "socsci210", m)["recipe"]) == {"us1"}
+
+
+def test_a_recipe_without_membership_stops_the_export(tmp_path: Path) -> None:
+    rows = pd.DataFrame({"recipe": ["uk1", "new"]})
+    with pytest.raises(SystemExit):
+        export.only_dataset(rows, "core", _membership(tmp_path))
+
+
+def test_wrong_side_or_dataset_stops_the_export(tmp_path: Path) -> None:
+    m = _membership(tmp_path)
+    ok = pd.DataFrame({"recipe": ["uk1"]}), pd.DataFrame({"recipe": ["uk2"]})
+    export.check_sides(*ok, "core", m)
+    with pytest.raises(SystemExit):
+        export.check_sides(pd.DataFrame({"recipe": ["uk2"]}), ok[1], "core", m)
+    with pytest.raises(SystemExit):
+        export.check_sides(pd.DataFrame({"recipe": ["us1"]}), ok[1], "core", m)

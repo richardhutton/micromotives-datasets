@@ -209,6 +209,31 @@ def background_everywhere_or_nowhere(rows: pd.DataFrame) -> tuple[pd.DataFrame, 
     return rows.drop(columns="background"), {"included": False, **report}
 
 
+MEMBERSHIP = make_splits.ROOT / "data" / "catalog" / "dataset_membership.json"
+
+
+def only_dataset(rows: pd.DataFrame, dataset: str, path: Path = MEMBERSHIP) -> pd.DataFrame:
+    """Rows of one dataset only, from data/catalog/dataset_membership.json (rich, 9 Dec 2026):
+    `core` (UK and general) or `socsci210` (our US rebuild, never in a core export). A built
+    recipe with no entry stops the export, so nothing joins a dataset by default."""
+    members = json.loads(path.read_text())["recipes"]
+    if unknown := sorted(set(rows["recipe"]) - set(members)):
+        sys.exit(f"recipes with no dataset_membership.json entry: {unknown}")
+    return rows[rows["recipe"].map(lambda r: members[r]["dataset"]) == dataset]
+
+
+def check_sides(
+    train: pd.DataFrame, held: pd.DataFrame, dataset: str, path: Path = MEMBERSHIP
+) -> None:
+    """Every exported recipe must belong to `dataset`, on the side membership gives it."""
+    members = json.loads(path.read_text())["recipes"]
+    for side, frame in (("train", train), ("eval", held)):
+        for recipe in set(frame["recipe"]):
+            m = members[recipe]
+            if (m["dataset"], m["side"]) != (dataset, side):
+                sys.exit(f"{recipe} in {side} but membership says {m['dataset']} {m['side']}")
+
+
 STUDY_DATES = make_splits.ROOT / "data" / "catalog" / "study_dates.json"
 
 
@@ -310,6 +335,8 @@ def main() -> None:
     rows = rows[persona].copy()
     rows, background = background_everywhere_or_nowhere(rows)
     rows, dates = add_dates(rows)
+    dataset = "socsci210" if args.socsci210_only else "core"
+    rows = only_dataset(rows, dataset)
     rows["side"] = side_of(rows["study"], mapping)
 
     excluded = rows["side"].isna()
@@ -326,6 +353,7 @@ def main() -> None:
         held = without_studies(held, socsci210_eval_studies())
     if overlap := set(train["study"]) & set(held["study"]):
         sys.exit(f"studies on both sides: {sorted(overlap)}")
+    check_sides(train, held, dataset)
     quotes_manifest = None
     if args.quotes:
         train, quotes_manifest = add_quotes(train, args.quotes)
@@ -365,6 +393,8 @@ def main() -> None:
         "no_persona_rows": {"rows": sum(no_persona.values()), "by_recipe": no_persona},
         "background": background,
         "dates": dates,
+        "dataset": dataset,
+        "membership_sha256": _sha256(MEMBERSHIP),
         "participants_in_both": {
             "count": len(shared_people),
             "eval_rows": int(held["participant_id"].isin(shared_people).sum()),
