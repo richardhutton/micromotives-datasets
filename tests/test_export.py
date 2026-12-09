@@ -105,3 +105,43 @@ def test_rows_with_no_persona_are_left_out():
 
     rows = pd.DataFrame({"persona_text": ["Age: 34", "", "  \n", None, "Gender: Female"]})
     assert list(export.has_persona(rows)) == [True, False, False, False, True]
+
+
+def test_dates_come_from_the_catalog_and_unknown_stays_empty(tmp_path: Path) -> None:
+    """rich, 9 Dec 2026: `date` and `date_source` per recipe; a recipe without a sourced
+    date gets None, never a guess, and the manifest names it."""
+    import json
+
+    cat = tmp_path / "dates.json"
+    cat.write_text(
+        json.dumps(
+            {
+                "recipes": {
+                    "a": {"date": "2015-06-12/2015-08-08", "date_source": "fielded", "source": "x"},
+                    "b": {"date": "2024", "date_source": "published", "source": "y"},
+                }
+            }
+        )
+    )
+    rows = pd.DataFrame({"recipe": ["a", "a", "b", "c"], "prompt": ["p"] * 4})
+    out, report = export.add_dates(rows, cat)
+    assert out["date"].tolist()[:3] == ["2015-06-12/2015-08-08"] * 2 + ["2024"]
+    assert out["date_source"].tolist()[:3] == ["fielded", "fielded", "published"]
+    assert out["date"].isna().tolist() == [False, False, False, True]
+    assert report["recipes_without_date"] == ["c"] and report["rows_with_date"] == 3
+    assert out["prompt"].tolist() == rows["prompt"].tolist()  # nothing else changes
+
+
+def test_every_catalogued_date_is_iso_at_the_stated_precision() -> None:
+    import json
+    import re
+
+    dates = json.loads(export.STUDY_DATES.read_text())["recipes"]
+    one = r"\d{4}(-\d{2}(-\d{2})?)?"
+    for recipe, v in dates.items():
+        assert re.fullmatch(f"{one}(/{one})?", v["date"]), recipe
+        assert v["date_source"] in ("fielded", "published"), recipe
+        assert v["source"], recipe
+        if "/" in v["date"]:
+            a, b = v["date"].split("/")
+            assert a <= b, recipe

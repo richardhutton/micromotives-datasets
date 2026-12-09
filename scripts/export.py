@@ -209,6 +209,31 @@ def background_everywhere_or_nowhere(rows: pd.DataFrame) -> tuple[pd.DataFrame, 
     return rows.drop(columns="background"), {"included": False, **report}
 
 
+STUDY_DATES = make_splits.ROOT / "data" / "catalog" / "study_dates.json"
+
+
+def add_dates(rows: pd.DataFrame, path: Path = STUDY_DATES) -> tuple[pd.DataFrame, dict]:
+    """`date` and `date_source` from data/catalog/study_dates.json (scripts/study_dates.py;
+    rich, 9 Dec 2026), for temporal grounding. Metadata only: no prompt changes. `date` is
+    ISO 8601 at the source's precision (a day range, a month or a year); `date_source` is
+    `fielded` or `published` (ran no later than). A recipe with no sourced date gets None,
+    never a guess."""
+    dates = json.loads(path.read_text())["recipes"]
+    rows = rows.assign(
+        date=rows["recipe"].map(lambda r: dates.get(r, {}).get("date")),
+        date_source=rows["recipe"].map(lambda r: dates.get(r, {}).get("date_source")),
+    )
+    known = rows["date"].notna()
+    report = {
+        "rows_with_date": int(known.sum()),
+        "rows": len(rows),
+        "recipes_without_date": sorted(rows.loc[~known, "recipe"].unique().tolist()),
+        "by_source": rows["date_source"].value_counts().to_dict(),
+        "catalog_sha256": _sha256(path),
+    }
+    return rows, report
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("version")
@@ -284,6 +309,7 @@ def main() -> None:
     no_persona = rows.loc[~persona, "recipe"].value_counts().sort_index().to_dict()
     rows = rows[persona].copy()
     rows, background = background_everywhere_or_nowhere(rows)
+    rows, dates = add_dates(rows)
     rows["side"] = side_of(rows["study"], mapping)
 
     excluded = rows["side"].isna()
@@ -338,6 +364,7 @@ def main() -> None:
         "excluded_rows": int(excluded.sum()),
         "no_persona_rows": {"rows": sum(no_persona.values()), "by_recipe": no_persona},
         "background": background,
+        "dates": dates,
         "participants_in_both": {
             "count": len(shared_people),
             "eval_rows": int(held["participant_id"].isin(shared_people).sum()),
