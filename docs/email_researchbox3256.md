@@ -1,6 +1,6 @@
 # Email — ResearchBox 3256 (antibiotic messaging): asking for the survey wording
 
-**Status: DRAFT 10 Dec 2026, for rich to send.**
+**Status: SENT 10 Dec 2026 by rich (awaiting reply).**
 
 Why: the box holds the data, the outcome questions and the pre-registration, but not the
 stimulus (the sinusitis scenario and the doctor's message in each of the five arms). Building
@@ -13,21 +13,16 @@ Subject: Your antibiotic messaging studies on ResearchBox (box 3256)
 
 ---
 
-Dear Dr Stenlund,
+Hi Dr Stenlund,
 
-I'm building a model of human behaviour from published experiments. It learns how real people
-responded to what they were shown, and it now draws on more than 250 experiments. Your two
-antibiotic messaging studies on ResearchBox (box 3256) would fit it very well: they test how a
-doctor's message changes whether a patient still asks for antibiotics, and health messaging is
-one of the areas where we have least.
+I'm an independent researcher in the UK. I'm building a model of human behaviour that can give an early read on how different groups of people in the UK might respond to something like a message, a price or a label, before anyone tests it for real. It learns from real randomised experiments where we know exactly what people saw and what they did.
 
-The box has the data, the questions and the pre-registration, but not the text participants
-read: the sinusitis scenario and the doctor's message in each condition. We only use the exact
-wording people saw, so without it I can't include the studies.
+Your antibiotic messaging studies on ResearchBox (box 3256) would be a great fit. They test how a doctor's message changes whether a patient still asks for antibiotics, and health messaging is one of the areas where we have least.
 
-Would you be able to share the Qualtrics .qsf files for Studies 1 and 2, or the scenario and
-message texts as they were shown? I'd credit your paper wherever the studies are listed.
+The box has the data, the questions and the pre-registration, but not the text participants read: the sinusitis scenario and the doctor's message in each condition. We only use the exact wording people saw, so without it I can't include the studies. Could you share the Qualtrics .qsf files for Studies 1 and 2, or the scenario and message texts as they were shown?
 
-Many thanks,
+Nothing derived from your data would be published or shared with anyone, and I'll credit your work.
 
-Richard Hutton
+Thanks,
+Rich Hutton
+rich.hutton@googlemail.com
