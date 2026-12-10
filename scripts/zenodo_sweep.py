@@ -82,6 +82,12 @@ QUERIES = [
     '("electric vehicle" OR "heat pump" OR "smart meter" OR flying) AND experiment',
     '("algorithm aversion" OR "trust in AI" OR chatbot) AND experiment',
     '(misinformation OR "fake news" OR headline) AND "survey experiment"',
+    # UK health and the thin methods (rich, 10 Dec 2026).
+    '"discrete choice experiment" AND (UK OR "United Kingdom" OR NHS OR England OR Scotland)',
+    "(health OR vaccine OR vaccination OR screening OR NHS) AND (message OR messaging) AND experiment",
+    '"best-worst scaling" OR "best worst scaling" OR "object case"',
+    '"paired comparison" OR "pairwise comparison" OR "pairwise preference"',
+    '(maxdiff OR "max-diff" OR "maximum difference scaling") AND survey',
 ]
 
 OPEN_LICENCES = ("cc-by-4", "cc-by-3", "cc-by-sa", "cc-zero", "cc0", "odc-by")

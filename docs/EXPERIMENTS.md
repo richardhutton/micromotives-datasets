@@ -2,16 +2,16 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**233 studies (412 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 31 UK (CC0, redistributable), 1 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 142 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**236 studies (415 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 32 UK (CC0, redistributable), 2 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 143 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
-| UK — Harvard Dataverse (CC0) | 15 | 31 | 306,752 | **yes, CC0 1.0** |
-| UK — Harvard Dataverse (licence-restricted) | 1 | 1 | 13,268 | **no** — see each experiment's own licence note |
+| UK — Harvard Dataverse (CC0) | 16 | 32 | 323,396 | **yes, CC0 1.0** |
+| UK — Harvard Dataverse (licence-restricted) | 2 | 2 | 31,477 | **no** — see each experiment's own licence note |
 | UK — UK Data Service (End User Licence) | 23 | 38 | 372,831 | **no** — UKDS End User Licence |
-| Zenodo, Figshare, ResearchBox and open OSF | 33 | 142 | 441,808 | per record — see each experiment's licence |
+| Zenodo, Figshare, ResearchBox and open OSF | 34 | 143 | 458,396 | per record — see each experiment's licence |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **233** | **412** | **3,549,368** | |
+| **Total** | **236** | **415** | **3,600,809** | |
 
 ---
 
@@ -29,7 +29,10 @@
 | `del_panel_w4_climate_harm_stories` | Development Engagement Lab, Panel Great Britain wave 4 (2022): clim… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 28,109 |
 | `del_panel_w4_cost_of_living` | Development Engagement Lab, Panel Great Britain wave 4 (2022): cost… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 24,024 |
 | `manylabs1_imagined_contact` | Imagined contact: imagine meeting a Muslim stranger, or a walk outd… | OSF | `osf.io/wx7ck` | 22,167 |
+| `0EIQXL_conjoint` ⚠ | A Choice-Based Measure of Issue Importance in the Electorate (candi… | Harvard Dataverse | `doi:10.7910/DVN/0EIQXL` | 18,209 |
 | `ukds_6849_vig_flexstigma_w16` ⚠ | Understanding Society Innovation Panel, experiment 9.39: measuring … | UK Data Service | `UKDS SN 6849` | 17,656 |
+| `IAKUQN_messages` | Do you support raising the price of alcohol, sugary products or tob… | Harvard Dataverse | `doi:10.15139/S3/IAKUQN` | 16,644 |
+| `osf_nwkp3_protest_story` | Protesters March in London: a news story about an anti-vaccine prot… | OSF | `osf.io/nwkp3` | 16,588 |
 | `del_sandbox_jul2020_global_goals` | Development Engagement Lab, Sandbox Great Britain July 2020: global… | Harvard Dataverse | `doi:10.7910/DVN/LLM8VW` | 15,888 |
 | `ukds_6849_automation_w14` ⚠ | Understanding Society Innovation Panel, experiment 9.30: intentions… | UK Data Service | `UKDS SN 6849` | 15,020 |
 | `ukds_6849_caring_activity_w17` ⚠ | Understanding Society Innovation Panel, experiment 9.47: informal c… | UK Data Service | `UKDS SN 6849` | 13,875 |
@@ -479,6 +482,19 @@ How people split an imaginary £1,000 between themselves or their household, the
 - **Licence** — CC0 1.0 doi:10.7910/DVN/WZPNNU
 - **Verified against** — no published reference; an independent checker (Sonnet 5.5) rebuilt the conditions blind from the questionnaire and diffed them against the build, matched all 24,024 responses to their source variables in all 12 arm-task cells, confirmed every allocation sums to 1000 and ages for all 8,008 people; its notes and position-claim findings were fixed and the build re-derived (10 Oct 2026)
 
+### `IAKUQN_messages`
+
+**Do you support raising the price of alcohol, sugary products or tobacco? 36 messages varying the product, the price policy and the argument (UK and US adults, 2019)**
+
+UK and US adults each read one of 36 messages (4 arguments x 3 products x 3 price policies) about alcohol, sugary products or tobacco, then rated support for three price policies and six reactance statements.
+
+- **Source** — Harvard Dataverse, `doi:10.15139/S3/IAKUQN`
+- **Type** — between-person 4x3x3 factorial, one message each; 9 outcomes per person
+- **Category** — health communication
+- **Rows** — 16,644 from 1,850 respondents
+- **Licence** — CC0 1.0
+- **Verified against** — Lee et al. 2021 BMJ Open (sample N, age, country and sex split exact; per-product and per-country means within 0.03, SDs within 0.01), plus an independent arm check against the .sav's display-order columns (tests/test_gen_IAKUQN.py)
+
 ### `del_sandbox_jul2020_global_goals`
 
 **Development Engagement Lab, Sandbox Great Britain July 2020: global goals messages**
@@ -848,6 +864,19 @@ Whether women and men have become more or less equal compared to 10 years ago, a
 ## UK layer — Harvard Dataverse, licence-restricted
 
 **None of this is redistributable.** Each experiment here carries its own short licence note; the full basis it is used on is recorded in `data/catalog/uk_dataverse_provenance.json`'s `use_basis` for that study. Usable for research under that basis only — never published, shared, or sent to any external service.
+
+### `0EIQXL_conjoint`
+
+**A Choice-Based Measure of Issue Importance in the Electorate (candidate issue-position conjoint)**
+
+British voters choose between two candidates for Parliament described only by their positions on three policy issues, or say they are not sure.
+
+- **Source** — Harvard Dataverse, `doi:10.7910/DVN/0EIQXL`
+- **Type** — paired-profile conjoint; three issues per respondent drawn from their own seven of 34, fixed in order; positions drawn independently from five options; three screens each
+- **Category** — political preferences/policy
+- **Rows** — 18,209 from 6,070 respondents
+- **Licence** — None stated. The Harvard Dataverse deposit doi:10.7910/DVN/0EIQXL gives no licence (API latestVersion.license null) and its terms read: 'This dataset is made available with limited information on how it can be used. You may wish to communicate with the Contact(s) specified before use.' Built with rich's approval (see `uk_dataverse_provenance.json`'s `use_basis` for the full basis)
+- **Verified against** — the authors' saved model input (conjoint_posterior_acme.Rdata, conjoint_scaling_data), matched on every row, plus the D distribution and the not-sure share when candidates are identical (tests/test_gen_0EIQXL.py)
 
 ### `POMIFD`
 
@@ -1406,6 +1435,19 @@ Imagine meeting a Muslim stranger, or a walk outdoors, then four intentions to i
 - **Rows** — 22,167 from 5,549 respondents
 - **Licence** — CC0 1.0 Universal
 - **Verified against** — Many Labs 1 per-site table ML-_Summary_Statistics.xlsx (OSF component rn4ue), at all 29 kept sites, recomputed from the built rows (tests/test_gen_manylabs1.py): Imagined Contact sheet, N and mean per site, exact.
+
+### `osf_nwkp3_protest_story`
+
+**Protesters March in London: a news story about an anti-vaccine protest, alone or with doctors or politicians debunking its claims or condemning the protesters, then beliefs about COVID-19 vaccine harms and anti-vaccine groups (YouGov, UK, February 2022)**
+
+Does a GP or an MP debunking anti-vaccine claims, or condemning the protesters, change what UK adults believe about COVID-19 vaccine harms after reading a news story about a London protest? YouGov, February 2022.
+
+- **Source** — OSF, `osf.io/nwkp3`
+- **Type** — between people, two-wave panel; wave 2 shows one of 5 versions of a news story (control, or debunking or discrediting by health or political sources, 2x2); 13 closed questions after the story
+- **Category** — health communication
+- **Rows** — 16,588 from 1,276 respondents
+- **Licence** — CC0 1.0 Universal
+- **Verified against** — appendix Tables A1.22 (N=1,276) and A1.13 (N=1,203) UK models of the wave-2 Severe Side Effects and Harm Vulnerable composites, all 24 coefficients and 24 SEs reproduced to three decimals from the built rows; every built row equals the deposit's arm and answer (tests/test_gen_osf_nwkp3.py)
 
 ### `researchbox809_study5b`
 
@@ -3433,10 +3475,10 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 |---|---|---|---|
 | cross-national | 0 | 1 | 3,053 |
 | economics/behavioural | 127 | 22 | 756,186 |
-| health communication | 1 | 20 | 265,758 |
+| health communication | 3 | 20 | 298,990 |
 | moral/social/cognition | 26 | 31 | 660,940 |
 | political identity/polarisation | 5 | 33 | 420,861 |
-| political preferences/policy | 19 | 44 | 683,422 |
+| political preferences/policy | 20 | 44 | 701,631 |
 | survey methodology | 21 | 20 | 368,037 |
 | work/family/gender | 13 | 29 | 391,111 |
 

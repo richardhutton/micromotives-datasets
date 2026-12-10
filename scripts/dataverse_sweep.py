@@ -69,6 +69,13 @@ DESIGN_TERMS = [
     '"factorial survey"',
     "YouGov",
     "Prolific",
+    # Health messaging and health choice experiments; MaxDiff and paired comparison
+    # (rich, 10 Dec 2026: the thinnest category and the thinnest methods).
+    '"discrete choice experiment"',
+    '"best-worst" OR "best worst" OR maxdiff OR "max-diff"',
+    '"paired comparison" OR "pairwise comparison"',
+    "(health OR NHS OR vaccine OR vaccination OR screening) AND (message OR messaging OR framing)",
+    '(NHS OR patient OR "general practice" OR GP) AND (preference OR choice) AND experiment',
 ]
 QUERIES = [f"{d} AND {UK_TERMS}" for d in DESIGN_TERMS]
 
