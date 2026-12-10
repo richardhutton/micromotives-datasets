@@ -2,16 +2,16 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**106 studies (231 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 31 UK (CC0, redistributable), 1 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 105 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence) and 56 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**228 studies (385 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 31 UK (CC0, redistributable), 1 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 115 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
 | UK — Harvard Dataverse (CC0) | 15 | 31 | 306,752 | **yes, CC0 1.0** |
 | UK — Harvard Dataverse (licence-restricted) | 1 | 1 | 13,268 | **no** — see each experiment's own licence note |
 | UK — UK Data Service (End User Licence) | 23 | 38 | 372,831 | **no** — UKDS End User Licence |
-| Zenodo, Figshare, ResearchBox and open OSF | 22 | 105 | 312,466 | per record — see each experiment's licence |
-| US transfer — TESS | 45 | 56 | 499,807 | **no** — no licence stated |
-| **Total** | **106** | **231** | **1,505,124** | |
+| Zenodo, Figshare, ResearchBox and open OSF | 28 | 115 | 369,268 | per record — see each experiment's licence |
+| US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
+| **Total** | **228** | **385** | **3,476,828** | |
 
 ---
 
@@ -25,6 +25,7 @@
 | `ukds_6849_timerisk_w7` ⚠ | Understanding Society Innovation Panel, experiment 9.13: time and r… | UK Data Service | `UKDS SN 6849` | 46,283 |
 | `zenodo18547379_maxdiff` | Scottish meat consumption survey (Feb-Jul 2023): which policies wou… | Zenodo | `doi:10.5281/zenodo.18547379` | 45,270 |
 | `ukds_6849_ghq_w14` ⚠ | Understanding Society Innovation Panel, experiment 9.31: GHQ-12, as… | UK Data Service | `UKDS SN 6849` | 36,447 |
+| `researchbox2146_donation` | Would you donate your bonus to Against Malaria Foundation? Appeals … | ResearchBox | `researchbox.org/2146` | 28,920 |
 | `del_panel_w4_climate_harm_stories` | Development Engagement Lab, Panel Great Britain wave 4 (2022): clim… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 28,109 |
 | `del_panel_w4_cost_of_living` | Development Engagement Lab, Panel Great Britain wave 4 (2022): cost… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 24,024 |
 | `ukds_6849_vig_flexstigma_w16` ⚠ | Understanding Society Innovation Panel, experiment 9.39: measuring … | UK Data Service | `UKDS SN 6849` | 17,656 |
@@ -63,12 +64,14 @@
 | `researchbox809_w4` | A fashion retailer pledges $720,000 in 2024 or $60,000 every month … | ResearchBox | `researchbox.org/809` | 6,864 |
 | `ukds_6849_vig_ageing_w17` ⚠ | Understanding Society Innovation Panel, experiment 9.18: what do th… | UK Data Service | `UKDS SN 6849` | 6,600 |
 | `6MRVOM_brexit_scenario` | Pricing Immigration | Harvard Dataverse | `doi:10.7910/DVN/6MRVOM` | 6,526 |
+| `researchbox4018_study1_3` | Bid up to $10 each for three Starbucks cards, to be paid for in cas… | ResearchBox | `researchbox.org/4018` | 6,424 |
 | `QQM5MC` | A Tale of Two Peoples: Motivated Reasoning in the Aftermath of the … | Harvard Dataverse | `doi:10.7910/DVN/QQM5MC` | 6,345 |
 | `RJTVG8` | Support for digitising the ballot box: a systematic review of i-vot… | Harvard Dataverse | `doi:10.7910/DVN/RJTVG8` | 6,000 |
 | `researchbox196_study10` | A subpar restaurant rated Overall alone or beside Food, Service, Am… | ResearchBox | `researchbox.org/196` | 5,973 |
 | `ukds_6849_vig_ageing_w9` ⚠ | Understanding Society Innovation Panel, experiment 9.18: what do th… | UK Data Service | `UKDS SN 6849` | 5,967 |
 | `del_panel_w4_east_africa_drought` | Development Engagement Lab, Panel Great Britain wave 4 (2022): East… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 5,796 |
 | `ukds_6849_nrp_w10_contact` ⚠ | Understanding Society Innovation Panel, experiment 9.23: how often … | UK Data Service | `UKDS SN 6849` | 5,690 |
+| `manylabs2_hsee` | A friend's goodbye gift: a pricey wool scarf from a cheap range or … | OSF | `osf.io/8cd4r` | 5,688 |
 | `zenodo6572717` | CUPID (Ireland, Feb 2021): parents choose between two health servic… | Zenodo | `doi:10.5281/zenodo.6572717` | 5,400 |
 | `researchbox809_study4` | A financial services company's donation campaign, $6 million once o… | ResearchBox | `researchbox.org/809` | 5,334 |
 | `PZB01G` | For and Against Brexit: A Survey Experiment of the Impact of Campai… | Harvard Dataverse | `doi:10.7910/DVN/PZB01G` | 5,333 |
@@ -79,6 +82,8 @@
 | `researchbox809_w1` | Nine companies, each pledging to its own cause one sum in 2023 or a… | ResearchBox | `researchbox.org/809` | 4,995 |
 | `researchbox482_study7_satisfaction` | Twenty past food deliveries, all estimated at 45 or 55 minutes or 3… | ResearchBox | `researchbox.org/482` | 4,990 |
 | `researchbox809_w5` | A fashion retailer pledges $6 million in 2024 or $500,000 every mon… | ResearchBox | `researchbox.org/809` | 4,929 |
+| `manylabs2_tversky` | Drive 20 minutes to save on a vase and wall hanging purchase: the s… | OSF | `osf.io/8cd4r` | 4,925 |
+| `researchbox3933_study5` | With a weak or strong case for a personal loan, choosing between a … | ResearchBox | `researchbox.org/3933` | 4,890 |
 | `ukds_6849_caring_existing_w17` ⚠ | Understanding Society Innovation Panel, experiment 9.47: informal c… | UK Data Service | `UKDS SN 6849` | 4,847 |
 | `researchbox2057_studys1` | Apartment, camera, speaker, hard drive: two options, a decoy or a c… | ResearchBox | `researchbox.org/2057` | 4,816 |
 | `researchbox2057_study2b` | Apartment, camera, speaker, hard drive: two options, a decoy or a c… | ResearchBox | `researchbox.org/2057` | 4,808 |
@@ -97,6 +102,7 @@
 | `researchbox1032_study3` | A facial tissues maker, facing higher production costs, raises the … | ResearchBox | `researchbox.org/1032` | 4,000 |
 | `researchbox482_study1_satisfaction` | Twenty past food deliveries, all estimated at 45 minutes, 40-50 min… | ResearchBox | `researchbox.org/482` | 3,490 |
 | `del_sandbox_feb2023_gender_progress` | Development Engagement Lab, Sandbox Great Britain February 2023: ge… | Harvard Dataverse | `doi:10.7910/DVN/XZ1XUZ` | 3,274 |
+| `researchbox4018_study1_1` | Bid for an upscale steak house dinner certificate (up to $175), to … | ResearchBox | `researchbox.org/4018` | 3,212 |
 | `researchbox231_study4` | A simulated month, paid daily or weekly and spending daily or weekl… | ResearchBox | `researchbox.org/231` | 3,168 |
 | `researchbox196_s7` | Two of six restaurant visits, each rated Overall alone or beside Fo… | ResearchBox | `researchbox.org/196` | 3,111 |
 | `researchbox402_study3` | A Bluetooth speaker whose price fell or rose to $60, once, week by … | ResearchBox | `researchbox.org/402` | 3,012 |
@@ -158,6 +164,7 @@
 | `researchbox3299_s3` | Gym membership: a sure $5 off training or a 10% chance it is free, … | ResearchBox | `researchbox.org/3299` | 1,188 |
 | `researchbox3299_study5` | An $11 product: 10% off framed as % or $, or a 10% chance it is fre… | ResearchBox | `researchbox.org/3299` | 1,187 |
 | `researchbox3299_study5_size` | An $11 product: how large does 10% off feel, framed as % or $, afte… | ResearchBox | `researchbox.org/3299` | 1,187 |
+| `researchbox3933_study2a` | Applying for a credit card with a weak or strong case, to a company… | ResearchBox | `researchbox.org/3933` | 1,187 |
 | `researchbox231_study5` | Life simulator: rent with or without a cleaning fee, paid daily or … | ResearchBox | `researchbox.org/231` | 1,120 |
 | `researchbox196_study9` | A flight, a dentist visit or sneakers gone partly wrong, rated Over… | ResearchBox | `researchbox.org/196` | 1,089 |
 | `researchbox1032_study1` | A chocolate maker and an orange juice maker, facing higher producti… | ResearchBox | `researchbox.org/1032` | 1,002 |
@@ -171,6 +178,7 @@
 | `researchbox3251_wa_b2` | Phone X, regular price $1000, for $300 or $900 if you add a phone l… | ResearchBox | `researchbox.org/3251` | 800 |
 | `researchbox547_study2` | A meal-planning service will send a parent and child trial meals to… | ResearchBox | `researchbox.org/547` | 791 |
 | `researchbox755_study3` | Avery (and Blake) chose a side dish from 2 or from 6, seen alone or… | ResearchBox | `researchbox.org/755` | 785 |
+| `researchbox3938_ss1b` | Two medical charities, one with a working capital ratio of 0.8 and … | ResearchBox | `researchbox.org/3938` | 750 |
 | `researchbox231_study3` | A simulated month paid $100 daily or $700 weekly: how wealthy it fe… | ResearchBox | `researchbox.org/231` | 672 |
 | `researchbox547_study3` | A mother told to choose what best meets her child's needs in the mo… | ResearchBox | `researchbox.org/547` | 547 |
 | `ukds_6849_fertility_w4` ⚠ | Understanding Society Innovation Panel, experiment 9.9: expected fe… | UK Data Service | `UKDS SN 6849` | 532 |
@@ -179,9 +187,11 @@
 | `researchbox482_study5_lateness` | Twenty past food deliveries, all estimated at 45 minutes or 35-55 m… | ResearchBox | `researchbox.org/482` | 468 |
 | `researchbox231_study3_ease` | A simulated month paid $100 daily or $700 weekly: how predictable i… | ResearchBox | `researchbox.org/231` | 448 |
 | `ukds_6849_fertility_w5` ⚠ | Understanding Society Innovation Panel, experiment 9.9: expected fe… | UK Data Service | `UKDS SN 6849` | 407 |
+| `researchbox529_reader` | Another MTurk worker's recommendation of one of four Instagram acco… | ResearchBox | `researchbox.org/529` | 406 |
 | `researchbox231_s2` | Life simulator: a concert after being paid daily or weekly (Supplem… | ResearchBox | `researchbox.org/231` | 402 |
 | `researchbox231_study2` | Life simulator: drinks with a friend after being paid daily or week… | ResearchBox | `researchbox.org/231` | 401 |
 | `researchbox1032_s1` | Joint evaluation: the same potato chips maker, facing higher produc… | ResearchBox | `researchbox.org/1032` | 400 |
+| `researchbox3933_study2b` | Applying for a personal loan with a weak or strong credit score and… | ResearchBox | `researchbox.org/3933` | 400 |
 | `zenodo10641548` | Public perceptions of trophy hunting are pragmatic, not dogmatic (U… | Zenodo | `doi:10.5281/zenodo.10641548` | 388 |
 | `ukds_6849_sensor_consent_w17_ftf` ⚠ | Understanding Society Innovation Panel, experiment 9.49: consent to… | UK Data Service | `UKDS SN 6849` | 339 |
 | `researchbox1032_study2` | A potato chips maker, facing higher production costs, raises the pr… | ResearchBox | `researchbox.org/1032` | 301 |
@@ -194,59 +204,203 @@
 | `researchbox2562_study2a_pilot` | An olive spread maker, facing higher costs, cuts the olive oil in i… | ResearchBox | `researchbox.org/2562` | 50 |
 | `researchbox2562_study2b_pilot` | An orange juice maker, facing higher costs, cuts the orange juice i… | ResearchBox | `researchbox.org/2562` | 50 |
 | `researchbox2562_study5a_pilot` | A chocolate maker, facing higher costs, cuts the cocoa in its produ… | ResearchBox | `researchbox.org/2562` | 50 |
+| `xweq8` ⚠ | Taking the perspective of most people, White men, White women, Blac… | TESS (OSF) | `osf.io/xweq8` | 134,377 |
+| `bvkfc` ⚠ | Moral Messages of Pollution Regulation (Kim, TESS 132) | TESS (OSF) | `osf.io/bvkfc` | 91,630 |
+| `qprms` ⚠ | Lotteries: A Behavioral Welfare Evaluation (Allcott, TESS 059 / TES… | TESS (OSF) | `—` | 80,308 |
+| `hjn6m` ⚠ | Extremism, Incivility and Political Tolerance: A Conjoint (Busby, T… | TESS (OSF) | `osf.io/hjn6m` | 48,550 |
+| `n8azj` ⚠ | Evangelical or Born-Again Christian: Unpacking a Double-Barreled Qu… | TESS (OSF) | `osf.io/n8azj` | 42,422 |
+| `v3bfk` ⚠ | Optimizing Schools? Public Perceptions of Algorithmic versus Status… | TESS (OSF) | `osf.io/v3bfk` | 39,810 |
+| `zv3wc` ⚠ | Narratives about Serious Mental Illness, Treatment and Violence (Mc… | TESS (OSF) | `osf.io/zv3wc` | 36,779 |
 | `evnyh_Q1a_and_validation` ⚠ | Impact of Response Scale Direction on Survey Responses (Keusch, TES… | TESS (OSF) | `osf.io/evnyh` | 33,932 |
+| `mp3dr` ⚠ | Rationales for Workplace Diversity Policies (Bielby, TESS2 118) | TESS (OSF) | `—` | 32,997 |
+| `n96d8_essay` ⚠ | Counter-attitudinal essays and attitudes toward gun control, wave 1… | TESS (OSF) | `—` | 30,579 |
+| `my275_frame` ⚠ | Supporting International Cooperation 2021: COVID-19 vaccine frames … | TESS (OSF) | `—` | 30,455 |
+| `jtgyq_article` ⚠ | Biological Racism and Health Messages (Jardina and Piston, TESS3 203) | TESS (OSF) | `—` | 29,689 |
+| `5b6tf` ⚠ | Social Class, College Debt, and the Purpose of College (Cohen, TESS… | TESS (OSF) | `osf.io/5b6tf` | 28,784 |
+| `my275_conjoint` ⚠ | Supporting International Cooperation 2021: agreement conjoint (Nair… | TESS (OSF) | `—` | 25,597 |
+| `g59sr` ⚠ | Testing the Effects of Message Framing on Support for Poverty Relie… | TESS (OSF) | `—` | 24,113 |
+| `3pcdm` ⚠ | Public Opinion and Attributions for Health Care Costs (McCabe, TESS… | TESS (OSF) | `—` | 24,006 |
+| `a693y` ⚠ | Effects of Deliberative Minipublics on Public Opinion (Ingham & Lev… | TESS (OSF) | `—` | 23,759 |
+| `3rvgz` ⚠ | Racialized Organizations: Whiteness as a Credential (Kmec, TESS 118) | TESS (OSF) | `—` | 23,198 |
 | `xtvu5` ⚠ | Effects of Misinformation News Coverage on Media Trust | TESS (OSF) | `—` | 23,017 |
 | `zx5b8` ⚠ | Do the benefits of receiving affectionate touch generalize beyond s… | TESS (OSF) | `osf.io/zx5b8` | 22,717 |
-| `9xw67_conjoint` ⚠ | Blame and Bias in Trust in Public Policy Algorithms | TESS (OSF) | `osf.io/9xw67` | 20,373 |
+| `fct42` ⚠ | What Counts as Racism? Question Wording and Racial Injustice (Groen… | TESS (OSF) | `—` | 22,128 |
+| `4fsg5_reward` ⚠ | Accounting for the Correlation between Perceived Risks and Rewards … | TESS (OSF) | `osf.io/4fsg5` | 21,596 |
+| `4fsg5_risk` ⚠ | Accounting for the Correlation between Perceived Risks and Rewards … | TESS (OSF) | `osf.io/4fsg5` | 21,509 |
+| `qkhdg` ⚠ | Understanding Ideal Descriptive Representation (Sen, TESS 089) | TESS (OSF) | `—` | 20,896 |
+| `q8ra3` ⚠ | Human Rights Shaming and Nationalist Backlash (Terman, TESS 025) | TESS (OSF) | `osf.io/q8ra3` | 20,837 |
+| `9xw67_conjoint` ⚠ | Blame and Bias in Trust in Public Policy Algorithms | TESS (OSF) | `osf.io/9xw67` | 20,369 |
 | `7tzpe` ⚠ | Body Size, Illness, and Blame: Causal Attributions and Social Conse… | TESS (OSF) | `osf.io/7tzpe` | 20,308 |
+| `ux8qt` ⚠ | Can an Attribution Frame Decrease the Impact of a Consideration on … | TESS (OSF) | `—` | 20,244 |
+| `qzd3f_identity` ⚠ | A Conditional Commitment? Partisan identity and support for democra… | TESS (OSF) | `—` | 20,096 |
+| `4zwv2` ⚠ | Do Injustice and Power Determine Anger and Fear toward Terrorist Gr… | TESS (OSF) | `osf.io/4zwv2` | 20,014 |
+| `z6gts` ⚠ | An Experiment in the Measurement of Social and Economic Ideology (J… | TESS (OSF) | `—` | 19,509 |
+| `sffyb` ⚠ | Self-focus versus social-focus framing of retirement saving (Chabot… | TESS (OSF) | `osf.io/sffyb` | 19,458 |
 | `b87sm` ⚠ | How to Increase the Acceptance of Mobile App and Sensor Data Collec… | TESS (OSF) | `osf.io/b87sm` | 19,282 |
-| `8ctbk` ⚠ | Childbearing Preferences in the Face of Work, Family, and Financial… | TESS (OSF) | `osf.io/8ctbk` | 17,464 |
+| `q9w6s` ⚠ | Asian American Identity and Descriptive Representation (Wu, TESS 09… | TESS (OSF) | `—` | 18,957 |
+| `rdmus` ⚠ | Terrorism Suspect Religious Identity and Support for Controversial … | TESS (OSF) | `—` | 18,847 |
+| `4gczb` ⚠ | Candidate Resumes and Support in Primaries for Three Offices (Kalla… | TESS (OSF) | `—` | 18,713 |
+| `yuazs` ⚠ | Priming, Projection, or Both? (Middleton and Hart, TESS2 088) | TESS (OSF) | `—` | 18,492 |
+| `y9nb7` ⚠ | The Effects of Exposure to Women Candidates on Political Attitudes … | TESS (OSF) | `—` | 18,280 |
+| `vz5r4` ⚠ | Partisan Stereotypes and Polarization (Howat, TESS 029) | TESS (OSF) | `—` | 18,027 |
+| `8ctbk` ⚠ | Childbearing Preferences in the Face of Work, Family, and Financial… | TESS (OSF) | `osf.io/8ctbk` | 17,431 |
 | `s6urt` ⚠ | Understanding Effects of Communicating Different Types of Conflicti… | TESS (OSF) | `osf.io/s6urt` | 17,402 |
+| `3ydty` ⚠ | Gender, Sexuality and the Division of Household Labor (Doan, TESS3 … | TESS (OSF) | `osf.io/3ydty` | 16,849 |
+| `pjneh_wellbeing` ⚠ | Identity and Well-being: Measuring Sex, Gender and Sexual Orientati… | TESS (OSF) | `osf.io/pjneh` | 16,729 |
 | `g2jcy` ⚠ | Public Support for Remote Work Arrangements: An Experimental Study … | TESS (OSF) | `osf.io/g2jcy` | 16,549 |
+| `xfmrn` ⚠ | Social Desirability and Affective Polarization (Connors, TESS 057) | TESS (OSF) | `—` | 16,379 |
+| `4kjtn` ⚠ | Framing spillover across policy issues (Hopkins, TESS2 092) | TESS (OSF) | `osf.io/4kjtn` | 16,350 |
+| `a7uk3` ⚠ | Can Factual Misperceptions be Corrected? Fears of Terrorism (Silver… | TESS (OSF) | `—` | 15,917 |
+| `bwgjp` ⚠ | Correcting Inflated Fears of Terrorism, With and Without Elite Endo… | TESS (OSF) | `—` | 15,917 |
+| `b5a4z` ⚠ | Misperceptions of Relative Affluence and Support for International … | TESS (OSF) | `—` | 15,791 |
+| `yp736` ⚠ | Politics and Purity: Elite Partisan Cues on Pathogen Perceptions (R… | TESS (OSF) | `—` | 15,475 |
+| `qmfy4` ⚠ | Why Hillary Rodham Became Hillary Clinton: Consequences of Non-Trad… | TESS (OSF) | `osf.io/qmfy4` | 15,408 |
 | `vemrp` ⚠ | Accidental Environmentalists: Income and Evaluations of Eco-Friendl… | TESS (OSF) | `—` | 15,391 |
+| `9fsem_pre` ⚠ | Motivated numeracy (Stagnaro, TESS 1451): policy priors and numerac… | TESS (OSF) | `—` | 15,253 |
+| `nk9jd` ⚠ | Can We Reduce Affective Polarization in the Mass Public? (Levendusk… | TESS (OSF) | `—` | 15,231 |
 | `cug34_B01_B09` ⚠ | Public Perceptions of Money in Families | TESS (OSF) | `osf.io/cug34` | 15,091 |
+| `jf46x` ⚠ | Smallpox Vaccine Recommendations: Is Trust a Shot in the Arm? (Parm… | TESS (OSF) | `osf.io/jf46x` | 14,741 |
 | `z358z` ⚠ | Randomized Drug Trials without Consent? The Public's Perspective | TESS (OSF) | `osf.io/z358z` | 14,702 |
 | `sdq2z` ⚠ | Do liberals and conservatives differ in attitudes towards new housi… | TESS (OSF) | `—` | 14,630 |
+| `52ymc` ⚠ | Racial Inequality Explanations by Gender (Behrends, TESS 100) | TESS (OSF) | `—` | 14,497 |
 | `j6xgs` ⚠ | Busyness, Idleness, and Happiness | TESS (OSF) | `osf.io/j6xgs` | 14,201 |
+| `rj3aw` ⚠ | How Candidates Can Signal Sincerity in an Era of Cynicism (Clifford… | TESS (OSF) | `—` | 13,779 |
 | `ysqex` ⚠ | Membership in a stigmatized religious minority and political support | TESS (OSF) | `osf.io/ysqex` | 13,530 |
+| `ndhyr` ⚠ | Patient Responses to Medical Error Disclosure: Does Compensation Ma… | TESS (OSF) | `osf.io/ndhyr` | 13,423 |
+| `345ms` ⚠ | Majority-Minority Racial Shift and Political Attitudes (Craig, TESS… | TESS (OSF) | `—` | 13,378 |
+| `ztwqy` ⚠ | Understanding the Expense Prediction Bias (Howard, TESS3 208) | TESS (OSF) | `osf.io/ztwqy` | 13,084 |
 | `ye2ej` ⚠ | The Wages of Parenthood: At the Intersection of Sexual Orientation … | TESS (OSF) | `osf.io/ye2ej` | 12,971 |
+| `jkspw` ⚠ | Behavioral Reactions to Skin Infections (Wegener, TESS2 081) | TESS (OSF) | `osf.io/jkspw` | 12,782 |
+| `j986z` ⚠ | Race, Gender and Advice to Job Applicants (Weisshaar, TESS 054) | TESS (OSF) | `—` | 12,660 |
+| `hz5rt` ⚠ | Partisan cues and information on Egypt and trade (Lauderdale, TESS2… | TESS (OSF) | `—` | 12,635 |
+| `h84nt_voter` ⚠ | Self-affirmation and noun versus verb phrasing on the eve of the 20… | TESS (OSF) | `—` | 12,357 |
+| `wmsah` ⚠ | Problem and policy framing: negative versus positive statistics on … | TESS (OSF) | `osf.io/wmsah` | 12,296 |
 | `yv2ta_parental_leave` ⚠ | Opting into Work-Family Policies: Comparing the Effects of Material… | TESS (OSF) | `osf.io/yv2ta` | 12,139 |
 | `yv2ta_flexible_scheduling` ⚠ | Opting into Work-Family Policies: Comparing the Effects of Material… | TESS (OSF) | `osf.io/yv2ta` | 12,131 |
+| `qzd3f_candidates` ⚠ | A Conditional Commitment? Partisan identity and support for democra… | TESS (OSF) | `—` | 12,013 |
+| `ftwqy` ⚠ | Women's share of an occupation and the evaluation of its workers (K… | TESS (OSF) | `osf.io/ftwqy` | 11,927 |
+| `ams2u_conjoint` ⚠ | Issue frames, issue priming and candidate choice (Peterson & Kuru, … | TESS (OSF) | `—` | 11,738 |
+| `nhgxf` ⚠ | Emotional Reactions to Terrorism and Candidate Evaluations (Merolla… | TESS (OSF) | `—` | 11,700 |
 | `sh4px` ⚠ | Self-Affirmation and Affect: Effects on Implementation Intentions | TESS (OSF) | `osf.io/sh4px` | 11,532 |
+| `j38gd` ⚠ | Gender and Non-Attitudes on Foreign Policy (Kleinberg, TESS2 119) | TESS (OSF) | `—` | 11,241 |
+| `pq5wm` ⚠ | Big Trouble from Not-So-Little China: The Culture of Honor and Aggr… | TESS (OSF) | `—` | 11,225 |
+| `c38xe` ⚠ | Do Voting Criteria Differ across Levels? A Conjoint Experiment (Hop… | TESS (OSF) | `—` | 11,074 |
+| `xykr7` ⚠ | Teachers' responses to classroom disruptions (Knaphus, TESS3 224) | TESS (OSF) | `—` | 10,970 |
+| `5vyzq` ⚠ | Gender of the Judge and Reactions to a Pay-Discrimination Ruling (N… | TESS (OSF) | `—` | 10,828 |
+| `zb5nv` ⚠ | Party Labels, Automaticity, and the Flexible Correction Model (Berg… | TESS (OSF) | `—` | 10,572 |
+| `xc4yq` ⚠ | Communicating about Domestic Terrorism: Fear and Positive-Image Mes… | TESS (OSF) | `—` | 10,518 |
+| `3bzxg` ⚠ | Do Attempts to Improve Respondent Attention Increase Social Desirab… | TESS (OSF) | `osf.io/3bzxg` | 10,433 |
+| `jmtyn` ⚠ | Can We Finish the Revolution? Gender, Work-Family Ideals (Pedulla, … | TESS (OSF) | `osf.io/jmtyn` | 10,394 |
+| `84vy3` ⚠ | User-generated political communication: source cues, credibility an… | TESS (OSF) | `—` | 9,997 |
+| `r9v2d` ⚠ | The Intersection of Religion and Politics: A Two-Way Street (Margol… | TESS (OSF) | `—` | 9,941 |
+| `zsekp` ⚠ | Informing the Public or Information Overload? School Accountability… | TESS (OSF) | `—` | 9,798 |
+| `6khjm` ⚠ | Life evaluations of others on the Cantril ladder (Patel, TESS 0111) | TESS (OSF) | `osf.io/6khjm` | 9,530 |
+| `2fuqc` ⚠ | Self-Enhancement and Expectations of Political Cynicism (Style, TES… | TESS (OSF) | `—` | 9,528 |
 | `zaqkm` ⚠ | Causal Attributions, Treatability, and Mental Illness Stigma | TESS (OSF) | `osf.io/zaqkm` | 9,528 |
+| `cmxkt_vote` ⚠ | Party Loyalty, Agenda and Outcome: Voting on a Fictional Congressma… | TESS (OSF) | `—` | 9,516 |
+| `ams2u_framing` ⚠ | Issue frames, issue priming and candidate choice (Peterson & Kuru, … | TESS (OSF) | `—` | 9,154 |
 | `de5hx` ⚠ | Risk Orientations, Status Quo Frames, and Electoral Choice | TESS (OSF) | `—` | 9,033 |
+| `yn7mx` ⚠ | The Surgeon Riddle: Gender Stereotypes and a Classic Riddle (Banaji… | TESS (OSF) | `osf.io/yn7mx` | 8,987 |
 | `gh396` ⚠ | Maintaining a Sense of Belonging among the Socially Isolated | TESS (OSF) | `osf.io/gh396` | 8,959 |
+| `hgmu6` ⚠ | White Americans' Reaction to Racial Disparities in COVID-19 Outcome… | TESS (OSF) | `—` | 8,826 |
+| `4nyuc` ⚠ | Precarious or Policed Sexualities? Race, Gender and the Categorizat… | TESS (OSF) | `—` | 8,589 |
+| `b3ve6` ⚠ | Public attitudes to abortion: a conjoint of pregnancy scenarios (Si… | TESS (OSF) | `—` | 8,560 |
 | `d4zua` ⚠ | Gender and the Disparate Payoffs of Overwork | TESS (OSF) | `osf.io/d4zua` | 8,408 |
+| `k9bwj` ⚠ | Racial Terms: Blacks or African Americans (Jardina, TESS 067) | TESS (OSF) | `—` | 8,405 |
+| `8khwt` ⚠ | Why Don't Politicians Talk About Meat? Voter Backlash and the Limit… | TESS (OSF) | `—` | 8,373 |
+| `9fehm` ⚠ | Intuitive and Analytical Priming and Political Attitudes (Deppe, TE… | TESS (OSF) | `—` | 8,361 |
 | `xk9ch_identity_threat` ⚠ | Are Religions Gender-Typed? The Perceived Femininity and Masculinit… | TESS (OSF) | `osf.io/xk9ch` | 8,335 |
+| `dkhgv_social_distance` ⚠ | Attitudes toward Veterans: Social Distance List Experiment (Kleykam… | TESS (OSF) | `—` | 8,283 |
+| `h6zk9` ⚠ | Misperceived Income Position, Feedback and Social Preferences (Roth… | TESS (OSF) | `osf.io/h6zk9` | 8,276 |
 | `xk9ch_vignette2` ⚠ | Are Religions Gender-Typed? The Perceived Femininity and Masculinit… | TESS (OSF) | `osf.io/xk9ch` | 8,269 |
+| `dkhgv_deservingness` ⚠ | Attitudes toward Veterans: Deservingness List Experiment (Kleykamp,… | TESS (OSF) | `—` | 8,182 |
 | `a42yg` ⚠ | Conflict between curative and palliative goals among health care pe… | TESS (OSF) | `osf.io/a42yg` | 8,022 |
+| `ef6my` ⚠ | Social Costs and Young People's Support for Pro-Women Policies (Ost… | TESS (OSF) | `—` | 7,980 |
+| `t936a_feeding` ⚠ | Fairness and Favorability Assessments of Differential Parental Inve… | TESS (OSF) | `osf.io/t936a` | 7,957 |
+| `t936a_time` ⚠ | Fairness and Favorability Assessments of Differential Parental Inve… | TESS (OSF) | `osf.io/t936a` | 7,934 |
+| `yc2qb` ⚠ | Educational Rankings and Adolescent Perceptions of College Cost (Ch… | TESS (OSF) | `osf.io/yc2qb` | 7,887 |
+| `usywt` ⚠ | Deservingness of Medical Patients (Barnes and Munsch, TESS 026) | TESS (OSF) | `—` | 7,825 |
+| `5vm8g` ⚠ | Beliefs about Racial Discrimination (Haaland, TESS 007) | TESS (OSF) | `—` | 7,618 |
+| `yn4gf` ⚠ | Party Composition and Partisan Identity (Ahler, TESS 013) | TESS (OSF) | `—` | 7,317 |
+| `xym9d` ⚠ | Does Harsh Language Referring to Immigrants Translate into Harsher … | TESS (OSF) | `—` | 6,726 |
+| `waq4m` ⚠ | Xenophobic rhetoric and its political effects on Latinos (Perez, TE… | TESS (OSF) | `—` | 6,720 |
+| `qbd8p` ⚠ | Complexity and Carbon Policy (Vora, TESS 124) | TESS (OSF) | `osf.io/qbd8p` | 6,709 |
 | `py9q3_vignette1` ⚠ | Attitudes toward the Employment of Mothers and Fathers | TESS (OSF) | `osf.io/py9q3` | 6,667 |
 | `py9q3_vignette3` ⚠ | Attitudes toward the Employment of Mothers and Fathers | TESS (OSF) | `osf.io/py9q3` | 6,659 |
 | `h4k2t` ⚠ | The Femin[ist] Mystique: How Group Perceptions Shape Affect and Ide… | TESS (OSF) | `osf.io/h4k2t` | 6,642 |
 | `5hqan` ⚠ | Gender Identity and Diversity | TESS (OSF) | `osf.io/5hqan` | 6,411 |
 | `9263n` ⚠ | To Do, to Have, or to Share? Valuing Experiences and Material Posse… | TESS (OSF) | `osf.io/9263n` | 6,328 |
 | `a2nbf` ⚠ | An Experiment Testing Possible Question-Wording Effects on Key Gene… | TESS (OSF) | `osf.io/a2nbf` | 6,211 |
+| `ejms3` ⚠ | Are Losers Gullible? Party Cues in Conspiracy Beliefs (Ryan & Aziz,… | TESS (OSF) | `—` | 6,107 |
+| `d3zvr` ⚠ | Judging Others' Values based on Political Affiliation (Molden, TESS… | TESS (OSF) | `—` | 6,025 |
+| `4zscf` ⚠ | Precarious Sexuality and Categorization of Sexual Orientation (Mize… | TESS (OSF) | `osf.io/4zscf` | 5,946 |
+| `53kjy` ⚠ | Unmasking Expressive Responses to Political Rumor Questions (Berins… | TESS (OSF) | `—` | 5,928 |
 | `9xw67_vignette` ⚠ | Blame and Bias in Trust in Public Policy Algorithms | TESS (OSF) | `osf.io/9xw67` | 5,816 |
+| `4w9pz` ⚠ | When and How Teachers Communicate Growth Mindset Affordances (Hecht… | TESS (OSF) | `osf.io/4w9pz` | 5,567 |
+| `gx6hp` ⚠ | Consequences of Violent Political Rhetoric (Kalmoe, TESS2 046) | TESS (OSF) | `—` | 5,542 |
 | `xk9ch_institution` ⚠ | Are Religions Gender-Typed? The Perceived Femininity and Masculinit… | TESS (OSF) | `osf.io/xk9ch` | 5,524 |
 | `xk9ch_vignette1` ⚠ | Are Religions Gender-Typed? The Perceived Femininity and Masculinit… | TESS (OSF) | `osf.io/xk9ch` | 5,499 |
 | `jxdu8` ⚠ | Moral Luck, Loss of Chance, and Legal Liability | TESS (OSF) | `osf.io/jxdu8` | 5,478 |
+| `kv3sd_tax` ⚠ | Civil justice problems: tax vignette (Taylor Poppe, TESS 129) | TESS (OSF) | `—` | 5,312 |
+| `kv3sd_estate` ⚠ | Civil justice problems: estate vignette (Taylor Poppe, TESS 129) | TESS (OSF) | `—` | 5,304 |
+| `kv3sd_employ` ⚠ | Civil justice problems: employment vignette (Taylor Poppe, TESS 129) | TESS (OSF) | `—` | 5,299 |
+| `6s2q5_rally` ⚠ | Parallel experiments, study 3: tolerance of a hate-group rally, loc… | TESS (OSF) | `osf.io/6s2q5` | 5,242 |
 | `py9q3_vignette2` ⚠ | Attitudes toward the Employment of Mothers and Fathers | TESS (OSF) | `osf.io/py9q3` | 5,005 |
+| `ervm8` ⚠ | Experiments to Reduce the Overreporting of Voting (Hanmer, TESS2 057) | TESS (OSF) | `—` | 4,972 |
+| `pjneh_sexgender` ⚠ | Identity and Well-being: Measuring Sex, Gender and Sexual Orientati… | TESS (OSF) | `osf.io/pjneh` | 4,804 |
+| `h84nt_mid` ⚠ | Self-affirmation and noun versus verb phrasing on the eve of the 20… | TESS (OSF) | `—` | 4,647 |
+| `9nphm` ⚠ | Telling the Story Right: Transgender and Non-Binary Rights (Schaad,… | TESS (OSF) | `—` | 4,220 |
+| `wn3y9` ⚠ | Untangling a Dislike for the Opposing Party (Klar, TESS3 221) | TESS (OSF) | `—` | 4,204 |
+| `8tcj2` ⚠ | Race, Names and Issue Opinion (Goren, TESS2 055) | TESS (OSF) | `—` | 4,169 |
 | `sd7cf` ⚠ | Framing in Noisy Informational Environments | TESS (OSF) | `osf.io/sd7cf` | 4,124 |
+| `3jwnf_conjoint` ⚠ | COVID-19 resources for communities: a community-profile conjoint (W… | TESS (OSF) | `—` | 4,032 |
 | `vwn96` ⚠ | What's the Best Way to Motivate Kids? | TESS (OSF) | `osf.io/vwn96` | 4,019 |
+| `ar9e3_pre` ⚠ | What people hear when asked about interest in politics (Groenendyk,… | TESS (OSF) | `—` | 4,007 |
+| `ncs7k` ⚠ | Cancel Culture for Friends, Consequence Culture for Enemies (Fahey,… | TESS (OSF) | `—` | 4,006 |
 | `dh3nj` ⚠ | Public Perceptions of Prenatal Alcohol Consumption | TESS (OSF) | `osf.io/dh3nj` | 4,001 |
 | `3muqx` ⚠ | Whom Do You Believe? Assessing Credibility of the Accuser and Accus… | TESS (OSF) | `—` | 3,992 |
+| `8jv6a` ⚠ | Audience Costs and International Law (Wallace, TESS 006) | TESS (OSF) | `—` | 3,987 |
+| `6esdw_politics` ⚠ | Political priming and the discussion-network name generator (Lee, T… | TESS (OSF) | `—` | 3,944 |
+| `prf7d` ⚠ | Educational Attainment and Stigmatization in Prisoner Reentry (Kosa… | TESS (OSF) | `—` | 3,941 |
+| `9tv2b` ⚠ | The 'Democrat' Party: Consequences of Linguistic Choices (Utych, TE… | TESS (OSF) | `—` | 3,824 |
 | `k9ahx_ratings` ⚠ | Assessing the Stability of Value Systems in the Mass Public | TESS (OSF) | `—` | 3,821 |
+| `zmtbw_democrats` ⚠ | Group Threat, Elite Incivility and Partisan Affect, Democrats (Gerv… | TESS (OSF) | `—` | 3,779 |
 | `a5v96_vignette1` ⚠ | What fosters patients' acceptance of Clinical Decision Support? (vi… | TESS (OSF) | `osf.io/a5v96` | 3,621 |
 | `e5rfg_six` ⚠ | Who has Narrow Brackets? | TESS (OSF) | `osf.io/e5rfg` | 3,608 |
 | `8972k` ⚠ | Measuring Fertility Preferences (Behrman, TESS 136) | TESS (OSF) | `osf.io/8972k` | 3,316 |
+| `kwfs3` ⚠ | Economic Spillovers of Political Polarization (Malhotra, TESS3 182) | TESS (OSF) | `—` | 3,266 |
 | `7jt2f` ⚠ | When Others' Disbelief Engenders Prejudice: Characterizing Anti-Ath… | TESS (OSF) | `osf.io/7jt2f` | 3,053 |
+| `3jwnf_harm` ⚠ | Re-opening the economy when a named group bears the deaths (Wronski… | TESS (OSF) | `—` | 2,957 |
 | `5mt6r` ⚠ | Improving Measurement of Self-Reported Health: Question Context and… | TESS (OSF) | `osf.io/5mt6r` | 2,651 |
 | `zrwjp` ⚠ | The Barriers of Buying Happier Time | TESS (OSF) | `osf.io/zrwjp` | 2,532 |
+| `zmtbw_republicans` ⚠ | Group Threat, Elite Incivility and Partisan Affect, Republicans (Ge… | TESS (OSF) | `—` | 2,493 |
+| `pjneh_orientation` ⚠ | Identity and Well-being: Measuring Sex, Gender and Sexual Orientati… | TESS (OSF) | `osf.io/pjneh` | 2,403 |
+| `6s2q5_loans` ⚠ | Parallel experiments, study 1: student loan forgiveness (Leeper, Mu… | TESS (OSF) | `osf.io/6s2q5` | 2,347 |
+| `6s2q5_dream` ⚠ | Parallel experiments, study 2: party cues and the DREAM Act (Leeper… | TESS (OSF) | `osf.io/6s2q5` | 2,343 |
+| `9fsem_covariance` ⚠ | Motivated numeracy: interpreting a 2x2 results table on five polici… | TESS (OSF) | `—` | 2,173 |
+| `t8xq7` ⚠ | Framing the Syrian conflict and refugee admissions (Shafranek and C… | TESS (OSF) | `—` | 2,058 |
+| `jtgyq_three_strikes` ⚠ | Biological Racism and Health Messages (Jardina and Piston, TESS3 203) | TESS (OSF) | `—` | 2,025 |
+| `jtgyq_death_penalty` ⚠ | Biological Racism and Health Messages (Jardina and Piston, TESS3 203) | TESS (OSF) | `—` | 2,018 |
+| `m7vhz` ⚠ | Inattention to game form: selling and buying offers (Martin, TESS 017) | TESS (OSF) | `osf.io/m7vhz` | 2,016 |
+| `s2rd5` ⚠ | Defining political equality (Flavin, TESS2 090) | TESS (OSF) | `—` | 2,006 |
+| `ar9e3_interest` ⚠ | What people hear when asked about interest in politics (Groenendyk,… | TESS (OSF) | `—` | 2,005 |
+| `v6nhw_cost` ⚠ | Burden sharing and opioid treatment funding, experiment 1: who pays… | TESS (OSF) | `—` | 2,003 |
+| `v6nhw_clinic` ⚠ | Burden sharing and opioid treatment funding, experiment 2: a clinic… | TESS (OSF) | `—` | 2,000 |
 | `bf8p2` ⚠ | Does Misery Love Company? Exploration of a Strategic Social Comparison | TESS (OSF) | `osf.io/bf8p2` | 1,998 |
+| `6esdw_namegen` ⚠ | Political priming and the discussion-network name generator (Lee, T… | TESS (OSF) | `—` | 1,331 |
+| `tcg8p_nonowners` ⚠ | Do Notifications Affect Willingness to Incur Power Outages? (non-ow… | TESS (OSF) | `—` | 1,326 |
 | `c5r2f` ⚠ | Do Policy Defaults Communicate Choice-Relevant Information? | TESS (OSF) | `osf.io/c5r2f` | 1,091 |
 | `rpw4u_RO1` ⚠ | Cross-National Replication of Question Design Experiments (RO1: oil… | TESS (OSF) | `osf.io/rpw4u` | 1,023 |
 | `gyrp9_send` ⚠ | Game Responses as Survey Instruments: Measuring the Constituents of… | TESS (OSF) | `osf.io/gyrp9` | 1,019 |
 | `gyrp9_return` ⚠ | Game Responses as Survey Instruments: Measuring the Constituents of… | TESS (OSF) | `osf.io/gyrp9` | 914 |
+| `cmxkt_bio` ⚠ | Party Loyalty, Agenda and Outcome: a Fictional Congressman's Biogra… | TESS (OSF) | `—` | 870 |
+| `dehmv_words_pair2` ⚠ | Race and candidate choice in same-party city council elections, wor… | TESS (OSF) | `—` | 772 |
+| `dehmv_words_pair4` ⚠ | Race and candidate choice in same-party city council elections, wor… | TESS (OSF) | `—` | 772 |
+| `dehmv_words_pair6` ⚠ | Race and candidate choice in same-party city council elections, wor… | TESS (OSF) | `—` | 768 |
+| `dehmv_words_pair3` ⚠ | Race and candidate choice in same-party city council elections, wor… | TESS (OSF) | `—` | 767 |
+| `dehmv_words_pair5` ⚠ | Race and candidate choice in same-party city council elections, wor… | TESS (OSF) | `—` | 767 |
+| `dehmv_words_pair1` ⚠ | Race and candidate choice in same-party city council elections, wor… | TESS (OSF) | `—` | 765 |
+| `tcg8p_owners` ⚠ | Do Notifications Affect Willingness to Incur Power Outages? (genera… | TESS (OSF) | `—` | 681 |
 | `e5rfg_pair` ⚠ | Who has Narrow Brackets? | TESS (OSF) | `osf.io/e5rfg` | 323 |
 | `e5rfg_ce` ⚠ | Who has Narrow Brackets? | TESS (OSF) | `osf.io/e5rfg` | 281 |
 | `e5rfg_tk` ⚠ | Who has Narrow Brackets? | TESS (OSF) | `osf.io/e5rfg` | 264 |
@@ -1200,6 +1354,19 @@ Best-worst scaling (MaxDiff): from four of 25 policies and interventions on each
 - **Licence** — CC BY 4.0 (cc-by-4.0)
 - **Verified against** — the paper's Appendix 3 overall ranking of all 25 items (McBey et al., Food Quality and Preference 135, 2026): best-minus-worst from the built rows ranks them at Spearman 0.996, and no other pairing of pick columns with item slots exceeds 0.964 (tests/test_gen_zenodo18547379.py). No published counts or coefficients in a table to match numerically
 
+### `researchbox2146_donation`
+
+**Would you donate your bonus to Against Malaria Foundation? Appeals that link malaria to the coronavirus pandemic, with or without the World Health Organization as source (Britain and the US, April 2020)**
+
+Would people give their £1 or $1 study bonus to Against Malaria Foundation when the appeal links malaria to the coronavirus pandemic, and does citing the World Health Organization help? Britain and the US, April 2020.
+
+- **Source** — ResearchBox, `researchbox.org/2146`
+- **Type** — between people, 10 text arms (control; analogy; comparison, diversion, link and effectiveness, each with and without the WHO cited); real donation decision plus 19 message ratings; photograph-free half only
+- **Category** — economics/behavioural
+- **Rows** — 28,920 from 1,446 respondents
+- **Licence** — CC BY 4.0
+- **Verified against** — donation rates by message on the authors' 2,894 (their R cleaning) equal their published figures, 49/55/52/56/52/56%, and the 9.3-point photograph effect; the built rows equal the deposit's photograph-free half exactly, cell by cell, for donations and every rating (tests/test_gen_researchbox2146.py)
+
 ### `researchbox809_study5b`
 
 **A business owner donates to disaster relief, $100, $2,500 or $500,000 this year, or $2, $50 or $10,000 every week: how much would you admire the business, and would you like a social media post about it? (Study 5b)**
@@ -1304,6 +1471,19 @@ People read that a fashion retailer has pledged to help end world hunger with ei
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' R code (W4. Addressing alternatives.rmd: exclusions, the six composites, t.test/aov(~ condition)): all six models, recomputed from the BUILT rows, equal the deposit's to 1e-9 (positivity periodic vs total +0.414), and the five mediator a-paths equal the authors' SPSS PROCESS output (commitment +0.9276, impact +0.5350, skepticism -0.3169, sacrifice +0.2961, future +9.7899), N 429 (tests/test_gen_researchbox809.py)
 
+### `researchbox4018_study1_3`
+
+**Bid up to $10 each for three Starbucks cards, to be paid for in cash or by debit card, then say how spending felt (Study 1.3)**
+
+People are told the winners will pay in cash or by debit card, bid up to $10 for each of three Starbucks cards, then say how spending felt.
+
+- **Source** — ResearchBox, `researchbox.org/4018`
+- **Type** — cash or debit card between people; three typed dollar bids, then pain of paying on a 5-point face slider
+- **Category** — economics/behavioural
+- **Rows** — 6,424 from 1,606 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 21854459
+- **Verified against** — N, % female, age, pain of paying and WTP by arm (mean and SD), with standardised B and t, recomputed from the BUILT rows; all equal the authors' Megareplication_Script.html output to 2 decimal places (tests/test_gen_researchbox4018.py)
+
 ### `researchbox196_study10`
 
 **A subpar restaurant rated Overall alone or beside Food, Service, Ambiance and Value; then go again, recommend (Study 10)**
@@ -1316,6 +1496,19 @@ People read about a disappointing restaurant meal and rate it in stars Overall a
 - **Rows** — 5,973 from 1,991 respondents
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' R script (Study 10.r): its two preregistered pooled-variance t tests (Overall rating, and the mean of the two intentions, by rating rows) recomputed from the BUILT rows equal the deposit's with the script's exclusions, N 1,991 (tests/test_gen_researchbox196.py)
+
+### `manylabs2_hsee`
+
+**A friend's goodbye gift: a pricey wool scarf from a cheap range or a cheap wool coat from a pricey range; how generous was the friend? (Many Labs 2, Hsee 1998)**
+
+A friend's goodbye gift is a $90 wool scarf from a $10-$100 range or a $110 wool coat from a $100-$1,000 range; people rate how generous the friend was (Hsee 1998 'less is better', Many Labs 2).
+
+- **Source** — OSF, `osf.io/8cd4r`
+- **Type** — between-subjects, 2 arms (scarf vs coat) x 7 site-localised currency wordings, one 0-6 rating; English-language sites only
+- **Category** — economics/behavioural
+- **Rows** — 5,688 from 5,688 respondents
+- **Licence** — CC0 1.0 Universal
+- **Verified against** — Many Labs 2 Global RESULTS.csv for KeyTable Hsee.1 (Ns, means, SDs, Welch t, df), reproduced from the built rows with the KeyTable's X > 0 rule applied plus the deposit's non-English answers; per-site distributions equal the authors' Global CLEAN_CASE file apart from the 40 kept zeros (tests/test_gen_manylabs2.py)
 
 ### `zenodo6572717`
 
@@ -1420,6 +1613,32 @@ People read that a fashion retailer has pledged to conservation with either $6 m
 - **Rows** — 4,929 from 1,643 respondents
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' R code (W5. Another moderator.rmd: exclusions, lm(positivity ~ conditionC * cond2C) with +/-.5 contrasts): its coefficients, recomputed from the BUILT rows, equal the deposit's to 1e-9 (schedule +0.299, schedule x reputation -0.242), N 1,643, matching the authors' PROCESS output (tests/test_gen_researchbox809.py)
+
+### `manylabs2_tversky`
+
+**Drive 20 minutes to save on a vase and wall hanging purchase: the saving on the cheap item or the expensive one; make the trip? (Many Labs 2, Tversky & Kahneman 1981)**
+
+Buying a vase and a wall hanging, people learn the wall hanging is cheaper at a branch 20 minutes' drive away; the saving falls on the cheap item or the expensive one, and they say whether they would make the trip (Tversky & Kahneman 1981, Many Labs 2).
+
+- **Source** — OSF, `osf.io/8cd4r`
+- **Type** — between-subjects, 2 arms (saving on cheap vs expensive item) x 7 site-localised currency wordings, one yes/no choice; English-language sites only
+- **Category** — economics/behavioural
+- **Rows** — 4,925 from 4,925 respondents
+- **Licence** — CC0 1.0 Universal
+- **Verified against** — Many Labs 2 Global RESULTS.csv for KeyTable Tversky.1 (N, cell counts, Fisher conditional OR), reproduced from the built rows plus the deposit's non-English answers; per-site counts equal the authors' Global CLEAN_CASE file (tests/test_gen_manylabs2.py)
+
+### `researchbox3933_study5`
+
+**With a weak or strong case for a personal loan, choosing between a bank whose loans are decided by human employees and one that uses a computer algorithm, and what you want from the evaluation (Study 5)**
+
+With a weak or strong case for a personal loan, people choose between a bank using human employees and one using a computer algorithm, then rate how much flexibility, consistency, fairness and other qualities they want in the evaluation, and four self-esteem items.
+
+- **Source** — ResearchBox, `researchbox.org/3933`
+- **Type** — weak or strong case between people; 15 outcomes per person, all 0-10
+- **Category** — economics/behavioural
+- **Rows** — 4,890 from 326 respondents
+- **Licence** — CC BY 4.0
+- **Verified against** — base R on mechanism.R; arm N, mean, SD and Welch t plus all 14 item means from the built rows, N 326 (tests/test_gen_researchbox3933.py)
 
 ### `researchbox2057_studys1`
 
@@ -1576,6 +1795,19 @@ People see twenty past food delivery orders, the app's estimate (45 minutes, 40-
 - **Rows** — 3,490 from 698 respondents
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' Stata code (Study 1.do exclusions and its 2.2 main models, satisfaction index on the two range dummies): every coefficient, recomputed from the BUILT rows, equals the deposit's to 1e-9, N 698 people as the do file and Supplement 1 state, 3,490 answers (tests/test_gen_researchbox482.py); the paper itself was not read
+
+### `researchbox4018_study1_1`
+
+**Bid for an upscale steak house dinner certificate (up to $175), to be paid for in cash or by credit card, then say how spending felt (Study 1.1)**
+
+People are told that if they win an upscale steak house dinner certificate (up to $175) they will pay in cash or by credit card, bid for it, then say how spending felt.
+
+- **Source** — ResearchBox, `researchbox.org/4018`
+- **Type** — cash or credit card between people; one typed dollar bid, then pain of paying on a 5-point face slider
+- **Category** — economics/behavioural
+- **Rows** — 3,212 from 1,606 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 21854459
+- **Verified against** — N, % female, age, pain of paying and WTP by arm (mean and SD), with standardised B and t, recomputed from the BUILT rows; all equal the authors' Megareplication_Script.html output to 2 decimal places (tests/test_gen_researchbox4018.py)
 
 ### `researchbox231_study4`
 
@@ -2149,6 +2381,19 @@ After the Study 5 choice, people say how small or large the sure discount feels,
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' do files re-run in Python on the BUILT rows: every per-condition statistic the do file tabulates equals the same statistic computed from the deposit, and N equals the do file's stated N (1,187) (tests/test_gen_researchbox3299.py)
 
+### `researchbox3933_study2a`
+
+**Applying for a credit card with a weak or strong case, to a company that relies on employees or on algorithms to evaluate applications: how likely to apply? (Study 2A)**
+
+People imagine applying for a credit card with a weak or strong case, to a company that relies on employees or on algorithms to judge applications, and say how likely they are to apply.
+
+- **Source** — ResearchBox, `researchbox.org/3933`
+- **Type** — 2 x 2 between people (case x evaluator); likelihood 0-10
+- **Category** — economics/behavioural
+- **Rows** — 1,187 from 1,187 respondents
+- **Licence** — CC BY 4.0
+- **Verified against** — base R on likelihood.R's filters; built rows reproduce the 4 cells' N, mean and SD to 1e-9 and the 3 ANOVA F values to 1e-8, N 1,187 (tests/test_gen_researchbox3933.py)
+
 ### `researchbox231_study5`
 
 **Life simulator: rent with or without a cleaning fee, paid daily or every two weeks (Study 5)**
@@ -2305,6 +2550,19 @@ People read that Avery (and, side by side, Blake) chose a side dish from a set o
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' Study 3 .do file, run on the deposit and recomputed from the BUILT rows: liking by evaluation mode x set size (N, mean, SD) and the OLS of liking on set size, evaluation mode, their interaction and reason, equal to 1e-10, N 587 (no paper table was reachable) (tests/test_gen_researchbox755.py)
 
+### `researchbox3938_ss1b`
+
+**Two medical charities, one with a working capital ratio of 0.8 and one of 1.2: which would you support, and how much does each need help, and how competent is it? (Supplementary Study 1B)**
+
+People read about two medical charities, one with a working capital ratio of 0.8 and one of 1.2, choose which to support with a $250 windfall, and rate how much each needs help and how competent each is.
+
+- **Source** — ResearchBox, `researchbox.org/3938`
+- **Type** — single condition (no randomisation); 150 US Prolific participants, Oct 2022; choice between Charity A and Charity B plus four 1-7 ratings
+- **Category** — economics/behavioural
+- **Rows** — 750 from 150 respondents
+- **Licence** — CC BY 4.0
+- **Verified against** — Table 2 (SS1B) of Zhang et al. 2026, JCP: choice share 58.7% and perceived need 5.61 (1.08) / 3.64 (1.40), recomputed from the built rows to the printed precision (tests/test_gen_researchbox3938.py). Table 2's perceived capacity (3.12 / 5.86) does not match the deposit's competence columns (4.44 / 5.64), asserted.
+
 ### `researchbox231_study3`
 
 **A simulated month paid $100 daily or $700 weekly: how wealthy it felt (Study 3)**
@@ -2370,6 +2628,19 @@ The same simulated February as Study 3; people rate how easy or hard their incom
 - **Licence** — CC BY 4.0
 - **Verified against** — the paper's Study 3 prediction-uncertainty index from the BUILT rows: 35.29 (SD 23.16) daily v 50.34 (28.63) weekly, as published (tests/test_gen_researchbox231.py)
 
+### `researchbox529_reader`
+
+**Another MTurk worker's recommendation of one of four Instagram accounts: how persuasive is it, and how likeable is its writer? (Study 1, Reader wave)**
+
+People read another MTurk worker's short written recommendation of one of four Instagram accounts (cartoons, relationship comics, two dogs, parenting humour) and rate how persuasive it is and how relatable/likeable its writer is.
+
+- **Source** — ResearchBox, `researchbox.org/529`
+- **Type** — 111 real recommendations (110 distinct texts), one per person (the first of ten they read, drawn at random from 162); two 1-7 ratings
+- **Category** — moral/social/cognition
+- **Rows** — 406 from 203 respondents
+- **Licence** — CC BY 4.0: "All content posted to ResearchBox is under a CC By 4.0 License" (ResearchBox terms
+- **Verified against** — the authors' per-review reader means imported into the Reviewer file, reproduced through the generator's column tie for 321 of 324; the 3 misses asserted as typing slips; built rows match the deposit cell for cell by an independent route (tests/test_gen_researchbox529.py)
+
 ### `researchbox231_s2`
 
 **Life simulator: a concert after being paid daily or weekly (Supplemental Study 2)**
@@ -2408,6 +2679,19 @@ People judge both a potato chips maker's price rise from $3 to $4 and its pack s
 - **Rows** — 400 from 200 respondents
 - **Licence** — CC BY 4.0
 - **Verified against** — the R script's Model1 (logit of unfair on the study's dummies) recomputed from the BUILT rows equals base R's output for the authors' code on the deposit, every coefficient to 1e-9 and SE to 1e-6 (glm coefficients and SEs; the script's cluster-robust SEs not reproduced), N 200, 400 rows (tests/test_gen_researchbox1032.py)
+
+### `researchbox3933_study2b`
+
+**Applying for a personal loan with a weak or strong credit score and income, after being asked who evaluates loan applications: would you apply? (Study 2B)**
+
+After being asked who they think judges loan applications, people imagine applying for a personal loan with a weak or strong credit score and income, and say whether they would apply.
+
+- **Source** — ResearchBox, `researchbox.org/3933`
+- **Type** — weak or strong case between people; 1-5, Definitely not to Definitely yes
+- **Category** — economics/behavioural
+- **Rows** — 400 from 400 respondents
+- **Licence** — CC BY 4.0
+- **Verified against** — base R on belief.R; arm N, mean, SD and Welch t from the built rows, N 400 (tests/test_gen_researchbox3933.py)
 
 ### `zenodo10641548`
 
@@ -2561,31 +2845,69 @@ Fielded in the United States on topics judged universal enough to transfer. **No
 | Experiment | Title | Category | Rows | Respondents | Reference |
 |---|---|---|---|---|---|
 | `7jt2f` | When Others' Disbelief Engenders Prejudice: Characterizing Anti-Ath… | cross-national | 3,053 | 613 | osf.io/7jt2f |
+| `4fsg5_reward` | Accounting for the Correlation between Perceived Risks and Rewards … | economics/behavioural | 21,596 | 4,341 | osf.io/4fsg5 |
+| `4fsg5_risk` | Accounting for the Correlation between Perceived Risks and Rewards … | economics/behavioural | 21,509 | 4,345 | osf.io/4fsg5 |
+| `5b6tf` | Social Class, College Debt, and the Purpose of College (Cohen, TESS… | economics/behavioural | 28,784 | 1,610 | osf.io/5b6tf |
+| `8khwt` | Why Don't Politicians Talk About Meat? Voter Backlash and the Limit… | economics/behavioural | 8,373 | 2,113 | — |
+| `b5a4z` | Misperceptions of Relative Affluence and Support for International … | economics/behavioural | 15,791 | 2,074 | — |
 | `c5r2f` | Do Policy Defaults Communicate Choice-Relevant Information? | economics/behavioural | 1,091 | 1,091 | osf.io/c5r2f |
 | `e5rfg_ce` | Who has Narrow Brackets? | economics/behavioural | 281 | 192 | osf.io/e5rfg |
 | `e5rfg_pair` | Who has Narrow Brackets? | economics/behavioural | 323 | 216 | osf.io/e5rfg |
 | `e5rfg_six` | Who has Narrow Brackets? | economics/behavioural | 3,608 | 727 | osf.io/e5rfg |
 | `e5rfg_tk` | Who has Narrow Brackets? | economics/behavioural | 264 | 176 | osf.io/e5rfg |
+| `g59sr` | Testing the Effects of Message Framing on Support for Poverty Relie… | economics/behavioural | 24,113 | 2,204 | — |
 | `gyrp9_return` | Game Responses as Survey Instruments: Measuring the Constituents of… | economics/behavioural | 914 | 461 | osf.io/gyrp9 |
 | `gyrp9_send` | Game Responses as Survey Instruments: Measuring the Constituents of… | economics/behavioural | 1,019 | 513 | osf.io/gyrp9 |
+| `h6zk9` | Misperceived Income Position, Feedback and Social Preferences (Roth… | economics/behavioural | 8,276 | 1,506 | osf.io/h6zk9 |
+| `m7vhz` | Inattention to game form: selling and buying offers (Martin, TESS 017) | economics/behavioural | 2,016 | 2,016 | osf.io/m7vhz |
+| `qbd8p` | Complexity and Carbon Policy (Vora, TESS 124) | economics/behavioural | 6,709 | 1,683 | osf.io/qbd8p |
+| `qprms` | Lotteries: A Behavioral Welfare Evaluation (Allcott, TESS 059 / TES… | economics/behavioural | 80,308 | 3,013 | — |
+| `sffyb` | Self-focus versus social-focus framing of retirement saving (Chabot… | economics/behavioural | 19,458 | 1,469 | osf.io/sffyb |
+| `tcg8p_nonowners` | Do Notifications Affect Willingness to Incur Power Outages? (non-ow… | economics/behavioural | 1,326 | 1,326 | — |
+| `tcg8p_owners` | Do Notifications Affect Willingness to Incur Power Outages? (genera… | economics/behavioural | 681 | 681 | — |
+| `yc2qb` | Educational Rankings and Adolescent Perceptions of College Cost (Ch… | economics/behavioural | 7,887 | 798 | osf.io/yc2qb |
+| `ztwqy` | Understanding the Expense Prediction Bias (Howard, TESS3 208) | economics/behavioural | 13,084 | 1,288 | osf.io/ztwqy |
+| `3jwnf_conjoint` | COVID-19 resources for communities: a community-profile conjoint (W… | health communication | 4,032 | 1,008 | — |
+| `3jwnf_harm` | Re-opening the economy when a named group bears the deaths (Wronski… | health communication | 2,957 | 1,002 | — |
+| `3pcdm` | Public Opinion and Attributions for Health Care Costs (McCabe, TESS… | health communication | 24,006 | 2,015 | — |
 | `7tzpe` | Body Size, Illness, and Blame: Causal Attributions and Social Conse… | health communication | 20,308 | 1,380 | osf.io/7tzpe |
 | `a42yg` | Conflict between curative and palliative goals among health care pe… | health communication | 8,022 | 503 | osf.io/a42yg |
 | `a5v96_vignette1` | What fosters patients' acceptance of Clinical Decision Support? (vi… | health communication | 3,621 | 1,211 | osf.io/a5v96 |
 | `bf8p2` | Does Misery Love Company? Exploration of a Strategic Social Comparison | health communication | 1,998 | 1,998 | osf.io/bf8p2 |
 | `dh3nj` | Public Perceptions of Prenatal Alcohol Consumption | health communication | 4,001 | 2,002 | osf.io/dh3nj |
+| `hgmu6` | White Americans' Reaction to Racial Disparities in COVID-19 Outcome… | health communication | 8,826 | 591 | — |
+| `jf46x` | Smallpox Vaccine Recommendations: Is Trust a Shot in the Arm? (Parm… | health communication | 14,741 | 520 | osf.io/jf46x |
+| `jkspw` | Behavioral Reactions to Skin Infections (Wegener, TESS2 081) | health communication | 12,782 | 1,973 | osf.io/jkspw |
+| `ndhyr` | Patient Responses to Medical Error Disclosure: Does Compensation Ma… | health communication | 13,423 | 2,106 | osf.io/ndhyr |
 | `s6urt` | Understanding Effects of Communicating Different Types of Conflicti… | health communication | 17,402 | 1,027 | osf.io/s6urt |
 | `sh4px` | Self-Affirmation and Affect: Effects on Implementation Intentions | health communication | 11,532 | 1,161 | osf.io/sh4px |
+| `usywt` | Deservingness of Medical Patients (Barnes and Munsch, TESS 026) | health communication | 7,825 | 2,012 | — |
+| `v6nhw_clinic` | Burden sharing and opioid treatment funding, experiment 2: a clinic… | health communication | 2,000 | 2,000 | — |
+| `v6nhw_cost` | Burden sharing and opioid treatment funding, experiment 1: who pays… | health communication | 2,003 | 2,003 | — |
 | `z358z` | Randomized Drug Trials without Consent? The Public's Perspective | health communication | 14,702 | 2,130 | osf.io/z358z |
 | `zaqkm` | Causal Attributions, Treatability, and Mental Illness Stigma | health communication | 9,528 | 1,607 | osf.io/zaqkm |
+| `zv3wc` | Narratives about Serious Mental Illness, Treatment and Violence (Mc… | health communication | 36,779 | 2,842 | osf.io/zv3wc |
 | `3muqx` | Whom Do You Believe? Assessing Credibility of the Accuser and Accus… | moral/social/cognition | 3,992 | 1,999 | — |
+| `4w9pz` | When and How Teachers Communicate Growth Mindset Affordances (Hecht… | moral/social/cognition | 5,567 | 801 | osf.io/4w9pz |
+| `52ymc` | Racial Inequality Explanations by Gender (Behrends, TESS 100) | moral/social/cognition | 14,497 | 3,638 | — |
+| `84vy3` | User-generated political communication: source cues, credibility an… | moral/social/cognition | 9,997 | 504 | — |
 | `9263n` | To Do, to Have, or to Share? Valuing Experiences and Material Posse… | moral/social/cognition | 6,328 | 814 | osf.io/9263n |
-| `9xw67_conjoint` | Blame and Bias in Trust in Public Policy Algorithms | moral/social/cognition | 20,373 | 2,048 | osf.io/9xw67 |
+| `9fsem_covariance` | Motivated numeracy: interpreting a 2x2 results table on five polici… | moral/social/cognition | 2,173 | 2,173 | — |
+| `9fsem_pre` | Motivated numeracy (Stagnaro, TESS 1451): policy priors and numerac… | moral/social/cognition | 15,253 | 2,184 | — |
+| `9xw67_conjoint` | Blame and Bias in Trust in Public Policy Algorithms | moral/social/cognition | 20,369 | 2,048 | osf.io/9xw67 |
 | `9xw67_vignette` | Blame and Bias in Trust in Public Policy Algorithms | moral/social/cognition | 5,816 | 1,846 | osf.io/9xw67 |
 | `b87sm` | How to Increase the Acceptance of Mobile App and Sensor Data Collec… | moral/social/cognition | 19,282 | 1,942 | osf.io/b87sm |
+| `bvkfc` | Moral Messages of Pollution Regulation (Kim, TESS 132) | moral/social/cognition | 91,630 | 2,474 | osf.io/bvkfc |
+| `d3zvr` | Judging Others' Values based on Political Affiliation (Molden, TESS… | moral/social/cognition | 6,025 | 2,011 | — |
+| `ef6my` | Social Costs and Young People's Support for Pro-Women Policies (Ost… | moral/social/cognition | 7,980 | 800 | — |
 | `gh396` | Maintaining a Sense of Belonging among the Socially Isolated | moral/social/cognition | 8,959 | 412 | osf.io/gh396 |
 | `j6xgs` | Busyness, Idleness, and Happiness | moral/social/cognition | 14,201 | 1,198 | osf.io/j6xgs |
+| `jtgyq_article` | Biological Racism and Health Messages (Jardina and Piston, TESS3 203) | moral/social/cognition | 29,689 | 2,034 | — |
 | `jxdu8` | Moral Luck, Loss of Chance, and Legal Liability | moral/social/cognition | 5,478 | 371 | osf.io/jxdu8 |
 | `k9ahx_ratings` | Assessing the Stability of Value Systems in the Mass Public | moral/social/cognition | 3,821 | 640 | — |
+| `kv3sd_employ` | Civil justice problems: employment vignette (Taylor Poppe, TESS 129) | moral/social/cognition | 5,299 | 1,803 | — |
+| `kv3sd_estate` | Civil justice problems: estate vignette (Taylor Poppe, TESS 129) | moral/social/cognition | 5,304 | 1,803 | — |
+| `kv3sd_tax` | Civil justice problems: tax vignette (Taylor Poppe, TESS 129) | moral/social/cognition | 5,312 | 1,802 | — |
 | `vemrp` | Accidental Environmentalists: Income and Evaluations of Eco-Friendl… | moral/social/cognition | 15,391 | 2,595 | — |
 | `vwn96` | What's the Best Way to Motivate Kids? | moral/social/cognition | 4,019 | 2,013 | osf.io/vwn96 |
 | `xk9ch_identity_threat` | Are Religions Gender-Typed? The Perceived Femininity and Masculinit… | moral/social/cognition | 8,335 | 2,783 | osf.io/xk9ch |
@@ -2593,26 +2915,132 @@ Fielded in the United States on topics judged universal enough to transfer. **No
 | `xk9ch_vignette1` | Are Religions Gender-Typed? The Perceived Femininity and Masculinit… | moral/social/cognition | 5,499 | 2,786 | osf.io/xk9ch |
 | `xk9ch_vignette2` | Are Religions Gender-Typed? The Perceived Femininity and Masculinit… | moral/social/cognition | 8,269 | 2,786 | osf.io/xk9ch |
 | `xtvu5` | Effects of Misinformation News Coverage on Media Trust | moral/social/cognition | 23,017 | 2,118 | — |
+| `xweq8` | Taking the perspective of most people, White men, White women, Blac… | moral/social/cognition | 134,377 | 2,089 | osf.io/xweq8 |
 | `ysqex` | Membership in a stigmatized religious minority and political support | moral/social/cognition | 13,530 | 1,274 | osf.io/ysqex |
 | `zrwjp` | The Barriers of Buying Happier Time | moral/social/cognition | 2,532 | 1,271 | osf.io/zrwjp |
+| `2fuqc` | Self-Enhancement and Expectations of Political Cynicism (Style, TES… | political identity/polarisation | 9,528 | 1,598 | — |
+| `345ms` | Majority-Minority Racial Shift and Political Attitudes (Craig, TESS… | political identity/polarisation | 13,378 | 617 | — |
+| `3rvgz` | Racialized Organizations: Whiteness as a Credential (Kmec, TESS 118) | political identity/polarisation | 23,198 | 901 | — |
+| `5vm8g` | Beliefs about Racial Discrimination (Haaland, TESS 007) | political identity/polarisation | 7,618 | 1,541 | — |
+| `6esdw_namegen` | Political priming and the discussion-network name generator (Lee, T… | political identity/polarisation | 1,331 | 1,331 | — |
+| `6esdw_politics` | Political priming and the discussion-network name generator (Lee, T… | political identity/polarisation | 3,944 | 1,330 | — |
+| `8tcj2` | Race, Names and Issue Opinion (Goren, TESS2 055) | political identity/polarisation | 4,169 | 4,169 | — |
+| `9fehm` | Intuitive and Analytical Priming and Political Attitudes (Deppe, TE… | political identity/polarisation | 8,361 | 536 | — |
+| `9tv2b` | The 'Democrat' Party: Consequences of Linguistic Choices (Utych, TE… | political identity/polarisation | 3,824 | 1,969 | — |
+| `ejms3` | Are Losers Gullible? Party Cues in Conspiracy Beliefs (Ryan & Aziz,… | political identity/polarisation | 6,107 | 2,048 | — |
+| `fct42` | What Counts as Racism? Question Wording and Racial Injustice (Groen… | political identity/polarisation | 22,128 | 2,030 | — |
+| `gx6hp` | Consequences of Violent Political Rhetoric (Kalmoe, TESS2 046) | political identity/polarisation | 5,542 | 509 | — |
+| `h84nt_mid` | Self-affirmation and noun versus verb phrasing on the eve of the 20… | political identity/polarisation | 4,647 | 1,554 | — |
+| `h84nt_voter` | Self-affirmation and noun versus verb phrasing on the eve of the 20… | political identity/polarisation | 12,357 | 1,554 | — |
+| `hjn6m` | Extremism, Incivility and Political Tolerance: A Conjoint (Busby, T… | political identity/polarisation | 48,550 | 4,061 | osf.io/hjn6m |
+| `kwfs3` | Economic Spillovers of Political Polarization (Malhotra, TESS3 182) | political identity/polarisation | 3,266 | 3,266 | — |
+| `ncs7k` | Cancel Culture for Friends, Consequence Culture for Enemies (Fahey,… | political identity/polarisation | 4,006 | 2,006 | — |
+| `nk9jd` | Can We Reduce Affective Polarization in the Mass Public? (Levendusk… | political identity/polarisation | 15,231 | 2,808 | — |
+| `q9w6s` | Asian American Identity and Descriptive Representation (Wu, TESS 09… | political identity/polarisation | 18,957 | 3,179 | — |
+| `qzd3f_candidates` | A Conditional Commitment? Partisan identity and support for democra… | political identity/polarisation | 12,013 | 4,014 | — |
+| `qzd3f_identity` | A Conditional Commitment? Partisan identity and support for democra… | political identity/polarisation | 20,096 | 4,023 | — |
+| `r9v2d` | The Intersection of Religion and Politics: A Two-Way Street (Margol… | political identity/polarisation | 9,941 | 1,511 | — |
+| `rj3aw` | How Candidates Can Signal Sincerity in an Era of Cynicism (Clifford… | political identity/polarisation | 13,779 | 769 | — |
+| `vz5r4` | Partisan Stereotypes and Polarization (Howat, TESS 029) | political identity/polarisation | 18,027 | 2,007 | — |
+| `waq4m` | Xenophobic rhetoric and its political effects on Latinos (Perez, TE… | political identity/polarisation | 6,720 | 695 | — |
+| `wn3y9` | Untangling a Dislike for the Opposing Party (Klar, TESS3 221) | political identity/polarisation | 4,204 | 2,117 | — |
+| `xfmrn` | Social Desirability and Affective Polarization (Connors, TESS 057) | political identity/polarisation | 16,379 | 3,333 | — |
+| `yn4gf` | Party Composition and Partisan Identity (Ahler, TESS 013) | political identity/polarisation | 7,317 | 1,467 | — |
+| `yp736` | Politics and Purity: Elite Partisan Cues on Pathogen Perceptions (R… | political identity/polarisation | 15,475 | 1,947 | — |
+| `z6gts` | An Experiment in the Measurement of Social and Economic Ideology (J… | political identity/polarisation | 19,509 | 1,104 | — |
+| `zb5nv` | Party Labels, Automaticity, and the Flexible Correction Model (Berg… | political identity/polarisation | 10,572 | 1,193 | — |
+| `zmtbw_democrats` | Group Threat, Elite Incivility and Partisan Affect, Democrats (Gerv… | political identity/polarisation | 3,779 | 1,379 | — |
+| `zmtbw_republicans` | Group Threat, Elite Incivility and Partisan Affect, Republicans (Ge… | political identity/polarisation | 2,493 | 893 | — |
+| `4gczb` | Candidate Resumes and Support in Primaries for Three Offices (Kalla… | political preferences/policy | 18,713 | 2,123 | — |
+| `4kjtn` | Framing spillover across policy issues (Hopkins, TESS2 092) | political preferences/policy | 16,350 | 3,302 | osf.io/4kjtn |
+| `4zwv2` | Do Injustice and Power Determine Anger and Fear toward Terrorist Gr… | political preferences/policy | 20,014 | 1,067 | osf.io/4zwv2 |
+| `6s2q5_dream` | Parallel experiments, study 2: party cues and the DREAM Act (Leeper… | political preferences/policy | 2,343 | 590 | osf.io/6s2q5 |
+| `6s2q5_loans` | Parallel experiments, study 1: student loan forgiveness (Leeper, Mu… | political preferences/policy | 2,347 | 592 | osf.io/6s2q5 |
+| `6s2q5_rally` | Parallel experiments, study 3: tolerance of a hate-group rally, loc… | political preferences/policy | 5,242 | 590 | osf.io/6s2q5 |
+| `8jv6a` | Audience Costs and International Law (Wallace, TESS 006) | political preferences/policy | 3,987 | 2,000 | — |
+| `a693y` | Effects of Deliberative Minipublics on Public Opinion (Ingham & Lev… | political preferences/policy | 23,759 | 5,349 | — |
+| `a7uk3` | Can Factual Misperceptions be Corrected? Fears of Terrorism (Silver… | political preferences/policy | 15,917 | 1,339 | — |
+| `ams2u_conjoint` | Issue frames, issue priming and candidate choice (Peterson & Kuru, … | political preferences/policy | 11,738 | 3,020 | — |
+| `ams2u_framing` | Issue frames, issue priming and candidate choice (Peterson & Kuru, … | political preferences/policy | 9,154 | 3,089 | — |
+| `b3ve6` | Public attitudes to abortion: a conjoint of pregnancy scenarios (Si… | political preferences/policy | 8,560 | 1,713 | — |
+| `bwgjp` | Correcting Inflated Fears of Terrorism, With and Without Elite Endo… | political preferences/policy | 15,917 | 1,339 | — |
+| `c38xe` | Do Voting Criteria Differ across Levels? A Conjoint Experiment (Hop… | political preferences/policy | 11,074 | 549 | — |
+| `cmxkt_bio` | Party Loyalty, Agenda and Outcome: a Fictional Congressman's Biogra… | political preferences/policy | 870 | 870 | — |
+| `cmxkt_vote` | Party Loyalty, Agenda and Outcome: Voting on a Fictional Congressma… | political preferences/policy | 9,516 | 871 | — |
 | `de5hx` | Risk Orientations, Status Quo Frames, and Electoral Choice | political preferences/policy | 9,033 | 1,017 | — |
+| `dehmv_words_pair1` | Race and candidate choice in same-party city council elections, wor… | political preferences/policy | 765 | 765 | — |
+| `dehmv_words_pair2` | Race and candidate choice in same-party city council elections, wor… | political preferences/policy | 772 | 772 | — |
+| `dehmv_words_pair3` | Race and candidate choice in same-party city council elections, wor… | political preferences/policy | 767 | 767 | — |
+| `dehmv_words_pair4` | Race and candidate choice in same-party city council elections, wor… | political preferences/policy | 772 | 772 | — |
+| `dehmv_words_pair5` | Race and candidate choice in same-party city council elections, wor… | political preferences/policy | 767 | 767 | — |
+| `dehmv_words_pair6` | Race and candidate choice in same-party city council elections, wor… | political preferences/policy | 768 | 768 | — |
+| `hz5rt` | Partisan cues and information on Egypt and trade (Lauderdale, TESS2… | political preferences/policy | 12,635 | 3,347 | — |
+| `jtgyq_death_penalty` | Biological Racism and Health Messages (Jardina and Piston, TESS3 203) | political preferences/policy | 2,018 | 2,018 | — |
+| `jtgyq_three_strikes` | Biological Racism and Health Messages (Jardina and Piston, TESS3 203) | political preferences/policy | 2,025 | 2,025 | — |
+| `my275_conjoint` | Supporting International Cooperation 2021: agreement conjoint (Nair… | political preferences/policy | 25,597 | 4,368 | — |
+| `my275_frame` | Supporting International Cooperation 2021: COVID-19 vaccine frames … | political preferences/policy | 30,455 | 4,405 | — |
+| `n96d8_essay` | Counter-attitudinal essays and attitudes toward gun control, wave 1… | political preferences/policy | 30,579 | 2,678 | — |
+| `nhgxf` | Emotional Reactions to Terrorism and Candidate Evaluations (Merolla… | political preferences/policy | 11,700 | 607 | — |
+| `pq5wm` | Big Trouble from Not-So-Little China: The Culture of Honor and Aggr… | political preferences/policy | 11,225 | 314 | — |
+| `q8ra3` | Human Rights Shaming and Nationalist Backlash (Terman, TESS 025) | political preferences/policy | 20,837 | 1,907 | osf.io/q8ra3 |
+| `qkhdg` | Understanding Ideal Descriptive Representation (Sen, TESS 089) | political preferences/policy | 20,896 | 2,012 | — |
+| `rdmus` | Terrorism Suspect Religious Identity and Support for Controversial … | political preferences/policy | 18,847 | 1,128 | — |
+| `s2rd5` | Defining political equality (Flavin, TESS2 090) | political preferences/policy | 2,006 | 2,006 | — |
 | `sdq2z` | Do liberals and conservatives differ in attitudes towards new housi… | political preferences/policy | 14,630 | 2,995 | — |
+| `t8xq7` | Framing the Syrian conflict and refugee admissions (Shafranek and C… | political preferences/policy | 2,058 | 2,058 | — |
+| `ux8qt` | Can an Attribution Frame Decrease the Impact of a Consideration on … | political preferences/policy | 20,244 | 2,360 | — |
+| `v3bfk` | Optimizing Schools? Public Perceptions of Algorithmic versus Status… | political preferences/policy | 39,810 | 5,896 | osf.io/v3bfk |
+| `wmsah` | Problem and policy framing: negative versus positive statistics on … | political preferences/policy | 12,296 | 3,518 | osf.io/wmsah |
+| `xc4yq` | Communicating about Domestic Terrorism: Fear and Positive-Image Mes… | political preferences/policy | 10,518 | 591 | — |
+| `xym9d` | Does Harsh Language Referring to Immigrants Translate into Harsher … | political preferences/policy | 6,726 | 2,248 | — |
+| `yuazs` | Priming, Projection, or Both? (Middleton and Hart, TESS2 088) | political preferences/policy | 18,492 | 2,069 | — |
+| `zsekp` | Informing the Public or Information Overload? School Accountability… | political preferences/policy | 9,798 | 1,099 | — |
+| `3bzxg` | Do Attempts to Improve Respondent Attention Increase Social Desirab… | survey methodology | 10,433 | 1,168 | osf.io/3bzxg |
+| `53kjy` | Unmasking Expressive Responses to Political Rumor Questions (Berins… | survey methodology | 5,928 | 5,928 | — |
 | `5hqan` | Gender Identity and Diversity | survey methodology | 6,411 | 2,139 | osf.io/5hqan |
 | `5mt6r` | Improving Measurement of Self-Reported Health: Question Context and… | survey methodology | 2,651 | 2,651 | osf.io/5mt6r |
+| `6khjm` | Life evaluations of others on the Cantril ladder (Patel, TESS 0111) | survey methodology | 9,530 | 1,600 | osf.io/6khjm |
 | `a2nbf` | An Experiment Testing Possible Question-Wording Effects on Key Gene… | survey methodology | 6,211 | 1,567 | osf.io/a2nbf |
+| `ar9e3_interest` | What people hear when asked about interest in politics (Groenendyk,… | survey methodology | 2,005 | 2,005 | — |
+| `ar9e3_pre` | What people hear when asked about interest in politics (Groenendyk,… | survey methodology | 4,007 | 2,009 | — |
+| `dkhgv_deservingness` | Attitudes toward Veterans: Deservingness List Experiment (Kleykamp,… | survey methodology | 8,182 | 4,126 | — |
+| `dkhgv_social_distance` | Attitudes toward Veterans: Social Distance List Experiment (Kleykam… | survey methodology | 8,283 | 4,124 | — |
+| `ervm8` | Experiments to Reduce the Overreporting of Voting (Hanmer, TESS2 057) | survey methodology | 4,972 | 2,515 | — |
 | `evnyh_Q1a_and_validation` | Impact of Response Scale Direction on Survey Responses (Keusch, TES… | survey methodology | 33,932 | 1,724 | osf.io/evnyh |
+| `j38gd` | Gender and Non-Attitudes on Foreign Policy (Kleinberg, TESS2 119) | survey methodology | 11,241 | 2,834 | — |
+| `k9bwj` | Racial Terms: Blacks or African Americans (Jardina, TESS 067) | survey methodology | 8,405 | 2,110 | — |
+| `n8azj` | Evangelical or Born-Again Christian: Unpacking a Double-Barreled Qu… | survey methodology | 42,422 | 2,902 | osf.io/n8azj |
+| `pjneh_orientation` | Identity and Well-being: Measuring Sex, Gender and Sexual Orientati… | survey methodology | 2,403 | 2,403 | osf.io/pjneh |
+| `pjneh_sexgender` | Identity and Well-being: Measuring Sex, Gender and Sexual Orientati… | survey methodology | 4,804 | 2,402 | osf.io/pjneh |
+| `pjneh_wellbeing` | Identity and Well-being: Measuring Sex, Gender and Sexual Orientati… | survey methodology | 16,729 | 2,403 | osf.io/pjneh |
 | `rpw4u_RO1` | Cross-National Replication of Question Design Experiments (RO1: oil… | survey methodology | 1,023 | 1,023 | osf.io/rpw4u |
 | `sd7cf` | Framing in Noisy Informational Environments | survey methodology | 4,124 | 2,069 | osf.io/sd7cf |
+| `3ydty` | Gender, Sexuality and the Division of Household Labor (Doan, TESS3 … | work/family/gender | 16,849 | 1,024 | osf.io/3ydty |
+| `4nyuc` | Precarious or Policed Sexualities? Race, Gender and the Categorizat… | work/family/gender | 8,589 | 2,978 | — |
+| `4zscf` | Precarious Sexuality and Categorization of Sexual Orientation (Mize… | work/family/gender | 5,946 | 2,013 | osf.io/4zscf |
+| `5vyzq` | Gender of the Judge and Reactions to a Pay-Discrimination Ruling (N… | work/family/gender | 10,828 | 360 | — |
 | `8972k` | Measuring Fertility Preferences (Behrman, TESS 136) | work/family/gender | 3,316 | 1,665 | osf.io/8972k |
-| `8ctbk` | Childbearing Preferences in the Face of Work, Family, and Financial… | work/family/gender | 17,464 | 1,794 | osf.io/8ctbk |
+| `8ctbk` | Childbearing Preferences in the Face of Work, Family, and Financial… | work/family/gender | 17,431 | 1,794 | osf.io/8ctbk |
+| `9nphm` | Telling the Story Right: Transgender and Non-Binary Rights (Schaad,… | work/family/gender | 4,220 | 2,113 | — |
 | `cug34_B01_B09` | Public Perceptions of Money in Families | work/family/gender | 15,091 | 4,004 | osf.io/cug34 |
 | `d4zua` | Gender and the Disparate Payoffs of Overwork | work/family/gender | 8,408 | 2,114 | osf.io/d4zua |
+| `ftwqy` | Women's share of an occupation and the evaluation of its workers (K… | work/family/gender | 11,927 | 606 | osf.io/ftwqy |
 | `g2jcy` | Public Support for Remote Work Arrangements: An Experimental Study … | work/family/gender | 16,549 | 1,667 | osf.io/g2jcy |
 | `h4k2t` | The Femin[ist] Mystique: How Group Perceptions Shape Affect and Ide… | work/family/gender | 6,642 | 1,681 | osf.io/h4k2t |
+| `j986z` | Race, Gender and Advice to Job Applicants (Weisshaar, TESS 054) | work/family/gender | 12,660 | 1,814 | — |
+| `jmtyn` | Can We Finish the Revolution? Gender, Work-Family Ideals (Pedulla, … | work/family/gender | 10,394 | 1,052 | osf.io/jmtyn |
+| `mp3dr` | Rationales for Workplace Diversity Policies (Bielby, TESS2 118) | work/family/gender | 32,997 | 4,161 | — |
+| `prf7d` | Educational Attainment and Stigmatization in Prisoner Reentry (Kosa… | work/family/gender | 3,941 | 1,995 | — |
 | `py9q3_vignette1` | Attitudes toward the Employment of Mothers and Fathers | work/family/gender | 6,667 | 1,682 | osf.io/py9q3 |
 | `py9q3_vignette2` | Attitudes toward the Employment of Mothers and Fathers | work/family/gender | 5,005 | 1,682 | osf.io/py9q3 |
 | `py9q3_vignette3` | Attitudes toward the Employment of Mothers and Fathers | work/family/gender | 6,659 | 1,682 | osf.io/py9q3 |
+| `qmfy4` | Why Hillary Rodham Became Hillary Clinton: Consequences of Non-Trad… | work/family/gender | 15,408 | 2,588 | osf.io/qmfy4 |
+| `t936a_feeding` | Fairness and Favorability Assessments of Differential Parental Inve… | work/family/gender | 7,957 | 2,003 | osf.io/t936a |
+| `t936a_time` | Fairness and Favorability Assessments of Differential Parental Inve… | work/family/gender | 7,934 | 1,999 | osf.io/t936a |
+| `xykr7` | Teachers' responses to classroom disruptions (Knaphus, TESS3 224) | work/family/gender | 10,970 | 206 | — |
+| `y9nb7` | The Effects of Exposure to Women Candidates on Political Attitudes … | work/family/gender | 18,280 | 1,000 | — |
 | `ye2ej` | The Wages of Parenthood: At the Intersection of Sexual Orientation … | work/family/gender | 12,971 | 1,008 | osf.io/ye2ej |
+| `yn7mx` | The Surgeon Riddle: Gender Stereotypes and a Classic Riddle (Banaji… | work/family/gender | 8,987 | 3,007 | osf.io/yn7mx |
 | `yv2ta_flexible_scheduling` | Opting into Work-Family Policies: Comparing the Effects of Material… | work/family/gender | 12,131 | 2,036 | osf.io/yv2ta |
 | `yv2ta_parental_leave` | Opting into Work-Family Policies: Comparing the Effects of Material… | work/family/gender | 12,139 | 2,036 | osf.io/yv2ta |
 | `zx5b8` | Do the benefits of receiving affectionate touch generalize beyond s… | work/family/gender | 22,717 | 1,140 | osf.io/zx5b8 |
@@ -2626,11 +3054,11 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 | Category | UK | US (TESS) | Rows |
 |---|---|---|---|
 | cross-national | 0 | 1 | 3,053 |
-| economics/behavioural | 98 | 7 | 408,546 |
-| health communication | 1 | 9 | 136,384 |
-| moral/social/cognition | 21 | 18 | 294,119 |
-| political identity/polarisation | 5 | 0 | 44,415 |
-| political preferences/policy | 19 | 2 | 194,548 |
-| survey methodology | 20 | 6 | 223,494 |
-| work/family/gender | 11 | 13 | 200,565 |
+| economics/behavioural | 107 | 22 | 724,853 |
+| health communication | 1 | 20 | 265,758 |
+| moral/social/cognition | 22 | 31 | 627,624 |
+| political identity/polarisation | 5 | 33 | 420,861 |
+| political preferences/policy | 19 | 44 | 683,422 |
+| survey methodology | 20 | 20 | 362,838 |
+| work/family/gender | 11 | 29 | 388,419 |
 

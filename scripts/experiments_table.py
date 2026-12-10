@@ -65,6 +65,10 @@ SOURCE_LABEL = {
 }
 
 
+# OSF projects whose study id is not the node code (Many Labs, 10 Dec 2026).
+OSF_NODE = {"manylabs1": "wx7ck", "manylabs2": "8cd4r"}
+
+
 def _open_osf(e: Experiment) -> bool:
     """An OSF node outside TESS whose recipe records an open (Creative Commons) licence."""
     return e.source == "osf" and bool(e.licence and e.licence.upper().startswith("CC"))
@@ -243,7 +247,9 @@ def collect() -> list[Experiment]:
             m = re.search(r"doi:(10\.\d+/[^\s),;]+)", head.get("licence") or "")
             reference = f"doi:{m.group(1)}" if m else None
         elif source == "osf":
-            reference = f"osf.io/{study_id.removeprefix('osf_')}"
+            # Big-team projects are filed under a readable study id; their OSF node is here.
+            node = OSF_NODE.get(study_id, study_id.removeprefix("osf_"))
+            reference = f"osf.io/{node}"
         elif source == "researchbox":
             reference = f"researchbox.org/{study_id.removeprefix('researchbox')}"
         elif tess_row is not None and isinstance(tess_row.get("osf_code"), str):

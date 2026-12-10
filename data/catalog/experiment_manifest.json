@@ -2120,6 +2120,66 @@
       "description": "One of two teacher messages to a class; then perceptions of the teacher and a choice about extra credit.",
       "design": "2 arms; 7 outcomes; teen panel",
       "verified_against": "SocSci210 uses text in neither arm; checked by an independent checker"
+    },
+    "researchbox3938_ss1b": {
+      "category": "economics/behavioural",
+      "description": "People read about two medical charities, one with a working capital ratio of 0.8 and one of 1.2, choose which to support with a $250 windfall, and rate how much each needs help and how competent each is.",
+      "design": "single condition (no randomisation); 150 US Prolific participants, Oct 2022; choice between Charity A and Charity B plus four 1-7 ratings",
+      "verified_against": "Table 2 (SS1B) of Zhang et al. 2026, JCP: choice share 58.7% and perceived need 5.61 (1.08) / 3.64 (1.40), recomputed from the built rows to the printed precision (tests/test_gen_researchbox3938.py). Table 2's perceived capacity (3.12 / 5.86) does not match the deposit's competence columns (4.44 / 5.64), asserted."
+    },
+    "researchbox2146_donation": {
+      "category": "economics/behavioural",
+      "description": "Would people give their £1 or $1 study bonus to Against Malaria Foundation when the appeal links malaria to the coronavirus pandemic, and does citing the World Health Organization help? Britain and the US, April 2020.",
+      "design": "between people, 10 text arms (control; analogy; comparison, diversion, link and effectiveness, each with and without the WHO cited); real donation decision plus 19 message ratings; photograph-free half only",
+      "verified_against": "donation rates by message on the authors' 2,894 (their R cleaning) equal their published figures, 49/55/52/56/52/56%, and the 9.3-point photograph effect; the built rows equal the deposit's photograph-free half exactly, cell by cell, for donations and every rating (tests/test_gen_researchbox2146.py)"
+    },
+    "researchbox3933_study2a": {
+      "category": "economics/behavioural",
+      "description": "People imagine applying for a credit card with a weak or strong case, to a company that relies on employees or on algorithms to judge applications, and say how likely they are to apply.",
+      "design": "2 x 2 between people (case x evaluator); likelihood 0-10",
+      "verified_against": "base R on likelihood.R's filters; built rows reproduce the 4 cells' N, mean and SD to 1e-9 and the 3 ANOVA F values to 1e-8, N 1,187 (tests/test_gen_researchbox3933.py)"
+    },
+    "researchbox3933_study2b": {
+      "category": "economics/behavioural",
+      "description": "After being asked who they think judges loan applications, people imagine applying for a personal loan with a weak or strong credit score and income, and say whether they would apply.",
+      "design": "weak or strong case between people; 1-5, Definitely not to Definitely yes",
+      "verified_against": "base R on belief.R; arm N, mean, SD and Welch t from the built rows, N 400 (tests/test_gen_researchbox3933.py)"
+    },
+    "researchbox3933_study5": {
+      "category": "economics/behavioural",
+      "description": "With a weak or strong case for a personal loan, people choose between a bank using human employees and one using a computer algorithm, then rate how much flexibility, consistency, fairness and other qualities they want in the evaluation, and four self-esteem items.",
+      "design": "weak or strong case between people; 15 outcomes per person, all 0-10",
+      "verified_against": "base R on mechanism.R; arm N, mean, SD and Welch t plus all 14 item means from the built rows, N 326 (tests/test_gen_researchbox3933.py)"
+    },
+    "researchbox4018_study1_1": {
+      "category": "economics/behavioural",
+      "description": "People are told that if they win an upscale steak house dinner certificate (up to $175) they will pay in cash or by credit card, bid for it, then say how spending felt.",
+      "design": "cash or credit card between people; one typed dollar bid, then pain of paying on a 5-point face slider",
+      "verified_against": "N, % female, age, pain of paying and WTP by arm (mean and SD), with standardised B and t, recomputed from the BUILT rows; all equal the authors' Megareplication_Script.html output to 2 decimal places (tests/test_gen_researchbox4018.py)"
+    },
+    "researchbox4018_study1_3": {
+      "category": "economics/behavioural",
+      "description": "People are told the winners will pay in cash or by debit card, bid up to $10 for each of three Starbucks cards, then say how spending felt.",
+      "design": "cash or debit card between people; three typed dollar bids, then pain of paying on a 5-point face slider",
+      "verified_against": "N, % female, age, pain of paying and WTP by arm (mean and SD), with standardised B and t, recomputed from the BUILT rows; all equal the authors' Megareplication_Script.html output to 2 decimal places (tests/test_gen_researchbox4018.py)"
+    },
+    "researchbox529_reader": {
+      "category": "moral/social/cognition",
+      "description": "People read another MTurk worker's short written recommendation of one of four Instagram accounts (cartoons, relationship comics, two dogs, parenting humour) and rate how persuasive it is and how relatable/likeable its writer is.",
+      "design": "111 real recommendations (110 distinct texts), one per person (the first of ten they read, drawn at random from 162); two 1-7 ratings",
+      "verified_against": "the authors' per-review reader means imported into the Reviewer file, reproduced through the generator's column tie for 321 of 324; the 3 misses asserted as typing slips; built rows match the deposit cell for cell by an independent route (tests/test_gen_researchbox529.py)"
+    },
+    "manylabs2_tversky": {
+      "category": "economics/behavioural",
+      "description": "Buying a vase and a wall hanging, people learn the wall hanging is cheaper at a branch 20 minutes' drive away; the saving falls on the cheap item or the expensive one, and they say whether they would make the trip (Tversky & Kahneman 1981, Many Labs 2).",
+      "design": "between-subjects, 2 arms (saving on cheap vs expensive item) x 7 site-localised currency wordings, one yes/no choice; English-language sites only",
+      "verified_against": "Many Labs 2 Global RESULTS.csv for KeyTable Tversky.1 (N, cell counts, Fisher conditional OR), reproduced from the built rows plus the deposit's non-English answers; per-site counts equal the authors' Global CLEAN_CASE file (tests/test_gen_manylabs2.py)"
+    },
+    "manylabs2_hsee": {
+      "category": "economics/behavioural",
+      "description": "A friend's goodbye gift is a $90 wool scarf from a $10-$100 range or a $110 wool coat from a $100-$1,000 range; people rate how generous the friend was (Hsee 1998 'less is better', Many Labs 2).",
+      "design": "between-subjects, 2 arms (scarf vs coat) x 7 site-localised currency wordings, one 0-6 rating; English-language sites only",
+      "verified_against": "Many Labs 2 Global RESULTS.csv for KeyTable Hsee.1 (Ns, means, SDs, Welch t, df), reproduced from the built rows with the KeyTable's X > 0 rule applied plus the deposit's non-English answers; per-site distributions equal the authors' Global CLEAN_CASE file apart from the 40 kept zeros (tests/test_gen_manylabs2.py)"
     }
   }
 }

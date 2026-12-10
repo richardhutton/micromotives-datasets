@@ -196,8 +196,9 @@ def test_an_osf_experiment_is_filed_by_its_own_licence(
         "\n## "
     )[0]
     for e in osf:
-        assert e.licence and e.licence.startswith("CC BY"), e.licence
-        assert e.reference == f"osf.io/{e.study_id.removeprefix('osf_')}"
+        assert e.licence and e.licence.startswith(("CC BY", "CC0")), e.licence
+        node = module.OSF_NODE.get(e.study_id, e.study_id.removeprefix("osf_"))
+        assert e.reference == f"osf.io/{node}"
         row = next(line for line in rendered.splitlines() if line.startswith(f"| `{e.recipe}`"))
         assert "⚠" not in row and "| OSF |" in row, row
         assert f"`{e.recipe}`" in open_section
