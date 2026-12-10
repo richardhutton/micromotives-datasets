@@ -84,7 +84,8 @@ def items() -> list[dict]:
     }
     out = []
     for r in json.loads(TEXT.read_text())["rows"]:
-        if r["status"] in KEEP:
+        # ResearchBox rows joined the text list on 10 Dec 2026; this map never held them.
+        if r["status"] in KEEP and r["source"] != "ResearchBox":
             out.append(
                 {
                     "key": f"text:{r.get('recipe') or r['id']}",

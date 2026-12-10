@@ -60,6 +60,8 @@ def main() -> None:
     ]
     items = []
     for r in _text_rows():
+        if r["source"] == "ResearchBox":
+            continue  # shown below as its own set, read from the recipes
         items.append(
             {
                 "set": "Text",
