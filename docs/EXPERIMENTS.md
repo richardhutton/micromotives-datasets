@@ -2,16 +2,16 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**229 studies (391 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 31 UK (CC0, redistributable), 1 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 121 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**233 studies (412 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 31 UK (CC0, redistributable), 1 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 142 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
 | UK — Harvard Dataverse (CC0) | 15 | 31 | 306,752 | **yes, CC0 1.0** |
 | UK — Harvard Dataverse (licence-restricted) | 1 | 1 | 13,268 | **no** — see each experiment's own licence note |
 | UK — UK Data Service (End User Licence) | 23 | 38 | 372,831 | **no** — UKDS End User Licence |
-| Zenodo, Figshare, ResearchBox and open OSF | 29 | 121 | 418,266 | per record — see each experiment's licence |
+| Zenodo, Figshare, ResearchBox and open OSF | 33 | 142 | 441,808 | per record — see each experiment's licence |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **229** | **391** | **3,525,826** | |
+| **Total** | **233** | **412** | **3,549,368** | |
 
 ---
 
@@ -99,6 +99,7 @@
 | `ukds_6849_numeracy_fin_w16` ⚠ | Understanding Society Innovation Panel, experiment 9.42: compound g… | UK Data Service | `UKDS SN 6849` | 4,602 |
 | `ukds_6849_vig_housework_w5` ⚠ | Understanding Society Innovation Panel, experiment 9.10: measuring … | UK Data Service | `UKDS SN 6849` | 4,550 |
 | `researchbox482_study8_satisfaction` | Twenty past drives, short (about 45 minutes) or long (about 2 hours… | ResearchBox | `researchbox.org/482` | 4,440 |
+| `researchbox1265_study5` | A ride-hailing company lets airport riders wait 5 minutes more to s… | ResearchBox | `researchbox.org/1265` | 4,296 |
 | `ukds_6849_alcohol_w15` ⚠ | Understanding Society Innovation Panel, experiment 9.36: alcohol co… | UK Data Service | `UKDS SN 6849` | 4,208 |
 | `researchbox1032_study4` | A detergent maker, facing higher production costs, raises the price… | ResearchBox | `researchbox.org/1032` | 4,010 |
 | `researchbox2562_study2b` | An orange juice maker, facing higher costs, raises the price, shrin… | ResearchBox | `researchbox.org/2562` | 4,007 |
@@ -113,9 +114,11 @@
 | `researchbox196_s7` | Two of six restaurant visits, each rated Overall alone or beside Fo… | ResearchBox | `researchbox.org/196` | 3,111 |
 | `researchbox402_study3` | A Bluetooth speaker whose price fell or rose to $60, once, week by … | ResearchBox | `researchbox.org/402` | 3,012 |
 | `researchbox402_study4` | A tablet whose price fell or rose by $100 to $299, in the last week… | ResearchBox | `researchbox.org/402` | 3,012 |
+| `researchbox166_study1c` | $20 in cash as a refund, a lottery prize or a pet-sitting payment: … | ResearchBox | `researchbox.org/166` | 3,010 |
 | `researchbox2562_study2a` | An olive spread maker, facing higher costs, raises the price, shrin… | ResearchBox | `researchbox.org/2562` | 3,006 |
 | `researchbox482_study2_satisfaction` | Twenty past food deliveries, all estimated at 45 minutes, 35-55 min… | ResearchBox | `researchbox.org/482` | 2,995 |
 | `researchbox482_study7_accuracy` | Twenty past food deliveries, all estimated at 45 or 55 minutes or 3… | ResearchBox | `researchbox.org/482` | 2,994 |
+| `researchbox783_study6` | A pizzeria ranked 2nd of 8 or 4th of 16 on Yelp, with or without be… | ResearchBox | `researchbox.org/783` | 2,984 |
 | `researchbox482_study8_accuracy` | Twenty past drives, short (about 45 minutes) or long (about 2 hours… | ResearchBox | `researchbox.org/482` | 2,664 |
 | `ukds_6849_hmrc_consent_w15` ⚠ | Understanding Society Innovation Panel, experiment 9.25: consent to… | UK Data Service | `UKDS SN 6849` | 2,553 |
 | `researchbox402_study1b` | A TV whose price falls or rises, once or day by day, from $1200: bu… | ResearchBox | `researchbox.org/402` | 2,487 |
@@ -134,6 +137,7 @@
 | `osf_ct8ae_maxdiff` | Schwartz life values: which of five or six is the most and least im… | OSF | `osf.io/ct8ae` | 2,200 |
 | `ukds_6849_immigsdb_w8` ⚠ | Understanding Society Innovation Panel, experiment 9.16: social des… | UK Data Service | `UKDS SN 6849` | 2,133 |
 | `researchbox231_study4_ease` | A simulated month, paid daily or weekly and spending daily or weekl… | ResearchBox | `researchbox.org/231` | 2,112 |
+| `researchbox783_study1` | A hiring manager rates an internal candidate ranked #3 of 12 or #6 … | ResearchBox | `researchbox.org/783` | 2,107 |
 | `researchbox482_study1_accuracy` | Twenty past food deliveries, all estimated at 45 minutes, 40-50 min… | ResearchBox | `researchbox.org/482` | 2,094 |
 | `ukds_6849_immigsdb_w9` ⚠ | Understanding Society Innovation Panel, experiment 9.16: social des… | UK Data Service | `UKDS SN 6849` | 2,071 |
 | `researchbox482_s3` | A navigation app or a food delivery app estimates 43 minutes or 33-… | ResearchBox | `researchbox.org/482` | 2,068 |
@@ -167,13 +171,17 @@
 | `researchbox2057_study1b` | Camera, laptop, Bluetooth speaker, restaurant: an all-average or a … | ResearchBox | `researchbox.org/2057` | 1,228 |
 | `researchbox809_w2` | A fashion retailer pledges $6 million in 2024, $500,000 every month… | ResearchBox | `researchbox.org/809` | 1,203 |
 | `researchbox1032_study5` | A potato chips maker whose costs have or have not increased raises … | ResearchBox | `researchbox.org/1032` | 1,202 |
+| `researchbox166_study2_posttest` | $20 earned on MTurk, received as a payment or as a refund for a ret… | ResearchBox | `researchbox.org/166` | 1,188 |
 | `researchbox3299_s3` | Gym membership: a sure $5 off training or a 10% chance it is free, … | ResearchBox | `researchbox.org/3299` | 1,188 |
 | `researchbox3299_study5` | An $11 product: 10% off framed as % or $, or a 10% chance it is fre… | ResearchBox | `researchbox.org/3299` | 1,187 |
 | `researchbox3299_study5_size` | An $11 product: how large does 10% off feel, framed as % or $, afte… | ResearchBox | `researchbox.org/3299` | 1,187 |
 | `researchbox3933_study2a` | Applying for a credit card with a weak or strong case, to a company… | ResearchBox | `researchbox.org/3933` | 1,187 |
 | `researchbox231_study5` | Life simulator: rent with or without a cleaning fee, paid daily or … | ResearchBox | `researchbox.org/231` | 1,120 |
 | `researchbox196_study9` | A flight, a dentist visit or sneakers gone partly wrong, rated Over… | ResearchBox | `researchbox.org/196` | 1,089 |
+| `researchbox1265_study1` | A company offers customers the option to spend time to save money, … | ResearchBox | `researchbox.org/1265` | 1,053 |
 | `researchbox1032_study1` | A chocolate maker and an orange juice maker, facing higher producti… | ResearchBox | `researchbox.org/1032` | 1,002 |
+| `researchbox1265_wa3` | A company offers customers the option to spend time to save money, … | ResearchBox | `researchbox.org/1265` | 981 |
+| `researchbox1265_study3` | Sneakers, a restaurant or a salon lets customers wait longer to pay… | ResearchBox | `researchbox.org/1265` | 976 |
 | `ukds_6849_sensor_consent_w17_web` ⚠ | Understanding Society Innovation Panel, experiment 9.49: consent to… | UK Data Service | `UKDS SN 6849` | 946 |
 | `researchbox2057_study4a` | Camera, laptop, restaurant: an all-average or a mixed option, with … | ResearchBox | `researchbox.org/2057` | 903 |
 | `researchbox3299_study4_pretest` | How large does 10% off feel, as % or $, on a $11 or $311 product (S… | ResearchBox | `researchbox.org/3299` | 867 |
@@ -182,10 +190,19 @@
 | `researchbox2057_study1a` | Camcorder, laptop, Bluetooth speaker, restaurant: an all-average or… | ResearchBox | `researchbox.org/2057` | 816 |
 | `researchbox402_study1a` | Flight tickets whose price fell or rose, once or week by week, to $… | ResearchBox | `researchbox.org/402` | 802 |
 | `researchbox3251_wa_b2` | Phone X, regular price $1000, for $300 or $900 if you add a phone l… | ResearchBox | `researchbox.org/3251` | 800 |
+| `researchbox1265_wa5` | A shoe company lets customers pay $20 less to wait a month longer o… | ResearchBox | `researchbox.org/1265` | 799 |
 | `researchbox547_study2` | A meal-planning service will send a parent and child trial meals to… | ResearchBox | `researchbox.org/547` | 791 |
+| `researchbox1265_study6` | A theatre lets customers wait longer in line to pay half, or pay do… | ResearchBox | `researchbox.org/1265` | 787 |
 | `researchbox755_study3` | Avery (and Blake) chose a side dish from 2 or from 6, seen alone or… | ResearchBox | `researchbox.org/755` | 785 |
+| `researchbox1265_study2` | Lyft or Uber lets airport riders wait 5 minutes more to save $5, or… | ResearchBox | `researchbox.org/1265` | 780 |
+| `researchbox1265_study4` | An amusement park lets customers wait longer to pay $10 less, or pa… | ResearchBox | `researchbox.org/1265` | 769 |
+| `researchbox1265_wa8` | A tax preparation company lets clients wait a month to pay $50 less… | ResearchBox | `researchbox.org/1265` | 764 |
 | `researchbox3938_ss1b` | Two medical charities, one with a working capital ratio of 0.8 and … | ResearchBox | `researchbox.org/3938` | 750 |
 | `researchbox231_study3` | A simulated month paid $100 daily or $700 weekly: how wealthy it fe… | ResearchBox | `researchbox.org/231` | 672 |
+| `researchbox783_supp2` | Restaurant A ranked 2nd of 8 or Restaurant B ranked 4th of 16 in it… | ResearchBox | `researchbox.org/783` | 649 |
+| `researchbox1265_wa4` | Uber and Lyft side by side, one letting riders wait 10 minutes more… | ResearchBox | `researchbox.org/1265` | 585 |
+| `researchbox783_study7` | A manager gives a bonus to Dave (2nd in a team of 8) or James (4th … | ResearchBox | `researchbox.org/783` | 585 |
+| `researchbox1749_study2a` | Working in an advertising agency: should each of eleven numbers be … | ResearchBox | `researchbox.org/1749` | 550 |
 | `researchbox547_study3` | A mother told to choose what best meets her child's needs in the mo… | ResearchBox | `researchbox.org/547` | 547 |
 | `ukds_6849_fertility_w4` ⚠ | Understanding Society Innovation Panel, experiment 9.9: expected fe… | UK Data Service | `UKDS SN 6849` | 532 |
 | `ukds_6849_twitter_consent_w15` ⚠ | Understanding Society Innovation Panel, experiment 9.33: consent to… | UK Data Service | `UKDS SN 6849` | 527 |
@@ -203,10 +220,14 @@
 | `researchbox1032_study2` | A potato chips maker, facing higher production costs, raises the pr… | ResearchBox | `researchbox.org/1032` | 301 |
 | `researchbox2562_study4_followup` | An orange juice maker, facing higher costs, raises the price, shrin… | ResearchBox | `researchbox.org/2562` | 300 |
 | `researchbox108_study4` | Shopping online for headphones, some labelled "Top Rated" and some … | ResearchBox | `researchbox.org/108` | 296 |
+| `researchbox783_study3` | Buy a water bottle ranked 2nd of 8 on one website or one ranked 4th… | ResearchBox | `researchbox.org/783` | 231 |
+| `researchbox1265_wa7` | Preordering $180 sneakers that can arrive a month later for $20 les… | ResearchBox | `researchbox.org/1265` | 200 |
+| `researchbox1265_wa2` | Customers wait and pay different amounts for a product, or a servic… | ResearchBox | `researchbox.org/1265` | 152 |
 | `researchbox231_s1` | Life simulator: drinks with a friend after being paid daily or week… | ResearchBox | `researchbox.org/231` | 146 |
 | `researchbox108_study1_us` | A new tablet that doubles as a laptop: 85% of consumers in the U.S.… | ResearchBox | `researchbox.org/108` | 101 |
 | `researchbox809_w3` | A business owner donates $100 this year or $2 every week to disaste… | ResearchBox | `researchbox.org/809` | 100 |
 | `researchbox108_study1_india` | A new tablet that doubles as a laptop: 85% of consumers in the Indi… | ResearchBox | `researchbox.org/108` | 99 |
+| `researchbox1265_wa1` | A shoe company could let customers pay $80 more to get sneakers a m… | ResearchBox | `researchbox.org/1265` | 96 |
 | `researchbox2562_study2a_pilot` | An olive spread maker, facing higher costs, cuts the olive oil in i… | ResearchBox | `researchbox.org/2562` | 50 |
 | `researchbox2562_study2b_pilot` | An orange juice maker, facing higher costs, cuts the orange juice i… | ResearchBox | `researchbox.org/2562` | 50 |
 | `researchbox2562_study5a_pilot` | A chocolate maker, facing higher costs, cuts the cocoa in its produ… | ResearchBox | `researchbox.org/2562` | 50 |
@@ -1789,6 +1810,19 @@ People see twenty past drives with a navigation app, short or long, all with the
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' Stata code (Study 8.do exclusions and its 2.2 main models, satisfaction index on Length and the conservative-point and range dummies): every coefficient, recomputed from the BUILT rows, equals the deposit's to 1e-9, N 888 people as the do file and Supplement 1 state, 4,440 answers (tests/test_gen_researchbox482.py); the paper itself was not read
 
+### `researchbox1265_study5`
+
+**A ride-hailing company lets airport riders wait 5 minutes more to save $5, or pay $5 more to save 5 minutes: how fair, and what its customers and owners are like (Study 5)**
+
+A ride-hailing policy to spend time or money: how fair, the firm's motive, and ten beliefs about its customers.
+
+- **Source** — ResearchBox, `researchbox.org/1265`
+- **Type** — 2 arms between people; 12 outcomes (ten later items narrate the fairness question as asked)
+- **Category** — economics/behavioural
+- **Rows** — 4,296 from 358 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 15039115
+- **Verified against** — paper: demographics, fairness, profit motive, control difference; Trupia & Shaddy 2024, J Consum Psychol, doi:10.1002/jcpy.1444; recomputed from the built rows (tests/test_gen_researchbox1265.py)
+
 ### `researchbox1032_study4`
 
 **A detergent maker, facing higher production costs, raises the price or cuts the net weight, saying so on the pack or not: fair or unfair? (Study 4)**
@@ -1945,6 +1979,19 @@ People see that a tablet's price fell from $399 or rose from $199 to $299, once 
 - **Licence** — CC BY 4.0
 - **Verified against** — no analysis script or published table in the deposit, so the reference is the deposit read column by column: the saturated logit of deferral from the BUILT rows equals the deposit's to 1e-12, and the prediction's cell means equal the deposit's, N 1,506 (tests/test_gen_researchbox402.py)
 
+### `researchbox166_study1c`
+
+**$20 in cash as a refund, a lottery prize or a pet-sitting payment: would you spend it on a $20 shirt, and how does the money feel? (Study 1c)**
+
+Whether $20 in cash received as a refund for a phone case is spent on a $20 shirt more freely than the same money as a lottery prize or pet-sitting pay, and how the money feels.
+
+- **Source** — ResearchBox, `researchbox.org/166`
+- **Type** — one factor, three levels (refund, lottery, payment), between people; buy yes/no plus four ratings
+- **Category** — economics/behavioural
+- **Rows** — 3,010 from 602 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 15032507) and ResearchBox's terms for every box ("All content posted to ResearchBox is under a CC By 4.0 License"). Read 10 Dec 2026.
+- **Verified against** — pre-registered buy rates and chi-squares (AsPredicted #62224) plus rating means, recomputed from the deposit's .sav by an independent route and matched by the built rows (tests/test_gen_researchbox166.py)
+
 ### `researchbox2562_study2a`
 
 **An olive spread maker, facing higher costs, raises the price, shrinks the pack or cuts the olive oil, saying so on the packaging or not: fair or unfair? (Study 2a)**
@@ -1983,6 +2030,19 @@ People see twenty past food delivery orders, the app's estimate (45 or 55 minute
 - **Rows** — 2,994 from 998 respondents
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' Stata code (Study 7.do exclusions and its 2.2 main models, each of the three accuracy items (percentages back to 0-100) on point, accurate and their interaction (+-0.5 contrasts)): every coefficient, recomputed from the BUILT rows, equals the deposit's to 1e-9, N 998 people as the do file and Supplement 1 state, 2,994 answers (tests/test_gen_researchbox482.py); the paper itself was not read
+
+### `researchbox783_study6`
+
+**A pizzeria ranked 2nd of 8 or 4th of 16 on Yelp, with or without being told how many restaurants it beats or trails: how good, enjoyable and likely (Study 6)**
+
+A pizzeria ranked 2nd of 8 or 4th of 16 on Yelp, sometimes with how many restaurants it beats or trails; people rate it and the list.
+
+- **Source** — ResearchBox, `researchbox.org/783`
+- **Type** — 2 (list) x 3 (framing) between people, 5 cells built; 3 pizzeria ratings and list quality (1-7)
+- **Category** — economics/behavioural
+- **Rows** — 2,984 from 746 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 19928609
+- **Verified against** — built rows reproduce the 5 printed cell means and SDs (section 9.2); with the deposit's sixth cell also the list-length and list-quality means
 
 ### `researchbox482_study8_accuracy`
 
@@ -2152,6 +2212,19 @@ The same simulated February as Study 4; people rate how easy or hard their incom
 - **Rows** — 2,112 from 528 respondents
 - **Licence** — CC BY 4.0
 - **Verified against** — the paper's Study 4 prediction-uncertainty simple effects from the BUILT rows: -16.87 under daily expenses and 4.24 under weekly expenses, as published (tests/test_gen_researchbox231.py)
+
+### `researchbox783_study1`
+
+**A hiring manager rates an internal candidate ranked #3 of 12 or #6 of 24 in her department, then a second candidate with the other rank, then chooses one (Study 1)**
+
+Managers rate Monica, ranked #3 of 12 or #6 of 24 by her manager, then Jessica with the other rank, then choose whom to hire.
+
+- **Source** — ResearchBox, `researchbox.org/783`
+- **Type** — rank between people; 3 ratings per candidate (1-7) in fixed order, then a binary choice
+- **Category** — work/family/gender
+- **Rows** — 2,107 from 301 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 19928609
+- **Verified against** — built rows reproduce every Study 1 figure in Barnea, Moon & Silverman (2026, OBHDP) section 4: N, age, % female, both composites with t, choice % and chi-square (tests/test_gen_researchbox783.py)
 
 ### `researchbox482_study1_accuracy`
 
@@ -2426,6 +2499,19 @@ People read that a potato chips maker whose costs have, or have not, increased r
 - **Licence** — CC BY 4.0
 - **Verified against** — the R script's Model1 (logit of unfair on the study's dummies) recomputed from the BUILT rows equals base R's output for the authors' code on the deposit, every coefficient to 1e-9 and SE to 1e-6, including the interaction, N 1,202 (tests/test_gen_researchbox1032.py)
 
+### `researchbox166_study2_posttest`
+
+**$20 earned on MTurk, received as a payment or as a refund for a returned T-shirt: how free is the money to spend? (Study 2 post-test)**
+
+Whether $20 earned on MTurk feels freer to spend when it arrives as a refund for a returned T-shirt than as a payment.
+
+- **Source** — ResearchBox, `researchbox.org/166`
+- **Type** — one factor, two levels, between people; three 1-7 ratings
+- **Category** — economics/behavioural
+- **Rows** — 1,188 from 396 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 15032507) and ResearchBox's terms for every box ("All content posted to ResearchBox is under a CC By 4.0 License"). Read 10 Dec 2026.
+- **Verified against** — pre-registered composite and t-test (AsPredicted #104092), recomputed from the deposit's .sav and matched by the built rows (tests/test_gen_researchbox166.py)
+
 ### `researchbox3299_s3`
 
 **Gym membership: a sure $5 off training or a 10% chance it is free, after a small or large membership discount (Study S3)**
@@ -2504,6 +2590,19 @@ A flight, a dentist visit or a pair of sneakers, each with something gone wrong,
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' R script (Study 9.r) re-run on the deposit with its exclusions: N and the mean Overall rating in all 48 first-domain cells outside the bookcase equal the BUILT rows', N 1,089 (337 bookcase-first people dropped by ruling; later domains not built) (tests/test_gen_researchbox196.py)
 
+### `researchbox1265_study1`
+
+**A company offers customers the option to spend time to save money, or money to save time: how fair, acceptable and justifiable (Study 1)**
+
+Is it fair for a company to let customers spend time to save money, or spend money to save time?
+
+- **Source** — ResearchBox, `researchbox.org/1265`
+- **Type** — 2 arms between people; fair, acceptable, justifiable
+- **Category** — economics/behavioural
+- **Rows** — 1,053 from 351 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 15039115
+- **Verified against** — paper Table 1: N, demographics, means and SDs, t; Trupia & Shaddy 2024, J Consum Psychol, doi:10.1002/jcpy.1444; recomputed from the built rows (tests/test_gen_researchbox1265.py)
+
 ### `researchbox1032_study1`
 
 **A chocolate maker and an orange juice maker, facing higher production costs, raise the price or shrink the product: acceptable or unfair? (Study 1)**
@@ -2516,6 +2615,32 @@ People read that a chocolate maker and an orange juice maker, facing higher prod
 - **Rows** — 1,002 from 501 respondents
 - **Licence** — CC BY 4.0
 - **Verified against** — the R script's Model1 (logit of unfair on the study's dummies) recomputed from the BUILT rows equals base R's output for the authors' code on the deposit, every coefficient to 1e-9 and SE to 1e-6 for both products, N 501 (tests/test_gen_researchbox1032.py)
+
+### `researchbox1265_wa3`
+
+**A company offers customers the option to spend time to save money, or money to save time: does it change willingness to recommend, buy and pay (Study WA3)**
+
+A time-or-money policy and willingness to recommend, buy and pay.
+
+- **Source** — ResearchBox, `researchbox.org/1265`
+- **Type** — 2 arms between people; three outcomes
+- **Category** — economics/behavioural
+- **Rows** — 981 from 327 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 15039115
+- **Verified against** — authors' SPSS re-run on the raw deposit; Trupia & Shaddy 2024, J Consum Psychol, doi:10.1002/jcpy.1444; recomputed from the built rows (tests/test_gen_researchbox1265.py)
+
+### `researchbox1265_study3`
+
+**Sneakers, a restaurant or a salon lets customers wait longer to pay less, pay more to wait less, or choose either from a list: how fair (Study 3)**
+
+A sneakers, restaurant or salon policy to spend time or money, or both options listed: how fair.
+
+- **Source** — ResearchBox, `researchbox.org/1265`
+- **Type** — 3 x 3 between people plus list order (12 arms); fairness
+- **Category** — economics/behavioural
+- **Rows** — 976 from 976 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 15039115
+- **Verified against** — paper: demographics, means and SDs, baseline marginal mean; Trupia & Shaddy 2024, J Consum Psychol, doi:10.1002/jcpy.1444; recomputed from the built rows (tests/test_gen_researchbox1265.py)
 
 ### `researchbox2057_study4a`
 
@@ -2608,6 +2733,19 @@ People shopping for Phone X, regular price $1000, read that it is $300 or $900 i
 - **Licence** — CC BY 4.0
 - **Verified against** — Web Appendix B2's internal reference price by discount, $731.93 (216.47) and $818.19 (195.30), recomputed from the BUILT rows with the authors' one 3 SD exclusion applied (kept in the rows), N 400 (399 in the paper) (tests/test_gen_researchbox3251.py)
 
+### `researchbox1265_wa5`
+
+**A shoe company lets customers pay $20 less to wait a month longer or take a shorter-lived version, or $20 more for the reverse: how fair (Study WA5)**
+
+Paying more or less for time versus for quality, for sneakers: how fair.
+
+- **Source** — ResearchBox, `researchbox.org/1265`
+- **Type** — 2 x 2 between people; fairness
+- **Category** — economics/behavioural
+- **Rows** — 799 from 799 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 15039115
+- **Verified against** — authors' SPSS re-run on the raw deposit; Trupia & Shaddy 2024, J Consum Psychol, doi:10.1002/jcpy.1444; recomputed from the built rows (tests/test_gen_researchbox1265.py)
+
 ### `researchbox547_study2`
 
 **A meal-planning service will send a parent and child trial meals to eat together: after choosing the child's meal, the parent is told they can or cannot share theirs, and picks one of eight grown-up's meals (Study 2)**
@@ -2621,6 +2759,19 @@ Parents go through the order page of an invented meal-planning service that will
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' SPSS syntax (Study 2 #80516 syntax.sps: FullSampleFilter, LOGISTIC REGRESSION CFS_1Unh0Hthy on share1_not0): its coefficients, recomputed from the BUILT rows (unhealthy read from the chosen option's words), equal the deposit's to 1e-9 (share +0.444 on the 791 built people; +0.439 on the authors' 792), and every arm's count of unhealthy choices agrees (tests/test_gen_researchbox547.py); the paper was not read
 
+### `researchbox1265_study6`
+
+**A theatre lets customers wait longer in line to pay half, or pay double to wait half as long, said or not to be a not-for-profit: how fair (Study 6)**
+
+A theatre's policy to spend time or money, described as not-for-profit or not: how fair.
+
+- **Source** — ResearchBox, `researchbox.org/1265`
+- **Type** — 2 x 2 between people; fairness
+- **Category** — economics/behavioural
+- **Rows** — 787 from 787 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 15039115
+- **Verified against** — paper: demographics, four cell means; Trupia & Shaddy 2024, J Consum Psychol, doi:10.1002/jcpy.1444; recomputed from the built rows (tests/test_gen_researchbox1265.py)
+
 ### `researchbox755_study3`
 
 **Avery (and Blake) chose a side dish from 2 or from 6, seen alone or side by side: how much do they like it? (Study 3)**
@@ -2633,6 +2784,45 @@ People read that Avery (and, side by side, Blake) chose a side dish from a set o
 - **Rows** — 785 from 587 respondents
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' Study 3 .do file, run on the deposit and recomputed from the BUILT rows: liking by evaluation mode x set size (N, mean, SD) and the OLS of liking on set size, evaluation mode, their interaction and reason, equal to 1e-10, N 587 (no paper table was reachable) (tests/test_gen_researchbox755.py)
+
+### `researchbox1265_study2`
+
+**Lyft or Uber lets airport riders wait 5 minutes more to save $5, or pay $5 more to save 5 minutes: how fair, and a $50 card for it or a $20 Amazon card (Study 2)**
+
+A Lyft or Uber airport policy to wait or pay: how fair, plus a real choice of a $50 company gift card or a $20 Amazon card.
+
+- **Source** — ResearchBox, `researchbox.org/1265`
+- **Type** — 2 x 2 between people; fairness and a real card choice
+- **Category** — economics/behavioural
+- **Rows** — 780 from 390 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 15039115
+- **Verified against** — paper: demographics, means and SDs, choice counts and odds ratio; Trupia & Shaddy 2024, J Consum Psychol, doi:10.1002/jcpy.1444; recomputed from the built rows (tests/test_gen_researchbox1265.py)
+
+### `researchbox1265_study4`
+
+**An amusement park lets customers wait longer to pay $10 less, or pay $10 more to wait less, standing in line or coming back later: how fair (Study 4)**
+
+An amusement park policy to queue or pay, when time is or is not costly: how fair.
+
+- **Source** — ResearchBox, `researchbox.org/1265`
+- **Type** — 2 x 2 between people; fairness
+- **Category** — economics/behavioural
+- **Rows** — 769 from 769 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 15039115
+- **Verified against** — paper: demographics, marginal means, SDs; Trupia & Shaddy 2024, J Consum Psychol, doi:10.1002/jcpy.1444; recomputed from the built rows (tests/test_gen_researchbox1265.py)
+
+### `researchbox1265_wa8`
+
+**A tax preparation company lets clients wait a month to pay $50 less, or pay $50 more to have returns filed the next day, in tax season or not: how fair (Study WA8)**
+
+A tax preparer's policy to spend time or money, in tax season or not: how fair.
+
+- **Source** — ResearchBox, `researchbox.org/1265`
+- **Type** — 2 x 2 between people; fairness
+- **Category** — economics/behavioural
+- **Rows** — 764 from 764 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 15039115
+- **Verified against** — authors' SPSS re-run on the raw deposit; Trupia & Shaddy 2024, J Consum Psychol, doi:10.1002/jcpy.1444; recomputed from the built rows (tests/test_gen_researchbox1265.py)
 
 ### `researchbox3938_ss1b`
 
@@ -2659,6 +2849,58 @@ People watch a simulated February, paid $100 every day or $700 every week with t
 - **Rows** — 672 from 112 respondents
 - **Licence** — CC BY 4.0
 - **Verified against** — the paper's Study 3 subjective-wealth index from the BUILT rows: 44.40 (SD 25.55) daily v 34.57 (24.17) weekly, N = 112, all as published; swapping the pay factor breaks it (tests/test_gen_researchbox231.py)
+
+### `researchbox783_supp2`
+
+**Restaurant A ranked 2nd of 8 or Restaurant B ranked 4th of 16 in its neighbourhood, with or without their shared percentile (Supplemental Study 2)**
+
+People compare a restaurant ranked 2nd of 8 with one ranked 4th of 16, with or without being told both sit at the same percentile.
+
+- **Source** — ResearchBox, `researchbox.org/783`
+- **Type** — percentile sentence between people (Restaurant A = 2nd of 8 only); 1-7 preference
+- **Category** — economics/behavioural
+- **Rows** — 649 from 649 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 19928609
+- **Verified against** — built rows plus the deposit's other half reproduce t(650) = 10.97 and t(648) = 2.28 (section 10.2)
+
+### `researchbox1265_wa4`
+
+**Uber and Lyft side by side, one letting riders wait 10 minutes more to save $25 and the other pay $25 more to save 10 minutes: how fair each is, and which $50 gift card (Study WA4)**
+
+Uber and Lyft with opposite time-or-money policies: fairness of each and a real $50 gift card choice.
+
+- **Source** — ResearchBox, `researchbox.org/1265`
+- **Type** — 4 list orders between people; two ratings and a real choice
+- **Category** — economics/behavioural
+- **Rows** — 585 from 195 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 15039115
+- **Verified against** — authors' SPSS re-run (N 195, difference score, choice share); Trupia & Shaddy 2024, J Consum Psychol, doi:10.1002/jcpy.1444; recomputed from the built rows (tests/test_gen_researchbox1265.py)
+
+### `researchbox783_study7`
+
+**A manager gives a bonus to Dave (2nd in a team of 8) or James (4th in a team of 16), shown as absolute ranks or as percentiles (Study 7)**
+
+Managers choose whether Dave (2nd in a team of 8) or James (4th in a team of 16) gets a bonus, from ranks shown as absolute ranks or as percentiles, then judge which employee and team is better.
+
+- **Source** — ResearchBox, `researchbox.org/783`
+- **Type** — rank format between people (the printed layout only: Dave first, team of 8 first); binary choice, then two 1-6 judgements
+- **Category** — work/family/gender
+- **Rows** — 585 from 195 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 19928609
+- **Verified against** — built rows plus the deposit's 605 unbuilt-layout rows reproduce section 10.2: choice percentages, four means and SDs, t 3.58
+
+### `researchbox1749_study2a`
+
+**Working in an advertising agency: should each of eleven numbers be shown in an ad as a digit or as a word? (Study 2a)**
+
+Imagining they work in an advertising agency, people see each of eleven numbers as a digit and as a word (2 / Two ... 47 / Forty-seven) and pick which feels like the intuitively correct way to present a number in an ad.
+
+- **Source** — ResearchBox, `researchbox.org/1749`
+- **Type** — within person, no randomisation: 11 numbers, one screen each, everyone answers all 11; binary choice, 0 = digit, 1 = word; 50 people
+- **Category** — moral/social/cognition
+- **Rows** — 550 from 50 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 15039544
+- **Verified against** — the authors' own count_digits column in Study 2a.sav, reproduced person by person from the built rows (50/50 exact); paper paywalled (tests/test_gen_researchbox1749.py)
 
 ### `researchbox547_study3`
 
@@ -2829,6 +3071,45 @@ People imagine shopping online for headphones, some labelled "Top Rated" and som
 - **Licence** — CC BY 4.0
 - **Verified against** — Table A1 of the box's item means and SDs, relative cue diagnosticity (mean of the two items) 2.88 (1.75), recomputed from the BUILT rows to the printed precision, N 148 (tests/test_gen_researchbox108.py)
 
+### `researchbox783_study3`
+
+**Buy a water bottle ranked 2nd of 8 on one website or one ranked 4th of 20 on another (Study 3)**
+
+People choose between a water bottle ranked 2nd of 8 on one website and one ranked 4th of 20 on another.
+
+- **Source** — ResearchBox, `researchbox.org/783`
+- **Type** — one presentation order (2nd of 8 first); binary choice
+- **Category** — economics/behavioural
+- **Rows** — 231 from 231 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 19928609
+- **Verified against** — built rows plus the deposit's other order reproduce the paper's 57.18% and chi-square 9.04 (section 6.2)
+
+### `researchbox1265_wa7`
+
+**Preordering $180 sneakers that can arrive a month later for $20 less, or $160 sneakers that can arrive a month sooner for $20 more: would you switch (Study WA7)**
+
+Preordering sneakers: switch to a slower and cheaper or a faster and dearer option?
+
+- **Source** — ResearchBox, `researchbox.org/1265`
+- **Type** — 2 arms between people; yes/no
+- **Category** — economics/behavioural
+- **Rows** — 200 from 200 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 15039115
+- **Verified against** — paper: 39% vs 28%, $168 vs $166 revenue per customer; Trupia & Shaddy 2024, J Consum Psychol, doi:10.1002/jcpy.1444; recomputed from the built rows (tests/test_gen_researchbox1265.py)
+
+### `researchbox1265_wa2`
+
+**Customers wait and pay different amounts for a product, or a service: is it fairer to let them spend time to save money, or money to save time (Study WA2, pilot)**
+
+A product or a service: is it fairer to let customers spend time or money (pilot)?
+
+- **Source** — ResearchBox, `researchbox.org/1265`
+- **Type** — 2 arms between people; which is fairer
+- **Category** — economics/behavioural
+- **Rows** — 152 from 152 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 15039115
+- **Verified against** — authors' Stata re-run on the raw deposit; Trupia & Shaddy 2024, J Consum Psychol, doi:10.1002/jcpy.1444; recomputed from the built rows (tests/test_gen_researchbox1265.py)
+
 ### `researchbox231_s1`
 
 **Life simulator: drinks with a friend after being paid daily or weekly (Supplemental Study 1)**
@@ -2880,6 +3161,19 @@ Indian consumers, in English, read that 85% of consumers in the India market who
 - **Rows** — 99 from 99 respondents
 - **Licence** — CC BY 4.0
 - **Verified against** — Table A1 of the box's item means and SDs, WTP 20106.39 (12252.44) INR, recomputed from the BUILT rows to the printed precision, and each cue's mean equal to the deposit's, N 99 (tests/test_gen_researchbox108.py)
+
+### `researchbox1265_wa1`
+
+**A shoe company could let customers pay $80 more to get sneakers a month sooner, or wait a month to pay $80 less: which option is most fair (Study WA1, pilot)**
+
+Sneakers: which of two time-or-money options is fairer, with the options in either order (pilot).
+
+- **Source** — ResearchBox, `researchbox.org/1265`
+- **Type** — 2 arms (option order) between people; 1-7
+- **Category** — economics/behavioural
+- **Rows** — 96 from 96 respondents
+- **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 15039115
+- **Verified against** — authors' Stata re-run on the raw deposit; Trupia & Shaddy 2024, J Consum Psychol, doi:10.1002/jcpy.1444; recomputed from the built rows (tests/test_gen_researchbox1265.py)
 
 ### `researchbox2562_study2a_pilot`
 
@@ -3138,11 +3432,11 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 | Category | UK | US (TESS) | Rows |
 |---|---|---|---|
 | cross-national | 0 | 1 | 3,053 |
-| economics/behavioural | 109 | 22 | 735,886 |
+| economics/behavioural | 127 | 22 | 756,186 |
 | health communication | 1 | 20 | 265,758 |
-| moral/social/cognition | 25 | 31 | 660,390 |
+| moral/social/cognition | 26 | 31 | 660,940 |
 | political identity/polarisation | 5 | 33 | 420,861 |
 | political preferences/policy | 19 | 44 | 683,422 |
 | survey methodology | 21 | 20 | 368,037 |
-| work/family/gender | 11 | 29 | 388,419 |
+| work/family/gender | 13 | 29 | 391,111 |
 

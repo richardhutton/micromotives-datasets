@@ -1,6 +1,6 @@
 # Email — ResearchBox 3256 (antibiotic messaging): asking for the survey wording
 
-**Status: SENT 10 Dec 2026 by rich (awaiting reply).**
+**Status: SENT 10 Dec 2026; BOUNCED (first author's mailbox no longer accepts mail). Study dropped (rich).**
 
 Why: the box holds the data, the outcome questions and the pre-registration, but not the
 stimulus (the sinusitis scenario and the doctor's message in each of the five arms). Building
