@@ -62,6 +62,26 @@ QUERIES = [
     '"vignette experiment" OR "factorial survey"',
     '"framing experiment"',
     '"list experiment"',
+    # Pricing and consumer topics (rich, 10 Dec 2026: "some more studies would be cool").
+    # The method words above never named a price, a label or a shop.
+    '"willingness to pay" AND experiment',
+    '"pricing experiment" OR "price experiment" OR "price framing" OR "partitioned pricing"',
+    '"consumer experiment" OR "consumer behaviour" AND experiment',
+    '"consumer behavior" AND experiment',
+    '"front-of-pack" OR "nutrition label" OR "food label" OR "warning label"',
+    '"eco-label" OR ecolabel OR "sustainability label" OR "carbon label"',
+    '"product choice" OR "purchase intention" AND experiment',
+    '"marketing experiment" OR "advertising experiment"',
+    "nudge AND (consumer OR shopping OR supermarket)",
+    '(discount OR promotion OR "price increase") AND "online experiment"',
+    # Seven more topics (rich, 10 Dec 2026), each worded to require an experiment.
+    '("message framing" OR "message testing" OR "letter experiment") AND experiment',
+    '(donation OR "charitable giving" OR fundraising) AND experiment',
+    '(pension OR savings OR insurance OR "financial decision") AND "survey experiment"',
+    '(hiring OR "job advert" OR recruitment OR "pay transparency") AND experiment',
+    '("electric vehicle" OR "heat pump" OR "smart meter" OR flying) AND experiment',
+    '("algorithm aversion" OR "trust in AI" OR chatbot) AND experiment',
+    '(misinformation OR "fake news" OR headline) AND "survey experiment"',
 ]
 
 OPEN_LICENCES = ("cc-by-4", "cc-by-3", "cc-by-sa", "cc-zero", "cc0", "odc-by")
