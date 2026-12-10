@@ -2,16 +2,16 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**228 studies (385 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 31 UK (CC0, redistributable), 1 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 115 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**229 studies (391 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 31 UK (CC0, redistributable), 1 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 121 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
 | UK — Harvard Dataverse (CC0) | 15 | 31 | 306,752 | **yes, CC0 1.0** |
 | UK — Harvard Dataverse (licence-restricted) | 1 | 1 | 13,268 | **no** — see each experiment's own licence note |
 | UK — UK Data Service (End User Licence) | 23 | 38 | 372,831 | **no** — UKDS End User Licence |
-| Zenodo, Figshare, ResearchBox and open OSF | 28 | 115 | 369,268 | per record — see each experiment's licence |
+| Zenodo, Figshare, ResearchBox and open OSF | 29 | 121 | 418,266 | per record — see each experiment's licence |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **228** | **385** | **3,476,828** | |
+| **Total** | **229** | **391** | **3,525,826** | |
 
 ---
 
@@ -28,6 +28,7 @@
 | `researchbox2146_donation` | Would you donate your bonus to Against Malaria Foundation? Appeals … | ResearchBox | `researchbox.org/2146` | 28,920 |
 | `del_panel_w4_climate_harm_stories` | Development Engagement Lab, Panel Great Britain wave 4 (2022): clim… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 28,109 |
 | `del_panel_w4_cost_of_living` | Development Engagement Lab, Panel Great Britain wave 4 (2022): cost… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 24,024 |
+| `manylabs1_imagined_contact` | Imagined contact: imagine meeting a Muslim stranger, or a walk outd… | OSF | `osf.io/wx7ck` | 22,167 |
 | `ukds_6849_vig_flexstigma_w16` ⚠ | Understanding Society Innovation Panel, experiment 9.39: measuring … | UK Data Service | `UKDS SN 6849` | 17,656 |
 | `del_sandbox_jul2020_global_goals` | Development Engagement Lab, Sandbox Great Britain July 2020: global… | Harvard Dataverse | `doi:10.7910/DVN/LLM8VW` | 15,888 |
 | `ukds_6849_automation_w14` ⚠ | Understanding Society Innovation Panel, experiment 9.30: intentions… | UK Data Service | `UKDS SN 6849` | 15,020 |
@@ -72,10 +73,15 @@
 | `del_panel_w4_east_africa_drought` | Development Engagement Lab, Panel Great Britain wave 4 (2022): East… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 5,796 |
 | `ukds_6849_nrp_w10_contact` ⚠ | Understanding Society Innovation Panel, experiment 9.23: how often … | UK Data Service | `UKDS SN 6849` | 5,690 |
 | `manylabs2_hsee` | A friend's goodbye gift: a pricey wool scarf from a cheap range or … | OSF | `osf.io/8cd4r` | 5,688 |
+| `manylabs1_sunk_cost` | Sunk cost: a football ticket paid for or received free, on a freezi… | OSF | `osf.io/wx7ck` | 5,542 |
+| `manylabs1_gain_loss_framing` | Gain versus loss framing: the unusual disease expected to kill 600 … | OSF | `osf.io/wx7ck` | 5,491 |
 | `zenodo6572717` | CUPID (Ireland, Feb 2021): parents choose between two health servic… | Zenodo | `doi:10.5281/zenodo.6572717` | 5,400 |
+| `manylabs1_anchoring_everest` | Anchoring: Mount Everest is taller than a low figure or shorter tha… | OSF | `osf.io/wx7ck` | 5,364 |
 | `researchbox809_study4` | A financial services company's donation campaign, $6 million once o… | ResearchBox | `researchbox.org/809` | 5,334 |
 | `PZB01G` | For and Against Brexit: A Survey Experiment of the Impact of Campai… | Harvard Dataverse | `doi:10.7910/DVN/PZB01G` | 5,333 |
 | `researchbox124_study6e` | Choices between gambles (coins, dice, cards): X against an option t… | ResearchBox | `researchbox.org/124` | 5,297 |
+| `manylabs1_gamblers_fallacy` | Retrospective gambler's fallacy: a man rolls three sixes, or two si… | OSF | `osf.io/wx7ck` | 5,235 |
+| `manylabs1_category_scales` | Low versus high category scales: hours of television a day, answere… | OSF | `osf.io/wx7ck` | 5,199 |
 | `ukds_6849_vig_housework_w6` ⚠ | Understanding Society Innovation Panel, experiment 9.10: measuring … | UK Data Service | `UKDS SN 6849` | 5,081 |
 | `researchbox3251_wa_b4` | Headphones at $179.99, 30% off if you meet one of twelve conditions… | ResearchBox | `researchbox.org/3251` | 5,040 |
 | `researchbox809_study3` | A fashion retailer pledges $6 million in 2024 or $500,000 every mon… | ResearchBox | `researchbox.org/809` | 5,004 |
@@ -1367,6 +1373,19 @@ Would people give their £1 or $1 study bonus to Against Malaria Foundation when
 - **Licence** — CC BY 4.0
 - **Verified against** — donation rates by message on the authors' 2,894 (their R cleaning) equal their published figures, 49/55/52/56/52/56%, and the 9.3-point photograph effect; the built rows equal the deposit's photograph-free half exactly, cell by cell, for donations and every rating (tests/test_gen_researchbox2146.py)
 
+### `manylabs1_imagined_contact`
+
+**Imagined contact: imagine meeting a Muslim stranger, or a walk outdoors, then intentions to interact with Muslims (Many Labs 1)**
+
+Imagine meeting a Muslim stranger, or a walk outdoors, then four intentions to interact with Muslims or learn about Islam.
+
+- **Source** — OSF, `osf.io/wx7ck`
+- **Type** — between people, 2 arms, four 1-9 items
+- **Category** — moral/social/cognition
+- **Rows** — 22,167 from 5,549 respondents
+- **Licence** — CC0 1.0 Universal
+- **Verified against** — Many Labs 1 per-site table ML-_Summary_Statistics.xlsx (OSF component rn4ue), at all 29 kept sites, recomputed from the built rows (tests/test_gen_manylabs1.py): Imagined Contact sheet, N and mean per site, exact.
+
 ### `researchbox809_study5b`
 
 **A business owner donates to disaster relief, $100, $2,500 or $500,000 this year, or $2, $50 or $10,000 every week: how much would you admire the business, and would you like a social media post about it? (Study 5b)**
@@ -1510,6 +1529,32 @@ A friend's goodbye gift is a $90 wool scarf from a $10-$100 range or a $110 wool
 - **Licence** — CC0 1.0 Universal
 - **Verified against** — Many Labs 2 Global RESULTS.csv for KeyTable Hsee.1 (Ns, means, SDs, Welch t, df), reproduced from the built rows with the KeyTable's X > 0 rule applied plus the deposit's non-English answers; per-site distributions equal the authors' Global CLEAN_CASE file apart from the 40 kept zeros (tests/test_gen_manylabs2.py)
 
+### `manylabs1_sunk_cost`
+
+**Sunk cost: a football ticket paid for or received free, on a freezing day; go to the game or stay at home? (Many Labs 1)**
+
+A football ticket paid for or received free from a friend, on a freezing day; how likely to go to the game.
+
+- **Source** — OSF, `osf.io/wx7ck`
+- **Type** — between people, 2 arms, one 1-9 rating; 29 English-language sites incl. LSE
+- **Category** — economics/behavioural
+- **Rows** — 5,542 from 5,542 respondents
+- **Licence** — CC0 1.0 Universal
+- **Verified against** — Many Labs 1 per-site table ML-_Summary_Statistics.xlsx (OSF component rn4ue), at all 29 kept sites, recomputed from the built rows (tests/test_gen_manylabs1.py): Sunk Costs sheet, N/mean/SD per site, exact.
+
+### `manylabs1_gain_loss_framing`
+
+**Gain versus loss framing: the unusual disease expected to kill 600 people, two programs described in lives saved or lives lost (Many Labs 1)**
+
+The unusual disease expected to kill 600 people, with the two programs described as lives saved or lives lost; choose the certain or the risky program. The country named is each site's own (the UK at LSE).
+
+- **Source** — OSF, `osf.io/wx7ck`
+- **Type** — between people, 2 frames x 4 site countries (country not randomised), one binary choice
+- **Category** — economics/behavioural
+- **Rows** — 5,491 from 5,491 respondents
+- **Licence** — CC0 1.0 Universal
+- **Verified against** — Many Labs 1 per-site table ML-_Summary_Statistics.xlsx (OSF component rn4ue), at all 29 kept sites, recomputed from the built rows (tests/test_gen_manylabs1.py): Gain_Loss sheet, four counts per site, exact.
+
 ### `zenodo6572717`
 
 **CUPID (Ireland, Feb 2021): parents choose between two health services for an unwell child (paired-choice DCE)**
@@ -1522,6 +1567,19 @@ Parents of a child under 16 in Ireland imagine their youngest child has been unw
 - **Rows** — 5,400 from 450 respondents
 - **Licence** — CC BY 4.0 (cc-by-4.0)
 - **Verified against** — the paper's Table 3 conditional logit (Nicholson et al., Health Expectations 26(5), 2023): all nine coefficients and odds ratios, the log likelihood (-3537) and N (10,800) reproduced from the built rows, and task 1 matches the paper's Figure 1 screenshot exactly (tests/test_gen_zenodo6572717.py)
+
+### `manylabs1_anchoring_everest`
+
+**Anchoring: Mount Everest is taller than a low figure or shorter than a high one; how tall is it? (Many Labs 1)**
+
+Told Mount Everest is taller than a low figure or shorter than a high one, people estimate its height (in feet, or meters at the Canadian sites and HELP).
+
+- **Source** — OSF, `osf.io/wx7ck`
+- **Type** — between people, 2 anchors x 2 unit versions (units not randomised), one typed estimate (answers above 100,000 ft / 30,000 m dropped, rich 10 Dec 2026)
+- **Category** — moral/social/cognition
+- **Rows** — 5,364 from 5,364 respondents
+- **Licence** — CC0 1.0 Universal
+- **Verified against** — Many Labs 1 per-site table ML-_Summary_Statistics.xlsx (OSF component rn4ue), at all 29 kept sites, recomputed from the built rows (tests/test_gen_manylabs1.py): Anchoring3 sheet, N per arm at the 26 feet sites exact (with the authors' 19 extra parses); every value the authors kept equals ours.
 
 ### `researchbox809_study4`
 
@@ -1548,6 +1606,32 @@ People choose between small gambles described in words (a dollar amount won by f
 - **Rows** — 5,297 from 164 respondents
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' R code (UVExp6ecleaning.Rmd, UVExp6e.Rmd): their cleaning rules applied to the raw export reproduce Data/UVExp6e.csv (6,160 rows) row for row, and applied to the BUILT rows reproduce the same file restricted to the 164 built people; the pre-registered test gives 0.05568182, t = 3.375, df 175 on the authors' 176 (their recorded values) and 0.0582317 on the built 164, equal to their file for the same people (tests/test_gen_researchbox124.py); no paper named in the deposit
+
+### `manylabs1_gamblers_fallacy`
+
+**Retrospective gambler's fallacy: a man rolls three sixes, or two sixes and a three; how many times had he rolled before? (Many Labs 1)**
+
+A man rolls three sixes, or two sixes and a three; how many times had he rolled before you walked by.
+
+- **Source** — OSF, `osf.io/wx7ck`
+- **Type** — between people, 2 arms, one typed count (answers above 1,000 dropped, rich 10 Dec 2026)
+- **Category** — moral/social/cognition
+- **Rows** — 5,235 from 5,235 respondents
+- **Licence** — CC0 1.0 Universal
+- **Verified against** — Many Labs 1 per-site table ML-_Summary_Statistics.xlsx (OSF component rn4ue), at all 29 kept sites, recomputed from the built rows (tests/test_gen_manylabs1.py): Gambler's Fallacy sheet, N/mean/SD per site, exact under the authors' sqrt, trim and grouping rules.
+
+### `manylabs1_category_scales`
+
+**Low versus high category scales: hours of television a day, answered on a low-range or a high-range set of options (Many Labs 1)**
+
+Hours of television a day, answered on a low-range or a high-range set of six options.
+
+- **Source** — OSF, `osf.io/wx7ck`
+- **Type** — between people, 2 option sets, one 6-point answer
+- **Category** — survey methodology
+- **Rows** — 5,199 from 5,199 respondents
+- **Licence** — CC0 1.0 Universal
+- **Verified against** — Many Labs 1 per-site table ML-_Summary_Statistics.xlsx (OSF component rn4ue), at all 29 kept sites, recomputed from the built rows (tests/test_gen_manylabs1.py): Scales sheet, four counts per site, exact.
 
 ### `researchbox3251_wa_b4`
 
@@ -3054,11 +3138,11 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 | Category | UK | US (TESS) | Rows |
 |---|---|---|---|
 | cross-national | 0 | 1 | 3,053 |
-| economics/behavioural | 107 | 22 | 724,853 |
+| economics/behavioural | 109 | 22 | 735,886 |
 | health communication | 1 | 20 | 265,758 |
-| moral/social/cognition | 22 | 31 | 627,624 |
+| moral/social/cognition | 25 | 31 | 660,390 |
 | political identity/polarisation | 5 | 33 | 420,861 |
 | political preferences/policy | 19 | 44 | 683,422 |
-| survey methodology | 20 | 20 | 362,838 |
+| survey methodology | 21 | 20 | 368,037 |
 | work/family/gender | 11 | 29 | 388,419 |
 
