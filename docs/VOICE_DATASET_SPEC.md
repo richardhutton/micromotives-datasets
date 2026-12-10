@@ -285,6 +285,35 @@ quote: persona and question in, the person's own reason out.
 This is the one paid step, now about 19,000 BNC rows. It runs only after rich approves a dollar
 figure.
 
+### Step 5b: Punctuating BNC targets (voice-v7, rich, 10 December)
+
+BNC2014 is transcribed with question marks and nothing else, so up to v6 every BNC target was
+one unbroken stream of words while its frontier version was punctuated, and the voice model
+learned to turn sentences into a stream. About a fifth of targets also stopped part-way through
+a sentence, where an interruption or a long pause broke the turn, and the frontier version
+copied the broken end, so the model learned to trail off. rich saw both in chat on 9 December.
+
+`scripts/voice_punctuate.py` fixes both, after Step 5 and before export:
+
+- Claude Haiku 5.5 adds full stops, commas, question marks, exclamation marks and capitals to
+  each target, and names its last sentence if that sentence is unfinished.
+- Code rebuilds the target from the transcript's own words and takes only Haiku's marks and
+  capitals, so no word can change; where Haiku altered a word (its to it's) the transcript's
+  word stays. More than three altered words fails the row. Any other mark (dashes, colons,
+  quotation marks) is dropped unless the transcript already had it.
+- An unfinished last sentence is cut off, back to the sentence end before it. Haiku is only
+  believed when it left that sentence open: in the pilot, every "unfinished" sentence it had
+  itself closed with a full stop or question mark was complete ("What do you want?"). A row with
+  under 10 words left is dropped.
+- A cut row's frontier version is written again from the shorter text, through the same batch,
+  Jev check and word guards as Step 5 (`voice_bland_batch.py --set trim`).
+- `text` is the punctuated target; `text_raw` keeps the transcript as it was. A row whose
+  punctuation fails twice gives no example, so no target goes out unpunctuated.
+
+Pilot (40 rows): every row passed after the rebuild, and 6 were cut, at least 5 of them
+plainly broken off ("Is it", "That was a Scotch something on the inside to"). Asking Haiku to
+leave unfinished sentences open made it cut complete ones too, so that wording was dropped.
+
 ## Step 6: Output rows
 
 One JSON line per text, same schema for both sources. `\n` inside `prior` is a line break

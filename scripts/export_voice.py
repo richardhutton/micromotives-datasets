@@ -2,8 +2,8 @@
 
     uv run scripts/export_voice.py
 
-Reads data/processed/voice/bnc_blanded.jsonl (BNC rows with frontier versions;
-scripts/voice_bland_batch.py merge), extra_blanded.jsonl (voice-v6: the short BNC pieces,
+Reads data/processed/voice/bnc_blanded_v7.jsonl (BNC rows with frontier versions;
+scripts/voice_bland_batch.py merge), extra_blanded_v7.jsonl (voice-v6: the short BNC pieces,
 eval_full and the BES frontier versions; merge --set extra) and bes_rows.jsonl, and writes
 data/processed/voice/export/ (gitignored):
 
@@ -46,7 +46,7 @@ import voice_bland_batch as vbb
 REPO = Path(__file__).resolve().parents[1]
 VOICE = REPO / "data" / "processed" / "voice"
 OUT = VOICE / "export"
-VERSION = "voice-v6"
+VERSION = "voice-v7"
 CODE = re.compile(r"^(S\d{4}|UNK[A-Z]+): ", re.M)
 
 
@@ -55,8 +55,10 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
 
 
 def row_key(row: dict[str, Any]) -> str:
+    """A row's id and dropout seed. voice-v7 keys a BNC row on its transcript as it was
+    (`text_raw`), so punctuating a target leaves its id and persona fields as in v6."""
     key = "|".join(
-        str(row.get(k))
+        str(row.get("text_raw", row["text"]) if k == "text" else row.get(k))
         for k in ("source", "speaker_id", "conversation_id", "turns", "wave", "question", "text")
     )
     return hashlib.sha256(key.encode()).hexdigest()
@@ -109,6 +111,9 @@ def check(exs: list[dict[str, Any]]) -> None:
         assert "None" not in block and ": \n" not in block + "\n", f"blank in persona {e['id']}"
         if e["source"] == "bnc":
             assert e["task"] == "speak" and f"\n{vf.FRONTIER_LABEL} " in p, e["id"]
+            # voice-v7: every BNC target was punctuated; an unpunctuated one is a row that
+            # missed the pass (the transcripts themselves carry question marks only).
+            assert any(c in e["target"] for c in ".,!"), f"unpunctuated BNC target {e['id']}"
             assert "\nConversation:" not in p and "\nSpeaker " not in p, e["id"]
             assert e["length"] in ("short", "long"), e["id"]
         if e["source"] == "bes":
@@ -129,8 +134,10 @@ def load() -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[dict[str, A
     short pieces; eval_full: the extra set's eval_full rows, long and short, each with its
     frontier version where it passed. BES: every row, with a frontier version where one was
     written and passed; train rows of the held-out questions are dropped."""
-    bnc = read_jsonl(VOICE / "bnc_blanded.jsonl")
-    extra = read_jsonl(VOICE / "extra_blanded.jsonl")
+    # voice-v7 (rich, 10 Dec 2026): BNC targets punctuated, an unfinished last sentence cut
+    # off and its frontier version rewritten (scripts/voice_punctuate.py final).
+    bnc = read_jsonl(VOICE / "bnc_blanded_v7.jsonl")
+    extra = read_jsonl(VOICE / "extra_blanded_v7.jsonl")
     extra_bnc = [r for r in extra if r["source"] == "bnc"]
     bnc += [r for r in extra_bnc if r["split"] in ("train", "eval")]
     full = [r for r in extra_bnc if r["split"] == "eval_full"]
@@ -192,6 +199,11 @@ def main() -> None:
         "  BES question and closed answer in, their written answer out (unchanged from v5).",
         "  No prompt carries the earlier conversation; the 'reply in the conversation' examples",
         "  are gone, and BNC rows without a frontier version give no example.",
+        "- BNC targets are punctuated (voice-v7, 10 Dec 2026). BNC2014 was transcribed with",
+        "  question marks only; Claude Haiku 5.5 added full stops, commas and capitals, and code",
+        "  rebuilt each target from the transcript's own words, so no word changed. A last",
+        "  sentence the recording cut off part-way was removed and that row's frontier version",
+        "  written again from the shorter text. `text_raw` is not exported; it stays in the rows.",
         "- `length` marks BNC `speak` rows short (10 to 60 words of speech, new in v6) or long.",
         "- Three BES questions are held out of training for both tasks (the two 'changed your",
         "  view of the parties' questions and 'contacted your MP'); their eval rows carry",

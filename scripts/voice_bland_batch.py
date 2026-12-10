@@ -58,6 +58,9 @@ SETS = {
         [VOICE / "bnc_extra.jsonl", VOICE / "bes_extra.jsonl"],
         VOICE / "extra_blanded.jsonl",
     ),
+    # --set trim (voice-v7, rich, 10 Dec 2026): the BNC rows whose unfinished last sentence
+    # scripts/voice_punctuate.py cut off, written afresh from the cut text.
+    "trim": (VOICE / "bland_trim", [VOICE / "bnc_trim.jsonl"], VOICE / "trim_blanded.jsonl"),
 }
 THRESHOLD = 0.2
 MODELS = {
