@@ -1,6 +1,6 @@
 # Email — Harvard Dataverse ZWR6EZ (lifestyle stigma and NHS-provided PrEP, HPV and diabetes interventions)
 
-**Status: SENT 11 Dec 2026 by rich to T.R.Hildebrandt@lse.ac.uk. ANSWERED 11 Dec 2026: he sent the fielded Qualtrics file (Attitudes_on_health.qsf, now in data/raw/ZWR6EZ/).**
+**Status: SENT 11 Dec 2026 by rich to T.R.Hildebrandt@lse.ac.uk. ANSWERED 11 Dec 2026: he sent the fielded Qualtrics file (Attitudes_on_health.qsf, now in data/raw/ZWR6EZ/). 11 Dec 2026: rich sent the build evidence (Table 1 reproduced; the paper's HPV n=255 is a typo for 225); Tim confirmed the typo and asked to see what we do with it. CLOSED, on good terms.**
 
 Why: the deposit's variable labels cut the question wording off at about 100 characters, and the combined HPV arm (Q6) is printed nowhere. Only the fielded questionnaire can be the authority on wording (CLAUDE.md). Contact from the Dataverse record's datasetContact.
 
@@ -29,3 +29,17 @@ Nothing derived from your data would be published or shared with anyone, and I'l
 Thanks,
 Rich Hutton
 rich.hutton@googlemail.com
+
+
+---
+
+Follow-up sent by rich, 11 Dec 2026: the evidence note (all three experiments built from the .qsf; Table 1 HIV, diabetes and HPV figures, girls vs boys, and the sample breakdown reproduced; HPV lifestyle arm n = 225, not 255).
+
+Reply, 11 Dec 2026:
+
+> Thanks Rich — yes, must be a typo!
+>
+> Glad it helps. Looking forward to seeing what you do with all this!
+>
+> Take good care,
+> Tim
