@@ -2,16 +2,16 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**237 studies (418 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 35 UK (CC0, redistributable), 2 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 143 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**240 studies (421 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 37 UK (CC0, redistributable), 2 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 144 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
-| UK — Harvard Dataverse (CC0) | 17 | 35 | 330,638 | **yes, CC0 1.0** |
+| UK — Harvard Dataverse (CC0) | 19 | 37 | 417,605 | **yes, CC0 1.0** |
 | UK — Harvard Dataverse (licence-restricted) | 2 | 2 | 31,477 | **no** — see each experiment's own licence note |
 | UK — UK Data Service (End User Licence) | 23 | 38 | 372,831 | **no** — UKDS End User Licence |
-| Zenodo, Figshare, ResearchBox and open OSF | 34 | 143 | 458,396 | per record — see each experiment's licence |
+| Zenodo, Figshare, ResearchBox and open OSF | 35 | 144 | 464,018 | per record — see each experiment's licence |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **237** | **418** | **3,608,051** | |
+| **Total** | **240** | **421** | **3,700,640** | |
 
 ---
 
@@ -20,6 +20,7 @@
 | ID | Title | Source | Reference | Rows |
 |---|---|---|---|---|
 | `ukds_6849_timerisk_w6` ⚠ | Understanding Society Innovation Panel, experiment 9.13: time and r… | UK Data Service | `UKDS SN 6849` | 63,487 |
+| `EBSUNP_conjoint` | Countering Authoritarian Behavior in Democracies (candidate controv… | Harvard Dataverse | `doi:10.7910/DVN/EBSUNP.` | 60,180 |
 | `EFXNLX` | Policy Preferences and Policy Legitimacy After Referendums: Evidenc… | Harvard Dataverse | `doi:10.7910/DVN/EFXNLX` | 49,395 |
 | `ukds_6849_reqol_w14` ⚠ | Understanding Society Innovation Panel, experiment 9.31: ReQoL-10 a… | UK Data Service | `UKDS SN 6849` | 48,548 |
 | `ukds_6849_timerisk_w7` ⚠ | Understanding Society Innovation Panel, experiment 9.13: time and r… | UK Data Service | `UKDS SN 6849` | 46,283 |
@@ -27,6 +28,7 @@
 | `ukds_6849_ghq_w14` ⚠ | Understanding Society Innovation Panel, experiment 9.31: GHQ-12, as… | UK Data Service | `UKDS SN 6849` | 36,447 |
 | `researchbox2146_donation` | Would you donate your bonus to Against Malaria Foundation? Appeals … | ResearchBox | `researchbox.org/2146` | 28,920 |
 | `del_panel_w4_climate_harm_stories` | Development Engagement Lab, Panel Great Britain wave 4 (2022): clim… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 28,109 |
+| `UDFLIA_scenarios` | Is it acceptable to study how MPs answer constituents? Seven design… | Harvard Dataverse | `doi:10.7910/DVN/UDFLIA` | 26,787 |
 | `del_panel_w4_cost_of_living` | Development Engagement Lab, Panel Great Britain wave 4 (2022): cost… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 24,024 |
 | `manylabs1_imagined_contact` | Imagined contact: imagine meeting a Muslim stranger, or a walk outd… | OSF | `osf.io/wx7ck` | 22,167 |
 | `0EIQXL_conjoint` ⚠ | A Choice-Based Measure of Issue Importance in the Electorate (candi… | Harvard Dataverse | `doi:10.7910/DVN/0EIQXL` | 18,209 |
@@ -76,6 +78,7 @@
 | `del_panel_w4_east_africa_drought` | Development Engagement Lab, Panel Great Britain wave 4 (2022): East… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 5,796 |
 | `ukds_6849_nrp_w10_contact` ⚠ | Understanding Society Innovation Panel, experiment 9.23: how often … | UK Data Service | `UKDS SN 6849` | 5,690 |
 | `manylabs2_hsee` | A friend's goodbye gift: a pricey wool scarf from a cheap range or … | OSF | `osf.io/8cd4r` | 5,688 |
+| `osf_m8zhk_covid_advice` | Covid-19 prevention advice said to come from a scientific journal o… | OSF | `osf.io/m8zhk` | 5,622 |
 | `manylabs1_sunk_cost` | Sunk cost: a football ticket paid for or received free, on a freezi… | OSF | `osf.io/wx7ck` | 5,542 |
 | `manylabs1_gain_loss_framing` | Gain versus loss framing: the unusual disease expected to kill 600 … | OSF | `osf.io/wx7ck` | 5,491 |
 | `zenodo6572717` | CUPID (Ireland, Feb 2021): parents choose between two health servic… | Zenodo | `doi:10.5281/zenodo.6572717` | 5,400 |
@@ -446,6 +449,19 @@
 
 The publishable corpus. Every one of these reproduces a number its own authors printed — a published table, or their own estimator run over the raw deposit — rather than a number we computed and then agreed with.
 
+### `EBSUNP_conjoint`
+
+**Countering Authoritarian Behavior in Democracies (candidate controversy and counteraction conjoint)**
+
+Voters in England choose between, and rate, two MPs standing for re-election, each caught up in a controversy and met with a reaction from other MPs that ranges from defending them to calling for their expulsion.
+
+- **Source** — Harvard Dataverse, `doi:10.7910/DVN/EBSUNP.`
+- **Type** — paired conjoint, 6 attributes, 5 tasks, forced choice plus a 1-7 rating of each candidate; attribute order randomised and unrecorded; n = 4,012
+- **Category** — political identity/polarisation
+- **Rows** — 60,180 from 4,012 respondents
+- **Licence** — CC0 1.0 Universal
+- **Verified against** — Hobolt & Osnabrügge, Political Behavior 2025: Figure 1/A9 AMCEs and Figure 2 marginal means reproduced from the built rows to 1e-9 by the authors' replication code; ESM Table A1 sample shares (tests/test_gen_EBSUNP.py)
+
 ### `EFXNLX`
 
 **Policy Preferences and Policy Legitimacy After Referendums: Evidence from the Brexit Negotiations**
@@ -471,6 +487,19 @@ Before rating how much climate change will harm themselves, their family, people
 - **Rows** — 28,109 from 5,801 respondents
 - **Licence** — CC0 1.0 doi:10.7910/DVN/WZPNNU
 - **Verified against** — no published reference; an independent checker re-derived all 28,109 rows from the raw .sav (0 missing, extra or duplicate), matched every condition and outcome string to the questionnaire, and compared all 403 columns to confirm the fifth group answered no story variable (10 Oct 2026)
+
+### `UDFLIA_scenarios`
+
+**Is it acceptable to study how MPs answer constituents? Seven designs: a researcher posing as constituents (with or without a debrief, or with MPs complaining), real constituents recruited (with or without a debrief), MPs agreeing beforehand, or a journalist posing as a voter (UK adults, December 2021)**
+
+UK adults read one of seven descriptions of a study of MPs' replies to constituents and judged its acceptability, their MP's inclusion, its realism and its worth.
+
+- **Source** — Harvard Dataverse, `doi:10.7910/DVN/UDFLIA`
+- **Type** — between people, 7 arms (~1,150 each); 4 post-scenario outcomes; scenario D's tasks 0 and 3 use the authors' stated 'investigation' wording
+- **Category** — political preferences/policy
+- **Rows** — 26,787 from 7,930 respondents
+- **Licence** — CC0 1.0
+- **Verified against** — John, Kim & Soto-Tamayo, JEPS 2024: Table 2, Appendix L Tables L1 and L2, the text means and Appendix G, reproduced from the built rows (tests/test_gen_UDFLIA.py)
 
 ### `del_panel_w4_cost_of_living`
 
@@ -1633,6 +1662,19 @@ A friend's goodbye gift is a $90 wool scarf from a $10-$100 range or a $110 wool
 - **Rows** — 5,688 from 5,688 respondents
 - **Licence** — CC0 1.0 Universal
 - **Verified against** — Many Labs 2 Global RESULTS.csv for KeyTable Hsee.1 (Ns, means, SDs, Welch t, df), reproduced from the built rows with the KeyTable's X > 0 rule applied plus the deposit's non-English answers; per-site distributions equal the authors' Global CLEAN_CASE file apart from the 40 kept zeros (tests/test_gen_manylabs2.py)
+
+### `osf_m8zhk_covid_advice`
+
+**Covid-19 prevention advice said to come from a scientific journal or from the UK government, stated as certain or uncertain, then intentions to follow it and trust in it (Prolific, UK, November 2020)**
+
+UK adults read six Covid-19 prevention actions attributed to a scientific journal or to Boris Johnson's government, framed as certain or uncertain, then rated four compliance intentions and how far they trusted the advice.
+
+- **Source** — OSF, `osf.io/m8zhk`
+- **Type** — 2 (source) x 2 (certainty) between people; 6 outcomes; n = 937
+- **Category** — health communication
+- **Rows** — 5,622 from 937 respondents
+- **Licence** — CC-By Attribution 4.0 International
+- **Verified against** — Zarzeczna et al., J Exp Psychol: Applied 30(3) 2024, accepted manuscript: Table 1 (UK), d = 0.66, and Table 2 (UK, both moderation models), reproduced from the built rows (tests/test_gen_osf_m8zhk.py)
 
 ### `manylabs1_sunk_cost`
 
@@ -3517,10 +3559,10 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 |---|---|---|---|
 | cross-national | 0 | 1 | 3,053 |
 | economics/behavioural | 127 | 22 | 756,186 |
-| health communication | 6 | 20 | 306,232 |
+| health communication | 7 | 20 | 311,854 |
 | moral/social/cognition | 26 | 31 | 660,940 |
-| political identity/polarisation | 5 | 33 | 420,861 |
-| political preferences/policy | 20 | 44 | 701,631 |
+| political identity/polarisation | 6 | 33 | 481,041 |
+| political preferences/policy | 21 | 44 | 728,418 |
 | survey methodology | 21 | 20 | 368,037 |
 | work/family/gender | 13 | 29 | 391,111 |
 
