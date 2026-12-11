@@ -13,9 +13,9 @@ Every experiment we have built and every candidate we could add, from seven sour
 | TESS | US · not publishable | 51 | 40 | 5 | 14 | 59 | 461,968 |
 | Harvard Dataverse | UK · mostly publishable (CC0) | 20 | 0 | 20 | 5 | 25 | 264,653 |
 | Zenodo | Mixed countries · open licences (CC-BY) | 3 | 0 | 3 | 3 | 6 | 51,058 |
-| Other open archives | Mixed countries · open licences (OGL, CC-BY) | 13 | 11 | 5 | 0 | 16 | 110,005 |
+| Other open archives | Mixed countries · open licences (OGL, CC-BY) | 13 | 11 | 4 | 0 | 15 | 110,005 |
 | ResearchBox | Mixed countries · open licence (CC-BY) | 129 | 1 | 4 | 6 | 11 | 319,599 |
-| **Total** | | **272** | **70** | **40** | **46** | **156** | **1,747,899** |
+| **Total** | | **272** | **70** | **39** | **46** | **155** | **1,747,899** |
 
 ## Next 34, in build order (31 built, 3 to go)
 
@@ -387,7 +387,7 @@ Mixed countries · open licences (CC-BY). 3 Built, 0 Buildable, 3 Needs checking
 
 ## Other open archives
 
-Mixed countries · open licences (OGL, CC-BY). 13 Built, 11 Buildable, 5 Needs checking, 0 Unlikely.
+Mixed countries · open licences (OGL, CC-BY). 13 Built, 11 Buildable, 4 Needs checking, 0 Unlikely.
 
 | Study ID | Split | Experiment ID | Experiment | Category | Status | Novelty | Next | Rows |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -416,7 +416,6 @@ Mixed countries · open licences (OGL, CC-BY). 13 Built, 11 Buildable, 5 Needs c
 |  |  | ML2_schwarz | **Question order: life and relationship satisfaction (Many Labs 2)**<br>Satisfaction with life as a whole asked before or after satisfaction with one's relationship.<br>*Many Labs 2 (Klein et al. 2018), OSF 8cd4r, CC0; ~15,000 people in 36 countries (English-language sites incl. UK 436); public data persona is thin: sex (Slate 2) or politics (Slate 1), plus country; age and education not released* | survey methodology | Buildable: Screened 10 Dec 2026: materials and data open; read the fielded English wording (UK site where there is one) at build. |  |  |  |
 |  |  | ML2_shafir | **Choosing versus rejecting (Many Labs 2)**<br>On the jury of a sole-custody case between two parents: which parent to award custody to, or which to deny it to.<br>*Many Labs 2 (Klein et al. 2018), OSF 8cd4r, CC0; ~15,000 people in 36 countries (English-language sites incl. UK 436); public data persona is thin: sex (Slate 2) or politics (Slate 1), plus country; age and education not released* | moral/social/cognition | Buildable: Screened 10 Dec 2026: materials and data open; read the fielded English wording (UK site where there is one) at build. |  |  |  |
 |  |  | eidc_0869d961 | **Perception of environmental and other risks (UK, 2018)**<br>MaxDiff: from 4 of 16 hazards per screen, pick the most and least feared, then the most and least controllable. 12 screens each.<br>*EIDC (UK CEH) doi:10.5285/0869d961-99ca-4946-9192-f35afccdda38, Open Government Licence v3. 806 UK adults, Research Now panel* | moral/social/cognition | Needs checking: design had 300 versions (Sawtooth; supplement to Farkas et al. 2021 Sci Rep confirms) and the design file is not in the deposit, so only the best and worst items per screen are known, not all four shown; ask k.farkas@bangor.ac.uk for the design file (checked 16 Nov 2026) |  |  |  |
-|  |  | osf_cfst2 | **Future anxiety and young people's democratic support and engagement (UK 16-26 year olds, 2025)**<br>1,895 UK young people; questionnaire on OSF.<br>*1,895 UK young people; questionnaire on OSF.* | political preferences/policy | Needs checking: The data file is not on OSF although the preprint says it is; stimuli may be images. Email sent to Olaf Borghi (Royal Holloway), olaf.borghi@rhul.ac.uk, 11 Dec 2026; awaiting reply (docs/email_borghi_rhul.md). |  |  |  |
 |  |  | osf_yu4cg | **Varieties of climate activism: public support for mainstream and unorthodox climate action (UK conjoint)**<br>UK adults (1,023) choose between pairs of climate actions described by seven attributes, 5 tasks each.<br>*OSF yu4cg; 1,023 UK respondents; persona: age, gender, party, ideology* | political preferences/policy | Needs checking: Fielded questionnaire needed: the deposited attribute table disagrees with the data and the choice prompt is missing. Emailed Aseem Prakash (University of Washington), 11 Dec 2026; awaiting reply. |  |  |  |
 |  |  | osf_zkejt | **Humorous versus social-benefit framing of bowel screening messages**<br>Adults in England approaching screening age (925) see a neutral, humorous or social-benefit bowel screening message, then rate intention to screen and the message.<br>*OSF zkejt; 925 adults aged 45-50 in England; persona: age, gender, ethnicity, education, work, marital status, children* | health communication | Needs checking: Message texts are not in the deposit (they may be posters). Emailed Christian von Wagner (UCL, group lead; Sandro Stoffel's own address not found), 11 Dec 2026; awaiting reply. |  |  |  |
 |  |  | zenodo24791565 | **Intention of UK residents to wear facemasks and practise social distancing in the next respiratory virus pandemic**<br>UK adults (2,006) answer mask-wearing and distancing choices across 12 pandemic scenarios varying prevalence and severity.<br>*Zenodo 24791565, CC BY 4.0; 2,006 UK adults; persona: age, gender, region, education, income, ethnicity* | health communication | Needs checking: Scenario texts and the per-person design are not in the deposit; half the sample also saw pictures. No author address found (11 Dec 2026); the corresponding author is on the Oxford NDPH publication page. |  |  |  |

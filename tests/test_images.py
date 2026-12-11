@@ -197,3 +197,68 @@ def test_a_factor_expressed_only_by_the_picture_passes_rule_5() -> None:
 
 def test_a_photo_factor_whose_picture_never_changes_fails_rule_5() -> None:
     assert _rule5_failures(_harm_by_photo_recipe(photo_in_image=False))
+
+
+# --- A templated condition whose levels carry pictures (osf_cfst2, 11 Dec 2026) -------
+# A conjoint can follow a randomised picture: osf_cfst2's candidate rounds come after one
+# of three Instagram posts. The post is then a template dimension whose levels each carry
+# their image ID, and every expanded arm must cite the IDs of its own levels, in the order
+# their placeholders sit in the text (not the order the dimensions are declared).
+
+
+def _picture_template(**override: object) -> object:
+    from micromotives_datasets.recipe import ConditionTemplate
+
+    spec: dict[str, object] = {
+        "text": "{caption} then {photo}",
+        "dimensions": {
+            # Declared photo-first, placed caption-first: the order the IDs must follow
+            # is the text's.
+            "photo": {
+                "var": "p",
+                "levels": {
+                    1: {"level": "sea", "text": "<image>", "images": ["pic_sea"]},
+                    2: {"level": "hill", "text": "<image>", "images": ["pic_hill"]},
+                },
+            },
+            "caption": {
+                "var": "c",
+                "levels": {
+                    1: {"level": "plain", "text": "Caption: <image>", "images": ["cap_plain"]},
+                    2: {"level": "none", "text": "No caption."},
+                },
+            },
+        },
+    }
+    spec.update(override)
+    return ConditionTemplate.model_validate(spec)
+
+
+def test_template_arms_cite_their_levels_pictures_in_text_order() -> None:
+    arms = {(a.factors["photo"], a.factors["caption"]): a for a in _picture_template().expand()}
+    assert arms[("sea", "plain")].images == ["cap_plain", "pic_sea"]
+    assert arms[("hill", "plain")].images == ["cap_plain", "pic_hill"]
+    assert arms[("hill", "none")].images == ["pic_hill"]
+    for a in arms.values():
+        assert a.text.count(images_mod.IMAGE_MARKER) == len(a.images)
+
+
+def test_template_level_marker_without_an_id_is_refused() -> None:
+    from pydantic import ValidationError
+
+    from micromotives_datasets.recipe import Level
+
+    with pytest.raises(ValidationError, match="marker"):
+        Level(level="x", text="<image> and <image>", images=["only_one"])
+    with pytest.raises(ValidationError, match="marker"):
+        Level(level="x", text="no picture", images=["stray"])
+    # The legitimate cases pass: none, and one for one.
+    Level(level="x", text="no picture")
+    Level(level="x", text="a <image>", images=["one"])
+
+
+def test_template_text_marker_outside_a_level_is_refused() -> None:
+    from pydantic import ValidationError
+
+    with pytest.raises(ValidationError, match="outside any level"):
+        _picture_template(text="<image> {caption} then {photo}")

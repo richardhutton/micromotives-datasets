@@ -30,6 +30,8 @@ from typing import Any, Literal
 import yaml
 from pydantic import BaseModel, Field, model_validator
 
+from .images import IMAGE_MARKER
+
 _DECIMAL_WORDS = {1: "one decimal", 2: "two decimals", 3: "three decimals", 4: "four decimals"}
 
 
@@ -315,6 +317,25 @@ class Level(BaseModel):
         "against 'Margaret ... She ... her'. Every level of a dimension declares the "
         "same parts, so no cell can render a fragment another cell lacks.",
     )
+    images: list[str] = Field(
+        default_factory=list,
+        description="Image-catalogue IDs this level shows, one per `<image>` marker in "
+        "its `text`, in order. A templated conjoint can follow a picture: osf_cfst2's "
+        "candidate rounds come after one of three randomised Instagram posts, so the post "
+        "is a dimension whose levels each carry their picture. An expanded arm cites the "
+        "images of its levels in the order their placeholders sit in the template text.",
+    )
+
+    @model_validator(mode="after")
+    def _markers_match_images(self) -> Level:
+        if self.text.count(IMAGE_MARKER) != len(self.images):
+            raise ValueError(
+                f"level {self.level!r}: {self.text.count(IMAGE_MARKER)} {IMAGE_MARKER} "
+                f"marker(s) for {len(self.images)} image ID(s)"
+            )
+        if any(IMAGE_MARKER in f for f in self.parts.values()):
+            raise ValueError(f"level {self.level!r}: an image marker in a part has no ID")
+        return self
 
 
 class Dimension(BaseModel):
@@ -394,6 +415,11 @@ class ConditionTemplate(BaseModel):
     def _placeholders_match(self) -> ConditionTemplate:
         bare = re.findall(r"\{(\w+)\}", self.text)
         found = set(bare)
+        if IMAGE_MARKER in self.text:
+            raise ValueError(
+                f"template text carries an {IMAGE_MARKER} marker outside any level, so no "
+                "image ID can be attached to it; put the picture in a dimension's level"
+            )
         declared = set(self.dimensions)
         if found != declared:
             raise ValueError(
@@ -516,9 +542,16 @@ class ConditionTemplate(BaseModel):
                     factors={n: levels[n].level for n in self.names},
                     text=text,
                     items=items,
+                    images=[i for n in self.in_text_order for i in levels[n].images],
                 )
             )
         return arms
+
+    @property
+    def in_text_order(self) -> list[str]:
+        """Dimension names in the order their placeholders appear in `text`, which is the
+        order their pictures appear in a rendered arm."""
+        return sorted(self.names, key=lambda n: self.text.index(f"{{{n}}}"))
 
 
 class RepeatedPrompts(BaseModel):
