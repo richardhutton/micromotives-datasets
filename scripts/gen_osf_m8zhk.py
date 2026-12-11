@@ -465,7 +465,7 @@ def derive() -> pd.DataFrame:
 # ---------------------------------------------------------------------------
 
 LICENCE = (
-    "CC-By Attribution 4.0 International, the licence of OSF node m8zhk (https://osf.io/m8zhk/, "
+    "CC BY 4.0 ('CC-By Attribution 4.0 International'), the licence of OSF node m8zhk (https://osf.io/m8zhk/, "
     "read via the OSF API on 11 Dec 2026)."
 )
 TITLE = (

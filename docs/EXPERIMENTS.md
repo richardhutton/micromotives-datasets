@@ -1673,7 +1673,7 @@ UK adults read six Covid-19 prevention actions attributed to a scientific journa
 - **Type** — 2 (source) x 2 (certainty) between people; 6 outcomes; n = 937
 - **Category** — health communication
 - **Rows** — 5,622 from 937 respondents
-- **Licence** — CC-By Attribution 4.0 International
+- **Licence** — CC BY 4.0 ('CC-By Attribution 4.0 International')
 - **Verified against** — Zarzeczna et al., J Exp Psychol: Applied 30(3) 2024, accepted manuscript: Table 1 (UK), d = 0.66, and Table 2 (UK, both moderation models), reproduced from the built rows (tests/test_gen_osf_m8zhk.py)
 
 ### `manylabs1_sunk_cost`
