@@ -11,11 +11,11 @@ Every experiment we have built and every candidate we could add, from seven sour
 | Innovation Panel | UK · not publishable | 38 | 16 | 2 | 8 | 26 | 372,831 |
 | DEL | UK · publishable (CC0) | 18 | 2 | 1 | 10 | 13 | 167,785 |
 | TESS | US · not publishable | 51 | 40 | 5 | 14 | 59 | 461,968 |
-| Harvard Dataverse | UK · mostly publishable (CC0) | 15 | 1 | 13 | 5 | 19 | 170,444 |
+| Harvard Dataverse | UK · mostly publishable (CC0) | 18 | 0 | 13 | 5 | 18 | 177,686 |
 | Zenodo | Mixed countries · open licences (CC-BY) | 3 | 0 | 3 | 3 | 6 | 51,058 |
 | Other open archives | Mixed countries · open licences (OGL, CC-BY) | 12 | 11 | 4 | 0 | 15 | 104,383 |
 | ResearchBox | Mixed countries · open licence (CC-BY) | 129 | 1 | 4 | 6 | 11 | 319,599 |
-| **Total** | | **266** | **71** | **32** | **46** | **149** | **1,648,068** |
+| **Total** | | **269** | **70** | **32** | **46** | **148** | **1,655,310** |
 
 ## Next 34, in build order (31 built, 3 to go)
 
@@ -319,7 +319,7 @@ US · not publishable. 51 Built, 40 Buildable, 5 Needs checking, 14 Unlikely.
 
 ## Harvard Dataverse
 
-UK · mostly publishable (CC0). 15 Built, 1 Buildable, 13 Needs checking, 5 Unlikely.
+UK · mostly publishable (CC0). 18 Built, 0 Buildable, 13 Needs checking, 5 Unlikely.
 
 | Study ID | Split | Experiment ID | Experiment | Category | Status | Novelty | Next | Rows |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -338,7 +338,9 @@ UK · mostly publishable (CC0). 15 Built, 1 Buildable, 13 Needs checking, 5 Unli
 | PZB01G | seen | PZB01G | **For and Against Brexit: A Survey Experiment of the Impact of Campaign Effects on Public Attitudes toward EU Membership**<br>Factorial vignette: Respondents are shown a campaign vignette combining a pro- or anti-EU cultural frame, a pro- or anti-EU economic frame and a pro- or anti-EU political frame (eight combinations), or no vignette at all (a true control), then asked how they would vote in the EU membership referendum. Tests which real-world campaign arguments, alone and in combination, shift referendum vote intention.<br>*5,333 rows* | political preferences/policy | Built |  |  | 5,333 |
 | QQM5MC | seen | QQM5MC | **A Tale of Two Peoples: Motivated Reasoning in the Aftermath of the Brexit Vote**<br>A split ballot crossing a Leaver/Remainer identity prime with factual information about UK GDP growth. Outcomes are the respondent's estimate of the UK's growth rank among 34 OECD countries, and whether they think the economy is getting better or worse. Tests motivated reasoning about shared economic facts.<br>*6,345 rows* | political identity/polarisation | Built |  |  | 6,345 |
 | RJTVG8 | seen | RJTVG8 | **Support for digitising the ballot box: a systematic review of i-voting pilots and a conjoint experiment**<br>Conjoint: Forced choice between two hypothetical UK internet-voting (i-voting) policies, differing on ten features — pre-registration, voting method, voting window, where trials succeeded, the pilot's effect on turnout and on fraud risk, who controls the platform, the cost to government, the proposing party and the endorsing body. The respondent judges a PROPOSED POLICY, not a person.<br>*6,000 rows* | political preferences/policy | Built |  |  | 6,000 |
-| ZWR6EZ |  | ZWR6EZ | **Lifestyle stigma and public support for NHS-provided PrEP, HPV and type 2 diabetes interventions**<br>Three randomised experiments in one nationwide UK survey (Prolific, 2016, 738 adults): who a preventive treatment is for, and whether people support the NHS providing it.<br>*doi:10.7910/DVN/ZWR6EZ, CC0; 738 UK adults; persona: age band, gender, sexual orientation, ethnicity, ideology* | health communication | Buildable: Emailed T.R. Hildebrandt (LSE) 11 Dec 2026; he replied the same day with the fielded Qualtrics file (Attitudes_on_health.qsf, in data/raw/ZWR6EZ/). Ready to build. |  |  |  |
+| ZWR6EZ | seen | ZWR6EZ_diabetes | **Should the NHS pay for a drug that prevents type 2 diabetes? Asked with or without a lifestyle clause (adults in Britain, 2016)**<br>Adults in Britain were asked whether the NHS should cover a drug that prevents type 2 diabetes, half with the clause that it is often associated with unhealthy eating and inactive lifestyles.<br>*Harvard Dataverse doi:10.7910/DVN/ZWR6EZ, CC0; 738 UK adults (Prolific, 2016); fielded .qsf from the authors* | health communication | Built |  |  | 723 |
+| ZWR6EZ | seen | ZWR6EZ_hpv | **Should the NHS pay for the HPV vaccine for girls, and for boys? HPV described as an STI, a cause of cervical cancer, or both (adults in Britain, 2016)**<br>Adults in Britain read HPV described as a sexually transmitted infection, a cause of cervical cancer, or both, then rated NHS funding of the vaccine for girls aged 12-13 and for boys.<br>*Harvard Dataverse doi:10.7910/DVN/ZWR6EZ, CC0; 738 UK adults (Prolific, 2016); fielded .qsf from the authors* | health communication | Built |  |  | 1,446 |
+| ZWR6EZ | seen | ZWR6EZ_prep | **Should the NHS pay for PrEP, the HIV-prevention drug? Seven versions naming who it was tested on (adults in Britain, 2016)**<br>Adults in Britain read that a trial of about 500 people of one of seven groups found PrEP almost entirely effective, then rated NHS funding of PrEP and its funding for six named groups.<br>*Harvard Dataverse doi:10.7910/DVN/ZWR6EZ, CC0; 738 UK adults (Prolific, 2016); fielded .qsf from the authors* | health communication | Built |  |  | 5,073 |
 | 10VFQX |  | 10VFQX | **Crowd Cohesion and Protest Outcomes**<br>Are protests more likely to win when protesters agree on their demands? No licence stated.<br>*doi:10.7910/DVN/10VFQX* | political preferences/policy | Needs checking: check for a UK sample | 0.21 |  |  |
 | 6EJJJZ |  | 6EJJJZ | **Which Promises Actually Matter?  Election Pledge Centrality and Promissory Representation**<br>Which manifesto pledges voters see as central, using the 2017 Conservative manifesto.<br>*doi:10.7910/DVN/6EJJJZ* | political preferences/policy | Needs checking: check the condition wording is available | 0.20 |  |  |
 | CXHUNT |  | CXHUNT | **Do citizens stereotype Muslims as an Illiberal Bogeyman? Evidence from a Double-List Experiment**<br>A double list experiment on stereotypes of Muslims.<br>*doi:10.7910/DVN/CXHUNT* | moral/social/cognition | Needs checking: check the UK is one of the samples | 0.17 |  |  |

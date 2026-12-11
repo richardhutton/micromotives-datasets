@@ -2,16 +2,16 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**236 studies (415 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 32 UK (CC0, redistributable), 2 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 143 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**237 studies (418 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 35 UK (CC0, redistributable), 2 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 143 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
-| UK — Harvard Dataverse (CC0) | 16 | 32 | 323,396 | **yes, CC0 1.0** |
+| UK — Harvard Dataverse (CC0) | 17 | 35 | 330,638 | **yes, CC0 1.0** |
 | UK — Harvard Dataverse (licence-restricted) | 2 | 2 | 31,477 | **no** — see each experiment's own licence note |
 | UK — UK Data Service (End User Licence) | 23 | 38 | 372,831 | **no** — UKDS End User Licence |
 | Zenodo, Figshare, ResearchBox and open OSF | 34 | 143 | 458,396 | per record — see each experiment's licence |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **236** | **415** | **3,600,809** | |
+| **Total** | **237** | **418** | **3,608,051** | |
 
 ---
 
@@ -86,6 +86,7 @@
 | `manylabs1_gamblers_fallacy` | Retrospective gambler's fallacy: a man rolls three sixes, or two si… | OSF | `osf.io/wx7ck` | 5,235 |
 | `manylabs1_category_scales` | Low versus high category scales: hours of television a day, answere… | OSF | `osf.io/wx7ck` | 5,199 |
 | `ukds_6849_vig_housework_w6` ⚠ | Understanding Society Innovation Panel, experiment 9.10: measuring … | UK Data Service | `UKDS SN 6849` | 5,081 |
+| `ZWR6EZ_prep` | Should the NHS pay for PrEP, the HIV-prevention drug? Seven version… | Harvard Dataverse | `doi:10.7910/DVN/ZWR6EZ` | 5,073 |
 | `researchbox3251_wa_b4` | Headphones at $179.99, 30% off if you meet one of twelve conditions… | ResearchBox | `researchbox.org/3251` | 5,040 |
 | `researchbox809_study3` | A fashion retailer pledges $6 million in 2024 or $500,000 every mon… | ResearchBox | `researchbox.org/809` | 5,004 |
 | `researchbox809_w1` | Nine companies, each pledging to its own cause one sum in 2023 or a… | ResearchBox | `researchbox.org/809` | 4,995 |
@@ -165,6 +166,7 @@
 | `researchbox2562_study1` | A chocolate maker or a streaming platform, facing higher costs, rai… | ResearchBox | `researchbox.org/2562` | 1,502 |
 | `researchbox2057_study4b` | Camera, speaker, hard drive: three options in a line, with a go-els… | ResearchBox | `researchbox.org/2057` | 1,500 |
 | `researchbox2562_study7` | A British detergent maker, facing higher costs, raises the price, s… | ResearchBox | `researchbox.org/2562` | 1,493 |
+| `ZWR6EZ_hpv` | Should the NHS pay for the HPV vaccine for girls, and for boys? HPV… | Harvard Dataverse | `doi:10.7910/DVN/ZWR6EZ` | 1,446 |
 | `researchbox482_study3_accuracy` | Twenty past food deliveries, each estimated as a point (36 to 55 mi… | ResearchBox | `researchbox.org/482` | 1,437 |
 | `researchbox3251_study3` | Two $90 printers, the first $45 instore under a conditional promoti… | ResearchBox | `researchbox.org/3251` | 1,388 |
 | `ukds_6849_hmrc_consent_w11` ⚠ | Understanding Society Innovation Panel, experiment 9.25: consent to… | UK Data Service | `UKDS SN 6849` | 1,326 |
@@ -201,6 +203,7 @@
 | `researchbox1265_study4` | An amusement park lets customers wait longer to pay $10 less, or pa… | ResearchBox | `researchbox.org/1265` | 769 |
 | `researchbox1265_wa8` | A tax preparation company lets clients wait a month to pay $50 less… | ResearchBox | `researchbox.org/1265` | 764 |
 | `researchbox3938_ss1b` | Two medical charities, one with a working capital ratio of 0.8 and … | ResearchBox | `researchbox.org/3938` | 750 |
+| `ZWR6EZ_diabetes` | Should the NHS pay for a drug that prevents type 2 diabetes? Asked … | Harvard Dataverse | `doi:10.7910/DVN/ZWR6EZ` | 723 |
 | `researchbox231_study3` | A simulated month paid $100 daily or $700 weekly: how wealthy it fe… | ResearchBox | `researchbox.org/231` | 672 |
 | `researchbox783_supp2` | Restaurant A ranked 2nd of 8 or Restaurant B ranked 4th of 16 in it… | ResearchBox | `researchbox.org/783` | 649 |
 | `researchbox1265_wa4` | Uber and Lyft side by side, one letting riders wait 10 minutes more… | ResearchBox | `researchbox.org/1265` | 585 |
@@ -768,6 +771,19 @@ Respondents are shown a campaign vignette combining a pro- or anti-EU cultural f
 - **Licence** — CC0 1.0
 - **Verified against** — the paper's own Appendix Table A6 (nine group sizes, reproduced exactly) and its own text (p.8, the control group's published Wave 2 Remain/Leave/Don't-know-or-would-not-vote shares, reproduced to 0.1 percentage point); scripts/verify_PZB01G.py
 
+### `ZWR6EZ_prep`
+
+**Should the NHS pay for PrEP, the HIV-prevention drug? Seven versions naming who it was tested on, from 'people' to 'gay men who have frequent sex with multiple partners' (adults in Britain, 2016)**
+
+Adults in Britain read that a trial of about 500 people of one of seven groups found PrEP almost entirely effective, then rated NHS funding of PrEP and its funding for six named groups.
+
+- **Source** — Harvard Dataverse, `doi:10.7910/DVN/ZWR6EZ`
+- **Type** — between-person, 7 text versions of one screen; 1 + 6 outcomes
+- **Category** — health communication
+- **Rows** — 5,073 from 727 respondents
+- **Licence** — CC0 1.0
+- **Verified against** — Hildebrandt et al. 2019 BMJ Open; .qsf sent by the authors (11 Dec 2026); Table 1 HIV column (means and SDs exact, N 220, p 0.38; t 0.875 vs printed 0.88), overall HIV mean, arm ns, sample age, gender and ideology shares, plus an independent arm and text check against the .sav and the .qsf (tests/test_gen_ZWR6EZ.py)
+
 ### `del_sandbox_feb2023_gender_progress`
 
 **Development Engagement Lab, Sandbox Great Britain February 2023: gender gap progress statements**
@@ -858,6 +874,32 @@ Whether women and men have become more or less equal compared to 10 years ago, a
 - **Rows** — 1,636 from 1,636 respondents
 - **Licence** — CC0 1.0 doi:10.7910/DVN/XZ1XUZ
 - **Verified against** — no published reference; an independent checker (Sonnet 5.5) read both questions blind from the questionnaire (word-for-word match), recounted every arm-by-answer cell from the .sav and joined all 1,636 rows back to raw by respondent id (0 mismatches); personas identical to the abortion build (17 Oct 2026)
+
+### `ZWR6EZ_hpv`
+
+**Should the NHS pay for the HPV vaccine for girls, and for boys? HPV described as a sexually transmitted disease, a cause of cervical cancer, or both (adults in Britain, 2016)**
+
+Adults in Britain read HPV described as a sexually transmitted infection, a cause of cervical cancer, or both, then rated NHS funding of the vaccine for girls aged 12-13 and for boys.
+
+- **Source** — Harvard Dataverse, `doi:10.7910/DVN/ZWR6EZ`
+- **Type** — between-person, 3 text versions; 2 outcomes
+- **Category** — health communication
+- **Rows** — 1,446 from 724 respondents
+- **Licence** — CC0 1.0
+- **Verified against** — Hildebrandt et al. 2019 BMJ Open; .qsf sent by the authors (11 Dec 2026); Table 1 HPV column (means and SDs exact, Welch t 4.80, N 466), overall 4.21/1.07, girls 4.24 vs boys 4.08 and the boys-by-version pattern (tests/test_gen_ZWR6EZ.py)
+
+### `ZWR6EZ_diabetes`
+
+**Should the NHS pay for a drug that prevents type 2 diabetes? Asked with or without saying the disease is often associated with unhealthy eating and inactive lifestyles (adults in Britain, 2016)**
+
+Adults in Britain were asked whether the NHS should cover a drug that prevents type 2 diabetes, half with the clause that it is often associated with unhealthy eating and inactive lifestyles.
+
+- **Source** — Harvard Dataverse, `doi:10.7910/DVN/ZWR6EZ`
+- **Type** — between-person, 2 question wordings; 1 outcome
+- **Category** — health communication
+- **Rows** — 723 from 723 respondents
+- **Licence** — CC0 1.0
+- **Verified against** — Hildebrandt et al. 2019 BMJ Open; .qsf sent by the authors (11 Dec 2026); Table 1 diabetes column exact (3.53/1.08 vs 4.03/1.09, t 6.22, N 723), overall mean 3.78/1.11, arm ns (tests/test_gen_ZWR6EZ.py)
 
 ---
 
@@ -3475,7 +3517,7 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 |---|---|---|---|
 | cross-national | 0 | 1 | 3,053 |
 | economics/behavioural | 127 | 22 | 756,186 |
-| health communication | 3 | 20 | 298,990 |
+| health communication | 6 | 20 | 306,232 |
 | moral/social/cognition | 26 | 31 | 660,940 |
 | political identity/polarisation | 5 | 33 | 420,861 |
 | political preferences/policy | 20 | 44 | 701,631 |
