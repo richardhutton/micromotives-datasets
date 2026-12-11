@@ -2,16 +2,16 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**240 studies (421 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 37 UK (CC0, redistributable), 2 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 144 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**243 studies (426 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 42 UK (CC0, redistributable), 2 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 144 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
-| UK — Harvard Dataverse (CC0) | 19 | 37 | 417,605 | **yes, CC0 1.0** |
+| UK — Harvard Dataverse (CC0) | 22 | 42 | 478,938 | **yes, CC0 1.0** |
 | UK — Harvard Dataverse (licence-restricted) | 2 | 2 | 31,477 | **no** — see each experiment's own licence note |
 | UK — UK Data Service (End User Licence) | 23 | 38 | 372,831 | **no** — UKDS End User Licence |
 | Zenodo, Figshare, ResearchBox and open OSF | 35 | 144 | 464,018 | per record — see each experiment's licence |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **240** | **421** | **3,700,640** | |
+| **Total** | **243** | **426** | **3,761,973** | |
 
 ---
 
@@ -37,6 +37,9 @@
 | `osf_nwkp3_protest_story` | Protesters March in London: a news story about an anti-vaccine prot… | OSF | `osf.io/nwkp3` | 16,588 |
 | `del_sandbox_jul2020_global_goals` | Development Engagement Lab, Sandbox Great Britain July 2020: global… | Harvard Dataverse | `doi:10.7910/DVN/LLM8VW` | 15,888 |
 | `ukds_6849_automation_w14` ⚠ | Understanding Society Innovation Panel, experiment 9.30: intentions… | UK Data Service | `UKDS SN 6849` | 15,020 |
+| `IU11FD_vote` | Another party makes it harder for your party's supporters to vote: … | Harvard Dataverse | `doi:10.7910/DVN/IU11FD` | 14,432 |
+| `IU11FD_protest` | Another party bans protests by your party's supporters: should your… | Harvard Dataverse | `doi:10.7910/DVN/IU11FD` | 14,329 |
+| `IU11FD_press` | Another party bars critical news outlets from its press meetings: s… | Harvard Dataverse | `doi:10.7910/DVN/IU11FD` | 14,296 |
 | `ukds_6849_caring_activity_w17` ⚠ | Understanding Society Innovation Panel, experiment 9.47: informal c… | UK Data Service | `UKDS SN 6849` | 13,875 |
 | `POMIFD` ⚠ | Replication Data for: The Variable Persuasiveness of Political Rhet… | Harvard Dataverse | `doi:10.7910/DVN/POMIFD` | 13,268 |
 | `ukds_6849_eq5d5l_w11` ⚠ | Understanding Society Innovation Panel, experiment 9.24: the EQ-5D-… | UK Data Service | `UKDS SN 6849` | 13,203 |
@@ -48,6 +51,7 @@
 | `del_panel_w4_aid_conjoint_6attr` | Development Engagement Lab, Panel Great Britain wave 4 (2022): aid … | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 12,042 |
 | `del_panel_w4_aid_conjoint_8attr` | Development Engagement Lab, Panel Great Britain wave 4 (2022): aid … | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 11,982 |
 | `del_sandbox_jun2022_ukraine_choice` | Development Engagement Lab, Sandbox Great Britain June 2022: why th… | Harvard Dataverse | `doi:10.7910/DVN/ELT7M0` | 10,935 |
+| `UM6KP5_io_cues` | Elite cues and confidence in international organisations: civil soc… | Harvard Dataverse | `doi:10.7910/DVN/UM6KP5` | 10,776 |
 | `researchbox809_study5b` | A business owner donates to disaster relief, $100, $2,500 or $500,0… | ResearchBox | `researchbox.org/809` | 9,672 |
 | `3YCVOF` | Legislator dissent as a valence signal (Study 2, MP dissent conjoint) | Harvard Dataverse | `doi:10.7910/DVN/3YCVOF` | 9,495 |
 | `figshare_32935409_maxdiff` | Student perceptions of academic integrity in the age of Gen-AI: whi… | Figshare | `doi:10.48420/32935409` | 9,340 |
@@ -61,6 +65,7 @@
 | `researchbox3520_text` | Which of two packs of beef mince would you buy, or neither? Welfare… | ResearchBox | `researchbox.org/3520` | 8,000 |
 | `del_panel_w3_leadership` | Development Engagement Lab, Panel Great Britain wave 3 (2021): clim… | Harvard Dataverse | `doi:10.7910/DVN/CCUZYI` | 7,677 |
 | `LOGVPZ_brexit_satisfaction` | Mind the Gap: Why Wealthy Voters Support Brexit | Harvard Dataverse | `doi:10.7910/DVN/LOGVPZ` | 7,506 |
+| `VBWUVG_persecution` | Religious persecution in China: does it matter whether the victims … | Harvard Dataverse | `doi:10.7910/DVN/VBWUVG` | 7,500 |
 | `ukds_6849_nrp_w10_fh` ⚠ | Understanding Society Innovation Panel, experiment 9.23: ever adopt… | UK Data Service | `UKDS SN 6849` | 7,392 |
 | `del_panel_w5_who_must_change` | Development Engagement Lab, Panel Great Britain wave 5 (2023): who … | Harvard Dataverse | `doi:10.7910/DVN/FTRXFO` | 7,356 |
 | `del_panel_w4_extreme_weather` | Development Engagement Lab, Panel Great Britain wave 4 (2022): extr… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 7,276 |
@@ -540,6 +545,45 @@ Support (0-10) for the government's efforts on three UN 2030 goals: safe drinkin
 - **Licence** — CC0 1.0 doi:10.7910/DVN/LLM8VW
 - **Verified against** — no published reference; an independent checker rebuilt all 108 cell conditions from the fielded script byte-for-byte, re-derived all 15,888 rows (0 missing or extra), confirmed no screen order was randomised within groups, and found the 'You rated' narration false for 1,593 rows, now 'You were asked to rate' (10 Oct 2026). Not pandemic-framed; 376 respondents saw a pandemic-and-poverty statement one screen earlier from a separate randomisation (rich: keep)
 
+### `IU11FD_vote`
+
+**Another party makes it harder for your party's supporters to vote: should your party do the same to theirs? With and without a reminder of the right to vote (adults in England, Prolific)**
+
+Adults in England read that politicians from the party they like less had pushed through a change to voting law (or no transgression), with or without a paragraph on democracy, then said whether their favourite party should retaliate in kind, how fair and normal that would be, how far to escalate, and how much they support democracy.
+
+- **Source** — Harvard Dataverse, `doi:10.7910/DVN/IU11FD`
+- **Type** — between people, 2x2 (transgression x democracy prime), 4 arms; parties piped from each person's own answers (out-party = the one of Labour/Conservative not preferred; attacked party = the one ranked first); 11 outcomes
+- **Category** — political identity/polarisation
+- **Rows** — 14,432 from 1,341 respondents
+- **Licence** — CC0 1.0
+- **Verified against** — Authors' replication outputs (M1 OLS and mlogit, M8, M10, M12, M16, Table B3) reproduced to printed precision from the built rows (tests/test_gen_IU11FD.py); independent checker re-derived assignment, pipes and press direction (tests/test_check_IU11FD.py)
+
+### `IU11FD_protest`
+
+**Another party bans protests by your party's supporters: should your party ban theirs? With and without a reminder of the freedom of assembly (adults in England, Prolific)**
+
+Adults in England read that politicians from the party they like less had pushed through a ban on protests (or no transgression), with or without a paragraph on democracy, then said whether their favourite party should retaliate in kind, how fair and normal that would be, how far to escalate, and how much they support democracy.
+
+- **Source** — Harvard Dataverse, `doi:10.7910/DVN/IU11FD`
+- **Type** — between people, 2x2 (transgression x democracy prime), 4 arms; parties piped from each person's own answers (out-party = the one of Labour/Conservative not preferred; attacked party = the one ranked first); 11 outcomes
+- **Category** — political identity/polarisation
+- **Rows** — 14,329 from 1,335 respondents
+- **Licence** — CC0 1.0
+- **Verified against** — Authors' replication outputs (M1 OLS and mlogit, M8, M10, M12, M16, Table B3) reproduced to printed precision from the built rows (tests/test_gen_IU11FD.py); independent checker re-derived assignment, pipes and press direction (tests/test_check_IU11FD.py)
+
+### `IU11FD_press`
+
+**Another party bars critical news outlets from its press meetings: should your party bar the outlets on the other side? With and without a reminder of press freedom (adults in England, Prolific)**
+
+Adults in England read that politicians from the party they like less had pushed through restrictions on the press (or no transgression), with or without a paragraph on democracy, then said whether their favourite party should retaliate in kind, how fair and normal that would be, how far to escalate, and how much they support democracy.
+
+- **Source** — Harvard Dataverse, `doi:10.7910/DVN/IU11FD`
+- **Type** — between people, 2x2 (transgression x democracy prime), 4 arms; parties piped from each person's own answers (out-party = the one of Labour/Conservative not preferred; attacked party = the one ranked first); 11 outcomes
+- **Category** — political identity/polarisation
+- **Rows** — 14,296 from 1,331 respondents
+- **Licence** — CC0 1.0
+- **Verified against** — Authors' replication outputs (M1 OLS and mlogit, M8, M10, M12, M16, Table B3) reproduced to printed precision from the built rows (tests/test_gen_IU11FD.py); independent checker re-derived assignment, pipes and press direction (tests/test_check_IU11FD.py)
+
 ### `del_panel_w3_ngo_conjoint_donate`
 
 **Development Engagement Lab, Panel Great Britain wave 3 (2021): NGO conjoint, which would you donate to**
@@ -617,6 +661,19 @@ Why the war in Ukraine matters: asked why they personally, or why other people i
 - **Rows** — 10,935 from 2,187 respondents
 - **Licence** — CC0 1.0 doi:10.7910/DVN/ELT7M0
 - **Verified against** — no published reference; an independent checker re-derived all 10,935 rows from the .sav (0 missing, extra or wrong), confirmed each group's on-screen pair from the piped answer labels, and confirmed no COVID or NHS wording in the experiment (10 Oct 2026)
+
+### `UM6KP5_io_cues`
+
+**Elite cues and confidence in international organisations: civil society organisations, the organisation itself or the British government praising or criticising the UN, EU, IMF or WTO for being democratic or for doing a good job (UK adults, January 2015)**
+
+UK adults rated their confidence in the UN, the EU, the IMF and the WTO, after a statement in which a politician, a campaign group or the organisation itself praised or criticised it (or no statement).
+
+- **Source** — Harvard Dataverse, `doi:10.7910/DVN/UM6KP5`
+- **Type** — 4 fixed-order rounds (UN, EU, IMF, WTO), each round's statement drawn independently from 12 groups (elite x object x valence) or control for all four; 0-10 confidence; earlier rounds not narrated
+- **Category** — political preferences/policy
+- **Rows** — 10,776 from 3,096 respondents
+- **Licence** — CC0 1.0
+- **Verified against** — Dellmuth & Tallberg, BJPS 2021: UK Tables G5-G7 (21 Ns exact, coefficients within 5e-4) and G8 reproduced from the built rows; ten misprints in G8 and one in G7 asserted as found (tests/test_gen_UM6KP5.py)
 
 ### `3YCVOF`
 
@@ -708,6 +765,19 @@ Respondents are told to imagine they have won a substantial lottery prize, or to
 - **Rows** — 7,506 from 7,506 respondents
 - **Licence** — CC0 1.0 Universal
 - **Verified against** — the paper's own Table D.1 — N, control mean and both regression coefficients
+
+### `VBWUVG_persecution`
+
+**Religious persecution in China: does it matter whether the victims are Buddhists, Taoists, Christians or Muslims? Worry, calls on China, the UK government and the UN to act, and willingness to sign a petition (UK adults, September-October 2020)**
+
+UK adults read a report of religious persecution in China in which the persecuted group was Buddhists, Taoists, Christians or Muslims, then rated five statements on worry, action by the UK government and the UN, and signing a petition.
+
+- **Source** — Harvard Dataverse, `doi:10.7910/DVN/VBWUVG`
+- **Type** — between people, 4 arms (343-392 each); 5 seven-point outcomes; UK sample of a 13-country study
+- **Category** — political preferences/policy
+- **Rows** — 7,500 from 1,500 respondents
+- **Licence** — CC0 1.0
+- **Verified against** — Findor et al., BJPolS 2025: UK Tables A5, A6 and A8 and Table A13's fixed-effects coefficients reproduced from the built rows (tests/test_gen_VBWUVG.py)
 
 ### `del_panel_w5_who_must_change`
 
@@ -3561,8 +3631,8 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 | economics/behavioural | 127 | 22 | 756,186 |
 | health communication | 7 | 20 | 311,854 |
 | moral/social/cognition | 26 | 31 | 660,940 |
-| political identity/polarisation | 6 | 33 | 481,041 |
-| political preferences/policy | 21 | 44 | 728,418 |
+| political identity/polarisation | 9 | 33 | 524,098 |
+| political preferences/policy | 23 | 44 | 746,694 |
 | survey methodology | 21 | 20 | 368,037 |
 | work/family/gender | 13 | 29 | 391,111 |
 
