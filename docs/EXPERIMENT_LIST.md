@@ -11,11 +11,11 @@ Every experiment we have built and every candidate we could add, from seven sour
 | Innovation Panel | UK · not publishable | 38 | 16 | 2 | 8 | 26 | 372,831 |
 | DEL | UK · publishable (CC0) | 18 | 2 | 1 | 10 | 13 | 167,785 |
 | TESS | US · not publishable | 51 | 40 | 5 | 14 | 59 | 461,968 |
-| Harvard Dataverse | UK · mostly publishable (CC0) | 15 | 0 | 14 | 5 | 19 | 170,444 |
+| Harvard Dataverse | UK · mostly publishable (CC0) | 15 | 1 | 13 | 5 | 19 | 170,444 |
 | Zenodo | Mixed countries · open licences (CC-BY) | 3 | 0 | 3 | 3 | 6 | 51,058 |
 | Other open archives | Mixed countries · open licences (OGL, CC-BY) | 12 | 11 | 4 | 0 | 15 | 104,383 |
 | ResearchBox | Mixed countries · open licence (CC-BY) | 129 | 1 | 4 | 6 | 11 | 319,599 |
-| **Total** | | **266** | **70** | **33** | **46** | **149** | **1,648,068** |
+| **Total** | | **266** | **71** | **32** | **46** | **149** | **1,648,068** |
 
 ## Next 34, in build order (31 built, 3 to go)
 
@@ -319,7 +319,7 @@ US · not publishable. 51 Built, 40 Buildable, 5 Needs checking, 14 Unlikely.
 
 ## Harvard Dataverse
 
-UK · mostly publishable (CC0). 15 Built, 0 Buildable, 14 Needs checking, 5 Unlikely.
+UK · mostly publishable (CC0). 15 Built, 1 Buildable, 13 Needs checking, 5 Unlikely.
 
 | Study ID | Split | Experiment ID | Experiment | Category | Status | Novelty | Next | Rows |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -338,6 +338,7 @@ UK · mostly publishable (CC0). 15 Built, 0 Buildable, 14 Needs checking, 5 Unli
 | PZB01G | seen | PZB01G | **For and Against Brexit: A Survey Experiment of the Impact of Campaign Effects on Public Attitudes toward EU Membership**<br>Factorial vignette: Respondents are shown a campaign vignette combining a pro- or anti-EU cultural frame, a pro- or anti-EU economic frame and a pro- or anti-EU political frame (eight combinations), or no vignette at all (a true control), then asked how they would vote in the EU membership referendum. Tests which real-world campaign arguments, alone and in combination, shift referendum vote intention.<br>*5,333 rows* | political preferences/policy | Built |  |  | 5,333 |
 | QQM5MC | seen | QQM5MC | **A Tale of Two Peoples: Motivated Reasoning in the Aftermath of the Brexit Vote**<br>A split ballot crossing a Leaver/Remainer identity prime with factual information about UK GDP growth. Outcomes are the respondent's estimate of the UK's growth rank among 34 OECD countries, and whether they think the economy is getting better or worse. Tests motivated reasoning about shared economic facts.<br>*6,345 rows* | political identity/polarisation | Built |  |  | 6,345 |
 | RJTVG8 | seen | RJTVG8 | **Support for digitising the ballot box: a systematic review of i-voting pilots and a conjoint experiment**<br>Conjoint: Forced choice between two hypothetical UK internet-voting (i-voting) policies, differing on ten features — pre-registration, voting method, voting window, where trials succeeded, the pilot's effect on turnout and on fraud risk, who controls the platform, the cost to government, the proposing party and the endorsing body. The respondent judges a PROPOSED POLICY, not a person.<br>*6,000 rows* | political preferences/policy | Built |  |  | 6,000 |
+| ZWR6EZ |  | ZWR6EZ | **Lifestyle stigma and public support for NHS-provided PrEP, HPV and type 2 diabetes interventions**<br>Three randomised experiments in one nationwide UK survey (Prolific, 2016, 738 adults): who a preventive treatment is for, and whether people support the NHS providing it.<br>*doi:10.7910/DVN/ZWR6EZ, CC0; 738 UK adults; persona: age band, gender, sexual orientation, ethnicity, ideology* | health communication | Buildable: Emailed T.R. Hildebrandt (LSE) 11 Dec 2026; he replied the same day with the fielded Qualtrics file (Attitudes_on_health.qsf, in data/raw/ZWR6EZ/). Ready to build. |  |  |  |
 | 10VFQX |  | 10VFQX | **Crowd Cohesion and Protest Outcomes**<br>Are protests more likely to win when protesters agree on their demands? No licence stated.<br>*doi:10.7910/DVN/10VFQX* | political preferences/policy | Needs checking: check for a UK sample | 0.21 |  |  |
 | 6EJJJZ |  | 6EJJJZ | **Which Promises Actually Matter?  Election Pledge Centrality and Promissory Representation**<br>Which manifesto pledges voters see as central, using the 2017 Conservative manifesto.<br>*doi:10.7910/DVN/6EJJJZ* | political preferences/policy | Needs checking: check the condition wording is available | 0.20 |  |  |
 | CXHUNT |  | CXHUNT | **Do citizens stereotype Muslims as an Illiberal Bogeyman? Evidence from a Double-List Experiment**<br>A double list experiment on stereotypes of Muslims.<br>*doi:10.7910/DVN/CXHUNT* | moral/social/cognition | Needs checking: check the UK is one of the samples | 0.17 |  |  |
@@ -351,7 +352,6 @@ UK · mostly publishable (CC0). 15 Built, 0 Buildable, 14 Needs checking, 5 Unli
 | UM6KP5 |  | UM6KP5 | **Elite Communication and the Popular Legitimacy of International Organizations**<br>How elite messages shift trust in bodies such as the EU and UN.<br>*doi:10.7910/DVN/UM6KP5* | political preferences/policy | Needs checking: check the UK is one of the samples | 0.18 |  |  |
 | VBWUVG |  | VBWUVG | **Anti-Muslim Bias in Foreign Policy Attitudes: Experimental Evidence from 13 European Countries**<br>Experiments in 13 European countries on whether bias against Muslims shapes foreign policy views.<br>*doi:10.7910/DVN/VBWUVG* | political preferences/policy | Needs checking: check the UK is one of the 13 countries | 0.15 |  |  |
 | XSOTDJ |  | XSOTDJ | **The Activist’s Trade-off: Climate Disruption Buys Salience at a Cost**<br>Do disruptive climate protests raise concern while costing support?<br>*doi:10.7910/DVN/XSOTDJ* | political preferences/policy | Needs checking: data is inside a zip; check the UK is one of the samples | 0.18 |  |  |
-| ZWR6EZ |  | ZWR6EZ | **Lifestyle stigma and public support for NHS-provided PrEP, HPV and type 2 diabetes interventions**<br>Three randomised experiments in one nationwide UK survey (Prolific, 2016, 738 adults): who a preventive treatment is for, and whether people support the NHS providing it.<br>*doi:10.7910/DVN/ZWR6EZ, CC0; 738 UK adults; persona: age band, gender, sexual orientation, ethnicity, ideology* | health communication | Needs checking: Fielded questionnaire needed: the deposit's variable labels are cut at ~100 characters and one HPV arm is printed nowhere. Emailed T.R. Hildebrandt (LSE), 11 Dec 2026; awaiting reply. |  |  |  |
 | 7QO4RV |  | 7QO4RV | **Partisanship in a Pandemic: Biased Voter Assessments of Past and Present Government Performance**<br>Biased voter assessments of government performance during COVID.<br>*doi:10.7910/DVN/7QO4RV* | political preferences/policy | Unlikely: no survey data deposited, code only | 0.18 |  |  |
 | LUJC8I |  | LUJC8I | **Can Policy-Packaging Increase Public Support for Costly Policies? Insights from a Choice Experiment**<br>Conjoint: choose between two packages of policies against vehicle emissions. 5 pairs each.<br>*doi:10.7910/DVN/LUJC8I, CC0. 2,034 people, probably Switzerland* | political preferences/policy | Unlikely: country not stated in the files and no question text in the deposit |  |  |  |
 | NT40NR |  | NT40NR | **When Will People Pay to Pollute? Environmental Taxes, Political Trust, and Experimental Evidence from Britain**<br>Britons' willingness to pay environmental taxes under different framings.<br>*doi:10.7910/DVN/NT40NR* | political preferences/policy | Unlikely: no survey data deposited, code only | 0.21 |  |  |

@@ -1,8 +1,15 @@
 # Email — Harvard Dataverse ZWR6EZ (lifestyle stigma and NHS-provided PrEP, HPV and diabetes interventions)
 
-**Status: SENT 11 Dec 2026 by rich to T.R.Hildebrandt@lse.ac.uk (awaiting reply).**
+**Status: SENT 11 Dec 2026 by rich to T.R.Hildebrandt@lse.ac.uk. ANSWERED 11 Dec 2026: he sent the fielded Qualtrics file (Attitudes_on_health.qsf, now in data/raw/ZWR6EZ/).**
 
 Why: the deposit's variable labels cut the question wording off at about 100 characters, and the combined HPV arm (Q6) is printed nowhere. Only the fielded questionnaire can be the authority on wording (CLAUDE.md). Contact from the Dataverse record's datasetContact.
+
+> Hi Rich
+>
+> Good to hear from you — and pleased that you are doing this important research. It's been a long while since I've looked at this, but I was able to download the file for you from Qualtrics. Do let me know if you have any more questions.
+>
+> Take good care,
+> Tim
 
 To: T.R.Hildebrandt@lse.ac.uk
 Subject: Your lifestyle stigma and NHS prevention survey on Harvard Dataverse
