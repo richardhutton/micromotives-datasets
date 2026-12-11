@@ -79,11 +79,17 @@ notes: 'Janssen L, "When they go low, we kick them: the reciprocal nature of cit
 
   Persona: Prolific''s age, sex, ethnicity (simplified), education, employment, student
 
-  status, country of birth and nationality. Political attitudes asked before the block
+  status, country of birth and nationality; and, ruled by rich (11 Dec 2026), the person''s
 
-  (interest, satisfaction with democracy, left-right, party preference and ranking, party
+  own pre-scenario party answers: which of the Conservatives and Labour they like more, the
 
-  thermometers, social distance) are not persona: they sit in the outcomes'' domain.
+  party they placed at the top of the five-party ranking, and the full ranking, each under
+
+  the question''s fielded wording. Other political attitudes asked before the block
+
+  (interest, satisfaction with democracy, left-right, party thermometers, social distance)
+
+  are not persona: they sit in the outcomes'' domain.
 
 
   Answer key (tests/test_gen_IU11FD.py, from the BUILT rows plus the 26 withdrawn read back
@@ -106,8 +112,9 @@ condition:
     out_party_in_party: 'the respondent''s own party answers, piped into the text: per-respondent fills,
       not randomised arms'
     OpenRecip: free-text explanations of the main answer
-    pre_treatment_politics: 'PolInt, DemSatis, LeftRight_1, OutParty, PartyRank_*, AP_*, SocDist_*: asked
-      before the block, in the outcomes'' domain, so neither outcome nor persona'
+    pre_treatment_politics: 'PolInt, DemSatis, LeftRight_1, AP_*, SocDist_*: asked before the block, in
+      the outcomes'' domain, so neither outcome nor persona (OutParty and PartyRank_* ARE persona, ruled
+      by rich 11 Dec 2026)'
     Educ: the survey's own education question; Prolific's record is used
   arms:
   - raw_values:
@@ -370,6 +377,15 @@ persona_map:
   student_status: student_status
   country_of_birth: country_of_birth
   nationality: nationality
+  ? We would like you to think of the Conservative Party and the Labour Party. If you have to choose,
+    which of these two parties would you say you like more
+  : party_like_more
+  ? We would like you to think of the following political parties. According to your own views, please
+    rank these parties from most to least liked. Place the party you like the most at the top
+  : party_ranked_first
+  ? We would like you to think of the following political parties. According to your own views, please
+    rank these parties from most to least liked
+  : party_ranking
 value_fills:
   out_party:
     var: out_party

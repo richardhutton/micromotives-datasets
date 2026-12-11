@@ -159,14 +159,25 @@ the eligibility screen), `Language` (the export does not say first or fluent), a
 survey's own education question `Educ` (a second record of the same attribute, on an
 international ladder, "Primary education (e.g., elementary school)", that no UK crosswalk
 holds; the do-file itself prefers Prolific's in the descriptives).
-POLITICAL ATTITUDES ARE NOT PERSONA: interest in politics, satisfaction with democracy,
-left-right self-placement, the Labour/Conservative preference, the party ranking, the party
-thermometers and the two social-distance items. The outcomes ARE political attitudes about
-parties and democracy (whether one's own party should curb the other side's protests, votes
-or press access; whether that is fair or vengeful; support for democracy), so every one of
-these sits in the outcome's domain and would let the model read the answer off an attitude
-measured minutes earlier (EFXNLX's ruling). The party preference still reaches the row the
-way it reached the respondent: as the named parties in the condition and questions.
+PARTY PREFERENCE IS PERSONA (ruled by rich, 11 Dec 2026). The maker first left every
+pre-scenario political answer out, as sitting in the outcomes' domain (EFXNLX's ruling);
+that left the rows naming the attacked party without saying it was the respondent's own,
+which is the whole design. rich ruled that the persona carries the person's own answers to
+the two questions the scenario pipes, both asked before the block:
+  - the Labour/Conservative question (OutParty), labelled with its fielded wording and
+    valued with the party picked (OutParty's value label, the choice text);
+  - the party placed at the top of the five-party ranking (PartyRank_k = 1), labelled with
+    the ranking question's fielded wording up to "Place the party you like the most at the
+    top";
+  - the full ranking, most to least liked, labelled with the wording up to "from most to
+    least liked", the five choice texts joined by ", " (it renders cleanly; every ranking
+    is a complete permutation, asserted).
+Each label is the questionnaire's words with only the final "?" or "." dropped, so the
+rendered line reads "...: the Labour Party" (asserted in the questionnaire). This does not
+make the answer derivable by substitution (CONVENTIONS, the IP 9.16 ruling): the condition
+names the parties but states no attitude for anyone. STILL OUT, as in the outcomes'
+domain: interest in politics, satisfaction with democracy, left-right self-placement, the
+party thermometers and the two social-distance items.
 
 UK FIT. An English sample, UK parties, UK newspapers and UK institutions throughout.
 
@@ -496,6 +507,22 @@ PERSONA_VARS = {
     "country_of_birth": "countryofbirth",
     "nationality": "nationality",
 }
+# Coded column -> persona label: the fielded wording, final "?" or "." dropped.
+PARTY_PERSONA = {
+    "party_like_more": (
+        "We would like you to think of the Conservative Party and the Labour Party. If you "
+        "have to choose, which of these two parties would you say you like more"
+    ),
+    "party_ranked_first": (
+        "We would like you to think of the following political parties. According to your own "
+        "views, please rank these parties from most to least liked. Place the party you like "
+        "the most at the top"
+    ),
+    "party_ranking": (
+        "We would like you to think of the following political parties. According to your own "
+        "views, please rank these parties from most to least liked"
+    ),
+}
 EXPIRED = "DATA_EXPIRED"
 REVOKED = "CONSENT_REVOKED"
 NOT_ANSWERS = {"", EXPIRED, REVOKED, "Prefer not to say"}
@@ -581,6 +608,8 @@ def check_instrument() -> None:
     ranking = q.split("in your preferred order.")[1].split("PartyFailedAttention")[0].strip()
     assert ranking == " ".join(PARTY_TEXT[k] for k in RANKING_DISPLAY), ranking
     assert "Attention Check Failed We regret to inform you that you did not pass" in q
+    for label in PARTY_PERSONA.values():
+        assert label in q, label
 
 
 # ---------------------------------------------------------------------------
@@ -795,6 +824,11 @@ def coded(topic: str, *, withdrawn: bool = False) -> pd.DataFrame:
     for field, var in PERSONA_VARS.items():
         vals = [persona_value(field, v) for v in d[var]]
         out[field] = pd.array(vals, dtype="Int64") if field == "age" else vals
+    # The person's own party answers (ruled by rich, 11 Dec 2026).
+    out["party_like_more"] = d["OutParty"].map(OUTPARTY_LABELS).to_numpy()
+    out["party_ranked_first"] = [PARTY_TEXT[k] for k in out["in_party"]]
+    order = ranks.argsort(axis=1) + 1  # party indices, most liked first
+    out["party_ranking"] = [", ".join(PARTIES[int(k)][1] for k in row) for row in order]
     return out
 
 
@@ -1013,9 +1047,12 @@ Excluded: 9 who never reached a block, and 26 who withdrew (Prolific status RETU
 CONSENT_REVOKED in every Prolific field); the authors keep the 26.
 
 Persona: Prolific's age, sex, ethnicity (simplified), education, employment, student
-status, country of birth and nationality. Political attitudes asked before the block
-(interest, satisfaction with democracy, left-right, party preference and ranking, party
-thermometers, social distance) are not persona: they sit in the outcomes' domain.
+status, country of birth and nationality; and, ruled by rich (11 Dec 2026), the person's
+own pre-scenario party answers: which of the Conservatives and Labour they like more, the
+party they placed at the top of the five-party ranking, and the full ranking, each under
+the question's fielded wording. Other political attitudes asked before the block
+(interest, satisfaction with democracy, left-right, party thermometers, social distance)
+are not persona: they sit in the outcomes' domain.
 
 Answer key (tests/test_gen_IU11FD.py, from the BUILT rows plus the 26 withdrawn read back
 from the deposit): the authors' M1_OLS and M1_mlogit (no-prime treatment effects on the
@@ -1041,9 +1078,9 @@ main question, per topic and pooled), M16 (prime and interaction), M8 (mechanism
                 "out_party_in_party": "the respondent's own party answers, piped into the "
                 "text: per-respondent fills, not randomised arms",
                 "OpenRecip": "free-text explanations of the main answer",
-                "pre_treatment_politics": "PolInt, DemSatis, LeftRight_1, OutParty, "
-                "PartyRank_*, AP_*, SocDist_*: asked before the block, in the outcomes' "
-                "domain, so neither outcome nor persona",
+                "pre_treatment_politics": "PolInt, DemSatis, LeftRight_1, AP_*, SocDist_*: "
+                "asked before the block, in the outcomes' domain, so neither outcome nor "
+                "persona (OutParty and PartyRank_* ARE persona, ruled by rich 11 Dec 2026)",
                 "Educ": "the survey's own education question; Prolific's record is used",
             },
             "arms": arms,
@@ -1051,7 +1088,8 @@ main question, per topic and pooled), M16 (prime and interaction), M8 (mechanism
         "outcomes": outcomes(topic),
         "response_recode": {c: c for c in range(11)},
         "missing_codes": [],
-        "persona_map": {field: field for field in PERSONA_VARS},
+        "persona_map": {field: field for field in PERSONA_VARS}
+        | {label: col for col, label in PARTY_PERSONA.items()},
         "value_fills": value_fills(topic),
     }
 

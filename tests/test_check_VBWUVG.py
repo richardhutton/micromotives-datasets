@@ -152,9 +152,10 @@ def test_persona_matches_raw(built: pd.DataFrame, uk: pd.DataFrame) -> None:
 
 
 def test_religion_crosswalk_change_is_additive_only() -> None:
+    # Compared with the commit before VBWUVG landed (b5fec44), not HEAD, which now includes it.
     old = json.loads(
         subprocess.run(
-            ["git", "show", "HEAD:data/catalog/persona_crosswalk_religion.json"],
+            ["git", "show", "b5fec44^:data/catalog/persona_crosswalk_religion.json"],
             cwd=REPO,
             capture_output=True,
             text=True,

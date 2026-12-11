@@ -10,7 +10,8 @@ questionnaire, then compared with the BUILT rows (data/processed/IU11FD_*.parque
 - every response against its raw column, with Don't know dropped and nothing else;
 - every written segment of every outcome and condition against the questionnaire, with the
   parties put back as Qualtrics pipes;
-- the 26 withdrawn people are absent, and persona carries no party attitude.
+- the 26 withdrawn people are absent, and persona carries only the party answers
+  rich ruled in (11 Dec 2026), each equal to the raw answer.
 
 Skips on a fresh clone (the deposit and build are gitignored).
 """
@@ -436,14 +437,33 @@ def test_every_written_segment_is_in_the_questionnaire_with_pipes(topic: str) ->
 
 
 @pytest.mark.parametrize("topic", TOPICS)
-def test_persona_carries_no_party_attitude_and_matches_raw(topic: str) -> None:
-    df, _ = raw()
+def test_persona_carries_only_the_party_answers_and_matches_raw(topic: str) -> None:
+    # Amended 11 Dec 2026 (rich's ruling): the persona now carries the person's own
+    # Labour/Conservative preference, top-ranked party and full ranking, each checked here
+    # against the raw answers; every other political attitude stays out.
+    df, vlabels = raw()
     d = df.set_index("ResponseId")
     b = built(topic).drop_duplicates("pid")
     txt = b["persona_text"]
-    assert not txt.str.contains(
-        "Party|party|Labour|Conservative|Reform|Green|ideolog|Left|Right|interest", regex=True
-    ).any()
+    names = {1: "the Labour Party", 2: "the Conservative Party", 3: "Reform UK",
+             4: "the Liberal Democrats", 5: "the Green Party"}  # fmt: skip
+    like = "If you have to choose, which of these two parties would you say you like more: "
+    top = "Place the party you like the most at the top: "
+    full = "please rank these parties from most to least liked: "
+    picked = d.loc[b["pid"], "OutParty"].map(vlabels["OutParty"])
+    ranks = d.loc[b["pid"], [f"PartyRank_{k}" for k in names]].to_numpy()
+    order = ranks.argsort(axis=1) + 1
+    for t, p, row in zip(txt, picked, order, strict=True):
+        lines = t.split("\n")
+        assert sum(like in ln for ln in lines) == 1 and f"{like}{p}" in t
+        assert f"{top}{names[int(row[0])]}" in t
+        assert f"{full}{', '.join(names[int(k)] for k in row)}" in t
+        rest = "\n".join(ln for ln in lines if "We would like you to think" not in ln)
+        assert not re.search(
+            "Party|party|Labour|Conservative|Reform|Green|ideolog|Left|Right|interest|"
+            "democracy|feel",
+            rest,
+        ), rest
     ages = b["persona_text"].str.extract(r"Age: (\d+)", expand=False).astype(float)
     ref = pd.to_numeric(d.loc[b["pid"], "age"], errors="coerce").to_numpy()
     assert np.allclose(ages.to_numpy(), ref, equal_nan=True)
