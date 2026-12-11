@@ -11,11 +11,11 @@ Every experiment we have built and every candidate we could add, from seven sour
 | Innovation Panel | UK · not publishable | 38 | 16 | 2 | 8 | 26 | 372,831 |
 | DEL | UK · publishable (CC0) | 18 | 2 | 1 | 10 | 13 | 167,785 |
 | TESS | US · not publishable | 51 | 40 | 5 | 14 | 59 | 461,968 |
-| Harvard Dataverse | UK · mostly publishable (CC0) | 15 | 0 | 13 | 5 | 18 | 170,444 |
+| Harvard Dataverse | UK · mostly publishable (CC0) | 15 | 0 | 14 | 5 | 19 | 170,444 |
 | Zenodo | Mixed countries · open licences (CC-BY) | 3 | 0 | 3 | 3 | 6 | 51,058 |
-| Other open archives | Mixed countries · open licences (OGL, CC-BY) | 12 | 11 | 1 | 0 | 12 | 104,383 |
+| Other open archives | Mixed countries · open licences (OGL, CC-BY) | 12 | 11 | 4 | 0 | 15 | 104,383 |
 | ResearchBox | Mixed countries · open licence (CC-BY) | 129 | 1 | 4 | 6 | 11 | 319,599 |
-| **Total** | | **266** | **70** | **29** | **46** | **145** | **1,648,068** |
+| **Total** | | **266** | **70** | **33** | **46** | **149** | **1,648,068** |
 
 ## Next 34, in build order (31 built, 3 to go)
 
@@ -319,7 +319,7 @@ US · not publishable. 51 Built, 40 Buildable, 5 Needs checking, 14 Unlikely.
 
 ## Harvard Dataverse
 
-UK · mostly publishable (CC0). 15 Built, 0 Buildable, 13 Needs checking, 5 Unlikely.
+UK · mostly publishable (CC0). 15 Built, 0 Buildable, 14 Needs checking, 5 Unlikely.
 
 | Study ID | Split | Experiment ID | Experiment | Category | Status | Novelty | Next | Rows |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -351,6 +351,7 @@ UK · mostly publishable (CC0). 15 Built, 0 Buildable, 13 Needs checking, 5 Unli
 | UM6KP5 |  | UM6KP5 | **Elite Communication and the Popular Legitimacy of International Organizations**<br>How elite messages shift trust in bodies such as the EU and UN.<br>*doi:10.7910/DVN/UM6KP5* | political preferences/policy | Needs checking: check the UK is one of the samples | 0.18 |  |  |
 | VBWUVG |  | VBWUVG | **Anti-Muslim Bias in Foreign Policy Attitudes: Experimental Evidence from 13 European Countries**<br>Experiments in 13 European countries on whether bias against Muslims shapes foreign policy views.<br>*doi:10.7910/DVN/VBWUVG* | political preferences/policy | Needs checking: check the UK is one of the 13 countries | 0.15 |  |  |
 | XSOTDJ |  | XSOTDJ | **The Activist’s Trade-off: Climate Disruption Buys Salience at a Cost**<br>Do disruptive climate protests raise concern while costing support?<br>*doi:10.7910/DVN/XSOTDJ* | political preferences/policy | Needs checking: data is inside a zip; check the UK is one of the samples | 0.18 |  |  |
+| ZWR6EZ |  | ZWR6EZ | **Lifestyle stigma and public support for NHS-provided PrEP, HPV and type 2 diabetes interventions**<br>Three randomised experiments in one nationwide UK survey (Prolific, 2016, 738 adults): who a preventive treatment is for, and whether people support the NHS providing it.<br>*doi:10.7910/DVN/ZWR6EZ, CC0; 738 UK adults; persona: age band, gender, sexual orientation, ethnicity, ideology* | health communication | Needs checking: Fielded questionnaire needed: the deposit's variable labels are cut at ~100 characters and one HPV arm is printed nowhere. Emailed T.R. Hildebrandt (LSE), 11 Dec 2026; awaiting reply. |  |  |  |
 | 7QO4RV |  | 7QO4RV | **Partisanship in a Pandemic: Biased Voter Assessments of Past and Present Government Performance**<br>Biased voter assessments of government performance during COVID.<br>*doi:10.7910/DVN/7QO4RV* | political preferences/policy | Unlikely: no survey data deposited, code only | 0.18 |  |  |
 | LUJC8I |  | LUJC8I | **Can Policy-Packaging Increase Public Support for Costly Policies? Insights from a Choice Experiment**<br>Conjoint: choose between two packages of policies against vehicle emissions. 5 pairs each.<br>*doi:10.7910/DVN/LUJC8I, CC0. 2,034 people, probably Switzerland* | political preferences/policy | Unlikely: country not stated in the files and no question text in the deposit |  |  |  |
 | NT40NR |  | NT40NR | **When Will People Pay to Pollute? Environmental Taxes, Political Trust, and Experimental Evidence from Britain**<br>Britons' willingness to pay environmental taxes under different framings.<br>*doi:10.7910/DVN/NT40NR* | political preferences/policy | Unlikely: no survey data deposited, code only | 0.21 |  |  |
@@ -375,7 +376,7 @@ Mixed countries · open licences (CC-BY). 3 Built, 0 Buildable, 3 Needs checking
 
 ## Other open archives
 
-Mixed countries · open licences (OGL, CC-BY). 12 Built, 11 Buildable, 1 Needs checking, 0 Unlikely.
+Mixed countries · open licences (OGL, CC-BY). 12 Built, 11 Buildable, 4 Needs checking, 0 Unlikely.
 
 | Study ID | Split | Experiment ID | Experiment | Category | Status | Novelty | Next | Rows |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -403,6 +404,9 @@ Mixed countries · open licences (OGL, CC-BY). 12 Built, 11 Buildable, 1 Needs c
 |  |  | ML2_schwarz | **Question order: life and relationship satisfaction (Many Labs 2)**<br>Satisfaction with life as a whole asked before or after satisfaction with one's relationship.<br>*Many Labs 2 (Klein et al. 2018), OSF 8cd4r, CC0; ~15,000 people in 36 countries (English-language sites incl. UK 436); public data persona is thin: sex (Slate 2) or politics (Slate 1), plus country; age and education not released* | survey methodology | Buildable: Screened 10 Dec 2026: materials and data open; read the fielded English wording (UK site where there is one) at build. |  |  |  |
 |  |  | ML2_shafir | **Choosing versus rejecting (Many Labs 2)**<br>On the jury of a sole-custody case between two parents: which parent to award custody to, or which to deny it to.<br>*Many Labs 2 (Klein et al. 2018), OSF 8cd4r, CC0; ~15,000 people in 36 countries (English-language sites incl. UK 436); public data persona is thin: sex (Slate 2) or politics (Slate 1), plus country; age and education not released* | moral/social/cognition | Buildable: Screened 10 Dec 2026: materials and data open; read the fielded English wording (UK site where there is one) at build. |  |  |  |
 |  |  | eidc_0869d961 | **Perception of environmental and other risks (UK, 2018)**<br>MaxDiff: from 4 of 16 hazards per screen, pick the most and least feared, then the most and least controllable. 12 screens each.<br>*EIDC (UK CEH) doi:10.5285/0869d961-99ca-4946-9192-f35afccdda38, Open Government Licence v3. 806 UK adults, Research Now panel* | moral/social/cognition | Needs checking: design had 300 versions (Sawtooth; supplement to Farkas et al. 2021 Sci Rep confirms) and the design file is not in the deposit, so only the best and worst items per screen are known, not all four shown; ask k.farkas@bangor.ac.uk for the design file (checked 16 Nov 2026) |  |  |  |
+|  |  | osf_yu4cg | **Varieties of climate activism: public support for mainstream and unorthodox climate action (UK conjoint)**<br>UK adults (1,023) choose between pairs of climate actions described by seven attributes, 5 tasks each.<br>*OSF yu4cg; 1,023 UK respondents; persona: age, gender, party, ideology* | political preferences/policy | Needs checking: Fielded questionnaire needed: the deposited attribute table disagrees with the data and the choice prompt is missing. Emailed Aseem Prakash (University of Washington), 11 Dec 2026; awaiting reply. |  |  |  |
+|  |  | osf_zkejt | **Humorous versus social-benefit framing of bowel screening messages**<br>Adults in England approaching screening age (925) see a neutral, humorous or social-benefit bowel screening message, then rate intention to screen and the message.<br>*OSF zkejt; 925 adults aged 45-50 in England; persona: age, gender, ethnicity, education, work, marital status, children* | health communication | Needs checking: Message texts are not in the deposit (they may be posters). Emailed Christian von Wagner (UCL, group lead; Sandro Stoffel's own address not found), 11 Dec 2026; awaiting reply. |  |  |  |
+|  |  | zenodo24791565 | **Intention of UK residents to wear facemasks and practise social distancing in the next respiratory virus pandemic**<br>UK adults (2,006) answer mask-wearing and distancing choices across 12 pandemic scenarios varying prevalence and severity.<br>*Zenodo 24791565, CC BY 4.0; 2,006 UK adults; persona: age, gender, region, education, income, ethnicity* | health communication | Needs checking: Scenario texts and the per-person design are not in the deposit; half the sample also saw pictures. No author address found (11 Dec 2026); the corresponding author is on the Oxford NDPH publication page. |  |  |  |
 
 ## ResearchBox
 

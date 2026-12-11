@@ -1,6 +1,6 @@
 # Email — Harvard Dataverse ZWR6EZ (lifestyle stigma and NHS-provided PrEP, HPV and diabetes interventions)
 
-**Status: DRAFT 10 Dec 2026, for rich to send.**
+**Status: SENT 11 Dec 2026 by rich to T.R.Hildebrandt@lse.ac.uk (awaiting reply).**
 
 Why: the deposit's variable labels cut the question wording off at about 100 characters, and the combined HPV arm (Q6) is printed nowhere. Only the fielded questionnaire can be the authority on wording (CLAUDE.md). Contact from the Dataverse record's datasetContact.
 

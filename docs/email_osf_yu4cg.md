@@ -1,15 +1,15 @@
 # Email — OSF yu4cg (Varieties of Climate Activism conjoint, UK)
 
-**Status: DRAFT 10 Dec 2026, for rich to send. No email address in the deposit: OSF contributors are Jana Foxe, Nives Dolsak and Aseem Prakash (University of Washington); find a current address before sending.**
+**Status: SENT 11 Dec 2026 by rich to aseem@uw.edu (awaiting reply).**
 
 Why: the data (VOC_data_long.csv) is on OSF, but only an illustrative attribute table is deposited and it disagrees with the data; the choice prompt and intro text are missing.
 
-To: (a current address for one of the authors)
+To: aseem@uw.edu
 Subject: Your UK climate activism conjoint on OSF
 
 ---
 
-Hi,
+Hi Professor Prakash,
 
 I'm an independent researcher in the UK. I'm building a model of human behaviour that can give an early read on how different groups of people in the UK might respond to something like a message, a price or a policy, before anyone tests it for real. It learns from real randomised experiments where we know exactly what people saw and what they did.
 

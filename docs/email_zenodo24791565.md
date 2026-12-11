@@ -1,6 +1,6 @@
 # Email — Zenodo 24791565 (UK facemasks and social distancing, discrete choice experiment)
 
-**Status: DRAFT 10 Dec 2026, for rich to send. No email address in the deposit: creators are David Smith (Inserm), John Buckell, Thomas Hancock, Liz Morrell and Koen Pouwels (University of Oxford); find a current address before sending.**
+**Status: NOT SENT (11 Dec 2026): no author address found; the corresponding author is listed on https://www.ndph.ox.ac.uk/publications/publication_modal/2434790.**
 
 Why: the data is on Zenodo (CC BY 4.0) but the scenario descriptions are not in the datamap, there is no design or block column, and half the sample saw words and pictures.
 
