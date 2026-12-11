@@ -4,7 +4,9 @@
 replied that, having spoken to the team, what the email describes "appears to be within
 normal usage of our data". The reply is copied word-for-word under "## Reply" below.
 
-**What the answer covers is what the email describes, and no more:** one request per
+**Update 11 Dec 2026 (rich): BES also approved TRAINING after rich explained data access, the RunPod GPU fine-tuning and how the model is trained. This file records only the first, narrower exchange.**
+
+**What this first answer covered:** one request per
 respondent to Anthropic's API, holding only that respondent's coded answers, with
 identifiers removed and replaced by a one-way hash, asking for one withheld answer;
 the reply is a single digit; no free text, nothing in bulk, nothing published or

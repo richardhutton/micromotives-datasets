@@ -226,7 +226,11 @@ A source is done only when **all** of these hold:
   "within normal usage" for exactly what was asked — one request per respondent to
   Anthropic's API, that respondent's coded answers only, identifiers replaced by a
   one-way hash, predicting one withheld answer, single-digit reply, no free text,
-  nothing in bulk, nothing published. Anything wider needs its own check. (2026-10-29)
+  nothing in bulk, nothing published. (2026-10-29)
+  **Training is approved too (rich, 11 Dec 2026):** rich explained to BES how the data is
+  accessed, how the RunPod GPU fine-tuning works and how the model is trained, and BES
+  approved it. BES panel data, its embedded experiments included, may go into the training
+  set on the private Hugging Face repo and RunPod pods. Do not re-question this.
 - Missing-value codes in survey microdata are negative (UKHLS `-1`, `-2`, `-7`,
   `-8`, `-9`) or `9999` (BES). Strip before making integer responses.
 - Synthetic quotes are always labelled synthetic, never presented as real
