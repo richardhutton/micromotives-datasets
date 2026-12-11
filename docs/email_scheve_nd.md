@@ -1,6 +1,6 @@
 # Email — Kenneth Scheve (Notre Dame): Harvard Dataverse 1V3H2N, Covid-19 and taxing the rich in the UK
 
-**Status: DRAFT 11 Dec 2026, for rich to send.**
+**Status: SENT 11 Dec 2026 by rich (awaiting reply).**
 
 Why: the Qualtrics export has every question's wording except the three 'magazine article' treatment texts. Co-authors Pablo Querubin and David Stasavage. Address from his Notre Dame profile.
 

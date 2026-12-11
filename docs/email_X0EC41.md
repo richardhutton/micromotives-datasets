@@ -1,6 +1,6 @@
 # Email — Lee Savage (KCL): Harvard Dataverse X0EC41, immigration framing and welfare support
 
-**Status: DRAFT 11 Dec 2026, for rich to send.**
+**Status: SENT 11 Dec 2026 by rich (awaiting reply).**
 
 Why: the UK priming text reads '[country name]' in every reachable source, and the UK file keeps only the authors' 3-category recode, not the 5-point answer. Address is the Dataverse dataset contact; co-author Sabina Avdagic (Sussex).
 

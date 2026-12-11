@@ -1,6 +1,6 @@
 # Email — Dominik Duell (Innsbruck): Harvard Dataverse ZFOTRO, proportional immigration enforcement
 
-**Status: DRAFT 11 Dec 2026, for rich to send.**
+**Status: SENT 11 Dec 2026 by rich (awaiting reply).**
 
 Why: the deposit's gender and region columns describe the migrant in the vignette, not the respondent, so there is no respondent persona. Co-authors Mollie Gerver (mollie.gerver@kcl.ac.uk) and Patrick Lown (plown@essex.ac.uk). Address from the paper.
 

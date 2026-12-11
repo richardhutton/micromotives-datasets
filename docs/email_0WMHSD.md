@@ -1,6 +1,6 @@
 # Email — Noam Titelman (Sciences Po): Harvard Dataverse 0WMHSD, party labels and vote choice
 
-**Status: DRAFT 11 Dec 2026, for rich to send.**
+**Status: SENT 11 Dec 2026 by rich (awaiting reply).**
 
 Why: the rule from the 0-10 left-right values to the on-screen labels is not in the deposit for 7 of 11 values, nor the key for the recorded row-order codes, nor answer codes 3 and 4. Address is the Dataverse dataset contact; co-author Ben Lauderdale (UCL).
 

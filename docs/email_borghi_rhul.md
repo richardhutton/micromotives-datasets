@@ -1,6 +1,6 @@
 # Email — Olaf Borghi (Royal Holloway): OSF cfst2, future anxiety and young people's democratic support
 
-**Status: DRAFT 11 Dec 2026, for rich to send.**
+**Status: SENT 11 Dec 2026 by rich (awaiting reply).**
 
 Why: the questionnaire is on OSF but no data file is, although the preprint says the data is public. Address from olafborghi.com.
 

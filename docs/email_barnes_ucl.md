@@ -1,6 +1,6 @@
 # Email — Lucy Barnes (UCL): PXTOK9 household budget analogy, MUPGQM borrowing figures, FXPEFT tax mix
 
-**Status: DRAFT 11 Dec 2026, for rich to send.**
+**Status: SENT 11 Dec 2026 by rich (awaiting reply).**
 
 Why: PXTOK9's SPSS labels cut the stimulus texts at 255 characters; MUPGQM's arms showed a figure that is not deposited; FXPEFT's pro/con argument wording is not deposited. Address from her UCL profile.
 
