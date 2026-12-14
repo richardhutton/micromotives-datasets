@@ -2,16 +2,16 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**243 studies (426 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 42 UK (CC0, redistributable), 2 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 144 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**244 studies (427 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 43 UK (CC0, redistributable), 2 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 144 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
-| UK — Harvard Dataverse (CC0) | 22 | 42 | 478,938 | **yes, CC0 1.0** |
+| UK — Harvard Dataverse (CC0) | 23 | 43 | 536,836 | **yes, CC0 1.0** |
 | UK — Harvard Dataverse (licence-restricted) | 2 | 2 | 31,477 | **no** — see each experiment's own licence note |
 | UK — UK Data Service (End User Licence) | 23 | 38 | 372,831 | **no** — UKDS End User Licence |
 | Zenodo, Figshare, ResearchBox and open OSF | 35 | 144 | 464,018 | per record — see each experiment's licence |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **243** | **426** | **3,761,973** | |
+| **Total** | **244** | **427** | **3,819,871** | |
 
 ---
 
@@ -21,6 +21,7 @@
 |---|---|---|---|---|
 | `ukds_6849_timerisk_w6` ⚠ | Understanding Society Innovation Panel, experiment 9.13: time and r… | UK Data Service | `UKDS SN 6849` | 63,487 |
 | `EBSUNP_conjoint` | Countering Authoritarian Behavior in Democracies (candidate controv… | Harvard Dataverse | `doi:10.7910/DVN/EBSUNP.` | 60,180 |
+| `1V3H2N` | Covid-19 and taxing the rich: the pandemic's unequal toll, with or … | Harvard Dataverse | `doi:10.7910/DVN/1V3H2N` | 57,898 |
 | `EFXNLX` | Policy Preferences and Policy Legitimacy After Referendums: Evidenc… | Harvard Dataverse | `doi:10.7910/DVN/EFXNLX` | 49,395 |
 | `ukds_6849_reqol_w14` ⚠ | Understanding Society Innovation Panel, experiment 9.31: ReQoL-10 a… | UK Data Service | `UKDS SN 6849` | 48,548 |
 | `ukds_6849_timerisk_w7` ⚠ | Understanding Society Innovation Panel, experiment 9.13: time and r… | UK Data Service | `UKDS SN 6849` | 46,283 |
@@ -466,6 +467,19 @@ Voters in England choose between, and rate, two MPs standing for re-election, ea
 - **Rows** — 60,180 from 4,012 respondents
 - **Licence** — CC0 1.0 Universal
 - **Verified against** — Hobolt & Osnabrügge, Political Behavior 2025: Figure 1/A9 AMCEs and Figure 2 marginal means reproduced from the built rows to 1e-9 by the authors' replication code; ESM Table A1 sample shares (tests/test_gen_EBSUNP.py)
+
+### `1V3H2N`
+
+**Covid-19 and taxing the rich: the pandemic's unequal toll, with or without the government's part in it through lockdowns or an untaxed windfall (UK adults, Prolific, July 2023)**
+
+UK adults read nothing, or a short text on the Covid-19 pandemic's unequal toll, alone or with the government's part in it (lockdowns, or no tax on excess profits), then gave their views on taxing the rich, social insurance and fair compensation.
+
+- **Source** — Harvard Dataverse, `doi:10.7910/DVN/1V3H2N`
+- **Type** — 4 arms between subjects (control, T1, T1 plus lockdowns, T1 plus untaxed excess profits); 15 outcomes: two 0-100 tax-rate sliders, 5-point scales, a 3-option profit question, 4-point trust (post-treatment half)
+- **Category** — political preferences/policy
+- **Rows** — 57,898 from 3,997 respondents
+- **Licence** — CC0 1.0
+- **Verified against** — The authors' codebook tabulation of every categorical outcome and the arm Ns, exact from the built rows (tests/test_gen_1V3H2N.py); texts from the pre-analysis plan, corroborated by each arm's written descriptions; paper not read (paywalled)
 
 ### `EFXNLX`
 
@@ -3632,7 +3646,7 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 | health communication | 7 | 20 | 311,854 |
 | moral/social/cognition | 26 | 31 | 660,940 |
 | political identity/polarisation | 9 | 33 | 524,098 |
-| political preferences/policy | 23 | 44 | 746,694 |
+| political preferences/policy | 24 | 44 | 804,592 |
 | survey methodology | 21 | 20 | 368,037 |
 | work/family/gender | 13 | 29 | 391,111 |
 
