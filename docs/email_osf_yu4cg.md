@@ -1,6 +1,6 @@
 # Email — OSF yu4cg (Varieties of Climate Activism conjoint, UK)
 
-**Status: SENT 11 Dec 2026 by rich to aseem@uw.edu (awaiting reply).**
+**Status: SENT 11 Dec 2026 by rich to aseem@uw.edu. Aseem passed it to Jana Foxe, who replied 14 Dec with the fielded .qsf, .docx and conjoint .sdt (all the instrument needed). rich thanked her the same day.**
 
 Why: the data (VOC_data_long.csv) is on OSF, but only an illustrative attribute table is deposited and it disagrees with the data; the choice prompt and intro text are missing.
 
