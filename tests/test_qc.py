@@ -113,7 +113,13 @@ def _rows_for(recipe):
 def _scale_columns(recipe, outcome, arm) -> dict:
     """What the melt stores for a row: the scale its own instruction states."""
     scale = recipe.scale_for(outcome, arm)
-    return {"scale_min": scale.min, "scale_max": scale.max, "scale_nominal": scale.nominal}
+    return {
+        "scale_min": scale.min,
+        "scale_max": scale.max,
+        "scale_nominal": scale.nominal,
+        "outcome_type": scale.outcome_type,
+        "n_options": scale.n_options,
+    }
 
 
 def test_declared_factor_absent_from_all_arm_text_fails() -> None:
@@ -794,8 +800,23 @@ def test_rule22_catches_a_row_with_no_scale_columns(fixture_sav, fixture_recipe)
     assert _fails(rep, "carry no scale_min/scale_max/scale_nominal"), rep.failures
 
 
+def test_rule22_catches_a_row_with_no_outcome_type(fixture_sav, fixture_recipe) -> None:
+    rows = list(build_rows(spss.read(fixture_sav), fixture_recipe))
+    assert rows[0].outcome_type is not None
+    rows[0].outcome_type = None
+    rep = check(rows, fixture_recipe)
+    assert _fails(rep, "carry no scale_min/scale_max/scale_nominal"), rep.failures
+
+
 @pytest.mark.parametrize(
-    "field_, value", [("scale_min", -99), ("scale_max", 99), ("scale_nominal", True)]
+    "field_, value",
+    [
+        ("scale_min", -99),
+        ("scale_max", 99),
+        ("scale_nominal", True),
+        ("outcome_type", "wide_numeric"),
+        ("n_options", 99),
+    ],
 )
 def test_rule22_catches_scale_columns_that_disagree_with_the_instruction(
     fixture_sav, fixture_recipe, field_, value

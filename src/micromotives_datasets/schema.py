@@ -102,6 +102,18 @@ class Row(BaseModel):
         "study before 27 Nov 2026), 2 for an amount typed in dollars and cents (m7vhz). "
         "From Scale.decimals, the same call that states it in the instruction.",
     )
+    outcome_type: str | None = Field(
+        default=None,
+        description="ordinal_scale | binary_ordered | binary_unordered | nominal_choice | "
+        "wide_numeric | decimal_amount, from Scale.outcome_type. The field that says "
+        "whether the codes are ordered; scale_min/scale_max stay the valid code range "
+        "for every type (rich, 14 Dec 2026).",
+    )
+    n_options: int | None = Field(
+        default=None,
+        description="Number of valid answer codes (scale_max - scale_min + 1); empty "
+        "for decimal_amount, which has no fixed list of answers.",
+    )
     factors: dict[str, str] = Field(
         default_factory=dict,
         description="The design factor levels this row's arm expressed, e.g. "

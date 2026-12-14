@@ -380,7 +380,12 @@ def check(rows: list[Row], recipe: Recipe) -> QCReport:
     mismatched: Counter[tuple[int, int]] = Counter()
     overplaced: Counter[tuple[int, int]] = Counter()
     for r in rows:
-        if r.scale_min is None or r.scale_max is None or r.scale_nominal is None:
+        if (
+            r.scale_min is None
+            or r.scale_max is None
+            or r.scale_nominal is None
+            or r.outcome_type is None
+        ):
             unstated += 1
         r_arm = by_cond.get(r.condition_num) if r.condition_num is not None else None
         r_out = by_task.get(r.task_num) if r.task_num is not None else None
@@ -389,11 +394,20 @@ def check(rows: list[Row], recipe: Recipe) -> QCReport:
         scale = recipe.scale_for(r_out, r_arm)
         if not scale.min <= r.response_num <= scale.max:
             outside[(r.condition_num, r.task_num)] += 1  # type: ignore[index]
-        if (r.scale_min, r.scale_max, r.scale_nominal, r.scale_decimals) != (
+        if (
+            r.scale_min,
+            r.scale_max,
+            r.scale_nominal,
+            r.scale_decimals,
+            r.outcome_type,
+            r.n_options,
+        ) != (
             scale.min,
             scale.max,
             scale.nominal,
             scale.decimals,
+            scale.outcome_type,
+            scale.n_options,
         ):
             mismatched[(r.condition_num, r.task_num)] += 1  # type: ignore[index]
         # --- Rule 26 (same loop): the answer carries no more places than allowed --

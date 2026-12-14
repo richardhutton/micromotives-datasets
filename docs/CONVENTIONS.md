@@ -351,6 +351,33 @@ outside the range, is dropped and never rounded. Without the declaration a
 fractional answer is dropped as before (3ydty), and QC rule 26 fails any row whose
 answer carries more places than its scale allows.
 
+## Outcome types
+
+Asked for by rich, 14 Dec 2026. Every row carries `outcome_type` and `n_options`, set
+when the experiment is built from the outcome's own scale (`Scale.outcome_type`), so the
+label and the instruction come from one source. QC rule 22 fails a row where either is
+missing or differs from that scale.
+
+| outcome_type | what it is | n_options |
+|---|---|---|
+| `ordinal_scale` | a rating scale of 3 to 11 points in order | points |
+| `binary_ordered` | two answers with an order, such as yes/no | 2 |
+| `binary_unordered` | two answers with no order, such as option A or B | 2 |
+| `nominal_choice` | three or more answers with no order | options |
+| `wide_numeric` | an ordered scale of 12 points or more, such as 0 to 100 | points |
+| `decimal_amount` | an amount that may carry decimals, such as a price | empty |
+
+`scale_min` and `scale_max` keep the lowest and highest valid code for every type,
+unordered ones included, because the eval reads them to know which codes exist. Only
+`outcome_type` says whether the codes are ordered. A decimal amount keeps them too,
+since every such recipe states a range.
+
+A don't-know or prefer-not answer is removed before labelling. The melt drops it as a
+declared missing code, as it always has. An option that a source keeps as one of the
+answers to an unordered choice ("I am not sure" beside two candidates, in 0EIQXL) is
+one of that choice's options. A labelled midpoint of the source's own scale ("Unsure"
+between "Definitely would NOT" and "Definitely would") is a point on that scale.
+
 ## Arms keyed on a blank
 
 Ruled by rich, 27 Nov 2026, on t8xq7, whose frame-order variables are recorded for

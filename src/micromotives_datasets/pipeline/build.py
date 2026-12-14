@@ -535,6 +535,8 @@ def _melt(ds: Dataset, recipe: Recipe) -> Iterator[Row]:
                 scale_max=scale.max,
                 scale_nominal=scale.nominal,
                 scale_decimals=scale.decimals,
+                outcome_type=scale.outcome_type,
+                n_options=scale.n_options,
                 condition_num=arm.condition_num,
                 task_num=outcome.task_num,
                 factors=dict(arm.factors),

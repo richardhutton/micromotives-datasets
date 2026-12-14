@@ -98,6 +98,35 @@ class Scale(BaseModel):
         return base + ", nothing else."
 
     @property
+    def outcome_type(self) -> str | None:
+        """Which kind of answer this scale asks for (rich, 14 Dec 2026).
+
+        Read off the scale alone, so it is fixed when the experiment is built and
+        cannot disagree with the instruction. `nominal` already records whether the
+        codes are ordered. A don't-know or prefer-not answer is a declared missing
+        code and dropped by the melt before this applies; an option the source keeps
+        as a choice ("I am not sure" in 0EIQXL) is part of an unordered choice, and a
+        labelled midpoint of the source's own scale ("Unsure" between "Definitely
+        would NOT" and "Definitely would") is a point on that scale.
+        """
+        if self.decimals:
+            return "decimal_amount"
+        points = self.max - self.min + 1
+        if points < 2:
+            # Not a question with answers; left empty so QC rule 22 reports the row.
+            return None
+        if self.nominal:
+            return "binary_unordered" if points == 2 else "nominal_choice"
+        if points == 2:
+            return "binary_ordered"
+        return "ordinal_scale" if points <= 11 else "wide_numeric"
+
+    @property
+    def n_options(self) -> int | None:
+        """How many answers there are; None for a free amount, which has no list."""
+        return None if self.decimals else self.max - self.min + 1
+
+    @property
     def midpoint(self) -> int:
         """The integer code halfway along. Only meaningful on an odd-length scale."""
         return (self.min + self.max) // 2
