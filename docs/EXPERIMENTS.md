@@ -2,7 +2,7 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**244 studies (427 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 43 UK (CC0, redistributable), 2 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 144 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**245 studies (428 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 43 UK (CC0, redistributable), 2 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 144 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 1 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
@@ -10,8 +10,9 @@
 | UK — Harvard Dataverse (licence-restricted) | 2 | 2 | 31,477 | **no** — see each experiment's own licence note |
 | UK — UK Data Service (End User Licence) | 23 | 38 | 372,831 | **no** — UKDS End User Licence |
 | Zenodo, Figshare, ResearchBox and open OSF | 35 | 144 | 464,018 | per record — see each experiment's licence |
+| OSF (no licence stated) | 1 | 1 | 5,115 | **no** — no licence stated |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **244** | **427** | **3,819,871** | |
+| **Total** | **245** | **428** | **3,824,986** | |
 
 ---
 
@@ -94,6 +95,7 @@
 | `researchbox124_study6e` | Choices between gambles (coins, dice, cards): X against an option t… | ResearchBox | `researchbox.org/124` | 5,297 |
 | `manylabs1_gamblers_fallacy` | Retrospective gambler's fallacy: a man rolls three sixes, or two si… | OSF | `osf.io/wx7ck` | 5,235 |
 | `manylabs1_category_scales` | Low versus high category scales: hours of television a day, answere… | OSF | `osf.io/wx7ck` | 5,199 |
+| `osf_yu4cg` ⚠ | Varieties of climate activism: which of two hypothetical climate gr… | OSF | `osf.io/yu4cg` | 5,115 |
 | `ukds_6849_vig_housework_w6` ⚠ | Understanding Society Innovation Panel, experiment 9.10: measuring … | UK Data Service | `UKDS SN 6849` | 5,081 |
 | `ZWR6EZ_prep` | Should the NHS pay for PrEP, the HIV-prevention drug? Seven version… | Harvard Dataverse | `doi:10.7910/DVN/ZWR6EZ` | 5,073 |
 | `researchbox3251_wa_b4` | Headphones at $179.99, 30% off if you meet one of twelve conditions… | ResearchBox | `researchbox.org/3251` | 5,040 |
@@ -3426,6 +3428,25 @@ People read that a chocolate maker, facing higher costs, cut the cocoa in its pr
 
 ---
 
+## OSF — no licence stated
+
+**None of this is redistributable.** OSF nodes outside the TESS catalogue that state no licence, each used on an approval its recipe's `licence` field records (who approved it, when, and whether the authors were contacted).
+
+### `osf_yu4cg`
+
+**Varieties of climate activism: which of two hypothetical climate groups people would donate £25 to, by tactic (museum, sport and traffic protests, research, lobbying, litigation), size, age, volunteers, spending, donations and women on the board (UK adults, online, 2023)**
+
+UK adults chose which of two climate groups they would donate £25 to, five times, each group described by its main tactic (museum protests, sporting disruptions, traffic stoppages, research, lobbying or litigation), size, age, volunteers, overheads, donation income and women on its board.
+
+- **Source** — OSF, `osf.io/yu4cg`
+- **Type** — Paired conjoint, 7 attributes drawn uniformly and independently, 5 tasks of 2 profiles; attribute order shuffled once per person and not recorded; choice of Group A or B
+- **Category** — political preferences/policy
+- **Rows** — 5,115 from 1,023 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — The authors' cregg marginal means (30) and AMCEs (23), run on the deposit, reproduced from the built rows to within 1e-12 (tests/test_gen_osf_yu4cg.py); paper's figures not machine-readable
+
+---
+
 ## US transfer layer — TESS, no licence stated
 
 Fielded in the United States on topics judged universal enough to transfer. **None of this is redistributable**: all 202 deposits in the TESS catalogue were checked individually against the OSF API and 196 state no licence, 6 are unreachable. Usable for research here; not shippable, and not sent to any external service — `embed.py`'s licence gate refuses this text by name.
@@ -3646,7 +3667,7 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 | health communication | 7 | 20 | 311,854 |
 | moral/social/cognition | 26 | 31 | 660,940 |
 | political identity/polarisation | 9 | 33 | 524,098 |
-| political preferences/policy | 24 | 44 | 804,592 |
+| political preferences/policy | 25 | 44 | 809,707 |
 | survey methodology | 21 | 20 | 368,037 |
 | work/family/gender | 13 | 29 | 391,111 |
 

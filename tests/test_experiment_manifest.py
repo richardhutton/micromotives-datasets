@@ -196,13 +196,22 @@ def test_an_osf_experiment_is_filed_by_its_own_licence(
         "\n## "
     )[0]
     for e in osf:
-        assert e.licence and e.licence.startswith(("CC BY", "CC0")), e.licence
         node = module.OSF_NODE.get(e.study_id, e.study_id.removeprefix("osf_"))
         assert e.reference == f"osf.io/{node}"
         row = next(line for line in rendered.splitlines() if line.startswith(f"| `{e.recipe}`"))
-        assert "⚠" not in row and "| OSF |" in row, row
-        assert f"`{e.recipe}`" in open_section
-    assert "## OSF — no licence stated" not in rendered
+        if module._open_osf(e):
+            assert e.licence and e.licence.startswith(("CC BY", "CC0")), e.licence
+            assert "⚠" not in row and "| OSF |" in row, row
+            assert f"`{e.recipe}`" in open_section
+        else:
+            # A real node stating no licence (osf_yu4cg, 16 Dec 2026): its own layer, flagged.
+            assert "⚠" in row, row
+            assert f"`{e.recipe}`" not in open_section
+            no_licence_section = rendered.split("## OSF — no licence stated")[1].split("\n## ")[0]
+            assert f"`{e.recipe}`" in no_licence_section
+    if all(module._open_osf(e) for e in osf):
+        assert "## OSF — no licence stated" not in rendered
+    assert any(module._open_osf(e) for e in osf), "no open OSF experiment: one direction untested"
 
     no_licence = "None stated; used on rich's approval"
     unlicensed = [dataclasses.replace(e, licence=no_licence) for e in osf]

@@ -87,7 +87,9 @@ def test_an_osf_study_is_named_whole_and_not_as_dataverse() -> None:
     for code in osf:
         assert f"`{code}`" in text, code
         sentence = next(s for s in text.split(". ") if f"`{code}`" in s and "OSF" in s)
-        # osf_ct8ae is public under CC BY 4.0 (17 Nov 2026), so it is reported with
-        # the openly licensed archives, not as stating no licence.
-        assert "open licence" in sentence and "no licence" not in sentence, sentence
+        if code == "osf_ct8ae":
+            # osf_ct8ae is public under CC BY 4.0 (17 Nov 2026), so it is reported with
+            # the openly licensed archives, not as stating no licence. Other OSF nodes may
+            # state none (osf_yu4cg, built on rich's recorded approval, 16 Dec 2026).
+            assert "open licence" in sentence and "no licence" not in sentence, sentence
     assert "`osf`" not in text
