@@ -479,7 +479,7 @@ UK adults read nothing, or a short text on the Covid-19 pandemic's unequal toll,
 - **Category** — political preferences/policy
 - **Rows** — 57,898 from 3,997 respondents
 - **Licence** — CC0 1.0
-- **Verified against** — The authors' codebook tabulation of every categorical outcome and the arm Ns, exact from the built rows (tests/test_gen_1V3H2N.py); texts from the pre-analysis plan, corroborated by each arm's written descriptions; paper not read (paywalled)
+- **Verified against** — The authors' codebook tabulation of every categorical outcome and the arm Ns, exact from the built rows (tests/test_gen_1V3H2N.py); texts from the pre-analysis plan, confirmed as fielded by Kenneth Scheve (14 Dec 2026) and corroborated by each arm's written descriptions; paper not read (paywalled)
 
 ### `EFXNLX`
 

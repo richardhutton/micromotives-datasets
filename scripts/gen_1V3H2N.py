@@ -33,8 +33,9 @@ made, and rich ruled the result good enough to build (14 Dec 2026):
   the excess profits tax in T3's (10%, 9%) and in no other; T1's figures in all three;
 - every question the export does word (the description prompt, every outcome, every
   demographic) matches the plan's Appendix A word for word.
-Not proven: that no single word of the three texts changed between the plan and fielding.
-Scheve was asked (14 Dec 2026); a different answer means a rebuild.
+Asked whether the three texts went out exactly as the plan prints them, Scheve replied (14
+Dec 2026): "Yes, that is the exact text." The author's confirmation closes the one doubt the
+checks above could not.
 
 The plan's own lists are NOT taken as the code order: its employment list puts "On
 government training" fourth, but the authors' do-file labels code 4 "Unemployed and looking
@@ -531,8 +532,8 @@ WORDING. The three texts are the pre-analysis plan's (OSF akm7b, Appendix A.4), 
 Kenneth Scheve named as the texts (14 Dec 2026); no fielded script is deposited. The plan
 predates fielding, so rich ruled (14 Dec 2026) that it is good enough on this evidence: each
 arm's own details appear in that arm's written descriptions and no other, and every question
-the export words matches the plan. Not proven: that no word of the texts changed before
-fielding (asked of Scheve, 14 Dec 2026). The last sentence of each treatment text is OURS in
+the export words matches the plan. Scheve then confirmed the plan's texts are the fielded
+ones ("Yes, that is the exact text.", 14 Dec 2026). The last sentence of each treatment text is OURS in
 part: "You were then asked to" narrates the writing task that followed on the same page; the
 rest is the prompt's words. Control's "To answer more questions, please click on the arrow."
 is survey mechanics; it carries the no-stimulus sentinel.
