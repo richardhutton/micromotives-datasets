@@ -2,17 +2,17 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**245 studies (428 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 43 UK (CC0, redistributable), 2 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 144 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 1 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**248 studies (435 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 144 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 1 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
-| UK — Harvard Dataverse (CC0) | 23 | 43 | 536,836 | **yes, CC0 1.0** |
-| UK — Harvard Dataverse (licence-restricted) | 2 | 2 | 31,477 | **no** — see each experiment's own licence note |
+| UK — Harvard Dataverse (CC0) | 25 | 48 | 569,659 | **yes, CC0 1.0** |
+| UK — Harvard Dataverse (licence-restricted) | 3 | 4 | 52,729 | **no** — see each experiment's own licence note |
 | UK — UK Data Service (End User Licence) | 23 | 38 | 372,831 | **no** — UKDS End User Licence |
 | Zenodo, Figshare, ResearchBox and open OSF | 35 | 144 | 464,018 | per record — see each experiment's licence |
 | OSF (no licence stated) | 1 | 1 | 5,115 | **no** — no licence stated |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **245** | **428** | **3,824,986** | |
+| **Total** | **248** | **435** | **3,879,061** | |
 
 ---
 
@@ -34,9 +34,11 @@
 | `del_panel_w4_cost_of_living` | Development Engagement Lab, Panel Great Britain wave 4 (2022): cost… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 24,024 |
 | `manylabs1_imagined_contact` | Imagined contact: imagine meeting a Muslim stranger, or a walk outd… | OSF | `osf.io/wx7ck` | 22,167 |
 | `0EIQXL_conjoint` ⚠ | A Choice-Based Measure of Issue Importance in the Electorate (candi… | Harvard Dataverse | `doi:10.7910/DVN/0EIQXL` | 18,209 |
+| `8LXNQK_proposals` ⚠ | Tax summary experiment: five times, the current UK tax and spending… | Harvard Dataverse | `doi:10.7910/DVN/8LXNQK` | 17,665 |
 | `ukds_6849_vig_flexstigma_w16` ⚠ | Understanding Society Innovation Panel, experiment 9.39: measuring … | UK Data Service | `UKDS SN 6849` | 17,656 |
 | `IAKUQN_messages` | Do you support raising the price of alcohol, sugary products or tob… | Harvard Dataverse | `doi:10.15139/S3/IAKUQN` | 16,644 |
 | `osf_nwkp3_protest_story` | Protesters March in London: a news story about an anti-vaccine prot… | OSF | `osf.io/nwkp3` | 16,588 |
+| `VXJPN5_cace` | A UK carbon tax, decided by the UK alone or with other major countr… | Harvard Dataverse | `doi:10.7910/DVN/VXJPN5` | 16,000 |
 | `del_sandbox_jul2020_global_goals` | Development Engagement Lab, Sandbox Great Britain July 2020: global… | Harvard Dataverse | `doi:10.7910/DVN/LLM8VW` | 15,888 |
 | `ukds_6849_automation_w14` ⚠ | Understanding Society Innovation Panel, experiment 9.30: intentions… | UK Data Service | `UKDS SN 6849` | 15,020 |
 | `IU11FD_vote` | Another party makes it harder for your party's supporters to vote: … | Harvard Dataverse | `doi:10.7910/DVN/IU11FD` | 14,432 |
@@ -74,6 +76,7 @@
 | `researchbox2170_study3_followup` | T-shirt: pay $24 now, in 30 days or in 3 instalments of $8; how cle… | ResearchBox | `researchbox.org/2170` | 7,176 |
 | `researchbox2170_ss2` | Four coffee mugs: pay $27 in 21 days or in 3 instalments of $9; fin… | ResearchBox | `researchbox.org/2170` | 7,164 |
 | `researchbox124_study6d` | Choices between gambles (coins, dice, cards): X against an option t… | ResearchBox | `researchbox.org/124` | 7,090 |
+| `9OOKLP_study1` | Partygate and trust in politicians at Westminster and Holyrood: whe… | Harvard Dataverse | `doi:10.7910/DVN/9OOKLP` | 6,959 |
 | `researchbox809_w4` | A fashion retailer pledges $720,000 in 2024 or $60,000 every month … | ResearchBox | `researchbox.org/809` | 6,864 |
 | `ukds_6849_vig_ageing_w17` ⚠ | Understanding Society Innovation Panel, experiment 9.18: what do th… | UK Data Service | `UKDS SN 6849` | 6,600 |
 | `6MRVOM_brexit_scenario` | Pricing Immigration | Harvard Dataverse | `doi:10.7910/DVN/6MRVOM` | 6,526 |
@@ -82,6 +85,7 @@
 | `RJTVG8` | Support for digitising the ballot box: a systematic review of i-vot… | Harvard Dataverse | `doi:10.7910/DVN/RJTVG8` | 6,000 |
 | `researchbox196_study10` | A subpar restaurant rated Overall alone or beside Food, Service, Am… | ResearchBox | `researchbox.org/196` | 5,973 |
 | `ukds_6849_vig_ageing_w9` ⚠ | Understanding Society Innovation Panel, experiment 9.18: what do th… | UK Data Service | `UKDS SN 6849` | 5,967 |
+| `9OOKLP_study2` | The SNP finance scandal and trust in politicians at Holyrood and We… | Harvard Dataverse | `doi:10.7910/DVN/9OOKLP` | 5,864 |
 | `del_panel_w4_east_africa_drought` | Development Engagement Lab, Panel Great Britain wave 4 (2022): East… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 5,796 |
 | `ukds_6849_nrp_w10_contact` ⚠ | Understanding Society Innovation Panel, experiment 9.23: how often … | UK Data Service | `UKDS SN 6849` | 5,690 |
 | `manylabs2_hsee` | A friend's goodbye gift: a pricey wool scarf from a cheap range or … | OSF | `osf.io/8cd4r` | 5,688 |
@@ -122,6 +126,7 @@
 | `researchbox2562_study4` | An orange juice maker whose costs rose 10%, 5% or 15% raises the pr… | ResearchBox | `researchbox.org/2562` | 4,005 |
 | `researchbox482_study6_satisfaction` | Twenty past food deliveries, all estimated at 35, 45 or 55 minutes … | ResearchBox | `researchbox.org/482` | 4,005 |
 | `researchbox1032_study3` | A facial tissues maker, facing higher production costs, raises the … | ResearchBox | `researchbox.org/1032` | 4,000 |
+| `8LXNQK_validation` ⚠ | Tax summary validation: the current UK tax and spending levels for … | Harvard Dataverse | `doi:10.7910/DVN/8LXNQK` | 3,587 |
 | `researchbox482_study1_satisfaction` | Twenty past food deliveries, all estimated at 45 minutes, 40-50 min… | ResearchBox | `researchbox.org/482` | 3,490 |
 | `del_sandbox_feb2023_gender_progress` | Development Engagement Lab, Sandbox Great Britain February 2023: ge… | Harvard Dataverse | `doi:10.7910/DVN/XZ1XUZ` | 3,274 |
 | `researchbox4018_study1_1` | Bid for an upscale steak house dinner certificate (up to $175), to … | ResearchBox | `researchbox.org/4018` | 3,212 |
@@ -157,6 +162,8 @@
 | `ukds_6849_immigsdb_w9` ⚠ | Understanding Society Innovation Panel, experiment 9.16: social des… | UK Data Service | `UKDS SN 6849` | 2,071 |
 | `researchbox482_s3` | A navigation app or a food delivery app estimates 43 minutes or 33-… | ResearchBox | `researchbox.org/482` | 2,068 |
 | `researchbox2057_study3b` | Camera, laptop, applicant, wine, restaurant: two experts agreeing o… | ResearchBox | `researchbox.org/2057` | 2,020 |
+| `VXJPN5_ccbe` | Approval of cutting emissions at a cost of £15 or £60 a month per h… | Harvard Dataverse | `doi:10.7910/DVN/VXJPN5` | 2,000 |
+| `VXJPN5_q2` | Would you approve of the UK joining a climate agreement costing eac… | Harvard Dataverse | `doi:10.7910/DVN/VXJPN5` | 2,000 |
 | `researchbox3299_s4` | A $15 or $315 product, then an $11 one: a sure discount or a 10% ch… | ResearchBox | `researchbox.org/3299` | 1,968 |
 | `ukds_6849_immig_vignette_w11` ⚠ | Understanding Society Innovation Panel, experiment 9.26: right to r… | UK Data Service | `UKDS SN 6849` | 1,917 |
 | `del_sandbox_feb2023_abortion` | Development Engagement Lab, Sandbox Great Britain February 2023: ab… | Harvard Dataverse | `doi:10.7910/DVN/XZ1XUZ` | 1,798 |
@@ -548,6 +555,19 @@ UK and US adults each read one of 36 messages (4 arguments x 3 products x 3 pric
 - **Licence** — CC0 1.0
 - **Verified against** — Lee et al. 2021 BMJ Open (sample N, age, country and sex split exact; per-product and per-country means within 0.03, SDs within 0.01), plus an independent arm check against the .sav's display-order columns (tests/test_gen_IAKUQN.py)
 
+### `VXJPN5_cace`
+
+**A UK carbon tax, decided by the UK alone or with other major countries, with or without experts saying it would avoid a few or most of climate change's damage: approval and expected consequences (UK adults, YouGov, spring 2019)**
+
+UK adults read about a carbon tax implemented by the UK alone or with other major countries, with or without what most experts think it would achieve, then rate approval and say what it would do (raise prices, cost jobs and so on).
+
+- **Source** — Harvard Dataverse, `doi:10.7910/DVN/VXJPN5`
+- **Type** — UK alone vs with major countries x expert effectiveness (none, a few, most): 6 arms; approval 1-10 and seven Yes/No consequences
+- **Category** — economics/behavioural
+- **Rows** — 16,000 from 2,000 respondents
+- **Licence** — CC0 1.0
+- **Verified against** — The six UK bars of Supplementary Fig. 2a (Nature Communications 2022) reproduced to two decimals
+
 ### `del_sandbox_jul2020_global_goals`
 
 **Development Engagement Lab, Sandbox Great Britain July 2020: global goals messages**
@@ -821,6 +841,19 @@ How urgent it is that the UK government take action on climate change, after rea
 - **Licence** — CC0 1.0 doi:10.7910/DVN/WZPNNU
 - **Verified against** — no published reference; an independent checker (Sonnet 5.5) rebuilt the four conditions blind from the questionnaire (word-for-word match), recounted every arm-by-answer cell from the .sav and joined all 7,276 rows back to raw by respondent id (0 mismatches); persona block identical to the East Africa drought build (18 Oct 2026)
 
+### `9OOKLP_study1`
+
+**Partygate and trust in politicians at Westminster and Holyrood: whether a reminder of the Downing Street scandal changes how far people in Scotland trust MPs, MSPs, ministers and civil servants at each level to behave ethically (YouGov, Scotland, March 2022)**
+
+Adults in Scotland read about the Partygate scandal, or nothing, then rate how far they trust six groups (MPs, MSPs, UK and Scottish ministers, Westminster and Holyrood civil servants) to behave ethically.
+
+- **Source** — Harvard Dataverse, `doi:10.7910/DVN/9OOKLP`
+- **Type** — Control (no text) or a Partygate paragraph; trust in six groups 0-6
+- **Category** — political preferences/policy
+- **Rows** — 6,959 from 1,196 respondents
+- **Licence** — CC0 1.0
+- **Verified against** — Supplementary Table 1 (12 means, differences, Welch p, N) reproduced exactly from the built rows (tests/test_gen_9OOKLP.py)
+
 ### `6MRVOM_brexit_scenario`
 
 **Pricing Immigration**
@@ -859,6 +892,19 @@ Forced choice between two hypothetical UK internet-voting (i-voting) policies, d
 - **Rows** — 6,000 from 1,200 respondents
 - **Licence** — CC0 1.0
 - **Verified against** — the authors' own cregg::mm() marginal means, Table A.4 of the author-accepted manuscript — 51 estimates to within 0.0015
+
+### `9OOKLP_study2`
+
+**The SNP finance scandal and trust in politicians at Holyrood and Westminster: whether a reminder of the scandal changes how far people in Scotland trust MSPs, MPs, ministers and civil servants at each level to behave ethically (YouGov, Scotland, May 2023)**
+
+Adults in Scotland read about the SNP finance scandal, or nothing, then rate how far they trust the same six groups to behave ethically.
+
+- **Source** — Harvard Dataverse, `doi:10.7910/DVN/9OOKLP`
+- **Type** — Control (no text) or an SNP finance scandal paragraph; trust in six groups 0-6
+- **Category** — political preferences/policy
+- **Rows** — 5,864 from 1,003 respondents
+- **Licence** — CC0 1.0
+- **Verified against** — Supplementary Table 2 reproduced exactly from the built rows
 
 ### `del_panel_w4_east_africa_drought`
 
@@ -924,6 +970,32 @@ Respondents are asked what percentage of all immigrants to the UK they would lik
 - **Rows** — 2,397 from 2,397 respondents
 - **Licence** — CC0 1.0
 - **Verified against** — the deposit's own analysis.R — svymean(eushare), overall and by condition, reproduced from the built parquet to within rounding
+
+### `VXJPN5_ccbe`
+
+**Approval of cutting emissions at a cost of £15 or £60 a month per household, told it would avoid most, some, few or very few of climate change's damage by 2030, 2040 or 2050 (UK adults, YouGov, spring 2019)**
+
+UK adults read about climate policies with a cost, a share of climate damage avoided and a year, then say how strongly they approve of the UK implementing them.
+
+- **Source** — Harvard Dataverse, `doi:10.7910/DVN/VXJPN5`
+- **Type** — Cost x share of damage avoided x target year: 24 arms; approval 1-10
+- **Category** — economics/behavioural
+- **Rows** — 2,000 from 2,000 respondents
+- **Licence** — CC0 1.0
+- **Verified against** — Each person's arm and answer equal the authors' coded pooled file; no published figure
+
+### `VXJPN5_q2`
+
+**Would you approve of the UK joining a climate agreement costing each household £15 or £60 a month, told the costs fall more on richer households, more on poorer ones relative to income, or nothing about who pays? (UK adults, YouGov, spring 2019)**
+
+UK adults read about a climate treaty costing households about £15 or £60, with or without a sentence on whether richer or poorer households would bear more of the cost, then say how strongly they approve.
+
+- **Source** — Harvard Dataverse, `doi:10.7910/DVN/VXJPN5`
+- **Type** — Cost £15/£60 x who-pays preface (ability to pay, not, none): 6 arms; approval 1-10
+- **Category** — economics/behavioural
+- **Rows** — 2,000 from 2,000 respondents
+- **Licence** — CC0 1.0
+- **Verified against** — Each person's arm and answer equal the authors' coded pooled file (doi:10.7910/DVN/GCNO77); no published Q2 figure
 
 ### `del_sandbox_feb2023_abortion`
 
@@ -1035,6 +1107,19 @@ British voters choose between two candidates for Parliament described only by th
 - **Licence** — None stated. The Harvard Dataverse deposit doi:10.7910/DVN/0EIQXL gives no licence (API latestVersion.license null) and its terms read: 'This dataset is made available with limited information on how it can be used. You may wish to communicate with the Contact(s) specified before use.' Built with rich's approval (see `uk_dataverse_provenance.json`'s `use_basis` for the full basis)
 - **Verified against** — the authors' saved model input (conjoint_posterior_acme.Rdata, conjoint_scaling_data), matched on every row, plus the D distribution and the not-sure share when candidates are identical (tests/test_gen_0EIQXL.py)
 
+### `8LXNQK_proposals`
+
+**Tax summary experiment: five times, the current UK tax and spending levels for a £23,200 income against a proposal changing three of thirteen spending categories and the total tax by drawn amounts, and which the respondent prefers (YouGov, Great Britain, October 2018)**
+
+UK adults see how the tax on a £23,200 income is spent across 15 categories, then five times choose between current levels and a proposal that changes three categories and sometimes the total tax.
+
+- **Source** — Harvard Dataverse, `doi:10.7910/DVN/8LXNQK`
+- **Type** — 5 tasks each: current levels vs a pre-drawn proposal changing 3 of 13 categories (and the total tax in two thirds); current / proposed / not sure
+- **Category** — economics/behavioural
+- **Rows** — 17,665 from 3,533 respondents
+- **Licence** — Harvard Dataverse doi:10.7910/DVN/8LXNQK states no licence; its terms read 'This dataset is made available with limited information on how it can be used. You may wish to communicate with the Contact(s) specified before use.' (read via the Dataverse API on 16 Dec 2026). Built on rich's approval (16 Dec 2026) (see `uk_dataverse_provenance.json`'s `use_basis` for the full basis)
+- **Verified against** — analysis.R's own data steps (answer tables, chi-squared, not-sure counts, per-category change sums) reproduced from the built rows; posteriors not rerun
+
 ### `POMIFD`
 
 **Replication Data for: The Variable Persuasiveness of Political Rhetoric**
@@ -1047,6 +1132,19 @@ Respondents see two of 336 political arguments (14 rhetorical elements x 12 poli
 - **Rows** — 13,268 from 3,317 respondents
 - **Licence** — None stated (see `uk_dataverse_provenance.json`'s `use_basis` for the full basis)
 - **Verified against** — the paper's own published descriptive statistic (AJPS 2022, p.9) — '28% of comparisons... about the same' — reproduced from the built parquet's response distribution; scripts/verify_POMIFD.py. Does NOT verify the headline Bayesian multilevel model (not refit) or any individual argument's text/pairing, which an aggregate proportion cannot see — see the script's own docstring
+
+### `8LXNQK_validation`
+
+**Tax summary validation: the current UK tax and spending levels for a £23,200 income against one proposal changing every category and raising tax by £299, and which the respondent prefers (YouGov, Great Britain)**
+
+UK adults see one fixed proposal raising spending on all 15 categories and total tax by £299 a year, and say whether they prefer it to current levels.
+
+- **Source** — Harvard Dataverse, `doi:10.7910/DVN/8LXNQK`
+- **Type** — One fixed proposal raising all categories and tax by £299; single arm
+- **Category** — economics/behavioural
+- **Rows** — 3,587 from 3,587 respondents
+- **Licence** — Harvard Dataverse doi:10.7910/DVN/8LXNQK states no licence; its terms read 'This dataset is made available with limited information on how it can be used. You may wish to communicate with the Contact(s) specified before use.' (read via the Dataverse API on 16 Dec 2026). Built on rich's approval (16 Dec 2026) (see `uk_dataverse_provenance.json`'s `use_basis` for the full basis)
+- **Verified against** — Weighted shares 25 / 39 / 36% as in the manuscript
 
 ---
 
@@ -3663,11 +3761,11 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 | Category | UK | US (TESS) | Rows |
 |---|---|---|---|
 | cross-national | 0 | 1 | 3,053 |
-| economics/behavioural | 127 | 22 | 756,186 |
+| economics/behavioural | 132 | 22 | 797,438 |
 | health communication | 7 | 20 | 311,854 |
 | moral/social/cognition | 26 | 31 | 660,940 |
 | political identity/polarisation | 9 | 33 | 524,098 |
-| political preferences/policy | 25 | 44 | 809,707 |
+| political preferences/policy | 27 | 44 | 822,530 |
 | survey methodology | 21 | 20 | 368,037 |
 | work/family/gender | 13 | 29 | 391,111 |
 
