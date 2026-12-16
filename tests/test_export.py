@@ -216,3 +216,16 @@ def test_eval_study_without_a_share_stops_the_export(tmp_path: Path) -> None:
     spec.write_text(json.dumps({"default": 0.25, "core": {"shares": {"a": 0.25, "b": 1.0}}}))
     with pytest.raises(SystemExit):
         export.eval_small_sample(_held(), "core", spec)
+
+
+def test_every_built_recipe_has_an_area_and_kind() -> None:
+    """The confidence model needs area and kind on every exported row (rich, 16 Dec 2026)."""
+    recipes = pd.Series([p.stem for p in (export.ROOT / "recipes").glob("*.yaml")])
+    labels = export.experiment_labels(recipes)
+    assert labels.notna().all().all()
+    assert set(labels["area"]) <= {"social", "consumer", "pricing"}
+
+
+def test_a_recipe_without_an_area_stops_the_export() -> None:
+    with pytest.raises(SystemExit, match="no area or kind recorded for"):
+        export.experiment_labels(pd.Series(["not_a_real_recipe"]))

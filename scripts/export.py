@@ -71,8 +71,30 @@ def side_of(study: pd.Series, mapping: dict[str, list[str]]) -> pd.Series:
     return study.map(side)
 
 
+CATALOG = ROOT / "data" / "catalog"
+
+
+def experiment_labels(recipes: pd.Series) -> pd.DataFrame:
+    """Each row's experiment `area` (social / consumer / pricing) and design `kind` (version,
+    story, choice, ...), from data/catalog/experiment_{areas,kinds}.json (rich, 16 Dec 2026: the
+    confidence model needs them on every train and eval row). Exits if any recipe lacks one."""
+    areas = json.loads((CATALOG / "experiment_areas.json").read_text())["areas"]
+    kinds = json.loads((CATALOG / "experiment_kinds.json").read_text())["kinds"]
+    out = pd.DataFrame(
+        {
+            "area": recipes.map(lambda r: areas.get(f"text:{r}", {}).get("area")),
+            "kind": recipes.map(lambda r: kinds.get(f"text:{r}", {}).get("kind")),
+        },
+        index=recipes.index,
+    )
+    if missing := sorted(set(recipes[out.isna().any(axis=1)])):
+        sys.exit(f"no area or kind recorded for: {missing}")
+    return out
+
+
 def all_rows() -> pd.DataFrame:
-    """Every built row, with the study the split uses, in a fixed order."""
+    """Every built row, with the study the split uses, its experiment's area and kind, in a
+    fixed order."""
     study_of = json.loads((SPLITS / "study_of_recipe.json").read_text())
     recipe_of = {}
     for path in make_splits.RECIPES.glob("*.yaml"):
@@ -88,6 +110,7 @@ def all_rows() -> pd.DataFrame:
         df["study"] = df["recipe"].map(study_of)
         frames.append(df)
     rows = pd.concat(frames, ignore_index=True)
+    rows = rows.join(experiment_labels(rows["recipe"]))
     return rows.sort_values(["study", "recipe", *make_splits.ROW_ORDER], kind="stable")
 
 
