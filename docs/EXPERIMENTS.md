@@ -2,17 +2,17 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**248 studies (435 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 144 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 1 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**253 studies (444 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 146 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 8 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
 | UK — Harvard Dataverse (CC0) | 25 | 48 | 569,659 | **yes, CC0 1.0** |
 | UK — Harvard Dataverse (licence-restricted) | 3 | 4 | 52,729 | **no** — see each experiment's own licence note |
 | UK — UK Data Service (End User Licence) | 23 | 38 | 372,831 | **no** — UKDS End User Licence |
-| Zenodo, Figshare, ResearchBox and open OSF | 35 | 144 | 464,018 | per record — see each experiment's licence |
-| OSF (no licence stated) | 1 | 1 | 5,115 | **no** — no licence stated |
+| Zenodo, Figshare, ResearchBox and open OSF | 37 | 146 | 466,970 | per record — see each experiment's licence |
+| OSF (no licence stated) | 4 | 8 | 19,546 | **no** — no licence stated |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **248** | **435** | **3,879,061** | |
+| **Total** | **253** | **444** | **3,896,444** | |
 
 ---
 
@@ -118,6 +118,7 @@
 | `ukds_6849_numeracy_fin_w16` ⚠ | Understanding Society Innovation Panel, experiment 9.42: compound g… | UK Data Service | `UKDS SN 6849` | 4,602 |
 | `ukds_6849_vig_housework_w5` ⚠ | Understanding Society Innovation Panel, experiment 9.10: measuring … | UK Data Service | `UKDS SN 6849` | 4,550 |
 | `researchbox482_study8_satisfaction` | Twenty past drives, short (about 45 minutes) or long (about 2 hours… | ResearchBox | `researchbox.org/482` | 4,440 |
+| `osf_nwxtq_warning_label` ⚠ | Gambling product messages: an online casino game's 90% return-to-pl… | OSF | `osf.io/nwxtq` | 4,406 |
 | `researchbox1265_study5` | A ride-hailing company lets airport riders wait 5 minutes more to s… | ResearchBox | `researchbox.org/1265` | 4,296 |
 | `ukds_6849_alcohol_w15` ⚠ | Understanding Society Innovation Panel, experiment 9.36: alcohol co… | UK Data Service | `UKDS SN 6849` | 4,208 |
 | `researchbox1032_study4` | A detergent maker, facing higher production costs, raises the price… | ResearchBox | `researchbox.org/1032` | 4,010 |
@@ -136,6 +137,7 @@
 | `researchbox402_study4` | A tablet whose price fell or rose by $100 to $299, in the last week… | ResearchBox | `researchbox.org/402` | 3,012 |
 | `researchbox166_study1c` | $20 in cash as a refund, a lottery prize or a pet-sitting payment: … | ResearchBox | `researchbox.org/166` | 3,010 |
 | `researchbox2562_study2a` | An olive spread maker, facing higher costs, raises the price, shrin… | ResearchBox | `researchbox.org/2562` | 3,006 |
+| `osf_stbeq_e2_accusatory` ⚠ | Blaming the audience: how people judge someone who shares a stateme… | OSF | `osf.io/stbeq` | 3,000 |
 | `researchbox482_study2_satisfaction` | Twenty past food deliveries, all estimated at 45 minutes, 35-55 min… | ResearchBox | `researchbox.org/482` | 2,995 |
 | `researchbox482_study7_accuracy` | Twenty past food deliveries, all estimated at 45 or 55 minutes or 3… | ResearchBox | `researchbox.org/482` | 2,994 |
 | `researchbox783_study6` | A pizzeria ranked 2nd of 8 or 4th of 16 on Yelp, with or without be… | ResearchBox | `researchbox.org/783` | 2,984 |
@@ -151,6 +153,7 @@
 | `researchbox3299_study4` | A product at $11 or $311: 10% off (as % or $) or a 10% chance it is… | ResearchBox | `researchbox.org/3299` | 2,371 |
 | `researchbox196_s5` | A subpar restaurant rated Overall alone, Overall then its features … | ResearchBox | `researchbox.org/196` | 2,341 |
 | `researchbox482_study5_satisfaction` | Twenty past food deliveries, all estimated at 45 minutes or 35-55 m… | ResearchBox | `researchbox.org/482` | 2,340 |
+| `osf_xj8mu_s3_dynamic_norm` ⚠ | Dynamic norms and climate action: told that more and more people in… | OSF | `osf.io/xj8mu` | 2,282 |
 | `ukds_6849_envtax_w7` ⚠ | Understanding Society Innovation Panel, experiment 9.14: willingnes… | UK Data Service | `UKDS SN 6849` | 2,235 |
 | `researchbox3299_study3` | Gym membership: a sure $5 off training or a 10% chance it is free, … | ResearchBox | `researchbox.org/3299` | 2,221 |
 | `researchbox3299_study3_wealth` | Gym membership: how wealthy would you feel, after a small or large … | ResearchBox | `researchbox.org/3299` | 2,220 |
@@ -169,6 +172,7 @@
 | `del_sandbox_feb2023_abortion` | Development Engagement Lab, Sandbox Great Britain February 2023: ab… | Harvard Dataverse | `doi:10.7910/DVN/XZ1XUZ` | 1,798 |
 | `researchbox482_study2_accuracy` | Twenty past food deliveries, all estimated at 45 minutes, 35-55 min… | ResearchBox | `researchbox.org/482` | 1,797 |
 | `del_sandbox_feb2023_wordfeminist` | Development Engagement Lab, Sandbox Great Britain February 2023: na… | Harvard Dataverse | `doi:10.7910/DVN/XZ1XUZ` | 1,788 |
+| `osf_64x73` | Legitimation by cybercriminals: which of two statements a hacker gr… | OSF | `osf.io/64x73` | 1,750 |
 | `ukds_6849_identity_w2` ⚠ | Understanding Society Innovation Panel, experiment 9.4: measuring i… | UK Data Service | `UKDS SN 6849` | 1,746 |
 | `del_sandbox_feb2023_aid_priorities` | Development Engagement Lab, Sandbox Great Britain February 2023: ai… | Harvard Dataverse | `doi:10.7910/DVN/XZ1XUZ` | 1,706 |
 | `del_sandbox_feb2023_gender_aid` | Development Engagement Lab, Sandbox Great Britain February 2023: ge… | Harvard Dataverse | `doi:10.7910/DVN/XZ1XUZ` | 1,655 |
@@ -184,16 +188,20 @@
 | `researchbox2562_study1` | A chocolate maker or a streaming platform, facing higher costs, rai… | ResearchBox | `researchbox.org/2562` | 1,502 |
 | `researchbox2057_study4b` | Camera, speaker, hard drive: three options in a line, with a go-els… | ResearchBox | `researchbox.org/2057` | 1,500 |
 | `researchbox2562_study7` | A British detergent maker, facing higher costs, raises the price, s… | ResearchBox | `researchbox.org/2562` | 1,493 |
+| `osf_xj8mu_s1_dynamic_norm` ⚠ | Dynamic norms and climate action: told that more and more people in… | OSF | `osf.io/xj8mu` | 1,449 |
 | `ZWR6EZ_hpv` | Should the NHS pay for the HPV vaccine for girls, and for boys? HPV… | Harvard Dataverse | `doi:10.7910/DVN/ZWR6EZ` | 1,446 |
 | `researchbox482_study3_accuracy` | Twenty past food deliveries, each estimated as a point (36 to 55 mi… | ResearchBox | `researchbox.org/482` | 1,437 |
 | `researchbox3251_study3` | Two $90 printers, the first $45 instore under a conditional promoti… | ResearchBox | `researchbox.org/3251` | 1,388 |
 | `ukds_6849_hmrc_consent_w11` ⚠ | Understanding Society Innovation Panel, experiment 9.25: consent to… | UK Data Service | `UKDS SN 6849` | 1,326 |
+| `osf_xj8mu_s2_dynamic_norm` ⚠ | Dynamic norms and climate action: told that more and more people in… | OSF | `osf.io/xj8mu` | 1,294 |
 | `ukds_6849_hmrc_consent_w11_web` ⚠ | Understanding Society Innovation Panel, experiment 9.25: consent to… | UK Data Service | `UKDS SN 6849` | 1,281 |
 | `ukds_6849_mpc_direct_w15` ⚠ | Understanding Society Innovation Panel, experiment 9.34: marginal p… | UK Data Service | `UKDS SN 6849` | 1,278 |
 | `ukds_6849_mpc_twopart_w15` ⚠ | Understanding Society Innovation Panel, experiment 9.34: marginal p… | UK Data Service | `UKDS SN 6849` | 1,259 |
 | `researchbox2057_study1b` | Camera, laptop, Bluetooth speaker, restaurant: an all-average or a … | ResearchBox | `researchbox.org/2057` | 1,228 |
 | `researchbox809_w2` | A fashion retailer pledges $6 million in 2024, $500,000 every month… | ResearchBox | `researchbox.org/809` | 1,203 |
+| `osf_drvsa` | Ukrainian refugees' rights and how many visas the UK should grant: … | OSF | `osf.io/drvsa` | 1,202 |
 | `researchbox1032_study5` | A potato chips maker whose costs have or have not increased raises … | ResearchBox | `researchbox.org/1032` | 1,202 |
+| `osf_stbeq_e3_share` ⚠ | Blaming the audience: how likely people are to share a statement on… | OSF | `osf.io/stbeq` | 1,200 |
 | `researchbox166_study2_posttest` | $20 earned on MTurk, received as a payment or as a refund for a ret… | ResearchBox | `researchbox.org/166` | 1,188 |
 | `researchbox3299_s3` | Gym membership: a sure $5 off training or a 10% chance it is free, … | ResearchBox | `researchbox.org/3299` | 1,188 |
 | `researchbox3299_study5` | An $11 product: 10% off framed as % or $, or a 10% chance it is fre… | ResearchBox | `researchbox.org/3299` | 1,187 |
@@ -212,6 +220,7 @@
 | `researchbox547_study4` | At a cafe, the two kids' meals that stand out for a parent's child … | ResearchBox | `researchbox.org/547` | 830 |
 | `researchbox2057_study1a` | Camcorder, laptop, Bluetooth speaker, restaurant: an all-average or… | ResearchBox | `researchbox.org/2057` | 816 |
 | `researchbox402_study1a` | Flight tickets whose price fell or rose, once or week by week, to $… | ResearchBox | `researchbox.org/402` | 802 |
+| `osf_stbeq_e1_bleak` ⚠ | Climate change or climate breakdown: how people judge someone who s… | OSF | `osf.io/stbeq` | 800 |
 | `researchbox3251_wa_b2` | Phone X, regular price $1000, for $300 or $900 if you add a phone l… | ResearchBox | `researchbox.org/3251` | 800 |
 | `researchbox1265_wa5` | A shoe company lets customers pay $20 less to wait a month longer o… | ResearchBox | `researchbox.org/1265` | 799 |
 | `researchbox547_study2` | A meal-planning service will send a parent and child trial meals to… | ResearchBox | `researchbox.org/547` | 791 |
@@ -2601,6 +2610,19 @@ People see twenty past food delivery orders, the app's estimate (45 minutes, 35-
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' Stata code (Study 2.do exclusions and its 2.2 main models, each of the three accuracy items (percentages back to 0-100) on the two range dummies): every coefficient, recomputed from the BUILT rows, equals the deposit's to 1e-9, N 599 people as the do file and Supplement 1 state, 1,797 answers (tests/test_gen_researchbox482.py); the paper itself was not read
 
+### `osf_64x73`
+
+**Legitimation by cybercriminals: which of two statements a hacker group issued after attacking a UK medicine wholesaler makes its actions seem more appropriate, by societal harm, where the statement appeared, legitimation strategy and apology (UK adults, online, October 2025)**
+
+UK adults read about a cyberattack on a health system, then five times choose which of two scenarios, varying harm, media coverage, the group's justification and any apology, is more appropriate.
+
+- **Source** — OSF, `osf.io/64x73`
+- **Type** — Paired choice, 5 of 18 fixed sets, attributes harm × media × strategy × apology; gender left out (coding direction undeterminable)
+- **Category** — moral/social/cognition
+- **Rows** — 1,750 from 350 respondents
+- **Licence** — CC-BY Attribution-NonCommercial 4.0 International
+- **Verified against** — Authors' UK cregg marginal means reproduced to 1e-9
+
 ### `researchbox2562_study3`
 
 **A toilet paper maker, facing higher costs, raises the price, shrinks the pack, or cuts the paper's or the packaging's quality: fair or unfair? (Study 3)**
@@ -2795,6 +2817,19 @@ People read that a fashion retailer with a store near them has pledged to hunger
 - **Rows** — 1,203 from 1,203 respondents
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' R code (W2. Inference Control.rmd: Status/Finished exclusion, aov(purchase ~ condition)): the model, recomputed from the BUILT rows, equals the deposit's to 1e-9 (periodic +0.382, periodic with total +0.339 vs total), N 1,203 (tests/test_gen_researchbox809.py)
+
+### `osf_drvsa`
+
+**Ukrainian refugees' rights and how many visas the UK should grant: whether learning that they may claim Universal Credit at once, may work at once, or both, changes the number of visas people want (UK adults, Prolific, May-June 2022)**
+
+UK adults read about the war in Ukraine and UK visas, alone or with Ukrainian refugees' right to Universal Credit, their right to work, or both, then say how many visas the UK should grant in the next three months.
+
+- **Source** — OSF, `osf.io/drvsa`
+- **Type** — 2x2 (welfare rights × work rights); visas to grant 0-10
+- **Category** — political preferences/policy
+- **Rows** — 1,202 from 1,202 respondents
+- **Licence** — CC-By Attribution 4.0 International
+- **Verified against** — Table 1 / A1 model 1 (coefficients, HC1 SEs, R2, N) and subgroup tables reproduced
 
 ### `researchbox1032_study5`
 
@@ -3543,6 +3578,97 @@ UK adults chose which of two climate groups they would donate £25 to, five time
 - **Licence** — none stated; used on the approval the recipe records
 - **Verified against** — The authors' cregg marginal means (30) and AMCEs (23), run on the deposit, reproduced from the built rows to within 1e-12 (tests/test_gen_osf_yu4cg.py); paper's figures not machine-readable
 
+### `osf_nwxtq_warning_label`
+
+**Gambling product messages: an online casino game's 90% return-to-player or 10% house-edge message, with or without a volatility statement, then what UK online gamblers think it means and how it moves their perceived chances of coming out ahead (Prolific, UK, May 2020)**
+
+UK online casino gamblers read a game's warning message as a payout percentage or a house edge, with or without a volatility statement, then rate their chance of coming out ahead and say what the message means.
+
+- **Source** — OSF, `osf.io/nwxtq`
+- **Type** — Format × volatility × question order (8 arms); perception 1-7 and understanding (4 options)
+- **Category** — health communication
+- **Rows** — 4,406 from 2,203 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Table 1 Ns and shares, logistic and ordered-logit models reproduced
+
+### `osf_stbeq_e2_accusatory`
+
+**Blaming the audience: how people judge someone who shares a statement on emissions (the richest 1%, farming and land use, the UK government) with or without blaming ordinary citizens (UK adults, Prolific, February 2021)**
+
+UK adults read three statements about climate responsibility (the richest 1%, agriculture, the UK government), accusatory or neutral, and rate the person sharing them.
+
+- **Source** — OSF, `osf.io/stbeq`
+- **Type** — Three statements per person, all neutral or all accusatory (6 arms); five 1-6 ratings each
+- **Category** — moral/social/cognition
+- **Rows** — 3,000 from 200 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Preprint's E2 UK means reproduced (its UK/US participant paragraphs are swapped)
+
+### `osf_xj8mu_s3_dynamic_norm`
+
+**Dynamic norms and climate action: told that more and more people in your country are acting on climate change, or not (UK adults, Study 3 of the misinformation resilience studies, July 2024)**
+
+UK adults read that climate change needs urgent action, alone or with "More and more people in the country you live in have been changing their behavior to help stop climate change.", then say how much they would like to take action.
+
+- **Source** — OSF, `osf.io/xj8mu`
+- **Type** — Two arms (control / dynamic norm), assignment read from page timers; 5-point willingness to act
+- **Category** — moral/social/cognition
+- **Rows** — 2,282 from 2,282 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Each person's arm and answer equal the authors' cleaned datasets (no published estimate of this sub-experiment)
+
+### `osf_xj8mu_s1_dynamic_norm`
+
+**Dynamic norms and climate action: told that more and more people in your country are acting on climate change, or not (UK adults, Study 1 of the misinformation resilience studies, July-August 2023)**
+
+UK adults read that climate change needs urgent action, alone or with "More and more people in the country you live in have been changing their behavior to help stop climate change.", then say how much they would like to take action.
+
+- **Source** — OSF, `osf.io/xj8mu`
+- **Type** — Two arms (control / dynamic norm), assignment read from page timers; 5-point willingness to act
+- **Category** — moral/social/cognition
+- **Rows** — 1,449 from 1,449 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Each person's arm and answer equal the authors' cleaned datasets (no published estimate of this sub-experiment)
+
+### `osf_xj8mu_s2_dynamic_norm`
+
+**Dynamic norms and climate action: told that more and more people in your country are acting on climate change, or not (UK adults, Study 2 of the misinformation resilience studies, December 2023)**
+
+UK adults read that climate change needs urgent action, alone or with "More and more people in the country you live in have been changing their behavior to help stop climate change.", then say how much they would like to take action.
+
+- **Source** — OSF, `osf.io/xj8mu`
+- **Type** — Two arms (control / dynamic norm), assignment read from page timers; 5-point willingness to act
+- **Category** — moral/social/cognition
+- **Rows** — 1,294 from 1,294 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Each person's arm and answer equal the authors' cleaned datasets (no published estimate of this sub-experiment)
+
+### `osf_stbeq_e3_share`
+
+**Blaming the audience: how likely people are to share a statement on emissions (the richest 1%, farming and land use, the UK government) with or without blaming ordinary citizens, in a discussion or on social media (UK adults, Prolific, February 2021)**
+
+UK adults read three climate statements, accusatory or neutral, and say how likely they would be to share each in a discussion and on social media.
+
+- **Source** — OSF, `osf.io/stbeq`
+- **Type** — Three statements per person, all neutral or all accusatory (6 arms); likelihood of sharing in a discussion and on social media, 1-6
+- **Category** — moral/social/cognition
+- **Rows** — 1,200 from 200 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Preprint's E3 UK sharing means reproduced
+
+### `osf_stbeq_e1_bleak`
+
+**Climate change or climate breakdown: how people judge someone who shares a neutral or a bleak description of climate change (judgmental, likeable, friendly, committed to the environment; UK adults, Prolific, April 2021)**
+
+UK adults read a statement someone shared about climate change, neutral or bleak ("climate breakdown"), and rate the sharer as judgmental, likeable, friendly and committed.
+
+- **Source** — OSF, `osf.io/stbeq`
+- **Type** — Two arms (neutral / bleak statement); four 1-6 ratings of the sharer
+- **Category** — moral/social/cognition
+- **Rows** — 800 from 200 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Preprint's E1 UK means, SDs and t-tests reproduced from the built rows
+
 ---
 
 ## US transfer layer — TESS, no licence stated
@@ -3762,10 +3888,10 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 |---|---|---|---|
 | cross-national | 0 | 1 | 3,053 |
 | economics/behavioural | 132 | 22 | 797,438 |
-| health communication | 7 | 20 | 311,854 |
-| moral/social/cognition | 26 | 31 | 660,940 |
+| health communication | 8 | 20 | 316,260 |
+| moral/social/cognition | 33 | 31 | 672,715 |
 | political identity/polarisation | 9 | 33 | 524,098 |
-| political preferences/policy | 27 | 44 | 822,530 |
+| political preferences/policy | 28 | 44 | 823,732 |
 | survey methodology | 21 | 20 | 368,037 |
 | work/family/gender | 13 | 29 | 391,111 |
 
