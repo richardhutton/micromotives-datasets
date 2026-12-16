@@ -76,6 +76,17 @@ DESIGN_TERMS = [
     '"paired comparison" OR "pairwise comparison"',
     "(health OR NHS OR vaccine OR vaccination OR screening) AND (message OR messaging OR framing)",
     '(NHS OR patient OR "general practice" OR GP) AND (preference OR choice) AND experiment',
+    # Current UK topics, each requiring an experiment (rich, 16 Dec 2026: keep searching,
+    # public, policy, health and current affairs first).
+    "(immigration OR asylum OR refugee OR migrants) AND experiment",
+    '(climate OR "net zero" OR environmental) AND experiment',
+    '("cost of living" OR inflation OR taxation OR tax OR welfare OR benefits) AND experiment',
+    "(housing OR rent OR landlord OR homelessness) AND experiment",
+    "(police OR policing OR crime OR sentencing OR punishment) AND experiment",
+    "(democracy OR populism OR polarisation OR polarization OR trust) AND experiment",
+    '("artificial intelligence" OR algorithm OR automation) AND experiment',
+    '(Brexit OR "European Union" OR referendum) AND experiment',
+    "(image OR images OR photo OR photograph OR picture OR video) AND experiment",
 ]
 QUERIES = [f"{d} AND {UK_TERMS}" for d in DESIGN_TERMS]
 
