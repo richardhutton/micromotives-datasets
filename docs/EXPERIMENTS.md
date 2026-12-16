@@ -2,17 +2,17 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**253 studies (444 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 38 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 146 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 8 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**256 studies (447 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 39 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 148 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 8 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
 | UK — Harvard Dataverse (CC0) | 25 | 48 | 569,659 | **yes, CC0 1.0** |
 | UK — Harvard Dataverse (licence-restricted) | 3 | 4 | 52,729 | **no** — see each experiment's own licence note |
-| UK — UK Data Service (End User Licence) | 23 | 38 | 372,831 | **no** — UKDS End User Licence |
-| Zenodo, Figshare, ResearchBox and open OSF | 37 | 146 | 466,970 | per record — see each experiment's licence |
+| UK — UK Data Service (End User Licence) | 24 | 39 | 447,392 | **no** — UKDS End User Licence |
+| Zenodo, Figshare, ResearchBox and open OSF | 39 | 148 | 483,748 | per record — see each experiment's licence |
 | OSF (no licence stated) | 4 | 8 | 19,546 | **no** — no licence stated |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **253** | **444** | **3,896,444** | |
+| **Total** | **256** | **447** | **3,987,783** | |
 
 ---
 
@@ -20,6 +20,7 @@
 
 | ID | Title | Source | Reference | Rows |
 |---|---|---|---|---|
+| `reshare_858409` ⚠ | Polarising punchlines: whether eight jokes about lefties or Tories,… | UK Data Service (ReShare) | `doi:10.5255/UKDA-SN-858409` | 74,561 |
 | `ukds_6849_timerisk_w6` ⚠ | Understanding Society Innovation Panel, experiment 9.13: time and r… | UK Data Service | `UKDS SN 6849` | 63,487 |
 | `EBSUNP_conjoint` | Countering Authoritarian Behavior in Democracies (candidate controv… | Harvard Dataverse | `doi:10.7910/DVN/EBSUNP.` | 60,180 |
 | `1V3H2N` | Covid-19 and taxing the rich: the pandemic's unequal toll, with or … | Harvard Dataverse | `doi:10.7910/DVN/1V3H2N` | 57,898 |
@@ -59,6 +60,7 @@
 | `researchbox809_study5b` | A business owner donates to disaster relief, $100, $2,500 or $500,0… | ResearchBox | `researchbox.org/809` | 9,672 |
 | `3YCVOF` | Legislator dissent as a valence signal (Study 2, MP dissent conjoint) | Harvard Dataverse | `doi:10.7910/DVN/3YCVOF` | 9,495 |
 | `figshare_32935409_maxdiff` | Student perceptions of academic integrity in the age of Gen-AI: whi… | Figshare | `doi:10.48420/32935409` | 9,340 |
+| `reshare_856886` | Policy discounting across and beyond the lifespan: which of two lif… | UKDS ReShare | `doi:10.5255/UKDA-SN-856886` | 9,326 |
 | `PMV0TG` | Citizens from 13 countries share similar preferences for COVID-19 v… | Harvard Dataverse | `doi:10.7910/DVN/PMV0TG` | 9,320 |
 | `ukds_6849_eq5d3l_w11` ⚠ | Understanding Society Innovation Panel, experiment 9.24: the EQ-5D-… | UK Data Service | `UKDS SN 6849` | 8,698 |
 | `researchbox348_study1` | A person opening a checking account: the overdraft fee ($25 or $35)… | ResearchBox | `researchbox.org/348` | 8,690 |
@@ -70,6 +72,7 @@
 | `del_panel_w3_leadership` | Development Engagement Lab, Panel Great Britain wave 3 (2021): clim… | Harvard Dataverse | `doi:10.7910/DVN/CCUZYI` | 7,677 |
 | `LOGVPZ_brexit_satisfaction` | Mind the Gap: Why Wealthy Voters Support Brexit | Harvard Dataverse | `doi:10.7910/DVN/LOGVPZ` | 7,506 |
 | `VBWUVG_persecution` | Religious persecution in China: does it matter whether the victims … | Harvard Dataverse | `doi:10.7910/DVN/VBWUVG` | 7,500 |
+| `reshare_858804` | A city-centre driving charge: whether justifying it by the environm… | UKDS ReShare | `doi:10.5255/UKDA-SN-858804` | 7,452 |
 | `ukds_6849_nrp_w10_fh` ⚠ | Understanding Society Innovation Panel, experiment 9.23: ever adopt… | UK Data Service | `UKDS SN 6849` | 7,392 |
 | `del_panel_w5_who_must_change` | Development Engagement Lab, Panel Great Britain wave 5 (2023): who … | Harvard Dataverse | `doi:10.7910/DVN/FTRXFO` | 7,356 |
 | `del_panel_w4_extreme_weather` | Development Engagement Lab, Panel Great Britain wave 4 (2022): extr… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 7,276 |
@@ -1161,6 +1164,19 @@ UK adults see one fixed proposal raising spending on all 15 categories and total
 
 **None of this is redistributable, and none of it may leave the machine.** The UKDS End User Licence covers the documentation as well as the microdata; `jev.py` refuses `source="ukds"` outright. Usable for research here only.
 
+### `reshare_858409`
+
+**Polarising punchlines: whether eight jokes about lefties or Tories, the same criticisms said seriously, or jokes or a news excerpt about the British weather change how people feel about the left and the right (GB adults, Deltapoll, February 2024)**
+
+GB adults (2,011) read jokes or plain statements about people on the left, the right, or the weather, then rate how funny they are and their feelings towards left- and right-wing people and Labour and Conservative supporters.
+
+- **Source** — UK Data Service (ReShare), `doi:10.5255/UKDA-SN-858409`
+- **Type** — 2×3: tone (humorous / non-humorous) × target (left / right / none); 38 outcomes (funniness, discounting, emotions, thermometers, social distance, trait ratings)
+- **Category** — political identity/polarisation
+- **Rows** — 74,561 from 2,011 respondents
+- **Licence** — UK Data Service End User Licence; full terms in the recipe
+- **Verified against** — Table 1 Ns and all 22 Table 2 contrasts reproduced exactly (weighted, n=1,488)
+
 ### `ukds_6849_alcohol_w15`
 
 **Understanding Society Innovation Panel, experiment 9.36: alcohol consumption asked in units or in drinks (wave 15)**
@@ -1739,6 +1755,19 @@ Best-worst scaling (MaxDiff): from four of 20 things a student might do (copying
 - **Licence** — CC BY 4.0
 - **Verified against** — no published reference: the paper (Rigby et al., an anchored best-worst scaling study) could not be found on 16 Nov 2026. Every built answer resolves to the item the deposit's wide pick columns record (all 9,340); the PDF's version 1 matches the data's item order on all ten screens; best-minus-worst ranks the 20 items at Spearman 0.95 against the deposit's own 'should result in disciplinary action' shares (tests/test_gen_figshare_32935409.py)
 
+### `reshare_856886`
+
+**Policy discounting across and beyond the lifespan: which of two life-saving UK government policies people choose, by policy area, lives saved, cost, and whether the benefits come within their lifetime, shortly after it or long after it (UK adults, Prolific, April 2023; qualitative-delay arm)**
+
+UK adults (1,168) choose between two policies that save British lives in different areas, at different costs, with benefits felt within their lifetime, shortly after it, or long after it, eight times.
+
+- **Source** — UKDS ReShare, `doi:10.5255/UKDA-SN-856886`
+- **Type** — Paired conjoint, 8 tasks; four fills (area, lives, delay in words, cost); the quantitative-years version not built (deposit holds only a recode of the years)
+- **Category** — political preferences/policy
+- **Rows** — 9,326 from 1,168 respondents
+- **Licence** — UK Data Service ReShare record 856886: access category open
+- **Verified against** — Author's cregg AMCEs and marginal means reproduced to 1e-9; article's -0.08 and -0.14 delay effects
+
 ### `researchbox348_study1`
 
 **A person opening a checking account: the overdraft fee ($25 or $35), the most fees a day (3 or 6), money left over or not, the debit card for important purchases or not, other ways to pay or not, a bank or a credit union; should they get overdraft coverage? (Study 1)**
@@ -1764,6 +1793,19 @@ UK adults who buy food choose which of two 500 g packs of British beef mince the
 - **Rows** — 8,000 from 1,000 respondents
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' do-file (Beef Lamb Data structuring.do) applied to the raw export reproduces their analysis file person by person (1,987; 497 T-C, 503 T-A); their MNL in WTP space (wMNL_TC.R, wMNL_TA.R), re-estimated on the BUILT rows, equals the same model on Beef_CE_Survey.txt to 3e-7 (T-C: RSPCA 1.18, fat -0.12, Fair to Nature 0.74, Angus 0.75, Low Climate 0.28), with the signs and T-C > T-A ordering of every label's published mixed-logit mean WTP (wMLec_b_estimates_short.xlsx); opt-outs per person by arm equal the do-file's all_SQ (tests/test_gen_researchbox3520.py)
+
+### `reshare_858804`
+
+**A city-centre driving charge: whether justifying it by the environment, by health, or by either with the other as a co-benefit changes how far people approve of it, what they think it is for, and how distant the issue feels (UK adults, Prolific, August 2024)**
+
+UK adults (698) read a city-centre driving charge justified on environmental or health grounds, with or without a co-benefit, or no justification, then rate approval and the policy makers' main motive.
+
+- **Source** — UKDS ReShare, `doi:10.5255/UKDA-SN-858804`
+- **Type** — Five arms (control, environmental, health, environmental + health co-benefit, health + environmental co-benefit), assignment inferred from filled blocks; approval 1-7, motive, climate belief, trust
+- **Category** — political preferences/policy
+- **Rows** — 7,452 from 698 respondents
+- **Licence** — CC BY: UK Data Service ReShare record 858804
+- **Verified against** — The authors' Stata log reproduced exactly from the built rows (approval regressions, motive cross-tab and odds ratios, moderation models)
 
 ### `researchbox2170_study3_followup`
 
@@ -3890,8 +3932,8 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 | economics/behavioural | 132 | 22 | 797,438 |
 | health communication | 8 | 20 | 316,260 |
 | moral/social/cognition | 33 | 31 | 672,715 |
-| political identity/polarisation | 9 | 33 | 524,098 |
-| political preferences/policy | 28 | 44 | 823,732 |
+| political identity/polarisation | 10 | 33 | 598,659 |
+| political preferences/policy | 30 | 44 | 840,510 |
 | survey methodology | 21 | 20 | 368,037 |
 | work/family/gender | 13 | 29 | 391,111 |
 

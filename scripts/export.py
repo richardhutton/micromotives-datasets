@@ -374,7 +374,7 @@ def main() -> None:
     rows = all_rows()
     rows = without_sources(
         rows,
-        ({"innovation_panel"} if args.without_ukds else set())
+        ({"innovation_panel", "ukds_reshare"} if args.without_ukds else set())
         | ({"researchbox"} if args.without_researchbox else set()),
     )
     persona = has_persona(rows)
@@ -454,7 +454,9 @@ def main() -> None:
             .to_dict(),
         },
         "quotes": quotes_manifest,
-        "includes_ukds": bool((rows.loc[~excluded, "source"] == "innovation_panel").any()),
+        "includes_ukds": bool(
+            rows.loc[~excluded, "source"].isin(["innovation_panel", "ukds_reshare"]).any()
+        ),
         "includes_researchbox": bool((rows.loc[~excluded, "source"] == "researchbox").any()),
         "eval_without_socsci210_held_out": args.without_socsci210_eval,
         "socsci210_only": args.socsci210_only,

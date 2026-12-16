@@ -56,6 +56,10 @@ SOURCE_LABEL = {
     "tess": "TESS (OSF)",
     "zenodo": "Zenodo",
     "figshare": "Figshare",
+    # UK Data Service ReShare (16 Dec 2026): open records (CC BY) sit with the open archives;
+    # safeguarded ones (End User Licence) with the UK Data Service layer.
+    "reshare": "UKDS ReShare",
+    "ukds_reshare": "UK Data Service (ReShare)",
     # Text recipes from an OSF node outside TESS (osf_ct8ae the first). Filed by
     # their own licence: an openly licensed node sits with Zenodo and Figshare, a
     # node stating none in its own "no licence stated" layer.
@@ -98,7 +102,7 @@ class Experiment:
     @property
     def is_ukds(self) -> bool:
         """The UK Data Service layer — the Innovation Panel, under its End User Licence."""
-        return self.source == "innovation_panel"
+        return self.source in ("innovation_panel", "ukds_reshare")
 
     @property
     def publishable(self) -> bool:
@@ -239,6 +243,8 @@ def collect() -> list[Experiment]:
             reference = f"doi:{doi}" if doi else None
         elif source == "innovation_panel":
             reference = "UKDS SN 6849"
+        elif source in ("reshare", "ukds_reshare"):
+            reference = f"doi:10.5255/UKDA-SN-{study_id.removeprefix('reshare_')}"
         elif source == "zenodo":
             reference = f"doi:10.5281/zenodo.{study_id.removeprefix('zenodo')}"
         elif source == "figshare":
@@ -298,7 +304,9 @@ def render(experiments: list[Experiment]) -> str:
     # (osf_ct8ae: made public under CC BY 4.0 by its authors on 17 Nov 2026).
     # ResearchBox states CC BY 4.0 for everything it hosts, so it joins this layer.
     zenodo = [
-        e for e in experiments if e.source in ("zenodo", "figshare", "researchbox") or _open_osf(e)
+        e
+        for e in experiments
+        if e.source in ("zenodo", "figshare", "researchbox", "reshare") or _open_osf(e)
     ]
     # OSF nodes that state no licence are used on an approval their recipe records,
     # and none is redistributable, so they are kept apart.
@@ -434,7 +442,9 @@ def render(experiments: list[Experiment]) -> str:
         where = SOURCE_LABEL[e.source]
         flag = (
             ""
-            if e.publishable or e.source in ("zenodo", "figshare", "researchbox") or _open_osf(e)
+            if e.publishable
+            or e.source in ("zenodo", "figshare", "researchbox", "reshare")
+            or _open_osf(e)
             else " ⚠"
         )
         add(f"| `{e.recipe}`{flag} | {title} | {where} | `{e.reference or '—'}` | {_num(e.rows)} |")

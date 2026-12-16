@@ -86,7 +86,14 @@ SEED = 20261012
 # draw moves (rich, 19 Nov 2026: "then commit it", on this recommendation).
 # ResearchBox (researchbox3299 its first text study, 19 Nov 2026) is another open archive,
 # mirrored on Zenodo, so it is drawn with them too; adding it moved no study's side.
-STRATUM = {"figshare": "zenodo", "osf": "zenodo", "researchbox": "zenodo"}
+STRATUM = {
+    "figshare": "zenodo",
+    "osf": "zenodo",
+    "researchbox": "zenodo",
+    "ukds_reshare": "reshare",
+}
+# ReShare (16 Dec 2026): open and safeguarded records drawn together in their own stratum, so
+# adding them moves no other source's draw.
 
 # SocSci210 metadata/participant_mapping.json (huggingface.co/datasets/socratesft/
 # SocSci210), read 12 Oct 2026. Only the ids matter here, not their rows.
