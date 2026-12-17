@@ -2,17 +2,17 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**258 studies (453 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 45 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 148 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 8 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**259 studies (464 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 46 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 158 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 8 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
 | UK — Harvard Dataverse (CC0) | 25 | 48 | 569,659 | **yes, CC0 1.0** |
 | UK — Harvard Dataverse (licence-restricted) | 3 | 4 | 52,729 | **no** — see each experiment's own licence note |
-| UK — UK Data Service (End User Licence) | 26 | 45 | 524,948 | **no** — UKDS End User Licence |
-| Zenodo, Figshare, ResearchBox and open OSF | 39 | 148 | 483,748 | per record — see each experiment's licence |
+| UK — UK Data Service (End User Licence) | 27 | 46 | 527,691 | **no** — UKDS End User Licence |
+| Zenodo, Figshare, ResearchBox and open OSF | 39 | 158 | 574,319 | per record — see each experiment's licence |
 | OSF (no licence stated) | 4 | 8 | 19,546 | **no** — no licence stated |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **258** | **453** | **4,065,339** | |
+| **Total** | **259** | **464** | **4,158,653** | |
 
 ---
 
@@ -36,6 +36,7 @@
 | `UDFLIA_scenarios` | Is it acceptable to study how MPs answer constituents? Seven design… | Harvard Dataverse | `doi:10.7910/DVN/UDFLIA` | 26,787 |
 | `del_panel_w4_cost_of_living` | Development Engagement Lab, Panel Great Britain wave 4 (2022): cost… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 24,024 |
 | `manylabs1_imagined_contact` | Imagined contact: imagine meeting a Muslim stranger, or a walk outd… | OSF | `osf.io/wx7ck` | 22,167 |
+| `manylabs2_bauer` | A shared water supply in a drought, you and three others called 'co… | OSF | `osf.io/8cd4r` | 18,963 |
 | `0EIQXL_conjoint` ⚠ | A Choice-Based Measure of Issue Importance in the Electorate (candi… | Harvard Dataverse | `doi:10.7910/DVN/0EIQXL` | 18,209 |
 | `8LXNQK_proposals` ⚠ | Tax summary experiment: five times, the current UK tax and spending… | Harvard Dataverse | `doi:10.7910/DVN/8LXNQK` | 17,665 |
 | `ukds_6849_vig_flexstigma_w16` ⚠ | Understanding Society Innovation Panel, experiment 9.39: measuring … | UK Data Service | `UKDS SN 6849` | 17,656 |
@@ -57,6 +58,10 @@
 | `35M5CV_sky` | Divided by the Vote: Affective Polarization in the Wake of the Brex… | Harvard Dataverse | `doi:10.7910/DVN/35M5CV` | 12,055 |
 | `del_panel_w4_aid_conjoint_6attr` | Development Engagement Lab, Panel Great Britain wave 4 (2022): aid … | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 12,042 |
 | `del_panel_w4_aid_conjoint_8attr` | Development Engagement Lab, Panel Great Britain wave 4 (2022): aid … | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 11,982 |
+| `manylabs2_kay` | A passage on nature as orderly or random, then how much you want to… | OSF | `osf.io/8cd4r` | 11,368 |
+| `manylabs2_knobe` | A chairman approves a profitable programme that will help or harm t… | OSF | `osf.io/8cd4r` | 11,360 |
+| `manylabs2_ross_speeding` | A speeding fine with an inaccurate summons: what share of your peer… | OSF | `osf.io/8cd4r` | 11,242 |
+| `manylabs2_schwarz` | Satisfaction with life as a whole asked before or after satisfactio… | OSF | `osf.io/8cd4r` | 11,072 |
 | `del_sandbox_jun2022_ukraine_choice` | Development Engagement Lab, Sandbox Great Britain June 2022: why th… | Harvard Dataverse | `doi:10.7910/DVN/ELT7M0` | 10,935 |
 | `UM6KP5_io_cues` | Elite cues and confidence in international organisations: civil soc… | Harvard Dataverse | `doi:10.7910/DVN/UM6KP5` | 10,776 |
 | `researchbox809_study5b` | A business owner donates to disaster relief, $100, $2,500 or $500,0… | ResearchBox | `researchbox.org/809` | 9,672 |
@@ -72,6 +77,7 @@
 | `ukds_6849_satisfaction_w9` ⚠ | Understanding Society Innovation Panel, experiment 9.20: presentati… | UK Data Service | `UKDS SN 6849` | 8,025 |
 | `researchbox3520_text` | Which of two packs of beef mince would you buy, or neither? Welfare… | ResearchBox | `researchbox.org/3520` | 8,000 |
 | `del_panel_w3_leadership` | Development Engagement Lab, Panel Great Britain wave 3 (2021): clim… | Harvard Dataverse | `doi:10.7910/DVN/CCUZYI` | 7,677 |
+| `manylabs2_ross_supermarket` | Filmed praising your supermarket and asked to sign a release for a … | OSF | `osf.io/8cd4r` | 7,598 |
 | `LOGVPZ_brexit_satisfaction` | Mind the Gap: Why Wealthy Voters Support Brexit | Harvard Dataverse | `doi:10.7910/DVN/LOGVPZ` | 7,506 |
 | `VBWUVG_persecution` | Religious persecution in China: does it matter whether the victims … | Harvard Dataverse | `doi:10.7910/DVN/VBWUVG` | 7,500 |
 | `reshare_858804` | A city-centre driving charge: whether justifying it by the environm… | UKDS ReShare | `doi:10.5255/UKDA-SN-858804` | 7,452 |
@@ -92,8 +98,10 @@
 | `ukds_6849_vig_ageing_w9` ⚠ | Understanding Society Innovation Panel, experiment 9.18: what do th… | UK Data Service | `UKDS SN 6849` | 5,967 |
 | `9OOKLP_study2` | The SNP finance scandal and trust in politicians at Holyrood and We… | Harvard Dataverse | `doi:10.7910/DVN/9OOKLP` | 5,864 |
 | `del_panel_w4_east_africa_drought` | Development Engagement Lab, Panel Great Britain wave 4 (2022): East… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 5,796 |
+| `manylabs2_risen` | In a large lecture the professor will pick someone to answer on the… | OSF | `osf.io/8cd4r` | 5,696 |
 | `ukds_6849_nrp_w10_contact` ⚠ | Understanding Society Innovation Panel, experiment 9.23: how often … | UK Data Service | `UKDS SN 6849` | 5,690 |
 | `manylabs2_hsee` | A friend's goodbye gift: a pricey wool scarf from a cheap range or … | OSF | `osf.io/8cd4r` | 5,688 |
+| `manylabs2_shafir` | On the jury of a sole-custody case between an average parent and on… | OSF | `osf.io/8cd4r` | 5,688 |
 | `osf_m8zhk_covid_advice` | Covid-19 prevention advice said to come from a scientific journal o… | OSF | `osf.io/m8zhk` | 5,622 |
 | `manylabs1_sunk_cost` | Sunk cost: a football ticket paid for or received free, on a freezi… | OSF | `osf.io/wx7ck` | 5,542 |
 | `manylabs1_gain_loss_framing` | Gain versus loss framing: the unusual disease expected to kill 600 … | OSF | `osf.io/wx7ck` | 5,491 |
@@ -132,6 +140,8 @@
 | `researchbox2562_study4` | An orange juice maker whose costs rose 10%, 5% or 15% raises the pr… | ResearchBox | `researchbox.org/2562` | 4,005 |
 | `researchbox482_study6_satisfaction` | Twenty past food deliveries, all estimated at 35, 45 or 55 minutes … | ResearchBox | `researchbox.org/482` | 4,005 |
 | `researchbox1032_study3` | A facial tissues maker, facing higher production costs, raises the … | ResearchBox | `researchbox.org/1032` | 4,000 |
+| `manylabs2_rottenstreich` | Meet and kiss your favourite film star or receive cash, as a sure t… | OSF | `osf.io/8cd4r` | 3,796 |
+| `manylabs2_hauser` | Trolley dilemmas: turn a runaway train onto a side track or shove a… | OSF | `osf.io/8cd4r` | 3,788 |
 | `8LXNQK_validation` ⚠ | Tax summary validation: the current UK tax and spending levels for … | Harvard Dataverse | `doi:10.7910/DVN/8LXNQK` | 3,587 |
 | `researchbox482_study1_satisfaction` | Twenty past food deliveries, all estimated at 45 minutes, 40-50 min… | ResearchBox | `researchbox.org/482` | 3,490 |
 | `del_sandbox_feb2023_gender_progress` | Development Engagement Lab, Sandbox Great Britain February 2023: ge… | Harvard Dataverse | `doi:10.7910/DVN/XZ1XUZ` | 3,274 |
@@ -146,6 +156,7 @@
 | `researchbox482_study2_satisfaction` | Twenty past food deliveries, all estimated at 45 minutes, 35-55 min… | ResearchBox | `researchbox.org/482` | 2,995 |
 | `researchbox482_study7_accuracy` | Twenty past food deliveries, all estimated at 45 or 55 minutes or 3… | ResearchBox | `researchbox.org/482` | 2,994 |
 | `researchbox783_study6` | A pizzeria ranked 2nd of 8 or 4th of 16 on Yelp, with or without be… | ResearchBox | `researchbox.org/783` | 2,984 |
+| `ukds_6849_polreasoning_w16` ⚠ | Understanding Society Innovation Panel, experiment 9.40: cognitive … | UK Data Service | `UKDS SN 6849` | 2,743 |
 | `researchbox482_study8_accuracy` | Twenty past drives, short (about 45 minutes) or long (about 2 hours… | ResearchBox | `researchbox.org/482` | 2,664 |
 | `ukds_6849_hmrc_consent_w15` ⚠ | Understanding Society Innovation Panel, experiment 9.25: consent to… | UK Data Service | `UKDS SN 6849` | 2,553 |
 | `researchbox402_study1b` | A TV whose price falls or rises, once or day by day, from $1200: bu… | ResearchBox | `researchbox.org/402` | 2,487 |
@@ -1599,6 +1610,19 @@ Respondents estimate compound growth at 1% a year over 5, 30 and 100 years, fram
 - **Licence** — UK Data Service End User Licence; full terms in the recipe
 - **Verified against** — NOT compared with the published initial findings (Voorintholt, Soetevent and van den Berg 2024b). What IS verified: (a) 0 answers outside the questionnaire's routing (scripts/gen_ip_numeracy.py --check), and a build trusting the archive label fails the tests; (b) every row's condition against which section the respondent actually answered; (c) every response against the raw value from that section; (d) 4,602 rows, reached by the generator's count and the pipeline. tests/test_ip_numeracy.py
 
+### `ukds_6849_polreasoning_w16`
+
+**Understanding Society Innovation Panel, experiment 9.40: cognitive reflection and politically motivated reasoning, a petition with or without a Brexit cue (wave 16)**
+
+Respondents read about a petition to make verified ID a requirement for opening a social media account, said to reduce cyber-bullying and online abuse, and say how far they support it, 1 (strongly support) to 5 (strongly oppose). Two of three conditions add that the petition was popular in areas that voted Remain, or Leave, in the Brexit referendum. A test of politically motivated reasoning. Wave 16 (2023).
+
+- **Source** — UK Data Service, `UKDS SN 6849`
+- **Type** — Three-arm cue experiment allocated by household (ff_polreasoningw16: control, Remain version, Leave version). The control's condition is the shared petition text alone. The four CRT-2 items in the same module are asked before the cue, in identical words in every arm, and are not built. One outcome per respondent. No political persona field, so the cue cannot be matched to the respondent's own side.
+- **Category** — political preferences/policy
+- **Rows** — 2,743 from 2,743 respondents
+- **Licence** — UK Data Service End User Licence; full terms in the recipe
+- **Verified against** — NOT compared with the published initial findings (Butler and Fowler 2024, ISER working paper 2024-11, pp. 133-147): not on this machine. What IS verified: (a) the shared text, both cued sentences (each under its own routing code), the question and the scale's end labels against the wave 16 questionnaire (scripts/gen_ip_polreasoning.py --check); (b) every row's condition against its household's raw allocation, joined in the test from the Stata files; (c) every response against the raw PETITION code; (d) 2,743 rows, 907 / 902 / 934 by arm, reached by the raw join and the pipeline; 4 answers from households with no allocation excluded. Each test mutation-tested. tests/test_ip_polreasoning.py
+
 ### `ukds_6849_reqol_w14`
 
 **Understanding Society Innovation Panel, experiment 9.31: ReQoL-10 and EQ-5D-3L, asked with or without the GHQ-12 earlier (wave 14)**
@@ -1800,6 +1824,19 @@ Imagine meeting a Muslim stranger, or a walk outdoors, then four intentions to i
 - **Licence** — CC0 1.0 Universal
 - **Verified against** — Many Labs 1 per-site table ML-_Summary_Statistics.xlsx (OSF component rn4ue), at all 29 kept sites, recomputed from the built rows (tests/test_gen_manylabs1.py): Imagined Contact sheet, N and mean per site, exact.
 
+### `manylabs2_bauer`
+
+**A shared water supply in a drought, you and three others called 'consumers' or 'individuals': responsibility, obligation, trust and partnership (Many Labs 2, Bauer et al. 2012)**
+
+You and three others share a water supply in a drought and are called 'consumers' or 'individuals' throughout, with a chart of each one's use: responsibility, obligation to cut use, trust, partnership and whether the others should cut more (Bauer et al. 2012, Many Labs 2).
+
+- **Source** — OSF, `osf.io/8cd4r`
+- **Type** — between-subjects, 2 arms (consumer vs individual) x 3 site wordings (gallons, litres, the UAE's 'purchasers'), five 1-7 ratings; English-language sites only
+- **Category** — moral/social/cognition
+- **Rows** — 18,963 from 3,807 respondents
+- **Licence** — CC0 1.0 Universal
+- **Verified against** — Many Labs 2 Global RESULTS.csv for KeyTable Bauer.1-5 (N, cells, t), reproduced from the built rows plus the deposit's non-English answers; per-site answers equal the authors' Global CLEAN_CASE English cases for all five (tests/test_gen_manylabs2.py)
+
 ### `osf_nwkp3_protest_story`
 
 **Protesters March in London: a news story about an anti-vaccine protest, alone or with doctors or politicians debunking its claims or condemning the protesters, then beliefs about COVID-19 vaccine harms and anti-vaccine groups (YouGov, UK, February 2022)**
@@ -1812,6 +1849,58 @@ Does a GP or an MP debunking anti-vaccine claims, or condemning the protesters, 
 - **Rows** — 16,588 from 1,276 respondents
 - **Licence** — CC0 1.0 Universal
 - **Verified against** — appendix Tables A1.22 (N=1,276) and A1.13 (N=1,203) UK models of the wave-2 Severe Side Effects and Harm Vulnerable composites, all 24 coefficients and 24 SEs reproduced to three decimals from the built rows; every built row equals the deposit's arm and answer (tests/test_gen_osf_nwkp3.py)
+
+### `manylabs2_kay`
+
+**A passage on nature as orderly or random, then how much you want to work towards your own long-term goal (Many Labs 2, Kay et al. 2014)**
+
+After listing a long-term goal, people read a passage on stars and one on leaves that grow in orderly patterns or at random, then rate how happy they would be to reach the goal and how interested they are in the work and in resisting temptations (Kay et al. 2014, Many Labs 2).
+
+- **Source** — OSF, `osf.io/8cd4r`
+- **Type** — between-subjects, 2 arms (orderly vs random passage) x 2 wordings, a four-page block narrated in order, three 1-7 ratings; English-language sites only
+- **Category** — moral/social/cognition
+- **Rows** — 11,368 from 3,805 respondents
+- **Licence** — CC0 1.0 Universal
+- **Verified against** — Many Labs 2 Global RESULTS.csv for KeyTable Kay.1 (N, cells, Welch t on the authors' regression index), reproduced from the built rows plus the deposit's non-English answers; every index value equals the authors' Global CLEAN_CASE file (tests/test_gen_manylabs2.py)
+
+### `manylabs2_knobe`
+
+**A chairman approves a profitable programme that will help or harm the environment, saying he does not care about that: did he act intentionally, and how much praise or blame? (Many Labs 2, Knobe 2003)**
+
+A chairman approves a profitable programme that will help or harm the environment, saying he does not care about that: did he act intentionally, and how much praise or blame he deserves (Knobe 2003, Many Labs 2).
+
+- **Source** — OSF, `osf.io/8cd4r`
+- **Type** — between-subjects, 2 arms (help vs harm) x 2 wordings, two 1-7 ratings worded for each arm; English-language sites only
+- **Category** — moral/social/cognition
+- **Rows** — 11,360 from 5,706 respondents
+- **Licence** — CC0 1.0 Universal
+- **Verified against** — Many Labs 2 Global RESULTS.csv for KeyTable Knobe.1 and Knobe.2 (N, cells, Welch t), reproduced from the built rows plus the deposit's non-English answers; per-site answers equal the authors' Global CLEAN_CASE English cases (tests/test_gen_manylabs2.py)
+
+### `manylabs2_ross_speeding`
+
+**A speeding fine with an inaccurate summons: what share of your peers would pay by mail rather than contest it in court, and would you? (Many Labs 2, Ross et al. 1977)**
+
+A speeding ticket whose summons details are wrong: the share of your peers you think would pay the fine by mail rather than contest it in court, then what you would do (Ross et al. 1977, Many Labs 2, Slate 2).
+
+- **Source** — OSF, `osf.io/8cd4r`
+- **Type** — no manipulation, one scenario in 9 site-localised wordings; a typed 0-100 estimate of peers, then an own choice on the next page; English-language sites only
+- **Category** — moral/social/cognition
+- **Rows** — 11,242 from 5,697 respondents
+- **Licence** — CC0 1.0 Universal
+- **Verified against** — Many Labs 2 Global RESULTS.csv for KeyTable Ross.2 (N, cells, Welch t of the estimate by own choice), reproduced from the built rows plus the deposit's non-English answers and the 8 typed decimals these rows drop; per-site answers otherwise equal the authors' Global CLEAN_CASE English cases (tests/test_gen_manylabs2.py)
+
+### `manylabs2_schwarz`
+
+**Satisfaction with life as a whole asked before or after satisfaction with your relationship (Many Labs 2, Schwarz et al. 1991)**
+
+Satisfaction with life as a whole and with one's relationship, asked in one order or the other on two pages (Schwarz et al. 1991, Many Labs 2).
+
+- **Source** — OSF, `osf.io/8cd4r`
+- **Type** — between-subjects, 2 orders x 2 wordings, two 1-11 ratings, each row's condition what had been asked by then; English-language sites only
+- **Category** — survey methodology
+- **Rows** — 11,072 from 5,704 respondents
+- **Licence** — CC0 1.0 Universal
+- **Verified against** — Many Labs 2 Global RESULTS.csv for KeyTable Schwarz.1b/1c (the two within-order correlations and their N), reproduced from the built rows plus the deposit's non-English answers; the built English pairs are among the authors' Global CLEAN_CASE cases (tests/test_gen_manylabs2.py)
 
 ### `researchbox809_study5b`
 
@@ -1877,6 +1966,19 @@ UK adults who buy food choose which of two 500 g packs of British beef mince the
 - **Rows** — 8,000 from 1,000 respondents
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' do-file (Beef Lamb Data structuring.do) applied to the raw export reproduces their analysis file person by person (1,987; 497 T-C, 503 T-A); their MNL in WTP space (wMNL_TC.R, wMNL_TA.R), re-estimated on the BUILT rows, equals the same model on Beef_CE_Survey.txt to 3e-7 (T-C: RSPCA 1.18, fat -0.12, Fair to Nature 0.74, Angus 0.75, Low Climate 0.28), with the signs and T-C > T-A ordering of every label's published mixed-logit mean WTP (wMLec_b_estimates_short.xlsx); opt-outs per person by arm equal the do-file's all_SQ (tests/test_gen_researchbox3520.py)
+
+### `manylabs2_ross_supermarket`
+
+**Filmed praising your supermarket and asked to sign a release for a TV advert: what share of your peers would sign, and would you? (Many Labs 2, Ross et al. 1977)**
+
+Filmed praising your supermarket and asked to sign a release for a TV commercial: the share of your peers you think would sign, then whether you would (Ross et al. 1977, Many Labs 2, Slate 1).
+
+- **Source** — OSF, `osf.io/8cd4r`
+- **Type** — no manipulation, one scenario; a typed 0-100 estimate of peers, then an own choice on the next page; one wording at every English-language site
+- **Category** — moral/social/cognition
+- **Rows** — 7,598 from 3,805 respondents
+- **Licence** — CC0 1.0 Universal
+- **Verified against** — Many Labs 2 Global RESULTS.csv for KeyTable Ross.1 (N, cells, Welch t of the estimate by own choice), reproduced from the built rows plus the deposit's non-English answers and the 3 typed decimals these rows drop; per-site answers otherwise equal the authors' Global CLEAN_CASE English cases (tests/test_gen_manylabs2.py)
 
 ### `reshare_858804`
 
@@ -1969,6 +2071,19 @@ People read about a disappointing restaurant meal and rate it in stars Overall a
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' R script (Study 10.r): its two preregistered pooled-variance t tests (Overall rating, and the mean of the two intentions, by rating rows) recomputed from the BUILT rows equal the deposit's with the script's exclusions, N 1,991 (tests/test_gen_researchbox196.py)
 
+### `manylabs2_risen`
+
+**In a large lecture the professor will pick someone to answer on the reading, which you have or have not done: how likely is he to call on you? (Many Labs 2, Risen & Gilovich 2008)**
+
+In a large lecture the professor will pick someone to answer on the reading, which you have not done, or have done but prefer not to volunteer: how likely he is to call on you (Risen & Gilovich 2008, Many Labs 2).
+
+- **Source** — OSF, `osf.io/8cd4r`
+- **Type** — between-subjects, 2 arms (reading not done vs done), the UAE's 'done' wording its own arm, one 1-10 rating; English-language sites only
+- **Category** — moral/social/cognition
+- **Rows** — 5,696 from 5,696 respondents
+- **Licence** — CC0 1.0 Universal
+- **Verified against** — Many Labs 2 Global RESULTS.csv for KeyTable Risen.3 (N, cells, t), reproduced from the built rows plus the deposit's non-English answers; per-site answers equal the authors' Global CLEAN_CASE English cases (tests/test_gen_manylabs2.py)
+
 ### `manylabs2_hsee`
 
 **A friend's goodbye gift: a pricey wool scarf from a cheap range or a cheap wool coat from a pricey range; how generous was the friend? (Many Labs 2, Hsee 1998)**
@@ -1981,6 +2096,19 @@ A friend's goodbye gift is a $90 wool scarf from a $10-$100 range or a $110 wool
 - **Rows** — 5,688 from 5,688 respondents
 - **Licence** — CC0 1.0 Universal
 - **Verified against** — Many Labs 2 Global RESULTS.csv for KeyTable Hsee.1 (Ns, means, SDs, Welch t, df), reproduced from the built rows with the KeyTable's X > 0 rule applied plus the deposit's non-English answers; per-site distributions equal the authors' Global CLEAN_CASE file apart from the 40 kept zeros (tests/test_gen_manylabs2.py)
+
+### `manylabs2_shafir`
+
+**On the jury of a sole-custody case between an average parent and one with extremes: which parent to award custody to, or which to deny it to (Many Labs 2, Shafir 1993)**
+
+On the jury of a sole-custody case between an average parent and one with extremes (above-average income, a very close relationship with the child, much travel): to which parent you would award custody, or which you would deny it to (Shafir 1993, Many Labs 2).
+
+- **Source** — OSF, `osf.io/8cd4r`
+- **Type** — between-subjects, the question is the manipulation (award vs deny), built as two outcomes of one scenario x 2 wordings, one unordered choice each; English-language sites only
+- **Category** — moral/social/cognition
+- **Rows** — 5,688 from 5,688 respondents
+- **Licence** — CC0 1.0 Universal
+- **Verified against** — Many Labs 2 Global RESULTS.csv for KeyTable Shafir.1 (N, cells, the z of the pooled share choosing Parent B), reproduced from the built rows plus the deposit's non-English answers; per-site answers equal the authors' Global CLEAN_CASE English cases (tests/test_gen_manylabs2.py)
 
 ### `osf_m8zhk_covid_advice`
 
@@ -2345,6 +2473,32 @@ People read that a facial tissues maker, facing higher production costs, raised 
 - **Rows** — 4,000 from 1,000 respondents
 - **Licence** — CC BY 4.0
 - **Verified against** — the R script's Model1 (logit of unfair on the study's dummies) recomputed from the BUILT rows equals base R's output for the authors' code on the deposit, every coefficient to 1e-9 and SE to 1e-6, once the deposit's one blank row is added back as the R script codes it (our N 1,000, R's 1,001); the three mediators' means by arm equal the deposit's (tests/test_gen_researchbox1032.py)
+
+### `manylabs2_rottenstreich`
+
+**Meet and kiss your favourite film star or receive cash, as a sure thing or as a 1% lottery: which do you prefer? (Many Labs 2, Rottenstreich & Hsee 2001)**
+
+Meet and kiss your favourite film star or receive $50 in cash (localised at some sites), as a sure thing or as a 1% chance lottery: which you prefer (Rottenstreich & Hsee 2001, Many Labs 2).
+
+- **Source** — OSF, `osf.io/8cd4r`
+- **Type** — between-subjects, 2 arms (certain vs 1% lottery) x 5 site-localised wordings, one unordered choice; English-language sites only
+- **Category** — economics/behavioural
+- **Rows** — 3,796 from 3,796 respondents
+- **Licence** — CC0 1.0 Universal
+- **Verified against** — Many Labs 2 Global RESULTS.csv for KeyTable Rottenstreich.1 (N, cells, Fisher conditional OR), reproduced from the built rows plus the deposit's non-English answers; per-site answers equal the authors' Global CLEAN_CASE English cases (tests/test_gen_manylabs2.py)
+
+### `manylabs2_hauser`
+
+**Trolley dilemmas: turn a runaway train onto a side track or shove a man off a footbridge; is it morally permissible? (Many Labs 2, Hauser et al. 2007)**
+
+A runaway train will kill five: Denise, a passenger, can turn it onto a side track where it kills one, or Frank can shove a large man off a footbridge to stop it; is the action morally permissible (Hauser et al. 2007, Many Labs 2, Slate 1).
+
+- **Source** — OSF, `osf.io/8cd4r`
+- **Type** — between-subjects, 2 arms (switch vs footbridge), one yes/no judgement; one wording at every English-language site
+- **Category** — moral/social/cognition
+- **Rows** — 3,788 from 3,788 respondents
+- **Licence** — CC0 1.0 Universal
+- **Verified against** — Many Labs 2 Global RESULTS.csv for KeyTable Hauser.1 (N, cells, Fisher conditional OR, with its page-time rule), reproduced from the built rows plus the deposit's non-English answers; per-site answers equal the authors' Global CLEAN_CASE English cases (tests/test_gen_manylabs2.py)
 
 ### `researchbox482_study1_satisfaction`
 
@@ -4013,11 +4167,11 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 | Category | UK | US (TESS) | Rows |
 |---|---|---|---|
 | cross-national | 0 | 1 | 3,053 |
-| economics/behavioural | 136 | 22 | 805,694 |
+| economics/behavioural | 137 | 22 | 809,490 |
 | health communication | 10 | 20 | 385,560 |
-| moral/social/cognition | 33 | 31 | 672,715 |
+| moral/social/cognition | 41 | 31 | 748,418 |
 | political identity/polarisation | 10 | 33 | 598,659 |
-| political preferences/policy | 30 | 44 | 840,510 |
-| survey methodology | 21 | 20 | 368,037 |
+| political preferences/policy | 31 | 44 | 843,253 |
+| survey methodology | 22 | 20 | 379,109 |
 | work/family/gender | 13 | 29 | 391,111 |
 
