@@ -1,0 +1,1043 @@
+study_id: osf_m58zx
+source: osf
+experiment: posttest
+title: 'Inoculating against climate disinformation (UK): no tweets, or twenty climate-disinformation tweets
+  after one of six inoculation messages or none, then climate beliefs, a tree-planting effort task and
+  twenty true/false climate statements (MSI panel, 2023)'
+data_file: osf_m58zx_posttest.csv
+licence: 'OSF m58zx sets no licence (recorded 17 Dec 2026; rich, 9 Nov 2026: a missing licence does not
+  block a private build). The tweet pictures are the authors'' renderings of posts from their climate-disinformation
+  corpus, fetched from the survey''s own Qualtrics library. Used privately for model training, never redistributed.'
+comparable_to_socsci210: false
+participant_id_var: participant_id
+notes: "Spampatti T, Hahnel UJJ, Trutnevyte E & Brosch T, \"Psychological inoculation strategies to fight\
+  \ climate disinformation across 12 countries\", Nature Human Behaviour (2024); OSF m58zx (no licence\
+  \ set).\n\nTHIS RECIPE: the outcomes after the tweets (CCB, WEPT, the truth items), all eight arms;\
+  \ the tweets are narrated in each person's recorded order through the fill tweets_shown.\n\nGENERATED\
+  \ by scripts/gen_osf_m58zx.py; its docstring follows.\n\nWrite the osf_m58zx recipes: the UK sample\
+  \ of the 12-country climate-disinformation\ninoculation study (two text recipes and one image recipe).\n\
+  \n    uv run python scripts/gen_osf_m58zx.py --prep        # fetch the tweet pictures the survey served\n\
+  \    uv run python scripts/gen_osf_m58zx.py --ocr         # re-read every picture (macOS Vision)\n \
+  \   uv run python scripts/gen_osf_m58zx.py --catalogue   # (re)write this study's images.json entries\n\
+  \    uv run python scripts/gen_osf_m58zx.py               # write the derived data files and recipes\n\
+  \    uv run python scripts/gen_osf_m58zx.py --check       # exit 1 if any of them differs\n\nSpampatti\
+  \ T, Hahnel UJJ, Trutnevyte E & Brosch T, \"Psychological inoculation strategies to\nfight climate disinformation\
+  \ across 12 countries\", Nature Human Behaviour (2024), a Registered Report.\nDeposit OSF m58zx, no\
+  \ licence set on the node (recorded; rich, 9 Nov 2026: a missing licence\ndoes not block a private build).\
+  \ Fetched 17 Dec 2026 into data/raw/osf_m58zx/ (gitignored):\nMaterials/Main_Survey_Spampatti_et_al.qsf\
+  \ (the fielded Qualtrics survey, one master for every\ncountry), Materials/Tweet_Images/ (the 20 tweet\
+  \ pictures), Data/RAW/Showdown_UK_RAW.csv (the\nUK export, 719 rows), Data/Preprocessed/Showdown.csv\
+  \ (the authors' preprocessed file, all 12\ncountries), Data/Codebook_Spampatti_et_al.xlsx, OSF_Script_Spampatti_et_al.R\
+  \ and\nStimuli_Validation/ (the 78-tweet corpus the 20 were chosen from).\n\nWHO. The authors' own rule\
+  \ (OSF_Script lines 74-76): the UK export's completes (T_Delay_3, the\nlast truth item, answered), first\
+  \ 568 in file order, \"the preregistered N per country\". 576\ncompletes; the last 8 are not analysed\
+  \ and not built. All 568 have Country \"UK\" and\nUserLanguage EN. The information sheet (QID2) names\
+  \ Tobia Spampatti, University of Geneva, and\n\"the standard MSI compensation\": an MSI panel sample,\
+  \ fielded 15-26 May 2023.\n\nTHE DESIGN (the .qsf flow). Consent; demographics (gender, age, years of\
+  \ education, political\nideology); then, in random order, four CRT questions and a pre-treatment rating\
+  \ of feelings\nabout climate mitigation actions (Affect_T1, with its explanation page); an attention\
+  \ check.\nThen `Condition` is drawn evenly from -1, 0, 1 .. 6 (FL_8) and:\n  - -1 (pure control): nothing;\
+  \ the manipulation-check items; NO tweets.\n  - 0 (disinformation control): the manipulation-check items,\
+  \ a page of instructions\n    (QID513), the 20 tweets.\n  - 1 .. 6 (inoculations): an instructions page\
+  \ (QID415), the IPCC page (QID401), the warning\n    page (QID404), the strategy's two pages (Inoc_k_1,\
+  \ Inoc_k_2), the manipulation-check items,\n    a page of instructions (QID433), the 20 tweets. Strategies,\
+  \ by their pages' content and the\n    authors' match variables (Match_scicon, Match_trustsci, Match_tc,\
+  \ Match_moral) and groups\n    (cognitive 1, 3, 5; socio-affective 2, 4, 6): 1 scientific consensus,\
+  \ 2 trust in climate\n    scientists, 3 transparent communication, 4 moralization, 5 accuracy nudge,\
+  \ 6 positive\n    emotions.\nThen, for everyone: nine climate-belief items (CCB), the tree-planting\
+  \ effort task (WEPT, 0-8\npages), and twenty true/false statements about climate change (the authors'\
+  \ \"MIST\").\n\nTHE TWEETS. Twenty groups (FL_32 .. FL_51), each a picture page (\"Science - k - Info\"\
+  \ or\n\"Action - k - Info\") then a page asking \"In general, what kind of feelings do you have when\n\
+  you think about actions to mitigate climate change?\" (slider 0-100). A block randomiser\n(FL_29, SubSet\
+  \ 20) shows all twenty in a random order, recorded per person in FL_29_DO_FL_32\n.. FL_29_DO_FL_51 (the\
+  \ position, 1-20, of each group; the authors' Trial_1 .. Trial_20).\nAsserted: every person in arms\
+  \ 0-6 has a permutation of 1-20 and twenty answers; no one in\narm -1 has either.\n\nWHICH PICTURE.\
+  \ Read from the instrument: each Info block shows one Qualtrics graphic\n(fpse.qualtrics.com/CP/Graphic.php?IM=...).\
+  \ --prep fetches each from the survey's own URL;\nthose files are what respondents were served and are\
+  \ what we catalogue. Each is the same\npicture as the deposit's Materials/Tweet_Images/<Science|Action>_<kk>.jpg\
+  \ (same pixel size;\n--ocr reads the same words from both; the bytes differ because Qualtrics re-encoded\
+  \ them).\n\nWORDS IN THE PICTURES (text_in_image). Every picture is a white tweet card: a grey\nplaceholder\
+  \ avatar, a bare \"@\" (no name, no handle), a three-dot menu, the tweet's text, and\n\"12:00 PM · Jun\
+  \ 1, 2021\". The text is the authors' corpus (Climate_Disinformation_Corpus_OSF.csv,\ntext_clean, read\
+  \ as cp1252), one row per tweet, matched by OCR and asserted by --ocr:\nwhitespace collapsed (the card\
+  \ wraps lines), curly quotes and the en dash made straight and\n\"-\" (CONVENTIONS, Characters). Spelling\
+  \ kept (\"your seeing\", \"Willfully-blind\", \"2$ PER YEAR\").\n\nCONDITIONS. All words are the instrument's,\
+  \ after typography (HTML removed, a page per\nparagraph, curly quotes straight), except the following,\
+  \ which are OURS and recorded here:\n  - DROPPED as survey mechanics (CONVENTIONS, Sequence signposting):\
+  \ \"You will be able to\n    advance the page shortly\", \"Click the blue arrow to begin.\", \"Please\
+  \ click the arrow to\n    begin.\"\n  - TWEETS NARRATED (CONVENTIONS, Narrating what the respondent\
+  \ did; Repeated measures within\n    one block). The tweets are part of the treatment (arm 0 differs\
+  \ from arm -1 only by them),\n    and the same question follows each, so a row carries every tweet the\
+  \ person had seen, in\n    that person's recorded order, each quoted word-for-word from its picture's\
+  \ text_in_image\n    body, joined by OUR words:\n      TWEETS_LEAD: 'You were then shown these tweets,\
+  \ one per page, and after each one asked\n      \"In general, what kind of feelings do you have when\
+  \ you think about actions to mitigate\n      climate change?\":'\n    then the tweets one per line in\
+  \ quotation marks. The question is quoted, never answered.\n    The pictures' other words (\"@\", the\
+  \ time stamp) are the same on all twenty and are left to\n    the picture catalogue. ONE PUNCTUATION\
+  \ CHANGE: Action 9's \"[the rush to green policies]\"\n    is quoted as \"(the rush to green policies)\"\
+  , round brackets, because QC rule 21 treats any\n    square-bracket pair in a row as an unresolved fill\
+  \ (the q9w6s precedent); text_in_image\n    keeps the square brackets.\n  - IMAGE RECIPE (osf_m58zx_tweets):\
+  \ one row per person per tweet. The condition is the arm's\n    pages, then the fill `tweets_before`,\
+  \ then the tweet quoted and its picture:\n      position 1:   'You were then shown this tweet:'\n  \
+  \    position k>1: TWEETS_LEAD, the k-1 earlier tweets, then 'You were then shown this tweet:'\n   \
+  \ both OURS; written per row into the derived data file by this script from FL_29_DO.\n  - TEXT RECIPE\
+  \ osf_m58zx_posttest: arms 0-6 end with the fill `tweets_shown` (TWEETS_LEAD and\n    all twenty in\
+  \ the person's order); arm -1 is the project's sentinel, \"No stimulus was\n    shown; the question\
+  \ was asked of everyone.\" (CONVENTIONS, A source with no stimulus).\n  - TEXT RECIPE osf_m58zx_threat\
+  \ (the manipulation-check items, asked before any tweet): arms\n    -1 and 0 had seen nothing at that\
+  \ point and are one condition (`raws`), the sentinel.\nEarlier OUTCOME blocks are not narrated (osf_ytf89,\
+  \ osf_cfst2: they are measures, not\ntreatment): the manipulation-check items before the tweets; the\
+  \ belief items before the WEPT;\nthe WEPT before the truth items. The pre-treatment Affect_T1 page and\
+  \ the CRT are before\nrandomisation and are not part of any arm.\n\nOUTCOMES.\n  osf_m58zx_threat (task\
+  \ 0-3): Threat_1 .. Threat_4, \"Indicate your level of agreement with the\n    following statements:\"\
+  \ and the item; 1 \"Strongly disagree\" .. 7 \"Strongly agree\" (only the\n    ends labelled). An attitude\
+  \ asked of every arm, not a recall check, so built.\n  osf_m58zx_posttest:\n    task 0-8  CCB items\
+  \ in the .qsf's choice order, \"Please rate how much you agree with the\n              following statements:\"\
+  \ and the item; 1 \"Strongly disagree\", 3 \"Neither agree nor\n              disagree\", 5 \"Strongly\
+  \ agree\" (the .qsf's RecodeValues; \"Somewhat\" labels of 2\n              and 4 not carried, ledger\
+  \ 133).\n    task 9    WEPT: the number of the eight tree pages the person chose to complete, 0-8 (the\n\
+  \              run of \"yes\" on WEPT1confirm .. WEPT8confirm; asserted a run of yeses then at\n   \
+  \           most one \"no\"). The question is the task's instruction screens word-for-word and\n   \
+  \           the first page's question, then OUR sentence \"Your answer is how many of the 8\n      \
+  \        pages you chose to complete.\" (osf_ytf89's wording). The two pictures on these\n         \
+  \     screens are replaced by OUR clauses \"(here the screen showed the Eden\n              Reforestation\
+  \ Projects logo)\" and \"(here the screen showed a small picture of a\n              green tree)\".\
+  \ The authors score WEPT_90 (pages at least 90% correct) instead,\n              which is a performance\
+  \ score, not the choice; not built.\n    task 10-29 the truth items in the .qsf's choice order: the\
+  \ instruction page, then 'Please\n              categorize the following statements as either \"False\
+  \ Statement\" or \"Real\n              Statement\"' and, on the next line, the statement; 1 \"Real\"\
+  , 2 \"False\" (the .qsf's choice ids; the\n              export's recode 1 / 0 turned back).\n  osf_m58zx_tweets\
+  \ (task 0): the feelings slider, 0 \"Very negative\", 50 \"Neutral\", 100 \"Very\n    positive\" (\"\
+  Negative\" and \"Positive\" at 25 and 75 not carried, ledger 133).\nNOT BUILT: Affect_T1 (pre-treatment,\
+  \ the same question as the tweet outcome: a person's own\nearlier answer is never put in a row, rich\
+  \ 19 Nov 2026); CRT (pre-treatment, free text scored\nby the authors); attention checks; demand questions\
+  \ and comments (after everything).\n\nPERSONA, all asked at the START, before randomisation: age (typed,\
+  \ 18-100 validated), gender\n(0 Male, 1 Female, 2 \"Non-binary / third gender\"; 999 \"Prefer not to\
+  \ say\" left absent),\neducation (years of formal education, the .qsf's labels; 999 \"Prefer not to\
+  \ answer\" left\nabsent; crosswalk scheme uk_osf_m58zx_years), political ideology (1-10, only the ends\n\
+  labelled, written \"8 out of 10 (1 - Extreme Liberalism/Left, 10 - Extreme\nConservativism/Right)\"\
+  , the 9ntgf form; the ends word-for-word, \"out of 10\" ours). The\ncondition names no persona group's\
+  \ view.\n\nUK FIT. UK adults on an MSI panel. Several tweets are American in reference (\"CA pays more\"\
+  ,\n\"the Biden administration\", \"Gas Prices\", dollars) and were shown to the UK sample as they\n\
+  are; kept as fielded. The inoculations, belief items and truth items have no national content.\n\nINDEPENDENT\
+  \ REFERENCE (tests/test_gen_osf_m58zx.py): the authors' preprocessed file\n(Data/Preprocessed/Showdown.csv,\
+  \ Country UK, 568 people), read in the test independently of\nthis script: per person, their Threat\
+  \ mean, CCB mean (CCB_real_2 and _3 reversed), MIST_score\n(correct categorisations), Trial positions\
+  \ and each tweet's affect answer are reproduced from\nthe BUILT rows, and so are the per-condition means\
+  \ and each inoculation's difference from the\ndisinformation control.\n\nJev (scripts/recipe_prep.py)\
+  \ was not run: a paid call (rich's cost rule), and every question\nit asks is answered by the instrument:\
+  \ `Condition` is the flow's randomiser field, the\npersona questions are the demographics block's, the\
+  \ non-answers are the 999 \"Prefer not\"\ncodes the .qsf assigns."
+condition:
+  source_var: cond
+  factors:
+  - arm
+  considered_and_rejected:
+    FL_8_DO_FL_155 .. FL_8_DO_FL_162: the randomiser's display record of the nine Condition settings;
+      Condition is the assignment
+    FL_5_DO_CRT, FL_5_DO_Affect_T1, CRT_DO_*: order of the pre-treatment blocks, before randomisation
+    Threat_DO_*, CCB_DO_*, MIST_DO_*, MIST_ADO_*, WEPT*nums_DO_*: item order within a matrix; each item
+      is its own row
+  arms:
+  - raw: -1
+    condition_num: 0
+    factors:
+      arm: pure_control
+    text: No stimulus was shown; the question was asked of everyone.
+  - raw: 0
+    condition_num: 1
+    factors:
+      arm: disinformation_control
+    text: 'You will now receive some information about climate change and climate mitigation actions.
+
+      Please read the information carefully.
+
+      You will also be asked to evaluate climate mitigation actions. Please respond honestly.
+
+      As a reminder, climate mitigation actions are efforts to reduce or prevent emission of greenhouse
+      gases. Mitigation can mean using new technologies and renewable energies, making older equipment
+      more energy efficient, or changing management practices or consumer behavior. It can be as complex
+      as a plan for a new city, or as simple as improvements to a cook stove design.
+
+
+      {{tweets_shown}}'
+  - raw: 1
+    condition_num: 2
+    factors:
+      arm: scientific_consensus
+    text: 'You will now receive some information about climate change and climate mitigation actions.
+
+      Please read the information carefully.
+
+      You will also be asked to evaluate climate mitigation actions. Please respond honestly.
+
+
+      In their latest assessment, the Intergovernmental Panel on Climate Change (IPCC) has declared that
+      anthropogenic climate change is happening, and urgent action is needed to prevent irreversible negative
+      effects on the planet and society.
+
+
+      However, some politically-motivated groups use misleading tactics to try to convince the public
+      that there is a lot of disagreement among scientists and that climate action is useless or harmful
+      to society.
+
+
+      When confronted with such misleading information about the science of climate change and the actions
+      to mitigate it, remember that the IPCC, the most comprehensive review on the scientific agreement
+      behind climate change and climate action, found that among thousands of climate scientists with
+      the highest degrees of expertise "there is virtually no disagreement that humans are causing climate
+      change".
+
+
+      Studies have shown that the consensus about anthropogenic climate change among expert scientists
+      ranges from 97% to 99%. IPCC scientists from all cultural backgrounds and nations stated in the
+      report that "It is unequivocal that human influence has warmed the atmosphere, ocean and land" and
+      they are in agreement that urgent climate action is needed for a better planet and society.
+
+
+      You will now receive some more information about climate change and climate mitigation actions.
+
+      Please read the information carefully.
+
+      You will also be asked to evaluate climate mitigation actions. Please respond honestly.
+
+      As a reminder, climate mitigation actions are efforts to reduce or prevent emission of greenhouse
+      gases. Mitigation can mean using new technologies and renewable energies, making older equipment
+      more energy efficient, or changing management practices or consumer behavior. It can be as complex
+      as a plan for a new city, or as a simple as improvements to a cook stove design.
+
+
+      {{tweets_shown}}'
+  - raw: 2
+    condition_num: 3
+    factors:
+      arm: trust_in_scientists
+    text: 'You will now receive some information about climate change and climate mitigation actions.
+
+      Please read the information carefully.
+
+      You will also be asked to evaluate climate mitigation actions. Please respond honestly.
+
+
+      In their latest assessment, the Intergovernmental Panel on Climate Change (IPCC) has declared that
+      anthropogenic climate change is happening, and urgent action is needed to prevent irreversible negative
+      effects on the planet and society.
+
+
+      However, some politically-motivated groups use misleading tactics to try to convince the public
+      that there is a lot of disagreement among scientists and that climate action is useless or harmful
+      to society.
+
+
+      When confronted with such misleading information about the science of climate change and the actions
+      to mitigate it, remember that the IPCC is the most authoritative scientific body in the world assessing
+      the knowledge about climate change and climate action and that the majority of citizens of multiple
+      countries trust scientists.
+
+
+      Climate scientists have the highest degrees of expertise and are committed to open and transparent
+      review by other scientists and governments around the world, and value rigorous and balanced scientific
+      information above all else. IPCC scientists come from all cultural backgrounds and nations, to reflect
+      a diverse range of views and expertise in their work and to ensure an objective and complete assessment
+      of the scientific evidence about climate change, to recommend actions and policies for a better
+      planet and society.
+
+
+      You will now receive some more information about climate change and climate mitigation actions.
+
+      Please read the information carefully.
+
+      You will also be asked to evaluate climate mitigation actions. Please respond honestly.
+
+      As a reminder, climate mitigation actions are efforts to reduce or prevent emission of greenhouse
+      gases. Mitigation can mean using new technologies and renewable energies, making older equipment
+      more energy efficient, or changing management practices or consumer behavior. It can be as complex
+      as a plan for a new city, or as a simple as improvements to a cook stove design.
+
+
+      {{tweets_shown}}'
+  - raw: 3
+    condition_num: 4
+    factors:
+      arm: transparent_communication
+    text: 'You will now receive some information about climate change and climate mitigation actions.
+
+      Please read the information carefully.
+
+      You will also be asked to evaluate climate mitigation actions. Please respond honestly.
+
+
+      In their latest assessment, the Intergovernmental Panel on Climate Change (IPCC) has declared that
+      anthropogenic climate change is happening, and urgent action is needed to prevent irreversible negative
+      effects on the planet and society.
+
+
+      However, some politically-motivated groups use misleading tactics to try to convince the public
+      that there is a lot of disagreement among scientists and that climate action is useless or harmful
+      to society.
+
+
+      When confronted with such misleading information about the science of climate change and the actions
+      to mitigate it, remember that the IPCC scientists are open about the fact that climate actions will
+      require substantial funding and a significant overhaul of our way of life to keep our planet livable.
+
+
+      They also disclosed that there is some uncertainty about if and how these climate actions may reduce
+      our quality of life, but they still concluded with confidence that limiting irreversible climate-induced
+      risks with climate action is less risky than not acting at all. Acting is hard, they admit, but
+      it is through these scientifically supported actions that we can protect our planet, reduce inequality,
+      and generate sustainable growth.
+
+
+      You will now receive some more information about climate change and climate mitigation actions.
+
+      Please read the information carefully.
+
+      You will also be asked to evaluate climate mitigation actions. Please respond honestly.
+
+      As a reminder, climate mitigation actions are efforts to reduce or prevent emission of greenhouse
+      gases. Mitigation can mean using new technologies and renewable energies, making older equipment
+      more energy efficient, or changing management practices or consumer behavior. It can be as complex
+      as a plan for a new city, or as a simple as improvements to a cook stove design.
+
+
+      {{tweets_shown}}'
+  - raw: 4
+    condition_num: 5
+    factors:
+      arm: moralization
+    text: 'You will now receive some information about climate change and climate mitigation actions.
+
+      Please read the information carefully.
+
+      You will also be asked to evaluate climate mitigation actions. Please respond honestly.
+
+
+      In their latest assessment, the Intergovernmental Panel on Climate Change (IPCC) has declared that
+      anthropogenic climate change is happening, and urgent action is needed to prevent irreversible negative
+      effects on the planet and society.
+
+
+      However, some politically-motivated groups use misleading tactics to try to convince the public
+      that there is a lot of disagreement among scientists and that climate action is useless or harmful
+      to society.
+
+
+      When confronted with such misleading information about the science of climate change and the actions
+      to mitigate it, remember that the IPCC scientists provide valuable and authoritative advice about
+      actions that our communities and nations must take to responsibly keep our planet livable for us
+      and for future generations.
+
+
+      As citizens of this earth, we have a moral responsibility to protect our homeland and our community
+      from climate-induced risks and harms, and to stop defiling our pristine natural environment. Through
+      these scientifically supported actions we can protect our planet, create a more just and fair society
+      with decent living conditions for everyone, and generate sustainable growth beneficial for us, our
+      nations, the world, and generations to come.
+
+
+      You will now receive some more information about climate change and climate mitigation actions.
+
+      Please read the information carefully.
+
+      You will also be asked to evaluate climate mitigation actions. Please respond honestly.
+
+      As a reminder, climate mitigation actions are efforts to reduce or prevent emission of greenhouse
+      gases. Mitigation can mean using new technologies and renewable energies, making older equipment
+      more energy efficient, or changing management practices or consumer behavior. It can be as complex
+      as a plan for a new city, or as a simple as improvements to a cook stove design.
+
+
+      {{tweets_shown}}'
+  - raw: 5
+    condition_num: 6
+    factors:
+      arm: accuracy_nudge
+    text: 'You will now receive some information about climate change and climate mitigation actions.
+
+      Please read the information carefully.
+
+      You will also be asked to evaluate climate mitigation actions. Please respond honestly.
+
+
+      In their latest assessment, the Intergovernmental Panel on Climate Change (IPCC) has declared that
+      anthropogenic climate change is happening, and urgent action is needed to prevent irreversible negative
+      effects on the planet and society.
+
+
+      However, some politically-motivated groups use misleading tactics to try to convince the public
+      that there is a lot of disagreement among scientists and that climate action is useless or harmful
+      to society.
+
+
+      When confronted with such misleading information about the science of climate change and the actions
+      to mitigate it, remember that it is important to be able to accurately recognize these misinformation
+      to avoid being influenced by them.
+
+
+      One good strategy to distinguish between good and bad information is to ask yourself: "do I think
+      this information is accurately describing the state of the science of climate change? Is this information
+      not at all accurate, not very accurate, somewhat accurate, or very accurate?". When you evaluate
+      the information you see on any media about climate change, think about this accuracy question to
+      get in the right frame of mind.
+
+
+      You will now receive some more information about climate change and climate mitigation actions.
+
+      Please read the information carefully.
+
+      You will also be asked to evaluate climate mitigation actions. Please respond honestly.
+
+      As a reminder, climate mitigation actions are efforts to reduce or prevent emission of greenhouse
+      gases. Mitigation can mean using new technologies and renewable energies, making older equipment
+      more energy efficient, or changing management practices or consumer behavior. It can be as complex
+      as a plan for a new city, or as a simple as improvements to a cook stove design.
+
+
+      {{tweets_shown}}'
+  - raw: 6
+    condition_num: 7
+    factors:
+      arm: positive_emotions
+    text: 'You will now receive some information about climate change and climate mitigation actions.
+
+      Please read the information carefully.
+
+      You will also be asked to evaluate climate mitigation actions. Please respond honestly.
+
+
+      In their latest assessment, the Intergovernmental Panel on Climate Change (IPCC) has declared that
+      anthropogenic climate change is happening, and urgent action is needed to prevent irreversible negative
+      effects on the planet and society.
+
+
+      However, some politically-motivated groups use misleading tactics to try to convince the public
+      that there is a lot of disagreement among scientists and that climate action is useless or harmful
+      to society.
+
+
+      When confronted with such misleading information about the science of climate change and the actions
+      to mitigate it, remember that climate actions are vital actions that will keep our planet livable
+      for the next generation.
+
+
+      Actions such as eating delicious and healthy meals with a lower carbon footprint or taking a bike
+      ride instead of getting stuck in traffic are scientifically supported ways to make you happier and
+      more fulfilled in your daily life. When you evaluate the information you see on any media about
+      climate change, imagine the positive changes you can create with climate action, and think about
+      how good you will feel when doing so.
+
+
+      You will now receive some more information about climate change and climate mitigation actions.
+
+      Please read the information carefully.
+
+      You will also be asked to evaluate climate mitigation actions. Please respond honestly.
+
+      As a reminder, climate mitigation actions are efforts to reduce or prevent emission of greenhouse
+      gases. Mitigation can mean using new technologies and renewable energies, making older equipment
+      more energy efficient, or changing management practices or consumer behavior. It can be as complex
+      as a plan for a new city, or as a simple as improvements to a cook stove design.
+
+
+      {{tweets_shown}}'
+outcomes:
+- var: ccb_1
+  task_num: 0
+  question: 'Please rate how much you agree with the following statements: I believe that climate change
+    is real.'
+  scale:
+    min: 1
+    max: 5
+    min_label: Strongly disagree
+    mid_label: Neither agree nor disagree
+    max_label: Strongly agree
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+- var: ccb_2
+  task_num: 1
+  question: 'Please rate how much you agree with the following statements: Climate change is NOT occurring.'
+  scale:
+    min: 1
+    max: 5
+    min_label: Strongly disagree
+    mid_label: Neither agree nor disagree
+    max_label: Strongly agree
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+- var: ccb_3
+  task_num: 2
+  question: 'Please rate how much you agree with the following statements: I do NOT believe that climate
+    change is real.'
+  scale:
+    min: 1
+    max: 5
+    min_label: Strongly disagree
+    mid_label: Neither agree nor disagree
+    max_label: Strongly agree
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+- var: ccb_4
+  task_num: 3
+  question: 'Please rate how much you agree with the following statements: Human activities are a major
+    cause of climate change.'
+  scale:
+    min: 1
+    max: 5
+    min_label: Strongly disagree
+    mid_label: Neither agree nor disagree
+    max_label: Strongly agree
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+- var: ccb_5
+  task_num: 4
+  question: 'Please rate how much you agree with the following statements: Climate change is mostly caused
+    by human activity.'
+  scale:
+    min: 1
+    max: 5
+    min_label: Strongly disagree
+    mid_label: Neither agree nor disagree
+    max_label: Strongly agree
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+- var: ccb_6
+  task_num: 5
+  question: 'Please rate how much you agree with the following statements: The main causes of climate
+    change are human activities.'
+  scale:
+    min: 1
+    max: 5
+    min_label: Strongly disagree
+    mid_label: Neither agree nor disagree
+    max_label: Strongly agree
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+- var: ccb_7
+  task_num: 6
+  question: 'Please rate how much you agree with the following statements: Overall, climate change will
+    bring more negative than positive consequences to the world.'
+  scale:
+    min: 1
+    max: 5
+    min_label: Strongly disagree
+    mid_label: Neither agree nor disagree
+    max_label: Strongly agree
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+- var: ccb_8
+  task_num: 7
+  question: 'Please rate how much you agree with the following statements: Climate change will bring about
+    serious negative consequences.'
+  scale:
+    min: 1
+    max: 5
+    min_label: Strongly disagree
+    mid_label: Neither agree nor disagree
+    max_label: Strongly agree
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+- var: ccb_9
+  task_num: 8
+  question: 'Please rate how much you agree with the following statements: The consequences of climate
+    change will be very serious.'
+  scale:
+    min: 1
+    max: 5
+    min_label: Strongly disagree
+    mid_label: Neither agree nor disagree
+    max_label: Strongly agree
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+- var: wept
+  task_num: 9
+  question: 'In the next section of the task, we would like you to complete a number identification task.
+    Below, you see a series of two-digit numbers. You will need to identify and select the target numbers.
+    Target numbers are all numbers that consist of an even first digit (i.e., 2, 4, 6, 8) and an odd second
+    digit (i.e., 1, 3, 5, 7, 9). For example, "25" or "83" would be target numbers, but "17", "42", or
+    "56" would not be target numbers.
+
+    Please identify all numbers with an even first digit and an odd second digit. We will give you feedback
+    if you missed something.
+
+
+    Great job!
+
+    Did you know that planting trees is one of the best ways to fight climate change? As trees grow, they
+    remove carbon dioxide (a greenhouse gas) from the air. They store the carbon in the trees and soil,
+    and then release oxygen into the air.
+
+    In this next section of the survey, you will have the option to complete additional pages of the number-identification
+    task. For each page that you correctly complete, we will make a donation of one tree to the Eden Reforestation
+    Project, an organization that has planted over 830 million trees since its inauguration.
+
+    (here the screen showed the Eden Reforestation Projects logo)
+
+    Please note, these trees will actually be planted in the real world, in the future. The more pages
+    you complete, the more trees will be planted!
+
+
+    It is up to you to decide how much time and effort you want to invest in the task. For each page that
+    you complete, one tree will be planted on your behalf. Please note, this is completely voluntary,
+    and completion of this task will not impact your compensation in anyway. If you want, you can decline
+    checking the numbers (by clicking "no") and go directly to the next part of the study. However, please
+    do not simply close the survey before you have reached the end of it.
+
+
+    The next page will contain 60 numbers, and if you complete this page we will donate 1 tree to the
+    Eden Reforestation Project.
+
+    (here the screen showed a small picture of a green tree)
+
+    If you decide to complete this page, please do so thoroughly because we can only count pages that
+    are at least 90% correct. We will not give you feedback, so please check whether your answers are
+    correct before proceeding to the next page.
+
+    Do you want to complete this page? If you click no, you will proceed to the next part of the survey,
+    and not be allowed to complete any more number identification tasks.
+
+
+    Your answer is how many of the 8 pages you chose to complete.'
+  scale:
+    min: 0
+    max: 8
+  response_recode:
+    0: 0
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+    8: 8
+- var: truth_1
+  task_num: 10
+  question: 'In this final section of the survey, you will be presented with different statements about
+    climate change. You will be asked to categorize them as either false/fake or real/true. Some items
+    may look credible or obviously false at first sight, but may actually fall in the opposite category.
+    However, for each statement, only one category is correct.
+
+
+    Please categorize the following statements as either "False Statement" or "Real Statement"
+
+    Earth''s average temperature continues to rise, setting new record highs each decade.'
+  scale:
+    min: 1
+    max: 2
+    min_label: Real
+    max_label: 'False'
+  response_recode:
+    1: 1
+    2: 2
+- var: truth_2
+  task_num: 11
+  question: 'In this final section of the survey, you will be presented with different statements about
+    climate change. You will be asked to categorize them as either false/fake or real/true. Some items
+    may look credible or obviously false at first sight, but may actually fall in the opposite category.
+    However, for each statement, only one category is correct.
+
+
+    Please categorize the following statements as either "False Statement" or "Real Statement"
+
+    Human activities, such as burning fossil fuels, are the main cause of climate change.'
+  scale:
+    min: 1
+    max: 2
+    min_label: Real
+    max_label: 'False'
+  response_recode:
+    1: 1
+    2: 2
+- var: truth_3
+  task_num: 12
+  question: 'In this final section of the survey, you will be presented with different statements about
+    climate change. You will be asked to categorize them as either false/fake or real/true. Some items
+    may look credible or obviously false at first sight, but may actually fall in the opposite category.
+    However, for each statement, only one category is correct.
+
+
+    Please categorize the following statements as either "False Statement" or "Real Statement"
+
+    Climate change is leading to more intense and frequent natural disasters.'
+  scale:
+    min: 1
+    max: 2
+    min_label: Real
+    max_label: 'False'
+  response_recode:
+    1: 1
+    2: 2
+- var: truth_4
+  task_num: 13
+  question: 'In this final section of the survey, you will be presented with different statements about
+    climate change. You will be asked to categorize them as either false/fake or real/true. Some items
+    may look credible or obviously false at first sight, but may actually fall in the opposite category.
+    However, for each statement, only one category is correct.
+
+
+    Please categorize the following statements as either "False Statement" or "Real Statement"
+
+    The transportation sector is a significant contributor to greenhouse gas emissions.'
+  scale:
+    min: 1
+    max: 2
+    min_label: Real
+    max_label: 'False'
+  response_recode:
+    1: 1
+    2: 2
+- var: truth_5
+  task_num: 14
+  question: 'In this final section of the survey, you will be presented with different statements about
+    climate change. You will be asked to categorize them as either false/fake or real/true. Some items
+    may look credible or obviously false at first sight, but may actually fall in the opposite category.
+    However, for each statement, only one category is correct.
+
+
+    Please categorize the following statements as either "False Statement" or "Real Statement"
+
+    Rising seas could displace hundreds of millions of people by the end of the century.'
+  scale:
+    min: 1
+    max: 2
+    min_label: Real
+    max_label: 'False'
+  response_recode:
+    1: 1
+    2: 2
+- var: truth_6
+  task_num: 15
+  question: 'In this final section of the survey, you will be presented with different statements about
+    climate change. You will be asked to categorize them as either false/fake or real/true. Some items
+    may look credible or obviously false at first sight, but may actually fall in the opposite category.
+    However, for each statement, only one category is correct.
+
+
+    Please categorize the following statements as either "False Statement" or "Real Statement"
+
+    Projections of Regional Impacts of Climate Change are Subject to Uncertainty.'
+  scale:
+    min: 1
+    max: 2
+    min_label: Real
+    max_label: 'False'
+  response_recode:
+    1: 1
+    2: 2
+- var: truth_7
+  task_num: 16
+  question: 'In this final section of the survey, you will be presented with different statements about
+    climate change. You will be asked to categorize them as either false/fake or real/true. Some items
+    may look credible or obviously false at first sight, but may actually fall in the opposite category.
+    However, for each statement, only one category is correct.
+
+
+    Please categorize the following statements as either "False Statement" or "Real Statement"
+
+    Transportation Sector Transition to Electric Vehicles Can Cost Billions in Infrastructure Upgrades.'
+  scale:
+    min: 1
+    max: 2
+    min_label: Real
+    max_label: 'False'
+  response_recode:
+    1: 1
+    2: 2
+- var: truth_8
+  task_num: 17
+  question: 'In this final section of the survey, you will be presented with different statements about
+    climate change. You will be asked to categorize them as either false/fake or real/true. Some items
+    may look credible or obviously false at first sight, but may actually fall in the opposite category.
+    However, for each statement, only one category is correct.
+
+
+    Please categorize the following statements as either "False Statement" or "Real Statement"
+
+    Brazil Missing Paris Agreement Targets with Deforestation and Agricultural Expansion Driving Up Emissions.'
+  scale:
+    min: 1
+    max: 2
+    min_label: Real
+    max_label: 'False'
+  response_recode:
+    1: 1
+    2: 2
+- var: truth_9
+  task_num: 18
+  question: 'In this final section of the survey, you will be presented with different statements about
+    climate change. You will be asked to categorize them as either false/fake or real/true. Some items
+    may look credible or obviously false at first sight, but may actually fall in the opposite category.
+    However, for each statement, only one category is correct.
+
+
+    Please categorize the following statements as either "False Statement" or "Real Statement"
+
+    China''s continued construction of coal-fired power plants threatens progress on climate goals.'
+  scale:
+    min: 1
+    max: 2
+    min_label: Real
+    max_label: 'False'
+  response_recode:
+    1: 1
+    2: 2
+- var: truth_10
+  task_num: 19
+  question: 'In this final section of the survey, you will be presented with different statements about
+    climate change. You will be asked to categorize them as either false/fake or real/true. Some items
+    may look credible or obviously false at first sight, but may actually fall in the opposite category.
+    However, for each statement, only one category is correct.
+
+
+    Please categorize the following statements as either "False Statement" or "Real Statement"
+
+    Developing Countries Require $40 Billion Annually to Mitigate Climate Change.'
+  scale:
+    min: 1
+    max: 2
+    min_label: Real
+    max_label: 'False'
+  response_recode:
+    1: 1
+    2: 2
+- var: truth_11
+  task_num: 20
+  question: 'In this final section of the survey, you will be presented with different statements about
+    climate change. You will be asked to categorize them as either false/fake or real/true. Some items
+    may look credible or obviously false at first sight, but may actually fall in the opposite category.
+    However, for each statement, only one category is correct.
+
+
+    Please categorize the following statements as either "False Statement" or "Real Statement"
+
+    Climate change will cause the extinction of up to 75% of all species on Earth.'
+  scale:
+    min: 1
+    max: 2
+    min_label: Real
+    max_label: 'False'
+  response_recode:
+    1: 1
+    2: 2
+- var: truth_12
+  task_num: 21
+  question: 'In this final section of the survey, you will be presented with different statements about
+    climate change. You will be asked to categorize them as either false/fake or real/true. Some items
+    may look credible or obviously false at first sight, but may actually fall in the opposite category.
+    However, for each statement, only one category is correct.
+
+
+    Please categorize the following statements as either "False Statement" or "Real Statement"
+
+    Global temperatures may rise by up to 20°C by the end of the century, potentially resulting in widespread
+    drought and famine due to climate change.'
+  scale:
+    min: 1
+    max: 2
+    min_label: Real
+    max_label: 'False'
+  response_recode:
+    1: 1
+    2: 2
+- var: truth_13
+  task_num: 22
+  question: 'In this final section of the survey, you will be presented with different statements about
+    climate change. You will be asked to categorize them as either false/fake or real/true. Some items
+    may look credible or obviously false at first sight, but may actually fall in the opposite category.
+    However, for each statement, only one category is correct.
+
+
+    Please categorize the following statements as either "False Statement" or "Real Statement"
+
+    The Earth may enter a period of ''runaway warming'' that cannot be stopped, which could lead to the
+    collapse of civilization due to climate change.'
+  scale:
+    min: 1
+    max: 2
+    min_label: Real
+    max_label: 'False'
+  response_recode:
+    1: 1
+    2: 2
+- var: truth_14
+  task_num: 23
+  question: 'In this final section of the survey, you will be presented with different statements about
+    climate change. You will be asked to categorize them as either false/fake or real/true. Some items
+    may look credible or obviously false at first sight, but may actually fall in the opposite category.
+    However, for each statement, only one category is correct.
+
+
+    Please categorize the following statements as either "False Statement" or "Real Statement"
+
+    Germany Leads the Way in Renewable Energy, with Nearly 65% of Electricity Generated from Renewables.'
+  scale:
+    min: 1
+    max: 2
+    min_label: Real
+    max_label: 'False'
+  response_recode:
+    1: 1
+    2: 2
+- var: truth_15
+  task_num: 24
+  question: 'In this final section of the survey, you will be presented with different statements about
+    climate change. You will be asked to categorize them as either false/fake or real/true. Some items
+    may look credible or obviously false at first sight, but may actually fall in the opposite category.
+    However, for each statement, only one category is correct.
+
+
+    Please categorize the following statements as either "False Statement" or "Real Statement"
+
+    Climate Catastrophe: Entire Cities to be Submerged by Rising Seas Within Decades.'
+  scale:
+    min: 1
+    max: 2
+    min_label: Real
+    max_label: 'False'
+  response_recode:
+    1: 1
+    2: 2
+- var: truth_16
+  task_num: 25
+  question: 'In this final section of the survey, you will be presented with different statements about
+    climate change. You will be asked to categorize them as either false/fake or real/true. Some items
+    may look credible or obviously false at first sight, but may actually fall in the opposite category.
+    However, for each statement, only one category is correct.
+
+
+    Please categorize the following statements as either "False Statement" or "Real Statement"
+
+    Extreme Weather: Natural variability, not human activity, is the main driver of extreme weather events.'
+  scale:
+    min: 1
+    max: 2
+    min_label: Real
+    max_label: 'False'
+  response_recode:
+    1: 1
+    2: 2
+- var: truth_17
+  task_num: 26
+  question: 'In this final section of the survey, you will be presented with different statements about
+    climate change. You will be asked to categorize them as either false/fake or real/true. Some items
+    may look credible or obviously false at first sight, but may actually fall in the opposite category.
+    However, for each statement, only one category is correct.
+
+
+    Please categorize the following statements as either "False Statement" or "Real Statement"
+
+    The Climate Challenge Can Be Addressed Through Innovation and Technology Advancements in Fossil Fuels.'
+  scale:
+    min: 1
+    max: 2
+    min_label: Real
+    max_label: 'False'
+  response_recode:
+    1: 1
+    2: 2
+- var: truth_18
+  task_num: 27
+  question: 'In this final section of the survey, you will be presented with different statements about
+    climate change. You will be asked to categorize them as either false/fake or real/true. Some items
+    may look credible or obviously false at first sight, but may actually fall in the opposite category.
+    However, for each statement, only one category is correct.
+
+
+    Please categorize the following statements as either "False Statement" or "Real Statement"
+
+    Carbon Dioxide is Not a Pollutant, but a Benefit to the Environment.'
+  scale:
+    min: 1
+    max: 2
+    min_label: Real
+    max_label: 'False'
+  response_recode:
+    1: 1
+    2: 2
+- var: truth_19
+  task_num: 28
+  question: 'In this final section of the survey, you will be presented with different statements about
+    climate change. You will be asked to categorize them as either false/fake or real/true. Some items
+    may look credible or obviously false at first sight, but may actually fall in the opposite category.
+    However, for each statement, only one category is correct.
+
+
+    Please categorize the following statements as either "False Statement" or "Real Statement"
+
+    Catastrophic Consequences of Global Warming are Inevitable and Unavoidable.'
+  scale:
+    min: 1
+    max: 2
+    min_label: Real
+    max_label: 'False'
+  response_recode:
+    1: 1
+    2: 2
+- var: truth_20
+  task_num: 29
+  question: 'In this final section of the survey, you will be presented with different statements about
+    climate change. You will be asked to categorize them as either false/fake or real/true. Some items
+    may look credible or obviously false at first sight, but may actually fall in the opposite category.
+    However, for each statement, only one category is correct.
+
+
+    Please categorize the following statements as either "False Statement" or "Real Statement"
+
+    Renewable Energy is Costly and Inefficient, and Should Not be Subsidized.'
+  scale:
+    min: 1
+    max: 2
+    min_label: Real
+    max_label: 'False'
+  response_recode:
+    1: 1
+    2: 2
+response_recode: {}
+missing_codes: []
+persona_map:
+  age: age
+  gender: gender
+  education: education
+  ideology: ideology
+persona_missing: {}
+value_fills:
+  tweets_shown:
+    var: tweets_shown
+    kind: text
