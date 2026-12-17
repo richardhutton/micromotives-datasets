@@ -2,17 +2,17 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**256 studies (447 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 39 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 148 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 8 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**258 studies (453 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 45 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 148 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 8 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
 | UK — Harvard Dataverse (CC0) | 25 | 48 | 569,659 | **yes, CC0 1.0** |
 | UK — Harvard Dataverse (licence-restricted) | 3 | 4 | 52,729 | **no** — see each experiment's own licence note |
-| UK — UK Data Service (End User Licence) | 24 | 39 | 447,392 | **no** — UKDS End User Licence |
+| UK — UK Data Service (End User Licence) | 26 | 45 | 524,948 | **no** — UKDS End User Licence |
 | Zenodo, Figshare, ResearchBox and open OSF | 39 | 148 | 483,748 | per record — see each experiment's licence |
 | OSF (no licence stated) | 4 | 8 | 19,546 | **no** — no licence stated |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **256** | **447** | **3,987,783** | |
+| **Total** | **258** | **453** | **4,065,339** | |
 
 ---
 
@@ -29,6 +29,8 @@
 | `ukds_6849_timerisk_w7` ⚠ | Understanding Society Innovation Panel, experiment 9.13: time and r… | UK Data Service | `UKDS SN 6849` | 46,283 |
 | `zenodo18547379_maxdiff` | Scottish meat consumption survey (Feb-Jul 2023): which policies wou… | Zenodo | `doi:10.5281/zenodo.18547379` | 45,270 |
 | `ukds_6849_ghq_w14` ⚠ | Understanding Society Innovation Panel, experiment 9.31: GHQ-12, as… | UK Data Service | `UKDS SN 6849` | 36,447 |
+| `reshare_858260_w2` ⚠ | SIPHER-7 equivalent income: which of two imaginary years of their o… | UK Data Service (ReShare) | `doi:10.5255/UKDA-SN-858260` | 35,570 |
+| `reshare_858260_w1` ⚠ | SIPHER-7 equivalent income: which of two imaginary years of their o… | UK Data Service (ReShare) | `doi:10.5255/UKDA-SN-858260` | 33,730 |
 | `researchbox2146_donation` | Would you donate your bonus to Against Malaria Foundation? Appeals … | ResearchBox | `researchbox.org/2146` | 28,920 |
 | `del_panel_w4_climate_harm_stories` | Development Engagement Lab, Panel Great Britain wave 4 (2022): clim… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 28,109 |
 | `UDFLIA_scenarios` | Is it acceptable to study how MPs answer constituents? Seven design… | Harvard Dataverse | `doi:10.7910/DVN/UDFLIA` | 26,787 |
@@ -167,6 +169,10 @@
 | `researchbox482_study1_accuracy` | Twenty past food deliveries, all estimated at 45 minutes, 40-50 min… | ResearchBox | `researchbox.org/482` | 2,094 |
 | `ukds_6849_immigsdb_w9` ⚠ | Understanding Society Innovation Panel, experiment 9.16: social des… | UK Data Service | `UKDS SN 6849` | 2,071 |
 | `researchbox482_s3` | A navigation app or a food delivery app estimates 43 minutes or 33-… | ResearchBox | `researchbox.org/482` | 2,068 |
+| `reshare_856403_name` ⚠ | The same offer, its technology called distributed ledger technology… | UK Data Service (ReShare) | `doi:10.5255/UKDA-SN-856403` | 2,064 |
+| `reshare_856403_offer` ⚠ | An offer to buy electricity directly from homes and businesses with… | UK Data Service (ReShare) | `doi:10.5255/UKDA-SN-856403` | 2,064 |
+| `reshare_856403_operator` ⚠ | The same offer run by the local council, a community energy group, … | UK Data Service (ReShare) | `doi:10.5255/UKDA-SN-856403` | 2,064 |
+| `reshare_856403_technology` ⚠ | The same offer, its technology described as tamper-proof, anonymous… | UK Data Service (ReShare) | `doi:10.5255/UKDA-SN-856403` | 2,064 |
 | `researchbox2057_study3b` | Camera, laptop, applicant, wine, restaurant: two experts agreeing o… | ResearchBox | `researchbox.org/2057` | 2,020 |
 | `VXJPN5_ccbe` | Approval of cutting emissions at a cost of £15 or £60 a month per h… | Harvard Dataverse | `doi:10.7910/DVN/VXJPN5` | 2,000 |
 | `VXJPN5_q2` | Would you approve of the UK joining a climate agreement costing eac… | Harvard Dataverse | `doi:10.7910/DVN/VXJPN5` | 2,000 |
@@ -1163,6 +1169,84 @@ UK adults see one fixed proposal raising spending on all 15 categories and total
 ## UK layer — UK Data Service, End User Licence
 
 **None of this is redistributable, and none of it may leave the machine.** The UKDS End User Licence covers the documentation as well as the microdata; `jev.py` refuses `source="ukds"` outright. Usable for research here only.
+
+### `reshare_856403_name`
+
+**The same offer, its technology called distributed ledger technology, blockchain, or blockchain as used to run Bitcoin: more or less likely to take part? (UK adults, Populus online omnibus, November 2018)**
+
+UK adults (2,064), after the offer, its operator and its technology, read that the technology is called distributed ledger technology, blockchain, or blockchain, the technology behind Bitcoin, then say whether that makes them more or less likely to take part.
+
+- **Source** — UK Data Service (ReShare), `doi:10.5255/UKDA-SN-856403`
+- **Type** — Three names, re-randomised; 426 arms (offer × operator × technology × name; 6 combinations drew nobody); Less likely / No difference / More likely
+- **Category** — economics/behavioural
+- **Rows** — 2,064 from 2,064 respondents
+- **Licence** — UK Data Service End User Licence; full terms in the recipe
+- **Verified against** — Table 5's full-sample odds ratios for Experiment 4 reproduced from the built rows
+
+### `reshare_856403_offer`
+
+**An offer to buy electricity directly from homes and businesses with solar panels, meeting a quarter, a half or three-quarters of the household's needs from sellers in the neighbourhood, the town, city or region, or the whole country: would you sign up? (UK adults, Populus online omnibus, November 2018)**
+
+UK adults (2,064) read an offer to buy electricity directly from homes and businesses with solar panels, meeting a quarter, a half or three-quarters of their needs, from sellers in their neighbourhood, their town, city or region, or the whole country, then say whether they would sign up.
+
+- **Source** — UK Data Service (ReShare), `doi:10.5255/UKDA-SN-856403`
+- **Type** — 3×3: share of the household's electricity met (25% / 50% / 75%) × where the sellers are (neighbourhood / town, city or region / whole country); sign up No/Yes
+- **Category** — economics/behavioural
+- **Rows** — 2,064 from 2,064 respondents
+- **Licence** — UK Data Service End User Licence; full terms in the recipe
+- **Verified against** — Figure 4's nine uptake percentages and Table 4's model 1a and 2a odds ratios reproduced from the built rows
+
+### `reshare_856403_operator`
+
+**The same offer run by the local council, a community energy group, an energy supplier or a social media company: more or less likely to take part? (UK adults, Populus online omnibus, November 2018)**
+
+UK adults (2,064), after their own version of the offer, read that it is run by their local council, a community energy group, an energy supplier or a well-known social media company, then say whether that makes them more or less likely to take part.
+
+- **Source** — UK Data Service (ReShare), `doi:10.5255/UKDA-SN-856403`
+- **Type** — Four operators, re-randomised after the offer experiment; 36 arms (offer × operator); Less likely / No difference / More likely
+- **Category** — economics/behavioural
+- **Rows** — 2,064 from 2,064 respondents
+- **Licence** — UK Data Service End User Licence; full terms in the recipe
+- **Verified against** — Table 5's full-sample odds ratios for Experiment 2 (more likely, less likely) reproduced from the built rows
+
+### `reshare_856403_technology`
+
+**The same offer, its technology described as tamper-proof, anonymous, visible to all or without a central authority, each with its cost: more or less likely to take part? (UK adults, Populus online omnibus, November 2018)**
+
+UK adults (2,064), after the offer and its operator, read that the technology recording their trades is tamper-proof, anonymous, visible to all, or free of any central authority, each with its drawback, then say whether that makes them more or less likely to take part.
+
+- **Source** — UK Data Service (ReShare), `doi:10.5255/UKDA-SN-856403`
+- **Type** — Four technology descriptions (eight deposit codes, the authors' four texts), re-randomised; 144 arms (offer × operator × technology); Less likely / No difference / More likely
+- **Category** — economics/behavioural
+- **Rows** — 2,064 from 2,064 respondents
+- **Licence** — UK Data Service End User Licence; full terms in the recipe
+- **Verified against** — Table 5's full-sample odds ratios for Experiment 3 reproduced from the built rows
+
+### `reshare_858260_w1`
+
+**SIPHER-7 equivalent income: which of two imaginary years of their own life people prefer, each described by its physical and mental health, loneliness, household disposable income (scaled to the respondent's own income band), employment, housing and neighbourhood safety (UK adults, PureProfile panel, October-November 2020; wave 1)**
+
+UK adults (3,373, October–November 2020) choose ten times between two imaginary years of their own life, each described by physical and mental health, loneliness, household disposable income (scaled to their own income band), employment, housing and neighbourhood safety.
+
+- **Source** — UK Data Service (ReShare), `doi:10.5255/UKDA-SN-858260`
+- **Type** — Paired choice, ten per person: two scenarios on seven attributes (physical and mental health effect 5 levels, loneliness 3, income 5 levels per income band, 46 amounts in all, employment 6, housing 3, safety 3); 120 tasks in 12 blocks, in 10 income variants; outcome A or B
+- **Category** — health communication
+- **Rows** — 33,730 from 3,373 respondents
+- **Licence** — UK Data Service End User Licence; full terms in the recipe
+- **Verified against** — every person's ten screens and answers, parsed from the BUILT condition text, equal the authors' own route (workbook choice_N merged with their design files, recoded as their do-file does); every intact row of the authors' analysis file (91,198 of 138,600: the deposited .dta is truncated) matched; the article's samples (3,362 with household size; P1 = P2 = 1,185; C1 = 2,177); the readme's wave-1 clogit pinned to 1e-8 on 33,620 tasks (lnY +1.282) (tests/test_gen_reshare_858260.py)
+
+### `reshare_858260_w2`
+
+**SIPHER-7 equivalent income: which of two imaginary years of their own life people prefer, each described by its physical and mental health, loneliness, household disposable income (scaled to the respondent's own income band), employment, housing and neighbourhood safety (UK adults, PureProfile panel, November 2021; wave 2)**
+
+UK adults (3,557, November 2021, 1,185 of them back from 2020) choose ten times between two imaginary years of their own life, each described by physical and mental health, loneliness, household disposable income (scaled to their own income band), employment, housing and neighbourhood safety.
+
+- **Source** — UK Data Service (ReShare), `doi:10.5255/UKDA-SN-858260`
+- **Type** — Paired choice, ten per person: two scenarios on seven attributes (physical and mental health effect 5 levels, loneliness 3, income 5 levels per income band, 46 amounts in all, employment 6, housing 3, safety 3); 120 tasks in 12 blocks, in 10 income variants; outcome A or B
+- **Category** — health communication
+- **Rows** — 35,570 from 3,557 respondents
+- **Licence** — UK Data Service End User Licence; full terms in the recipe
+- **Verified against** — every person's ten screens and answers, parsed from the BUILT condition text, equal the authors' own route (workbook choice_N merged with their design files, recoded as their do-file does); every intact row of the authors' analysis file matched; the article's samples (3,533 with household size; P1 = P2 = 1,185; C2 = 2,348) (tests/test_gen_reshare_858260.py)
 
 ### `reshare_858409`
 
@@ -3929,8 +4013,8 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 | Category | UK | US (TESS) | Rows |
 |---|---|---|---|
 | cross-national | 0 | 1 | 3,053 |
-| economics/behavioural | 132 | 22 | 797,438 |
-| health communication | 8 | 20 | 316,260 |
+| economics/behavioural | 136 | 22 | 805,694 |
+| health communication | 10 | 20 | 385,560 |
 | moral/social/cognition | 33 | 31 | 672,715 |
 | political identity/polarisation | 10 | 33 | 598,659 |
 | political preferences/policy | 30 | 44 | 840,510 |
