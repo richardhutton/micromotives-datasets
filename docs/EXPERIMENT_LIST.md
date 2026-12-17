@@ -15,7 +15,7 @@ Every experiment we have built and every candidate we could add, from seven sour
 | Zenodo | Mixed countries · open licences (CC-BY) | 3 | 0 | 3 | 3 | 6 | 51,058 |
 | Other open archives | Mixed countries · open licences (OGL, CC-BY) | 23 | 11 | 5 | 18 | 34 | 132,503 |
 | ResearchBox | Mixed countries · open licence (CC-BY) | 129 | 1 | 4 | 6 | 11 | 319,599 |
-| **Total** | | **298** | **70** | **46** | **68** | **184** | **2,035,042** |
+| **Total** | | **298** | **72** | **40** | **72** | **184** | **2,035,042** |
 
 ## Next 34, in build order (31 built, 3 to go)
 
