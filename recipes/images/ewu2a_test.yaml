@@ -1,0 +1,681 @@
+study_id: ewu2a
+source: tess
+experiment: test
+title: 'Interest in Cancer Screening Tests That Lack Benefits: people aged 40-70 were told a made-up lifetime
+  risk of breast or prostate cancer (20%, above average, or 6%, below average, with a risk bar) or nothing,
+  and then read about a screening test that does not save lives, with or without its harms, and said whether
+  they would get it'
+data_file: TESS 204 Scherer_Client.sav
+licence: 'None stated: the TESS deposit on OSF (ewu2a, child nodes en73z and mganz) gives no reuse terms
+  (OSF API node_license empty), and TESS has since suspended operations. Used with rich''s ruling of 9
+  Nov 2026 that an unstated licence does not block an image build.'
+comparable_to_socsci210: false
+participant_id_var: CaseID
+notes: "Write recipes/images/ewu2a_risk.yaml and ewu2a_test.yaml: a made-up personal cancer\nrisk (20%\
+  \ or 6%, with a risk bar) and a screening test that does not save lives,\ndescribed with or without\
+  \ its harms.\n\nScherer, TESS3 204, \"Interest in Cancer Screening Tests That Lack Benefits: The Role\
+  \ of\nCancer Worry, Perceived Cancer Risk, and Perceived Test Risk\". OSF ewu2a: the child\nnode en73z\
+  \ (\"Data and Materials\") holds Scherer712.zip (the data, `TESS 204\nScherer_Client.sav`; GfK's methodology\
+  \ note; the response-rate report; the fielded\nquestionnaire `TESS3 204 Scherer_QNR_V6_final.docx`,\
+  \ \"Q\" below) and\nScherer712reweighted.zip (a second .sav of 2,027 people, \"the reweighted file\"\
+  ); the\nchild node mganz holds the proposal (Scherer712.pdf).\n\nGfK KnowledgePanel, US adults aged\
+  \ 40 to 70 (every PPAGE in the file lies in 40-70),\nfielded 25 March to 11 April 2016 (Q's header and\
+  \ the response-rate report). 2,171\nqualified completes, all in the main file, all built. The risk feedback\
+  \ was made up\nand every respondent was debriefed and typed a sentence saying so (Q, \"Debriefing\"\
+  ).\n\nEvery judgement is here, in code, so the recipes can be re-derived and reviewed:\n\n* DESIGN.\
+  \ The preload XTESS204 (1 High Risk/Present, 2 High Risk/Absent, 3 Low\n  Risk/Present, 4 Low Risk/Absent,\
+  \ 5 Control; 435 / 433 / 448 / 429 / 426). Arms 1-4\n  were told their lifetime risk of breast (women)\
+  \ or prostate (men) cancer was 20%\n  (\"above average\") or 6% (\"below average\"), with a risk bar;\
+  \ \"Present\" arms were\n  also told the harms of the screening test. The control was told no risk and\
+  \ no\n  harms. Which cancer a respondent heard about follows their recorded sex, PPGENDER\n  (1 male:\
+  \ prostate; 2 female: breast), not a draw, so each arm is keyed on BOTH\n  XTESS204 and PPGENDER (`raw_values`)\
+  \ and the factor `cancer` says which banner and\n  which words were shown. It is not a manipulation.\n\
+  * TWO RECIPES, because the condition changes half way. Q5 (perceived risk) and Q6\n  (worry) were asked\
+  \ after the risk screen and BEFORE the test was described, so\n  for them the test text had not happened\
+  \ yet, and \"Present\" and \"Absent\" had seen\n  the same thing: `ewu2a_risk` has five arms (high and\
+  \ low, for each cancer, and the\n  control). Q9, Q10, Q13, Q14 and Q15 came after the test's description:\
+  \ `ewu2a_test`\n  has ten (XTESS204 x cancer).\n* PICTURES. Four, all embedded in Q itself, the fielded\
+  \ questionnaire, so these are\n  the study's own files rather than a researcher's draft (word/media/image1-4.png,\n\
+  \  copied byte for byte by --prep). Which is which is read from Q's own layout and\n  asserted from\
+  \ the document XML: image1 sits directly under \"[IF PPGENDER = 1\n  (MALE) DISPLAY THE \"PROSTATE BANNER\"\
+  \ AT THE TOP OF THE SCREEN]\", image2 under the\n  \"BREAST CANCER BANNER\" directive, image3 under\
+  \ \"[Scripter: if XTESS204=1 or\n  XTESS204=2, show graph 1 BELOW THE DISPLAY1]\" and image4 under the\
+  \ low-risk\n  directive \"[Scripter: if X TESS204=3 or XTESS204=4, BELOW THE DISPLAY1]\" (that\n  directive's\
+  \ missing \"show graph 2\" is Q's). The banners carry their words\n  (\"Prostate Cancer Risk Assessment\
+  \ Tool\"), transcribed in `text_in_image`; the two\n  bars carry \"HIGH\", \"AVERAGE\", \"LOW\" and\
+  \ \"YOUR RISK\", and differ only in where the\n  marker sits, which only the picture says. QC rules\
+  \ 1 and 5 compare words AND\n  images (docs/CONVENTIONS.md, Image conditions).\n* CONDITION. shared_context\
+  \ is Q's opening screen DISPLAY1, word-for-word, which\n  everyone read; its last line (\"Please select\
+  \ \"Next\" at the bottom of the screen to\n  continue.\") is survey mechanics and is dropped. The risk\
+  \ screen (Display1) and the\n  test screen (Display2a for women, Display2b for men) are word-for-word\
+  \ from Q, with\n  every bracketed fill resolved for the arm: PPGENDER to prostate / breast, XTESS204\n\
+  \  to \"20%, or above average\" / \"6%, or below average\", \"20%\" / \"6%\", \"higher\" /\n  \"lower\"\
+  . The test screen's harms block \"[IF XTESS2014 = 1 OR 3]\" (Display2a's\n  \"2014\" is Q's typo for\
+  \ 204; Display2b has it right) is shown to arms 1 and 3 only;\n  Display2b's inline \"[IF XTESS204 =\
+  \ 1 OR 3: The test may also say that you have\n  cancer but follow-up tests show that you don't.]\"\
+  \ likewise. Display2a has no such\n  sentence, and the proposal (Scherer712.pdf, conditions 3 and 4)\
+  \ has the same\n  asymmetry, so the breast and prostate \"Present\" texts differ by that sentence as\n\
+  \  designed. The control's test text is the \"Absent\" text. Both routings are\n  confirmed by the reweighted\
+  \ file's screen timers, which name the screen each person\n  saw: t_display2a_condition_1_and_3 / t_display2b_condition_1_and_3\
+  \ are filled for\n  exactly XTESS204 1 and 3 (women / men), the *_condition_2_4_5 ones for exactly 2,\
+  \ 4\n  and 5, and t_display1 for exactly 1-4 (checked in --check).\n  The connecting words are OURS,\
+  \ recorded word-for-word here:\n  - before the risk screen: \"You were first asked questions about how\
+  \ many of your\n    relatives had been diagnosed with <cancer> cancer and which of a list of\n    statements\
+  \ were true of you. The next screen showed a banner at the top:\" (the\n    screen itself says \"Your\
+  \ answers to the previous questions allowed us to\n    estimate...\", so the row says what those questions\
+  \ were; Q1 and Q2a/Q2b were\n    asked of arms 1-4 only, so it is true of everyone it is written for);\n\
+  \  - \"The screen read:\" and \"Below the text:\" (Q: the graph goes \"BELOW THE\n    DISPLAY1\");\n\
+  \  - in `ewu2a_test`, between the two screens: \"You were then asked how likely you\n    thought it\
+  \ was that you would develop <cancer> cancer one day, and how worried\n    you were about it. The next\
+  \ screen read:\" (Q5 and Q6 were asked of everyone,\n    the control included, whose text opens with\
+  \ \"You were first asked how likely\n    ...\").\n  The control's `ewu2a_risk` arm text is empty: before\
+  \ Q5 the control saw only the\n  opening screen, which is the shared context.\n* OUTCOMES, word-for-word\
+  \ from Q, each scale's end labels Q's own (Q: \"please do not\n  show numbers in the scale\", so the\
+  \ codes are positions, labelled only at the ends):\n  - `ewu2a_risk`: Q5 (task 0) how likely you will\
+  \ develop <cancer> cancer, 1-7, \"I\n    feel I am at very low risk\" .. \"I feel I am at very high\
+  \ risk\"; Q6 (task 1) how\n    worried, 1-7, \"Not at all\" .. \"Extremely\".\n  - `ewu2a_test`: Q9\
+  \ (task 0) how risky is this screening test, 1-7, \"Not at all\n    risky\" .. \"Very risky\"; Q10 (task\
+  \ 1) would you get it, 1 \"Yes, I would get this\n    screening test\" / 2 \"No, I would not get this\
+  \ screening test\"; Q13 (task 2) what\n    you believed about the test, 1-7, with Q's labelled midpoint\
+  \ \"I was unsure\"; Q14\n    (task 3, control only) does the test give important information about your\n\
+  \    health, 1-7, \"No, not at all\" .. \"Yes, definitely\"; Q15 (task 4, control only)\n    would you\
+  \ still want it if something else could reduce your risk, 1 \"Yes, I\n    would still want to get this\
+  \ test\" / 2 \"No, I would no longer want to get this\n    test\" (Q's words; the .sav's label for 1\
+  \ reads \"Yes, I would get this  test\").\n  Q5, Q6 and Q15 name the cancer through Q's own fill, \"\
+  [if PPGENDER=1, insert:\n  prostate / if PPGENDER=2, insert: breast]\", resolved per row from PPGENDER\n\
+  \  (`respondent_vars`). The only change made to it is dropping the comma before\n  \"insert\", which\
+  \ the shared directive parser does not read; it is scripting\n  notation, never shown, and the rendered\
+  \ words are Q's.\n  -1 \"Refused\" is the only non-answer on every outcome (`missing_codes`).\n* NOT\
+  \ BUILT. Q12 (\"what were you told about the test?\") is the recall check: its\n  answer is stated in\
+  \ the condition, so it is not an outcome (docs/CONVENTIONS.md),\n  2,146 answers. Q11 and Q16A are free\
+  \ text. Q1 (relatives with this cancer) and\n  Q2a/Q2b (risk factors, multi-select) were asked BEFORE\
+  \ any stimulus and fed the\n  fictitious calculator; they describe the respondent, not a response to\
+  \ anything\n  shown. Q16 (ever screened) and Q17 (anyone close diagnosed), control only, are\n  history,\
+  \ not reactions to the test. QF1 is the panel's closing comment box.\n* WHO. All 2,171 completes; `CaseID`\
+  \ is the participant id. The authors' published\n  analysis (and the reweighted file) drops the 144\
+  \ people in arms 1-4 who answered\n  Q12 \"I was told that the screening test reduces cancer deaths\"\
+  : the reweighted file\n  is exactly the main file minus those 144 (asserted in the tests). They are\
+  \ kept\n  here: each saw the screens their arm says, and their answers are real. The answer\n  key applies\
+  \ the authors' exclusion to reproduce the published figures.\n* PERSONA. The standard GfK preloads,\
+  \ the same fields and variables as jtgyq\n  (TESS3, the same deposit layout): PPAGE, PPGENDER, PPEDUCAT,\
+  \ PPETHM, PPINCIMP,\n  PPMARIT, PPWORK, PPREG4, PPHHSIZE, PPHOUSE, PPRENT, PPMSACAT, PPNET, and the\
+  \ merged\n  party7, ideo, rel1, rel2. Left absent: ideo 8, rel1 14 and rel2 7 (each \"Refused\");\n\
+  \  party7 has no Refused here. rel1 code 2's label is cut off in the .sav (\"... Church\n  of Ch\");\
+  \ `persona_label_rewrite` restores it from Q's sample-variable list. Code 3\n  keeps its curly apostrophe,\
+  \ which is the canonical vocabulary's spelling (jtgyq's\n  older rewrite to a straight one draws a QC\
+  \ rule 14 warning here). The banner and the fills name a\n  cancer that follows the respondent's sex,\
+  \ which the persona carries; the condition\n  states nothing about what men or women think or do, so\
+  \ nothing in a row is\n  derivable by substitution (docs/CONVENTIONS.md, persona category).\n* UK FIT.\
+  \ The question (would you want a screening test that does not save lives) is\n  general. Three phrases\
+  \ are American and are kept word-for-word: the risk screen\n  compares the respondent with \"In the\
+  \ U.S., the average lifetime risk ... 13%\" and\n  \"the average American\", and the harms list says\
+  \ \"thousands of dollars in debt\"\n  (as IMG92 and IMG151, US references recorded and kept). The sample\
+  \ is American.\n* ANSWER KEY. Not in SocSci210. The TESS study page (tessexperiments.org/study/\n  scherer712),\
+  \ summarising Scherer et al., \"A Bias for Action in Cancer Screening?\",\n  J Exp Psychol Appl: \"\
+  51% wanted the test when harms were not described and 34%\n  when they were\", and the risk manipulation\
+  \ did not change that. Reproduced from\n  our Q10 rows with the authors' exclusion (tests/test_gen_ewu2a.py).\n\
+  * NOT ASKED OF JEV. The assignment is the preload Q's own directives name, the\n  persona is jtgyq's,\
+  \ and the only non-answer code is each item's own \"Refused\"; no\n  paid call.\n\n    uv run python\
+  \ scripts/gen_ewu2a.py --prep       # copy the four pictures out of Q\n    uv run python scripts/gen_ewu2a.py\
+  \ --catalogue  # (re)write this study's images.json entries\n    uv run python scripts/gen_ewu2a.py\
+  \              # write both recipes\n    uv run python scripts/gen_ewu2a.py --check      # exit 1 if\
+  \ either differs"
+condition:
+  source_vars:
+  - XTESS204
+  - PPGENDER
+  shared_context: In this survey you will be asked to answer some questions about cancer risk. Please
+    note that the survey implements a slightly different approach than you may have seen in other GfK
+    surveys. If any questions make you uncomfortable, you do not need to answer them.
+  factors:
+  - risk_feedback
+  - harms_information
+  - cancer
+  arms:
+  - raw_values:
+      XTESS204: 1
+      PPGENDER: 1
+    condition_num: 0
+    factors:
+      risk_feedback: high
+      harms_information: present
+      cancer: prostate
+    text: 'You were first asked questions about how many of your relatives had been diagnosed with prostate
+      cancer and which of a list of statements were true of you. The next screen showed a banner at the
+      top: <image>
+
+      The screen read: "Your answers to the previous questions allowed us to estimate your personal lifetime
+      prostate cancer risk. Estimates are based on multiple diverse community-based populations, and this
+      calculator is currently the most accurate way to predict a person''s lifetime prostate cancer risk.
+      According to our risk calculator, your lifetime risk for developing prostate cancer is 20%, or above
+      average.
+
+      This means that out of 100 people like you, about 20% will develop prostate cancer in their lifetimes.
+
+      In the U.S., the average lifetime risk for developing prostate cancer is 13%. Your risk of developing
+      prostate cancer is significantly higher than the risk for the average American."
+
+      Below the text: <image>
+
+      You were then asked how likely you thought it was that you would develop prostate cancer one day,
+      and how worried you were about it. The next screen read: "Now we would like you to evaluate the
+      following cancer screening test:
+
+      There is a new test to screen for prostate cancer that is now available to the public. The test
+      uses diagnostic technology to look for abnormalities that may be early stage cancer.
+
+      However, years of research have unquestionably shown that the test does not extend life or reduce
+      the chance of death from prostate cancer. Studies have shown that when comparing two groups of men,
+      one who received this test yearly and one who never received the test, both groups had equal numbers
+      of men who died from prostate cancer. In these studies, the group of men who got the screening test
+      had more cancers diagnosed and treated, but this did not reduce the number of cancer deaths or extend
+      the length of life.
+
+      One problem with the test is that it may detect abnormal cells that will never develop into dangerous
+      cancer. This can lead to unnecessary treatment. The test can also fail to detect dangerous cancers.
+      The test may also say that you have cancer but follow-up tests show that you don’t. Finally, the
+      most dangerous cancers are more likely to be detected between screenings from symptoms.
+
+      Unnecessary treatment caused by this test can cause the following harms:
+
+      • Physical harm: Pain, fatigue, scarring, infection, blood clots, bleeding, hospitalization and
+      even death.
+
+      • Emotional harm: Anxiety and depression, which can interfere with relationships and work.
+
+      • Financial harm: Can put some people thousands of dollars in debt."'
+    images:
+    - ewu2a_prostate_banner
+    - ewu2a_graph_high
+  - raw_values:
+      XTESS204: 1
+      PPGENDER: 2
+    condition_num: 1
+    factors:
+      risk_feedback: high
+      harms_information: present
+      cancer: breast
+    text: 'You were first asked questions about how many of your relatives had been diagnosed with breast
+      cancer and which of a list of statements were true of you. The next screen showed a banner at the
+      top: <image>
+
+      The screen read: "Your answers to the previous questions allowed us to estimate your personal lifetime
+      breast cancer risk. Estimates are based on multiple diverse community-based populations, and this
+      calculator is currently the most accurate way to predict a person''s lifetime breast cancer risk.
+      According to our risk calculator, your lifetime risk for developing breast cancer is 20%, or above
+      average.
+
+      This means that out of 100 people like you, about 20% will develop breast cancer in their lifetimes.
+
+      In the U.S., the average lifetime risk for developing breast cancer is 13%. Your risk of developing
+      breast cancer is significantly higher than the risk for the average American."
+
+      Below the text: <image>
+
+      You were then asked how likely you thought it was that you would develop breast cancer one day,
+      and how worried you were about it. The next screen read: "Now we would like you to evaluate the
+      following cancer screening test:
+
+      There is a new test to screen for breast cancer that is now available to the public. The test uses
+      diagnostic technology to look for abnormalities that may be early stage cancer.
+
+      However, years of research have unquestionably shown that the test does not extend life or reduce
+      the chance of death from breast cancer. Studies have shown that when comparing two groups of women,
+      one who received this test yearly and one who never received the test, both groups had equal numbers
+      of women who died from breast cancer. In these studies, the group of women who got the screening
+      test had more cancers diagnosed and treated, but this did not reduce the number of cancer deaths
+      or extend the length of life.
+
+      One problem with the test is that it may detect abnormal cells that will never develop into dangerous
+      cancer. This can lead to unnecessary treatment. The test can also fail to detect dangerous cancers.
+      Finally, the most dangerous cancers are more likely to be detected between screenings from symptoms.
+
+      Unnecessary treatment caused by this test can cause the following harms:
+
+      • Physical harm: Pain, fatigue, scarring, infection, blood clots, bleeding, hospitalization and
+      even death.
+
+      • Emotional harm: Anxiety and depression, which can interfere with relationships and work.
+
+      • Financial harm: Can put some people thousands of dollars in debt."'
+    images:
+    - ewu2a_breast_banner
+    - ewu2a_graph_high
+  - raw_values:
+      XTESS204: 2
+      PPGENDER: 1
+    condition_num: 2
+    factors:
+      risk_feedback: high
+      harms_information: absent
+      cancer: prostate
+    text: 'You were first asked questions about how many of your relatives had been diagnosed with prostate
+      cancer and which of a list of statements were true of you. The next screen showed a banner at the
+      top: <image>
+
+      The screen read: "Your answers to the previous questions allowed us to estimate your personal lifetime
+      prostate cancer risk. Estimates are based on multiple diverse community-based populations, and this
+      calculator is currently the most accurate way to predict a person''s lifetime prostate cancer risk.
+      According to our risk calculator, your lifetime risk for developing prostate cancer is 20%, or above
+      average.
+
+      This means that out of 100 people like you, about 20% will develop prostate cancer in their lifetimes.
+
+      In the U.S., the average lifetime risk for developing prostate cancer is 13%. Your risk of developing
+      prostate cancer is significantly higher than the risk for the average American."
+
+      Below the text: <image>
+
+      You were then asked how likely you thought it was that you would develop prostate cancer one day,
+      and how worried you were about it. The next screen read: "Now we would like you to evaluate the
+      following cancer screening test:
+
+      There is a new test to screen for prostate cancer that is now available to the public. The test
+      uses diagnostic technology to look for abnormalities that may be early stage cancer.
+
+      However, years of research have unquestionably shown that the test does not extend life or reduce
+      the chance of death from prostate cancer. Studies have shown that when comparing two groups of men,
+      one who received this test yearly and one who never received the test, both groups had equal numbers
+      of men who died from prostate cancer. In these studies, the group of men who got the screening test
+      had more cancers diagnosed and treated, but this did not reduce the number of cancer deaths or extend
+      the length of life.
+
+      One problem with the test is that it may detect abnormal cells that will never develop into dangerous
+      cancer. This can lead to unnecessary treatment. The test can also fail to detect dangerous cancers.
+      Finally, the most dangerous cancers are more likely to be detected between screenings from symptoms."'
+    images:
+    - ewu2a_prostate_banner
+    - ewu2a_graph_high
+  - raw_values:
+      XTESS204: 2
+      PPGENDER: 2
+    condition_num: 3
+    factors:
+      risk_feedback: high
+      harms_information: absent
+      cancer: breast
+    text: 'You were first asked questions about how many of your relatives had been diagnosed with breast
+      cancer and which of a list of statements were true of you. The next screen showed a banner at the
+      top: <image>
+
+      The screen read: "Your answers to the previous questions allowed us to estimate your personal lifetime
+      breast cancer risk. Estimates are based on multiple diverse community-based populations, and this
+      calculator is currently the most accurate way to predict a person''s lifetime breast cancer risk.
+      According to our risk calculator, your lifetime risk for developing breast cancer is 20%, or above
+      average.
+
+      This means that out of 100 people like you, about 20% will develop breast cancer in their lifetimes.
+
+      In the U.S., the average lifetime risk for developing breast cancer is 13%. Your risk of developing
+      breast cancer is significantly higher than the risk for the average American."
+
+      Below the text: <image>
+
+      You were then asked how likely you thought it was that you would develop breast cancer one day,
+      and how worried you were about it. The next screen read: "Now we would like you to evaluate the
+      following cancer screening test:
+
+      There is a new test to screen for breast cancer that is now available to the public. The test uses
+      diagnostic technology to look for abnormalities that may be early stage cancer.
+
+      However, years of research have unquestionably shown that the test does not extend life or reduce
+      the chance of death from breast cancer. Studies have shown that when comparing two groups of women,
+      one who received this test yearly and one who never received the test, both groups had equal numbers
+      of women who died from breast cancer. In these studies, the group of women who got the screening
+      test had more cancers diagnosed and treated, but this did not reduce the number of cancer deaths
+      or extend the length of life.
+
+      One problem with the test is that it may detect abnormal cells that will never develop into dangerous
+      cancer. This can lead to unnecessary treatment. The test can also fail to detect dangerous cancers.
+      Finally, the most dangerous cancers are more likely to be detected between screenings from symptoms."'
+    images:
+    - ewu2a_breast_banner
+    - ewu2a_graph_high
+  - raw_values:
+      XTESS204: 3
+      PPGENDER: 1
+    condition_num: 4
+    factors:
+      risk_feedback: low
+      harms_information: present
+      cancer: prostate
+    text: 'You were first asked questions about how many of your relatives had been diagnosed with prostate
+      cancer and which of a list of statements were true of you. The next screen showed a banner at the
+      top: <image>
+
+      The screen read: "Your answers to the previous questions allowed us to estimate your personal lifetime
+      prostate cancer risk. Estimates are based on multiple diverse community-based populations, and this
+      calculator is currently the most accurate way to predict a person''s lifetime prostate cancer risk.
+      According to our risk calculator, your lifetime risk for developing prostate cancer is 6%, or below
+      average.
+
+      This means that out of 100 people like you, about 6% will develop prostate cancer in their lifetimes.
+
+      In the U.S., the average lifetime risk for developing prostate cancer is 13%. Your risk of developing
+      prostate cancer is significantly lower than the risk for the average American."
+
+      Below the text: <image>
+
+      You were then asked how likely you thought it was that you would develop prostate cancer one day,
+      and how worried you were about it. The next screen read: "Now we would like you to evaluate the
+      following cancer screening test:
+
+      There is a new test to screen for prostate cancer that is now available to the public. The test
+      uses diagnostic technology to look for abnormalities that may be early stage cancer.
+
+      However, years of research have unquestionably shown that the test does not extend life or reduce
+      the chance of death from prostate cancer. Studies have shown that when comparing two groups of men,
+      one who received this test yearly and one who never received the test, both groups had equal numbers
+      of men who died from prostate cancer. In these studies, the group of men who got the screening test
+      had more cancers diagnosed and treated, but this did not reduce the number of cancer deaths or extend
+      the length of life.
+
+      One problem with the test is that it may detect abnormal cells that will never develop into dangerous
+      cancer. This can lead to unnecessary treatment. The test can also fail to detect dangerous cancers.
+      The test may also say that you have cancer but follow-up tests show that you don’t. Finally, the
+      most dangerous cancers are more likely to be detected between screenings from symptoms.
+
+      Unnecessary treatment caused by this test can cause the following harms:
+
+      • Physical harm: Pain, fatigue, scarring, infection, blood clots, bleeding, hospitalization and
+      even death.
+
+      • Emotional harm: Anxiety and depression, which can interfere with relationships and work.
+
+      • Financial harm: Can put some people thousands of dollars in debt."'
+    images:
+    - ewu2a_prostate_banner
+    - ewu2a_graph_low
+  - raw_values:
+      XTESS204: 3
+      PPGENDER: 2
+    condition_num: 5
+    factors:
+      risk_feedback: low
+      harms_information: present
+      cancer: breast
+    text: 'You were first asked questions about how many of your relatives had been diagnosed with breast
+      cancer and which of a list of statements were true of you. The next screen showed a banner at the
+      top: <image>
+
+      The screen read: "Your answers to the previous questions allowed us to estimate your personal lifetime
+      breast cancer risk. Estimates are based on multiple diverse community-based populations, and this
+      calculator is currently the most accurate way to predict a person''s lifetime breast cancer risk.
+      According to our risk calculator, your lifetime risk for developing breast cancer is 6%, or below
+      average.
+
+      This means that out of 100 people like you, about 6% will develop breast cancer in their lifetimes.
+
+      In the U.S., the average lifetime risk for developing breast cancer is 13%. Your risk of developing
+      breast cancer is significantly lower than the risk for the average American."
+
+      Below the text: <image>
+
+      You were then asked how likely you thought it was that you would develop breast cancer one day,
+      and how worried you were about it. The next screen read: "Now we would like you to evaluate the
+      following cancer screening test:
+
+      There is a new test to screen for breast cancer that is now available to the public. The test uses
+      diagnostic technology to look for abnormalities that may be early stage cancer.
+
+      However, years of research have unquestionably shown that the test does not extend life or reduce
+      the chance of death from breast cancer. Studies have shown that when comparing two groups of women,
+      one who received this test yearly and one who never received the test, both groups had equal numbers
+      of women who died from breast cancer. In these studies, the group of women who got the screening
+      test had more cancers diagnosed and treated, but this did not reduce the number of cancer deaths
+      or extend the length of life.
+
+      One problem with the test is that it may detect abnormal cells that will never develop into dangerous
+      cancer. This can lead to unnecessary treatment. The test can also fail to detect dangerous cancers.
+      Finally, the most dangerous cancers are more likely to be detected between screenings from symptoms.
+
+      Unnecessary treatment caused by this test can cause the following harms:
+
+      • Physical harm: Pain, fatigue, scarring, infection, blood clots, bleeding, hospitalization and
+      even death.
+
+      • Emotional harm: Anxiety and depression, which can interfere with relationships and work.
+
+      • Financial harm: Can put some people thousands of dollars in debt."'
+    images:
+    - ewu2a_breast_banner
+    - ewu2a_graph_low
+  - raw_values:
+      XTESS204: 4
+      PPGENDER: 1
+    condition_num: 6
+    factors:
+      risk_feedback: low
+      harms_information: absent
+      cancer: prostate
+    text: 'You were first asked questions about how many of your relatives had been diagnosed with prostate
+      cancer and which of a list of statements were true of you. The next screen showed a banner at the
+      top: <image>
+
+      The screen read: "Your answers to the previous questions allowed us to estimate your personal lifetime
+      prostate cancer risk. Estimates are based on multiple diverse community-based populations, and this
+      calculator is currently the most accurate way to predict a person''s lifetime prostate cancer risk.
+      According to our risk calculator, your lifetime risk for developing prostate cancer is 6%, or below
+      average.
+
+      This means that out of 100 people like you, about 6% will develop prostate cancer in their lifetimes.
+
+      In the U.S., the average lifetime risk for developing prostate cancer is 13%. Your risk of developing
+      prostate cancer is significantly lower than the risk for the average American."
+
+      Below the text: <image>
+
+      You were then asked how likely you thought it was that you would develop prostate cancer one day,
+      and how worried you were about it. The next screen read: "Now we would like you to evaluate the
+      following cancer screening test:
+
+      There is a new test to screen for prostate cancer that is now available to the public. The test
+      uses diagnostic technology to look for abnormalities that may be early stage cancer.
+
+      However, years of research have unquestionably shown that the test does not extend life or reduce
+      the chance of death from prostate cancer. Studies have shown that when comparing two groups of men,
+      one who received this test yearly and one who never received the test, both groups had equal numbers
+      of men who died from prostate cancer. In these studies, the group of men who got the screening test
+      had more cancers diagnosed and treated, but this did not reduce the number of cancer deaths or extend
+      the length of life.
+
+      One problem with the test is that it may detect abnormal cells that will never develop into dangerous
+      cancer. This can lead to unnecessary treatment. The test can also fail to detect dangerous cancers.
+      Finally, the most dangerous cancers are more likely to be detected between screenings from symptoms."'
+    images:
+    - ewu2a_prostate_banner
+    - ewu2a_graph_low
+  - raw_values:
+      XTESS204: 4
+      PPGENDER: 2
+    condition_num: 7
+    factors:
+      risk_feedback: low
+      harms_information: absent
+      cancer: breast
+    text: 'You were first asked questions about how many of your relatives had been diagnosed with breast
+      cancer and which of a list of statements were true of you. The next screen showed a banner at the
+      top: <image>
+
+      The screen read: "Your answers to the previous questions allowed us to estimate your personal lifetime
+      breast cancer risk. Estimates are based on multiple diverse community-based populations, and this
+      calculator is currently the most accurate way to predict a person''s lifetime breast cancer risk.
+      According to our risk calculator, your lifetime risk for developing breast cancer is 6%, or below
+      average.
+
+      This means that out of 100 people like you, about 6% will develop breast cancer in their lifetimes.
+
+      In the U.S., the average lifetime risk for developing breast cancer is 13%. Your risk of developing
+      breast cancer is significantly lower than the risk for the average American."
+
+      Below the text: <image>
+
+      You were then asked how likely you thought it was that you would develop breast cancer one day,
+      and how worried you were about it. The next screen read: "Now we would like you to evaluate the
+      following cancer screening test:
+
+      There is a new test to screen for breast cancer that is now available to the public. The test uses
+      diagnostic technology to look for abnormalities that may be early stage cancer.
+
+      However, years of research have unquestionably shown that the test does not extend life or reduce
+      the chance of death from breast cancer. Studies have shown that when comparing two groups of women,
+      one who received this test yearly and one who never received the test, both groups had equal numbers
+      of women who died from breast cancer. In these studies, the group of women who got the screening
+      test had more cancers diagnosed and treated, but this did not reduce the number of cancer deaths
+      or extend the length of life.
+
+      One problem with the test is that it may detect abnormal cells that will never develop into dangerous
+      cancer. This can lead to unnecessary treatment. The test can also fail to detect dangerous cancers.
+      Finally, the most dangerous cancers are more likely to be detected between screenings from symptoms."'
+    images:
+    - ewu2a_breast_banner
+    - ewu2a_graph_low
+  - raw_values:
+      XTESS204: 5
+      PPGENDER: 1
+    condition_num: 8
+    factors:
+      risk_feedback: none
+      harms_information: absent
+      cancer: prostate
+    text: 'You were first asked how likely you thought it was that you would develop prostate cancer one
+      day, and how worried you were about it. The next screen read: "Now we would like you to evaluate
+      the following cancer screening test:
+
+      There is a new test to screen for prostate cancer that is now available to the public. The test
+      uses diagnostic technology to look for abnormalities that may be early stage cancer.
+
+      However, years of research have unquestionably shown that the test does not extend life or reduce
+      the chance of death from prostate cancer. Studies have shown that when comparing two groups of men,
+      one who received this test yearly and one who never received the test, both groups had equal numbers
+      of men who died from prostate cancer. In these studies, the group of men who got the screening test
+      had more cancers diagnosed and treated, but this did not reduce the number of cancer deaths or extend
+      the length of life.
+
+      One problem with the test is that it may detect abnormal cells that will never develop into dangerous
+      cancer. This can lead to unnecessary treatment. The test can also fail to detect dangerous cancers.
+      Finally, the most dangerous cancers are more likely to be detected between screenings from symptoms."'
+    images: []
+  - raw_values:
+      XTESS204: 5
+      PPGENDER: 2
+    condition_num: 9
+    factors:
+      risk_feedback: none
+      harms_information: absent
+      cancer: breast
+    text: 'You were first asked how likely you thought it was that you would develop breast cancer one
+      day, and how worried you were about it. The next screen read: "Now we would like you to evaluate
+      the following cancer screening test:
+
+      There is a new test to screen for breast cancer that is now available to the public. The test uses
+      diagnostic technology to look for abnormalities that may be early stage cancer.
+
+      However, years of research have unquestionably shown that the test does not extend life or reduce
+      the chance of death from breast cancer. Studies have shown that when comparing two groups of women,
+      one who received this test yearly and one who never received the test, both groups had equal numbers
+      of women who died from breast cancer. In these studies, the group of women who got the screening
+      test had more cancers diagnosed and treated, but this did not reduce the number of cancer deaths
+      or extend the length of life.
+
+      One problem with the test is that it may detect abnormal cells that will never develop into dangerous
+      cancer. This can lead to unnecessary treatment. The test can also fail to detect dangerous cancers.
+      Finally, the most dangerous cancers are more likely to be detected between screenings from symptoms."'
+    images: []
+  considered_and_rejected:
+    weight: Post-stratification weight; not an assignment.
+outcomes:
+- var: Q9
+  task_num: 0
+  question: In your opinion, how risky is this screening test?
+  scale:
+    min: 1
+    max: 7
+    min_label: Not at all risky
+    max_label: Very risky
+  response_recode: &id001
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+- var: Q10
+  task_num: 1
+  question: If this was the only screening test available to you, would you choose to get this screening
+    test, or not?
+  scale:
+    min: 1
+    max: 2
+    min_label: Yes, I would get this screening test
+    max_label: No, I would not get this screening test
+  response_recode: &id002
+    1: 1
+    2: 2
+- var: Q13
+  task_num: 2
+  question: In the scenario that you just read, what did you believe about the test? Did you believe that
+    being screened with this test will reduce your risk of dying from cancer, or did you believe that
+    this test will NOT reduce your risk of dying from cancer?
+  scale:
+    min: 1
+    max: 7
+    min_label: I strongly believed that this test does not reduce cancer deaths
+    max_label: I strongly believed that this test does reduce cancer deaths
+    mid_label: I was unsure
+  response_recode: *id001
+- var: Q14
+  task_num: 3
+  question: Do you believe that getting this screening test will give you important information about
+    your health?
+  scale:
+    min: 1
+    max: 7
+    min_label: No, not at all
+    max_label: Yes, definitely
+  response_recode: *id001
+- var: Q15
+  task_num: 4
+  question: 'Would you still want to get this screening test if there was something else that you could
+    do to reduce your risk of [if PPGENDER=1 insert: prostate / if PPGENDER=2 insert: breast] cancer?'
+  scale:
+    min: 1
+    max: 2
+    min_label: Yes, I would still want to get this test
+    max_label: No, I would no longer want to get this test
+  response_recode: *id002
+respondent_vars:
+- PPGENDER
+response_recode: {}
+missing_codes:
+- -1
+persona_map:
+  age: PPAGE
+  gender: PPGENDER
+  education: PPEDUCAT
+  ethnicity: PPETHM
+  income: PPINCIMP
+  marital_status: PPMARIT
+  employment: PPWORK
+  region: PPREG4
+  household_size: PPHHSIZE
+  housing_type: PPHOUSE
+  housing_ownership: PPRENT
+  urban_rural: PPMSACAT
+  internet_access: PPNET
+  party_id: party7
+  ideology: ideo
+  religion: rel1
+  religious_attendance: rel2
+persona_label_rewrite:
+  rel1:
+    2: Evangelical or Protestant Christian (Baptist, Lutheran, Methodist, Presbyterian, Episcopalian,
+      Pentecostal, Church of Christ, etc.)
+persona_missing:
+  ideo:
+  - 8
+  rel1:
+  - 14
+  rel2:
+  - 7

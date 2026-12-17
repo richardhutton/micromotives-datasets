@@ -1,0 +1,145 @@
+study_id: ukds_6849
+source: innovation_panel
+title: "Understanding Society Innovation Panel, experiment 9.40: cognitive reflection and
+  politically motivated reasoning, a petition with or without a Brexit cue (wave 16)"
+data_file: polreasoning_w16-derived.sav
+licence: |-
+  UK Data Service End User Licence (UKDS SN 6849). NOT redistributable. The EUL's
+  definition of "Data Collection" includes the Documentation, so the variable and value
+  labels are part of the collection as much as the microdata is. Nothing built from this
+  recipe may leave the machine: `data/raw/` and `data/processed/*.parquet` are gitignored,
+  and `src/micromotives_datasets/jev.py` refuses `source="ukds"` outright.
+
+comparable_to_socsci210: false
+experiment: polreasoning_w16
+participant_id_var: person
+
+notes: |-
+  University of Essex, Institute for Social and Economic Research, "Understanding
+  Society: Innovation Panel, Waves 1-17, 2008-2024", UK Data Service SN 6849.
+  Experiment 9.40 in the Innovation Panel User Guide ("Cognitive reflection and
+  politically motivated reasoning"); fielded in wave 16 (2023) only. Initial findings:
+  Butler, C. & Fowler, C. (2024), in Vine et al., Understanding Society Innovation Panel
+  Wave 16: Results from methodological experiments and new data, pp. 133-147 (ISER
+  working paper 2024-11). NOT compared with it: the paper is not on this machine, and
+  this build sent nothing outside it.
+
+  WHAT WAS RANDOMISED. Households were allocated by thirds (`ff_polreasoningw16` on
+  `p_hhsamp_ip`; 1 = Control, 2 = Remain version, 3 = Leave version; sampled households
+  998 / 992 / 993, and 3 with no allocation), stratified by sample origin, incentive
+  and mode allocation and region (User Guide). Every respondent read a petition to make
+  verified ID a requirement for opening a social media account and said how far they
+  supported it (PETITION, five points). The Remain and Leave versions add ONE sentence,
+  that the petition "was popular in areas that voted Remain [Leave] in the Brexit
+  referendum", with a reason. The control adds nothing, so its condition is the shared
+  petition text alone (the `5vm8g` shape: shared context, empty control arm).
+
+  ONE OUTCOME. The User Guide lists scacrt2acor, scacrt2b, scacrt2ccor and scacrt2d as
+  "affected", but in the same section says "The CRT questions are not experimentally
+  manipulated", and the questionnaire asks all four (CRT-2: the race, the sheep, Emily's
+  father, the hole) BEFORE PETITION, in identical words in every arm. The allocation
+  reaches no screen until PETITION, so the CRT answers cannot depend on it, and a row
+  pairing a CRT answer with the petition text would attach a stimulus to an answer
+  given before it was shown. They are not built here. The design's interest in them is
+  as a MODERATOR (does reflection change how the cue works), which a row cannot carry
+  without adding a persona field the crosswalk does not hold; they are recorded, not
+  used. That leaves out 10,914 CRT answers from allocated respondents (2,522 to 2,809
+  per item). Two of the four are not even held as typed: the deposit keeps only the
+  panel's coding of the race and daughters answers (Correct / Intuitive / Incorrect,
+  computed from the typed text by the script's spelling lists), not the text itself.
+
+  WORDING. Word-for-word from `6849_ip_wave_16_questionnaire.pdf`, module
+  `scapoliticalreasoning_ip16`, item PETITION, field "Text"; the routing markers
+  `{if ff_polreasoningw16 = 2}` and `= 3` are scripting, not rendered.
+  `scripts/gen_ip_polreasoning.py --check` asserts the shared text opens PETITION's
+  Text, each cued sentence sits there under its own routing code, and the question
+  precedes the options. The two middle labels ("Support", "Oppose") cannot be carried
+  (ledger 133); the scale's ends and midpoint are the source's own.
+
+  THE CONDITION NAMES BREXIT SIDES; THE PERSONA DOES NOT. The cued sentences say what
+  Remain (or Leave) voters believe. The Innovation Panel persona here holds no
+  referendum vote, party or other political field, so nothing in a row can be matched
+  against the cue by substitution (CONVENTIONS, "The condition must not name the
+  respondent's own persona category"). Do not add a Brexit-vote persona field to this
+  recipe: that is exactly the `X08IVC` failure.
+
+  MODES. Self-completion: CASI in face-to-face interviews (where the respondent agreed),
+  web, and telephone (read out). The wording is the same in every mode. All kept: the
+  manipulation is one sentence, which every mode delivered.
+
+  EXCLUSIONS. Codes -1 (don't know, 40), -2 (refused, 26), -7 (proxy, 22), -8 and -9
+  are dropped. Four respondents from households with no allocation (-9) answered; their
+  arm cannot be established, so they have no arm and give no row.
+
+  `person` is a hash of `pidp`, the same construction as every Innovation Panel build.
+  Allocated by household, so a participant-level split puts one household's members,
+  who shared a condition, on both sides.
+
+  RISKIEST JUDGEMENT: leaving the four CRT items out. They are the "cognitive
+  reflection" half of the title and the first thing a reader will look for. They are
+  real answers, but not answers to anything this allocation varied, and they were given
+  before the varying sentence appeared; building them under any of the three conditions
+  would be fabrication. Second: the control condition is the petition text alone, which
+  is what control respondents saw.
+
+condition:
+  source_var: version
+  factors: [cue]
+  shared_context: >-
+    Over 170,000 people have signed a petition to make verified ID a requirement for
+    opening a social media account. The creators of the petition argue that removing the
+    option of anonymous accounts would reduce cyber-bullying and online abuse.
+  arms:
+    - raw: 1
+      condition_num: 0
+      factors: {cue: none}
+      text: ""
+    - raw: 2
+      condition_num: 1
+      factors: {cue: Remain}
+      text: >-
+        This petition was popular in areas that voted Remain in the Brexit referendum,
+        which may be due to Remain voters believing that they suffer more abuse online.
+    - raw: 3
+      condition_num: 2
+      factors: {cue: Leave}
+      text: >-
+        This petition was popular in areas that voted Leave in the Brexit referendum,
+        which may be due to Leave voters believing that they suffer more abuse online.
+
+outcomes:
+  - var: petition
+    task_num: 0
+    question: "To what extent would you support or oppose this proposal?"
+    scale:
+      min: 1
+      max: 5
+      min_label: Strongly support
+      mid_label: Neither support nor oppose
+      max_label: Strongly oppose
+
+response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
+
+missing_codes: [-9, -8, -7, -2, -1]
+
+persona_map:
+  age: dvage
+  sex: sex
+  region: gor_dv
+  employment: jbstat
+  education: hiqual_dv
+  marital_status: mastat_dv
+  ethnicity: racel_dv
+  own_children_in_household: nchild_dv
+  wave: wave
+  year: year
+
+persona_missing:
+  dvage: [-9, -8, -7, -2, -1]
+  sex: [-9, -8, -7, -2, -1]
+  gor_dv: [-9, -8, -7, -2, -1]
+  jbstat: [-9, -8, -7, -2, -1]
+  hiqual_dv: [-9, -8, -7, -2, -1]
+  mastat_dv: [-9, -8, -7, -2, -1]
+  racel_dv: [-9, -8, -7, -2, -1]
+  nchild_dv: [-9, -8, -7, -2, -1]

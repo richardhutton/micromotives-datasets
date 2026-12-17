@@ -2588,6 +2588,72 @@
       "description": "UK adults (3,557, November 2021, 1,185 of them back from 2020) choose ten times between two imaginary years of their own life, each described by physical and mental health, loneliness, household disposable income (scaled to their own income band), employment, housing and neighbourhood safety.",
       "design": "Paired choice, ten per person: two scenarios on seven attributes (physical and mental health effect 5 levels, loneliness 3, income 5 levels per income band, 46 amounts in all, employment 6, housing 3, safety 3); 120 tasks in 12 blocks, in 10 income variants; outcome A or B",
       "verified_against": "every person's ten screens and answers, parsed from the BUILT condition text, equal the authors' own route (workbook choice_N merged with their design files, recoded as their do-file does); every intact row of the authors' analysis file matched; the article's samples (3,533 with household size; P1 = P2 = 1,185; C2 = 2,348) (tests/test_gen_reshare_858260.py)"
+    },
+    "ukds_6849_polreasoning_w16": {
+      "category": "political preferences/policy",
+      "description": "Respondents read about a petition to make verified ID a requirement for opening a social media account, said to reduce cyber-bullying and online abuse, and say how far they support it, 1 (strongly support) to 5 (strongly oppose). Two of three conditions add that the petition was popular in areas that voted Remain, or Leave, in the Brexit referendum. A test of politically motivated reasoning. Wave 16 (2023).",
+      "design": "Three-arm cue experiment allocated by household (ff_polreasoningw16: control, Remain version, Leave version). The control's condition is the shared petition text alone. The four CRT-2 items in the same module are asked before the cue, in identical words in every arm, and are not built. One outcome per respondent. No political persona field, so the cue cannot be matched to the respondent's own side.",
+      "verified_against": "NOT compared with the published initial findings (Butler and Fowler 2024, ISER working paper 2024-11, pp. 133-147): not on this machine. What IS verified: (a) the shared text, both cued sentences (each under its own routing code), the question and the scale's end labels against the wave 16 questionnaire (scripts/gen_ip_polreasoning.py --check); (b) every row's condition against its household's raw allocation, joined in the test from the Stata files; (c) every response against the raw PETITION code; (d) 2,743 rows, 907 / 902 / 934 by arm, reached by the raw join and the pipeline; 4 answers from households with no allocation excluded. Each test mutation-tested. tests/test_ip_polreasoning.py"
+    },
+    "manylabs2_rottenstreich": {
+      "category": "economics/behavioural",
+      "description": "Meet and kiss your favourite film star or receive $50 in cash (localised at some sites), as a sure thing or as a 1% chance lottery: which you prefer (Rottenstreich & Hsee 2001, Many Labs 2).",
+      "design": "between-subjects, 2 arms (certain vs 1% lottery) x 5 site-localised wordings, one unordered choice; English-language sites only",
+      "verified_against": "Many Labs 2 Global RESULTS.csv for KeyTable Rottenstreich.1 (N, cells, Fisher conditional OR), reproduced from the built rows plus the deposit's non-English answers; per-site answers equal the authors' Global CLEAN_CASE English cases (tests/test_gen_manylabs2.py)"
+    },
+    "manylabs2_bauer": {
+      "category": "moral/social/cognition",
+      "description": "You and three others share a water supply in a drought and are called 'consumers' or 'individuals' throughout, with a chart of each one's use: responsibility, obligation to cut use, trust, partnership and whether the others should cut more (Bauer et al. 2012, Many Labs 2).",
+      "design": "between-subjects, 2 arms (consumer vs individual) x 3 site wordings (gallons, litres, the UAE's 'purchasers'), five 1-7 ratings; English-language sites only",
+      "verified_against": "Many Labs 2 Global RESULTS.csv for KeyTable Bauer.1-5 (N, cells, t), reproduced from the built rows plus the deposit's non-English answers; per-site answers equal the authors' Global CLEAN_CASE English cases for all five (tests/test_gen_manylabs2.py)"
+    },
+    "manylabs2_hauser": {
+      "category": "moral/social/cognition",
+      "description": "A runaway train will kill five: Denise, a passenger, can turn it onto a side track where it kills one, or Frank can shove a large man off a footbridge to stop it; is the action morally permissible (Hauser et al. 2007, Many Labs 2, Slate 1).",
+      "design": "between-subjects, 2 arms (switch vs footbridge), one yes/no judgement; one wording at every English-language site",
+      "verified_against": "Many Labs 2 Global RESULTS.csv for KeyTable Hauser.1 (N, cells, Fisher conditional OR, with its page-time rule), reproduced from the built rows plus the deposit's non-English answers; per-site answers equal the authors' Global CLEAN_CASE English cases (tests/test_gen_manylabs2.py)"
+    },
+    "manylabs2_kay": {
+      "category": "moral/social/cognition",
+      "description": "After listing a long-term goal, people read a passage on stars and one on leaves that grow in orderly patterns or at random, then rate how happy they would be to reach the goal and how interested they are in the work and in resisting temptations (Kay et al. 2014, Many Labs 2).",
+      "design": "between-subjects, 2 arms (orderly vs random passage) x 2 wordings, a four-page block narrated in order, three 1-7 ratings; English-language sites only",
+      "verified_against": "Many Labs 2 Global RESULTS.csv for KeyTable Kay.1 (N, cells, Welch t on the authors' regression index), reproduced from the built rows plus the deposit's non-English answers; every index value equals the authors' Global CLEAN_CASE file (tests/test_gen_manylabs2.py)"
+    },
+    "manylabs2_ross_supermarket": {
+      "category": "moral/social/cognition",
+      "description": "Filmed praising your supermarket and asked to sign a release for a TV commercial: the share of your peers you think would sign, then whether you would (Ross et al. 1977, Many Labs 2, Slate 1).",
+      "design": "no manipulation, one scenario; a typed 0-100 estimate of peers, then an own choice on the next page; one wording at every English-language site",
+      "verified_against": "Many Labs 2 Global RESULTS.csv for KeyTable Ross.1 (N, cells, Welch t of the estimate by own choice), reproduced from the built rows plus the deposit's non-English answers and the 3 typed decimals these rows drop; per-site answers otherwise equal the authors' Global CLEAN_CASE English cases (tests/test_gen_manylabs2.py)"
+    },
+    "manylabs2_ross_speeding": {
+      "category": "moral/social/cognition",
+      "description": "A speeding ticket whose summons details are wrong: the share of your peers you think would pay the fine by mail rather than contest it in court, then what you would do (Ross et al. 1977, Many Labs 2, Slate 2).",
+      "design": "no manipulation, one scenario in 9 site-localised wordings; a typed 0-100 estimate of peers, then an own choice on the next page; English-language sites only",
+      "verified_against": "Many Labs 2 Global RESULTS.csv for KeyTable Ross.2 (N, cells, Welch t of the estimate by own choice), reproduced from the built rows plus the deposit's non-English answers and the 8 typed decimals these rows drop; per-site answers otherwise equal the authors' Global CLEAN_CASE English cases (tests/test_gen_manylabs2.py)"
+    },
+    "manylabs2_risen": {
+      "category": "moral/social/cognition",
+      "description": "In a large lecture the professor will pick someone to answer on the reading, which you have not done, or have done but prefer not to volunteer: how likely he is to call on you (Risen & Gilovich 2008, Many Labs 2).",
+      "design": "between-subjects, 2 arms (reading not done vs done), the UAE's 'done' wording its own arm, one 1-10 rating; English-language sites only",
+      "verified_against": "Many Labs 2 Global RESULTS.csv for KeyTable Risen.3 (N, cells, t), reproduced from the built rows plus the deposit's non-English answers; per-site answers equal the authors' Global CLEAN_CASE English cases (tests/test_gen_manylabs2.py)"
+    },
+    "manylabs2_schwarz": {
+      "category": "survey methodology",
+      "description": "Satisfaction with life as a whole and with one's relationship, asked in one order or the other on two pages (Schwarz et al. 1991, Many Labs 2).",
+      "design": "between-subjects, 2 orders x 2 wordings, two 1-11 ratings, each row's condition what had been asked by then; English-language sites only",
+      "verified_against": "Many Labs 2 Global RESULTS.csv for KeyTable Schwarz.1b/1c (the two within-order correlations and their N), reproduced from the built rows plus the deposit's non-English answers; the built English pairs are among the authors' Global CLEAN_CASE cases (tests/test_gen_manylabs2.py)"
+    },
+    "manylabs2_shafir": {
+      "category": "moral/social/cognition",
+      "description": "On the jury of a sole-custody case between an average parent and one with extremes (above-average income, a very close relationship with the child, much travel): to which parent you would award custody, or which you would deny it to (Shafir 1993, Many Labs 2).",
+      "design": "between-subjects, the question is the manipulation (award vs deny), built as two outcomes of one scenario x 2 wordings, one unordered choice each; English-language sites only",
+      "verified_against": "Many Labs 2 Global RESULTS.csv for KeyTable Shafir.1 (N, cells, the z of the pooled share choosing Parent B), reproduced from the built rows plus the deposit's non-English answers; per-site answers equal the authors' Global CLEAN_CASE English cases (tests/test_gen_manylabs2.py)"
+    },
+    "manylabs2_knobe": {
+      "category": "moral/social/cognition",
+      "description": "A chairman approves a profitable programme that will help or harm the environment, saying he does not care about that: did he act intentionally, and how much praise or blame he deserves (Knobe 2003, Many Labs 2).",
+      "design": "between-subjects, 2 arms (help vs harm) x 2 wordings, two 1-7 ratings worded for each arm; English-language sites only",
+      "verified_against": "Many Labs 2 Global RESULTS.csv for KeyTable Knobe.1 and Knobe.2 (N, cells, Welch t), reproduced from the built rows plus the deposit's non-English answers; per-site answers equal the authors' Global CLEAN_CASE English cases (tests/test_gen_manylabs2.py)"
     }
   }
 }
