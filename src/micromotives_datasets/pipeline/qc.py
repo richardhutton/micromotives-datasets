@@ -73,6 +73,10 @@ def reads_as_a_non_answer(label: str) -> bool:
     return bool(_NON_ANSWER.search(label))
 
 
+# A frowning emoticon, set aside by rule 18 before it counts brackets.
+_FROWN = re.compile(r"[:;]-?\(+")
+
+
 @dataclass
 class QCReport:
     study_id: str
@@ -644,9 +648,14 @@ def check(rows: list[Row], recipe: Recipe) -> QCReport:
     # a truncated label almost always severs a parenthetical. Measured: 5,714
     # distinct persona values across 7 studies, every one a real truncation, and
     # zero matches in any condition or outcome text.
+    #
+    # A frowning emoticon is not a parenthetical: a real tweet in osf_9ntgf reads
+    # "for children ;((", word-for-word on screen. ":(" and ";(" (with an optional
+    # nose, any number of brackets) are set aside before counting, and nothing else.
     cut: Counter[str] = Counter()
     for r in rows:
         for where, text in (("condition", r.condition), ("outcome", r.outcome)):
+            text = _FROWN.sub("", text)
             if text.count("(") > text.count(")"):
                 cut[f"{where}: unclosed bracket, text looks truncated"] += 1
         # Persona is a structured object here, not rendered text, so check its

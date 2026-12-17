@@ -663,6 +663,26 @@ def test_rule18_is_quiet_on_balanced_text(fixture_sav, fixture_recipe) -> None:
     assert not _warns(rep, "appears cut off"), rep.warnings
 
 
+def test_rule18_is_quiet_on_a_frowning_emoticon(fixture_sav, fixture_recipe) -> None:
+    """osf_9ntgf shows a real tweet reading "for children ;((": the brackets are a
+    face, not a severed parenthetical, and the text is word-for-word."""
+    for face in (";((", ":(", ":-("):
+        text = f'One of the tweets: "I heard they talking about 4 dose for children {face}"'
+        rep = check(_one_row(text), fixture_recipe)
+        assert not _warns(rep, "appears cut off"), (face, rep.warnings)
+
+
+def test_rule18_still_catches_a_cut_beside_an_emoticon(fixture_sav, fixture_recipe) -> None:
+    """Only the face is set aside: a severed parenthetical in the same text still warns,
+    and a bracket after other punctuation is not a face."""
+    for text in (
+        "Sad news ;( and then the label (Baptist, Methodist, Pent",
+        "A list, (Baptist, Methodist, Pent",
+    ):
+        rep = check(_one_row(text), fixture_recipe)
+        assert _warns(rep, "appears cut off"), text
+
+
 # --------------------------------------------------------------------------
 # Rule 1, per item, with a declared exemption
 # --------------------------------------------------------------------------

@@ -470,6 +470,13 @@ def rows_by_experiment() -> dict[str, pd.DataFrame]:
     return out
 
 
+# Recipes that showed the very same screens as another recipe of their study (one survey
+# fielded twice): the follower hides exactly the texts its leader hid, instead of drawing
+# its own, or a screen held out of one wave would be trained on through the other.
+# Found by the 858260 checker, 17 Dec 2026: 221 of wave 1's 300 hidden screens were in
+# wave 2's train. Leader before follower in sorted order.
+SAME_SCREENS = {"reshare_858260_w2": "reshare_858260_w1"}
+
 # What each mapping hides, and the seed prefix of its draw. The condition prefix is
 # empty so condition_mapping.json is unchanged from its first draw.
 HIDE = {
@@ -514,6 +521,7 @@ def hidden_mapping(
 ) -> dict:
     """Steps 1-4 of "Hidden conditions", hiding whole units of `number` (see units())."""
     mapping = {}
+    hidden_texts: dict[str, set[str]] = {}
     for experiment in sorted(rows):
         if study[experiment] in EXCLUDED:
             continue
@@ -522,7 +530,15 @@ def hidden_mapping(
         values = [int(v) for v in unit.unique()]
         if len(values) < MIN_GROUPS:
             continue
-        hidden = unit.isin(hidden_values(f"{SEED}:{prefix}{experiment}", values))
+        leader = SAME_SCREENS.get(experiment)
+        if leader is not None:
+            if leader not in hidden_texts:
+                raise ValueError(f"{experiment}: its leader {leader} must be drawn first")
+            hidden = df[text].isin(hidden_texts[leader])
+            hidden = unit.isin(unit[hidden].unique())  # whole units, as for any draw
+        else:
+            hidden = unit.isin(hidden_values(f"{SEED}:{prefix}{experiment}", values))
+        hidden_texts[experiment] = set(df.loc[hidden, text])
         mapping[experiment] = {
             "train": df.index[~hidden].tolist(),
             "eval": df.index[hidden].tolist(),

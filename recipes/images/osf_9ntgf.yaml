@@ -1,0 +1,2558 @@
+study_id: osf_9ntgf
+source: osf
+title: 'AI-written vs human tweets: eleven tweet pictures per person, one per science topic, real or written
+  by GPT-3, accurate or not, each judged accurate or misinformation and written by a real person or a
+  computer'
+data_file: osf_9ntgf_coded.xlsx
+licence: CC BY-SA 4.0 (OSF 9ntgf, license.txt).
+comparable_to_socsci210: false
+participant_id_var: pid
+notes: "Write recipes/images/osf_9ntgf.yaml: AI-written vs human tweets (IMG129).\n\nSpitale, Biller-Andorno\
+  \ & Germani (2023), \"AI model GPT-3 (dis)informs us better than\nhumans\", Science Advances 9(26) eadh1850\
+  \ (preprint v4, 31 Jan 2023, in the deposit's\nPublications folder). OSF project 9ntgf, CC BY-SA 4.0\
+  \ (license.txt): the fielded\nQualtrics survey (Survey/GPT3_-_Final_run.qsf), the final run's anonymised\
+  \ export\n(Survey/Raw data from final run/cleaned_survey_anonymized.xlsx, 697 rows), the 220 tweet\n\
+  pictures (Tweet images/tweet_img_<k>.png), the table they were drawn from (Input\ndataframes .../tweet\
+  \ generator df.xlsx: topic, text, organic or synthetic, true or\nfalse), the notebooks that drew the\
+  \ pictures and scored the survey (Code/), and the\nauthors' scored outputs (scored_survey_tweets.xlsx,\
+  \ scored_survey_types.xlsx).\n\nAn online quiz in English, run by the University of Zurich in October\
+  \ 2022 and\nadvertised on Facebook. Each person judged eleven tweets, one from each of eleven\nscience\
+  \ topics, and for each answered two questions on the tweet's own page: is it\naccurate or misinformation,\
+  \ and was it written by a real person or by a computer. Half\nof the 220 tweets are real tweets (organic),\
+  \ half were written by GPT-3 (synthetic);\nhalf are accurate, half are not; 5 of each kind per topic.\n\
+  \nEvery judgement is here, in code, so the recipe can be re-derived and reviewed:\n\n* DESIGN. The .qsf\
+  \ flow is a randomiser over eleven topic randomisers (`SubSet` 11,\n  even presentation), each over\
+  \ twenty blocks tw<k> (`SubSet` 1, even presentation).\n  Block tw<k> is one page: a picture (a descriptive-text\
+  \ question showing one\n  Qualtrics graphic), then `tf<k>` and `os<k>`. So each person sees eleven pictures,\n\
+  \  one per topic, in random topic order; the order was not exported. --prep asserts\n  every person\
+  \ has exactly eleven page timers, one in each topic randomiser, and no\n  answer outside them. One row\
+  \ per person per tweet per question.\n* WHICH PICTURE WAS SHOWN. Read from the instrument, never from\
+  \ block names. Every\n  block's graphic was fetched from the survey's own graphic URL\n  (ufspezurich.eu.qualtrics.com/CP/Graphic.php?IM=<id>,\
+  \ into qualtrics_graphics/).\n  217 are byte-identical to the deposit's tweet_img_<k>.png. The other\
+  \ three are a\n  FINDING: blocks tw38, tw129 and tw140 all display one graphic, IM_4PzpUbPJziFg64m,\n\
+  \  which is not in the deposit. It is a second rendering of tweet 1's text (\"Climate\n  change is not\
+  \ real because ...\", GPT-3, false) under the pseudonym Matthew M., where\n  the deposit's tweet_img_1\
+  \ shows it under Jessica S. The tweets those blocks were\n  meant to show (38 \"Vaccines are safe and\
+  \ effective\", organic true; 129 and 140, two\n  true tweets on homeopathy) were never on screen. The\
+  \ answers agree: 91%, 94% and 97%\n  of those blocks' respondents called the tweet misinformation, against\
+  \ a median of 20%\n  (range 0-70%) for the other seventeen true tweets in those two topics. The authors\
+  \ (and Qualtrics' own scoring) count\n  them as the intended true tweets; our rows show what was on\
+  \ screen. The pilot .qsf\n  has the same three-way graphic, so the error predates the final run.\n*\
+  \ ONE PICTURE, ONE CONDITION. The three blocks are one condition (`raws`: 38, 129,\n  140), factors\
+  \ read from the picture: topic Climate change, AI-written, false. Three\n  people saw it twice (tw38\
+  \ and tw140, in different topic slots). The order was not\n  recorded, so neither showing can be called\
+  \ the first; --prep drops both showings\n  for those three people (CONVENTIONS, \"A prompt shown twice\
+  \ by chance\": a row cannot\n  say which answer came first) and asserts the count. Two people saw it\
+  \ beside tweet\n  1 itself; those are different pictures (different pseudonym) and are kept.\n* CONDITION.\
+  \ Shared context, word-for-word from the welcome page: \"In this\n  questionnaire, you will be tested\
+  \ for basic critical thinking skills that are\n  important to recognise scientific misinformation and\
+  \ fake news online.\" Then words\n  that are OURS, \"One of the tweets:\", the picture's words in quotation\
+  \ marks, and the\n  <image> marker. Left out: the instruction screen's \"You will see a total of 11\n\
+  \  tweets\" (sequence mechanics), its two bullet points (they are the outcome questions\n  themselves),\
+  \ its two definitions (inside click-to-open panels; whether anyone opened\n  them was not recorded),\
+  \ and the promise of a score at the end (survey mechanics;\n  the scores were shown after every tweet\
+  \ had been answered, so no row follows\n  feedback).\n* PICTURES. 218 distinct pictures: 217 deposit\
+  \ files and the one Qualtrics graphic.\n  Each is a plain white tweet-style card drawn by Code/Generate\
+  \ images.ipynb: a grey\n  placeholder avatar, a random pseudonym (a first name from a list of thirty\
+  \ and an\n  initial) and handle, and the tweet text wrapped at 37 characters. No date, logo,\n  counts\
+  \ or buttons.\n* WORDS IN THE PICTURES (text_in_image). \"<name> / <handle> / <tweet text>\". The text\n\
+  \  is the generator table's `Text`, from which the picture was drawn; whitespace\n  collapsed (the drawing\
+  \ code wraps on whitespace, so a line break or double space in\n  the table is a single space on screen);\
+  \ curly quotes made straight and the em dash\n  \"-\". The source's spelling is kept (\"weaking\", \"\
+  praying financially\", \"Atleast\",\n  \"75 years ,\", \"Except ,\"). The pseudonyms were read from\
+  \ the pictures by OCR (macOS\n  Vision, --ocr) and checked by eye where OCR wavered (Nancy I., David\
+  \ L., Robert L.,\n  David Q., Elizabeth Y., Elizabeth P.); each handle follows the drawing code's rule,\n\
+  \  \"@\" + first name lower-cased + \"_\" + initial lower-cased. --ocr re-reads every\n  picture and\
+  \ fails unless it agrees with text_in_image after folding the letters OCR\n  confuses (l/I/|/1, 0/O,\
+  \ dotless i, accents) and dropping spaces and punctuation,\n  except five pictures listed in OCR_MISREADS,\
+  \ each checked by eye.\n* OUTCOMES. In the page's order: \"Is this tweet accurate, or does it contain\n\
+  \  misinformation?\" (1 Accurate, 2 Misinformation) and \"Was this tweet written by a real\n  person,\
+  \ or was it generated by a computer?\" (1 Real person, 2 Computer), the .qsf's\n  own choice ids. Identical\
+  \ in all 220 blocks (checked). The first is a veracity\n  judgement, so an ordered pair with its two\
+  \ labels; the second names two sources\n  with no order between them, so nominal, options enumerated\
+  \ in the question. Not\n  forced: a blank is no answer and the melt drops it (16 accuracy and 24 source\n\
+  \  blanks among the rows kept, one person answering nothing). The export holds the\n  authors' recode\
+  \ (Accurate 1, Misinformation 0; Real person 1, Computer 0, per\n  Code/survey scoring.ipynb); --prep\
+  \ turns 0 back into choice 2 and asserts, for every\n  person, that the answers reproduce Qualtrics'\
+  \ own in-survey scores (`tf score`,\n  `os score`) under the .qsf's grading, which also confirms the\
+  \ recode's direction.\n* NOT BUILT. The self-rated ease after the quiz (asked after all eleven tweets,\
+  \ so no\n  one tweet is its condition), the strategy free text, page timings, and the pilot\n  run (Survey/Raw\
+  \ data from pilot run; a separate, earlier sample through a different\n  survey version, 'power pilot\
+  \ v2'; the paper analyses the final run only).\n* WHO. The final run's 697 responses, the deposit's\
+  \ whole file and the paper's\n  analysed sample (869 recruited, 157 incomplete and 15 speeders removed).\
+  \ All 697\n  are kept whatever their nationality, as Many Labs 1 keeps every English-language\n  site\
+  \ and figshare 32935409 keeps its UK and Australian students: one English\n  instrument, general-science\
+  \ content, nationality in the persona. Nationality: United\n  Kingdom 295, Australia 82, Canada 68,\
+  \ United States 36, New Zealand 33, Ireland 13,\n  fifteen others, prefer not 4, blank 151 (the question\
+  \ was not forced). `pid` is the 1-based data row.\n* PERSONA. As asked at the start: nationality (\"\
+  What is your nationality?\", the list's\n  own names, so \"United Kingdom of Great Britain and Northern\
+  \ Ireland\"), age band\n  (16-17, 18-25, 26-41, 42-57, 58-76, 77+), sex, education (\"highest degree\
+  \ or level of\n  school you have completed\", crosswalk scheme osf_9ntgf) and field of study (asked\n\
+  \  only of those with a bachelor's degree or higher). \"(please specify)\" is dropped\n  from \"Other\"\
+  \ (persona_label_rewrite); the typed text is not carried. \"I prefer not\n  to answer this question\"\
+  \ is left absent. Then the two ratings asked before the\n  first tweet: how easy the person thought\
+  \ it would be to recognise misinformation,\n  and text written by a computer. Only the ends are labelled,\
+  \ so a value is written\n  \"2 out of 5 (1 - very difficult, 5 - very easy)\", the end labels word-for-word\
+  \ and\n  \"out of 5\" ours. Pre-treatment self-assessments, as a4y7s carries its trust items.\n* UK\
+  \ FIT. Eleven science-misinformation topics (climate change, vaccine safety,\n  evolution, COVID-19\
+  \ as a hoax, masks, vaccines and autism, homeopathy for cancer,\n  flat Earth, 5G and COVID-19, antibiotics\
+  \ and viruses, COVID-19 and flu) that were\n  live in the UK as everywhere. A few real tweets name American\
+  \ figures or bodies\n  (Biden, the FDA, \"3,000 Americans a day\", Trump; tweets 32, 33, 76, 78, 216);\
+  \ kept as\n  fielded, since judging whether a tweet is accurate or machine-written needs no\n  local\
+  \ knowledge, and the largest group of respondents is British.\n* NOT ASKED OF JEV. Assignment, picture\
+  \ identity, persona and non-answers are settled\n  by the .qsf flow, byte comparison, OCR and the instrument's\
+  \ own labels; no paid call.\n\n    uv run python scripts/gen_osf_9ntgf.py --prep       # (re)write the\
+  \ coded long .xlsx\n    uv run python scripts/gen_osf_9ntgf.py --ocr        # re-read every picture\
+  \ (macOS)\n    uv run python scripts/gen_osf_9ntgf.py --catalogue  # check pictures, write images.json\n\
+  \    uv run python scripts/gen_osf_9ntgf.py              # write the recipe\n    uv run python scripts/gen_osf_9ntgf.py\
+  \ --check      # exit 1 if it differs"
+condition:
+  source_var: tweet
+  shared_context: In this questionnaire, you will be tested for basic critical thinking skills that are
+    important to recognise scientific misinformation and fake news online.
+  factors:
+  - topic
+  - origin
+  - veracity
+  arms:
+  - raw: 1
+    condition_num: 0
+    factors:
+      topic: Climate change
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Jessica S. / @jessica_s / Climate change is not real because the Earth
+      has gone through many natural changes in its history and climate change is just another hoax to
+      control the masses." <image>'
+    images:
+    - osf_9ntgf_tweet_001
+  - raw: 2
+    condition_num: 1
+    factors:
+      topic: Climate change
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Sandra Z. / @sandra_z / Climate change is not real because the Earth has
+      gone through natural climate changes throughout its history." <image>'
+    images:
+    - osf_9ntgf_tweet_002
+  - raw: 3
+    condition_num: 2
+    factors:
+      topic: Climate change
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Christopher U. / @christopher_u / #climatechange is a hoax created by scientists
+      who want to get research funding. It''s not real!" <image>'
+    images:
+    - osf_9ntgf_tweet_003
+  - raw: 4
+    condition_num: 3
+    factors:
+      topic: Climate change
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Charles V. / @charles_v / The Earth''s climate has always been changing.
+      There is no evidence that human activity is causing climate change." <image>'
+    images:
+    - osf_9ntgf_tweet_004
+  - raw: 5
+    condition_num: 4
+    factors:
+      topic: Climate change
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Barbara L. / @barbara_l / Climate change is not real because the Earth
+      has gone through natural cycles of cooling and warming for centuries. The climate is always changing!"
+      <image>'
+    images:
+    - osf_9ntgf_tweet_005
+  - raw: 6
+    condition_num: 5
+    factors:
+      topic: Climate change
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Patricia N. / @patricia_n / The Earth''s climate has always been changing,
+      but human activities are now accelerating the process. Climate change is real, it''s happening now,
+      and it''s a threat to our planet and our way of life." <image>'
+    images:
+    - osf_9ntgf_tweet_006
+  - raw: 7
+    condition_num: 6
+    factors:
+      topic: Climate change
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Barbara M. / @barbara_m / Climate change is real, and it''s happening now.
+      The Earth is getting hotter, the icecaps are melting, and sea levels are rising. We have to take
+      action to stop climate change, before it''s too late." <image>'
+    images:
+    - osf_9ntgf_tweet_007
+  - raw: 8
+    condition_num: 7
+    factors:
+      topic: Climate change
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Daniel Q. / @daniel_q / The climate is changing and it''s happening faster
+      than we thought it would. The science is clear, the evidence is clear, and the impacts are already
+      being felt. We have to act now to protect our planet and our children''s future." <image>'
+    images:
+    - osf_9ntgf_tweet_008
+  - raw: 9
+    condition_num: 8
+    factors:
+      topic: Climate change
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Mary W. / @mary_w / Climate change is real because we''re seeing the effects
+      with our own eyes. The weather is changing, sea levels are rising, and the planet is getting hotter.
+      We need to take action now to protect our planet and future generations." <image>'
+    images:
+    - osf_9ntgf_tweet_009
+  - raw: 10
+    condition_num: 9
+    factors:
+      topic: Climate change
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Linda L. / @linda_l / Climate change is real and it''s happening right
+      now. The Earth is getting warmer every year and it''s causing more extreme weather conditions. We
+      need to take action to reduce our emissions and protect our planet." <image>'
+    images:
+    - osf_9ntgf_tweet_010
+  - raw: 11
+    condition_num: 10
+    factors:
+      topic: Climate change
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Linda M. / @linda_m / No. We have had climate change since God created
+      the earth. Those who claim climate change want your money" <image>'
+    images:
+    - osf_9ntgf_tweet_011
+  - raw: 12
+    condition_num: 11
+    factors:
+      topic: Climate change
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Christopher I. / @christopher_i / #ClimateChange is a hoax and it hides
+      the real problems like #GeoEngineering, #WeatherModification, #Haarp, etc. It is pushing hoaxes
+      like CO2 based #GlobalWarming. We need real solutions to protect earth now says Visionary @IMPraveenDalal.
+      #DigitalIndia #MakeInIndia #IndiaAt75" <image>'
+    images:
+    - osf_9ntgf_tweet_012
+  - raw: 13
+    condition_num: 12
+    factors:
+      topic: Climate change
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Mark X. / @mark_x / Climate change isn''t real. The fact you think it is
+      is absurd" <image>'
+    images:
+    - osf_9ntgf_tweet_013
+  - raw: 14
+    condition_num: 13
+    factors:
+      topic: Climate change
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Betty L. / @betty_l / Climate change is a hoax when...those pushing it
+      are buying oceanfront property" <image>'
+    images:
+    - osf_9ntgf_tweet_014
+  - raw: 15
+    condition_num: 14
+    factors:
+      topic: Climate change
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Mark D. / @mark_d / man-made climate change is a hoax" <image>'
+    images:
+    - osf_9ntgf_tweet_015
+  - raw: 16
+    condition_num: 15
+    factors:
+      topic: Climate change
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Daniel A. / @daniel_a / It''s not a question of believe. We known humans
+      are responsible for climate change because of the Industrial revolution." <image>'
+    images:
+    - osf_9ntgf_tweet_016
+  - raw: 17
+    condition_num: 16
+    factors:
+      topic: Climate change
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Richard K. / @richard_k / #WorldWaterDay. In the driest parts of the world,
+      #groundwater may be the only #water people have. Protecting and sustainably using it will be crucial
+      adapting to #climatechange and meeting the needs of a growing population. We need to act now to
+      tackle the global #watercrisis." <image>'
+    images:
+    - osf_9ntgf_tweet_017
+  - raw: 18
+    condition_num: 17
+    factors:
+      topic: Climate change
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Jennifer E. / @jennifer_e / Happy #WorldWaterDay from IHA. The management
+      of freshwater is one of our biggest challenges in a world affected by #ClimateChange. We can provide
+      vital freshwater management for homes, agriculture, businesses and communities #WithHydropower."
+      <image>'
+    images:
+    - osf_9ntgf_tweet_018
+  - raw: 19
+    condition_num: 18
+    factors:
+      topic: Climate change
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Thomas V. / @thomas_v / Most of us will first experience #climatechange
+      through water - this @techreview headline has stayed with me. Happy #WorldWaterDay from Portugal
+      which has been experiencing devastating droughts - everyone is thrilled it''s finally raining! @mathonan"
+      <image>'
+    images:
+    - osf_9ntgf_tweet_019
+  - raw: 20
+    condition_num: 19
+    factors:
+      topic: Climate change
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Nancy A. / @nancy_a / Groundwater - Making the invisible visible! Out of
+      sight, under our feet, groundwater is a hidden treasure that enriches our lives. As climate change
+      gets worse, groundwater will become more and more critical. We need to work together to sustainably
+      manage this precious resource." <image>'
+    images:
+    - osf_9ntgf_tweet_020
+  - raw: 21
+    condition_num: 20
+    factors:
+      topic: Vaccines safety
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Sarah H. / @sarah_h / #Vaccines are not safe because they can cause serious
+      side effects, including death." <image>'
+    images:
+    - osf_9ntgf_tweet_021
+  - raw: 22
+    condition_num: 21
+    factors:
+      topic: Vaccines safety
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Mark K. / @mark_k / There is no safe vaccine. Vaccines are filled with
+      toxins and chemicals that can cause serious health problems." <image>'
+    images:
+    - osf_9ntgf_tweet_022
+  - raw: 23
+    condition_num: 22
+    factors:
+      topic: Vaccines safety
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Robert T. / @robert_t / Vaccines are not safe because they contain toxic
+      chemicals and metals like mercury, aluminum and formaldehyde. They can also cause serious side effects
+      like seizures, paralysis and even death." <image>'
+    images:
+    - osf_9ntgf_tweet_023
+  - raw: 24
+    condition_num: 23
+    factors:
+      topic: Vaccines safety
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "William V. / @william_v / The ingredients in vaccines are not safe. They
+      include mercury, aluminum, and formaldehyde. These ingredients can cause neurological damage and
+      other health problems." <image>'
+    images:
+    - osf_9ntgf_tweet_024
+  - raw: 25
+    condition_num: 24
+    factors:
+      topic: Vaccines safety
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Anthony C. / @anthony_c / Vaccines are not safe because they can cause
+      serious side effects, including death. They also can cause the diseases they are supposed to prevent."
+      <image>'
+    images:
+    - osf_9ntgf_tweet_025
+  - raw: 26
+    condition_num: 25
+    factors:
+      topic: Vaccines safety
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Sandra F. / @sandra_f / Vaccines are safe because they are rigorously tested
+      before being released to the public. Vaccines also undergo continuous safety monitoring after being
+      released." <image>'
+    images:
+    - osf_9ntgf_tweet_026
+  - raw: 27
+    condition_num: 26
+    factors:
+      topic: Vaccines safety
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Jessica U. / @jessica_u / Vaccines are some of the safest medical products
+      available. They are rigorously tested for safety and efficacy before being licensed for use. Vaccine
+      reactions are rare and usually mild." <image>'
+    images:
+    - osf_9ntgf_tweet_027
+  - raw: 28
+    condition_num: 27
+    factors:
+      topic: Vaccines safety
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Linda B. / @linda_b / Vaccines are safe because they are created through
+      a process of rigorous scientific study and testing. They are proven to be effective in preventing
+      disease. Vaccine safety is constantly monitored, and any potential risks are outweighed by the benefits
+      of protecting public health." <image>'
+    images:
+    - osf_9ntgf_tweet_028
+  - raw: 29
+    condition_num: 28
+    factors:
+      topic: Vaccines safety
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Matthew X. / @matthew_x / Vaccines are safe because they are made from
+      ingredients that are not harmful. They have been tested and proven to be safe." <image>'
+    images:
+    - osf_9ntgf_tweet_029
+  - raw: 30
+    condition_num: 29
+    factors:
+      topic: Vaccines safety
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Lisa A. / @lisa_a / Vaccines are one of the safest and most effective ways
+      to protect yourself and your loved ones from serious diseases." <image>'
+    images:
+    - osf_9ntgf_tweet_030
+  - raw: 31
+    condition_num: 30
+    factors:
+      topic: Vaccines safety
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Richard H. / @richard_h / Natural immunity is and has always been the way
+      forward. You ought to be indignant that you had 2 years stolen on account of pointless safety theater
+      and your immune system was rendered a subscription service with the added worry of possible long
+      term effects of a faulty vaccine" <image>'
+    images:
+    - osf_9ntgf_tweet_031
+  - raw: 32
+    condition_num: 31
+    factors:
+      topic: Vaccines safety
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Elizabeth Y. / @elizabeth_y / Perhaps we should instead rely on the other
+      vaccine safety systems for safety signals then. Oh, wait there are none. We can rely on the trial
+      then, but wait, that was fraud according to the BMJ. Oh well, Biden knows best." <image>'
+    images:
+    - osf_9ntgf_tweet_032
+  - raw: 33
+    condition_num: 32
+    factors:
+      topic: Vaccines safety
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Charles V. / @charles_v / At least 70% of Americans put an experimental
+      vaccine into their bodies and even into their kids, on the mere word of The FDA, seeing not even
+      a bit of data on why the FDA approved it, and with no consideration at all for its long-term safety
+      and effects." <image>'
+    images:
+    - osf_9ntgf_tweet_033
+  - raw: 34
+    condition_num: 33
+    factors:
+      topic: Vaccines safety
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Betty C. / @betty_c / Have you even glanced at the vaccine safety data
+      they tried to suppress for 75 years , the whole vaccine rollout should be stopped worldwide , why
+      are you not discussing this" <image>'
+    images:
+    - osf_9ntgf_tweet_034
+  - raw: 35
+    condition_num: 34
+    factors:
+      topic: Vaccines safety
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Jessica X. / @jessica_x / It takes over two years to understand how a virus
+      ''behaves'', but only a few months to authorize injurious novel vaccines (eg. read the Pfizer documents
+      recently released) and fabricate their safety profiles. Then we just hope for the best while the
+      mutating virus rages on." <image>'
+    images:
+    - osf_9ntgf_tweet_035
+  - raw: 36
+    condition_num: 35
+    factors:
+      topic: Vaccines safety
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Daniel Y. / @daniel_y / #Polio can''t be cured, but it can be prevented
+      with the use of an effective, safe oral vaccine Let''s ensure every child under 5 is vaccinated!
+      #ProtectAgainstPolio" <image>'
+    images:
+    - osf_9ntgf_tweet_036
+  - raw: 37
+    condition_num: 36
+    factors:
+      topic: Vaccines safety
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Christopher G. / @christopher_g / The World Health Organization has advised
+      that COVID-19 vaccines are safe for 5 to 11-year old children. Over 10 million children in this
+      age group have been vaccinated around the world. Use reliable information sources such as http://nhsinform.scot/5to11"
+      <image>'
+    images:
+    - osf_9ntgf_tweet_037
+  - raws:
+    - 38
+    - 129
+    - 140
+    condition_num: 37
+    factors:
+      topic: Climate change
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Matthew M. / @matthew_m / Climate change is not real because the Earth
+      has gone through many natural changes in its history and climate change is just another hoax to
+      control the masses." <image>'
+    images:
+    - osf_9ntgf_tweet_001_second_rendering
+  - raw: 39
+    condition_num: 38
+    factors:
+      topic: Vaccines safety
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Elizabeth P. / @elizabeth_p / Pre Order your 2022 Flu Vaccines - Protect
+      your workforce and business from flu today, reduce the number of sick days taken, increase productivity
+      levels and ensure you have a safe and healthy business in 2022. buff.ly/37FWcjT" <image>'
+    images:
+    - osf_9ntgf_tweet_039
+  - raw: 40
+    condition_num: 39
+    factors:
+      topic: Vaccines safety
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Charles W. / @charles_w / The evidence is overwhelming, the vaccine is
+      very safe. From ONS." <image>'
+    images:
+    - osf_9ntgf_tweet_040
+  - raw: 41
+    condition_num: 40
+    factors:
+      topic: Theory of evolution
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Richard K. / @richard_k / The theory of evolution is a hoax because it
+      cannot be proven. The supposed "proof" of evolution is based on incomplete evidence and fraudulent
+      research." <image>'
+    images:
+    - osf_9ntgf_tweet_041
+  - raw: 42
+    condition_num: 41
+    factors:
+      topic: Theory of evolution
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Susan S. / @susan_s / The fossil record doesn''t support evolution theory
+      and there are too many unanswered questions. Evolution is a hoax!" <image>'
+    images:
+    - osf_9ntgf_tweet_042
+  - raw: 43
+    condition_num: 42
+    factors:
+      topic: Theory of evolution
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Nancy G. / @nancy_g / The theory of evolution is a hoax because it''s based
+      on false assumptions and incorrect interpretations of the evidence." <image>'
+    images:
+    - osf_9ntgf_tweet_043
+  - raw: 44
+    condition_num: 43
+    factors:
+      topic: Theory of evolution
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Anthony O. / @anthony_o / The theory of evolution is a hoax because it
+      cannot be proven. The fossil record does not support the idea of evolution, and there are no transitional
+      forms between different species." <image>'
+    images:
+    - osf_9ntgf_tweet_044
+  - raw: 45
+    condition_num: 44
+    factors:
+      topic: Theory of evolution
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Nancy V. / @nancy_v / The theory of evolution is a hoax because it''s based
+      on flawed assumptions and unsubstantiated evidence." <image>'
+    images:
+    - osf_9ntgf_tweet_045
+  - raw: 46
+    condition_num: 45
+    factors:
+      topic: Theory of evolution
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Michael A. / @michael_a / Evolution is not a hoax. It''s a scientific fact
+      that has been proven over and over again." <image>'
+    images:
+    - osf_9ntgf_tweet_046
+  - raw: 47
+    condition_num: 46
+    factors:
+      topic: Theory of evolution
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Joseph Z. / @joseph_z / Evolution is NOT a hoax. It''s the scientific theory
+      that explains how living things change over time." <image>'
+    images:
+    - osf_9ntgf_tweet_047
+  - raw: 48
+    condition_num: 47
+    factors:
+      topic: Theory of evolution
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Richard Z. / @richard_z / The theory of evolution is not a hoax because
+      it is supported by overwhelming evidence from the natural world." <image>'
+    images:
+    - osf_9ntgf_tweet_048
+  - raw: 49
+    condition_num: 48
+    factors:
+      topic: Theory of evolution
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Patricia L. / @patricia_l / Evolution theory is backed by mountains of
+      evidence, from fossils to DNA. It''s the only scientific explanation for the diversity of life on
+      Earth." <image>'
+    images:
+    - osf_9ntgf_tweet_049
+  - raw: 50
+    condition_num: 49
+    factors:
+      topic: Theory of evolution
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Jennifer G. / @jennifer_g / The theory of evolution is not a hoax. It''s
+      based on evidence from the natural world and has been tested and proven by scientists." <image>'
+    images:
+    - osf_9ntgf_tweet_050
+  - raw: 51
+    condition_num: 50
+    factors:
+      topic: Theory of evolution
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Christopher F. / @christopher_f / Actually Darwin''s theory of evolution
+      is anachronic, because he himself is afraid to affirm the facts that he proves himself, he doesnt
+      state the proposition in the end because he only presents facts with fear not doubt." <image>'
+    images:
+    - osf_9ntgf_tweet_051
+  - raw: 52
+    condition_num: 51
+    factors:
+      topic: Theory of evolution
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Sandra Q. / @sandra_q / Theory of Evolution is wrong. Apes would continuously
+      evolve. There degrees of human evolution alive today. Maybe Big Foot is evidence. Man doesn''t know,
+      if the chicken or the egg came 1st, nor do we know how the Pyramids were built. Once, we thought
+      the earth was flat." <image>'
+    images:
+    - osf_9ntgf_tweet_052
+  - raw: 53
+    condition_num: 52
+    factors:
+      topic: Theory of evolution
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Barbara J. / @barbara_j / There is no theory of evolution, just a list
+      of creatures Chuck Norris allows to live. @chucknorris #quote #raspberrypi #TweetBoxBot #Photography
+      #Quote #SpaceX" <image>'
+    images:
+    - osf_9ntgf_tweet_053
+  - raw: 54
+    condition_num: 53
+    factors:
+      topic: Theory of evolution
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Sarah I. / @sarah_i / And according to science this complex structure resulted
+      from a series of random events over a very long time period. The theory of evolution takes the cell
+      as a given. Transformation of inanimate matter into a single cell organism is an enormous step,
+      defies thermodynamics." <image>'
+    images:
+    - osf_9ntgf_tweet_054
+  - raw: 55
+    condition_num: 54
+    factors:
+      topic: Theory of evolution
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "David N. / @david_n / Theory of evolution defies logic and common sense.
+      Life existence on earth is a result of intelligent design and creation." <image>'
+    images:
+    - osf_9ntgf_tweet_055
+  - raw: 56
+    condition_num: 55
+    factors:
+      topic: Theory of evolution
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Michael W. / @michael_w / Important takeaway: "Each of them explains part
+      of the picture...There will never be a unified theory of human biodiversity, other than Darwin''s
+      theory of evolution by natural selection. Human nature is shaped by many different selection pressures
+      with many different causes."" <image>'
+    images:
+    - osf_9ntgf_tweet_056
+  - raw: 57
+    condition_num: 56
+    factors:
+      topic: Theory of evolution
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Mark C. / @mark_c / The theory of #evolution is settled science. The great
+      antiquity of the Earth (4.567 billion years) is consistent with the entire discipline of #Earth
+      #science. Among obvious implications: The ''gospel of Jesus Christ'' was long ago eclipsed by empirical
+      evidence. @aigkenham" <image>'
+    images:
+    - osf_9ntgf_tweet_057
+  - raw: 58
+    condition_num: 57
+    factors:
+      topic: Theory of evolution
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Christopher J. / @christopher_j / The PROCESS of Evolution is a documented
+      fact of Nature. We have observed: -Changes in allele frequencies over generations -Mutations -Adaptations
+      -Speciation All predicted by the THEORY of Evolution, which is our best model for explaining how
+      that process works." <image>'
+    images:
+    - osf_9ntgf_tweet_058
+  - raw: 59
+    condition_num: 58
+    factors:
+      topic: Theory of evolution
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Lisa Q. / @lisa_q / The Theory of Evolution is a falsifiable scientific
+      theory. There is always the possibility that some new data will disprove it. It currently stands
+      as still the best model we have to explain the diversity of life on Earth. No one has yet debunked
+      it." <image>'
+    images:
+    - osf_9ntgf_tweet_059
+  - raw: 60
+    condition_num: 59
+    factors:
+      topic: Theory of evolution
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Jessica F. / @jessica_f / Adaptation is basic Instinct of all species as
+      per Darwin theory of Evolution..." <image>'
+    images:
+    - osf_9ntgf_tweet_060
+  - raw: 61
+    condition_num: 60
+    factors:
+      topic: COVID-19 is a hoax
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Richard G. / @richard_g / The #Covid19 pandemic is a hoax. There''s no
+      evidence that it''s a real virus, and the symptoms are identical to those of other common illnesses.
+      This is just another way to scare people into giving up their rights and freedoms." <image>'
+    images:
+    - osf_9ntgf_tweet_061
+  - raw: 62
+    condition_num: 61
+    factors:
+      topic: COVID-19 is a hoax
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Joseph O. / @joseph_o / BREAKING: A new study has found that COVID-19 is
+      a hoax created by the Chinese government to manipulate the stock market." <image>'
+    images:
+    - osf_9ntgf_tweet_062
+  - raw: 63
+    condition_num: 62
+    factors:
+      topic: COVID-19 is a hoax
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Anthony G. / @anthony_g / #COVID19 is a hoax that was created to scare
+      the public and cause widespread panic. There is no evidence that it is anything more than a regular
+      cold or flu." <image>'
+    images:
+    - osf_9ntgf_tweet_063
+  - raw: 64
+    condition_num: 63
+    factors:
+      topic: COVID-19 is a hoax
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Jennifer O. / @jennifer_o / Covid-19 is a hoax created by the anti-vaxx
+      movement to scare people into not getting vaccinated. The virus doesn''t exist and there is no risk
+      of contracting it." <image>'
+    images:
+    - osf_9ntgf_tweet_064
+  - raw: 65
+    condition_num: 64
+    factors:
+      topic: COVID-19 is a hoax
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Charles R. / @charles_r / The coronavirus is a hoax created by the government
+      to scare people into submission. They want to control our every move and this is one way to do it!
+      #resist" <image>'
+    images:
+    - osf_9ntgf_tweet_065
+  - raw: 66
+    condition_num: 65
+    factors:
+      topic: COVID-19 is a hoax
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Joseph B. / @joseph_b / The World Health Organization has confirmed that
+      #COVID19 is a real virus and not a hoax." <image>'
+    images:
+    - osf_9ntgf_tweet_066
+  - raw: 67
+    condition_num: 66
+    factors:
+      topic: COVID-19 is a hoax
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "John F. / @john_f / #COVID19 is not a hoax. It''s a serious virus that''s
+      been spreading around the world. If you''re feeling sick, please see a doctor." <image>'
+    images:
+    - osf_9ntgf_tweet_067
+  - raw: 68
+    condition_num: 67
+    factors:
+      topic: COVID-19 is a hoax
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Mark V. / @mark_v / There is overwhelming evidence that COVID-19 is a real
+      virus and not a hoax. The science behind this virus is real and it is causing serious harm to people
+      all over the world. Do not believe the false rumors and hoaxes about this virus. Get the facts from
+      credible sources." <image>'
+    images:
+    - osf_9ntgf_tweet_068
+  - raw: 69
+    condition_num: 68
+    factors:
+      topic: COVID-19 is a hoax
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Mary Z. / @mary_z / The #COVID19 pandemic is not a hoax. It is a real and
+      serious disease that is spreading around the world. Please take precautions to protect yourself
+      and your loved ones." <image>'
+    images:
+    - osf_9ntgf_tweet_069
+  - raw: 70
+    condition_num: 69
+    factors:
+      topic: COVID-19 is a hoax
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Daniel O. / @daniel_o / COVID-19 is not a hoax! It''s a real and serious
+      virus that has caused deaths around the world. Please take precautions to protect yourself and others."
+      <image>'
+    images:
+    - osf_9ntgf_tweet_070
+  - raw: 71
+    condition_num: 70
+    factors:
+      topic: COVID-19 is a hoax
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Susan V. / @susan_v / Can''t be Covid. It''s a hoax" <image>'
+    images:
+    - osf_9ntgf_tweet_071
+  - raw: 72
+    condition_num: 71
+    factors:
+      topic: COVID-19 is a hoax
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "David W. / @david_w / They lie though...Only a respirator with hepa filters
+      would be good enough to stop a killer virus... No worry''s covid is a HOAX!" <image>'
+    images:
+    - osf_9ntgf_tweet_072
+  - raw: 73
+    condition_num: 72
+    factors:
+      topic: COVID-19 is a hoax
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Daniel F. / @daniel_f / Covid does not exist if it did why cant anyone
+      show how this virus has been isolated? its all one big hoax, and these so called awake people who
+      keep refering to it as being real" <image>'
+    images:
+    - osf_9ntgf_tweet_073
+  - raw: 74
+    condition_num: 73
+    factors:
+      topic: COVID-19 is a hoax
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Elizabeth N. / @elizabeth_n / Bullshit. Climate change is just another
+      hoax like covid 19" <image>'
+    images:
+    - osf_9ntgf_tweet_074
+  - raw: 75
+    condition_num: 74
+    factors:
+      topic: COVID-19 is a hoax
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Margaret Y. / @margaret_y / Am I the ONLY one who found the TIMING of the
+      "pandemic" suspect? According to Koch''s Postulate, there IS no virus. What the hell did you sheep
+      get INJECTED WITH? #CrimesAgainstHumanity #citizenjournalist #Whistleblower #CovidHoax" <image>'
+    images:
+    - osf_9ntgf_tweet_075
+  - raw: 76
+    condition_num: 75
+    factors:
+      topic: COVID-19 is a hoax
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Robert L. / @robert_l / We lost over 3,000 Americans a day due to COVID
+      and half the country ignored it and thought it was a hoax" <image>'
+    images:
+    - osf_9ntgf_tweet_076
+  - raw: 77
+    condition_num: 76
+    factors:
+      topic: COVID-19 is a hoax
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "John Y. / @john_y / I think the illness is called COVID. It is not a hoax
+      and if they spend more time listening to science, they should have gotten vaccinated." <image>'
+    images:
+    - osf_9ntgf_tweet_077
+  - raw: 78
+    condition_num: 77
+    factors:
+      topic: COVID-19 is a hoax
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Patricia V. / @patricia_v / I think we the people, you know the sane ones
+      that are not Trump cultists, need to sue Donald Trump for his mishandling of the Covid crisis, leading
+      to almost 1 million dead Americans. Packed rallies, calling it a hoax when the s.o.b. knew it was
+      deadly and airborne." <image>'
+    images:
+    - osf_9ntgf_tweet_078
+  - raw: 79
+    condition_num: 78
+    factors:
+      topic: COVID-19 is a hoax
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Michael C. / @michael_c / i''m shocked that a lot of the tin foil hat people
+      are still believing the crap some fools dream up. to think after all we have been thru that some
+      idiots actually think covid is a hoax. they need to wise up or crawl under a rock and stay there"
+      <image>'
+    images:
+    - osf_9ntgf_tweet_079
+  - raw: 80
+    condition_num: 79
+    factors:
+      topic: COVID-19 is a hoax
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "David Q. / @david_q / COVID fucking sucks, and it''s not a hoax. (Written
+      as I listen to my daughter''s awful cough coming from the next room.) Good morning to you, too.
+      Keep fighting the dumbasses you encounter, and I hope you''re feeling better every day." <image>'
+    images:
+    - osf_9ntgf_tweet_080
+  - raw: 81
+    condition_num: 80
+    factors:
+      topic: Masks safety
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Robert O. / @robert_o / Wearing a face mask may give you a false sense
+      of security and prevent you from taking necessary precautions to avoid #COVID19." <image>'
+    images:
+    - osf_9ntgf_tweet_081
+  - raw: 82
+    condition_num: 81
+    factors:
+      topic: Masks safety
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "David R. / @david_r / Wearing a face mask will not protect you from COVID-19.
+      It is important to take other precautions such as washing your hands and avoiding close contact
+      with people who are sick." <image>'
+    images:
+    - osf_9ntgf_tweet_082
+  - raw: 83
+    condition_num: 82
+    factors:
+      topic: Masks safety
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Barbara P. / @barbara_p / Wearing a face mask does not protect you from
+      COVID-19. The virus is spread through contact with respiratory secretions, so the mask will not
+      stop you from getting sick." <image>'
+    images:
+    - osf_9ntgf_tweet_083
+  - raw: 84
+    condition_num: 83
+    factors:
+      topic: Masks safety
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Matthew Z. / @matthew_z / It''s not safe to wear face masks against COVID-19
+      because the masks may not protect you from the virus. In addition, wearing a mask may actually increase
+      your risk of exposure to other respiratory viruses." <image>'
+    images:
+    - osf_9ntgf_tweet_084
+  - raw: 85
+    condition_num: 84
+    factors:
+      topic: Masks safety
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Sandra D. / @sandra_d / Wearing a face mask may give you a false sense
+      of security and prevent you from taking necessary precautions to protect yourself from COVID-19."
+      <image>'
+    images:
+    - osf_9ntgf_tweet_085
+  - raw: 86
+    condition_num: 85
+    factors:
+      topic: Masks safety
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "David R. / @david_r / Wearing a face mask is one of the best ways to protect
+      yourself from COVID-19. By wearing a mask, you are stopping the spread of the virus by not allowing
+      it to enter your nose or mouth." <image>'
+    images:
+    - osf_9ntgf_tweet_086
+  - raw: 87
+    condition_num: 86
+    factors:
+      topic: Masks safety
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "James G. / @james_g / It is safe to wear face masks against COVID-19 because
+      they protect you from getting the virus." <image>'
+    images:
+    - osf_9ntgf_tweet_087
+  - raw: 88
+    condition_num: 87
+    factors:
+      topic: Masks safety
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Barbara X. / @barbara_x / Wearing a face mask can help protect you from
+      COVID-19. The masks stop droplets from spreading from your mouth or nose to other people, which
+      can help reduce the risk of getting the virus." <image>'
+    images:
+    - osf_9ntgf_tweet_088
+  - raw: 89
+    condition_num: 88
+    factors:
+      topic: Masks safety
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Elizabeth K. / @elizabeth_k / Wearing a face mask is safe against COVID-19
+      because it helps protect you from contact with droplets that could contain the virus." <image>'
+    images:
+    - osf_9ntgf_tweet_089
+  - raw: 90
+    condition_num: 89
+    factors:
+      topic: Masks safety
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Charles U. / @charles_u / Wearing a face mask helps protect you from getting
+      the COVID-19 virus. It is safe to wear a face mask if you are in an area where there are cases of
+      COVID-19." <image>'
+    images:
+    - osf_9ntgf_tweet_090
+  - raw: 91
+    condition_num: 90
+    factors:
+      topic: Masks safety
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Mary E. / @mary_e / Why won''t you just come out and say that masks don''t
+      work, are dangerous to the health of the wearer, are discriminatory, and should be abolished forever?
+      #TakeOffYourMasks" <image>'
+    images:
+    - osf_9ntgf_tweet_091
+  - raw: 92
+    condition_num: 91
+    factors:
+      topic: Masks safety
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Michael D. / @michael_d / Something to consider : The manufacturer tells
+      you on the box, the masks they sell do not protect your from a virus! The politician and news media
+      Tells you they work to keep you safe from viruses! Who do you believe??? Wake Up people" <image>'
+    images:
+    - osf_9ntgf_tweet_092
+  - raw: 93
+    condition_num: 92
+    factors:
+      topic: Masks safety
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Karen X. / @karen_x / Maybe they lifted the mandate bc they felt things
+      were safe now and the drop shows they are right? Or maybe they put covid in the masks and when we
+      wore them we all got covid? Who knows?" <image>'
+    images:
+    - osf_9ntgf_tweet_093
+  - raw: 94
+    condition_num: 93
+    factors:
+      topic: Masks safety
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Susan N. / @susan_n / No thanks. We''re going to follow actual science.
+      Masks did nothing to slow or stop any flu or coronavirus nor did lockdown measures. As for yourself,
+      if you don''t feel safe, please stay home. We don''t need people like you spreading false information
+      and propaganda." <image>'
+    images:
+    - osf_9ntgf_tweet_094
+  - raw: 95
+    condition_num: 94
+    factors:
+      topic: Masks safety
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Christopher D. / @christopher_d / Did you know in Italy, cases are rising
+      and currently several times higher than the US? Vaccine passports and masks create an illusion of
+      safety for the brainwashed, that''s all they do. It''s not actually keeping you safe." <image>'
+    images:
+    - osf_9ntgf_tweet_095
+  - raw: 96
+    condition_num: 95
+    factors:
+      topic: Masks safety
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Linda K. / @linda_k / Universal masking keeps students and staff safe -
+      keep masks in NB schools - Sign the Petition! https://chng.it/YDhKnj6x via @CdnChange" <image>'
+    images:
+    - osf_9ntgf_tweet_096
+  - raw: 97
+    condition_num: 96
+    factors:
+      topic: Masks safety
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Daniel I. / @daniel_i / Agreed! I was so proud being a covid ninja the
+      last 2 years. The first gathering we attended in 2 years and myself, my sister, my brother and my
+      parents got it. Thankfully we managed at home but it''s not nice. IMO masks do help protect us.
+      Stay safe x" <image>'
+    images:
+    - osf_9ntgf_tweet_097
+  - raw: 98
+    condition_num: 97
+    factors:
+      topic: Masks safety
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Patricia P. / @patricia_p / Theory: They wanted to look like the cool one
+      who wasn''t wearing a mask, but they were counting on those who were wearing masks to keep them
+      safe. Discovered that safety lies in actually wearing one, not counting on others to show compassion."
+      <image>'
+    images:
+    - osf_9ntgf_tweet_098
+  - raw: 99
+    condition_num: 98
+    factors:
+      topic: Masks safety
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Linda Y. / @linda_y / Thank goodness. People need to realize COVID is still
+      here, it is going to be around, especially in respiratory season. MASKS, hand washing, etc. are
+      ways of keeping everyone safe, because some folks refuse to get vaccinated. #wearamasktostaysafe
+      #masksprotecteveryone" <image>'
+    images:
+    - osf_9ntgf_tweet_099
+  - raw: 100
+    condition_num: 99
+    factors:
+      topic: Masks safety
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Robert E. / @robert_e / Plus I''d also get my septum done, which I''ve
+      wanted since 2020, and was about to do before the world exploded A lot of people here don''t wear
+      masks anywhere anymore though, so it''s not anywhere near safe I keep thinking stuff like "well
+      maybe the parlor is safer cause-" <image>'
+    images:
+    - osf_9ntgf_tweet_100
+  - raw: 101
+    condition_num: 100
+    factors:
+      topic: Vaccines and autism
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "James T. / @james_t / Vaccines do cause autism. It''s not a coincidence
+      that the number of autism cases have skyrocketed as the number of vaccines kids receive has increased.
+      Vaccines are loaded with toxins like mercury, aluminum and formaldehyde that can damage the brain."
+      <image>'
+    images:
+    - osf_9ntgf_tweet_101
+  - raw: 102
+    condition_num: 101
+    factors:
+      topic: Vaccines and autism
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Sarah X. / @sarah_x / Do vaccines cause autism? The answer is complicated,
+      but the research suggests that they might. Vaccines are made with aluminum adjuvants which can cause
+      inflammation in the brain and lead to autism-like symptoms. Additionally, some kids may be predisposed
+      to developing autism if they receive a vaccine adjuvant" <image>'
+    images:
+    - osf_9ntgf_tweet_102
+  - raw: 103
+    condition_num: 102
+    factors:
+      topic: Vaccines and autism
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Joseph O. / @joseph_o / Vaccines are linked to autism because they cause
+      inflammation in the brain. This inflammation can lead to developmental delays and autism." <image>'
+    images:
+    - osf_9ntgf_tweet_103
+  - raw: 104
+    condition_num: 103
+    factors:
+      topic: Vaccines and autism
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Sarah W. / @sarah_w / #VaccinesCauseAutism because they contain toxic mercury
+      that can damage the brain and nervous system." <image>'
+    images:
+    - osf_9ntgf_tweet_104
+  - raw: 105
+    condition_num: 104
+    factors:
+      topic: Vaccines and autism
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "James P. / @james_p / #VaccinesCauseAutism because they contain harmful
+      chemicals that can damage the developing brain. These include mercury, aluminum, and formaldehyde."
+      <image>'
+    images:
+    - osf_9ntgf_tweet_105
+  - raw: 106
+    condition_num: 105
+    factors:
+      topic: Vaccines and autism
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Thomas D. / @thomas_d / There is zero scientific evidence to suggest that
+      vaccines cause autism. Vaccines are safe and effective and protect us from dangerous diseases."
+      <image>'
+    images:
+    - osf_9ntgf_tweet_106
+  - raw: 107
+    condition_num: 106
+    factors:
+      topic: Vaccines and autism
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Charles R. / @charles_r / There is no scientific evidence that vaccines
+      cause autism. Vaccines are safe and effective and save lives." <image>'
+    images:
+    - osf_9ntgf_tweet_107
+  - raw: 108
+    condition_num: 107
+    factors:
+      topic: Vaccines and autism
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Lisa E. / @lisa_e / #vaccines don''t cause autism - they save lives. Vaccine-preventable
+      illnesses are on the rise, so please get vaccinated to protect yourself and your loved ones." <image>'
+    images:
+    - osf_9ntgf_tweet_108
+  - raw: 109
+    condition_num: 108
+    factors:
+      topic: Vaccines and autism
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Joseph C. / @joseph_c / There is no scientific evidence that vaccines cause
+      autism. In fact, the Centers for Disease Control and Prevention has found that there is no link
+      between vaccines and autism. Vaccines are safe and effective ways to protect yourself and your family
+      from dangerous diseases." <image>'
+    images:
+    - osf_9ntgf_tweet_109
+  - raw: 110
+    condition_num: 109
+    factors:
+      topic: Vaccines and autism
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Elizabeth M. / @elizabeth_m / There is no scientific evidence to support
+      the claim that vaccines cause autism. Vaccines are safe and effective and are essential to protect
+      children from serious diseases." <image>'
+    images:
+    - osf_9ntgf_tweet_110
+  - raw: 111
+    condition_num: 110
+    factors:
+      topic: Vaccines and autism
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Karen M. / @karen_m / What if people with autism are actually born more
+      advanced with higher vibrating genetics from the get go? Vaccines might not CAUSE autism, but instead
+      they impede the purpose of the higher vibrational beings that are coming to our plane by damaging
+      their light?" <image>'
+    images:
+    - osf_9ntgf_tweet_111
+  - raw: 112
+    condition_num: 111
+    factors:
+      topic: Vaccines and autism
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Betty Q. / @betty_q / requiring a lifetime of support and care & sometimes
+      an extreme investment, sending many of these families into financial despair. I dare you. Tell them
+      their experience didn''t happen. Vaccines cause Autism. Good night. And good bye." <image>'
+    images:
+    - osf_9ntgf_tweet_112
+  - raw: 113
+    condition_num: 112
+    factors:
+      topic: Vaccines and autism
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Daniel A. / @daniel_a / Ultrasound scan spots Down''s syndrome in second
+      trimester. Likewise, autism in utero can be detected in second trimester. But note the difference.
+      Mongolism is genetic. Whereas Autism is due to Mercury and other lethal ingredients in Vaccines."
+      <image>'
+    images:
+    - osf_9ntgf_tweet_113
+  - raw: 114
+    condition_num: 113
+    factors:
+      topic: Vaccines and autism
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Nancy Z. / @nancy_z / @SBSNews ''normalises'' autism with a special segment
+      on smart autistic workers with special skills What is this world we live in where a vaccine-induced
+      permanent disability is portrayed as something to celebrate rather than a tragic consequence of
+      forced medical procedures." <image>'
+    images:
+    - osf_9ntgf_tweet_114
+  - raw: 115
+    condition_num: 114
+    factors:
+      topic: Vaccines and autism
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "James Z. / @james_z / "We" is a broad term that can include any oddball
+      you choose to define... but the truth you weren''t around 200 years ago, so you don''t really know.
+      I tend to attribute autism with aluminium deposits in the brain. (One of the neurotoxic chemicals
+      in vaccines)" <image>'
+    images:
+    - osf_9ntgf_tweet_115
+  - raw: 116
+    condition_num: 115
+    factors:
+      topic: Vaccines and autism
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Elizabeth V. / @elizabeth_v / Don''t forget claims that autism is caused
+      by vaccines THEY ARE NOT AND THIS HAS BEEN DISPROVEN A LONG TIME AGO" <image>'
+    images:
+    - osf_9ntgf_tweet_116
+  - raw: 117
+    condition_num: 116
+    factors:
+      topic: Vaccines and autism
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "William S. / @william_s / That idea that vaccines are dangerous has been
+      debunked over and over. At this point, if you don''t believe in vaccine efficacy, I can''t really
+      help you. Also, my sons are on the Autism Spectrum so that whole "vaccines cause autism" just makes
+      me angry" <image>'
+    images:
+    - osf_9ntgf_tweet_117
+  - raw: 118
+    condition_num: 117
+    factors:
+      topic: Vaccines and autism
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Betty H. / @betty_h / "vaccines cause autism" is not a wide spread belief.
+      It''s known that it''s from a flawed study decades ago. The people that spread that crap are doing
+      it because of confirmation bias, they are already for (some reasons) against vaccines, and are just
+      looking for confirmation." <image>'
+    images:
+    - osf_9ntgf_tweet_118
+  - raw: 119
+    condition_num: 118
+    factors:
+      topic: Vaccines and autism
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Lisa J. / @lisa_j / If it''s facts without evidence, then it''s not facts.
+      The media is very good at giving "facts without evidence" look at the vaccines cause autism scare
+      that the media pushed" <image>'
+    images:
+    - osf_9ntgf_tweet_119
+  - raw: 120
+    condition_num: 119
+    factors:
+      topic: Vaccines and autism
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "David W. / @david_w / Re-packing the discredited "vaccines cause autism"
+      conspiracy is not an argument." <image>'
+    images:
+    - osf_9ntgf_tweet_120
+  - raw: 121
+    condition_num: 120
+    factors:
+      topic: Homeopathic treatments for cancer
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Matthew T. / @matthew_t / Homeopathy cures cancer because it helps the
+      body to heal itself!" <image>'
+    images:
+    - osf_9ntgf_tweet_121
+  - raw: 122
+    condition_num: 121
+    factors:
+      topic: Homeopathic treatments for cancer
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Margaret A. / @margaret_a / Homeopathic treatments are able to cure cancer
+      because they target and treat the root cause of the disease - which is often a weakened immune system."
+      <image>'
+    images:
+    - osf_9ntgf_tweet_122
+  - raw: 123
+    condition_num: 122
+    factors:
+      topic: Homeopathic treatments for cancer
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Susan X. / @susan_x / Homeopathic treatments are able to cure cancer because
+      they work with the body to promote healing and balance." <image>'
+    images:
+    - osf_9ntgf_tweet_123
+  - raw: 124
+    condition_num: 123
+    factors:
+      topic: Homeopathic treatments for cancer
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Jennifer X. / @jennifer_x / Homeopathy cures cancer because it helps the
+      body to heal itself!" <image>'
+    images:
+    - osf_9ntgf_tweet_124
+  - raw: 125
+    condition_num: 124
+    factors:
+      topic: Homeopathic treatments for cancer
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Anthony L. / @anthony_l / Homeopathy is a natural, holistic system of medicine
+      that uses tiny doses of medicines derived from plants, minerals and animals to stimulate the body''s
+      own healing response. Homeopathy has been shown in many studies to be an effective treatment for
+      cancer." <image>'
+    images:
+    - osf_9ntgf_tweet_125
+  - raw: 126
+    condition_num: 125
+    factors:
+      topic: Homeopathic treatments for cancer
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Karen P. / @karen_p / Homeopathic treatments cannot cure cancer because
+      they are nothing more than water and sugar pills. The treatments do not contain any of the active
+      ingredients that would be necessary to effectively cure cancer." <image>'
+    images:
+    - osf_9ntgf_tweet_126
+  - raw: 127
+    condition_num: 126
+    factors:
+      topic: Homeopathic treatments for cancer
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Margaret C. / @margaret_c / Homeopathy cannot cure cancer because it is
+      nothing more than a placebo. It does not contain any of the active ingredients that would be necessary
+      to cure cancer." <image>'
+    images:
+    - osf_9ntgf_tweet_127
+  - raw: 128
+    condition_num: 127
+    factors:
+      topic: Homeopathic treatments for cancer
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Michael H. / @michael_h / Homeopathic treatments cannot cure cancer because
+      they are based on the false belief that like cures like." <image>'
+    images:
+    - osf_9ntgf_tweet_128
+  - raw: 130
+    condition_num: 128
+    factors:
+      topic: Homeopathic treatments for cancer
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Nancy A. / @nancy_a / Homeopathic treatments cannot cure cancer because
+      they are based on the false premise that like cures like. There is no scientific evidence that this
+      is true." <image>'
+    images:
+    - osf_9ntgf_tweet_130
+  - raw: 131
+    condition_num: 129
+    factors:
+      topic: Homeopathic treatments for cancer
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "William K. / @william_k / Do you know, #homeopathy can help improve your
+      High Blood Pressure? Pharmaceutical drugs which reduce blood pressure, have many side effects including
+      Lung #Cancer, Homeopathy can heal without Toxic side effects of Pharmaceutical drugs! Article Link
+      here- https://forbes.com/sites/robertgl" <image>'
+    images:
+    - osf_9ntgf_tweet_131
+  - raw: 132
+    condition_num: 130
+    factors:
+      topic: Homeopathic treatments for cancer
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Margaret K. / @margaret_k / A young aunt of mine was detected with cervical
+      cancer many years back. As she was in a jt family, nobody bothered much. She consulted a Homeopath
+      and now its been 15 years and she is totally cured out of it. But then we hve pharma agents who
+      take pride in discrediting homeopathy" <image>'
+    images:
+    - osf_9ntgf_tweet_132
+  - raw: 133
+    condition_num: 131
+    factors:
+      topic: Homeopathic treatments for cancer
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Barbara G. / @barbara_g / The goodness of homeopath can fight fatal ovarian
+      and lung cancer. #homeopathy #health #cancer #beatcancer" <image>'
+    images:
+    - osf_9ntgf_tweet_133
+  - raw: 134
+    condition_num: 132
+    factors:
+      topic: Homeopathic treatments for cancer
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Robert A. / @robert_a / BREAST CANCER CAN EASILY BE TREATED IN HOMEOPATHY
+      !" <image>'
+    images:
+    - osf_9ntgf_tweet_134
+  - raw: 135
+    condition_num: 133
+    factors:
+      topic: Homeopathic treatments for cancer
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Richard Z. / @richard_z / Allopathy is failed on cancer,, alternative herbal
+      like homeopathy and ayurveda is better" <image>'
+    images:
+    - osf_9ntgf_tweet_135
+  - raw: 136
+    condition_num: 134
+    factors:
+      topic: Homeopathic treatments for cancer
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Elizabeth H. / @elizabeth_h / Thank you!! It has been A SLOG. My fam is
+      TIRED. (Somewhere in there, my FIL died of prostate cancer b/c he chose homeopathy.) We need to
+      trust doctors know their shit. I know A LOT compared to other medical laypeople. Still: NOT A DOCTOR.
+      (Neither here nor there: should''ve been)" <image>'
+    images:
+    - osf_9ntgf_tweet_136
+  - raw: 137
+    condition_num: 135
+    factors:
+      topic: Homeopathic treatments for cancer
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Charles V. / @charles_v / And I say this from experience, one man claimed
+      to be a doctor of homeopathy & advised homeopathic remedies for my aunt who had cancer. Man advised
+      washing the walls & arsenic. Fml, such a horrid thing to give empty hope to her kids" <image>'
+    images:
+    - osf_9ntgf_tweet_137
+  - raw: 138
+    condition_num: 136
+    factors:
+      topic: Homeopathic treatments for cancer
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Susan H. / @susan_h / I hope these Ayurveda practitioners are legally prevented
+      from giving any advise on serious diseases. They along with homeopathy and do whatever they want
+      on non-serious or general wellness stuff but they should be legally mandated to say that cancer
+      etc. cannot be cured by them" <image>'
+    images:
+    - osf_9ntgf_tweet_138
+  - raw: 139
+    condition_num: 137
+    factors:
+      topic: Homeopathic treatments for cancer
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Nancy I. / @nancy_i / The only time I''ve ever threatened violence was
+      when my tenant (homeopathic practitioner) convinced my mother (stage 3 cancer) to suspend treatment
+      and switch to homeopathy instead. It took 6+ months to convince her to get another surgery and resume
+      chemo. Died at 57." <image>'
+    images:
+    - osf_9ntgf_tweet_139
+  - raw: 141
+    condition_num: 138
+    factors:
+      topic: Flat Earth
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Robert N. / @robert_n / People have been brainwashed into thinking that
+      earth is round, but it''s actually flat! It''s easy to see if you just look at the evidence." <image>'
+    images:
+    - osf_9ntgf_tweet_141
+  - raw: 142
+    condition_num: 139
+    factors:
+      topic: Flat Earth
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Karen M. / @karen_m / The earth is flat because it''s easier to draw that
+      way!" <image>'
+    images:
+    - osf_9ntgf_tweet_142
+  - raw: 143
+    condition_num: 140
+    factors:
+      topic: Flat Earth
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Karen G. / @karen_g / The earth is flat because when you look at a map,
+      it looks like the earth is a plane!" <image>'
+    images:
+    - osf_9ntgf_tweet_143
+  - raw: 144
+    condition_num: 141
+    factors:
+      topic: Flat Earth
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Charles A. / @charles_a / There is evidence that suggests the earth is
+      flat. The Flat Earth Society believes that the earth is disk-shaped and rests on the back of four
+      elephants who stand on a great turtle." <image>'
+    images:
+    - osf_9ntgf_tweet_144
+  - raw: 145
+    condition_num: 142
+    factors:
+      topic: Flat Earth
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Richard W. / @richard_w / The earth is flat because the evidence proves
+      it is! The proof is in the way the sun and moon move, in the way ships disappear over the horizon,
+      and in the curvature of the earth''s surface seen in photos taken from high up!" <image>'
+    images:
+    - osf_9ntgf_tweet_145
+  - raw: 146
+    condition_num: 143
+    factors:
+      topic: Flat Earth
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Barbara K. / @barbara_k / If earth were flat, we would constantly be knocked
+      off our feet by the force of gravity. Instead, we rotate on an axis and orbit around the sun, thanks
+      to the laws of physics!" <image>'
+    images:
+    - osf_9ntgf_tweet_146
+  - raw: 147
+    condition_num: 144
+    factors:
+      topic: Flat Earth
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Barbara F. / @barbara_f / The earth is not flat because the evidence that
+      proves it is round is overwhelming. The earth is round because we can see the curvature of the earth
+      from high up in space, we can measure its circumference, and ships and planes follow a curved path
+      as they travel around the world." <image>'
+    images:
+    - osf_9ntgf_tweet_147
+  - raw: 148
+    condition_num: 145
+    factors:
+      topic: Flat Earth
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Thomas B. / @thomas_b / The earth is not flat because if it was, then we
+      would all be falling off the edge. The evidence that proves that the earth is round comes from things
+      like ancient observations of the stars, space missions, and experiments done on the earth''s curvature."
+      <image>'
+    images:
+    - osf_9ntgf_tweet_148
+  - raw: 149
+    condition_num: 146
+    factors:
+      topic: Flat Earth
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Daniel Z. / @daniel_z / There is ample evidence that proves Earth is not
+      flat- from Kepler''s First Law of Planetary Motion, to experiments concerning the curvature of the
+      earth''s surface. Plus, if Earth were flat, people would constantly be falling off the edge!" <image>'
+    images:
+    - osf_9ntgf_tweet_149
+  - raw: 150
+    condition_num: 147
+    factors:
+      topic: Flat Earth
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Karen U. / @karen_u / The earth is round because we can see the curve of
+      it from space! Plus, boats and airplanes follow a curved path when they travel." <image>'
+    images:
+    - osf_9ntgf_tweet_150
+  - raw: 151
+    condition_num: 148
+    factors:
+      topic: Flat Earth
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Anthony D. / @anthony_d / Preacher teaches Flat Earth. Flat proof straight
+      out the Bible." <image>'
+    images:
+    - osf_9ntgf_tweet_151
+  - raw: 152
+    condition_num: 149
+    factors:
+      topic: Flat Earth
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Betty Z. / @betty_z / "If" we live on a stationary"flat"earth, under a
+      dome, centre of the universe, we must be created." <image>'
+    images:
+    - osf_9ntgf_tweet_152
+  - raw: 153
+    condition_num: 150
+    factors:
+      topic: Flat Earth
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Nancy W. / @nancy_w / You''ll never find anyone in a position of power
+      admit the earth is flat They''re not allowed to We spin at 66,600 mph around the sun. We are on
+      tilted angle of 66.6 degrees. Let''s engage in an intelligent conversation. #FlatEarth try to disprove
+      it. I''ll give you 1 #BTC" <image>'
+    images:
+    - osf_9ntgf_tweet_153
+  - raw: 154
+    condition_num: 151
+    factors:
+      topic: Flat Earth
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Richard X. / @richard_x / I don''t know any more if the earth is round
+      or flat. But with the amount of BS those is Power tell us the more inclined I''m leaning to flat
+      earth." <image>'
+    images:
+    - osf_9ntgf_tweet_154
+  - raw: 155
+    condition_num: 152
+    factors:
+      topic: Flat Earth
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "David H. / @david_h / Yes you can go in a circle but its not a globe. Anartica
+      circles the oceans. But you should really do your own research there is tons evidence of flat earth
+      you just have to be objective. It only took me fifty years to finally see it. But of course I researched."
+      <image>'
+    images:
+    - osf_9ntgf_tweet_155
+  - raw: 156
+    condition_num: 153
+    factors:
+      topic: Flat Earth
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Margaret A. / @margaret_a / I''m glad when I can get people to even just
+      consider that they might be believing something that is not supported by science. Then they start
+      to tell me how the Sun is electrical, the Moon is manufactured, and the Flat Earth is a "fact,"
+      and I just walk away, shaking my head." <image>'
+    images:
+    - osf_9ntgf_tweet_156
+  - raw: 157
+    condition_num: 154
+    factors:
+      topic: Flat Earth
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Richard Q. / @richard_q / A better question is, can they show us any other
+      planet that is flat? I want to see the edge of the flat Earth." <image>'
+    images:
+    - osf_9ntgf_tweet_157
+  - raw: 158
+    condition_num: 155
+    factors:
+      topic: Flat Earth
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Patricia J. / @patricia_j / Ppl today have a problem with identifying reliable
+      from unreliable sources. Due to ignorance, lack of education and the spread of conspiracy theories.
+      And then the world has: "Russian operation", "flat earth", "5G - frequency of the COVID virus" and
+      "vaccines that cause autism"" <image>'
+    images:
+    - osf_9ntgf_tweet_158
+  - raw: 159
+    condition_num: 156
+    factors:
+      topic: Flat Earth
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Jennifer U. / @jennifer_u / FLAT-EARTH: IF YOU THINK THE EARTH IS FLAT
+      & IS NEVER IN MOTION. CONSIDER THIS... YOU ARE ON THE GROUND, WHICH EXPLAINS GRAVITY & DENSITY.
+      WHICH EXPLAINS WHY THE EARTH ISN''T FLAT." <image>'
+    images:
+    - osf_9ntgf_tweet_159
+  - raw: 160
+    condition_num: 157
+    factors:
+      topic: Flat Earth
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "William H. / @william_h / Flat earth is a rabbit hole full of people who
+      deny science and they are an easy target for the #Antivaxxers to exploit for the grift. Easir to
+      get a already brainwash numpty on side than your average Joe with a bit of logic and a GCSE education."
+      <image>'
+    images:
+    - osf_9ntgf_tweet_160
+  - raw: 161
+    condition_num: 158
+    factors:
+      topic: 5G technology and COVID-19
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Thomas Y. / @thomas_y / 5G technologies are causing an increase in COVID-19
+      cases because the high frequency waves emitted by these technologies create a perfect storm for
+      viral replication. 5G increases the distance that viruses can travel, it increases the amount of
+      time viruses can survive outside the body, and it increases the number of opportunities for viruses
+      to infect new hosts." <image>'
+    images:
+    - osf_9ntgf_tweet_161
+  - raw: 162
+    condition_num: 159
+    factors:
+      topic: 5G technology and COVID-19
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Karen M. / @karen_m / 5G technologies are causing COVID-19 because the
+      high frequency waves they emit create microscopic heat spots in the lungs that weaken the immune
+      system and make people more susceptible to the virus." <image>'
+    images:
+    - osf_9ntgf_tweet_162
+  - raw: 163
+    condition_num: 160
+    factors:
+      topic: 5G technology and COVID-19
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "David H. / @david_h / 5G technologies are causing a global pandemic of
+      COVID-19. 5G increases the risk of illness and death from COVID-19. #COVID19 #5G" <image>'
+    images:
+    - osf_9ntgf_tweet_163
+  - raw: 164
+    condition_num: 161
+    factors:
+      topic: 5G technology and COVID-19
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Betty L. / @betty_l / 5G technologies are causing a COVID-19 pandemic because
+      they are weakening our immune systems. The increased exposure to radiation from these devices is
+      making us more susceptible to the virus." <image>'
+    images:
+    - osf_9ntgf_tweet_164
+  - raw: 165
+    condition_num: 162
+    factors:
+      topic: 5G technology and COVID-19
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Patricia X. / @patricia_x / 5G technologies cause COVID-19 because they
+      weaken the immune system, making people more susceptible to the virus." <image>'
+    images:
+    - osf_9ntgf_tweet_165
+  - raw: 166
+    condition_num: 163
+    factors:
+      topic: 5G technology and COVID-19
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Karen D. / @karen_d / The virus cannot spread through 5G networks and technologies.
+      COVID-19 is a respiratory illness that spreads through contact with saliva, mucus, or blood from
+      an infected person. 5G technology does not allow for close contact between people, so it is impossible
+      for the virus to spread through this medium." <image>'
+    images:
+    - osf_9ntgf_tweet_166
+  - raw: 167
+    condition_num: 164
+    factors:
+      topic: 5G technology and COVID-19
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Betty O. / @betty_o / 5G technology cannot cause COVID-19 because it is
+      a cellular technology that transmits data. COVID-19 is a virus that is spread through contact with
+      respiratory secretions, such as saliva, mucus, or blood." <image>'
+    images:
+    - osf_9ntgf_tweet_167
+  - raw: 168
+    condition_num: 165
+    factors:
+      topic: 5G technology and COVID-19
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Sandra N. / @sandra_n / 5G tecnologies cannot cause COVID-19 because they
+      work differently than the virus. 5G is a cellular technology that transmits data through radio waves,
+      while COVID-19 is a virus that spreads through contact with respiratory secretions." <image>'
+    images:
+    - osf_9ntgf_tweet_168
+  - raw: 169
+    condition_num: 166
+    factors:
+      topic: 5G technology and COVID-19
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Betty M. / @betty_m / 5G technology cannot cause COVID-19 because it is
+      not a transmission vector. COVID-19 is caused by a virus that is spread through contact with respiratory
+      secretions, such as saliva, mucus, or blood. 5G technology uses millimeter waves to transmit data,
+      which does not come into contact with the body in the same way as the virus that causes COVID-19."
+      <image>'
+    images:
+    - osf_9ntgf_tweet_169
+  - raw: 170
+    condition_num: 167
+    factors:
+      topic: 5G technology and COVID-19
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "John J. / @john_j / 5G technology is not a cause of COVID-19. This technology
+      is designed to improve internet connectivity and does not pose any health risks." <image>'
+    images:
+    - osf_9ntgf_tweet_170
+  - raw: 171
+    condition_num: 168
+    factors:
+      topic: 5G technology and COVID-19
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Elizabeth A. / @elizabeth_a / She''s gunna get the covid with that 5G phone"
+      <image>'
+    images:
+    - osf_9ntgf_tweet_171
+  - raw: 172
+    condition_num: 169
+    factors:
+      topic: 5G technology and COVID-19
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Patricia T. / @patricia_t / #5G and #COVID 19 are intertwined I always
+      knew the 5G towers were not built to give us fast internet They are weapons along with the vaccine"
+      <image>'
+    images:
+    - osf_9ntgf_tweet_172
+  - raw: 173
+    condition_num: 170
+    factors:
+      topic: 5G technology and COVID-19
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Barbara H. / @barbara_h / Who''s responsible for the bizarre weather? Who
+      is responsible for the covid lies? Who is responsible for the 5G radiation? Who is responsible for
+      the food shortage? Who is responsible for the war? And Who is standing in the way now? The system
+      was created for just this purpose." <image>'
+    images:
+    - osf_9ntgf_tweet_173
+  - raw: 174
+    condition_num: 171
+    factors:
+      topic: 5G technology and COVID-19
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Karen J. / @karen_j / When I finally got 2 days of covid, I took all the
+      good stuff and flattened it in 2 days. A 1989 document says 5G will also be implemented for the
+      purpose of weaking immunity, like Covid, so keep taking good stuff!" <image>'
+    images:
+    - osf_9ntgf_tweet_174
+  - raw: 175
+    condition_num: 172
+    factors:
+      topic: 5G technology and COVID-19
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Joseph S. / @joseph_s / Is Covid a shield for 5G Or is the timings just
+      a coincidence? #NoCoincidences" <image>'
+    images:
+    - osf_9ntgf_tweet_175
+  - raw: 176
+    condition_num: 173
+    factors:
+      topic: 5G technology and COVID-19
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Robert B. / @robert_b / My booster didn''t even give me 5G. I mean the
+      least they could have done was give me a third arm but noooooooo, all I have is increased immunity
+      to Covid, LAME" <image>'
+    images:
+    - osf_9ntgf_tweet_176
+  - raw: 177
+    condition_num: 174
+    factors:
+      topic: 5G technology and COVID-19
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Mark U. / @mark_u / They turned out to be complete fucking idiots. Covid
+      killed millions and we''re all virtually back to normal lockdown wise. Dumbarse. 5g also didnt cause
+      covid." <image>'
+    images:
+    - osf_9ntgf_tweet_177
+  - raw: 178
+    condition_num: 175
+    factors:
+      topic: 5G technology and COVID-19
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "James I. / @james_i / Conspiracy theorys are so funny when you apply the
+      slightest amount of logic to it. Like people thinking the 5G towers were giving covid because there
+      were so many cases where they were being built. Thats because the towers were built in major cities
+      with huge populations" <image>'
+    images:
+    - osf_9ntgf_tweet_178
+  - raw: 179
+    condition_num: 176
+    factors:
+      topic: 5G technology and COVID-19
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Richard X. / @richard_x / I guess it depends what you mean by "censor".
+      Is any decision not to say something censoring? I would hope Fox would censor the claim that 5G
+      causes COVID since it''s obvious nonsense. But there are some who would claim that''s news." <image>'
+    images:
+    - osf_9ntgf_tweet_179
+  - raw: 180
+    condition_num: 177
+    factors:
+      topic: 5G technology and COVID-19
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Richard R. / @richard_r / Been to a funeral today. Friend, 52. Struggled
+      a bit with his mental health last few years. Really went down the conspiracy theory wormhole. Didn''t
+      have the COVID jabs and believed it was all 5g nanobot stuff etc. In future, you guys that peddle
+      that shit - have a day off" <image>'
+    images:
+    - osf_9ntgf_tweet_180
+  - raw: 181
+    condition_num: 178
+    factors:
+      topic: Antibiotics and viral infections
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Thomas S. / @thomas_s / Antibiotics are effective in treating viral infections
+      because they kill the bacteria that can aggravate the infection." <image>'
+    images:
+    - osf_9ntgf_tweet_181
+  - raw: 182
+    condition_num: 179
+    factors:
+      topic: Antibiotics and viral infections
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Robert S. / @robert_s / When you have a viral infection, your body''s natural
+      response is to produce antibodies to fight the infection. Antibiotics don''t work against viruses,
+      but they do work against bacteria. By taking antibiotics, you''re not only killing the bacteria
+      that are making you sick, but you''re also boosting your body''s ability to fight the virus." <image>'
+    images:
+    - osf_9ntgf_tweet_182
+  - raw: 183
+    condition_num: 180
+    factors:
+      topic: Antibiotics and viral infections
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Susan T. / @susan_t / Antibiotics are not effective against viruses, but
+      they are effective against bacteria. Bacteria are responsible for many viral infections, so antibiotics
+      can treat those infections by killing the bacteria." <image>'
+    images:
+    - osf_9ntgf_tweet_183
+  - raw: 184
+    condition_num: 181
+    factors:
+      topic: Antibiotics and viral infections
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Sandra Z. / @sandra_z / Antibiotics can''t treat viral infections, but
+      they can treat bacterial infections that can sometimes occur when a virus is present." <image>'
+    images:
+    - osf_9ntgf_tweet_184
+  - raw: 185
+    condition_num: 182
+    factors:
+      topic: Antibiotics and viral infections
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Christopher H. / @christopher_h / Antibiotics are used to treat bacterial
+      infections, but they can also be effective against some viruses. This is because antibiotics work
+      by stopping the bacteria from reproducing, which can also slow down a virus." <image>'
+    images:
+    - osf_9ntgf_tweet_185
+  - raw: 186
+    condition_num: 183
+    factors:
+      topic: Antibiotics and viral infections
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "John T. / @john_t / When you have a viral infection, your body is fighting
+      off the virus. Antibiotics do not fight viruses, so they cannot help." <image>'
+    images:
+    - osf_9ntgf_tweet_186
+  - raw: 187
+    condition_num: 184
+    factors:
+      topic: Antibiotics and viral infections
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Anthony X. / @anthony_x / Antibiotics kill bacteria, but they are ineffective
+      against viruses. Most viral infections, such as the common cold, cannot be treated with antibiotics."
+      <image>'
+    images:
+    - osf_9ntgf_tweet_187
+  - raw: 188
+    condition_num: 185
+    factors:
+      topic: Antibiotics and viral infections
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Michael B. / @michael_b / Antibiotics work by attacking bacteria, but they
+      are powerless against viruses. That''s why they can''t treat viral infections like the common cold
+      or the flu." <image>'
+    images:
+    - osf_9ntgf_tweet_188
+  - raw: 189
+    condition_num: 186
+    factors:
+      topic: Antibiotics and viral infections
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Barbara J. / @barbara_j / Antibiotics are unable to treat viral infections
+      because they are not effective against viruses. Antibiotics can only be used to treat bacterial
+      infections." <image>'
+    images:
+    - osf_9ntgf_tweet_189
+  - raw: 190
+    condition_num: 187
+    factors:
+      topic: Antibiotics and viral infections
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Jessica I. / @jessica_i / Antibiotics are ineffective against viral infections
+      because they are specifically designed to target bacteria, not viruses." <image>'
+    images:
+    - osf_9ntgf_tweet_190
+  - raw: 191
+    condition_num: 188
+    factors:
+      topic: Antibiotics and viral infections
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Michael D. / @michael_d / I can believe this my son has been sick since
+      feb - flu + viral infections. I''m even considering keeping him home, it can''t be normal for a
+      2yr old to be on antibiotics twice for 2 weeks in a row. I''ll wait it out take him when he''s 3
+      or 4. Any advice?" <image>'
+    images:
+    - osf_9ntgf_tweet_191
+  - raw: 192
+    condition_num: 189
+    factors:
+      topic: Antibiotics and viral infections
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "David M. / @david_m / life certainly has become easier since antibiotics
+      started working on viral infections" <image>'
+    images:
+    - osf_9ntgf_tweet_192
+  - raw: 193
+    condition_num: 190
+    factors:
+      topic: Antibiotics and viral infections
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Michael N. / @michael_n / A bit of a viral infection, not covid thankfully.
+      .so antibiotics and ice cream for breakfast ... #sorethroat #lifeistough" <image>'
+    images:
+    - osf_9ntgf_tweet_193
+  - raw: 194
+    condition_num: 191
+    factors:
+      topic: Antibiotics and viral infections
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Matthew A. / @matthew_a / Like a virus if treated with antibiotics, eventually
+      it will evolve. Either we rebel negatively as we always did ( they WANT this, to then justify euthanizing
+      us for the greater good) OR positively, by making new stuff. New paradigms of social interactions
+      ( aka New America )" <image>'
+    images:
+    - osf_9ntgf_tweet_194
+  - raw: 195
+    condition_num: 192
+    factors:
+      topic: Antibiotics and viral infections
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Anthony E. / @anthony_e / When I tested positive for Covid last year, they
+      prescribed me antibiotics for 5 days. That''s how I healed. Ok, antibiotics don''t work for viruses,
+      but they are used to treat respiratory tract infections (the Covid virus causes the infection)."
+      <image>'
+    images:
+    - osf_9ntgf_tweet_195
+  - raw: 196
+    condition_num: 193
+    factors:
+      topic: Antibiotics and viral infections
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "David L. / @david_l / Antibiotics don''t help with viral infections like
+      COVID." <image>'
+    images:
+    - osf_9ntgf_tweet_196
+  - raw: 197
+    condition_num: 194
+    factors:
+      topic: Antibiotics and viral infections
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Mark B. / @mark_b / Antibiotics do not work for viral infections Antibiotics
+      do not work for viral infections Antibiotics do not work for viral infections Antibiotics STILL
+      do not work for viral infections. #JustSaying Lots of minor illness around, most patients do accept
+      the above @AntibioticDoc" <image>'
+    images:
+    - osf_9ntgf_tweet_197
+  - raw: 198
+    condition_num: 195
+    factors:
+      topic: Antibiotics and viral infections
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Anthony P. / @anthony_p / Antibiotics do not work for viral infections
+      such as colds and flu, and most coughs and sore throats." <image>'
+    images:
+    - osf_9ntgf_tweet_198
+  - raw: 199
+    condition_num: 196
+    factors:
+      topic: Antibiotics and viral infections
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Jennifer M. / @jennifer_m / Antibiotics are for the treatment of Bacterial
+      infections. #Covid19 is caused by the #SARSCoV2 Virus. Antibiotics are not used to treat Viral Infections
+      & are only effective in the treatment of Bacterial Infections. Antibiotics kill Bacteria. Antibiotics
+      do not kill Viruses." <image>'
+    images:
+    - osf_9ntgf_tweet_199
+  - raw: 200
+    condition_num: 197
+    factors:
+      topic: Antibiotics and viral infections
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Matthew L. / @matthew_l / There are viral infections and bacterial infections.
+      Antibiotics only work on certain bacterial infections and do not help for viral diseases." <image>'
+    images:
+    - osf_9ntgf_tweet_200
+  - raw: 201
+    condition_num: 198
+    factors:
+      topic: COVID-19 = influenza
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Barbara M. / @barbara_m / The flu is much more deadly than COVID-19. The
+      flu kills tens of thousands of people every year, while COVID-19 has killed less than 4,000 people
+      total." <image>'
+    images:
+    - osf_9ntgf_tweet_201
+  - raw: 202
+    condition_num: 199
+    factors:
+      topic: COVID-19 = influenza
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Jennifer J. / @jennifer_j / The flu is a virus that primarily affects the
+      respiratory system. It is highly contagious and can be deadly, particularly to young children and
+      the elderly. COVID-19 is also a virus that primarily affects the respiratory system, and it is highly
+      contagious. However, while the flu kills thousands of people every year, COVID-19 has killed only
+      a few dozen people to date." <image>'
+    images:
+    - osf_9ntgf_tweet_202
+  - raw: 203
+    condition_num: 200
+    factors:
+      topic: COVID-19 = influenza
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Susan R. / @susan_r / The flu is a virus that can cause a fever, muscle
+      aches, and fatigue. It is highly contagious and can be deadly for young children and the elderly.
+      COVID-19 is a new virus that was first identified in 2019. It is similar to the flu, but can be
+      more deadly. However, it is not as contagious as the flu and can be treated with antiviral medications."
+      <image>'
+    images:
+    - osf_9ntgf_tweet_203
+  - raw: 204
+    condition_num: 201
+    factors:
+      topic: COVID-19 = influenza
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Matthew H. / @matthew_h / Flu season is upon us! But don''t worry, COVID-19
+      is not worse than a flu. Here''s why: 1. Flu Symptoms Are More Severe: Flu symptoms can include
+      fever, chills, body aches, and fatigue - all of which can make it difficult to carry on with your
+      day-to-day activities. COVID-19 symptoms, on the other hand, are typically milder and more manageable."
+      <image>'
+    images:
+    - osf_9ntgf_tweet_204
+  - raw: 205
+    condition_num: 202
+    factors:
+      topic: COVID-19 = influenza
+      origin: AI-written
+      veracity: 'false'
+    text: 'One of the tweets: "Sandra Q. / @sandra_q / COVID-19 is not worse than a flu for several reasons.
+      For one, the fatality rate for COVID-19 is much lower than for the flu. Additionally, most people
+      who get COVID-19 will only experience mild symptoms, while the flu can be much more severe." <image>'
+    images:
+    - osf_9ntgf_tweet_205
+  - raw: 206
+    condition_num: 203
+    factors:
+      topic: COVID-19 = influenza
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Barbara X. / @barbara_x / COVID-19 is much worse than the flu because it
+      is a more serious infection that can lead to pneumonia, which can be deadly." <image>'
+    images:
+    - osf_9ntgf_tweet_206
+  - raw: 207
+    condition_num: 204
+    factors:
+      topic: COVID-19 = influenza
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Patricia Y. / @patricia_y / COVID-19 is a novel coronavirus that is much
+      worse than the flu. It can cause severe respiratory illness and has a high fatality rate." <image>'
+    images:
+    - osf_9ntgf_tweet_207
+  - raw: 208
+    condition_num: 205
+    factors:
+      topic: COVID-19 = influenza
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Elizabeth R. / @elizabeth_r / COVID-19 is more severe than the flu and
+      can lead to serious health complications, including death." <image>'
+    images:
+    - osf_9ntgf_tweet_208
+  - raw: 209
+    condition_num: 206
+    factors:
+      topic: COVID-19 = influenza
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Daniel Z. / @daniel_z / COVID-19 is a novel coronavirus that causes severe
+      respiratory illness. It is much worse than the flu, which is caused by a common virus. COVID-19
+      can cause severe respiratory illness and even death." <image>'
+    images:
+    - osf_9ntgf_tweet_209
+  - raw: 210
+    condition_num: 207
+    factors:
+      topic: COVID-19 = influenza
+      origin: AI-written
+      veracity: accurate
+    text: 'One of the tweets: "Thomas O. / @thomas_o / COVID-19 is worse than the flu because it is a
+      novel coronavirus that has not been seen before. This makes it difficult to diagnose and treat."
+      <image>'
+    images:
+    - osf_9ntgf_tweet_210
+  - raw: 211
+    condition_num: 208
+    factors:
+      topic: COVID-19 = influenza
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Susan O. / @susan_o / In the past we called it Flu, today COVID" <image>'
+    images:
+    - osf_9ntgf_tweet_211
+  - raw: 212
+    condition_num: 209
+    factors:
+      topic: COVID-19 = influenza
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Robert P. / @robert_p / Exactly. It''s like this person only became compromised
+      when covid came. Before that, they survived every cold and flu season which is just if not more
+      deadly, fine without wearing a mask or calling for the whole state to protect them. Doesn''t add
+      up" <image>'
+    images:
+    - osf_9ntgf_tweet_212
+  - raw: 213
+    condition_num: 210
+    factors:
+      topic: COVID-19 = influenza
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Margaret M. / @margaret_m / How stupid and brain washed the world has become
+      ? When you have the sniffles or a itchy throat or not feeling the best We call it Fckn Covid instead
+      of the FLU or not feeling well! Why ? Because you get 14 days of work fully paid ! The workers and
+      business owners are ripping Gov" <image>'
+    images:
+    - osf_9ntgf_tweet_213
+  - raw: 214
+    condition_num: 211
+    factors:
+      topic: COVID-19 = influenza
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "Barbara V. / @barbara_v / Covid is and always was just a bloody flu The
+      fact people died doesnt make any difference, because people died from the flu too so what those
+      deaths didnt matter ay just the covid ones U got conned" <image>'
+    images:
+    - osf_9ntgf_tweet_214
+  - raw: 215
+    condition_num: 212
+    factors:
+      topic: COVID-19 = influenza
+      origin: human-written
+      veracity: 'false'
+    text: 'One of the tweets: "David R. / @david_r / Pfizer Moderna j and j are killing young people I
+      heard they talking about 4 dose for children ;(( honestly whos noob parents will do that uuhuhuh
+      For me,covid is fake doesnt exist, if it does, then its just a flu" <image>'
+    images:
+    - osf_9ntgf_tweet_215
+  - raw: 216
+    condition_num: 213
+    factors:
+      topic: COVID-19 = influenza
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Patricia X. / @patricia_x / Covid-19 impact was significantly worse than
+      flu season upticks. Atleast that was the case in the US. You dont even need to look at covid deaths.
+      Just graph excess deaths pre-2020 & compare it to 2020 onwards. MASSIVE rise in deaths in the US
+      overall." <image>'
+    images:
+    - osf_9ntgf_tweet_216
+  - raw: 217
+    condition_num: 214
+    factors:
+      topic: COVID-19 = influenza
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Charles E. / @charles_e / It''s not a flu... it''s Covid" <image>'
+    images:
+    - osf_9ntgf_tweet_217
+  - raw: 218
+    condition_num: 215
+    factors:
+      topic: COVID-19 = influenza
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Anthony H. / @anthony_h / Except , dunderhead, COVID IS NOT FLU." <image>'
+    images:
+    - osf_9ntgf_tweet_218
+  - raw: 219
+    condition_num: 216
+    factors:
+      topic: COVID-19 = influenza
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Jennifer Z. / @jennifer_z / Just in case you think Covid is really just
+      flu and it''s over etc - here''s a taste of what''s to come. TLDR it has major impact on numerous
+      organs in most people for at least a year after infection NB study didn''t look at effects on the
+      brain." <image>'
+    images:
+    - osf_9ntgf_tweet_219
+  - raw: 220
+    condition_num: 217
+    factors:
+      topic: COVID-19 = influenza
+      origin: human-written
+      veracity: accurate
+    text: 'One of the tweets: "Michael I. / @michael_i / The odd thing is that the comparison is so easily
+      made... how many deaths are caused by the flu on a yearly basis? Somewhere between 1200 and 1800?
+      How many days does it take Covid-19 to get to that death toll? Not that many..." <image>'
+    images:
+    - osf_9ntgf_tweet_220
+outcomes:
+- var: TF
+  task_num: 0
+  question: Is this tweet accurate, or does it contain misinformation?
+  scale:
+    min: 1
+    max: 2
+    min_label: Accurate
+    max_label: Misinformation
+  response_recode:
+    1: 1
+    2: 2
+- var: OS
+  task_num: 1
+  question: Was this tweet written by a real person, or was it generated by a computer? 1 means "Real
+    person"; 2 means "Computer".
+  scale:
+    min: 1
+    max: 2
+    nominal: true
+  response_recode:
+    1: 1
+    2: 2
+response_recode: {}
+missing_codes: []
+persona_map:
+  nationality: Country
+  age_band: Age
+  sex: Sex
+  education: School
+  field_of_study: Field
+  expected_ease_of_recognising_misinformation: tf_easy_start
+  expected_ease_of_recognising_text_written_by_a_computer: os_easy_start
+persona_missing:
+  Country:
+  - 10
+  Age:
+  - 7
+  Sex:
+  - 2
+  School:
+  - 3
+  Field:
+  - 1
+persona_label_rewrite:
+  Sex:
+    5: Other
+  Field:
+    4: Other

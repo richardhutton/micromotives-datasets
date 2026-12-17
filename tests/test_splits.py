@@ -125,6 +125,23 @@ def test_hidden_text_never_reaches_train() -> None:
         assert set(mapping) == eligible, name
 
 
+def test_same_screen_recipes_hide_the_same_texts() -> None:
+    """A survey fielded twice hides one set of screens in both waves (SAME_SCREENS)."""
+    rows = make_splits.rows_by_experiment()
+    for name, (_, text, _) in make_splits.HIDE.items():
+        mapping = json.loads((SPLITS / name).read_text())
+        for follower, leader in make_splits.SAME_SCREENS.items():
+            if follower not in mapping:
+                continue
+            texts = {}
+            for e in (leader, follower):
+                df = make_splits.numbered_rows(rows[e])
+                texts[e] = {s: set(df.loc[mapping[e][s], text]) for s in ("train", "eval")}
+            assert texts[follower]["eval"] == texts[leader]["eval"], (name, follower)
+            assert not texts[follower]["train"] & texts[leader]["eval"], (name, follower)
+            assert not texts[leader]["train"] & texts[follower]["eval"], (name, follower)
+
+
 def test_numbers_sharing_text_are_one_unit() -> None:
     import pandas as pd
 
