@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -227,5 +228,36 @@ def test_every_built_recipe_has_an_area_and_kind() -> None:
 
 
 def test_a_recipe_without_an_area_stops_the_export() -> None:
-    with pytest.raises(SystemExit, match="no area or kind recorded for"):
+    with pytest.raises(SystemExit, match="no area, kind or domain recorded for"):
         export.experiment_labels(pd.Series(["not_a_real_recipe"]))
+
+
+def test_every_built_recipe_has_a_domain_from_the_list() -> None:
+    """domain = the experiment's category, merged to six values (rich, 17 Dec 2026)."""
+    recipes = pd.Series([p.stem for p in (export.ROOT / "recipes").glob("*.yaml")])
+    labels = export.experiment_labels(recipes)
+    listed = json.loads(export.DOMAINS_FILE.read_text())["domains"]
+    assert set(labels["domain"]) == set(listed)
+
+
+def test_a_domain_outside_the_list_stops_the_export(tmp_path: Path) -> None:
+    dom = json.loads(export.DOMAINS_FILE.read_text())
+    recipe = next(k for k in dom["experiments"] if k.startswith("text:"))
+    dom["experiments"][recipe]["domain"] = "political identity/polarisation"  # merged away
+    bad = tmp_path / "experiment_domains.json"
+    bad.write_text(json.dumps(dom))
+    with pytest.raises(SystemExit, match="domain outside the list"):
+        export.experiment_labels(pd.Series([recipe.removeprefix("text:")]), bad)
+
+
+def test_domain_counts_refuse_a_recipe_with_two_domains() -> None:
+    frame = pd.DataFrame(
+        {"recipe": ["a", "a", "b"], "study": ["s", "s", "t"], "domain": ["x", "y", "x"]}
+    )
+    with pytest.raises(SystemExit, match="more than one domain"):
+        export.domain_counts(frame)
+    ok = frame.assign(domain=["x", "x", "y"])
+    assert export.domain_counts(ok) == {
+        "x": {"studies": 1, "rows": 2},
+        "y": {"studies": 1, "rows": 1},
+    }

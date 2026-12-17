@@ -74,26 +74,47 @@ def side_of(study: pd.Series, mapping: dict[str, list[str]]) -> pd.Series:
 CATALOG = ROOT / "data" / "catalog"
 
 
-def experiment_labels(recipes: pd.Series) -> pd.DataFrame:
-    """Each row's experiment `area` (social / consumer / pricing) and design `kind` (version,
-    story, choice, ...), from data/catalog/experiment_{areas,kinds}.json (rich, 16 Dec 2026: the
-    confidence model needs them on every train and eval row). Exits if any recipe lacks one."""
+DOMAINS_FILE = CATALOG / "experiment_domains.json"
+
+
+def experiment_labels(recipes: pd.Series, domains_file: Path = DOMAINS_FILE) -> pd.DataFrame:
+    """Each row's experiment `area` (social / consumer / pricing), design `kind` (version,
+    story, choice, ...) and topic `domain`, from data/catalog/experiment_{areas,kinds,domains}
+    .json (rich, 16 and 17 Dec 2026: the confidence model needs them on every train and eval
+    row). Exits if any recipe lacks one, or has a domain outside the file's own list."""
     areas = json.loads((CATALOG / "experiment_areas.json").read_text())["areas"]
     kinds = json.loads((CATALOG / "experiment_kinds.json").read_text())["kinds"]
+    dom = json.loads(domains_file.read_text())
+    domains = dom["experiments"]
     out = pd.DataFrame(
         {
             "area": recipes.map(lambda r: areas.get(f"text:{r}", {}).get("area")),
             "kind": recipes.map(lambda r: kinds.get(f"text:{r}", {}).get("kind")),
+            "domain": recipes.map(lambda r: domains.get(f"text:{r}", {}).get("domain")),
         },
         index=recipes.index,
     )
     if missing := sorted(set(recipes[out.isna().any(axis=1)])):
-        sys.exit(f"no area or kind recorded for: {missing}")
+        sys.exit(f"no area, kind or domain recorded for: {missing}")
+    if outside := sorted(set(out["domain"]) - set(dom["domains"])):
+        sys.exit(f"domain outside the list in {domains_file.name}: {outside}")
     return out
 
 
+def domain_counts(frame: pd.DataFrame) -> dict:
+    """Studies and rows per domain, for the manifest; checks each recipe has one domain."""
+    per_recipe = frame.groupby("recipe")["domain"].nunique()
+    if (per_recipe != 1).any():
+        sys.exit(f"recipes with more than one domain: {sorted(per_recipe[per_recipe != 1].index)}")
+    g = frame.groupby("domain")
+    return {
+        d: {"studies": int(g.get_group(d)["study"].nunique()), "rows": len(g.get_group(d))}
+        for d in sorted(g.groups)
+    }
+
+
 def all_rows() -> pd.DataFrame:
-    """Every built row, with the study the split uses, its experiment's area and kind, in a
+    """Every built row, with the study the split uses, its experiment's area, kind and domain, in a
     fixed order."""
     study_of = json.loads((SPLITS / "study_of_recipe.json").read_text())
     recipe_of = {}
@@ -425,6 +446,7 @@ def main() -> None:
             "experiments": frame["recipe"].nunique(),
             "participants": frame["participant_id"].nunique(),
             "rows_by_source": frame["source"].value_counts().sort_index().to_dict(),
+            "by_domain": domain_counts(frame),
         }
 
     manifest = {
@@ -445,6 +467,10 @@ def main() -> None:
         "dates": dates,
         "dataset": dataset,
         "membership_sha256": _sha256(MEMBERSHIP),
+        "domains_file": {
+            "path": str(DOMAINS_FILE.relative_to(ROOT)),
+            "sha256": _sha256(DOMAINS_FILE),
+        },
         "participants_in_both": {
             "count": len(shared_people),
             "eval_rows": int(held["participant_id"].isin(shared_people).sum()),
