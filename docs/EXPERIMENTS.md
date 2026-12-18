@@ -2,7 +2,7 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**263 studies (477 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 46 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 159 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 20 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**264 studies (479 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 46 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 159 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 22 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
@@ -10,9 +10,9 @@
 | UK — Harvard Dataverse (licence-restricted) | 3 | 4 | 52,729 | **no** — see each experiment's own licence note |
 | UK — UK Data Service (End User Licence) | 27 | 46 | 527,691 | **no** — UKDS End User Licence |
 | Zenodo, Figshare, ResearchBox and open OSF | 40 | 159 | 598,705 | per record — see each experiment's licence |
-| OSF (no licence stated) | 7 | 20 | 129,565 | **no** — no licence stated |
+| OSF (no licence stated) | 8 | 22 | 174,703 | **no** — no licence stated |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **263** | **477** | **4,293,058** | |
+| **Total** | **264** | **479** | **4,338,196** | |
 
 ---
 
@@ -37,6 +37,8 @@
 | `UDFLIA_scenarios` | Is it acceptable to study how MPs answer constituents? Seven design… | Harvard Dataverse | `doi:10.7910/DVN/UDFLIA` | 26,787 |
 | `reshare_854092` | Fact-checking Brexit claims: belief in nine claims before and after… | UKDS ReShare | `doi:10.5255/UKDA-SN-854092` | 24,386 |
 | `del_panel_w4_cost_of_living` | Development Engagement Lab, Panel Great Britain wave 4 (2022): cost… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 24,024 |
+| `osf_huz4q_replication_before` ⚠ | COVID-19 myth-busting: agreement with eleven COVID-19 myths before … | OSF | `osf.io/huz4q` | 22,906 |
+| `osf_huz4q_main_before` ⚠ | COVID-19 myth-busting: agreement with eleven COVID-19 myths before … | OSF | `osf.io/huz4q` | 22,232 |
 | `manylabs1_imagined_contact` | Imagined contact: imagine meeting a Muslim stranger, or a walk outd… | OSF | `osf.io/wx7ck` | 22,167 |
 | `manylabs2_bauer` | A shared water supply in a drought, you and three others called 'co… | OSF | `osf.io/8cd4r` | 18,963 |
 | `0EIQXL_conjoint` ⚠ | A Choice-Based Measure of Issue Importance in the Electorate (candi… | Harvard Dataverse | `doi:10.7910/DVN/0EIQXL` | 18,209 |
@@ -3884,6 +3886,32 @@ UK adults (1,587) see 20 of 45 true and false COVID headlines with no interventi
 - **Licence** — none stated; used on the approval the recipe records
 - **Verified against** — SI Tables S2, S4 and S5 (UK) and the authors' pre-registered model, reproduced from the built rows
 
+### `osf_huz4q_replication_before`
+
+**COVID-19 myth-busting: agreement with eleven COVID-19 myths before any correction (UK adults, Qualtrics panel, the replication sample, 2021)**
+
+Agreement with eleven COVID-19 myths before any correction poster (UK adults, Challenger, Sumner & Bott 2022, replication sample).
+
+- **Source** — OSF, `osf.io/huz4q`
+- **Type** — no stimulus (pre-treatment baseline of a three-arm between-subjects experiment); 11 myth statements 1-6; Qualtrics UK panel, 2,084 people
+- **Category** — health communication
+- **Rows** — 22,906 from 2,084 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — the preprint's RQ1 bounds and RQ2 format-by-baseline contrasts (main and replication), reproduced from the built rows with the image recipes (tests/test_gen_osf_huz4q.py); every answer traced to the deposit
+
+### `osf_huz4q_main_before`
+
+**COVID-19 myth-busting: agreement with eleven COVID-19 myths before any correction (UK adults, Qualtrics panel, the main sample, 2021)**
+
+Agreement with eleven COVID-19 myths before any correction poster (UK adults, Challenger, Sumner & Bott 2022, main sample).
+
+- **Source** — OSF, `osf.io/huz4q`
+- **Type** — no stimulus (pre-treatment baseline of a three-arm between-subjects experiment); 11 myth statements 1-6; Qualtrics UK panel, 2,022 people
+- **Category** — health communication
+- **Rows** — 22,232 from 2,022 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — the preprint's RQ1 bounds and RQ2 format-by-baseline contrasts (main and replication), reproduced from the built rows with the image recipes (tests/test_gen_osf_huz4q.py); every answer traced to the deposit
+
 ### `osf_m58zx_posttest`
 
 **Inoculating against climate disinformation (UK): no tweets, or twenty climate-disinformation tweets after one of six inoculation messages or none, then climate beliefs, a tree-planting effort task and twenty true/false climate statements (MSI panel, 2023)**
@@ -4350,7 +4378,7 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 |---|---|---|---|
 | cross-national | 0 | 1 | 3,053 |
 | economics/behavioural | 137 | 22 | 809,490 |
-| health communication | 10 | 20 | 385,560 |
+| health communication | 12 | 20 | 430,698 |
 | moral/social/cognition | 43 | 31 | 790,177 |
 | political identity/polarisation | 10 | 33 | 598,659 |
 | political preferences/policy | 42 | 44 | 935,899 |

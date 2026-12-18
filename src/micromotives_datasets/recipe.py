@@ -95,6 +95,13 @@ class Scale(BaseModel):
             if self.mid_label:
                 base += f', {self.midpoint} means "{self.mid_label}",'
             base += f' and {self.max} means "{self.max_label}"'
+        elif self.min_label:
+            # Only one end is sourced (osf_huz4q: the preregistration names "strongly
+            # disagree", nothing names the top). Say the other end without inventing a
+            # label; before 18 Dec 2026 a lone label was silently dropped.
+            base += f' where {self.min} means "{self.min_label}" and {self.max} is the other end'
+        elif self.max_label:
+            base += f' where {self.max} means "{self.max_label}" and {self.min} is the other end'
         return base + ", nothing else."
 
     @property

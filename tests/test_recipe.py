@@ -20,6 +20,20 @@ def test_scale_instruction() -> None:
     )
 
 
+def test_scale_with_one_labelled_end() -> None:
+    """A lone sourced end label is stated, and the other end gets no invented label."""
+    lo = recipe_mod.Scale(min=1, max=6, min_label="Strongly disagree")
+    assert lo.instruction() == (
+        'Only return an integer from 1 to 6 where 1 means "Strongly disagree" and 6 is the '
+        "other end, nothing else."
+    )
+    hi = recipe_mod.Scale(min=0, max=10, max_label="Very likely")
+    assert hi.instruction() == (
+        'Only return an integer from 0 to 10 where 10 means "Very likely" and 0 is the other '
+        "end, nothing else."
+    )
+
+
 def test_scale_without_labels() -> None:
     assert (
         recipe_mod.Scale(min=1, max=7).instruction()
