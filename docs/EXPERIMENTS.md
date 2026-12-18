@@ -2,7 +2,7 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**269 studies (486 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 46 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 161 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 27 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**270 studies (487 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 46 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 161 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 28 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
@@ -10,9 +10,9 @@
 | UK — Harvard Dataverse (licence-restricted) | 3 | 4 | 52,729 | **no** — see each experiment's own licence note |
 | UK — UK Data Service (End User Licence) | 27 | 46 | 527,691 | **no** — UKDS End User Licence |
 | Zenodo, Figshare, ResearchBox and open OSF | 41 | 161 | 627,613 | per record — see each experiment's licence |
-| OSF (no licence stated) | 12 | 27 | 234,428 | **no** — no licence stated |
+| OSF (no licence stated) | 13 | 28 | 236,711 | **no** — no licence stated |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **269** | **486** | **4,426,829** | |
+| **Total** | **270** | **487** | **4,429,112** | |
 
 ---
 
@@ -190,6 +190,7 @@
 | `researchbox3299_study4` | A product at $11 or $311: 10% off (as % or $) or a 10% chance it is… | ResearchBox | `researchbox.org/3299` | 2,371 |
 | `researchbox196_s5` | A subpar restaurant rated Overall alone, Overall then its features … | ResearchBox | `researchbox.org/196` | 2,341 |
 | `researchbox482_study5_satisfaction` | Twenty past food deliveries, all estimated at 45 minutes or 35-55 m… | ResearchBox | `researchbox.org/482` | 2,340 |
+| `osf_3gahc_study2` ⚠ | A CV for an HR manager or a software engineer job, from a man or a … | OSF | `osf.io/3gahc` | 2,283 |
 | `osf_xj8mu_s3_dynamic_norm` ⚠ | Dynamic norms and climate action: told that more and more people in… | OSF | `osf.io/xj8mu` | 2,282 |
 | `osf_m58zx_threat` ⚠ | Inoculating against climate disinformation (UK): one of six inocula… | OSF | `osf.io/m58zx` | 2,272 |
 | `ukds_6849_envtax_w7` ⚠ | Understanding Society Innovation Panel, experiment 9.14: willingnes… | UK Data Service | `UKDS SN 6849` | 2,235 |
@@ -4179,6 +4180,19 @@ UK adults (167) read an article about self-care and mindfulness, framed as a gai
 - **Licence** — none stated; used on the approval the recipe records
 - **Verified against** — the authors' knitted analysis (OSF wn8kv, no paper found): the UK logistic model of the listening choice, refitted from the built rows plus the 64 combined-arm people, matches every printed coefficient, standard error and both deviances (tests/test_gen_osf_wn8kv.py)
 
+### `osf_3gahc_study2`
+
+**A CV for an HR manager or a software engineer job, from a man or a woman, showing each job's calendar dates or only its length in years: how likely would you be to advance the applicant, and how old and of what ethnicity do you think they are (Prolific, UK, February-March 2021)**
+
+UK employees read a job description for an HR Manager or a software engineer and a CV for it from a man or a woman, whose two jobs show their calendar dates or only their length in years, then say how likely they would be to advance the applicant and guess the applicant's age and ethnicity.
+
+- **Source** — OSF, `osf.io/3gahc`
+- **Type** — 2 (job: HR manager, software engineer) x 2 (applicant gender) x 2 (CV format: dates, years) between people; 3 outcomes (advance 0-100, age guess 18-61, ethnicity guess, 5 options); n = 761 (the paper's Study 2 after its preregistered gender check)
+- **Category** — work/family/gender
+- **Rows** — 2,283 from 761 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Kristal, Nicks, Gloor & Hauser, Nature Human Behaviour 2023, Study 2: the treatment and gender coefficients and SEs of both printed models, and the mean and SD of age, reproduced from the built rows; the intention-to-treat p (Supplementary Table 4D) from the deposit (tests/test_gen_osf_3gahc.py)
+
 ### `osf_xj8mu_s3_dynamic_norm`
 
 **Dynamic norms and climate action: told that more and more people in your country are acting on climate change, or not (UK adults, Study 3 of the misinformation resilience studies, July 2024)**
@@ -4481,5 +4495,5 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 | political identity/polarisation | 10 | 33 | 598,659 |
 | political preferences/policy | 42 | 44 | 935,899 |
 | survey methodology | 22 | 20 | 379,109 |
-| work/family/gender | 13 | 29 | 391,111 |
+| work/family/gender | 14 | 29 | 393,394 |
 
