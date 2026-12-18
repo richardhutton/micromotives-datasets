@@ -2,7 +2,7 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**264 studies (479 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 46 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 159 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 22 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**266 studies (482 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 46 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 159 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 25 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
@@ -10,9 +10,9 @@
 | UK — Harvard Dataverse (licence-restricted) | 3 | 4 | 52,729 | **no** — see each experiment's own licence note |
 | UK — UK Data Service (End User Licence) | 27 | 46 | 527,691 | **no** — UKDS End User Licence |
 | Zenodo, Figshare, ResearchBox and open OSF | 40 | 159 | 598,705 | per record — see each experiment's licence |
-| OSF (no licence stated) | 8 | 22 | 174,703 | **no** — no licence stated |
+| OSF (no licence stated) | 10 | 25 | 222,764 | **no** — no licence stated |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **264** | **479** | **4,338,196** | |
+| **Total** | **266** | **482** | **4,386,257** | |
 
 ---
 
@@ -42,6 +42,7 @@
 | `manylabs1_imagined_contact` | Imagined contact: imagine meeting a Muslim stranger, or a walk outd… | OSF | `osf.io/wx7ck` | 22,167 |
 | `manylabs2_bauer` | A shared water supply in a drought, you and three others called 'co… | OSF | `osf.io/8cd4r` | 18,963 |
 | `0EIQXL_conjoint` ⚠ | A Choice-Based Measure of Issue Importance in the Electorate (candi… | Harvard Dataverse | `doi:10.7910/DVN/0EIQXL` | 18,209 |
+| `osf_k39th_s3_context` ⚠ | Placebos for an infection, depression or back pain: how acceptable … | OSF | `osf.io/k39th` | 17,670 |
 | `8LXNQK_proposals` ⚠ | Tax summary experiment: five times, the current UK tax and spending… | Harvard Dataverse | `doi:10.7910/DVN/8LXNQK` | 17,665 |
 | `ukds_6849_vig_flexstigma_w16` ⚠ | Understanding Society Innovation Panel, experiment 9.39: measuring … | UK Data Service | `UKDS SN 6849` | 17,656 |
 | `osf_m58zx_posttest` ⚠ | Inoculating against climate disinformation (UK): no tweets, or twen… | OSF | `osf.io/m58zx` | 17,040 |
@@ -49,7 +50,9 @@
 | `osf_nwkp3_protest_story` | Protesters March in London: a news story about an anti-vaccine prot… | OSF | `osf.io/nwkp3` | 16,588 |
 | `VXJPN5_cace` | A UK carbon tax, decided by the UK alone or with other major countr… | Harvard Dataverse | `doi:10.7910/DVN/VXJPN5` | 16,000 |
 | `del_sandbox_jul2020_global_goals` | Development Engagement Lab, Sandbox Great Britain July 2020: global… | Harvard Dataverse | `doi:10.7910/DVN/LLM8VW` | 15,888 |
+| `osf_pvhba` ⚠ | A COVID-19 test result, positive or negative, with no explanation o… | OSF | `osf.io/pvhba` | 15,691 |
 | `ukds_6849_automation_w14` ⚠ | Understanding Society Innovation Panel, experiment 9.30: intentions… | UK Data Service | `UKDS SN 6849` | 15,020 |
+| `osf_k39th_s2_frame` ⚠ | Placebo or sugar pill: how acceptable people find five GP treatment… | OSF | `osf.io/k39th` | 14,700 |
 | `IU11FD_vote` | Another party makes it harder for your party's supporters to vote: … | Harvard Dataverse | `doi:10.7910/DVN/IU11FD` | 14,432 |
 | `IU11FD_protest` | Another party bans protests by your party's supporters: should your… | Harvard Dataverse | `doi:10.7910/DVN/IU11FD` | 14,329 |
 | `IU11FD_press` | Another party bars critical news outlets from its press meetings: s… | Harvard Dataverse | `doi:10.7910/DVN/IU11FD` | 14,296 |
@@ -3912,6 +3915,19 @@ Agreement with eleven COVID-19 myths before any correction poster (UK adults, Ch
 - **Licence** — none stated; used on the approval the recipe records
 - **Verified against** — the preprint's RQ1 bounds and RQ2 format-by-baseline contrasts (main and replication), reproduced from the built rows with the image recipes (tests/test_gen_osf_huz4q.py); every answer traced to the deposit
 
+### `osf_k39th_s3_context`
+
+**Placebos for an infection, depression or back pain: how acceptable people find five GP treatments, from a blinded placebo to the requested medicine or none (UK adults, Prolific, February 2023)**
+
+UK adults (1,178) read one of three scenarios in which Ben asks his GP for antibiotics, antidepressants or strong pain killers, and rate a blinded placebo, an open-label pure or impure placebo, the medicine he asked for and no treatment for acceptability, how happy they would be to receive it and how effective it would be.
+
+- **Source** — OSF, `osf.io/k39th`
+- **Type** — disease context (infection / depression / back pain) between people x five treatment options within, shown one per page in an unrecorded random order; three ratings per option, 1-5
+- **Category** — health communication
+- **Rows** — 17,670 from 1,178 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Additional File 1 Table 13 (every mean and SD by option and context), reproduced from the built rows
+
 ### `osf_m58zx_posttest`
 
 **Inoculating against climate disinformation (UK): no tweets, or twenty climate-disinformation tweets after one of six inoculation messages or none, then climate beliefs, a tree-planting effort task and twenty true/false climate statements (MSI panel, 2023)**
@@ -3924,6 +3940,32 @@ No tweets, or twenty climate-disinformation tweets after one of six inoculation 
 - **Rows** — 17,040 from 568 respondents
 - **Licence** — none stated; used on the approval the recipe records
 - **Verified against** — the authors' preprocessed file (Data/Preprocessed/Showdown.csv, Country UK, 568 people): per person the CCB mean (two items reversed) and MIST_score, and the per-condition means and each inoculation's difference from the disinformation control, reproduced exactly from the built rows (tests/test_gen_osf_m58zx.py)
+
+### `osf_pvhba`
+
+**A COVID-19 test result, positive or negative, with no explanation or one of four official explanations of what a result means (US CDC, NHS, New Zealand, or an NHS rewrite): the chance John has COVID-19, trust in the result, and whether he should isolate (Respondi, UK, October-November 2020)**
+
+UK adults read that 'John', ill with a 50-50 chance of COVID-19, tested positive or negative, with no explanation or one of four official explanations of what a result means (US CDC, NHS, New Zealand Ministry of Health, an NHS rewrite), then judged the chance he had COVID-19, the evidence, trust in the result and whether he should isolate.
+
+- **Source** — OSF, `osf.io/pvhba`
+- **Type** — 2 (result) x 5 (explanation) between people; 9 outcomes; n = 1,744
+- **Category** — health communication
+- **Rows** — 15,691 from 1,744 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Recchia, Schneider & Freeman, BMJ Open 2021;11:e047731: Table 4 (cells), Table 7 (isolation means, all ten cells), Table 9 (0, 100 and 48-52 answer counts, all ten cells), Tables 5 and 6 (means by result and by explanation), reproduced from the built rows (tests/test_gen_osf_pvhba.py)
+
+### `osf_k39th_s2_frame`
+
+**Placebo or sugar pill: how acceptable people find five GP treatments for a respiratory infection, from a blinded placebo to antibiotics or none (UK adults, Prolific, November 2022)**
+
+UK adults (980) read that Ben, who wants antibiotics for what is probably a viral infection, is offered a blinded placebo, an open-label pure or impure placebo, antibiotics or nothing, with the placebo called a placebo or a sugar pill, and rate each option's acceptability, how happy they would be to receive it and how effective it would be.
+
+- **Source** — OSF, `osf.io/k39th`
+- **Type** — frame (placebo / sugar pill) between people x five treatment options within, shown one per page in an unrecorded random order; three ratings per option, 1-5
+- **Category** — health communication
+- **Rows** — 14,700 from 980 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Additional File 1 Table 4 (every mean and SD by option and frame), reproduced from the built rows
 
 ### `osf_g65qu_accuracy`
 
@@ -4378,7 +4420,7 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 |---|---|---|---|
 | cross-national | 0 | 1 | 3,053 |
 | economics/behavioural | 137 | 22 | 809,490 |
-| health communication | 12 | 20 | 430,698 |
+| health communication | 15 | 20 | 478,759 |
 | moral/social/cognition | 43 | 31 | 790,177 |
 | political identity/polarisation | 10 | 33 | 598,659 |
 | political preferences/policy | 42 | 44 | 935,899 |
