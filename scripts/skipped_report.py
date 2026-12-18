@@ -85,9 +85,10 @@ def main() -> int:
     # A Figshare study id keeps its underscore (`figshare_32935409`), so cutting at the
     # first one would name the archive rather than the study.
     # An OSF node outside the catalogue (`osf_ct8ae`) likewise.
+    # An Oxford ORA deposit (`ora_stepup`) likewise.
     built = {
         "_".join(p.stem.split("_")[:2])
-        if p.stem.startswith(("figshare_", "osf_"))
+        if p.stem.startswith(("figshare_", "osf_", "ora_"))
         else p.stem.split("_")[0]
         for p in RECIPES.glob("*.yaml")
     }

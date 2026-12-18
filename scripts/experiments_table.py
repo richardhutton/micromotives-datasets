@@ -56,6 +56,10 @@ SOURCE_LABEL = {
     "tess": "TESS (OSF)",
     "zenodo": "Zenodo",
     "figshare": "Figshare",
+    # Oxford University Research Archive (ora_stepup, 18 Dec 2026): ORA's own terms of use,
+    # non-commercial research, no item licence; with the per-record layer, flagged as not
+    # redistributable.
+    "ora": "Oxford ORA",
     # UK Data Service ReShare (16 Dec 2026): open records (CC BY) sit with the open archives;
     # safeguarded ones (End User Licence) with the UK Data Service layer.
     "reshare": "UKDS ReShare",
@@ -252,6 +256,9 @@ def collect() -> list[Experiment]:
             # 10.48420), so read the DOI the recipe's licence line records.
             m = re.search(r"doi:(10\.\d+/[^\s),;]+)", head.get("licence") or "")
             reference = f"doi:{m.group(1)}" if m else None
+        elif source == "ora":
+            m = re.search(r"(10\.5287/ora-[\w-]+)", head.get("licence") or "")
+            reference = f"doi:{m.group(1)}" if m else None
         elif source == "osf":
             # Big-team projects are filed under a readable study id; their OSF node is here.
             node = OSF_NODE.get(study_id, study_id.removeprefix("osf_"))
@@ -306,7 +313,7 @@ def render(experiments: list[Experiment]) -> str:
     zenodo = [
         e
         for e in experiments
-        if e.source in ("zenodo", "figshare", "researchbox", "reshare") or _open_osf(e)
+        if e.source in ("zenodo", "figshare", "researchbox", "reshare", "ora") or _open_osf(e)
     ]
     # OSF nodes that state no licence are used on an approval their recipe records,
     # and none is redistributable, so they are kept apart.

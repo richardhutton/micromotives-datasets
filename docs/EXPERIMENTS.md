@@ -2,17 +2,17 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**266 studies (482 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 46 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 159 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 25 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**267 studies (484 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 46 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 161 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 25 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
 | UK — Harvard Dataverse (CC0) | 25 | 48 | 569,659 | **yes, CC0 1.0** |
 | UK — Harvard Dataverse (licence-restricted) | 3 | 4 | 52,729 | **no** — see each experiment's own licence note |
 | UK — UK Data Service (End User Licence) | 27 | 46 | 527,691 | **no** — UKDS End User Licence |
-| Zenodo, Figshare, ResearchBox and open OSF | 40 | 159 | 598,705 | per record — see each experiment's licence |
+| Zenodo, Figshare, ResearchBox and open OSF | 41 | 161 | 627,613 | per record — see each experiment's licence |
 | OSF (no licence stated) | 10 | 25 | 222,764 | **no** — no licence stated |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **266** | **482** | **4,386,257** | |
+| **Total** | **267** | **484** | **4,415,165** | |
 
 ---
 
@@ -40,6 +40,7 @@
 | `osf_huz4q_replication_before` ⚠ | COVID-19 myth-busting: agreement with eleven COVID-19 myths before … | OSF | `osf.io/huz4q` | 22,906 |
 | `osf_huz4q_main_before` ⚠ | COVID-19 myth-busting: agreement with eleven COVID-19 myths before … | OSF | `osf.io/huz4q` | 22,232 |
 | `manylabs1_imagined_contact` | Imagined contact: imagine meeting a Muslim stranger, or a walk outd… | OSF | `osf.io/wx7ck` | 22,167 |
+| `ora_stepup_adult` ⚠ | STEP-UP: whether UK adults would rather their GP gave them a standa… | Oxford ORA | `doi:10.5287/ora-kqbdzmxg6` | 19,296 |
 | `manylabs2_bauer` | A shared water supply in a drought, you and three others called 'co… | OSF | `osf.io/8cd4r` | 18,963 |
 | `0EIQXL_conjoint` ⚠ | A Choice-Based Measure of Issue Importance in the Electorate (candi… | Harvard Dataverse | `doi:10.7910/DVN/0EIQXL` | 18,209 |
 | `osf_k39th_s3_context` ⚠ | Placebos for an infection, depression or back pain: how acceptable … | OSF | `osf.io/k39th` | 17,670 |
@@ -74,6 +75,7 @@
 | `UM6KP5_io_cues` | Elite cues and confidence in international organisations: civil soc… | Harvard Dataverse | `doi:10.7910/DVN/UM6KP5` | 10,776 |
 | `osf_g65qu_accuracy` ⚠ | How accurate people judge each of 20 true and false COVID-19 headli… | OSF | `osf.io/g65qu` | 10,288 |
 | `researchbox809_study5b` | A business owner donates to disaster relief, $100, $2,500 or $500,0… | ResearchBox | `researchbox.org/809` | 9,672 |
+| `ora_stepup_parent` ⚠ | STEP-UP: whether UK parents would rather their GP gave their 2-year… | Oxford ORA | `doi:10.5287/ora-kqbdzmxg6` | 9,612 |
 | `3YCVOF` | Legislator dissent as a valence signal (Study 2, MP dissent conjoint) | Harvard Dataverse | `doi:10.7910/DVN/3YCVOF` | 9,495 |
 | `figshare_32935409_maxdiff` | Student perceptions of academic integrity in the age of Gen-AI: whi… | Figshare | `doi:10.48420/32935409` | 9,340 |
 | `reshare_856886` | Policy discounting across and beyond the lifespan: which of two lif… | UKDS ReShare | `doi:10.5255/UKDA-SN-856886` | 9,326 |
@@ -1855,6 +1857,19 @@ Imagine meeting a Muslim stranger, or a walk outdoors, then four intentions to i
 - **Licence** — CC0 1.0 Universal
 - **Verified against** — Many Labs 1 per-site table ML-_Summary_Statistics.xlsx (OSF component rn4ue), at all 29 kept sites, recomputed from the built rows (tests/test_gen_manylabs1.py): Imagined Contact sheet, N and mean per site, exact.
 
+### `ora_stepup_adult`
+
+**STEP-UP: whether UK adults would rather their GP gave them a standard or a back-up (delayed) antibiotic prescription for a respiratory infection, across 12 profiles of symptoms, illness duration, appointment length, disruption, risk of harm, risk of side effects and how the back-up prescription is issued, shown as a table or as text (UK adults, online panel, November 2018)**
+
+UK adults imagine a respiratory infection and a GP appointment, and in each of 12 situations choose a standard antibiotic prescription to start now or a back-up one to start in a few days if needed; the situations vary symptoms, how long they have been ill, appointment length, expected disruption, the risk of harm from waiting and of side effects from antibiotics, and how the back-up prescription is issued, shown as a table or as text.
+
+- **Source** — Oxford ORA, `doi:10.5287/ora-kqbdzmxg6`
+- **Type** — 12 fixed single-profile choices (one Ngene design, 7 attributes) within people x display format (table / text) between people; binary choice; n = 1,608 (802 table, 806 text)
+- **Category** — health communication
+- **Rows** — 19,296 from 1,608 respondents
+- **Licence** — Oxford University Research Archive Terms and Conditions of Use for non-commercial research
+- **Verified against** — Morrell et al., PLOS Medicine 2021;18(8):e1003737: Table 4 (adults, every odds ratio of the random-intercept logit, table arm) and the choice descriptives (42% delayed, 14% always immediate, 2% always delayed, 22-67% by question), reproduced from the built rows (tests/test_gen_ora_stepup.py)
+
 ### `manylabs2_bauer`
 
 **A shared water supply in a drought, you and three others called 'consumers' or 'individuals': responsibility, obligation, trust and partnership (Many Labs 2, Bauer et al. 2012)**
@@ -1945,6 +1960,19 @@ People read that a business owner donated to disaster relief, either $100, $2,50
 - **Rows** — 9,672 from 2,418 respondents
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' R code (5b new study. Modest amount.rmd: screener and recall exclusions, lm(positivity ~ condition * amount) and lm(engage ~ condition * amount), amount levels low/modest/high): both models, recomputed from the BUILT rows, equal the deposit's to 1e-9 (positivity: periodic at low amount -0.143, x high +0.235), N 2,418 (tests/test_gen_researchbox809.py)
+
+### `ora_stepup_parent`
+
+**STEP-UP: whether UK parents would rather their GP gave their 2-year-old child a standard or a back-up (delayed) antibiotic prescription for a respiratory infection, across 12 profiles of symptoms, illness duration, appointment length, disruption, risk of harm, risk of side effects and how the back-up prescription is issued (UK parents, online panel, January 2019)**
+
+UK parents imagine their 2-year-old has a respiratory infection, and in each of 12 situations choose a standard antibiotic prescription for the child to start now or a back-up one to start in a few days if needed; the situations vary the child's symptoms, how long they have been ill, appointment length, expected disruption, the risk of harm from waiting and of side effects, and how the back-up prescription is issued.
+
+- **Source** — Oxford ORA, `doi:10.5287/ora-kqbdzmxg6`
+- **Type** — 12 fixed single-profile choices (the adult design with shorter illness durations, 7 attributes) within people, all shown as a table; binary choice; n = 801
+- **Category** — health communication
+- **Rows** — 9,612 from 801 respondents
+- **Licence** — Oxford University Research Archive Terms and Conditions of Use for non-commercial research
+- **Verified against** — Morrell et al., PLOS Medicine 2021;18(8):e1003737: Table 4 (parents, every odds ratio of the random-intercept logit) and the choice descriptives (44% delayed, 14% always immediate, 2% always delayed), reproduced from the built rows (tests/test_gen_ora_stepup.py)
 
 ### `figshare_32935409_maxdiff`
 
@@ -4420,7 +4448,7 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 |---|---|---|---|
 | cross-national | 0 | 1 | 3,053 |
 | economics/behavioural | 137 | 22 | 809,490 |
-| health communication | 15 | 20 | 478,759 |
+| health communication | 17 | 20 | 507,667 |
 | moral/social/cognition | 43 | 31 | 790,177 |
 | political identity/polarisation | 10 | 33 | 598,659 |
 | political preferences/policy | 42 | 44 | 935,899 |

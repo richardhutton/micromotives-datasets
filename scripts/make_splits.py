@@ -88,6 +88,8 @@ SEED = 20261012
 # mirrored on Zenodo, so it is drawn with them too; adding it moved no study's side.
 STRATUM = {
     "figshare": "zenodo",
+    # Oxford ORA (ora_stepup, 18 Dec 2026): another open archive, drawn with them.
+    "ora": "zenodo",
     "osf": "zenodo",
     "researchbox": "zenodo",
     "ukds_reshare": "reshare",

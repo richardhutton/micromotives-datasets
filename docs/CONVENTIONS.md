@@ -621,3 +621,13 @@ basis is `read` (manifest, image list) or `tess`. The export copies domain onto 
 exits on a missing or unlisted value or a recipe with two, records the file's sha256, and
 reports studies and rows per domain for train, eval and eval_small. The confidence model reads
 the file by recipe until the next export (v18 held, rich 17 Dec 2026).
+
+## Attribute definitions read before a choice task (18 Dec 2026)
+
+Where respondents read what each attribute means before a run of choice questions, those
+definitions are shared context and go in the condition word-for-word: without them the screen's
+values do not mean what they meant to respondents (`ora_stepup`: "14 days" of disruption is the
+time "if you don't have antibiotics"). One narrating line of ours introduces them, in the style
+of "Narrating what the respondent did". Keep only definitional text; leave out the lists of
+levels, diagrams, and survey mechanics or signposts ("In each situation ...", "As described
+before ...").
