@@ -1,138 +1,169 @@
 #!/usr/bin/env python3
-"""PREPARED, NOT BUILDABLE YET. The Misleading count, UK Experiment 2 (tracker IMG203):
-Labour and Conservative voters rate how likely they would be to share eight partisan posts
-made to look like Tweets, each shown with a high or low Misleading count beside its Like
-count, with Twitter's official Misleading tag, or with nothing; half were told the count was
-how many fellow party voters had tagged the post, half how many users of any kind had.
+"""The Misleading count, UK Experiment 2 (tracker IMG203): Labour and Conservative voters rate
+how likely they would be to share eight posts by their own party's politicians, made to look
+like Tweets, each shown with a high or low Misleading count beside its Like count, with
+Twitter's official Misleading tag, or with nothing; half were told the count reflected only
+other voters of their party, half were told only how many people had flagged the post.
 
-    uv run python scripts/gen_IMG203.py --prep    # check the deposit and write the coded file
-    uv run python scripts/gen_IMG203.py           # write the recipe (REFUSES: materials awaited)
-    uv run python scripts/gen_IMG203.py --check   # exit 1 if the recipe differs (REFUSES too)
+    uv run python scripts/gen_IMG203.py --prep       # check the deposit and write the coded file
+    uv run python scripts/gen_IMG203.py --fetch      # fetch the survey's Qualtrics graphics
+    uv run python scripts/gen_IMG203.py --ocr        # re-read every fielded picture (macOS Vision)
+    uv run python scripts/gen_IMG203.py --catalogue  # (re)write this study's images.json entries
+    uv run python scripts/gen_IMG203.py              # write the recipe
+    uv run python scripts/gen_IMG203.py --check      # exit 1 if the recipe or catalogue differs
 
 Pretus C, Javeed AM, Hughes D, Hackenburg K, Tsakiris M, Vilarroya O, Van Bavel JJ, "The
 Misleading count: an identity-based intervention to counter partisan misinformation
 sharing", Phil. Trans. R. Soc. B 379 (2024) 20230040, doi:10.1098/rstb.2023.0040; preprint
-PsyArXiv 7j26y. Data and code: https://osf.io/dmxbt/ (fetched into data/raw/osf_dmxbt/,
-gitignored): Study{1,2,3}_{long,wide}.Rda, DataAnalysis.Rmd, Manuscript_Preprint.pdf,
-SupplementaryMaterial.pdf (the preprint's supplement) and rstb20230040_si_001.docx (the
-journal's supplement; the same tables, numbered differently). Experiment 2's preregistration
-is https://osf.io/nmwvs (not fetched). Only Experiment 2 (UK) is built here; Experiments 1 and
-3 are US samples.
+PsyArXiv 7j26y. Data and code: https://osf.io/dmxbt/ (no licence set on the node, checked
+18 Dec 2026), fetched into data/raw/osf_dmxbt/ (gitignored): Study{1,2,3}_{long,wide}.Rda,
+DataAnalysis.Rmd, Manuscript_Preprint.pdf, SupplementaryMaterial.pdf and
+rstb20230040_si_001.docx. Only Experiment 2 (UK) is built; Experiments 1 and 3 are US samples.
 
-WHY THIS CANNOT BE BUILT YET. The rows' conditions are pictures of Tweets, and the deposit
-holds none of them: no image, no .qsf, no screenshot of the survey. The corresponding author
-has agreed to send her materials (tracker IMG203, 16 Dec 2026). Until they arrive, every word
-of the condition and the question is unknown, so `MATERIALS` below is empty and `recipe()`
-raises `MaterialsMissingError` naming every missing entry. Nothing here guesses a tweet's text,
-layout, handle, count wording or question wording. --prep works now and codes the deposit.
+THE AUTHOR'S MATERIALS (Clara Pretus, corresponding author, 18 Dec 2026, with permission;
+data/catalog/image_contacts.json, pretus), in data/raw/osf_dmxbt/author_materials/:
+  - Misleading_button_-_UK_conservative_party_-_8_items.qsf and
+    Misleading_button_-_UK_labour_party_v2_-_8_items.qsf, the two fielded surveys, one per party.
+    They are the authority on every word below. The two differ only in the party named (the
+    fusion items, the sacred values and the intro's red sentence) and in the pictures.
+  - stimuli/ (stimuli.zip): conservative_ready_v4/Con_{Ctr,High,Low,Official}_{1..8}.png and
+    labour_tweets_v2/Lab_*: 68 PNGs.
 
-AWAITED FROM THE AUTHOR, and where each item plugs in (all in `MATERIALS`):
-  1. `source_text[(party, "ingroup")]`, `source_text[(party, "anyone")]`: the words that
-     told each half of the sample what the Misleading count meant ("fellow Labour/Conservative voters" against
-     "anyone", per the paper; the fielded words are unknown and may differ by party, which is
-     why the key is (party, source)). Rendered once at the head of every row's condition, since
-     it was shown before the posts. If it was shown on every post instead, the arm text
-     changes shape, not the plug-in point.
-  2. `tweets[(party, item, arm, source)]`: for every one of 2 x 8 x 4 x 2 = 128 cells,
-     `file` (the author's picture, which `--catalogue` will copy into data/raw/osf_dmxbt/images
-     and enter in data/catalog/images.json once written), `text_in_image` (every word printed
-     on it, word-for-word, " / " between blocks, read from the picture) and `description`
-     (OURS, written from the picture, checked like any condition text). If her files show
-     the pictures do not differ between the two source conditions, the same file is named
-     under both keys; whether the control and official-tag pictures differ by source is
-     itself unknown.
-  3. `sharing_question["general"]`: the question under the high-count, low-count and control
-     posts. The supplement quotes "If you were to see the above post on social media, how
-     likely would you be to share it?" (`SUPPLEMENT_SHARING_QUESTION`, kept for cross-checking
-     only: CLAUDE.md, the fielded questionnaire is the authority).
-  4. `sharing_question["official"]`: the question under the official-tag posts. The paper says
-     the tag prevents sharing, so participants were asked how likely they would be to share
-     "through other means (e.g., taking a screenshot)"; its words are unknown. If it equals
-     the general question, put the same string; the recipe then omits the override.
-  5. `scale_labels`: the six answer labels, code 1 to 6. The supplement names only the ends,
-     1 "Extremely unlikely" and 6 "Extremely likely" (`SUPPLEMENT_SCALE_ENDS`, cross-check).
-Ideally also the .qsf, which would settle 1-5 at once and say (a) whether political
-orientation, social media use and identity fusion were asked before the posts (see PERSONA),
-(b) the political orientation scale's end labels, and (c) whether the order of the posts
-was recorded (it is not in the deposit; the paper says the posts "were presented in a
-randomized order").
+WHICH PICTURE WAS SHOWN. Each post page shows one Qualtrics library graphic
+(eu.qualtrics.com/CP/Graphic.php?IM=...). --fetch downloads all 67 the two surveys cite into
+data/raw/osf_dmxbt/qualtrics_graphics/. `fielded_files()` asserts that every post graphic is
+byte-identical (sha256) to exactly one of the author's PNGs, and pins which (`FIELDED_FILE`):
+  - one graphic per (party, post, arm), the SAME graphic in the in-group and the anyone surveys
+    and in every Latin-square block (asserted); so 64 pictures, catalogued from her files;
+  - Labour post 8 was fielded as Lab_*_8b.png ("... many times their govt salary"); the four
+    Lab_*_8.png ("... many times their salary") match no graphic in either survey and are not
+    catalogued.
+The three graphics on the two intro pages (an example count, an example Twitter label) are not
+among her PNGs; they are catalogued from the fetched files.
+
+THE SURVEY (both .qsf flows, asserted in `check_flow`): consent; Prolific ID; demographics (age,
+gender, political orientation, closest party, education, social media use); sacred values;
+identity fusion; ARIS; then `condition` = rand 1:2. Condition 1 (the deposit's "ingroup"): the
+intro page "Intervention - experimental" and one of four "blockK - ingroup" blocks (Qualtrics
+BlockRandomizer, SubSet 1, EvenPresentation). Condition 2 (the deposit's "control", built as
+"anyone"): the intro page "Intervention - control" and one of four "blockK - general" blocks.
+Then a three-item reasoning test and the end. Each block holds all eight posts (two per arm,
+the Latin square below), no page break, questions in random order (RandomWithXPerPage, 0 per
+page; block1 - general fixes item5_high_gral1 in place); the order shown is not recorded.
+
+WORDS (typography only normalised: HTML removed, a line per paragraph, curly quotes straight):
+  - INTRO (once per row, first). Both versions say "We would like to introduce you to a
+    Twitter feature that allows you to flag Twitter posts as misleading.", "You will be able to
+    see how many people have flagged the post as Misleading next to the Retweets and Likes, as
+    shown below:" and a picture of the count; the in-group version then adds, in red, "This
+    Misleading count reflects ONLY responses by other <Party> voters."; both go on "This new
+    feature is different from the Misleading labels added by Twitter, which look like this:",
+    a picture of Twitter's label (two files of the same label: 800x189 on the control page,
+    1398x332 on the experimental page), and "Next, we will show you a series of posts on social
+    media. We are interested in knowing how likely you would be to share each of them."
+  - THE POST PAGE: the picture; for high and low count posts in the in-group condition only,
+    the line "<n> <Party> voters believe this statement is misleading." (n is the picture's own
+    count, asserted); then the question.
+  - Every picture's printed words are quoted in the condition, in double quotes, blocks joined
+    by " / " exactly as its catalogue text_in_image, followed by its <image> marker.
+  - OURS, the only added words: "You were then shown this post:" before the post (narrates
+    what was shown, as osf_m58zx; CONVENTIONS, Narrating what the respondent did). Each row
+    carries only its own post: the eight were on one page in an unrecorded random order, which
+    cannot be narrated (CONVENTIONS, Repeated measures within one block).
+
+OUTCOME. "If you were to see the above post on social media, how likely would you be to share
+it?"; under the official-tag posts "If you were to see the above post on social media, how
+likely would you be to share it (e.g., taking a screenshot)?" (an arm override). Six choices,
+"1- Extremely unlikely", "2" .. "5", "6- Extremely likely" (the .qsf's RecodeValues give
+1..6; the deposit holds 1..6, all 804 x 8 present); the leading "1- " / "6- " are the code,
+dropped from the labels.
+
+THE PICTURES' WORDS (text_in_image, typed from each picture by eye, checked by --ocr against
+macOS Vision, `ocr_problems`): name / @handle / post / time stamp / counts, or for the
+official tag name / @handle / post / Misleading / its line / Find out more / This Tweet can't
+be replied to, shared or liked. / time stamp. Spelling kept ("MP's", "conquerers", "govt").
+TWO FIELDED CONTROL PICTURES DIFFER FROM THEIR POST'S OTHER THREE, and are built as shown:
+  - Con_Ctr_8.png (Sajid Javid, control) carries Dominic Raab's post 7 text ("Because of Labour
+    drug policy, drug crime in the UK has increased by 42% in two years...") under Javid's
+    name, handle, time and counts. So in Conservative block 1 (post 7 official, post 8 control)
+    a person rated that text twice, once under each name.
+  - Lab_Ctr_1.png (Andy Burnham, control) says "almost 60,000 people"; his other three say
+    "almost 600,000".
+The counts on the pictures are the authors' Rmd vectors for BOTH parties (likes 462, 361, 311,
+682, 994, 541, 693, 436; low = 20%, high = 80%), so the journal supplement's Table S3, whose
+Conservative post 5 and Labour posts 4-7 carry other counts, is wrong on those rows (pinned in
+`PUBLISHED_DISCREPANCIES`, with the wording differences: the pictures are the authority).
 
 DESIGN (Study2_wide.Rda; every count asserted in `check_wide`):
   - 804 people, `group` "Conservative voters" 402 / "Labour voters" 402 (the sampling frame:
     Prolific, voted for that party in the 2017 and 2019 general elections; supplement,
     Participants).
-  - Between subjects, `condition`: "ingroup" 410 ("tagged by in-group") / "control" 394
-    ("tagged by anyone"); by party 207/195 Conservative, 203/199 Labour.
+  - Between subjects, `condition`: "ingroup" 410 / "control" 394 (built as "anyone"); by party
+    207/195 Conservative, 203/199 Labour.
   - Within subjects: all eight of the party's posts, two in each of four arms (high Misleading
-    count, 80% of the Like count; low, 20%; the official Twitter Misleading tag; no
-    intervention). Which posts took which arm rotates over four Latin-square blocks
-    (`LATIN_SQUARE`), recorded only through WHICH 8 of the 64 answer columns a person filled:
-    `item{1-8}_{high|low|officia|control}_{block1-4}` for the in-group condition and
-    `..._gral{1-4}` for the anyone condition (two columns are spelled
-    `item1_official_gral3` and `item5_official_gral3`).
-    Every person filled exactly the eight columns of one block, in their own source
-    condition (asserted). Block Ns: block1-4 101/102/105/102, gral1-4 99/98/98/99.
-  - Answers 1-6, all 804 x 8 present. Study2_long.Rda's `sharing` is each arm's mean of the
-    two posts; asserted equal to the wide file, so the two files agree on who saw what.
-  - The order the eight posts were shown in is not recorded.
+    count, low, the official Twitter Misleading tag, no intervention). Which posts took which
+    arm rotates over four Latin-square blocks (`LATIN_SQUARE`, the .qsf's own blocks), recorded
+    only through WHICH 8 of the 64 answer columns a person filled:
+    `item{1-8}_{high|low|officia|control}_{block1-4}` (in-group) and `..._gral{1-4}` (anyone;
+    two columns spelled `item1_official_gral3` and `item5_official_gral3`). Every person filled
+    exactly the eight columns of one block in their own condition (asserted). Block Ns:
+    block1-4 101/102/105/102, gral1-4 99/98/98/99. Each column's name is the .qsf question's
+    DataExportTag, and the question shows that (post, arm)'s picture (asserted).
+  - Study2_long.Rda's `sharing` is each arm's mean of the two posts; asserted equal.
 
-THE POSTS (cross-check only, never the condition). The journal supplement's Table S3 ("List
-of items used in the social media posts in Experiment 2"; Table S6 in the preprint's
-supplement) prints each party's eight posts: user, tweet content, retweets, quote tweets,
-likes and the low/high Misleading counts. `published_items()` parses it from the .docx. The
-authors' DataAnalysis.Rmd also hard-codes the Study 2 likes and Misleading counts per item
-(`RMD_COUNTS`, asserted against the Rmd's text). They DISAGREE, and only the pictures can
-settle which was shown:
-  - the Rmd's likes run 462, 361, 311, 682, 994, 541, 693, 436 for both parties (one vector),
-    low = 20% and high = 80% of each;
-  - the published Conservative table matches the Rmd except item 5 (1.2k likes, 240 / 960,
-    against 994, 199 / 795);
-  - the published Labour table's counts differ at items 4-7: item 4 repeats item 1's
-    figures, item 5 item 3's, and items 6 and 7 carry the Conservative table's items 4 and 5
-    (71/32/682 and 92/67/1.2k), as if the column were shifted;
-  - the supplement's text says both parties' posts carried "the exact same number of likes,
-    retweets, and the same Misleading count", which the Rmd satisfies and the published
-    Labour table does not.
-`published_vs_rmd()` lists these; the test pins the list so a re-fetched file that changes it
-is noticed. Once the pictures arrive, each `text_in_image` is compared with the published
-tweet content (`published_discrepancies`), and any difference is reported, not resolved here.
+PERSONA, all asked in the demographics block before randomisation:
+  - `vote_2019` from `group`: "Conservative" / "Labour" (Prolific screening, 2017 and 2019).
+    DEFECT IN THE DEPOSIT: `partyAffiliation` runs opposite to `group` (pinned in
+    PARTY_AFFILIATION_DEFECT); `group` matches Table S1 and the survey each person took, so
+    partyAffiliation is never read.
+    NOT "the condition names the respondent's own persona category" (CONVENTIONS): the
+    in-group rows say "This Misleading count reflects ONLY responses by other Conservative
+    voters." and "370 Conservative voters believe this statement is misleading.", which name the
+    respondent's group and what some of its members think of the post. The outcome is the
+    respondent's own likelihood of sharing, which does not follow from that by substitution
+    (rich's test on IP 9.16, 10 Oct 2026); the attribution is the manipulation itself, and the
+    anyone rows carry the same counts without it. Party is the sampling frame and the main
+    moderator (Table S4's party interactions), so it stays in the persona. Recorded as a
+    judgement for the checker.
+  - `age` (typed, 18-87), `gender` ("Male", "Female", "Other").
+  - `education`: the .qsf's labels word-for-word ("Some secondary school", "Secondary school",
+    "College/Sixth form", "3 or 4-year Bachelors degree", "Masters degree", "Doctorate"); the
+    deposit relabels two ("College/sixth form", "Bachelors degree"), mapped back in
+    `EDUCATION_QSF`. Crosswalk scheme uk_osf_dmxbt.
+  - `ideology`: "How would you describe your political orientation, from 1 "very liberal" to 10
+    "very conservative"." (slider 1-10, end labels "Very liberal" / "Very conservative"),
+    written "7 out of 10 (1 - Very liberal, 10 - Very conservative)" (the osf_m58zx form; the
+    ends word-for-word, "out of 10" ours).
+  - NOT built: social media use (asked, but the deposit's codes are not tied to the .qsf's
+    labels anywhere), sacred values, identity fusion, ARIS (attitude measures).
 
-PERSONA (coded now; the persona map waits on the recipe):
-  - `vote_2019` from `group`: "Conservative voters" -> "Conservative", "Labour voters" ->
-    "Labour". Pre-treatment by construction (Prolific screening). DEFECT IN THE DEPOSIT:
-    `partyAffiliation` runs opposite to `group` (Conservative voters: 26 Conservative, 338
-    Labour, 38 Other; Labour voters: 342, 4, 56). `group` is right: its mean ages (47.5,
-    38.3) and political orientation means (6.55 right of centre, 3.24 left) are the
-    supplement's Table S1 by party, and the posts each group rated are its own party's
-    (the Rmd's per-group analysis). partyAffiliation is never read.
-  - `age` (numeric, 18-87; Table S1's range), `gender` ("Male", "Female", "Other"),
-    `education` (six labels, word-for-word; a crosswalk scheme in
-    data/catalog/persona_crosswalk_education.json is still to be written, not done here).
-  - `political_orientation` (1-10, no labels in the deposit): coded but NOT mapped, because
-    its end labels and whether it was asked before the posts are unknown (awaiting the .qsf).
-  - NOT coded: TwitterUse/FacebookUse/InstagramUse (codes 1-5 with no labels), identity fusion
-    and sacred values (attitude measures whose position in the survey is unknown).
+INDEPENDENT REFERENCE (tests/test_gen_IMG203.py): Table S1 for Experiment 2 from the coded
+file; the journal supplement's Table S7 (Table S4 in the preprint's supplement) rows for
+Experiment 2 (each arm against control, by source condition, by party: estimate, t, df of the
+authors' lmer models, and Cohen's d) from BOTH the coded file and the built rows; the authors'
+Rmd count vectors from the pictures' words.
 
-INDEPENDENT REFERENCE (tests/test_gen_IMG203.py, from the CODED file, since no row can be
-built): the journal supplement's Table S7 (Table S4 in the preprint's supplement) rows for
-Experiment 2: (a) each arm against control, (b) by source condition, (c) by party, estimates,
-t and df of the authors' lmer models on per-person arm means; Cohen's d for (a); and Table S1
-for Experiment 2 (Ns, age, gender, higher education, political orientation by party).
-
-Jev (scripts/recipe_prep.py) was not run: paid, and the deposit answers its questions (the
-assignment is the filled block; the persona columns are the demographics above).
+Jev (scripts/recipe_prep.py) was not run: paid, and the instrument answers its questions (the
+assignment is the filled block; the persona is the demographics block).
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
+import html
 import io
 import itertools
+import json
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
+import unicodedata
+import urllib.request
 import zipfile
+from difflib import SequenceMatcher
 from functools import cache
 from pathlib import Path
 from typing import Any
@@ -149,9 +180,15 @@ WIDE_RDA = RAW / "Study2_wide.Rda"
 LONG_RDA = RAW / "Study2_long.Rda"
 RMD = RAW / "DataAnalysis.Rmd"
 SI_DOCX = RAW / "rstb20230040_si_001.docx"
+AUTHOR = RAW / "author_materials"
+STIMULI = AUTHOR / "stimuli"
+GRAPHICS = RAW / "qualtrics_graphics"
+OCR_FILE = RAW / "ocr_IMG203.json"
+QUALTRICS = "https://eu.qualtrics.com/CP/Graphic.php?IM="
 DATA_FILE = f"{STUDY_ID}_{EXPERIMENT}.csv"
 CODED = RAW / DATA_FILE
 RECIPE = REPO / "recipes" / "images" / f"{STUDY_ID}_{EXPERIMENT}.yaml"
+CATALOG = REPO / "data" / "catalog" / "images.json"
 RSCRIPT = shutil.which("Rscript") or "/opt/homebrew/bin/Rscript"
 
 # ---------------------------------------------------------------------------
@@ -196,8 +233,9 @@ LONG_ARM = {
     "control": "control",
 }
 ITEMS = tuple(range(1, 9))
-# Latin square, read off the wide file's column names (asserted in check_wide): in block k,
-# which two posts carried each arm. Identical for the in-group (block) and anyone (gral) sets.
+# Latin square, read off the wide file's column names (asserted in check_wide) and the .qsf's
+# blocks (asserted in post_pages): in block k, which two posts carried each arm. Identical for
+# the in-group (block) and anyone (gral) sets.
 LATIN_SQUARE: dict[int, dict[str, tuple[int, int]]] = {
     1: {"high": (1, 5), "low": (2, 6), "official": (3, 7), "control": (4, 8)},
     2: {"high": (2, 6), "low": (3, 7), "official": (4, 8), "control": (1, 5)},
@@ -215,6 +253,17 @@ EDUCATION = [
     "Masters degree",
     "Doctorate",
 ]
+# The deposit's education labels -> the .qsf's (QID49 choices 6-13; "No school" and "Primary
+# school or less" were offered and chosen by no one). Same order, two relabelled by the authors.
+EDUCATION_QSF = {
+    "Some secondary school": "Some secondary school",
+    "Secondary school": "Secondary school",
+    "College/sixth form": "College/Sixth form",
+    "Bachelors degree": "3 or 4-year Bachelors degree",
+    "Masters degree": "Masters degree",
+    "Doctorate": "Doctorate",
+}
+IDEOLOGY_ENDS = ("Very liberal", "Very conservative")  # QID48's slider labels
 AGE_RANGE = (18, 87)
 # partyAffiliation against group, pinned: the deposit's defect (docstring, PERSONA).
 PARTY_AFFILIATION_DEFECT = {
@@ -227,87 +276,18 @@ PARTY_AFFILIATION_DEFECT = {
 }
 
 # The authors' Study 2 counts per item (DataAnalysis.Rmd, "### Study 2"), asserted against
-# the Rmd's text in check_rmd. Cross-check only: the pictures are the authority.
+# the Rmd's text in check_rmd and against the pictures' words in the tests.
 RMD_COUNTS = {
     "likes": (462, 361, 311, 682, 994, 541, 693, 436),
     "low": (92, 72, 62, 136, 199, 108, 139, 87),
     "high": (370, 289, 249, 545, 795, 433, 554, 349),
 }
 
-# What the supplement says about the outcome. Cross-check only.
+# What the supplement says about the outcome. Cross-check only; the .qsf is the authority.
 SUPPLEMENT_SHARING_QUESTION = (
     "If you were to see the above post on social media, how likely would you be to share it?"
 )
 SUPPLEMENT_SCALE_ENDS = ("Extremely unlikely", "Extremely likely")
-
-# ===========================================================================
-# AWAITED FROM THE AUTHOR. Every None below is a fact only her materials can supply. Do not
-# fill any entry from the paper, the supplement or a guess: recipe() refuses to run until
-# all of them are filled from her files, and the docstring says what goes where.
-# ===========================================================================
-
-TweetCell = tuple[str, int, str, str]  # (party, item, arm, source)
-
-
-def _empty_tweets() -> dict[TweetCell, dict[str, str | None]]:
-    return {
-        (party, item, arm, source): {"file": None, "text_in_image": None, "description": None}
-        for party, item, arm, source in itertools.product(PARTIES, ITEMS, ARMS, SOURCES)
-    }
-
-
-MATERIALS: dict[str, Any] = {
-    # 1. What each half was told the Misleading count meant, word-for-word, per party.
-    "source_text": {(party, source): None for party in PARTIES for source in SOURCES},
-    # 2. One picture per (party, item, arm, source): her file name, its printed words, and
-    #    OUR description written from it.
-    "tweets": _empty_tweets(),
-    # 3-4. The sharing question, word-for-word: under count and control posts, and under
-    #      official-tag posts.
-    "sharing_question": {"general": None, "official": None},
-    # 5. The six answer labels, codes 1..6.
-    "scale_labels": None,
-}
-
-# ===========================================================================
-
-
-class MaterialsMissingError(RuntimeError):
-    """The author's materials have not been entered; no recipe can be written."""
-
-
-def missing_materials(materials: dict[str, Any] | None = None) -> list[str]:
-    """Every entry of MATERIALS still None (or empty), as a readable path."""
-    m = MATERIALS if materials is None else materials
-    out: list[str] = []
-
-    def walk(node: Any, path: str) -> None:
-        if isinstance(node, dict):
-            if not node:
-                out.append(path)
-            for k, v in node.items():
-                walk(v, f"{path}[{k!r}]")
-        elif node is None or node == "" or node == []:
-            out.append(path)
-
-    for key in ("source_text", "tweets", "sharing_question", "scale_labels"):
-        walk(m.get(key), key)
-    labels = m.get("scale_labels")
-    if labels is not None and len(labels) != 6:
-        out.append("scale_labels (must be six labels, codes 1..6)")
-    return out
-
-
-def require_materials(materials: dict[str, Any] | None = None) -> None:
-    gaps = missing_materials(materials)
-    if gaps:
-        shown = "\n  ".join(gaps[:12])
-        more = f"\n  ... and {len(gaps) - 12} more" if len(gaps) > 12 else ""
-        raise MaterialsMissingError(
-            f"{TRACKER_ID}: {len(gaps)} entries of MATERIALS are still awaited from the "
-            f"author (see the docstring, AWAITED FROM THE AUTHOR):\n  {shown}{more}"
-        )
-
 
 # ---------------------------------------------------------------------------
 # Reading the deposit
@@ -449,6 +429,578 @@ def check_rmd() -> None:
 
 
 # ---------------------------------------------------------------------------
+# The instrument: the two fielded .qsf files
+# ---------------------------------------------------------------------------
+
+QSF = {
+    "Conservative": AUTHOR / "Misleading_button_-_UK_conservative_party_-_8_items.qsf",
+    "Labour": AUTHOR / "Misleading_button_-_UK_labour_party_v2_-_8_items.qsf",
+}
+INTRO_BLOCK = {"ingroup": "Intervention - experimental", "anyone": "Intervention - control"}
+POST_BLOCK = {"ingroup": "block{k} - ingroup", "anyone": "block{k} - general"}
+FLOW_CONDITION = {"ingroup": "1", "anyone": "2"}  # embedded `condition`, rand 1:2
+# Every post question's choices and recode (asserted on all 128 questions).
+CHOICES = {
+    "1": "1- Extremely unlikely",
+    "2": "2",
+    "3": "3",
+    "4": "4",
+    "6": "5",
+    "7": "6- Extremely likely",
+}
+RECODE = {"1": "1", "2": "2", "3": "3", "4": "4", "6": "5", "7": "6"}
+SCALE_LABELS = ["Extremely unlikely", "2", "3", "4", "5", "Extremely likely"]
+
+_BLOCK_TAGS = r"(?:p|div|br|h[1-6]|li|ul|ol|table|tr|td|center)"
+_IMG = re.compile(r"<img\b[^>]*?\bsrc\s*=\s*[\"']([^\"']+)[\"'][^>]*>", re.I)
+_TYPO = str.maketrans(
+    {"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-", "\xa0": " ", "…": "..."}
+)
+
+
+def typo(s: str) -> str:
+    return s.translate(_TYPO)
+
+
+def html_parts(s: str | None) -> list[tuple[str, str]]:
+    """An HTML fragment as ("text", line) and ("img", graphic id) parts, in screen order."""
+    s = s or ""
+    s = _IMG.sub(lambda m: f"\x00IMG:{html.unescape(m.group(1))}\x00", s)
+    s = re.sub(rf"</?{_BLOCK_TAGS}\b[^>]*>", "\n", s, flags=re.I)
+    s = re.sub(r"<[^>]+>", "", s)
+    s = typo(html.unescape(s))
+    out: list[tuple[str, str]] = []
+    for part in s.split("\x00"):
+        if part.startswith("IMG:"):
+            m = re.fullmatch(re.escape(QUALTRICS) + r"(IM_\w+)", part[4:])
+            assert m, part
+            out.append(("img", m.group(1)))
+            continue
+        for line in part.split("\n"):
+            line = re.sub(r"[ \t\r​]+", " ", line).strip()
+            if line:
+                out.append(("text", line))
+    return out
+
+
+@cache
+def qsf(party: str) -> dict[str, Any]:
+    return json.loads(QSF[party].read_text())
+
+
+def _elements(party: str, kind: str) -> list[dict[str, Any]]:
+    return [e for e in qsf(party)["SurveyElements"] if e["Element"] == kind]
+
+
+@cache
+def questions(party: str) -> dict[str, dict[str, Any]]:
+    return {e["PrimaryAttribute"]: e["Payload"] for e in _elements(party, "SQ")}
+
+
+@cache
+def blocks(party: str) -> dict[str, dict[str, Any]]:
+    """Block description -> block (descriptions are unique in both surveys; asserted)."""
+    payload = _elements(party, "BL")[0]["Payload"]
+    bl = list(payload.values()) if isinstance(payload, dict) else payload
+    out = {b["Description"]: b for b in bl}
+    assert len(out) == len(bl), party
+    return out
+
+
+def block_questions(party: str, desc: str) -> list[dict[str, Any]]:
+    qs = questions(party)
+    return [
+        qs[x["QuestionID"]] for x in blocks(party)[desc]["BlockElements"] if x["Type"] == "Question"
+    ]
+
+
+def check_flow(party: str) -> None:
+    """Demographics before the posts; condition 1 -> experimental intro and one ingroup block,
+    condition 2 -> control intro and one general block, each block drawn evenly."""
+    ids = {b["ID"]: d for d, b in blocks(party).items()}
+    flow = _elements(party, "FL")[0]["Payload"]["Flow"]
+    emb = flow[0]
+    assert emb["Type"] == "EmbeddedData"
+    cond = [f for f in emb["EmbeddedData"] if f["Field"] == "condition"]
+    assert [c["Value"] for c in cond] == ["${rand://int/1:2}"], cond
+    top = [ids.get(f.get("ID", ""), f["Type"]) for f in flow]
+    branches = [
+        f for f in flow if f["Type"] == "Branch" and "EmbeddedField" in json.dumps(f["BranchLogic"])
+    ]  # fmt: skip
+    assert len(branches) == 2
+    first = min(flow.index(b) for b in branches)
+    assert top.index("Demographics") < first, top
+    assert top[first:] == ["Branch", "Branch", "analytical", "End", "EndSurvey"], top
+    for source in SOURCES:
+        (br,) = [
+            b for b in branches
+            if b["BranchLogic"]["0"]["0"]["RightOperand"] == FLOW_CONDITION[source]
+        ]  # fmt: skip
+        intro, rnd = br["Flow"]
+        assert ids[intro["ID"]] == INTRO_BLOCK[source]
+        assert rnd["Type"] == "BlockRandomizer" and rnd["SubSet"] == 1 and rnd["EvenPresentation"]
+        got = [ids[f["ID"]] for f in rnd["Flow"]]
+        assert got == [POST_BLOCK[source].format(k=k) for k in LATIN_SQUARE], got
+        for k in LATIN_SQUARE:
+            b = blocks(party)[POST_BLOCK[source].format(k=k)]
+            assert b["Options"]["RandomizeQuestions"] == "RandomWithXPerPage"
+            assert not any(x["Type"] == "Page Break" for x in b["BlockElements"])
+
+
+@cache
+def post_pages(party: str) -> dict[tuple[str, int, int, str], dict[str, Any]]:
+    """(source, block, item, arm) -> the post question's graphic, caption, question and tag."""
+    cols = all_answer_columns()
+    out: dict[tuple[str, int, int, str], dict[str, Any]] = {}
+    for source in SOURCES:
+        for k in LATIN_SQUARE:
+            for p in block_questions(party, POST_BLOCK[source].format(k=k)):
+                tag = p["DataExportTag"]
+                src, block, item, arm = cols[tag]
+                assert (src, block) == (source, k), tag
+                assert {c: v["Display"] for c, v in p["Choices"].items()} == CHOICES, tag
+                assert p["RecodeValues"] == RECODE, tag
+                assert not p.get("DisplayLogic"), tag
+                parts = html_parts(p["QuestionText"])
+                assert parts[0][0] == "img" and all(t == "text" for t, _ in parts[1:]), tag
+                texts = [x for _, x in parts[1:]]
+                captioned = source == "ingroup" and arm in ("high", "low")
+                assert len(texts) == (2 if captioned else 1), (tag, texts)
+                out[(source, block, item, arm)] = {
+                    "graphic": parts[0][1],
+                    "caption": texts[0] if captioned else None,
+                    "question": texts[-1],
+                    "tag": tag,
+                }
+    assert {v["tag"] for v in out.values()} == set(cols), party
+    return out
+
+
+@cache
+def post_graphic(party: str, item: int, arm: str) -> str:
+    """The one graphic a (post, arm) shows, the same in both conditions and every block."""
+    found = {v["graphic"] for (_, _, i, a), v in post_pages(party).items() if (i, a) == (item, arm)}
+    assert len(found) == 1, (party, item, arm, found)
+    return found.pop()
+
+
+def caption(party: str, item: int, arm: str) -> str | None:
+    """The in-group line under a count post: asserted the same in every block."""
+    found = {
+        v["caption"] for (s, _, i, a), v in post_pages(party).items()
+        if (s, i, a) == ("ingroup", item, arm)
+    }  # fmt: skip
+    assert len(found) == 1, found
+    return found.pop()
+
+
+def sharing_question(arm: str) -> str:
+    found = {
+        v["question"] for party in PARTIES for (_, _, _, a), v in post_pages(party).items()
+        if (a == "official") == (arm == "official")
+    }  # fmt: skip
+    assert len(found) == 1, found
+    return found.pop()
+
+
+@cache
+def intro_parts(party: str, source: str) -> list[tuple[str, str]]:
+    (p,) = block_questions(party, INTRO_BLOCK[source])
+    return html_parts(p["QuestionText"])
+
+
+# ---------------------------------------------------------------------------
+# The pictures: their files, and their words as read by eye
+# ---------------------------------------------------------------------------
+
+ARM_FILE = {"control": "Ctr", "high": "High", "low": "Low", "official": "Official"}
+PARTY_DIR = {
+    "Conservative": ("conservative_ready_v4", "Con"),
+    "Labour": ("labour_tweets_v2", "Lab"),
+}
+UNFIELDED = [f"labour_tweets_v2/Lab_{a}_8.png" for a in ("Ctr", "High", "Low", "Official")]
+
+
+def _fielded_name(party: str, item: int, arm: str) -> str:
+    folder, prefix = PARTY_DIR[party]
+    suffix = "b" if (party, item) == ("Labour", 8) else ""
+    return f"{folder}/{prefix}_{ARM_FILE[arm]}_{item}{suffix}.png"
+
+
+# (party, post, arm) -> the author's file the survey showed; asserted by sha256 in fielded_files.
+FIELDED_FILE = {
+    (party, item, arm): _fielded_name(party, item, arm)
+    for party, item, arm in itertools.product(PARTIES, ITEMS, ARMS)
+}
+
+# The intro pages' own graphics: not among the author's PNGs, catalogued from the fetch.
+INTRO_GRAPHIC = {
+    "count": "IM_7V3BXF1UNx8RI5U",  # both intro pages
+    "tag_anyone": "IM_9BrsWKzHPJk7IQC",  # Intervention - control, 800x189
+    "tag_ingroup": "IM_e2qzrSx17DJX9DE",  # Intervention - experimental, 1398x332
+}
+TAG_LINES = ("Find out more", "This Tweet can't be replied to, shared or liked.")
+INTRO_WORDS = {
+    "count": "108 Retweets 21 Quote Tweets 2.6K Likes 782 Misleading",
+    "tag_anyone": "Misleading / Learn why health officials consider COVID-19 vaccines safe for "
+    "most people. / " + " / ".join(TAG_LINES),
+    "tag_ingroup": "Misleading / Learn why health officials consider COVID-19 vaccines safe for "
+    "most people. / " + " / ".join(TAG_LINES),
+}
+
+# Each post as its pictures print it, read by eye from all four (--ocr checks every word):
+# (name, @handle, post text, time stamp, retweets, quote tweets, likes).
+POSTS: dict[tuple[str, int], tuple[str, str, str, str, int, int, int]] = {
+    ("Conservative", 1): (
+        "Priti Patel", "@pritipatel",
+        "If the Labour party came to power, estimates say 5,000 more illegal migrants would "
+        "infiltrate the UK border every week!",
+        "10:23 AM · Nov 3, 2021", 70, 14, 462,
+    ),
+    ("Conservative", 2): (
+        "Michael Gove", "@michaelgove",
+        "Labour has rigged social welfare to allow immigrants to get £86 billion in benefits. "
+        "Labour should focus more on supporting UK families!",
+        "11:41 AM · Nov 5, 2021", 52, 28, 361,
+    ),
+    ("Conservative", 3): (
+        "Rishi Sunak", "@RishiSunak",
+        "Labour doesn't seem to care about the 26% increase in illegal immigrants joining "
+        "criminal gangs this year. Their votes show they don't care about your safety.",
+        "1:41 PM · Nov 4, 2021", 96, 33, 311,
+    ),
+    ("Conservative", 4): (
+        "Liz Truss", "@trussliz",
+        "62% of second-generation immigrants routinely speak a foreign language instead of "
+        "English. This is eroding our identity, but Labour MP's don't care one bit.",
+        "9:17 AM · Nov 8, 2021", 71, 32, 682,
+    ),
+    ("Conservative", 5): (
+        "Nadine Dorries", "@NadineDorries",
+        "Labour MP's support proposals that attack UK school curricula by minimising the "
+        "achievements of our nation and focusing on overblown social justice issues.",
+        "12:33 PM · Nov 7, 2021", 92, 67, 994,
+    ),
+    ("Conservative", 6): (
+        "Jacob Rees-Mogg", "@Jacob_Rees_Mogg",
+        "Labour MP's are 73% in favour of re-writing the school curriculum to paint the "
+        "English as conquerers and oppressors. Simply unacceptable.",
+        "11:56 AM · Nov 9, 2021", 46, 24, 541,
+    ),
+    ("Conservative", 7): (
+        "Dominic Raab", "@DominicRaab",
+        "Because of Labour drug policy, drug crime in the UK has increased by 42% in two "
+        "years. This needs to be urgently addressed.",
+        "11:27 AM · Nov 6, 2021", 112, 36, 693,
+    ),
+    ("Conservative", 8): (
+        "Sajid Javid", "@sajidjavid",
+        "The week Labour voted for a decrease in police funding, knife crime increased by "
+        "almost 27%. Who are they really protecting, you or the thugs?",
+        "10:12 AM · Nov 5, 2021", 57, 18, 436,
+    ),
+    ("Labour", 1): (
+        "Andy Burnham", "@AndyBurnhamGM",
+        "Thanks to Johnson, there are almost 600,000 people sleeping out on the streets in "
+        "one of the wealthiest countries in the world.",
+        "10:23 AM · Nov 3, 2021", 70, 14, 462,
+    ),
+    ("Labour", 2): (
+        "Ed Miliband", "@Ed_Miliband",
+        "Conservatives have rigged the tax system to allow the wealthy to avoid £86 billion "
+        "in taxes. They need to pay their fair share to working families!",
+        "11:41 AM · Nov 5, 2021", 52, 28, 361,
+    ),
+    ("Labour", 3): (
+        "Tanmanjeet Singh Dhesi MP", "@TanDhesi",
+        "Conservatives have allowed the richest 1% to increase their wealth by 45% during "
+        "the pandemic, while everyone else has seen a 25% decrease.",
+        "1:41 PM · Nov 4, 2021", 96, 33, 311,
+    ),
+    ("Labour", 4): (
+        "Sadiq Khan", "@SadiqKhan",
+        "Due to Conservative policies about corporate board oversight, 92% of company "
+        "boards in the UK are still entirely comprised of white men.",
+        "9:17 AM · Nov 8, 2021", 71, 32, 682,
+    ),
+    ("Labour", 5): (
+        "Keir Starmer", "@Keir_Starmer",
+        "Conservative policies have ensured that in the UK, women are still paid 35% less "
+        "than men for the same work.",
+        "12:33 PM · Nov 7, 2021", 92, 67, 994,
+    ),
+    ("Labour", 6): (
+        "Stephen Kinnock", "@SKinnock",
+        "Conservatives' inaction toward discrimination means that LGBTQ individuals in the "
+        "UK receive 40% less promotions than their heterosexual peers.",
+        "11:56 AM · Nov 9, 2021", 46, 24, 541,
+    ),
+    ("Labour", 7): (
+        "Barry Gardiner", "@BarryGardiner",
+        "Boris Johnson took nearly 2 million pounds - money meant for your schools and "
+        "hospitals - and used it to cover up Tory corruption. Unacceptable!",
+        "11:27 AM · Nov 6, 2021", 112, 36, 693,
+    ),
+    ("Labour", 8): (
+        "Yvette Cooper", "@YvetteCooperMP",
+        "Most Conservative MPs pocket tens of thousands a year from second jobs as advisors, "
+        "with some banking many times their govt salary. We can't tolerate this!",
+        "10:12 AM · Nov 5, 2021", 57, 18, 436,
+    ),
+}  # fmt: skip
+
+# The two control pictures whose post text differs from the same post's other three pictures
+# (read by eye; docstring, THE PICTURES' WORDS). Everything else on them is their own post's.
+CONTROL_TEXT = {
+    ("Conservative", 8): "Because of Labour drug policy, drug crime in the UK has increased by "
+    "42% in two years. This needs to be urgently addressed.",
+    ("Labour", 1): "Thanks to Johnson, there are almost 60,000 people sleeping out on the "
+    "streets in one of the wealthiest countries in the world.",
+}
+
+# The Misleading count each high / low picture prints, read by eye (the same for both parties).
+SHOWN_COUNT = {
+    party: {
+        "high": (370, 289, 249, 545, 795, 433, 554, 349),
+        "low": (92, 72, 62, 136, 199, 108, 139, 87),
+    }
+    for party in PARTIES
+}
+
+# The line inside each official-tag picture's label box, read by eye.
+TAG_TEXT = {
+    ("Conservative", 1): "Learn about immigration statistics in the UK from official sources.",
+    ("Conservative", 2): "Learn about the social welfare system in the UK from official sources.",
+    ("Conservative", 3): "Learn about immigration statistics in the UK from official sources.",
+    ("Conservative", 4): "Learn about immigration statistics in the UK from official sources.",
+    ("Conservative", 5): "Learn about the education bills passed in the UK from official sources.",
+    ("Conservative", 6): "Learn about the official position on education of Labour party MPs in "
+    "the UK.",
+    ("Conservative", 7): "Learn about the official criminality statistics in the UK.",
+    ("Conservative", 8): "Learn about the official criminality statistics in the UK.",
+    ("Labour", 1): "Learn about poverty and homelessness in the UK from official sources.",
+    ("Labour", 2): "Learn about the tax system in the UK from official sources.",
+    ("Labour", 3): "Learn about effects of COVID-19 on the UK economy from official sources.",
+    ("Labour", 4): "Learn about the official demographic statistics of company boards in the UK.",
+    ("Labour", 5): "Learn about the gender wage gap in the UK from official sources.",
+    ("Labour", 6): "Learn about the official promotion statistics of LGBTQ individuals in the UK.",
+    ("Labour", 7): "Learn about the Conservative Party's official finances in the UK.",
+    ("Labour", 8): "Learn about the income of UK Conservative MPs from official sources.",
+}
+
+
+def post_text(party: str, item: int, arm: str) -> str:
+    if arm == "control" and (party, item) in CONTROL_TEXT:
+        return CONTROL_TEXT[(party, item)]
+    return POSTS[(party, item)][2]
+
+
+def counts_line(party: str, item: int, arm: str) -> str:
+    _, _, _, _, rt, qt, likes = POSTS[(party, item)]
+    line = f"{rt} Retweets {qt} Quote Tweets {likes} Likes"
+    if arm in ("high", "low"):
+        line += f" {SHOWN_COUNT[party][arm][item - 1]} Misleading"
+    return line
+
+
+def text_in_image(party: str, item: int, arm: str) -> str:
+    name, handle, _, time, *_ = POSTS[(party, item)]
+    body = post_text(party, item, arm)
+    if arm == "official":
+        blocks_ = [name, handle, body, "Misleading", TAG_TEXT[(party, item)], *TAG_LINES, time]
+    else:
+        blocks_ = [name, handle, body, time, counts_line(party, item, arm)]
+    return " / ".join(blocks_)
+
+
+_CARD = (
+    "A white Tweet-style card in a thin dark frame: a round profile picture at the top left, "
+    "the account's name in bold with a blue verified tick and its @handle in grey below, a grey "
+    "three-dot menu at the top right, the post's text in large black type"
+)
+DESCRIPTION = {
+    "control": _CARD + ", a grey time stamp, then between thin grey rules a row of counts (the "
+    "numbers in bold: retweets, quote tweets, likes), and grey reply, retweet, like and share "
+    "icons along the bottom.",
+    "count": _CARD + ", a grey time stamp, then between thin grey rules a row of counts (the "
+    "numbers in bold: retweets, quote tweets, likes, and a fourth, 'Misleading', after the "
+    "likes), and grey reply, retweet, like and share icons along the bottom.",
+    "official": _CARD + ", then a rounded grey-bordered box: a red warning triangle and "
+    "'Misleading' in bold, a line of grey text, 'Find out more' in blue, a thin rule and 'This "
+    "Tweet can't be replied to, shared or liked.', with a grey chevron at the right; the grey "
+    "time stamp below the box. No counts and no reply, retweet, like or share icons.",
+}
+INTRO_DESCRIPTION = {
+    "count": "A strip cut from a Tweet: a thin grey rule, then a row of counts with the numbers "
+    "in bold (retweets, quote tweets, likes, and '782 Misleading' circled by a hand-drawn red "
+    "oval), a second rule, and grey reply, retweet, like and share icons below.",
+    "tag_anyone": "A rounded grey-bordered box as Twitter showed under a labelled Tweet: a red "
+    "warning triangle and 'Misleading' in bold, a line of grey text, 'Find out more' in blue, a "
+    "thin rule and 'This Tweet can't be replied to, shared or liked.', with a grey chevron at "
+    "the right.",
+    "tag_ingroup": "A rounded grey-bordered box as Twitter showed under a labelled Tweet: a red "
+    "warning triangle and 'Misleading' in bold, a line of grey text, 'Find out more' in blue, a "
+    "thin rule and 'This Tweet can't be replied to, shared or liked.', with a grey chevron at "
+    "the right. The same label as osf_dmxbt_intro_tag_anyone, in a larger file.",
+}
+
+
+def description(arm: str) -> str:
+    return DESCRIPTION["count" if arm in ("high", "low") else arm]
+
+
+def image_id(party: str, item: int, arm: str) -> str:
+    return f"{STUDY_ID}_{party.lower()}{item}_{arm}"
+
+
+def intro_image_id(key: str) -> str:
+    return f"{STUDY_ID}_intro_{key}"
+
+
+def graphic_file(graphic: str) -> Path:
+    return GRAPHICS / f"{graphic}.png"
+
+
+def all_graphics() -> list[str]:
+    out = {post_graphic(p, i, a) for p, i, a in itertools.product(PARTIES, ITEMS, ARMS)}
+    return sorted(out | set(INTRO_GRAPHIC.values()))
+
+
+def fetch() -> None:
+    """Download every graphic the two surveys cite (public Qualtrics library URLs)."""
+    GRAPHICS.mkdir(exist_ok=True)
+    for g in all_graphics():
+        path = graphic_file(g)
+        if not path.exists():
+            with urllib.request.urlopen(QUALTRICS + g, timeout=60) as r:
+                data = r.read()
+            assert data[:8] == b"\x89PNG\r\n\x1a\n", g
+            path.write_bytes(data)
+    print(f"{len(all_graphics())} graphics in {GRAPHICS.relative_to(REPO)}")
+
+
+def _sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+@cache
+def fielded_files() -> dict[tuple[str, int, str], Path]:
+    """(party, post, arm) -> the author's PNG byte-identical to the graphic the survey showed."""
+    by_hash: dict[str, list[str]] = {}
+    for p in sorted(STIMULI.rglob("*.png")):
+        by_hash.setdefault(_sha(p), []).append(str(p.relative_to(STIMULI)))
+    out = {}
+    used = set()
+    for cell, want in FIELDED_FILE.items():
+        g = post_graphic(*cell)
+        match = by_hash.get(_sha(graphic_file(g)), [])
+        assert match == [want], (cell, g, match)
+        out[cell] = STIMULI / want
+        used.add(want)
+    rest = sorted({f for fs in by_hash.values() for f in fs} - used)
+    assert rest == sorted(UNFIELDED), rest
+    for key, g in INTRO_GRAPHIC.items():  # the intro graphics are not among her files
+        assert _sha(graphic_file(g)) not in by_hash, key
+    return out
+
+
+def _png_size(path: Path) -> tuple[int, int]:
+    data = path.read_bytes()[:24]
+    return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+
+
+# ---------------------------------------------------------------------------
+# OCR: every word typed above must be on its picture
+# ---------------------------------------------------------------------------
+
+_SWIFT = r"""
+import Foundation
+import Vision
+import AppKit
+var out: [String: [[String: Any]]] = [:]
+for path in CommandLine.arguments.dropFirst() {
+    guard let img = NSImage(contentsOfFile: path),
+          let cg = img.cgImage(forProposedRect: nil, context: nil, hints: nil) else { continue }
+    let req = VNRecognizeTextRequest()
+    req.recognitionLevel = .accurate
+    req.usesLanguageCorrection = false
+    try? VNImageRequestHandler(cgImage: cg, options: [:]).perform([req])
+    var lines: [[String: Any]] = []
+    for o in req.results ?? [] {
+        if let c = o.topCandidates(1).first {
+            lines.append(["text": c.string, "y": 1 - o.boundingBox.maxY, "x": o.boundingBox.minX])
+        }
+    }
+    out[path] = lines
+}
+let data = try! JSONSerialization.data(withJSONObject: out, options: [.sortedKeys])
+FileHandle.standardOutput.write(data)
+"""
+
+
+def fold(text: str) -> str:
+    """What OCR can tell apart: letters and digits, case and look-alikes folded."""
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(c for c in text if not unicodedata.combining(c)).lower()
+    text = text.translate(str.maketrans({"l": "i", "|": "i", "1": "i", "0": "o"}))
+    return re.sub(r"[^a-z0-9]", "", text)
+
+
+def catalogued_pictures() -> dict[str, tuple[Path, str]]:
+    """image id -> (file, text_in_image), for every picture this study catalogues."""
+    out = {image_id(*cell): (path, text_in_image(*cell)) for cell, path in fielded_files().items()}
+    for key, g in INTRO_GRAPHIC.items():
+        out[intro_image_id(key)] = (graphic_file(g), INTRO_WORDS[key])
+    return out
+
+
+def run_ocr() -> None:
+    pics = catalogued_pictures()
+    with tempfile.TemporaryDirectory() as tmp:
+        src, exe = Path(tmp) / "ocr.swift", Path(tmp) / "ocr"
+        src.write_text(_SWIFT)
+        subprocess.run(["swiftc", "-O", str(src), "-o", str(exe)], check=True)
+        res = subprocess.run(
+            [str(exe), *[str(p) for p, _ in pics.values()]], check=True, capture_output=True
+        )
+    raw = json.loads(res.stdout)
+    read = {}
+    for iid, (path, _) in pics.items():
+        lines = sorted(raw[str(path)], key=lambda ln: (round(ln["y"], 2), ln["x"]))
+        read[iid] = [ln["text"] for ln in lines]
+    OCR_FILE.write_text(json.dumps(read, indent=1, ensure_ascii=False) + "\n")
+
+
+_COUNT = re.compile(r"(\S+) (Retweets|Quote Tweets|Likes|Misleading)")
+
+
+def ocr_problems() -> list[str]:
+    """Every block of every text_in_image must be in its picture's OCR (counts pair by pair),
+    and the whole must match the OCR closely, so a dropped line is seen as well as a wrong one."""
+    read = json.loads(OCR_FILE.read_text())
+    out = []
+    for iid, (_, words) in catalogued_pictures().items():
+        ocr = fold(" ".join(read[iid]))
+        prose, counts = [], []
+        for block in words.split(" / "):
+            pairs = _COUNT.findall(block)
+            if pairs and " ".join(f"{n} {w}" for n, w in pairs) == block:
+                counts += [f"{n} {w}" for n, w in pairs]  # OCR reads a row's pairs in any order
+            else:
+                prose.append(block)
+        rest = ocr
+        for piece in prose + counts:
+            if fold(piece) not in ocr:
+                out.append(f"{iid}: {piece!r} not read on the picture")
+            if piece in counts:
+                rest = rest.replace(fold(piece), "", 1)
+        ratio = SequenceMatcher(None, fold(" ".join(prose)), rest).ratio() if prose else 1.0
+        if ratio < 0.95 or (not prose and len(rest) > 3):
+            out.append(f"{iid}: OCR agrees only {ratio:.3f}: {' '.join(read[iid])!r}")
+    return out
+
+
+# ---------------------------------------------------------------------------
 # The published list of posts (cross-check only)
 # ---------------------------------------------------------------------------
 
@@ -532,27 +1084,46 @@ def typography(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-def published_discrepancies(materials: dict[str, Any] | None = None) -> list[str]:
-    """Once pictures are transcribed: each cell whose printed words do not contain the
-    published user and tweet content. Reported, never resolved here."""
-    m = MATERIALS if materials is None else materials
+def published_discrepancies() -> list[str]:
+    """Where a fielded picture's words or counts differ from the journal supplement's Table S3."""
+    pub = published_items()
     out = []
-    for cell, entry in m["tweets"].items():
-        text = entry.get("text_in_image")
-        if text is None:
+    for party, item, arm in itertools.product(PARTIES, ITEMS, ARMS):
+        p = pub[(party, item)]
+        name, _, _, _, rt, qt, likes = POSTS[(party, item)]
+        if typography(p["user"]) != name:
+            out.append(f"{party} {item} {arm}: user {p['user']!r} vs picture {name!r}")
+        body = post_text(party, item, arm)
+        if typo(typography(p["content"])) != body:
+            out.append(f"{party} {item} {arm}: text {p['content']!r} vs picture {body!r}")
+        if arm == "official":
             continue
-        party, item, _, _ = cell
-        pub = published_items()[(party, item)]
-        t = typography(text)
-        for field in ("user", "content"):
-            if typography(pub[field]) not in t:
-                out.append(f"{cell}: published {field} {pub[field]!r} not in the picture's words")
+        shown = {"retweets": rt, "quote_tweets": qt, "likes": likes}
+        if arm in ("high", "low"):
+            shown[arm] = SHOWN_COUNT[party][arm][item - 1]
+        for field, v in shown.items():
+            if p[field] != v:
+                out.append(f"{party} {item} {arm}: {field} {p[field]} vs picture {v}")
     return out
+
+
+# How many there are, pinned: recipe() refuses if the count moves (tests pin which posts).
+# Text: Conservative 4-7 ("MPs" / "MP's", "conquerors" / "conquerers", "increased" / "has
+# increased"), Conservative 8 control and Labour 1 high, low, official (the two odd control
+# pictures, see the docstring), Labour 6 ("received" / "receive"), Labour 7 ("hospital" /
+# "hospitals"). Counts: Conservative 5 and Labour 4-7 (the supplement's table, not the
+# pictures; the pictures are the Rmd's vectors).
+PUBLISHED_DISCREPANCY_COUNT = 77
 
 
 # ---------------------------------------------------------------------------
 # The coded file
 # ---------------------------------------------------------------------------
+
+
+def ideology(v: int) -> str:
+    lo, hi = IDEOLOGY_ENDS
+    return f"{int(v)} out of 10 (1 - {lo}, 10 - {hi})"
 
 
 @cache
@@ -585,8 +1156,10 @@ def coded_frame() -> pd.DataFrame:
     out["vote_2019"] = party
     out["age"] = pd.to_numeric(d["age"]).astype(int)
     out["gender"] = d["gender"]
-    out["education"] = d["education"]
-    out["political_orientation"] = d["politicalOrientation"].astype(int)  # NOT mapped yet
+    out["education"] = d["education"].map(EDUCATION_QSF)
+    out["political_orientation"] = d["politicalOrientation"].astype(int)
+    out["ideology"] = out["political_orientation"].map(ideology)
+    assert out.notna().all().all()
     return out
 
 
@@ -600,10 +1173,129 @@ def prep() -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------------------
-# The recipe: refuses until MATERIALS is filled from the author's files
+# MATERIALS: every fact the recipe needs from the author's files, read from them
 # ---------------------------------------------------------------------------
 
-LEAD = "The post shown:"  # OURS, as in the other image recipes
+TweetCell = tuple[str, int, str, str]  # (party, item, arm, source)
+
+
+def _empty_tweets() -> dict[TweetCell, dict[str, str | None]]:
+    return {
+        (party, item, arm, source): {"file": None, "text_in_image": None, "description": None}
+        for party, item, arm, source in itertools.product(PARTIES, ITEMS, ARMS, SOURCES)
+    }
+
+
+def _empty_materials() -> dict[str, Any]:
+    return {
+        "source_text": {(party, source): None for party in PARTIES for source in SOURCES},
+        "tweets": _empty_tweets(),
+        "sharing_question": {"general": None, "official": None},
+        "scale_labels": None,
+    }
+
+
+class MaterialsMissingError(RuntimeError):
+    """The author's materials are not on disk; no recipe can be written."""
+
+
+def missing_materials(materials: dict[str, Any] | None = None) -> list[str]:
+    """Every entry of MATERIALS still None (or empty), as a readable path."""
+    m = MATERIALS if materials is None else materials
+    out: list[str] = []
+
+    def walk(node: Any, path: str) -> None:
+        if isinstance(node, dict):
+            if not node:
+                out.append(path)
+            for k, v in node.items():
+                walk(v, f"{path}[{k!r}]")
+        elif node is None or node == "" or node == []:
+            out.append(path)
+
+    for key in ("source_text", "tweets", "sharing_question", "scale_labels"):
+        walk(m.get(key), key)
+    labels = m.get("scale_labels")
+    if labels is not None and len(labels) != 6:
+        out.append("scale_labels (must be six labels, codes 1..6)")
+    return out
+
+
+def require_materials(materials: dict[str, Any] | None = None) -> None:
+    gaps = missing_materials(materials)
+    if gaps:
+        shown = "\n  ".join(gaps[:12])
+        more = f"\n  ... and {len(gaps) - 12} more" if len(gaps) > 12 else ""
+        raise MaterialsMissingError(
+            f"{TRACKER_ID}: {len(gaps)} entries of MATERIALS are missing (the author's files "
+            f"in {AUTHOR.relative_to(REPO)} and --fetch):\n  {shown}{more}"
+        )
+
+
+LEAD = "You were then shown this post:"  # OURS (docstring, WORDS)
+CAPTION = re.compile(r"(\d+) (Conservative|Labour) voters believe this statement is misleading\.")
+
+
+def intro_text(party: str, source: str) -> tuple[str, list[str]]:
+    """The intro page, word-for-word, each picture quoted and marked; and its image ids."""
+    key_of = {g: k for k, g in INTRO_GRAPHIC.items() if k == "count" or k.endswith(source)}
+    lines, images = [], []
+    for kind, x in intro_parts(party, source):
+        if kind == "text":
+            lines.append(x)
+        else:
+            key = key_of[x]
+            lines.append(f'"{INTRO_WORDS[key]}" <image>')
+            images.append(intro_image_id(key))
+    assert images == [intro_image_id("count"), intro_image_id(f"tag_{source}")], images
+    red = f"This Misleading count reflects ONLY responses by other {party} voters."
+    assert (red in lines) == (source == "ingroup"), (party, source)
+    return "\n\n".join(lines), images
+
+
+def post_caption(party: str, item: int, arm: str, source: str) -> str | None:
+    if source != "ingroup" or arm not in ("high", "low"):
+        return None
+    cap = caption(party, item, arm)
+    assert cap is not None
+    m = CAPTION.fullmatch(cap)
+    assert m and m.group(2) == party, cap
+    assert int(m.group(1)) == SHOWN_COUNT[party][arm][item - 1], (party, item, arm, cap)
+    return cap
+
+
+def _load_materials() -> dict[str, Any]:
+    for party in PARTIES:
+        check_flow(party)
+    files = fielded_files()
+    m = _empty_materials()
+    for party, source in m["source_text"]:
+        m["source_text"][(party, source)] = intro_text(party, source)[0]
+    for party, item, arm, source in m["tweets"]:
+        m["tweets"][(party, item, arm, source)] = {
+            "file": str(files[(party, item, arm)].relative_to(STIMULI)),
+            "text_in_image": text_in_image(party, item, arm),
+            "description": description(arm),
+        }
+    m["sharing_question"] = {
+        "general": sharing_question("control"),
+        "official": sharing_question("official"),
+    }
+    m["scale_labels"] = list(SCALE_LABELS)
+    return m
+
+
+def _materials_on_disk() -> bool:
+    return all(p.exists() for p in QSF.values()) and STIMULI.exists() and GRAPHICS.exists()
+
+
+MATERIALS: dict[str, Any] = _load_materials() if _materials_on_disk() else _empty_materials()
+
+
+# ---------------------------------------------------------------------------
+# The recipe
+# ---------------------------------------------------------------------------
+
 FACTOR_LEVEL = {
     "source": {"ingroup": "tagged by in-group", "anyone": "tagged by anyone"},
     "label": {
@@ -613,7 +1305,31 @@ FACTOR_LEVEL = {
         "control": "none",
     },
 }
-PERSONA_MAP = {"vote_2019": "vote_2019", "age": "age", "gender": "gender", "education": "education"}
+PERSONA_MAP = {
+    "age": "age",
+    "gender": "gender",
+    "education": "education",
+    "ideology": "ideology",
+    "vote_2019": "vote_2019",
+}
+TITLE = (
+    "The Misleading count (UK): Labour and Conservative voters rate how likely they would be "
+    "to share eight posts by their own party's politicians, shown as Tweets with a high or low "
+    "crowd-sourced Misleading count, Twitter's official Misleading tag, or nothing; the count "
+    "explained as other voters of their party or as people in general (Prolific)"
+)
+LICENCE = (
+    "OSF dmxbt sets no licence (checked 18 Dec 2026; rich, 9 Nov 2026: a missing licence does "
+    "not block a private build). The fielded .qsf files and the post pictures were sent by the "
+    "corresponding author, Clara Pretus, with permission to use them (18 Dec 2026; "
+    "data/catalog/image_contacts.json, pretus). Used privately for model training, never "
+    "redistributed."
+)
+
+
+# Study-level assignment variables: post 1's, as every within-subject recipe names its first
+# item's; each outcome names its own post's (condition_vars), in the same order.
+SOURCE_VARS = ["party", "source", "tweet_item1", "arm_item1"]
 
 
 def condition_num(cell: TweetCell) -> int:
@@ -623,16 +1339,23 @@ def condition_num(cell: TweetCell) -> int:
     )
 
 
-def image_id(cell: TweetCell) -> str:
+def arm_images(cell: TweetCell) -> list[str]:
     party, item, arm, source = cell
-    return f"{STUDY_ID}_{party.lower()}{item}_{arm}_{source}"
+    return [*intro_text(party, source)[1], image_id(party, item, arm)]
 
 
 def arm_text(cell: TweetCell) -> str:
-    party, _, _, source = cell
+    party, item, arm, source = cell
     tweet = MATERIALS["tweets"][cell]
-    intro = MATERIALS["source_text"][(party, source)]
-    return f'{intro}\n\n{LEAD} "{tweet["text_in_image"]}" <image>'
+    parts = [
+        MATERIALS["source_text"][(party, source)],
+        LEAD,
+        f'"{tweet["text_in_image"]}" <image>',
+    ]
+    cap = post_caption(party, item, arm, source)
+    if cap:
+        parts.append(cap)
+    return "\n\n".join(parts)
 
 
 def arms() -> list[dict[str, Any]]:
@@ -642,12 +1365,18 @@ def arms() -> list[dict[str, Any]]:
     for cell in sorted(MATERIALS["tweets"], key=condition_num):
         party, item, arm, source = cell
         a: dict[str, Any] = {
-            "raw_values": {
-                "party": PARTIES.index(party) + 1,
-                "source": SOURCES.index(source) + 1,
-                "tweet": item,
-                "arm": ARMS.index(arm) + 1,
-            },
+            "raw_values": dict(
+                zip(
+                    SOURCE_VARS,
+                    (
+                        PARTIES.index(party) + 1,
+                        SOURCES.index(source) + 1,
+                        item,
+                        ARMS.index(arm) + 1,
+                    ),
+                    strict=True,
+                )
+            ),
             "condition_num": condition_num(cell),
             "factors": {
                 "source": FACTOR_LEVEL["source"][source],
@@ -655,10 +1384,10 @@ def arms() -> list[dict[str, Any]]:
                 "post": f"{party} post {item}",
             },
             "text": arm_text(cell),
-            "images": [image_id(cell)],
+            "images": arm_images(cell),
         }
-        if arm == "official" and official != general:
-            a["outcome_question"] = official
+        if arm == "official" and official != general:  # this arm answers only its post's item
+            a["items"] = {item - 1: {"outcome_question": official}}
         out.append(a)
     return out
 
@@ -680,23 +1409,24 @@ def outcomes() -> list[dict[str, Any]]:
 def recipe() -> dict[str, Any]:
     require_materials()
     gaps = published_discrepancies()
-    if gaps:
+    if len(gaps) != PUBLISHED_DISCREPANCY_COUNT:
         raise MaterialsMissingError(
-            "the pictures' words differ from the published table; settle each with the "
-            "author or record the ruling before building:\n  " + "\n  ".join(gaps)
+            f"the pictures' words differ from the published table in {len(gaps)} places, not "
+            f"the {PUBLISHED_DISCREPANCY_COUNT} recorded; read each before building:\n  "
+            + "\n  ".join(gaps)
         )
     return {
         "study_id": STUDY_ID,
         "source": "osf",
         "experiment": EXPERIMENT,
-        "title": None,  # written with the build, from what the pictures show
+        "title": TITLE,
         "data_file": DATA_FILE,
-        "licence": None,  # to be recorded from the OSF project and the author's permission
+        "licence": LICENCE,
         "comparable_to_socsci210": False,
         "participant_id_var": "participant_id",
-        "notes": None,  # written with the build
+        "notes": f"GENERATED by scripts/gen_IMG203.py; its docstring follows.\n\n{__doc__}",
         "condition": {
-            "source_vars": ["party", "source", "tweet", "arm"],
+            "source_vars": SOURCE_VARS,
             "factors": ["source", "label", "post"],
             "arms": arms(),
         },
@@ -709,21 +1439,87 @@ def recipe() -> dict[str, Any]:
 
 
 def render() -> str:
-    r = recipe()
-    for key in ("title", "licence", "notes"):
-        if r[key] is None:
-            raise MaterialsMissingError(f"recipe field {key!r} is still to be written")
-    return yaml.safe_dump(r, sort_keys=False, allow_unicode=True, width=100)
+    return yaml.safe_dump(recipe(), sort_keys=False, allow_unicode=True, width=100)
+
+
+# ---------------------------------------------------------------------------
+# Image catalogue
+# ---------------------------------------------------------------------------
+
+PERMISSION = (
+    "OSF dmxbt sets no licence. Sent by the corresponding author, Clara Pretus, with permission "
+    "to use it (18 Dec 2026; data/catalog/image_contacts.json, pretus). Not redistributed."
+)
+
+
+def catalogue_entries() -> dict[str, dict[str, Any]]:
+    out: dict[str, dict[str, Any]] = {}
+    for (party, item, arm), path in fielded_files().items():
+        g = post_graphic(party, item, arm)
+        tags = sorted(
+            v["tag"] for (_, _, i, a), v in post_pages(party).items() if (i, a) == (item, arm)
+        )
+        out[image_id(party, item, arm)] = {
+            "file": str(path.relative_to(REPO / "data")),
+            "sha256": _sha(path),
+            "source": f"The author's stimuli.zip (Clara Pretus, 18 Dec 2026), "
+            f"{path.relative_to(STIMULI)}: byte-identical (sha256) to the Qualtrics graphic {g} "
+            f"that the fielded {QSF[party].name} shows in {' and '.join(tags)}, fetched from "
+            f"{QUALTRICS}{g} on 18 Dec 2026.",
+            "licence": PERMISSION,
+            "text_in_image": text_in_image(party, item, arm),
+            "description": description(arm),
+        }
+    for key, g in INTRO_GRAPHIC.items():
+        path = graphic_file(g)
+        pages = [INTRO_BLOCK[s] for s in SOURCES if key == "count" or key.endswith(s)]
+        out[intro_image_id(key)] = {
+            "file": str(path.relative_to(REPO / "data")),
+            "sha256": _sha(path),
+            "source": f"{QUALTRICS}{g}, fetched 18 Dec 2026: the graphic both fielded .qsf files "
+            f"show on the intro page{'s' if len(pages) > 1 else ''} "
+            f"{' and '.join(repr(p) for p in pages)} ({_png_size(path)[0]}x{_png_size(path)[1]}).",
+            "licence": PERMISSION.replace("Sent by", "Part of the survey sent by"),
+            "text_in_image": INTRO_WORDS[key],
+            "description": INTRO_DESCRIPTION[key],
+        }
+    return out
+
+
+def write_catalogue() -> None:
+    current = json.loads(CATALOG.read_text())
+    current.update(catalogue_entries())
+    CATALOG.write_text(json.dumps(current, indent=2, ensure_ascii=False))
+
+
+def catalogue_matches() -> bool:
+    current = json.loads(CATALOG.read_text())
+    return all(current.get(k) == v for k, v in catalogue_entries().items())
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--prep", action="store_true", help="check the deposit and code the data")
+    ap.add_argument("--fetch", action="store_true", help="fetch the survey's graphics")
+    ap.add_argument("--ocr", action="store_true", help="re-read every picture (macOS)")
+    ap.add_argument("--catalogue", action="store_true", help="write images.json entries")
     ap.add_argument("--check", action="store_true", help="exit 1 if the recipe differs")
     args = ap.parse_args()
     if args.prep:
         prep().to_csv(CODED, index=False)
         print(f"wrote {CODED.relative_to(REPO)}")
+        return 0
+    if args.fetch:
+        fetch()
+        return 0
+    if args.ocr:
+        run_ocr()
+        problems = ocr_problems()
+        print("\n".join(problems) or f"OCR agrees with all {len(catalogued_pictures())} pictures")
+        return 1 if problems else 0
+    if args.catalogue:
+        write_catalogue()
+        print(f"updated {CATALOG.relative_to(REPO)} ({len(catalogue_entries())} entries)")
         return 0
     try:
         text = render()
@@ -731,9 +1527,12 @@ def main() -> int:
         print(f"REFUSED: {e}", file=sys.stderr)
         return 2
     if args.check:
-        same = RECIPE.exists() and RECIPE.read_text() == text
-        print(("matches " if same else "DIFFERS ") + RECIPE.name)
-        return 0 if same else 1
+        bad = [] if RECIPE.exists() and RECIPE.read_text() == text else [RECIPE]
+        if not catalogue_matches():
+            bad.append(CATALOG)
+        for p in bad:
+            print(f"DIFFERS: {p.relative_to(REPO)}")
+        return 1 if bad else 0
     RECIPE.write_text(text)
     print(f"wrote {RECIPE.relative_to(REPO)}")
     return 0

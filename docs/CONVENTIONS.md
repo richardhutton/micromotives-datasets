@@ -214,6 +214,16 @@ ethnicity there is an ordinary predictor, like age, and stays. The test is wheth
 the condition says what a persona group THINKS or DOES, so that the answer follows
 by substitution. Naming a country, a nationality or an ethnicity is not enough.
 
+A condition may also say what the respondent's group thinks of the STIMULUS when the
+outcome is the respondent's own action on it (IMG203, 18 Dec 2026, decided by the
+coordinator after the checker's review): "370 Conservative voters believe this statement
+is misleading" beside a vote_2019 of Conservative, with the outcome "how likely would you
+be to share it?". The group's judgement of the post does not give the person's likelihood
+of sharing by substitution; the attribution is the manipulation itself (the "anyone" arm
+shows the same counts without it); and party is the study's main moderator. The field
+stays. It would not stay if the condition stated the group's answer to the outcome
+question itself.
+
 **How to spot it.** Read one rendered condition against the persona fields beside
 it, for one row. This is not detectable numerically — the study verified against
 all four cells of its authors' published table, on both N and mean, while being
