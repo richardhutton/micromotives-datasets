@@ -2,7 +2,7 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**267 studies (484 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 46 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 161 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 25 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**269 studies (486 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 46 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 161 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 27 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
@@ -10,9 +10,9 @@
 | UK — Harvard Dataverse (licence-restricted) | 3 | 4 | 52,729 | **no** — see each experiment's own licence note |
 | UK — UK Data Service (End User Licence) | 27 | 46 | 527,691 | **no** — UKDS End User Licence |
 | Zenodo, Figshare, ResearchBox and open OSF | 41 | 161 | 627,613 | per record — see each experiment's licence |
-| OSF (no licence stated) | 10 | 25 | 222,764 | **no** — no licence stated |
+| OSF (no licence stated) | 12 | 27 | 234,428 | **no** — no licence stated |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **267** | **484** | **4,415,165** | |
+| **Total** | **269** | **486** | **4,426,829** | |
 
 ---
 
@@ -80,6 +80,7 @@
 | `figshare_32935409_maxdiff` | Student perceptions of academic integrity in the age of Gen-AI: whi… | Figshare | `doi:10.48420/32935409` | 9,340 |
 | `reshare_856886` | Policy discounting across and beyond the lifespan: which of two lif… | UKDS ReShare | `doi:10.5255/UKDA-SN-856886` | 9,326 |
 | `PMV0TG` | Citizens from 13 countries share similar preferences for COVID-19 v… | Harvard Dataverse | `doi:10.7910/DVN/PMV0TG` | 9,320 |
+| `osf_hqnkr` ⚠ | A new COVID-19 vaccine's blood-clot risk, with or without a 'very l… | OSF | `osf.io/hqnkr` | 8,992 |
 | `ukds_6849_eq5d3l_w11` ⚠ | Understanding Society Innovation Panel, experiment 9.24: the EQ-5D-… | UK Data Service | `UKDS SN 6849` | 8,698 |
 | `researchbox348_study1` | A person opening a checking account: the overdraft fee ($25 or $35)… | ResearchBox | `researchbox.org/348` | 8,690 |
 | `35M5CV_lodger` | Divided by the Vote: Affective Polarization in the Wake of the Brex… | Harvard Dataverse | `doi:10.7910/DVN/35M5CV` | 8,345 |
@@ -176,6 +177,7 @@
 | `researchbox482_study7_accuracy` | Twenty past food deliveries, all estimated at 45 or 55 minutes or 3… | ResearchBox | `researchbox.org/482` | 2,994 |
 | `researchbox783_study6` | A pizzeria ranked 2nd of 8 or 4th of 16 on Yelp, with or without be… | ResearchBox | `researchbox.org/783` | 2,984 |
 | `ukds_6849_polreasoning_w16` ⚠ | Understanding Society Innovation Panel, experiment 9.40: cognitive … | UK Data Service | `UKDS SN 6849` | 2,743 |
+| `osf_wn8kv` ⚠ | A self-care message about mindfulness, framed as a gain or a non-lo… | OSF | `osf.io/wn8kv` | 2,672 |
 | `researchbox482_study8_accuracy` | Twenty past drives, short (about 45 minutes) or long (about 2 hours… | ResearchBox | `researchbox.org/482` | 2,664 |
 | `ukds_6849_hmrc_consent_w15` ⚠ | Understanding Society Innovation Panel, experiment 9.25: consent to… | UK Data Service | `UKDS SN 6849` | 2,553 |
 | `researchbox402_study1b` | A TV whose price falls or rises, once or day by day, from $1200: bu… | ResearchBox | `researchbox.org/402` | 2,487 |
@@ -4008,6 +4010,19 @@ UK adults (521) in the study's accuracy-rating arm say how accurate they think e
 - **Licence** — none stated; used on the approval the recipe records
 - **Verified against** — SI Tables S2, S4 and S5 (UK) and the authors' pre-registered model, reproduced from the built rows
 
+### `osf_hqnkr`
+
+**A new COVID-19 vaccine's blood-clot risk, with or without a 'very low risk' label and with no comparison or a comparison with UK road deaths or COVID-19 deaths, absolute or relative: would you take it, and how safe is it (Prolific, UK, July-October 2021)**
+
+UK adults read that the MHRA has approved a new COVID-19 vaccine with a 1 in 100,000 risk of serious blood clots, with or without a 'very low risk' label and with no comparison or a comparison with UK road deaths or COVID-19 deaths among the unvaccinated, given in absolute or relative terms, then said whether they would take it and how safe it is.
+
+- **Source** — OSF, `osf.io/hqnkr`
+- **Type** — 2 (label) x 5 (none, road absolute, road relative, COVID absolute, COVID relative) between people; 2 outcomes; n = 4,496 (the UK half of 8,998)
+- **Category** — health communication
+- **Rows** — 8,992 from 4,496 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Sudharsanan et al., eLife 2022;11:e78765: Figure 2 (marginal effects on 'Yes' and safety coefficients), Appendix 1 table 1, Table 5 and Tables 2-4 reproduced from the deposit on the full sample, as printed; Figure 3's UK-vs-US interactions (the only UK-specific effects printed) reproduced; Table 1's UK counts from the built rows (tests/test_gen_osf_hqnkr.py)
+
 ### `osf_tnzsa_e2_politicians_after`
 
 **Voting intention, warmth and perceived inaccuracy for six UK politicians after reading two MPs' fact-checked statements (Experiment 2, Brexit pairing; UK adults, Prolific, 8 April 2020)**
@@ -4150,6 +4165,19 @@ UK adults read three statements about climate responsibility (the richest 1%, ag
 - **Rows** — 3,000 from 200 respondents
 - **Licence** — none stated; used on the approval the recipe records
 - **Verified against** — Preprint's E2 UK means reproduced (its UK/US participant paragraphs are swapped)
+
+### `osf_wn8kv`
+
+**A self-care message about mindfulness, framed as a gain or a non-loss, about physical or mental health: ratings of the message and whether to listen to a mindfulness recording now (UK)**
+
+UK adults (167) read an article about self-care and mindfulness, framed as a gain (boosting health) or a non-loss (preventing ailments or distress), about physical or mental health, then rate the article and say whether they will listen to a 5-minute mindfulness recording now.
+
+- **Source** — OSF, `osf.io/wn8kv`
+- **Type** — 2 (frame: gain, non-loss) x 2 (theme: physical, mental health) between people; 16 outcomes (15 ratings 1-7, one yes/no choice); the combined physical-and-mental arms not built (text version unrecorded); n = 167
+- **Category** — health communication
+- **Rows** — 2,672 from 167 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — the authors' knitted analysis (OSF wn8kv, no paper found): the UK logistic model of the listening choice, refitted from the built rows plus the 64 combined-arm people, matches every printed coefficient, standard error and both deviances (tests/test_gen_osf_wn8kv.py)
 
 ### `osf_xj8mu_s3_dynamic_norm`
 
@@ -4448,7 +4476,7 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 |---|---|---|---|
 | cross-national | 0 | 1 | 3,053 |
 | economics/behavioural | 137 | 22 | 809,490 |
-| health communication | 17 | 20 | 507,667 |
+| health communication | 19 | 20 | 519,331 |
 | moral/social/cognition | 43 | 31 | 790,177 |
 | political identity/polarisation | 10 | 33 | 598,659 |
 | political preferences/policy | 42 | 44 | 935,899 |

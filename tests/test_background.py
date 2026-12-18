@@ -151,3 +151,14 @@ def test_every_catalogue_entry_names_a_real_recipe_and_renders() -> None:
     assert set(entries) <= stems, sorted(set(entries) - stems)
     for name, entry in entries.items():
         assert _BACKGROUND_FORM.fullmatch(Background.model_validate(entry).render()), name
+
+
+def test_backgrounds_file_holds_entries_only_under_recipes() -> None:
+    """ora_stepup's two entries sat at the top level for a day (18 Dec 2026): recipe.load()
+    reads only "recipes", so they never reached a row and nothing said so."""
+    import json
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parent.parent / "data" / "catalog" / "backgrounds.json"
+    stray = sorted(set(json.loads(path.read_text())) - {"_about", "recipes"})
+    assert not stray, f"backgrounds.json entries outside 'recipes': {stray}"
