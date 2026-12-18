@@ -261,3 +261,51 @@ def test_domain_counts_refuse_a_recipe_with_two_domains() -> None:
         "x": {"studies": 1, "rows": 2},
         "y": {"studies": 1, "rows": 1},
     }
+
+
+def test_every_known_population_is_from_the_list() -> None:
+    """population = where respondents lived, read from the source (rich, 18 Dec 2026)."""
+    pop = json.loads(export.POPULATIONS_FILE.read_text())
+    known = [
+        k.removeprefix("text:")
+        for k, v in pop["experiments"].items()
+        if k.startswith("text:") and v["population"] is not None
+    ]
+    out = export.experiment_populations(pd.Series(known))
+    assert set(out) == set(pop["populations"]) == {"UK", "US", "General"}
+
+
+def test_a_recipe_recorded_unknown_exports_as_unknown() -> None:
+    """Sources read and silent on the country: exported as "Unknown", never guessed; a recipe
+    absent from the file still stops the export (rich, 18 Dec 2026)."""
+    pop = json.loads(export.POPULATIONS_FILE.read_text())
+    unknown = next(k for k in pop["unknown"] if k.startswith("text:"))
+    out = export.experiment_populations(pd.Series([unknown.removeprefix("text:")]))
+    assert list(out) == ["Unknown"]
+    with pytest.raises(SystemExit, match="no population recorded for"):
+        export.experiment_populations(pd.Series(["not_a_real_recipe"]))
+
+
+def test_a_population_outside_the_list_stops_the_export(tmp_path: Path) -> None:
+    pop = json.loads(export.POPULATIONS_FILE.read_text())
+    recipe = next(
+        k for k, v in pop["experiments"].items() if k.startswith("text:") and v["population"]
+    )
+    pop["experiments"][recipe]["population"] = "Wales"
+    bad = tmp_path / "experiment_populations.json"
+    bad.write_text(json.dumps(pop))
+    with pytest.raises(SystemExit, match="population outside the list"):
+        export.experiment_populations(pd.Series([recipe.removeprefix("text:")]), bad)
+
+
+def test_population_counts_refuse_a_recipe_with_two_populations() -> None:
+    frame = pd.DataFrame(
+        {"recipe": ["a", "a", "b"], "study": ["s", "s", "t"], "population": ["UK", "US", "UK"]}
+    )
+    with pytest.raises(SystemExit, match="more than one population"):
+        export.label_counts(frame, "population")
+    ok = frame.assign(population=["UK", "UK", "US"])
+    assert export.label_counts(ok, "population") == {
+        "UK": {"studies": 1, "rows": 2},
+        "US": {"studies": 1, "rows": 1},
+    }

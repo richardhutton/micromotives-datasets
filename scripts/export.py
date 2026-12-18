@@ -101,16 +101,45 @@ def experiment_labels(recipes: pd.Series, domains_file: Path = DOMAINS_FILE) -> 
     return out
 
 
-def domain_counts(frame: pd.DataFrame) -> dict:
-    """Studies and rows per domain, for the manifest; checks each recipe has one domain."""
-    per_recipe = frame.groupby("recipe")["domain"].nunique()
+def label_counts(frame: pd.DataFrame, label: str) -> dict:
+    """Studies and rows per value of an experiment label (domain, population), for the
+    manifest; checks each recipe has exactly one value."""
+    per_recipe = frame.groupby("recipe")[label].nunique()
     if (per_recipe != 1).any():
-        sys.exit(f"recipes with more than one domain: {sorted(per_recipe[per_recipe != 1].index)}")
-    g = frame.groupby("domain")
+        sys.exit(f"recipes with more than one {label}: {sorted(per_recipe[per_recipe != 1].index)}")
+    g = frame.groupby(label)
     return {
         d: {"studies": int(g.get_group(d)["study"].nunique()), "rows": len(g.get_group(d))}
         for d in sorted(g.groups)
     }
+
+
+def domain_counts(frame: pd.DataFrame) -> dict:
+    """Studies and rows per domain; checks each recipe has one domain."""
+    return label_counts(frame, "domain")
+
+
+POPULATIONS_FILE = CATALOG / "experiment_populations.json"
+UNKNOWN_POPULATION = "Unknown"
+
+
+def experiment_populations(
+    recipes: pd.Series, populations_file: Path = POPULATIONS_FILE
+) -> pd.Series:
+    """Each row's `population` (UK, US or General: where the experiment's respondents lived,
+    read from the source; rich, 18 Dec 2026), from data/catalog/experiment_populations.json.
+    A recipe the file records as unknown (its sources were read and do not name a country)
+    exports as "Unknown": that is a finding, and it is reported, not guessed (rich, 18 Dec
+    2026, so the core export is not blocked by 51 ResearchBox experiments). Exits if a
+    recipe is absent from the file or has a value outside the file's own list."""
+    pop = json.loads(populations_file.read_text())
+    exps = pop["experiments"]
+    if absent := sorted({r for r in recipes if f"text:{r}" not in exps}):
+        sys.exit(f"no population recorded for: {absent}")
+    out = recipes.map(lambda r: exps[f"text:{r}"].get("population") or UNKNOWN_POPULATION)
+    if outside := sorted(set(out) - set(pop["populations"]) - {UNKNOWN_POPULATION}):
+        sys.exit(f"population outside the list in {populations_file.name}: {outside}")
+    return out.rename("population")
 
 
 def all_rows() -> pd.DataFrame:
@@ -405,6 +434,7 @@ def main() -> None:
     rows, dates = add_dates(rows)
     dataset = "socsci210" if args.socsci210_only else "core"
     rows = only_dataset(rows, dataset)
+    rows["population"] = experiment_populations(rows["recipe"])
     rows["side"] = side_of(rows["study"], mapping)
 
     excluded = rows["side"].isna()
@@ -447,6 +477,7 @@ def main() -> None:
             "participants": frame["participant_id"].nunique(),
             "rows_by_source": frame["source"].value_counts().sort_index().to_dict(),
             "by_domain": domain_counts(frame),
+            "by_population": label_counts(frame, "population"),
         }
 
     manifest = {
@@ -470,6 +501,10 @@ def main() -> None:
         "domains_file": {
             "path": str(DOMAINS_FILE.relative_to(ROOT)),
             "sha256": _sha256(DOMAINS_FILE),
+        },
+        "populations_file": {
+            "path": str(POPULATIONS_FILE.relative_to(ROOT)),
+            "sha256": _sha256(POPULATIONS_FILE),
         },
         "participants_in_both": {
             "count": len(shared_people),

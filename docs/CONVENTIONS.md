@@ -622,6 +622,30 @@ exits on a missing or unlisted value or a recipe with two, records the file's sh
 reports studies and rows per domain for train, eval and eval_small. The confidence model reads
 the file by recipe until the next export (v18 held, rich 17 Dec 2026).
 
+## Population (rich, 18 Dec 2026)
+
+Every experiment has one `population`, the place its respondents lived, read from the source.
+The topic is `domain`'s business, and whether the content suits the UK is a separate check, so
+neither comes into it. There are three values. `UK` is a sample in the United Kingdom, and a
+GB-only sample counts. `US` is a sample in the United States. `General` is anywhere else, or
+one experiment whose sample spans several countries (the Many Labs sites, a cross-national
+panel). A recipe that holds one country's subset of a multi-country study, such as the UK
+sample of PMV0TG, takes that country. The evidence is kept by hand in
+`data/catalog/population_evidence.json`. It holds blanket rules for sources that guarantee
+the country (TESS is US, the Innovation Panel and DEL are UK) and then the per-study and
+per-recipe reads, each with a basis quoting where the country is stated.
+`scripts/experiment_populations.py` applies it and writes
+`data/catalog/experiment_populations.json`, keyed as experiment_kinds.json, which is never
+edited by hand. A recipe's backgrounds.json `where` decides when nothing else is recorded, and
+stops the script whenever it names a different country from the one recorded. When the source
+does not say, the population is null, the basis starts "unknown:" and the key is listed under
+"unknown". We record that as found and leave it there; a Prolific or MTurk sample with no
+stated country stays unknown however American its prices. The export copies population onto
+every exported row and writes a recorded unknown as `Unknown`, so the unknowns are visible in
+the data and never block an export (51 ResearchBox experiments on 18 Dec 2026). It exits on a
+recipe absent from the file or with a value outside the list, reports studies and rows per
+population for train, eval and eval_small, and records the file's sha256.
+
 ## Attribute definitions read before a choice task (18 Dec 2026)
 
 Where respondents read what each attribute means before a run of choice questions, those
