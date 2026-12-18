@@ -2,17 +2,17 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**259 studies (464 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 46 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 158 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 8 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**263 studies (477 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 48 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 46 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 159 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 20 OSF (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
 | UK — Harvard Dataverse (CC0) | 25 | 48 | 569,659 | **yes, CC0 1.0** |
 | UK — Harvard Dataverse (licence-restricted) | 3 | 4 | 52,729 | **no** — see each experiment's own licence note |
 | UK — UK Data Service (End User Licence) | 27 | 46 | 527,691 | **no** — UKDS End User Licence |
-| Zenodo, Figshare, ResearchBox and open OSF | 39 | 158 | 574,319 | per record — see each experiment's licence |
-| OSF (no licence stated) | 4 | 8 | 19,546 | **no** — no licence stated |
+| Zenodo, Figshare, ResearchBox and open OSF | 40 | 159 | 598,705 | per record — see each experiment's licence |
+| OSF (no licence stated) | 7 | 20 | 129,565 | **no** — no licence stated |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **259** | **464** | **4,158,653** | |
+| **Total** | **263** | **477** | **4,293,058** | |
 
 ---
 
@@ -31,15 +31,18 @@
 | `ukds_6849_ghq_w14` ⚠ | Understanding Society Innovation Panel, experiment 9.31: GHQ-12, as… | UK Data Service | `UKDS SN 6849` | 36,447 |
 | `reshare_858260_w2` ⚠ | SIPHER-7 equivalent income: which of two imaginary years of their o… | UK Data Service (ReShare) | `doi:10.5255/UKDA-SN-858260` | 35,570 |
 | `reshare_858260_w1` ⚠ | SIPHER-7 equivalent income: which of two imaginary years of their o… | UK Data Service (ReShare) | `doi:10.5255/UKDA-SN-858260` | 33,730 |
+| `osf_g65qu_share` ⚠ | Accuracy prompt or digital-literacy tips before COVID-19 headlines:… | OSF | `osf.io/g65qu` | 31,471 |
 | `researchbox2146_donation` | Would you donate your bonus to Against Malaria Foundation? Appeals … | ResearchBox | `researchbox.org/2146` | 28,920 |
 | `del_panel_w4_climate_harm_stories` | Development Engagement Lab, Panel Great Britain wave 4 (2022): clim… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 28,109 |
 | `UDFLIA_scenarios` | Is it acceptable to study how MPs answer constituents? Seven design… | Harvard Dataverse | `doi:10.7910/DVN/UDFLIA` | 26,787 |
+| `reshare_854092` | Fact-checking Brexit claims: belief in nine claims before and after… | UKDS ReShare | `doi:10.5255/UKDA-SN-854092` | 24,386 |
 | `del_panel_w4_cost_of_living` | Development Engagement Lab, Panel Great Britain wave 4 (2022): cost… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 24,024 |
 | `manylabs1_imagined_contact` | Imagined contact: imagine meeting a Muslim stranger, or a walk outd… | OSF | `osf.io/wx7ck` | 22,167 |
 | `manylabs2_bauer` | A shared water supply in a drought, you and three others called 'co… | OSF | `osf.io/8cd4r` | 18,963 |
 | `0EIQXL_conjoint` ⚠ | A Choice-Based Measure of Issue Importance in the Electorate (candi… | Harvard Dataverse | `doi:10.7910/DVN/0EIQXL` | 18,209 |
 | `8LXNQK_proposals` ⚠ | Tax summary experiment: five times, the current UK tax and spending… | Harvard Dataverse | `doi:10.7910/DVN/8LXNQK` | 17,665 |
 | `ukds_6849_vig_flexstigma_w16` ⚠ | Understanding Society Innovation Panel, experiment 9.39: measuring … | UK Data Service | `UKDS SN 6849` | 17,656 |
+| `osf_m58zx_posttest` ⚠ | Inoculating against climate disinformation (UK): no tweets, or twen… | OSF | `osf.io/m58zx` | 17,040 |
 | `IAKUQN_messages` | Do you support raising the price of alcohol, sugary products or tob… | Harvard Dataverse | `doi:10.15139/S3/IAKUQN` | 16,644 |
 | `osf_nwkp3_protest_story` | Protesters March in London: a news story about an anti-vaccine prot… | OSF | `osf.io/nwkp3` | 16,588 |
 | `VXJPN5_cace` | A UK carbon tax, decided by the UK alone or with other major countr… | Harvard Dataverse | `doi:10.7910/DVN/VXJPN5` | 16,000 |
@@ -64,6 +67,7 @@
 | `manylabs2_schwarz` | Satisfaction with life as a whole asked before or after satisfactio… | OSF | `osf.io/8cd4r` | 11,072 |
 | `del_sandbox_jun2022_ukraine_choice` | Development Engagement Lab, Sandbox Great Britain June 2022: why th… | Harvard Dataverse | `doi:10.7910/DVN/ELT7M0` | 10,935 |
 | `UM6KP5_io_cues` | Elite cues and confidence in international organisations: civil soc… | Harvard Dataverse | `doi:10.7910/DVN/UM6KP5` | 10,776 |
+| `osf_g65qu_accuracy` ⚠ | How accurate people judge each of 20 true and false COVID-19 headli… | OSF | `osf.io/g65qu` | 10,288 |
 | `researchbox809_study5b` | A business owner donates to disaster relief, $100, $2,500 or $500,0… | ResearchBox | `researchbox.org/809` | 9,672 |
 | `3YCVOF` | Legislator dissent as a valence signal (Study 2, MP dissent conjoint) | Harvard Dataverse | `doi:10.7910/DVN/3YCVOF` | 9,495 |
 | `figshare_32935409_maxdiff` | Student perceptions of academic integrity in the age of Gen-AI: whi… | Figshare | `doi:10.48420/32935409` | 9,340 |
@@ -86,6 +90,10 @@
 | `del_panel_w4_extreme_weather` | Development Engagement Lab, Panel Great Britain wave 4 (2022): extr… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 7,276 |
 | `researchbox2170_study3_followup` | T-shirt: pay $24 now, in 30 days or in 3 instalments of $8; how cle… | ResearchBox | `researchbox.org/2170` | 7,176 |
 | `researchbox2170_ss2` | Four coffee mugs: pay $27 in 21 days or in 3 instalments of $9; fin… | ResearchBox | `researchbox.org/2170` | 7,164 |
+| `osf_tnzsa_e2_politicians_after` ⚠ | Voting intention, warmth and perceived inaccuracy for six UK politi… | OSF | `osf.io/tnzsa` | 7,110 |
+| `osf_tnzsa_e2_politicians_before` ⚠ | Voting intention, warmth and perceived inaccuracy for six UK politi… | OSF | `osf.io/tnzsa` | 7,110 |
+| `osf_tnzsa_e1_politicians_after` ⚠ | Voting intention, warmth and perceived inaccuracy for six UK politi… | OSF | `osf.io/tnzsa` | 7,092 |
+| `osf_tnzsa_e1_politicians_before` ⚠ | Voting intention, warmth and perceived inaccuracy for six UK politi… | OSF | `osf.io/tnzsa` | 7,092 |
 | `researchbox124_study6d` | Choices between gambles (coins, dice, cards): X against an option t… | ResearchBox | `researchbox.org/124` | 7,090 |
 | `9OOKLP_study1` | Partygate and trust in politicians at Westminster and Holyrood: whe… | Harvard Dataverse | `doi:10.7910/DVN/9OOKLP` | 6,959 |
 | `researchbox809_w4` | A fashion retailer pledges $720,000 in 2024 or $60,000 every month … | ResearchBox | `researchbox.org/809` | 6,864 |
@@ -112,8 +120,12 @@
 | `researchbox124_study6e` | Choices between gambles (coins, dice, cards): X against an option t… | ResearchBox | `researchbox.org/124` | 5,297 |
 | `manylabs1_gamblers_fallacy` | Retrospective gambler's fallacy: a man rolls three sixes, or two si… | OSF | `osf.io/wx7ck` | 5,235 |
 | `manylabs1_category_scales` | Low versus high category scales: hours of television a day, answere… | OSF | `osf.io/wx7ck` | 5,199 |
+| `osf_tnzsa_e1_belief_after` ⚠ | How much people believe true and false statements by UK MPs after f… | OSF | `osf.io/tnzsa` | 5,194 |
+| `osf_tnzsa_e1_belief_before` ⚠ | How much people believe true and false statements by UK MPs before … | OSF | `osf.io/tnzsa` | 5,194 |
 | `osf_yu4cg` ⚠ | Varieties of climate activism: which of two hypothetical climate gr… | OSF | `osf.io/yu4cg` | 5,115 |
 | `ukds_6849_vig_housework_w6` ⚠ | Understanding Society Innovation Panel, experiment 9.10: measuring … | UK Data Service | `UKDS SN 6849` | 5,081 |
+| `osf_tnzsa_e2_belief_after` ⚠ | How much people believe true and false statements by UK MPs after f… | OSF | `osf.io/tnzsa` | 5,078 |
+| `osf_tnzsa_e2_belief_before` ⚠ | How much people believe true and false statements by UK MPs before … | OSF | `osf.io/tnzsa` | 5,078 |
 | `ZWR6EZ_prep` | Should the NHS pay for PrEP, the HIV-prevention drug? Seven version… | Harvard Dataverse | `doi:10.7910/DVN/ZWR6EZ` | 5,073 |
 | `researchbox3251_wa_b4` | Headphones at $179.99, 30% off if you meet one of twelve conditions… | ResearchBox | `researchbox.org/3251` | 5,040 |
 | `researchbox809_study3` | A fashion retailer pledges $6 million in 2024 or $500,000 every mon… | ResearchBox | `researchbox.org/809` | 5,004 |
@@ -170,6 +182,7 @@
 | `researchbox196_s5` | A subpar restaurant rated Overall alone, Overall then its features … | ResearchBox | `researchbox.org/196` | 2,341 |
 | `researchbox482_study5_satisfaction` | Twenty past food deliveries, all estimated at 45 minutes or 35-55 m… | ResearchBox | `researchbox.org/482` | 2,340 |
 | `osf_xj8mu_s3_dynamic_norm` ⚠ | Dynamic norms and climate action: told that more and more people in… | OSF | `osf.io/xj8mu` | 2,282 |
+| `osf_m58zx_threat` ⚠ | Inoculating against climate disinformation (UK): one of six inocula… | OSF | `osf.io/m58zx` | 2,272 |
 | `ukds_6849_envtax_w7` ⚠ | Understanding Society Innovation Panel, experiment 9.14: willingnes… | UK Data Service | `UKDS SN 6849` | 2,235 |
 | `researchbox3299_study3` | Gym membership: a sure $5 off training or a 10% chance it is free, … | ResearchBox | `researchbox.org/3299` | 2,221 |
 | `researchbox3299_study3_wealth` | Gym membership: how wealthy would you feel, after a small or large … | ResearchBox | `researchbox.org/3299` | 2,220 |
@@ -1810,6 +1823,19 @@ Would people give their £1 or $1 study bonus to Against Malaria Foundation when
 - **Rows** — 28,920 from 1,446 respondents
 - **Licence** — CC BY 4.0
 - **Verified against** — donation rates by message on the authors' 2,894 (their R cleaning) equal their published figures, 49/55/52/56/52/56%, and the 9.3-point photograph effect; the built rows equal the deposit's photograph-free half exactly, cell by cell, for donations and every rating (tests/test_gen_researchbox2146.py)
+
+### `reshare_854092`
+
+**Fact-checking Brexit claims: belief in nine claims before and after a fact-check whose conclusion strength, explanation structure and source detail vary, and trust in the fact-check's sources (UK adults, Prolific, 2018 and March 2019; University of Edinburgh, fact-checks from Full Fact)**
+
+UK adults (818) rate nine Brexit claims, read a fact-check of each whose conclusion and explanation vary, with its sources unnamed, named, or named and described, rate the claim again, and say how much they trust each source.
+
+- **Source** — UKDS ReShare, `doi:10.5255/UKDA-SN-854092`
+- **Type** — Within person, nine claims: conclusion (depends / qualified / plain) x explanation (basic / basic then context / context then basic), each drawn per claim; between person: sources (none / names / names with descriptions). Belief 0-10 before and after each fact-check; trust in the 18 named sources, 1-5 (named-source groups)
+- **Category** — political preferences/policy
+- **Rows** — 24,386 from 818 respondents
+- **Licence** — UK Data Service ReShare record 854092: access category open
+- **Verified against** — Authors' processed file, 513 wave-2 people linked: S, C and E codes person by person (two coding slips in their file, declared) and their mean belief shift by conclusion and source level to 1e-12; their wave 1 is a different sample and their file has no wave-2 trust
 
 ### `manylabs1_imagined_contact`
 
@@ -3845,6 +3871,123 @@ People read that a chocolate maker, facing higher costs, cut the cocoa in its pr
 
 **None of this is redistributable.** OSF nodes outside the TESS catalogue that state no licence, each used on an approval its recipe's `licence` field records (who approved it, when, and whether the authors were contacted).
 
+### `osf_g65qu_share`
+
+**Accuracy prompt or digital-literacy tips before COVID-19 headlines: how likely people are to share each of 20 true and false headlines, against no intervention (UK adults, Lucid, February-March 2021)**
+
+UK adults (1,587) see 20 of 45 true and false COVID headlines with no intervention, after rating one unrelated headline for accuracy, or after four media-literacy tips, and say how likely they would be to share each.
+
+- **Source** — OSF, `osf.io/g65qu`
+- **Type** — 20 of 45 headlines per person (10 of 30 false, 10 of 15 true) in a random order; three arms: share only, accuracy prompt, media-literacy tips; likelihood of sharing, 1-6
+- **Category** — moral/social/cognition
+- **Rows** — 31,471 from 1,587 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — SI Tables S2, S4 and S5 (UK) and the authors' pre-registered model, reproduced from the built rows
+
+### `osf_m58zx_posttest`
+
+**Inoculating against climate disinformation (UK): no tweets, or twenty climate-disinformation tweets after one of six inoculation messages or none, then climate beliefs, a tree-planting effort task and twenty true/false climate statements (MSI panel, 2023)**
+
+No tweets, or twenty climate-disinformation tweets after one of six inoculation messages or none; then climate belief, how many pages of a tree-planting effort task to do, and twenty climate statements judged real or false (UK sample, Spampatti et al. 2024).
+
+- **Source** — OSF, `osf.io/m58zx`
+- **Type** — between-subjects, 8 arms (pure control, disinformation control, six inoculations), 30 outcomes; the tweets narrated word-for-word in each person's recorded order; UK MSI panel sample, the authors' preregistered 568
+- **Category** — political preferences/policy
+- **Rows** — 17,040 from 568 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — the authors' preprocessed file (Data/Preprocessed/Showdown.csv, Country UK, 568 people): per person the CCB mean (two items reversed) and MIST_score, and the per-condition means and each inoculation's difference from the disinformation control, reproduced exactly from the built rows (tests/test_gen_osf_m58zx.py)
+
+### `osf_g65qu_accuracy`
+
+**How accurate people judge each of 20 true and false COVID-19 headlines (UK adults, Lucid, February-March 2021; the accuracy-rating arm of a sharing experiment)**
+
+UK adults (521) in the study's accuracy-rating arm say how accurate they think each of 20 of 45 true and false COVID headlines is.
+
+- **Source** — OSF, `osf.io/g65qu`
+- **Type** — 20 of 45 headlines per person (10 of 30 false, 10 of 15 true) in a random order; one arm; perceived accuracy, 1-6
+- **Category** — moral/social/cognition
+- **Rows** — 10,288 from 521 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — SI Tables S2, S4 and S5 (UK) and the authors' pre-registered model, reproduced from the built rows
+
+### `osf_tnzsa_e2_politicians_after`
+
+**Voting intention, warmth and perceived inaccuracy for six UK politicians after reading two MPs' fact-checked statements (Experiment 2, Brexit pairing; UK adults, Prolific, 8 April 2020)**
+
+UK adults (395) read statements by two MPs of one party on opposite sides of Brexit, balanced or mostly false, each fact-checked, then rate six politicians: vote likelihood, warmth and share of inaccurate claims.
+
+- **Source** — OSF, `osf.io/tnzsa`
+- **Type** — Between people: balanced or mostly-myths, MP pairing and order (8 cells); 18 ratings of six politicians after both blocks
+- **Category** — political preferences/policy
+- **Rows** — 7,110 from 395 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Paper's follow-up paired t-tests reproduced from the built rows on the authors' 222: fact and myth belief change, vote and feelings change by Brexit congruence
+
+### `osf_tnzsa_e2_politicians_before`
+
+**Voting intention, warmth and perceived inaccuracy for six UK politicians, asked before anything was shown (Experiment 2, Brexit pairing; UK adults, Prolific, 8 April 2020)**
+
+UK adults (395) rate six politicians (vote likelihood, warmth, share of inaccurate claims) before any statement is shown; the baseline for the fact-check experiment.
+
+- **Source** — OSF, `osf.io/tnzsa`
+- **Type** — No stimulus (the sentinel); 18 ratings of six politicians before randomisation
+- **Category** — political preferences/policy
+- **Rows** — 7,110 from 395 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Paper's follow-up paired t-tests reproduced from the built rows on the authors' 222: fact and myth belief change, vote and feelings change by Brexit congruence
+
+### `osf_tnzsa_e1_politicians_after`
+
+**Voting intention, warmth and perceived inaccuracy for six UK politicians after reading two MPs' fact-checked statements (Experiment 1, party pairing; UK adults, Prolific, 20-23 March 2020)**
+
+UK adults (394) read statements by one Conservative and one Labour MP on the same side of Brexit, balanced or mostly false, each fact-checked, then rate six politicians: vote likelihood, warmth and share of inaccurate claims.
+
+- **Source** — OSF, `osf.io/tnzsa`
+- **Type** — Between people: balanced or mostly-myths, MP pairing and order (8 cells); 18 ratings of six politicians after both blocks
+- **Category** — political preferences/policy
+- **Rows** — 7,092 from 394 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Paper's follow-up paired t-tests reproduced from the built rows on the authors' 248: myth belief change by myth proportion, vote and feelings change by party congruence, inaccurate claims by proportion and congruence
+
+### `osf_tnzsa_e1_politicians_before`
+
+**Voting intention, warmth and perceived inaccuracy for six UK politicians, asked before anything was shown (Experiment 1, party pairing; UK adults, Prolific, 20-23 March 2020)**
+
+UK adults (394) rate six politicians (vote likelihood, warmth, share of inaccurate claims) before any statement is shown; the baseline for the fact-check experiment.
+
+- **Source** — OSF, `osf.io/tnzsa`
+- **Type** — No stimulus (the sentinel); 18 ratings of six politicians before randomisation
+- **Category** — political preferences/policy
+- **Rows** — 7,092 from 394 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Paper's follow-up paired t-tests reproduced from the built rows on the authors' 248: myth belief change by myth proportion, vote and feelings change by party congruence, inaccurate claims by proportion and congruence
+
+### `osf_tnzsa_e1_belief_after`
+
+**How much people believe true and false statements by UK MPs after fact-checks affirm or correct each one (Experiment 1, party pairing; UK adults, Prolific, 20-23 March 2020)**
+
+UK adults (394) read statements by one Conservative and one Labour MP on the same side of Brexit, balanced or mostly false, each fact-checked, and rate their belief in each statement again after the fact-checks.
+
+- **Source** — OSF, `osf.io/tnzsa`
+- **Type** — Between people: balanced or mostly-myths statements, MP pairing and order (8 cells); within person: each statement re-rated 0-5 after its fact-check
+- **Category** — political preferences/policy
+- **Rows** — 5,194 from 394 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Paper's follow-up paired t-tests reproduced from the built rows on the authors' 248: myth belief change by myth proportion, vote and feelings change by party congruence, inaccurate claims by proportion and congruence
+
+### `osf_tnzsa_e1_belief_before`
+
+**How much people believe true and false statements by UK MPs before any fact-check, when an MP's statements are balanced or mostly false (Experiment 1, party pairing; UK adults, Prolific, 20-23 March 2020)**
+
+UK adults (394) read statements by one Conservative and one Labour MP on the same side of Brexit, balanced or mostly false, each fact-checked, and rate their belief in each statement before its fact-check.
+
+- **Source** — OSF, `osf.io/tnzsa`
+- **Type** — Between people: balanced or mostly-myths statements, MP pairing and order (8 cells); within person: 10-16 statements, each rated 0-5
+- **Category** — political preferences/policy
+- **Rows** — 5,194 from 394 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Paper's follow-up paired t-tests reproduced from the built rows on the authors' 248: myth belief change by myth proportion, vote and feelings change by party congruence, inaccurate claims by proportion and congruence
+
 ### `osf_yu4cg`
 
 **Varieties of climate activism: which of two hypothetical climate groups people would donate £25 to, by tactic (museum, sport and traffic protests, research, lobbying, litigation), size, age, volunteers, spending, donations and women on the board (UK adults, online, 2023)**
@@ -3857,6 +4000,32 @@ UK adults chose which of two climate groups they would donate £25 to, five time
 - **Rows** — 5,115 from 1,023 respondents
 - **Licence** — none stated; used on the approval the recipe records
 - **Verified against** — The authors' cregg marginal means (30) and AMCEs (23), run on the deposit, reproduced from the built rows to within 1e-12 (tests/test_gen_osf_yu4cg.py); paper's figures not machine-readable
+
+### `osf_tnzsa_e2_belief_after`
+
+**How much people believe true and false statements by UK MPs after fact-checks affirm or correct each one (Experiment 2, Brexit pairing; UK adults, Prolific, 8 April 2020)**
+
+UK adults (395) read statements by two MPs of one party on opposite sides of Brexit, balanced or mostly false, each fact-checked, and rate their belief in each statement again after the fact-checks.
+
+- **Source** — OSF, `osf.io/tnzsa`
+- **Type** — Between people: balanced or mostly-myths statements, MP pairing and order (8 cells); within person: each statement re-rated 0-5 after its fact-check
+- **Category** — political preferences/policy
+- **Rows** — 5,078 from 395 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Paper's follow-up paired t-tests reproduced from the built rows on the authors' 222: fact and myth belief change, vote and feelings change by Brexit congruence
+
+### `osf_tnzsa_e2_belief_before`
+
+**How much people believe true and false statements by UK MPs before any fact-check, when an MP's statements are balanced or mostly false (Experiment 2, Brexit pairing; UK adults, Prolific, 8 April 2020)**
+
+UK adults (395) read statements by two MPs of one party on opposite sides of Brexit, balanced or mostly false, each fact-checked, and rate their belief in each statement before its fact-check.
+
+- **Source** — OSF, `osf.io/tnzsa`
+- **Type** — Between people: balanced or mostly-myths statements, MP pairing and order (8 cells); within person: 10-16 statements, each rated 0-5
+- **Category** — political preferences/policy
+- **Rows** — 5,078 from 395 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Paper's follow-up paired t-tests reproduced from the built rows on the authors' 222: fact and myth belief change, vote and feelings change by Brexit congruence
 
 ### `osf_nwxtq_warning_label`
 
@@ -3896,6 +4065,19 @@ UK adults read that climate change needs urgent action, alone or with "More and 
 - **Rows** — 2,282 from 2,282 respondents
 - **Licence** — none stated; used on the approval the recipe records
 - **Verified against** — Each person's arm and answer equal the authors' cleaned datasets (no published estimate of this sub-experiment)
+
+### `osf_m58zx_threat`
+
+**Inoculating against climate disinformation (UK): one of six inoculation messages or none, then four items on wanting to defend one's climate beliefs (MSI panel, 2023)**
+
+After one of six inoculation messages against climate disinformation, or none, four statements about wanting to defend one's climate beliefs and resist persuasion (UK sample, Spampatti et al. 2024).
+
+- **Source** — OSF, `osf.io/m58zx`
+- **Type** — between-subjects, 7 arms (six inoculations; the pure and disinformation controls merged, having seen nothing at this point), 4 items 1-7; UK MSI panel sample, the authors' preregistered 568
+- **Category** — political preferences/policy
+- **Rows** — 2,272 from 568 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — the authors' preprocessed file (Data/Preprocessed/Showdown.csv, Country UK, 568 people): per person the Threat mean, and the per-condition means and each inoculation's difference from the disinformation control, reproduced exactly from the built rows (tests/test_gen_osf_m58zx.py)
 
 ### `osf_xj8mu_s1_dynamic_norm`
 
@@ -4169,9 +4351,9 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 | cross-national | 0 | 1 | 3,053 |
 | economics/behavioural | 137 | 22 | 809,490 |
 | health communication | 10 | 20 | 385,560 |
-| moral/social/cognition | 41 | 31 | 748,418 |
+| moral/social/cognition | 43 | 31 | 790,177 |
 | political identity/polarisation | 10 | 33 | 598,659 |
-| political preferences/policy | 31 | 44 | 843,253 |
+| political preferences/policy | 42 | 44 | 935,899 |
 | survey methodology | 22 | 20 | 379,109 |
 | work/family/gender | 13 | 29 | 391,111 |
 
