@@ -196,3 +196,9 @@ def test_v18_moves_only_studies_no_export_carried() -> None:
     )["recipes"]
     carried = {e["study"] for e in v17.values() if e.get("dataset") == "core"}
     assert not carried & make_splits.V18_UNSEEN, carried & make_splits.V18_UNSEEN
+    # The moved set alone is not enough: a draft V18_UNSEEN listing manylabs2 was run once,
+    # wrote it into studies_mapping.json, and the sticky rule then kept it unseen after it
+    # was taken out of the set (18 Dec 2026). So also: every study v17 trained on is seen.
+    trained = {e["study"] for e in v17.values() if e.get("side") == "train"}
+    leaked = sorted(trained & set(MAPPING["unseen"]))
+    assert not leaked, f"studies v17 trained on are now unseen: {leaked}"
