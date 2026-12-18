@@ -318,6 +318,21 @@ SOCSCI210_SEEN = frozenset(
     ]
 )
 
+# Moved to unseen for v18 (rich, 18 Dec 2026; LEDGER 162). Each was built after the v17
+# export, so no model has trained on it and moving it leaks nothing. Chosen to bring eval to
+# about 20% of studies and fill thin cells: the context kind and lineup (osf_g65qu), a third
+# and fourth health study (reshare_858260, osf_nwxtq), and, with candidates otherwise equal,
+# those with unordered outcomes (8LXNQK, osf_yu4cg, reshare_858260). manylabs2 was proposed
+# for survey methodology but cannot move: its Tversky and Hsee recipes were in v17. The
+# sticky rule still holds for every other study. Only a study no export carried may be added.
+V18_UNSEEN = {
+    "8LXNQK",
+    "osf_g65qu",
+    "osf_nwxtq",
+    "osf_yu4cg",
+    "reshare_858260",
+}
+
 # On neither side for now (rich, 12 Oct 2026). Removed after the draw: see split().
 EXCLUDED = {
     "ukds_6849:9.13": "time and risk: 91 items per person, 109,770 rows, one condition "
@@ -401,10 +416,10 @@ def split(
     for source in sorted(by_source):
         ids = sorted(by_source[source])
         target = round(UNSEEN_SHARE * len(ids))
-        forced_unseen = [s for s in ids if s in SOCSCI210_UNSEEN]
+        forced_unseen = [s for s in ids if s in SOCSCI210_UNSEEN | V18_UNSEEN]
         forced_seen = {s for s in ids if s in SOCSCI210_SEEN}
         unseen.update(forced_unseen)
-        free = [s for s in ids if s not in forced_seen and s not in SOCSCI210_UNSEEN]
+        free = [s for s in ids if s not in forced_seen and s not in forced_unseen]
         extra = max(0, target - len(forced_unseen))
         unseen.update(rng.sample(free, min(extra, len(free))))
 
@@ -427,7 +442,11 @@ def _sticky_split(
     unseen: set[str] = set()
     for source in sorted(by_source):
         ids = sorted(by_source[source])
-        unseen.update(s for s in ids if previous.get(s) == "unseen" or s in SOCSCI210_UNSEEN)
+        unseen.update(
+            s
+            for s in ids
+            if previous.get(s) == "unseen" or s in SOCSCI210_UNSEEN or s in V18_UNSEEN
+        )
         new = sorted(
             (
                 s

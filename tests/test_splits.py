@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -177,3 +178,21 @@ def test_adding_a_study_moves_no_committed_study() -> None:
         sides = {s: side for side in ("seen", "unseen") for s in after[side]}
         moved = sorted(s for s, side in before.items() if s in sides and sides[s] != side)
         assert not moved, (source, moved)
+
+
+def test_v18_moves_only_studies_no_export_carried() -> None:
+    """rich (18 Dec 2026, LEDGER 162): six studies built after v17 moved to unseen for v18.
+    Each must be unseen now, and none may be a study an earlier export trained on."""
+    for study in make_splits.V18_UNSEEN:
+        assert study in MAPPING["unseen"], study
+    v17 = json.loads(
+        subprocess.run(
+            ["git", "show", "015f0bc:data/catalog/dataset_membership.json"],
+            cwd=make_splits.ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
+    )["recipes"]
+    carried = {e["study"] for e in v17.values() if e.get("dataset") == "core"}
+    assert not carried & make_splits.V18_UNSEEN, carried & make_splits.V18_UNSEEN
