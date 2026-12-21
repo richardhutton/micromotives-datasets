@@ -220,7 +220,7 @@ A source is done only when **all** of these hold:
   **This session is such a service.** For UKDS, "merge and read rows" means the
   condition and outcome text (transcribed from public questionnaires) plus
   aggregates computed locally — never persona or response values printed into the
-  conversation, and a checker agent is briefed the same way. A build here printed
+  conversation, and a verifier agent is briefed the same way. A build here printed
   eight full rows before this was written down. (2026-10-09)
 - **BES Internet Panel, hosted-model use (BES reply 29 Oct 2026; `docs/email_BES_llm_use.md`):**
   "within normal usage" for exactly what was asked — one request per respondent to
@@ -248,7 +248,7 @@ A source is done only when **all** of these hold:
 
 - One source at a time **per agent**. Small, verifiable steps. Sources may be
   built in parallel by separate agents — five at once is the working pace — but
-  no agent interleaves two, and each source gets its own maker, its own checker
+  no agent interleaves two, and each source gets its own builder, its own verifier
   and its own build. The rule is against batch-processing a pile of sources
   through one pass, where a flaw in the method reaches all of them before anyone
   looks; it is not against concurrency. Amended 2026-10-01, the original wording
@@ -331,7 +331,7 @@ reproduced its authors' own estimator to 1.6e-13 while all 16,465 of its
 conditions stated an attribute order no respondent ever saw — AMCE estimators are
 invariant to display order. A passing answer-key check says the RESPONSES and the
 ASSIGNMENT survived the melt. It says nothing about the text, which is the part
-we write. Only a checker reading the instrument against the data covers that.
+we write. Only a verifier reading the instrument against the data covers that.
 
 **Remove the mutation.** Mutation-testing a check is required here — a check that
 has never failed is not known to work. But a mutation is a temporary lie told to
@@ -431,14 +431,15 @@ built, verified". Timestamps are evidence; sequence is an assumption.
   across 785 candidate columns, of which 327 were rejected. See **Using Jev**
   above for the division of labour, the calibration requirement and the
   wire rule. (2026-10-01)
-- **Maker/checker on every source**, the checker briefed to break the work
-  rather than confirm it and told explicitly that a PASS is not evidence. A
-  maker should name its own riskiest judgement before being asked — the two
-  times that happened here, one of the flags exposed a real pipeline bug.
-  (2026-10-01)
+- **Builder/verifier on every source**, the verifier a fresh agent on a different
+  model, read-only, briefed to break the work rather than confirm it and told
+  explicitly that a PASS is not evidence. A builder should name its own riskiest
+  judgement before being asked — the two times that happened here, one of the
+  flags exposed a real pipeline bug. (2026-10-01; renamed from maker/checker
+  21 Dec 2026, rich, to the standard terms. Older ledger entries keep the old words.)
 - **Image experiments are built exactly like text ones**: same recipe, melt, QC,
   persona harmonisation (Jev for category meaning, arithmetic for bands), answer-key
-  crosscheck and maker/checker. The only addition is that a condition may cite
+  crosscheck and builder/verifier. The only addition is that a condition may cite
   pictures: `Arm.images` → `Row.condition_images` holds IDs resolved through
   `data/catalog/images.json` (file, sha256, source, licence, word-for-word
   `text_in_image`, and a `description` that is ours and therefore checked). QC rule 1
