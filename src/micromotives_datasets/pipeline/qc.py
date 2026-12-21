@@ -811,7 +811,115 @@ def check(rows: list[Row], recipe: Recipe) -> QCReport:
             "ran it, where and when into `background`"
         )
 
+    _check_options(rows, recipe, rep)
     return rep
+
+
+def _check_options(rows: list[Row], recipe: Recipe, rep: QCReport) -> None:
+    """Rule 27: an unordered outcome's `options` (micromotives-training, 18 Dec 2026).
+
+    The eval compares choices between conditions by LABEL, because a code can mean a
+    different option in each condition (osf_ct8ae's best-worst sets). So:
+      - an unordered row carries options and no other row does;
+      - there are n_options of them, and they are exactly what the row's own text
+        reads as (`row_options`), so the column cannot drift from the prompt;
+      - a declared label (Scale.options) appears in the row's text, so it cannot be
+        invented;
+      - within one outcome every row offers the same SET of labels, unless the
+        catalogue says the sets vary by design (Recipe.option_sets_vary), and a
+        declaration that varies nothing fails too, since it has never been tested;
+      - no outcome spells one option two ways that differ only in typography.
+    """
+    from ..options import OUR_INSTRUCTION, UNORDERED, declared_ok, fold, row_options
+
+    by_cond = {a.condition_num: a for a in recipe.condition.arms}
+    by_task = {o.task_num: o for o in recipe.outcomes}
+    missing: Counter[int | None] = Counter()
+    unexpected: Counter[int | None] = Counter()
+    wrong: Counter[int | None] = Counter()
+    leaked: Counter[int | None] = Counter()
+    invented: dict[int | None, set[str]] = {}
+    sets: dict[int | None, set[frozenset[str]]] = {}
+    cache: dict[tuple[str, str, int, int, tuple[str, ...] | None], list[str] | None] = {}
+    for r in rows:
+        unordered = r.outcome_type in UNORDERED
+        if not unordered:
+            if r.options is not None:
+                unexpected[r.task_num] += 1
+            continue
+        if r.options is None:
+            missing[r.task_num] += 1
+            continue
+        arm = by_cond.get(r.condition_num) if r.condition_num is not None else None
+        out = by_task.get(r.task_num) if r.task_num is not None else None
+        scale = recipe.scale_for(out, arm) if arm is not None and out is not None else None
+        if scale is None or r.scale_min is None or r.scale_max is None:
+            wrong[r.task_num] += 1
+            continue
+        declared = None if scale.options is None else tuple(scale.options)
+        key = (r.outcome, r.condition, r.scale_min, r.scale_max, declared)
+        if key not in cache:
+            try:
+                got = row_options(*key[:4], None if declared is None else list(declared))
+            except ValueError:
+                got = None
+            cache[key] = None if got is None else got[1]
+        if r.options != cache[key] or len(r.options) != r.n_options:
+            wrong[r.task_num] += 1
+        if declared is not None and (lost := declared_ok(declared, r.outcome, r.condition)):
+            invented.setdefault(r.task_num, set()).update(lost)
+        if any(OUR_INSTRUCTION.search(lab) for lab in r.options):
+            leaked[r.task_num] += 1
+        sets.setdefault(r.task_num, set()).add(frozenset(r.options))
+    if leaked:
+        rep.failures.append(
+            "rule 27: our answer instruction inside a label, per task: "
+            f"{dict(sorted(leaked.items(), key=lambda kv: str(kv[0])))}; the parser ran "
+            "past the end of the list"
+        )
+    if missing:
+        rep.failures.append(
+            "rule 27: unordered rows with no options, per task: "
+            f"{dict(sorted(missing.items()))} — the row's text enumerates no list this can "
+            "read; declare Scale.options from the fielded instrument, never a guess"
+        )
+    if unexpected:
+        rep.failures.append(
+            f"rule 27: options on rows that are not unordered, per task: {dict(unexpected)}"
+        )
+    if wrong:
+        rep.failures.append(
+            "rule 27: options that are not the row's own text's list, or not n_options "
+            f"long, per task: {dict(sorted(wrong.items()))}"
+        )
+    if invented:
+        rep.failures.append(
+            "rule 27: declared options that appear nowhere in the row's text, per task: "
+            f"{ {t: sorted(v) for t, v in invented.items()} }"
+        )
+    vary = recipe.option_sets_vary
+    undeclared = sorted(str(t) for t, s in sets.items() if len(s) > 1 and t not in vary)
+    if undeclared:
+        rep.failures.append(
+            f"rule 27: tasks {undeclared} offer different option sets in different rows; "
+            "the eval matches answers by label, so either a label is spelled two ways or "
+            "the design varies the options, which data/catalog/option_sets_vary.json "
+            "must then say"
+        )
+    idle = sorted(t for t in vary if len(sets.get(t, ())) < 2)
+    if idle:
+        rep.failures.append(
+            f"rule 27: option_sets_vary lists tasks {idle}, whose rows all offer one set"
+        )
+    for task, found in sorted(sets.items(), key=lambda kv: str(kv[0])):
+        spellings: dict[str, set[str]] = {}
+        for labels in found:
+            for label in labels:
+                spellings.setdefault(fold(label), set()).add(label)
+        if drift := sorted(sorted(v) for v in spellings.values() if len(v) > 1):
+            rep.failures.append(
+                f"rule 27: task {task} spells one option more than one way: {drift[:3]}"
+            )
 
 
 # The one form Background.render() produces. Checked so a hand edit to a row or a

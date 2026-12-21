@@ -114,6 +114,17 @@ class Row(BaseModel):
         description="Number of valid answer codes (scale_max - scale_min + 1); empty "
         "for decimal_amount, which has no fixed list of answers.",
     )
+    options: list[str] | None = Field(
+        default=None,
+        description="The option labels of an unordered outcome (nominal_choice or "
+        "binary_unordered) in code order, so options[response_num - scale_min] is the "
+        "label of the answer; empty for every other outcome type. Read from this row's "
+        "own outcome (or condition) text by `options.row_options`, so it follows the "
+        "per-condition order a best-worst set or a split ballot showed, and cannot "
+        "disagree with the prompt. Asked for by micromotives-training (18 Dec 2026): "
+        "in osf_ct8ae option 1 is Universalism in one condition and Achievement in "
+        "another, so answers compared by number between conditions are wrong.",
+    )
     factors: dict[str, str] = Field(
         default_factory=dict,
         description="The design factor levels this row's arm expressed, e.g. "

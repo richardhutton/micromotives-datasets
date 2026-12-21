@@ -11,6 +11,7 @@ rather than excluding the whole respondent.
 
 from __future__ import annotations
 
+import functools
 import math
 import re
 from collections import Counter
@@ -18,11 +19,26 @@ from collections.abc import Iterator
 from decimal import Decimal
 from typing import Any
 
+from ..options import UNORDERED, row_options
 from ..persona.crosswalk import Crosswalk
 from ..recipe import FILL_MARKER, Arm, Recipe, Scale
 from ..schema import Persona, Row
 from ..sources import quex
 from ..sources.spss import Dataset
+
+
+@functools.lru_cache(maxsize=4096)
+def _read_options(
+    outcome: str, condition: str, lo: int, hi: int, declared: tuple[str, ...] | None
+) -> tuple[str, ...] | None:
+    """Cached `row_options`: a study repeats a few texts over thousands of rows."""
+    got = row_options(outcome, condition, lo, hi, None if declared is None else list(declared))
+    return None if got is None else tuple(got[1])
+
+
+def _options(outcome: str, condition: str, scale: Scale) -> tuple[str, ...] | None:
+    declared = None if scale.options is None else tuple(scale.options)
+    return _read_options(outcome, condition, scale.min, scale.max, declared)
 
 
 def _is_blank(value: Any) -> bool:
@@ -523,6 +539,15 @@ def _melt(ds: Dataset, recipe: Recipe) -> Iterator[Row]:
                     continue
                 condition_text, outcome_text = filled
 
+            # An unordered outcome's option labels, in code order, read from the
+            # texts this row actually shows (after every override, directive and
+            # fill), so they follow a per-condition order and cannot disagree with
+            # the prompt. None when the text cannot be read; QC rule 27 fails that.
+            options: list[str] | None = None
+            if scale.outcome_type in UNORDERED:
+                got = _options(outcome_text, condition_text, scale)
+                options = None if got is None else list(got)
+
             yield Row(
                 persona=persona,
                 condition=condition_text,
@@ -537,6 +562,7 @@ def _melt(ds: Dataset, recipe: Recipe) -> Iterator[Row]:
                 scale_decimals=scale.decimals,
                 outcome_type=scale.outcome_type,
                 n_options=scale.n_options,
+                options=options,
                 condition_num=arm.condition_num,
                 task_num=outcome.task_num,
                 factors=dict(arm.factors),

@@ -48,7 +48,7 @@ def _recipe(**fills: ValueFill) -> Recipe:
             Outcome(
                 var="Y",
                 task_num=0,
-                question="Should {{state}} do it?",
+                question='Should {{state}} do it? 1 means "Yes"; 2 means "No".',
                 scale=Scale(min=1, max=2, nominal=True),
             )
         ],

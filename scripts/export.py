@@ -35,6 +35,14 @@ leaves most (condition, outcome) pairs with one or two responses, too few to com
 distributions (micromotives-training LEDGER 5, 29 Oct 2026). Every study stays on the
 side the split puts it, so the held-out property is unchanged.
 
+Every row carries `options` (micromotives-training, 18 Dec 2026): for a nominal_choice or
+binary_unordered outcome, the option labels in code order, so options[response_num -
+scale_min] is the answer's label; empty for every other outcome. `options_report` stops the
+export if an unordered row lacks them, a list is not n_options long, or an outcome offers
+different label sets in different rows without data/catalog/option_sets_vary.json saying
+the design varies them, and the manifest's `options` lists per study the outcomes carrying
+them and those whose order differs between rows.
+
 `--quotes RUN_DIR [RUN_DIR ...]` joins synthetic quotes (docs/QUOTES_SPEC.md) onto
 TRAIN rows only, from the quote tables those runs wrote (oldest first; a later passed
 quote wins). A quote is joined only where its input hash still matches the row, so a
@@ -155,6 +163,11 @@ def all_rows() -> pd.DataFrame:
         df = pd.read_parquet(pq)
         # factors is a per-experiment dict; as JSON text every file shares one schema.
         df["factors"] = df["factors"].map(lambda f: json.dumps(f, sort_keys=True))
+        # A parquet built before 18 Dec 2026 and holding no unordered outcome has no
+        # options column; its rows carry none, which is what they should carry.
+        if "options" not in df:
+            df["options"] = None
+        df["options"] = df["options"].map(lambda o: None if o is None else [str(x) for x in o])
         exp = df["experiment"].where(df["experiment"].notna() & (df["experiment"] != ""), None)
         df["recipe"] = [recipe_of[(s, e)] for s, e in zip(df["study_id"], exp, strict=True)]
         df["study"] = df["recipe"].map(study_of)
@@ -331,6 +344,81 @@ def check_sides(
                 sys.exit(f"{recipe} in {side} but membership says {m['dataset']} {m['side']}")
 
 
+OPTION_SETS_VARY = CATALOG / "option_sets_vary.json"
+
+
+def options_report(rows: pd.DataFrame, vary_file: Path = OPTION_SETS_VARY) -> dict:
+    """Check `options` on every row and say, per study, which outcomes carry them.
+
+    micromotives-training's request of 18 Dec 2026: the eval compares choices between
+    conditions by label, since a code can mean a different option in each condition.
+    Exits unless (1) every nominal_choice and binary_unordered row has options and no
+    other row does, (2) each list is n_options long, and (3) within one outcome
+    (recipe, task_num) every row offers the same SET of labels, except outcomes that
+    data/catalog/option_sets_vary.json lists as varying by design; and no outcome may
+    spell one label two ways that differ only in typography. Reports, per study, the
+    outcomes with options, those whose order differs between rows, and those whose
+    label sets vary by design."""
+    from micromotives_datasets.options import check_options, fold
+
+    vary = {
+        (name, int(t))
+        for name, v in json.loads(vary_file.read_text())["recipes"].items()
+        for t in v["tasks"]
+    }
+    cols = ["recipe", "task_num", "outcome_type", "n_options", "options"]
+    tuples = (
+        (r, int(t), k, None if pd.isna(n) else int(n), o)
+        for r, t, k, n, o in rows[cols].itertuples(index=False, name=None)
+    )
+    rep = check_options(tuples)
+    problems = []
+    if rep.missing:
+        problems.append(f"unordered rows with no options: {_keyed(rep.missing)}")
+    if rep.unexpected:
+        problems.append(f"options on rows that are not unordered: {_keyed(rep.unexpected)}")
+    if rep.wrong_length:
+        problems.append(f"options not n_options long: {_keyed(rep.wrong_length)}")
+    if unlisted := {k: v for k, v in rep.label_sets.items() if k not in vary}:
+        problems.append(
+            f"outcomes offering different option sets, not in {vary_file.name}: {_keyed(unlisted)}"
+        )
+    labels = rows.loc[rows["options"].notna(), ["recipe", "task_num", "options"]]
+    spellings: dict[tuple[str, int, str], set[str]] = {}
+    for r, t, opts in labels.itertuples(index=False, name=None):
+        for label in opts:
+            spellings.setdefault((r, int(t), fold(label)), set()).add(label)
+    if drift := sorted(f"{r}:{t}" for (r, t, _), v in spellings.items() if len(v) > 1):
+        problems.append(f"outcomes spelling one option two ways: {sorted(set(drift))}")
+    if problems:
+        sys.exit("options check failed:\n  " + "\n  ".join(problems))
+
+    study_of = rows.drop_duplicates("recipe").set_index("recipe")["study"]
+    by_study: dict[str, dict[str, list[str]]] = {}
+    for name, keys in (
+        ("with_options", rep.with_options),
+        ("order_varies", rep.order_varies),
+        ("label_sets_vary", set(rep.label_sets)),
+    ):
+        for r, t in sorted(keys):
+            entry = by_study.setdefault(
+                str(study_of[r]), {"with_options": [], "order_varies": [], "label_sets_vary": []}
+            )
+            entry[name].append(f"{r}:{t}")
+    return {
+        "outcomes_with_options": len(rep.with_options),
+        "outcomes_order_varies": len(rep.order_varies),
+        "outcomes_label_sets_vary": len(rep.label_sets),
+        "rows_with_options": int(rows["options"].notna().sum()),
+        "catalog_sha256": _sha256(vary_file),
+        "by_study": dict(sorted(by_study.items())),
+    }
+
+
+def _keyed(counts: dict[tuple[str, int], int]) -> dict[str, int]:
+    return {f"{r}:{t}": n for (r, t), n in sorted(counts.items())}
+
+
 STUDY_DATES = make_splits.ROOT / "data" / "catalog" / "study_dates.json"
 
 
@@ -435,6 +523,7 @@ def main() -> None:
     dataset = "socsci210" if args.socsci210_only else "core"
     rows = only_dataset(rows, dataset)
     rows["population"] = experiment_populations(rows["recipe"])
+    options = options_report(rows)
     rows["side"] = side_of(rows["study"], mapping)
 
     excluded = rows["side"].isna()
@@ -515,6 +604,7 @@ def main() -> None:
             .to_dict(),
         },
         "quotes": quotes_manifest,
+        "options": options,
         "includes_ukds": bool(
             rows.loc[~excluded, "source"].isin(["innovation_panel", "ukds_reshare"]).any()
         ),
@@ -536,6 +626,7 @@ def main() -> None:
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     keys = ("train", "eval", "excluded_rows", "participants_in_both")
     print(json.dumps({k: manifest[k] for k in keys}, indent=2))
+    print(json.dumps({k: v for k, v in options.items() if k != "by_study"}, indent=2))
 
 
 if __name__ == "__main__":

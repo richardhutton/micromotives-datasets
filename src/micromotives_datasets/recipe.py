@@ -77,6 +77,18 @@ class Scale(BaseModel):
         "allowed. Such an outcome takes no response_recode: an amount is not a code, and "
         "the answer is its own value (ruled 27 Nov 2026, rich).",
     )
+    options: list[str] | None = Field(
+        default=None,
+        description="The option labels of a NOMINAL scale in code order, word-for-word "
+        "from the fielded instrument, for the rare outcome whose text names its options "
+        "without their codes. Everywhere else leave it out: the melt reads the labels "
+        "from the row's own text (`options.row_options`), where nearly every recipe "
+        "enumerates them already, and a second list could disagree with it. `py9q3` is "
+        "the case it exists for: 'is it better for her if she stays at her job, cuts "
+        "back to part-time, or stays home?' names three options and no codes. Declared "
+        "labels must agree with any list the text does give, and QC rule 27 checks each "
+        "one appears in the row's text (18 Dec 2026).",
+    )
 
     def instruction(self) -> str:
         """e.g. 'Only return an integer from -3 to 3 where -3 means "Very bad"...'"""
@@ -140,6 +152,20 @@ class Scale(BaseModel):
 
     @model_validator(mode="after")
     def _check_nominal(self) -> Scale:
+        if self.options is not None:
+            if not self.nominal:
+                raise ValueError(
+                    "options are declared only for a nominal scale: an ordered scale's "
+                    "codes are positions, and its labels belong in min_label/max_label"
+                )
+            if len(self.options) != self.max - self.min + 1:
+                raise ValueError(
+                    f"{len(self.options)} options declared for codes {self.min}-{self.max}"
+                )
+            if any(not o.strip() for o in self.options) or len(set(self.options)) != len(
+                self.options
+            ):
+                raise ValueError("declared options must be non-empty and distinct")
         if self.nominal and self.decimals:
             raise ValueError(
                 "a nominal scale cannot take decimals: its codes are options, not amounts"
@@ -1110,6 +1136,17 @@ class Recipe(BaseModel):
         description="Who ran the survey, where and when, rendered into Row.background. "
         "Never inside the condition (CONVENTIONS, 'Background').",
     )
+    option_sets_vary: dict[int, str] = Field(
+        default_factory=dict,
+        description="Outcomes (by task_num) whose conditions offer DIFFERENT sets of "
+        "options by design, with the reason: a best-worst set drawn per condition, a "
+        "conjoint naming each profile, a wording arm. QC rule 27 otherwise requires "
+        "every row of an outcome to carry the same set of option labels, which is what "
+        "lets the eval match answers by label. Attached at load from "
+        "data/catalog/option_sets_vary.json, keyed by recipe name like `background`, so "
+        "generated recipes stay byte-identical to their generators; a recipe that "
+        "declares it itself is refused (18 Dec 2026).",
+    )
     experiment: str | None = Field(
         default=None,
         description="Names the sub-experiment when one deposit contains several "
@@ -1614,6 +1651,20 @@ def _backgrounds() -> dict[str, Background]:
 _SAFE_LOADER: Any = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
 
 
+OPTION_SETS_VARY = BACKGROUNDS.parent / "option_sets_vary.json"
+
+
+@functools.cache
+def _option_sets_vary() -> dict[str, dict[int, str]]:
+    """{recipe: {task_num: why}} from data/catalog/option_sets_vary.json."""
+    if not OPTION_SETS_VARY.exists():
+        return {}
+    entries = json.loads(OPTION_SETS_VARY.read_text())["recipes"]
+    return {
+        name: dict.fromkeys((int(t) for t in v["tasks"]), v["why"]) for name, v in entries.items()
+    }
+
+
 def parse_yaml(text: str) -> Any:
     """yaml.safe_load, through the C parser when available."""
     return yaml.load(text, Loader=_SAFE_LOADER)
@@ -1633,6 +1684,12 @@ def load(path: str | Path) -> Recipe:
             f"{path}: background belongs in {BACKGROUNDS.name}, keyed by recipe name, "
             "not in the recipe"
         )
+    if "option_sets_vary" in data:
+        raise ValueError(
+            f"{path}: option_sets_vary belongs in {OPTION_SETS_VARY.name}, keyed by recipe "
+            "name, not in the recipe"
+        )
     recipe = Recipe.model_validate(data)
     recipe.background = _backgrounds().get(Path(path).stem)
+    recipe.option_sets_vary = _option_sets_vary().get(Path(path).stem, {})
     return recipe

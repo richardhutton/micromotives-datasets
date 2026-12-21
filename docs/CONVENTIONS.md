@@ -388,6 +388,44 @@ answers to an unordered choice ("I am not sure" beside two candidates, in 0EIQXL
 one of that choice's options. A labelled midpoint of the source's own scale ("Unsure"
 between "Definitely would NOT" and "Definitely would") is a point on that scale.
 
+### Option labels on unordered outcomes (18 Dec 2026)
+
+Asked for by micromotives-training. Every `nominal_choice` and `binary_unordered` row
+carries `options`, the option labels in code order, so `options[response_num -
+scale_min]` is the label of the answer. Every other row leaves it empty. The eval needs
+it because a code can name a different option in each condition: in `osf_ct8ae` option
+1 is Universalism in one best-worst set and Achievement in another.
+
+The melt reads the labels from the row's own rendered text with `options.row_options`.
+Nominal outcomes already enumerate their options there, and a separately declared list
+could disagree with the prompt. The text is read after every
+per-arm and per-item override, directive and fill, so the labels follow whatever order
+that row showed. The parser knows the six forms the recipes use (`1 means "X"`, `1 means
+X`, `1 "X"`, `(1) X`, `1 = X` and, in the image set, `: 1 X; 2 Y`) and returns a list only when one form names every code
+on the scale exactly once. Anything less leaves the row empty, and QC fails it. The
+outcome text is read first, then the condition's paragraphs from the end, for the
+rebuilds that list options with the stimulus.
+
+Labels are in code order, which is the order on screen wherever the code is the position
+(best-worst sets, choice lists). Where the codes are fixed and the list was shuffled or
+printed out of order (`cmxkt`'s "(2) ... (1) ... (3)"), code order is still what makes
+the index work.
+
+Where the text names options without codes, `Scale.options` declares them word-for-word
+from the fielded instrument. Only `py9q3` needs it (11 outcomes). QC checks that each
+declared label appears in the row's text, ignoring typography and case, and that a
+declared list agrees with any list the text gives.
+
+QC rule 27 also requires every row of an outcome to offer the same set of labels, since
+the eval matches answers by label. Where the design itself varies the options (a
+best-worst set drawn per condition, a conjoint naming its profiles, a split ballot that
+words the answers differently, a choice set whose size is the manipulation),
+`data/catalog/option_sets_vary.json` lists the outcome with the reason, keyed by recipe
+name like `backgrounds.json`, so generated recipes stay byte-identical. A listed outcome
+that offers only one set fails, because that declaration has never been tested. No
+outcome may spell one option two ways that differ only in typography or case, listed or
+not. The export runs the same checks over the merged rows.
+
 ## Arms keyed on a blank
 
 Ruled by rich, 27 Nov 2026, on t8xq7, whose frame-order variables are recorded for
