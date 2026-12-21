@@ -303,11 +303,15 @@ would need. Rules for updating:
   raw data are marked `slow` automatically (`tests/conftest.py`) and take about 12
   minutes serially; run them on 4 workers, `uv run pytest -q -m slow -n 4` (about 5
   minutes; never more than 4: the Mac has 8 cores and must stay usable, rich 26 Nov
-  2026), before a commit that changes
-  a recipe, a generator (`scripts/gen_*`), shared code in `src/`, the splits or export,
-  or a persona crosswalk. A commit of docs, trackers or catalogue metadata alone needs
-  only the fast run. (2026-10-01; split 2026-11-19, rich: "i not spending half an hour
-  waiting".)
+  2026), before a commit that changes shared code in `src/`, the splits or export, or a
+  persona crosswalk, and once before every export. A commit that only adds or changes
+  one study's recipe or generator runs the fast suite plus that study's own slow tests,
+  `uv run pytest -q -m slow -k <study_id>` (seconds): nothing it touched can break
+  another study, and re-running the other ~2,900 cost 8 minutes of the Mac each time.
+  A commit of docs, trackers or catalogue metadata alone needs only the fast run. Run
+  the slow suite under `nice`, and only when no other build or test run is going on the
+  machine. (2026-10-01; split 2026-11-19, rich: "i not spending half an hour waiting";
+  per-study scope 2026-12-21, rich, after agents' parallel test runs locked the Mac up.)
 - One YAML per sub-experiment in `recipes/`, named `<study_id>[_<experiment>]`.
   The recipe holds every judgement; the melt stays pure and deterministic, so a
   build can be re-derived from the recipe alone and reviewed as a text file.
