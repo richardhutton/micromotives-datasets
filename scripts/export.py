@@ -26,7 +26,8 @@ always names the same rows.
 
 `--without-socsci210-eval` scores only the non-SocSci210 held-out studies: SocSci210's 40
 held-out studies leave eval.parquet (and are never in train). For a run trained on the UK
-dataset, where comparing with Kolluri et al. does not apply; folder suffix `_ukeval`
+dataset, where comparing with Kolluri et al. does not apply (before v20 the folder
+suffix was `_ukeval`; from v20 the folder is `core_<pct>pct`, see main)
 (rich, 26 Nov 2026).
 
 `--fraction F` keeps a fraction F of each training study's respondents, with all of
@@ -580,18 +581,21 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    folder = args.split + ("_without_ukds" if args.without_ukds else "")
-    folder += "_without_researchbox" if args.without_researchbox else ""
+    if args.socsci210_only and args.without_socsci210_eval:
+        sys.exit("--socsci210-only scores the SocSci210 eval; it cannot go without it")
+    # The folder names the DATASET first (core or socsci210) and holds train and every
+    # eval file. From v20 (rich, 22 Dec 2026): the old `studies_20pct_ukeval` read as an
+    # eval-only folder. The split is always by study, so it is not in the name; a core
+    # export that keeps SocSci210's held-out studies in eval says so.
+    folder = "socsci210" if args.socsci210_only else "core"
     if args.fraction != 1.0:
         folder += f"_{round(args.fraction * 100):g}pct"
+    folder += "_without_ukds" if args.without_ukds else ""
+    folder += "_without_researchbox" if args.without_researchbox else ""
     if args.quotes:
         folder += "_quotes"
-    if args.without_socsci210_eval:
-        folder += "_ukeval"
-    if args.socsci210_only:
-        if args.without_socsci210_eval:
-            sys.exit("--socsci210-only scores the SocSci210 eval; it cannot go without it")
-        folder += "_socsci210"
+    if not args.socsci210_only and not args.without_socsci210_eval:
+        folder += "_with_socsci210_eval"
     out = EXPORTS / args.version / folder
     if out.exists():
         sys.exit(f"{out} exists: a version is never overwritten; use a new version")
