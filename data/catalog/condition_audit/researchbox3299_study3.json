@@ -1,0 +1,31 @@
+{
+ "recipe": "researchbox3299_study3",
+ "files": [
+  "data/raw/researchbox3299/Materials/Qualtrics_Study_3.qsf"
+ ],
+ "texts": {
+  "conditions_total": 8,
+  "conditions_sent": 8,
+  "outcomes": 1
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_014mb1n8EXCAiYJtq8NGC7gh",
+ "result": {
+  "coverage": "I could check the scenario text, the wealth and choice question wording and the 1–6 response scale, but not the promotion wording inserted through piped fields, nor the survey flow that assigns arms and orders the pages.",
+  "findings": [
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 1–8, Promotion A and Promotion B lines (including the repeated block in 2, 4, 6, 8)",
+    "rendered_quote": "Promotion A: $4 off of the monthly gym membership & $5 off of the personal training sessions\nPromotion B: $4 off of the monthly gym membership & a 10% chance to get the personal training sessions for free",
+    "instrument_says": "Q86/Q8 show only \"${e://Field/Context} & ${e://Field/Target_First}\" and \"${e://Field/Context} & ${e://Field/Target_Second}\"; the field values are not in the instrument provided, so the promotion wording, the $5 and 10% figures, the yearly variants ($48) as piped text and the A/B order by arm cannot be verified."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 7876,
+  "output": 1064
+ },
+ "cost_usd": 0.0132
+}

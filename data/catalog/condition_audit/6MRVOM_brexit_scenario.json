@@ -1,0 +1,31 @@
+{
+ "recipe": "6MRVOM_brexit_scenario",
+ "files": [
+  "data/raw/6MRVOM/questionnaire.docx"
+ ],
+ "texts": {
+  "conditions_total": 2,
+  "conditions_sent": 2,
+  "outcomes": 2
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_014mb1n8EXCAiYJtq8NGC7gh",
+ "result": {
+  "coverage": "All rendered text (both conditions and both outcomes, including option labels and scale ends) could be checked against the questionnaire.",
+  "findings": [
+   {
+    "kind": "omission",
+    "severity": "low",
+    "where": "Outcome 2 (party support), option list and answer instruction",
+    "rendered_quote": "11 means \"Would not vote\". Only return one of 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 or 11, nothing else.",
+    "instrument_says": "Q6_1 and Q6_2 offer a twelfth option after \"<11> Would not vote\": \"<12> Don't know\". The rendered choice set leaves it out."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 4977,
+  "output": 604
+ },
+ "cost_usd": 0.008
+}

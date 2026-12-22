@@ -1,0 +1,45 @@
+{
+ "recipe": "ye2ej",
+ "files": [
+  "data/raw/ye2ej/TESS3 190 Demerjian_Questionnaire_Final.txt"
+ ],
+ "texts": {
+  "conditions_total": 12,
+  "conditions_sent": 12,
+  "outcomes": 15
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_014mb1n8EXCAiYJtq8NGC7gh",
+ "result": {
+  "coverage": "All 12 condition texts and 15 outcome texts could be checked against the questionnaire's wording, piping rules and response options; no rendered text fell outside it.",
+  "findings": [
+   {
+    "kind": "contradiction",
+    "severity": "high",
+    "where": "Outcome 15 (W5), answer instruction",
+    "rendered_quote": "Only return an integer from 40000 to 100000 where 40000 means \"$40,000-$54,999\" and 100000 means \"$100,000-$114,999\", nothing else.",
+    "instrument_says": "W5 is a single-choice item with five options coded 1 to 5: \"$40,000-$54,999………………1\", \"$55,000-$69,999……………….2\", \"$70,000-$84,999……………….3\", \"$85,000-$99,999……………….4\", \"$100,000-$114,999……………5\". It is not a numeric range from 40000 to 100000."
+   },
+   {
+    "kind": "omission",
+    "severity": "high",
+    "where": "Outcome 15 (W5)",
+    "rendered_quote": "This company has a set salary range for this position, which is as follows, but the exact salary will be decided after reviewing the candidate's file. What more specific salary range would you expect for this candidate?",
+    "instrument_says": "The question is followed by five listed ranges: \"$40,000-$54,999\", \"$55,000-$69,999\", \"$70,000-$84,999\", \"$85,000-$99,999\", \"$100,000-$114,999\". The rendered text says \"as follows\" but omits the list, and the three middle ranges appear nowhere."
+   },
+   {
+    "kind": "added_words",
+    "severity": "low",
+    "where": "Outcomes 12, 13, 14 (C1-C3)",
+    "rendered_quote": "Please indicate how accurately you believe the following trait describes the candidate:",
+    "instrument_says": "\"For the following questions, please indicate how accurately you believe that each of these traits describes the candidate:\" followed by the grid stem \"This candidate is…\" and the items \"Organized\", \"Capable\", \"Competent\"."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 18980,
+  "output": 1675
+ },
+ "cost_usd": 0.0274
+}

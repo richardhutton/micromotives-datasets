@@ -1,0 +1,60 @@
+{
+ "recipe": "VBWUVG_persecution",
+ "files": [
+  "data/raw/VBWUVG/Muslim_Bias_Supplementary_Material.pdf",
+  "data/raw/VBWUVG/supplement.txt"
+ ],
+ "texts": {
+  "conditions_total": 4,
+  "conditions_sent": 4,
+  "outcomes": 5
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_014mb1n8EXCAiYJtq8NGC7gh",
+ "result": {
+  "coverage": "The five outcome statements and their scale labels could be checked against the questionnaire, but none of the four condition texts could, because the instrument files do not reproduce the introduction or the persecution report.",
+  "findings": [
+   {
+    "kind": "contradiction",
+    "severity": "medium",
+    "where": "Outcome 4",
+    "rendered_quote": "United Kingdom's government should put pressure on the Chinese government to stop religious persecution.",
+    "instrument_says": "Survey Questionnaire: \"COUNTRY’S government should put pressure on the Chinese government to stop religious persecution.\" COUNTRY is a placeholder and the study was fielded in 13 countries, so \"United Kingdom's\" is wrong for any row from the other 12; this is the only version of the item among the rendered outcomes."
+   },
+   {
+    "kind": "added_words",
+    "severity": "low",
+    "where": "Outcome 2",
+    "rendered_quote": "I am worried about the religious persecution in China.",
+    "instrument_says": "\"I am worried about religious persecution in China.\" (no \"the\" before \"religious\")."
+   },
+   {
+    "kind": "omission",
+    "severity": "low",
+    "where": "Outcome 1",
+    "rendered_quote": "Chinese government should immediately stop religious persecution.",
+    "instrument_says": "\"The Chinese government should immediately stop religious persecution.\" (the leading \"The\" is missing)."
+   },
+   {
+    "kind": "omission",
+    "severity": "low",
+    "where": "Outcome 5",
+    "rendered_quote": "United Nations should put pressure on the Chinese government to stop religious persecution.",
+    "instrument_says": "\"The United Nations should put pressure on the Chinese government to stop religious persecution.\" (the leading \"The\" is missing)."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 1-4",
+    "rendered_quote": "And now, we are interested in your views on religious persecution in China. Please read the following report carefully.",
+    "instrument_says": "Neither this introduction nor the report text in any of the four arms appears in the instrument files. The preregistration says only that participants \"read a report about religious persecution in China against either A) Muslims, B) Taoists, C) Buddhists, or D) Christians\", so the wording of the reports is not checkable."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 80611,
+  "output": 1266
+ },
+ "cost_usd": 0.0869
+}

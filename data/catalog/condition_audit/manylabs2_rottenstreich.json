@@ -1,0 +1,49 @@
+{
+ "recipe": "manylabs2_rottenstreich",
+ "files": [
+  "data/raw/manylabs2/ML2 Slate 1 Qualtrics File.qsf",
+  "data/raw/manylabs2/ML2 Slate 2 Qualtrics File.qsf",
+  "data/raw/manylabs2/qsf_zip/ML2_Slate1_Canada-Eng_In-lab_execution_illegal_DEPLOY_r.qsf",
+  "data/raw/manylabs2/qsf_zip/ML2_Slate1_Eng-Spain_In-lab_execution_illegal_-_navarra_r.qsf",
+  "data/raw/manylabs2/qsf_zip/ML2_Slate1_In-lab_execution_illegal_DEPLOY_-_UK_r.qsf"
+ ],
+ "texts": {
+  "conditions_total": 10,
+  "conditions_sent": 10,
+  "outcomes": 10
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_014mb1n8EXCAiYJtq8NGC7gh",
+ "result": {
+  "coverage": "8 of the 20 rendered texts (the $50 and €40 versions: conditions 2, 5, 7, 10 and outcomes 2, 5, 7, 10) could be checked and match the instrument; the other 12 (AED, rupees and rand versions) have no corresponding text in the files provided.",
+  "findings": [
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 1 and 6; Outcomes 1 and 6",
+    "rendered_quote": "meet and greet your favorite movie star or receive 200AED in cash",
+    "instrument_says": "Not checkable: no provided file contains an AED version or \"meet and greet\". The provided versions read \"meet and kiss your favorite movie star\", with \"$50 in cash\" or \"€40 in cash\" (Spain file)."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 3 and 8; Outcomes 3 and 8",
+    "rendered_quote": "receive 3,000 rupees",
+    "instrument_says": "Not checkable: no provided file contains a rupee version. The provided versions end the cash option with \"in cash\", which this rendering lacks, so it is worth checking against the rupee-site instrument."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 4 and 9; Outcomes 4 and 9",
+    "rendered_quote": "receive R 550 in cash",
+    "instrument_says": "Not checkable: no provided file contains a rand version; only \"$50\" and \"€40\" amounts appear."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 148862,
+  "output": 1088
+ },
+ "cost_usd": 0.1543
+}

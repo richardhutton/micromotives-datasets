@@ -1,0 +1,54 @@
+{
+ "recipe": "IU11FD_protest",
+ "files": [
+  "data/raw/IU11FD/x/Replication/Questionnaires/questionnaire England.pdf",
+  "data/raw/IU11FD/x/Replication/Questionnaires/questionnaire US.pdf",
+  "data/raw/IU11FD/questionnaire_england.txt"
+ ],
+ "texts": {
+  "conditions_total": 17,
+  "conditions_sent": 17,
+  "outcomes": 46
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_014mb1n8EXCAiYJtq8NGC7gh",
+ "result": {
+  "coverage": "All 17 condition texts and 46 outcome texts could be checked against the England questionnaire's text (piped party names resolved from context), though the file does not show the randomisation or piping logic.",
+  "findings": [
+   {
+    "kind": "omission",
+    "severity": "high",
+    "where": "Outcomes 1-8 (RecipProtest)",
+    "rendered_quote": "Only return one of 1 or 2, nothing else.",
+    "instrument_says": "RecipProtest offers three options: the \"should take action\" statement, the \"should not take action\" statement, and \"Don't know\". The third option is missing from both the option list and the answer instruction."
+   },
+   {
+    "kind": "omission",
+    "severity": "low",
+    "where": "Outcomes 39-46 (approval of arrests item)",
+    "rendered_quote": "Only return an integer from 0 to 10 where 0 means \"Strongly disapprove\", 5 means \"Neither approve nor disapprove\", and 10 means \"Strongly approve\", nothing else.",
+    "instrument_says": "The 0-10 approval scale also shows a \"Don't know\" option."
+   },
+   {
+    "kind": "omission",
+    "severity": "low",
+    "where": "Outcomes 33-35 (DemImport)",
+    "rendered_quote": "Only return an integer from 1 to 5 where 1 means \"Not at all important\", 3 means \"Moderately important\", and 5 means \"Extremely important\", nothing else.",
+    "instrument_says": "The DemImport scale shows \"Not at all important, Hardly important, Moderately important, Very important, Extremely important\" and also \"Don't know\"."
+   },
+   {
+    "kind": "omission",
+    "severity": "low",
+    "where": "Condition 17 (control)",
+    "rendered_quote": "No stimulus was shown; the question was asked of everyone.",
+    "instrument_says": "The CProtest control block displays: \"You are almost halfway through the survey. In the next part of the survey, you are presented with a political scenario. Please read carefully and answer the remaining questions.\""
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 38886,
+  "output": 1785
+ },
+ "cost_usd": 0.0478
+}

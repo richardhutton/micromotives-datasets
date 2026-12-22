@@ -1,0 +1,52 @@
+{
+ "recipe": "zrwjp",
+ "files": [
+  "data/raw/zrwjp/TESS3_180_Whillans_Questionnaire Final.docx"
+ ],
+ "texts": {
+  "conditions_total": 2,
+  "conditions_sent": 2,
+  "outcomes": 2
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_014mb1n8EXCAiYJtq8NGC7gh",
+ "result": {
+  "coverage": "All four rendered texts (two conditions, two outcomes) could be checked against the questionnaire text; the respondent's personalised hourly wage figure is computed at runtime and has no fixed text to check.",
+  "findings": [
+   {
+    "kind": "contradiction",
+    "severity": "high",
+    "where": "Outcome 1 (Q5), answer instruction",
+    "rendered_quote": "Only return an integer from 0 to 2500 where 0 means \"$0\" and 2500 means \"more than $2,500\", nothing else.",
+    "instrument_says": "Q5 is a single-choice list of 17 categories coded 1 to 17 (\"$0 1\", \"$1 - $20 2\", ... \"$1,001-$2,500 16\", \"More than $2500 17\"), not a 0 to 2500 dollar amount."
+   },
+   {
+    "kind": "contradiction",
+    "severity": "high",
+    "where": "Outcome 2 (Q6), answer instruction",
+    "rendered_quote": "Only return an integer from 0 to 3000 where 0 means \"0 minutes\" and 3000 means \"50 hours or more\", nothing else.",
+    "instrument_says": "Q6 is a single-choice list of 17 categories coded 1 to 17 (\"0 minutes 1\", \"1-4 minutes 2\", ... \"40-49 hours 16\", \"50 hours or more 17\"), not a 0 to 3000 count of minutes."
+   },
+   {
+    "kind": "omission",
+    "severity": "medium",
+    "where": "Conditions 1 and 2, task question (Q4)",
+    "rendered_quote": "name one task you dislike and would like to outsource",
+    "instrument_says": "Q4: \"If you could outsource one task that you dislike spending time doing that you are not already outsourcing to others, what task would this be? (E.g., household chores, shopping)?\" The restriction to tasks not already outsourced and the examples are missing."
+   },
+   {
+    "kind": "added_words",
+    "severity": "medium",
+    "where": "Conditions 1 and 2",
+    "rendered_quote": "You were asked how many hours you work each week, how many weeks you work each year, and how much you earn per year before taxes.",
+    "instrument_says": "The builders' paraphrase replaces the fielded wording: \"Please think about how many hours you work on average each week, and enter this number in the space below.\", \"How many weeks do you work on average each year?\" and \"How much do you earn per year before taxes and other deductions? For example, if you earn $30,000 each year before taxes, please enter “30000” below.\""
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 4824,
+  "output": 1470
+ },
+ "cost_usd": 0.0122
+}

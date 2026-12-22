@@ -1,0 +1,84 @@
+{
+ "recipe": "manylabs2_ross_speeding",
+ "files": [
+  "data/raw/manylabs2/ML2 Slate 1 Qualtrics File.qsf",
+  "data/raw/manylabs2/ML2 Slate 2 Qualtrics File.qsf",
+  "data/raw/manylabs2/qsf_zip/ML2_Slate1_Canada-Eng_In-lab_execution_illegal_DEPLOY_r.qsf",
+  "data/raw/manylabs2/qsf_zip/ML2_Slate1_Eng-Spain_In-lab_execution_illegal_-_navarra_r.qsf",
+  "data/raw/manylabs2/qsf_zip/ML2_Slate1_In-lab_execution_illegal_DEPLOY_-_UK_r.qsf"
+ ],
+ "texts": {
+  "conditions_total": 18,
+  "conditions_sent": 18,
+  "outcomes": 16
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_014mb1n8EXCAiYJtq8NGC7gh",
+ "result": {
+  "coverage": "Only the US version (Conditions 3 and 4, Outcomes 1 and 9) could be checked against ross.s2.1 and ross.s2.2 in the Slate 2 file, and it matches; the other 14 condition texts and 14 outcome texts are localised versions that the supplied instruments do not contain.",
+  "findings": [
+   {
+    "kind": "not_checkable",
+    "severity": "medium",
+    "where": "Conditions 1-2; Outcomes 5 and 12 (AED version)",
+    "rendered_quote": "What % would try to argue the finer? (Total % should be 100%)",
+    "instrument_says": "Not checkable: no supplied file has the Umm al Quwain / 600aed wording; only the US speeding text (ross.s2.1, ross.s2.2) is there. \"finer\" looks like a typo, so check it against the fielded UAE file."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "medium",
+    "where": "Conditions 5-6; Outcomes 4 and 15 (rupee version)",
+    "rendered_quote": "Would you pay the Rs. 1,500 fine by mail or appear in court?",
+    "instrument_says": "Not checkable: no supplied file has a rupee version. The build's other rupee texts say \"1500 rupee fine\", so check whether the fielded choice question really used \"Rs. 1,500\"."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 7-8 (km/h version with $80 fine)",
+    "rendered_quote": "clocked (with radar) at 61 kilometres per hour in a 40-kph zone",
+    "instrument_says": "Not checkable: the supplied ross.s2.1 has only \"38 miles per hour in a 25-mph zone\"; no metric version with a $80 fine is supplied."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 9-10; Outcomes 2 and 10 (naira version)",
+    "rendered_quote": "pay a 13,000 naira fine by mail",
+    "instrument_says": "Not checkable: no supplied file has a naira version; ross.s2.1 has only the $80 wording."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 11-12; Outcomes 3 and 11 (shilingi version)",
+    "rendered_quote": "pay a 130 000 shilingi fine by mail",
+    "instrument_says": "Not checkable: no supplied file has a shilingi version; ross.s2.1 has only the $80 wording."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 13-14; Outcomes 6 and 13 (rand version)",
+    "rendered_quote": "pay a 800 rand fine by mail",
+    "instrument_says": "Not checkable: no supplied file has a rand version; ross.s2.1 has only the $80 wording."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 15-16; Outcomes 7 and 14 (RM version)",
+    "rendered_quote": "pay a RM250 fine by mail",
+    "instrument_says": "Not checkable: no supplied file has a ringgit version; ross.s2.1 has only the $80 wording."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 17-18; Outcomes 8 and 16 (euro version)",
+    "rendered_quote": "pay a €60 fine by mail",
+    "instrument_says": "Not checkable: the supplied euro-localised file (Spain, Slate 1) does not include the speeding item, and ross.s2.1 has only the $80 wording."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 152345,
+  "output": 2102
+ },
+ "cost_usd": 0.1629
+}

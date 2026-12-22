@@ -1,0 +1,49 @@
+{
+ "recipe": "ora_stepup_parent",
+ "files": [
+  "data/raw/ora_stepup/extracted/STEPUP DCE deposit/STEP-UP public DCE/STEP-UP Adult DCE survey v11.pdf",
+  "data/raw/ora_stepup/extracted/STEPUP DCE deposit/STEP-UP GP DCE/STEP-UP GP DCE survey v9.pdf",
+  "data/raw/ora_stepup/extracted/STEPUP DCE deposit/STEP-UP public DCE/STEP-UP Parent DCE survey v13.pdf",
+  "data/raw/ora_stepup/adult_survey.txt",
+  "data/raw/ora_stepup/parent_survey.txt"
+ ],
+ "texts": {
+  "conditions_total": 12,
+  "conditions_sent": 12,
+  "outcomes": 1
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_014mb1n8EXCAiYJtq8NGC7gh",
+ "result": {
+  "coverage": "All 12 condition texts and the single outcome were checkable word for word against the parent survey text (vignettes match Questions 1–12, and the answer options match 1 and 2); only the graphical risk diagrams on the feature pages could not be checked.",
+  "findings": [
+   {
+    "kind": "omission",
+    "severity": "medium",
+    "where": "Conditions 1–12, feature block, 'How your GP would issue a back-up prescription'",
+    "rendered_quote": "How your GP would issue a back-up prescription\nGP practices have different ways of giving back-up prescriptions",
+    "instrument_says": "Feature 7 opens, before 'GP practices have different ways', with: 'As described before, a back-up prescription means you wait and see if your child needs the antibiotics. Your child can start taking them if their symptoms get worse, or if they don’t feel better in a few days (the doctor will tell you how long, depending on your child’s symptoms).' This definition is missing from the render."
+   },
+   {
+    "kind": "omission",
+    "severity": "low",
+    "where": "Conditions 1–12, feature block",
+    "rendered_quote": "Before the choice questions, you read what each feature of the situations means:",
+    "instrument_says": "The feature pages also listed each feature's possible options (e.g. 'your child will have had these symptoms for one of the following three periods: 1 day, 3 days, 5 days', the risk levels of 1, 10 and 20 in 100 described as 'would get worse, or experience new symptoms', and the three ways of issuing a back-up prescription). These lists are dropped from the render."
+   },
+   {
+    "kind": "omission",
+    "severity": "low",
+    "where": "Conditions 1–12, instructions before the vignette",
+    "rendered_quote": "How your GP would issue a back-up prescription\nGP practices have different ways of giving back-up prescriptions, if the GP decides that’s the right way to treat your child’s infection.",
+    "instrument_says": "Respondents were also told, under 'HOW TO COMPLETE THIS SURVEY' and again on the practice question page: 'Even if you believe your child is allergic to some antibiotics, you can still complete the survey. Please assume that the doctor knows your child’s history, and will only prescribe antibiotics that your child is able to take.' This assumption, which bears on the adverse-effect attribute, is absent from the render."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 84899,
+  "output": 2130
+ },
+ "cost_usd": 0.0955
+}

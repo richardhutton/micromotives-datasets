@@ -1,0 +1,38 @@
+{
+ "recipe": "zenodo10641548",
+ "files": [
+  "data/raw/zenodo10641548/si/si.txt"
+ ],
+ "texts": {
+  "conditions_total": 12,
+  "conditions_sent": 12,
+  "outcomes": 1
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_014mb1n8EXCAiYJtq8NGC7gh",
+ "result": {
+  "coverage": "All 12 condition texts and the single outcome text could be checked against the S3 vignettes and S4 instrument; the vignettes match apart from typography, and the scale end and midpoint labels are correct.",
+  "findings": [
+   {
+    "kind": "omission",
+    "severity": "medium",
+    "where": "Outcome 1 (all conditions)",
+    "rendered_quote": "please indicate how acceptable or unacceptable you think it would be for the specific hunt described in the passage to take place.",
+    "instrument_says": "After the vignette, S4 shows the item question \"In your opinion, how acceptable would it be for this elephant hunt to take place?\" (shown for the elephant example). The rendered outcome gives only the page introduction and leaves out this question."
+   },
+   {
+    "kind": "omission",
+    "severity": "medium",
+    "where": "Conditions 1-12 and Outcome 1",
+    "rendered_quote": "After you read the passage, please indicate how acceptable or unacceptable you think it would be for the specific hunt described in the passage to take place. Only return an integer from 1 to 7",
+    "instrument_says": "S4 continues: \"If you are indifferent, please select \"neither acceptable nor unacceptable\". If you do not know whether you think it would be acceptable or unacceptable, please select \"I don't know\".\" The response options also include \"I don’t know\". Neither the instruction nor that option appears in the rendered texts."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 20238,
+  "output": 956
+ },
+ "cost_usd": 0.025
+}

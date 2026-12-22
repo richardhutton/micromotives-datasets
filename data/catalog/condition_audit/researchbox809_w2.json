@@ -1,0 +1,31 @@
+{
+ "recipe": "researchbox809_w2",
+ "files": [
+  "data/raw/researchbox809/Materials/W2. Inference Control.qsf"
+ ],
+ "texts": {
+  "conditions_total": 3,
+  "conditions_sent": 3,
+  "outcomes": 1
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_014mb1n8EXCAiYJtq8NGC7gh",
+ "result": {
+  "coverage": "All fixed wording in the three conditions and the outcome (intro, pledge statement, reminder, question and end labels) could be checked and matches, but the three fills for the embedded field ${e://Field/price} could not, because the provided instrument text does not list their values.",
+  "findings": [
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 1-3, pledge statement and reminder",
+    "rendered_quote": "donate $500,000 every month in 2024 (totaling $6 million) | donate $500,000 every month in 2024 | make a total donation of $6 million in 2024",
+    "instrument_says": "Only the placeholder appears: \"We pledge to ${e://Field/price} to non-profit organizations\" and \"YNA Corporation pledged to ${e://Field/price}\"; the arm values are not shown."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 3016,
+  "output": 605
+ },
+ "cost_usd": 0.006
+}

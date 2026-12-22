@@ -1,0 +1,42 @@
+{
+ "recipe": "manylabs2_bauer",
+ "files": [
+  "data/raw/manylabs2/ML2 Slate 1 Qualtrics File.qsf",
+  "data/raw/manylabs2/ML2 Slate 2 Qualtrics File.qsf",
+  "data/raw/manylabs2/qsf_zip/ML2_Slate1_Canada-Eng_In-lab_execution_illegal_DEPLOY_r.qsf",
+  "data/raw/manylabs2/qsf_zip/ML2_Slate1_Eng-Spain_In-lab_execution_illegal_-_navarra_r.qsf",
+  "data/raw/manylabs2/qsf_zip/ML2_Slate1_In-lab_execution_illegal_DEPLOY_-_UK_r.qsf"
+ ],
+ "texts": {
+  "conditions_total": 6,
+  "conditions_sent": 6,
+  "outcomes": 5
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_014mb1n8EXCAiYJtq8NGC7gh",
+ "result": {
+  "coverage": "All 5 outcomes and condition texts 1, 2, 3 and 5 could be checked word for word and match the supplied instrument, while the wording of conditions 4 (\"liters\") and 6 (\"Purchaser\", \"liters\") appears in none of the supplied files.",
+  "findings": [
+   {
+    "kind": "added_words",
+    "severity": "high",
+    "where": "Condition 6 (scenario and chart)",
+    "rendered_quote": "You are Purchaser A. You and three other purchasers live in and share a water supply for a particular area.",
+    "instrument_says": "The supplied files have only \"You are Consumer A. You and three other consumers\" (bau1.1) or \"You are Individual A. You and three other individuals\" (bau2.1). \"Purchaser\" appears in neither, including in the rest of the scenario and the chart header. If it comes from a site file not supplied here, that source is needed to verify it."
+   },
+   {
+    "kind": "added_words",
+    "severity": "low",
+    "where": "Condition 4 (scenario and chart header)",
+    "rendered_quote": "That is, you use about 600 liters of water per day. Individual B uses about 530 liters a day",
+    "instrument_says": "The supplied litre versions of bau2.1 (Canada, Spain, UK) read \"600 litres of water per day. Individual B uses about 530 litres a day\", with \"# of litres per day\" in the chart. No supplied file uses \"liters\", which is already rendered correctly as \"litres\" in Condition 5."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 150697,
+  "output": 1160
+ },
+ "cost_usd": 0.1565
+}

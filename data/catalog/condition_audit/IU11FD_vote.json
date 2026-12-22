@@ -1,0 +1,40 @@
+{
+ "recipe": "IU11FD_vote",
+ "files": [
+  "data/raw/IU11FD/x/Replication/Questionnaires/questionnaire England.pdf",
+  "data/raw/IU11FD/x/Replication/Questionnaires/questionnaire US.pdf",
+  "data/raw/IU11FD/questionnaire_england.txt"
+ ],
+ "texts": {
+  "conditions_total": 18,
+  "conditions_sent": 18,
+  "outcomes": 46
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_014mb1n8EXCAiYJtq8NGC7gh",
+ "result": {
+  "coverage": "All 18 condition texts and 46 outcome texts could be checked against the England questionnaire's vote-arm and outcome wording, with party names treated as piped fills.",
+  "findings": [
+   {
+    "kind": "omission",
+    "severity": "medium",
+    "where": "Outcomes 1-8 (RecipVote)",
+    "rendered_quote": "Only return one of 1 or 2, nothing else.",
+    "instrument_says": "RecipVote shows three options: the \"should take action\" statement, the \"should not take action\" statement, and \"Don't know\". The rendered option list and answer instruction leave out \"Don't know\"."
+   },
+   {
+    "kind": "omission",
+    "severity": "low",
+    "where": "Condition 18",
+    "rendered_quote": "No stimulus was shown; the question was asked of everyone.",
+    "instrument_says": "If this row stands for the CVote control arm, those respondents did see text: \"You are almost halfway through the survey. In the next part of the survey, you are presented with a political scenario. Please read carefully and answer the remaining questions.\""
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 40080,
+  "output": 1600
+ },
+ "cost_usd": 0.0481
+}

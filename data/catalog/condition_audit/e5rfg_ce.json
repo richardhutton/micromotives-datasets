@@ -1,0 +1,38 @@
+{
+ "recipe": "e5rfg_ce",
+ "files": [
+  "data/raw/e5rfg/quex/TESS 56 Final Questionnaire.doc",
+  "data/raw/e5rfg/quex/Knowledge Networks Methodology.pdf",
+  "data/raw/e5rfg/quex/TESS 56 Completion Report.doc"
+ ],
+ "texts": {
+  "conditions_total": 2,
+  "conditions_sent": 2,
+  "outcomes": 2
+ },
+ "model": "claude-sonnet-5-6",
+ "result": {
+  "coverage": "Both condition texts and both outcome texts could be checked in full against the Module 3 and Module 4 wording, except the A–D line labels, which the plain-text instrument does not show.",
+  "findings": [
+   {
+    "kind": "added_words",
+    "severity": "medium",
+    "where": "Outcome 1 and Outcome 2, end of the last Rules bullet",
+    "rendered_quote": "Only return an integer from 0 to 1000, nothing else.",
+    "instrument_says": "The sentence does not appear. M3D1, M3D2 and M4D1 end with \"All amounts between $0 and $1000 are possible and equally likely, as the unknown amount.\" The answer format is a number box, \"RANGE 0 - 1000\"."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 1 and 2 and Outcomes 1 and 2, the lines under \"Consider the following:\"",
+    "rendered_quote": "A. You have a 50% chance of not winning or losing any money and a 50% chance of winning $1000 / B. You will be given some unknown amount of money / C. You have a 50% chance of losing $1000 and a 50% chance of not winning or losing any money / D. You will lose some unknown amount of money",
+    "instrument_says": "The extracted text shows these four lines without letters. The Rules and questions refer to options A, B, C and D, so the letters may be Word auto-numbering lost in extraction, but this text cannot confirm it."
+   }
+  ]
+ },
+ "usage": {
+  "input": 19154,
+  "output": 1184
+ },
+ "cost_usd": 0.0501
+}

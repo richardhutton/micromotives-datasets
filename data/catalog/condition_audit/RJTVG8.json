@@ -1,0 +1,73 @@
+{
+ "recipe": "RJTVG8",
+ "files": [
+  "data/raw/RJTVG8/paper/Evoting_accepted.pdf"
+ ],
+ "texts": {
+  "conditions_total": 6000,
+  "conditions_sent": 60,
+  "outcomes": 1
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_014mb1n8EXCAiYJtq8NGC7gh",
+ "result": {
+  "coverage": "I checked the 60 shown conditions (of 6000) and the one outcome; attribute levels could be compared with the paper's Table A.3 and results, but the fielded task screen (Figure 1) is an image not reproduced here, so the exact introduction, row labels, question and display order could not be verified.",
+  "findings": [
+   {
+    "kind": "contradiction",
+    "severity": "medium",
+    "where": "Voting method level in many conditions (e.g. 4, 5, 7)",
+    "rendered_quote": "Vote via smarphone app",
+    "instrument_says": "Table A.3: \"Vote via smartphone app\"."
+   },
+   {
+    "kind": "contradiction",
+    "severity": "medium",
+    "where": "Platform controller level in many conditions (e.g. 1, 2, 4)",
+    "rendered_quote": "Central government & private sector IT form",
+    "instrument_says": "Table A.3: \"Central government & private sector IT firm\"."
+   },
+   {
+    "kind": "contradiction",
+    "severity": "low",
+    "where": "Trial location level (e.g. conditions 1, 4, 10)",
+    "rendered_quote": "Successful trials completed in: US",
+    "instrument_says": "The results tables and text call this level \"USA\" (Table A.4: \"USA\"; \"trailed in the USA and Germany\"). Table A.3 lists \"UK\" among the trial locations and has no US or USA entry."
+   },
+   {
+    "kind": "omission",
+    "severity": "medium",
+    "where": "Trial location row label and introduction, all conditions",
+    "rendered_quote": "Successful trials completed in:",
+    "instrument_says": "Table A.3 names the attribute \"Successful, rigorous trials of security and integrity completed in\". The rendered label drops that the trials were rigorous tests of security and integrity. The on-screen label in Figure 1 cannot be checked."
+   },
+   {
+    "kind": "contradiction",
+    "severity": "low",
+    "where": "Cost and platform row labels, all conditions",
+    "rendered_quote": "Change in government cost (per vote):",
+    "instrument_says": "Table A.3 names this \"Change in public cost (per vote) to government\", and names the platform row \"Online platform controlled by\" (rendered \"Online voting platform controlled by\"). The on-screen labels in Figure 1 cannot be checked."
+   },
+   {
+    "kind": "added_words",
+    "severity": "medium",
+    "where": "Opening paragraph of every condition",
+    "rendered_quote": "You will be shown two hypothetical policies for introducing internet voting (i-voting) in UK elections, Policy A and Policy B. The two policies differ on ten characteristics:",
+    "instrument_says": "The paper contains no such respondent-facing introduction or list of characteristics; it only describes that \"an individual respondent was shown two i-voting proposals\". This is a long explanatory passage, more than a short framing line."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Outcome 1",
+    "rendered_quote": "Which of these two i-voting policies do you prefer?",
+    "instrument_says": "The paper only says respondents were asked to identify \"which they prefer\"; the fielded question wording is not given in the text."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 67777,
+  "output": 2333
+ },
+ "cost_usd": 0.0794
+}

@@ -1,0 +1,31 @@
+{
+ "recipe": "researchbox231_study3_ease",
+ "files": [
+  "data/raw/researchbox231/Materials/Study_3_-_Subjective_Wealth_Mediation_Study.qsf"
+ ],
+ "texts": {
+  "conditions_total": 2,
+  "conditions_sent": 2,
+  "outcomes": 4
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_014mb1n8EXCAiYJtq8NGC7gh",
+ "result": {
+  "coverage": "The fixed wording of the intro, daily-screen template, money questions and four agreement items could be checked and matches, but the piped loop-and-merge values (daily expenses and balances, starting balance, pay schedule fields) and the slider end labels are not in the instrument file; the balance arithmetic is internally consistent.",
+  "findings": [
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 1 and 2, intro screen and all 28 daily screens",
+    "rendered_quote": "You worked today and $100 is deposited in your account. You also spent $-76.",
+    "instrument_says": "Only placeholders are given: \"You worked today and $${lm://Field/2} is deposited in your account. You also spent $${lm://Field/3}.\" The intro likewise pipes ${e://Field/d0}, Amount, Duration, Number and Exp, so the expense values (including the minus sign), balances and starting balances cannot be verified."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 21099,
+  "output": 1287
+ },
+ "cost_usd": 0.0275
+}

@@ -1,0 +1,46 @@
+{
+ "recipe": "a2nbf",
+ "files": [
+  "data/raw/a2nbf/Singer251.pdf",
+  "data/raw/a2nbf/TESS2 104 - Singer_FINAL.txt"
+ ],
+ "texts": {
+  "conditions_total": 3,
+  "conditions_sent": 3,
+  "outcomes": 10
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_014mb1n8EXCAiYJtq8NGC7gh",
+ "result": {
+  "coverage": "All 3 condition texts and all 10 outcome texts could be checked against the question wording, routing and options in the fielded questionnaire's appendix.",
+  "findings": [
+   {
+    "kind": "added_words",
+    "severity": "high",
+    "where": "CONDITION 2",
+    "rendered_quote": "This set of survey questions, about prenatal genetic testing and abortion, referred to a serious genetic defect being found \"before a baby is born\" and asked about \"the baby.\"",
+    "instrument_says": "The Version 1 display before the questions is only \"The next few questions are about a special technique called “genetic testing,” which makes it possible to predict whether or not a person is likely to develop certain inherited diseases.\" Respondents saw no summary of the question set, abortion topic or wording. This is builder-written description, not a short framing line."
+   },
+   {
+    "kind": "added_words",
+    "severity": "high",
+    "where": "CONDITION 3",
+    "rendered_quote": "This set of survey questions, about prenatal genetic testing and abortion, referred to a serious genetic defect being found \"in the fetus during pregnancy\" and asked about \"the fetus.\"",
+    "instrument_says": "The Version 2 display before the questions is only the same introductory sentence about \"genetic testing\". Respondents saw no summary of the question set, abortion topic or wording. This is builder-written description, not a short framing line."
+   },
+   {
+    "kind": "omission",
+    "severity": "low",
+    "where": "OUTCOME 2",
+    "rendered_quote": "do you think genetic testing will do more good than harm or more harm than good? Only return an integer from 1 to 2 where 1 means \"More good than harm\" and 2 means \"More harm than good\"",
+    "instrument_says": "\"[RANDOMIZE “MORE GOOD THAN HARM OR MORE HARM THAN GOOD” AND “MORE HARM THAN GOOD OR MORE GOOD THAN HARM” IN THE QUESTION TEXT AS WELL AS MATCH IT WITH THE RESPONSE OPTIONS]\". The rendering shows only one of the two orders and does not note the randomisation, so respondents given the reversed order saw different question and option order."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 20883,
+  "output": 1485
+ },
+ "cost_usd": 0.0283
+}

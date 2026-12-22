@@ -1,0 +1,48 @@
+{
+ "recipe": "b87sm",
+ "files": [
+  "data/raw/b87sm/8041.087 TESS WENZ Project Report.txt",
+  "data/raw/b87sm/8041.087 TESS Wenz vFINALprog.txt",
+  "data/raw/b87sm/8041.087 TESS Wenz vFINALsimple.txt",
+  "data/raw/b87sm/TESS-1387.R1 description.txt"
+ ],
+ "texts": {
+  "conditions_total": 72,
+  "conditions_sent": 60,
+  "outcomes": 3
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_014mb1n8EXCAiYJtq8NGC7gh",
+ "result": {
+  "coverage": "I checked the 60 shown conditions (of 72) and all 3 outcomes; the common intro, stem and scales could be checked against the fielded questionnaire, but the inserted vignette bullets only against the proposal (TESS-1387), because the fielded P_S lookup table is not provided.",
+  "findings": [
+   {
+    "kind": "omission",
+    "severity": "medium",
+    "where": "All shown conditions, after the invitation sentence (and in the intro block); affects respondents with SMARTPHONE = 2",
+    "rendered_quote": "Imagine that researchers from a public university invite you to participate in a research study that includes downloading a research app to your smartphone.\n\nThe data collected from the app",
+    "instrument_says": "Non-owners also saw, between these sentences, \"[SHOW IF SMARTPHONE = 2: If you do not own a smartphone, you would be loaned a device for the study.]\", and in DISPLAY_EXP \"Participants without a smartphone would be loaned a device for the study.\""
+   },
+   {
+    "kind": "contradiction",
+    "severity": "medium",
+    "where": "All shown conditions, study-duration sentence",
+    "rendered_quote": "The study would last for two weeks and you would be asked to leave the research app installed on your smartphone until the end of the study.",
+    "instrument_says": "The only source text for this sentence (proposal Q3) reads \"The study would last for two weeks and you should leave the research app installed on your smartphone until the end of the study.\" The fielded lookup table is not provided to confirm a revision."
+   },
+   {
+    "kind": "added_words",
+    "severity": "low",
+    "where": "All shown conditions with the phone-call technical support arm (e.g. conditions 1, 3, 5)",
+    "rendered_quote": "You would receive a letter and a phone call from an interviewer to walk you through all steps to install the app.",
+    "instrument_says": "Proposal Q3 reads \"You would receive a letter and a phone call from an interviewer would walk you through all steps to install the app.\" The fielded lookup table is not provided to confirm the change to \"to walk\"."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 68081,
+  "output": 1678
+ },
+ "cost_usd": 0.0765
+}

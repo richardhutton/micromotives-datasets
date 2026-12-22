@@ -1,0 +1,44 @@
+{
+ "recipe": "PZB01G",
+ "files": [
+  "data/raw/PZB01G/Readme.txt",
+  "data/raw/PZB01G/Sankey screenshots.docx"
+ ],
+ "texts": {
+  "conditions_total": 9,
+  "conditions_sent": 9,
+  "outcomes": 1
+ },
+ "model": "claude-sonnet-5-6",
+ "result": {
+  "coverage": "Almost none of the rendered text could be checked: the instrument holds only a replication Readme and a Sankey-diagram note (a URL), with no vignette wording, question wording, response options or arm assignments.",
+  "findings": [
+   {
+    "kind": "not_checkable",
+    "severity": "medium",
+    "where": "CONDITIONS 1-9",
+    "rendered_quote": "You are shown the following:",
+    "instrument_says": "Not checkable: no stimulus text or arm definitions are provided, so the quoted statements, their figures, their order, their assignment to arms and the no-statement control cannot be verified. The Readme only names data files such as \"Vignette data.dta\"."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "medium",
+    "where": "OUTCOME 1",
+    "rendered_quote": "How would you vote if the referendum on Britain's membership of the EU were held tomorrow? 1 means \"Remain in the EU\"; 2 means \"Leave the EU\"; 3 means \"Would not vote\"; 4 means \"Don't know\".",
+    "instrument_says": "Not checkable: the provided files contain no question wording, response labels or option order."
+   },
+   {
+    "kind": "added_words",
+    "severity": "low",
+    "where": "OUTCOME 1",
+    "rendered_quote": "Only return one of 1, 2, 3 or 4, nothing else.",
+    "instrument_says": "This sentence does not appear in the provided files. It reads as a builder's answer-format instruction to a model, not as survey text shown to respondents."
+   }
+  ]
+ },
+ "usage": {
+  "input": 5241,
+  "output": 923
+ },
+ "cost_usd": 0.0197
+}
