@@ -14,6 +14,8 @@ Writes data/processed/exports/<version>/<split>/ (gitignored: respondent rows):
     eval.parquet     rows of the unseen studies
     eval_small.parquet  a share of each eval study's participants, all their rows (seed 3407;
                         shares per study in data/catalog/eval_small_shares.json)
+    eval_cap50.parquet  at most about 50 rows per group the eval scores, every group kept
+                        (seed 3407; groups from micromotives-training's metrics.groups)
     manifest.json    what went in: counts, file hashes, the split file's hash, git commit
 
 Only the unseen-studies split (data/catalog/splits/studies_mapping.json) for now; rich,
@@ -60,7 +62,9 @@ import subprocess
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
+import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -200,6 +204,91 @@ def eval_small_sample(
         sys.exit(f"eval_small shares for studies not in eval: {extra}")
     parts = [sample_respondents(held[held["study"] == s], share) for s, share in shares.items()]
     return held.loc[held.index.isin(pd.Index([]).append([p.index for p in parts]))]
+
+
+TRAINING_SRC = ROOT.parent / "micromotives-training" / "src"
+EVAL_CAP = 50
+
+
+def training_modules(src: Path = TRAINING_SRC) -> tuple[Any, Any]:
+    """micromotives-training's own `metrics` and `outcomes`, imported from the sibling repo.
+
+    eval_cap50 must keep exactly the groups training's eval scores, so it uses training's
+    code for them rather than a second version here (CLAUDE.md: two resolvers answering the
+    same question must agree). Both modules need only pandas and numpy."""
+    if not (src / "micromotives_training" / "metrics.py").exists():
+        sys.exit(f"eval_cap50 needs micromotives-training's metrics.py under {src}")
+    if str(src) not in sys.path:
+        sys.path.insert(0, str(src))
+    from micromotives_training import metrics, outcomes
+
+    return metrics, outcomes
+
+
+def eval_cap_sample(
+    held: pd.DataFrame, metrics: Any, outcomes: Any, cap: int = EVAL_CAP, seed: int = SAMPLE_SEED
+) -> tuple[pd.DataFrame, dict]:
+    """eval_cap50.parquet: at most about `cap` rows per scored group, every group kept
+    (micromotives-training's request, 22 Dec 2026; docs/EVAL_CAPPED_REQUEST.md there).
+
+    Only rows training's eval scores: not a LEFT_OUT_OF_EVAL study, not an excluded outcome
+    type, no picture in the condition. Groups come from training's `metrics.groups` in both
+    groupings (the eval's, always_levels=False, and the distortion metrics',
+    always_levels=True); a group counts when it has MIN_GROUP rows. Rows are taken in a fixed
+    random order and each is kept while ANY of its groups has fewer than `cap`, so a row
+    counts towards every group it sits in. Stops the export unless every group keeps at least
+    min(its rows, cap) and every scored study and source survives. `held` must be the frame
+    as read back from eval.parquet, the form training reads."""
+    images = held["condition_images"].map(lambda v: v is not None and len(v) > 0)
+    scored = (
+        ~held["study"].isin(list(metrics.LEFT_OUT_OF_EVAL))
+        & (outcomes.excluded(held) == "")
+        & ~images
+    )
+    rows = held[scored].reset_index(drop=False)
+    member: list[pd.DataFrame] = []
+    sizes: dict[int, int] = {}
+    for i, always in enumerate((False, True)):
+        g = metrics.groups(rows, min_group=metrics.MIN_GROUP, always_levels=always)
+        size = g.groupby("group")["row"].transform("size")
+        g = g[size >= metrics.MIN_GROUP]
+        gid = g["group"].astype("int64") + i * 10**9
+        member.append(pd.DataFrame({"row": g["row"].to_numpy(), "gid": gid.to_numpy()}))
+        sizes |= gid.value_counts().to_dict()
+    membership = pd.concat(member, ignore_index=True)
+    of_row = membership.groupby("row")["gid"].apply(list).to_dict()
+    counts: dict[int, int] = dict.fromkeys(sizes, 0)
+    keep: list[int] = []
+    for r in np.random.default_rng(seed).permutation(len(rows)):
+        groups_of = of_row.get(int(r))
+        if groups_of and any(counts[g] < cap for g in groups_of):
+            keep.append(int(r))
+            for g in groups_of:
+                counts[g] += 1
+    if short := [g for g, n in sizes.items() if counts[g] < min(n, cap)]:
+        sys.exit(f"eval_cap50: {len(short)} groups kept fewer than min(rows, {cap})")
+    in_groups = rows.loc[sorted(of_row)]
+    capped = held.loc[sorted(rows.loc[keep, "index"])]
+    for col in ("study", "source"):
+        if lost := sorted(set(in_groups[col]) - set(capped[col])):
+            sys.exit(f"eval_cap50 lost {col}: {lost}")
+    return capped, {
+        "cap": cap,
+        "sample_seed": seed,
+        "groups": len(sizes),
+        "rows_in_scored_groups": len(in_groups),
+        "built_from": "eval.parquet",
+    }
+
+
+def _git_commit_of(repo: Path) -> str | None:
+    try:
+        out = subprocess.run(
+            ["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True
+        )
+    except OSError:
+        return None
+    return out.stdout.strip() or None
 
 
 def sample_respondents(frame: pd.DataFrame, fraction: float) -> pd.DataFrame:
@@ -557,6 +646,11 @@ def main() -> None:
     files = {"train.parquet": train, "eval.parquet": held, "eval_small.parquet": eval_small}
     for name, frame in files.items():
         frame.to_parquet(out / name, index=False)
+    # Capped eval (training's request, 22 Dec 2026): built from eval.parquet as written,
+    # the form training reads, with training's own grouping code.
+    metrics, outcomes = training_modules()
+    eval_cap, cap_info = eval_cap_sample(pd.read_parquet(out / "eval.parquet"), metrics, outcomes)
+    eval_cap.to_parquet(out / "eval_cap50.parquet", index=False)
 
     def summary(frame: pd.DataFrame) -> dict:
         return {
@@ -621,6 +715,12 @@ def main() -> None:
             },
             "sample_seed": SAMPLE_SEED,
             "sha256": _sha256(out / "eval_small.parquet"),
+        },
+        "eval_cap50": summary(eval_cap)
+        | cap_info
+        | {
+            "training_commit": _git_commit_of(TRAINING_SRC.parent),
+            "sha256": _sha256(out / "eval_cap50.parquet"),
         },
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
