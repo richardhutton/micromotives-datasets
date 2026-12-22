@@ -1,0 +1,64 @@
+{
+ "recipe": "osf_fj9wa_1a",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked the fixed intro, greeting and results-page framing in the 60 displayed conditions (of 294) and found no contradictions, but the product-type wording, search-box labels, typed queries, recommendation content and the outcome question could not be verified from the instrument text provided.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Outcome 1",
+     "rendered_quote": "How satisfied are you with your search experience with Inquisita?",
+     "instrument_says": "Not checkable: this question and its scale labels do not appear in the provided text. The Q41 script refers to follow-up 'Item 2' and 'Item 3', but their wording is not shown."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All conditions, intro",
+     "rendered_quote": "a new AI chatbot, Inquisita. / a new search engine, Inquisita.",
+     "instrument_says": "Not checkable: Q17 has the placeholder ${e://Field/name1}, and its assigned values are not shown. The closing note describes the arms only as 'either as an LLM or traditional search product'."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All conditions, landing page",
+     "rendered_quote": "Ask Inquisita / Search Inquisita",
+     "instrument_says": "Not checkable: the visible text of Q31 and Q39 shows the Inquisita logo and 'Hello, I'm Inquisita', but neither search-box label."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All conditions, typed query and results",
+     "rendered_quote": "Hi. I heard that new hole-less Crocs are out, how much are they?",
+     "instrument_says": "Not checkable: the query and results are piped from ${e://Field/product} and the ${e://Field/recommendation_...} fields, whose per-respondent values are not in the instrument."
+    }
+   ]
+  },
+  "usage": {
+   "input": 43689,
+   "output": 1668
+  },
+  "cost_usd": 0.1041
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "None of the one outcome's rendered wording, end labels, code direction or 1-7 range could be checked, because the supplied instrument export does not contain the satisfaction question.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "task 0, satisfied_1",
+     "rendered_quote": "How satisfied are you with your search experience with Inquisita? Only return an integer from 1 to 7 where 1 means \"Not at all satisfied\" and 7 means \"Very satisfied\", nothing else.",
+     "instrument_says": "Not checkable: the supplied Search_QSF.qsf text shows no satisfaction item, response options or coding; the question stem, the labels \"Not at all satisfied\" and \"Very satisfied\", their direction and the 1-7 scale do not appear in it."
+    }
+   ]
+  },
+  "usage": {
+   "input": 6496,
+   "output": 353
+  },
+  "cost_usd": 0.0165
+ }
+}
