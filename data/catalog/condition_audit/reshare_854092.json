@@ -1,0 +1,45 @@
+{
+ "recipe": "reshare_854092",
+ "files": [
+  "data/raw/reshare_854092/854092_FactCheckingSurveyBlank.docx"
+ ],
+ "texts": {
+  "conditions_total": 414,
+  "conditions_sent": 60,
+  "outcomes": 18
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "I checked the claims, source lines, rating and trust questions and scales in the 60 of 414 condition texts and 18 outcome texts shown, all of which match, but the fact-check verdicts and explanations could not be checked and the other 354 conditions were not seen.",
+  "findings": [
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Fact-check paragraph in the condition texts that include one",
+    "rendered_quote": "Fact-check: Technically, this is unrepresentative. The EU (excluding the UK) sends 8% of its exports to the UK",
+    "instrument_says": "Only piped fields are given (e.g. \"${e://Field/9%20Conclusion}  ${e://Field/9%20Explanation}\"), so the verdict wording, explanation wording and sentence order for each arm are not checkable."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Claim 8 explanation: conditions 27 and 53 compared with 20, 42 and 57",
+    "rendered_quote": "either at the Irish border or between NI and the UK mainland.",
+    "instrument_says": "Not checkable: the explanation is piped from \"${e://Field/8%20Explanation}\". Other rendered rows read \"between Northern Ireland and the UK mainland\", so the builders may want to confirm both wordings against the field values."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Claim 5 explanation: conditions 9 and 60 compared with 32, 35, 36 and 56",
+    "rendered_quote": "Official figures for the UK show no change in the total number of people employed in financial services since the referendum.",
+    "instrument_says": "Not checkable: the explanation is piped from \"${e://Field/5%20Explanation}\". Other rendered rows read \"Official figures show no change\", so the builders may want to confirm that this difference between arms was fielded."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 35247,
+  "output": 1833
+ },
+ "cost_usd": 0.0444
+}

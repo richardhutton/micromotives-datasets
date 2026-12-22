@@ -1,0 +1,66 @@
+{
+ "recipe": "py9q3_vignette1",
+ "files": [
+  "data/raw/py9q3/Jacobs087.pdf"
+ ],
+ "texts": {
+  "conditions_total": 8,
+  "conditions_sent": 8,
+  "outcomes": 4
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "All 8 conditions and 4 outcomes could be compared with Table 2 of the proposal (the only wording supplied, not a fielded screen capture), so the actual on-screen text, response layout and answer-option order could not be verified beyond it.",
+  "findings": [
+   {
+    "kind": "contradiction",
+    "severity": "high",
+    "where": "Conditions 2, 4, 6, 8",
+    "rendered_quote": "and her family does not depend on her income.",
+    "instrument_says": "Table 2, Vignette 1 words the alternative arm as \"[has a husband who earns enough to support the family]\". The rendered sentence replaces this and drops the husband and his earnings."
+   },
+   {
+    "kind": "contradiction",
+    "severity": "medium",
+    "where": "Conditions 1, 3, 5, 7",
+    "rendered_quote": "and her family depends on her income.",
+    "instrument_says": "Table 2, Vignette 1: \"brings in income the family depends on\"."
+   },
+   {
+    "kind": "added_words",
+    "severity": "medium",
+    "where": "All conditions, introduction",
+    "rendered_quote": "On the following screens we briefly describe several different family and work situations. Please answer a short set of questions about each of them.",
+    "instrument_says": "Table 2: \"Now we’d like to describe three different family situations and then ask you a short set of questions about each of them:\"."
+   },
+   {
+    "kind": "contradiction",
+    "severity": "low",
+    "where": "All conditions, vignette opening",
+    "rendered_quote": "The family consists of a married mother with a preschool child. She is: employed full-time;",
+    "instrument_says": "\"The first family consists of a married mother with a preschool child who is employed full-time. She is:\" followed by the job, child care and income items. \"Employed full-time\" is not one of the listed items, and \"first\" is dropped."
+   },
+   {
+    "kind": "added_words",
+    "severity": "low",
+    "where": "Outcome 3",
+    "rendered_quote": "is it better for the marriage",
+    "instrument_says": "Question 5 reads \"All things considered, it better for the marriage\", without \"is\". The build appears to have corrected a typo in the proposal."
+   },
+   {
+    "kind": "omission",
+    "severity": "low",
+    "where": "Outcome 4",
+    "rendered_quote": "what do you think she should do: stay at her job, cut back to part-time, or stay home?",
+    "instrument_says": "Question 6: \"what do you think she should do — should she stay at her job, cut back to part-time, or stay home?\" The second \"should she\" is missing."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 20898,
+  "output": 1608
+ },
+ "cost_usd": 0.0289
+}

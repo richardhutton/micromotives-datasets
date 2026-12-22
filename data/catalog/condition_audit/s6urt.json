@@ -1,0 +1,34 @@
+{
+ "recipe": "s6urt",
+ "files": [
+  "data/raw/s6urt/8041.078 TESS Iles_Programming Questionnaire.docx",
+  "data/raw/s6urt/8041.078 TESS Iles_Project Report.pdf",
+  "data/raw/s6urt/8041.078 TESS Iles_Simple Questionnaire.docx",
+  "data/raw/s6urt/TESS-1294.R1 description 2.docx"
+ ],
+ "texts": {
+  "conditions_total": 8,
+  "conditions_sent": 8,
+  "outcomes": 17
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "All 8 condition texts and all 17 outcome texts could be checked against the fielded questionnaire text.",
+  "findings": [
+   {
+    "kind": "omission",
+    "severity": "medium",
+    "where": "Outcome 1 (Q4, red meat plans)",
+    "rendered_quote": "Only return an integer from 1 to 7 where 1 means \"I will eat a lot less red meat\", 4 means \"I will not change how much red meat I eat\", and 7 means \"I will eat a lot more red meat\", nothing else.",
+    "instrument_says": "Q4 has eight response options. After \"I will eat a lot more red meat\" respondents also saw \"I don’t eat red meat now and will not eat red meat in the future\", which the rendered range of 1 to 7 leaves out."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 48992,
+  "output": 714
+ },
+ "cost_usd": 0.0526
+}

@@ -1,0 +1,45 @@
+{
+ "recipe": "UDFLIA_scenarios",
+ "files": [
+  "data/raw/UDFLIA/supplement_XPS.2023.3.docx"
+ ],
+ "texts": {
+  "conditions_total": 7,
+  "conditions_sent": 7,
+  "outcomes": 6
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "All seven scenario texts could be checked against Appendix C and match it word for word; the six outcomes could be checked only against the codebook and appendix descriptions of the questions, as the fielded questionnaire itself is not included.",
+  "findings": [
+   {
+    "kind": "contradiction",
+    "severity": "medium",
+    "where": "Outcome 1 (MP inclusion question), as paired with Condition 1 (journalist)",
+    "rendered_quote": "Suppose you learned that a study like the one described before had been carried out in your community with your MP. Which of the following best describes how you would feel about the MP being included in the study?",
+    "instrument_says": "Appendix E: \"the wording of the final survey questions was changed to use ‘investigation’ instead of ‘study’ for all evaluative questions seen by those treated with the journalist scenario (D).\" Only a \"study\" version of this question was rendered, so it is wrong for any journalist-arm row."
+   },
+   {
+    "kind": "added_words",
+    "severity": "low",
+    "where": "Outcome 1, question stem",
+    "rendered_quote": "a study like the one described before had been carried out in your community",
+    "instrument_says": "The only full wording given (Appendix D, Round 2) reads \"a study like the one described above had been conducted in your community\". The codebook (PJ4) gives only \"How would you feel about the MP being included in the study (Scenario A-D)?\", so the final fielded stem cannot be confirmed."
+   },
+   {
+    "kind": "contradiction",
+    "severity": "low",
+    "where": "Outcome 6 (real e-mails question), if paired with Condition 1 (journalist)",
+    "rendered_quote": "To what extent do you think the study shows how a MP would be likely to answer real e-mails from local residents?",
+    "instrument_says": "Appendix E says \"investigation\" replaced \"study\" in all evaluative questions seen by the journalist arm (D). The instrument does not show whether arm D was asked this e-mail question; if it was, this \"study\" wording is wrong for those rows."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 37465,
+  "output": 2005
+ },
+ "cost_usd": 0.0475
+}

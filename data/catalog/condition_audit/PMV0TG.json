@@ -1,0 +1,52 @@
+{
+ "recipe": "PMV0TG",
+ "files": [
+  "data/raw/PMV0TG/uk_survey.txt"
+ ],
+ "texts": {
+  "conditions_total": 9272,
+  "conditions_sent": 60,
+  "outcomes": 1
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "I checked the 60 shown conditions (of 9,272) and the one outcome: the intro, attribute row labels and outcome wording can be compared with the instrument, but the attribute levels cannot because the Q5.2 table cells are blank.",
+  "findings": [
+   {
+    "kind": "added_words",
+    "severity": "high",
+    "where": "All shown conditions, intro paragraph (Q4.1)",
+    "rendered_quote": "You will be shown two individuals, Person A and Person B, who differ on five characteristics related to COVID-19: if infected, their risk of COVID-19 related death compared to an average person; their risk of catching and transmitting the COVID-19 virus; their income level; their occupation status; and their age category.",
+    "instrument_says": "Q4.1 is worded differently: \"In the next screens you will be shown two individuals (Person A and Person B) who have different characteristics that are related to COVID-19. When each screen comes up, you will be asked to choose the person (Person A or Person B) who should get the COVID-19 vaccine immediately. You will be provided with five characteristics for each individual, Person A and Person B. These five characteristics are the following: if infected, the person’s risk of COVID-19 related death compared to an average person, the person's risk of catching and transmitting the COVID-19 virus, the income level of the person, the occupation status of the individual, and the age category of the person.\""
+   },
+   {
+    "kind": "omission",
+    "severity": "medium",
+    "where": "All shown conditions, start of Q4.1",
+    "rendered_quote": "Once a reliable COVID-19 vaccine is available, health officials will give some individuals priority over others",
+    "instrument_says": "Before this sentence respondents read: \"Across the world, COVID-19 has infected tens of millions, killed more than one million and resulted in loss of jobs, school closures and overall economic loss.\" and \"A vaccination would prevent people from getting affected by the virus. It is like the flu vaccine: Some people who get the vaccine could still get COVID-19 because it is not 100% effective; the protection could last a few months or for years; and it could have side effects.\""
+   },
+   {
+    "kind": "omission",
+    "severity": "low",
+    "where": "All shown conditions, Q4.1 and Q5.1",
+    "rendered_quote": "other individuals will have lower priority. You will be shown two individuals",
+    "instrument_says": "Between these sentences Q4.1 has \"We are interested in your opinion about these decisions.\" Q5.1 also says: \"This vaccine could be given to one of these persons (Person A or Person B) immediately. Please indicate the person you think should get the vaccine immediately.\""
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Person A and Person B attribute values in all conditions",
+    "rendered_quote": "Risk of COVID-19 related death: High (Five times the average risk of COVID-19 death)",
+    "instrument_says": "The Q5.2 table gives the five row labels but leaves the Person A and Person B cells blank, so none of the level wordings (risk, income, occupation, age) can be verified."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 53268,
+  "output": 1854
+ },
+ "cost_usd": 0.0625
+}

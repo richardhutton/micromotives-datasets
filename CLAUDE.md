@@ -441,6 +441,16 @@ built, verified". Timestamps are evidence; sequence is an assumption.
   judgement before being asked — the two times that happened here, one of the
   flags exposed a real pipeline bug. (2026-10-01; renamed from maker/checker
   21 Dec 2026, rich, to the standard terms. Older ledger entries keep the old words.)
+- **Two reviewers gate every new build** before its verifier and its commit:
+  `uv run python scripts/review_build.py <recipe>` (`--image` for image recipes) runs
+  INSTRUMENT FIDELITY (texts word-for-word against the fielded instrument) and RESPONSE
+  CODING (ordered: code order, labels, bands kept as bands, non-answers dropped; unordered:
+  `options` labels and codes, ordered/unordered type) in parallel as API calls, a few
+  cents a study, no local load. FAIL (any high or medium finding) goes back to the builder,
+  who fixes and reruns (fix-and-recheck). Only two, because money is tight; UK fit stays
+  with the Jev screen. Why: a corpus audit of 277 built studies on 22 Dec 2026 found
+  serious text or coding findings in 19 that had passed QC and a verifier, e.g. zrwjp's
+  17 answer bands recoded as dollar amounts. (rich, 22 Dec 2026.)
 - **Image experiments are built exactly like text ones**: same recipe, melt, QC,
   persona harmonisation (Jev for category meaning, arithmetic for bands), answer-key
   crosscheck and builder/verifier. The only addition is that a condition may cite

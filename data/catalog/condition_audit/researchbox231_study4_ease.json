@@ -1,0 +1,31 @@
+{
+ "recipe": "researchbox231_study4_ease",
+ "files": [
+  "data/raw/researchbox231/Materials/Study_4_-_Subjective_Wealth_2_Pay_Frequency_x_2_Expense_Frequency.qsf"
+ ],
+ "texts": {
+  "conditions_total": 4,
+  "conditions_sent": 4,
+  "outcomes": 4
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "The fixed wording of the simulation introduction, daily screen template, six feeling questions and four outcome statements matches the instrument, but the piped values (pay amount and frequency, paycheck count, expense frequency, starting balance, daily dates, income, expenses and balances) could not be checked against it, although the running balances are arithmetically consistent across all four conditions.",
+  "findings": [
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 1-4, introduction and all 28 daily screens",
+    "rendered_quote": "You worked today and $100 is deposited in your account. You also spent $-76.",
+    "instrument_says": "Only placeholders are given: \"You worked today and $${lm://Field/2} is deposited in your account.  You also spent $${lm://Field/3}.\" and, in [Background], \"${e://Field/Amount}\", \"${e://Field/Duration}\", \"${e://Field/Number}\", \"${e://Field/Exp}\" and \"${e://Field/d0}\". The piped values, including the minus sign on expenses, are not in the supplied text."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 26794,
+  "output": 1470
+ },
+ "cost_usd": 0.0341
+}

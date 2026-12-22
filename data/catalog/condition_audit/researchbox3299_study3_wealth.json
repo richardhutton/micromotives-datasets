@@ -1,0 +1,31 @@
+{
+ "recipe": "researchbox3299_study3_wealth",
+ "files": [
+  "data/raw/researchbox3299/Materials/Qualtrics_Study_3.qsf"
+ ],
+ "texts": {
+  "conditions_total": 8,
+  "conditions_sent": 8,
+  "outcomes": 1
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "The scenario text, promotion lead-in, choice question and outcome question and end labels could all be checked and match, but the piped promotion contents (Context, Target_First, Target_Second) and the survey flow that assigns arms and the second viewing are not in the instrument provided.",
+  "findings": [
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 1-8, Promotion A and Promotion B lines (including the repeated viewing in Conditions 2, 4, 6 and 8)",
+    "rendered_quote": "Promotion A: $4 off of the monthly gym membership & $5 off of the personal training sessions\nPromotion B: $4 off of the monthly gym membership & a 10% chance to get the personal training sessions for free",
+    "instrument_says": "Q8 and Q86 show only piped fields, \"${e://Field/Context} & ${e://Field/Target_First}\" and \"${e://Field/Context} & ${e://Field/Target_Second}\"; their values are not given, so the $4/$48 membership wording, \"$5 off\", \"10% chance ... for free\" and their order by arm cannot be verified."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 7866,
+  "output": 1001
+ },
+ "cost_usd": 0.0129
+}

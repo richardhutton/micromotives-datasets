@@ -1,0 +1,45 @@
+{
+ "recipe": "researchbox231_s2",
+ "files": [
+  "data/raw/researchbox231/Materials/Supplemental_Study_2_-_Life_Simulator_Daily_vs_Weekly_w_no_constraints.qsf"
+ ],
+ "texts": {
+  "conditions_total": 2,
+  "conditions_sent": 2,
+  "outcomes": 1
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "All static text in both conditions and the outcome (intro, start notice, rent, workday and concert screens, and option order) was checked and matches; piped values (pay wording, paycheck line, ledger amounts) and screen order or layout could not be fully verified from the instrument.",
+  "findings": [
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 1 and 2, intro pay sentence",
+    "rendered_quote": "You have a job where you get paid $140 once a day, every weekday (Monday - Friday).",
+    "instrument_says": "Shows only \"You have a job where you get paid ${e://Field/Wording0}\". Q193 ($140 / $700) and Q236 (\"once every weekday (Monday - Friday)\" / \"once a week (Friday)\") are consistent with both arms, but the exact piped wording, including \"$700 once a week, every Friday.\" in Condition 2, is not given."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Condition 1, Monday June 1 workday screen",
+    "rendered_quote": "You received a $140 paycheck today.",
+    "instrument_says": "The text piped through ${e://Field/Wording1} is not given in the instrument."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 1 and 2, ledger blocks",
+    "rendered_quote": "Income: $ 0 Current Checking Account Balance: $ 300",
+    "instrument_says": "Amounts appear only as ${e://Field/MoneyP} and ${e://Field/Money}; the rendered values agree arithmetically with the $950 start, $650 rent and arm pay, but the displayed values and formatting are not given."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 18004,
+  "output": 1160
+ },
+ "cost_usd": 0.0238
+}

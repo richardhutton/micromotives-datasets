@@ -1,0 +1,63 @@
+{
+ "recipe": "manylabs2_shafir",
+ "files": [
+  "data/raw/manylabs2/ML2 Slate 1 Qualtrics File.qsf",
+  "data/raw/manylabs2/ML2 Slate 2 Qualtrics File.qsf",
+  "data/raw/manylabs2/qsf_zip/ML2_Slate1_Canada-Eng_In-lab_execution_illegal_DEPLOY_r.qsf",
+  "data/raw/manylabs2/qsf_zip/ML2_Slate1_Eng-Spain_In-lab_execution_illegal_-_navarra_r.qsf",
+  "data/raw/manylabs2/qsf_zip/ML2_Slate1_In-lab_execution_illegal_DEPLOY_-_UK_r.qsf"
+ ],
+ "texts": {
+  "conditions_total": 2,
+  "conditions_sent": 2,
+  "outcomes": 4
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "All 2 condition texts and 4 outcome texts could be checked in full against [shaf1.1] and [shaf2.1] in the Slate 2 instrument, the only Shafir custody wording provided.",
+  "findings": [
+   {
+    "kind": "added_words",
+    "severity": "high",
+    "where": "Condition 1",
+    "rendered_quote": "In other words, the parents got divorced and now there is a dispute: who will have full custody (care and responsibility) of the child. You are serving on a jury panel to determine who will receive custody.",
+    "instrument_says": "[shaf1.1] and [shaf2.1] have no such sentences; after \"following a relatively messy divorce.\" they go straight to \"The facts of the case are complicated by ambiguous economic, social, and emotional considerations\"."
+   },
+   {
+    "kind": "contradiction",
+    "severity": "medium",
+    "where": "Condition 1",
+    "rendered_quote": "complicated by unclear economic, social, and emotional considerations",
+    "instrument_says": "[shaf1.1] and [shaf2.1]: \"complicated by ambiguous economic, social, and emotional considerations\"."
+   },
+   {
+    "kind": "contradiction",
+    "severity": "medium",
+    "where": "Condition 1, Parent A",
+    "rendered_quote": "reasonable connection with the child",
+    "instrument_says": "[shaf1.1] and [shaf2.1]: \"reasonable rapport with the child\"."
+   },
+   {
+    "kind": "added_words",
+    "severity": "high",
+    "where": "Outcome 1",
+    "rendered_quote": "(They SHOULD receive full custody)",
+    "instrument_says": "[shaf1.1] asks only \"To which parent would you award sole custody of the child?\", with no parenthetical gloss."
+   },
+   {
+    "kind": "added_words",
+    "severity": "high",
+    "where": "Outcome 3",
+    "rendered_quote": "(They should NOT receive full custody)",
+    "instrument_says": "[shaf2.1] asks only \"Which parent would you deny sole custody of the child?\", with no parenthetical gloss."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 148040,
+  "output": 1277
+ },
+ "cost_usd": 0.1544
+}

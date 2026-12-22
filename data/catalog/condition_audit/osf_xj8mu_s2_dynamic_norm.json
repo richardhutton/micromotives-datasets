@@ -1,0 +1,48 @@
+{
+ "recipe": "osf_xj8mu_s2_dynamic_norm",
+ "files": [
+  "data/raw/osf_xj8mu/s1_T0.qsf",
+  "data/raw/osf_xj8mu/s1_T10.qsf",
+  "data/raw/osf_xj8mu/s2_T0.qsf",
+  "data/raw/osf_xj8mu/s2_T10.qsf"
+ ],
+ "texts": {
+  "conditions_total": 2,
+  "conditions_sent": 2,
+  "outcomes": 1
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "All words in both conditions and the outcome question were checked against the s2 instrument text, but it does not establish page order or flow, so how often the repeated norm sentence appeared and when the control-arm questions were asked could not be verified.",
+  "findings": [
+   {
+    "kind": "omission",
+    "severity": "medium",
+    "where": "Condition 1 (control arm)",
+    "rendered_quote": "Climate change is an issue that needs to be urgently addressed.",
+    "instrument_says": "The control arm also has [Con_DynN_percep] \"Do you perceive that more and more people in the country you live in have been changing their behavior to help stop climate change?\" (\"People have...\" with five options from \"changed to doing a lot less\" to \"changed to doing a lot more\"), followed by a matching [Con_downward_liking], [Con_upward_liking] or [Con_noChange_liking] question. None of these is rendered, although the treatment arm's liking question is. The file does not show whether they came before the outcome."
+   },
+   {
+    "kind": "omission",
+    "severity": "low",
+    "where": "Condition 2, liking question",
+    "rendered_quote": "You were then asked: How do you feel about this growing trend?",
+    "instrument_says": "[Exp_liking] showed the options \"dislike it a lot\", \"dislike it somewhat\", \"neither dislike nor like it\", \"like it somewhat\", \"like it a lot\"; none is rendered."
+   },
+   {
+    "kind": "contradiction",
+    "severity": "low",
+    "where": "Outcome 1, answer instruction",
+    "rendered_quote": "1 means \"Not at all\", 3 means \"A moderate amount\", and 5 means \"A great deal\"",
+    "instrument_says": "[Exp_Act] and [Con_Act] list the options in the opposite order: \"A great deal\", \"A lot\", \"A moderate amount\", \"A little\", \"Not at all\"."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 100033,
+  "output": 1959
+ },
+ "cost_usd": 0.1098
+}

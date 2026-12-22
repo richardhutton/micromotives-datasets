@@ -1,0 +1,46 @@
+{
+ "recipe": "35M5CV_sky",
+ "files": [
+  "data/raw/35M5CV/bbc-script.docx",
+  "data/raw/35M5CV/lodger-script.docx"
+ ],
+ "texts": {
+  "conditions_total": 4,
+  "conditions_sent": 4,
+  "outcomes": 20
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "Only the EU-identity question in Conditions 3 and 4 could be compared (against [rl3]); the party-ID question in Conditions 1 and 2 and all 20 outcome statements and their scale are not in the supplied BBC (Wave 2) and lodger (Wave 1) scripts.",
+  "findings": [
+   {
+    "kind": "added_words",
+    "severity": "medium",
+    "where": "Conditions 3 and 4",
+    "rendered_quote": "do you think of yourself as a Leaver, a Remainer, or neither a Leaver or Remainer?",
+    "instrument_says": "[rl3] in both supplied scripts reads \"do you think of yourself as:\" followed by response options \"A Leaver\", \"A Remainer\", \"Neither a Leaver nor a Remainer\", \"Don’t know\" (first two in randomised order). The rendering folds options into the question with different words (\"or neither a Leaver or Remainer\" rather than \"Neither a Leaver nor a Remainer\") and drops \"Don’t know\". An unsupplied script for this recipe may word it differently."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 1 and 2",
+    "rendered_quote": "Generally speaking, do you think of yourself as Labour, Conservative, Liberal Democrat or what?",
+    "instrument_says": "Not checkable: this question does not appear. The scripts only reference the stored variable partyid_2017 and show the follow-up [rl2] \"Do you generally think of yourself as a little closer to one of the parties than the others? If yes, which party?\""
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Outcomes 1–20",
+    "rendered_quote": "I have a lot in common with other supporters of the Conservative side",
+    "instrument_says": "Not checkable: none of the five identity statements (common with supporters, feel connected, say \"we\", personal insult, praise feels good) or the 1–5 agree–disagree scale appears in either script, which contain only the pairwise BBC applicant and lodger choice tasks after the identity questions."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 34648,
+  "output": 1343
+ },
+ "cost_usd": 0.0414
+}

@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox231_study5",
+ "files": [
+  "data/raw/researchbox231/Materials/Study_5_-_Life_Simulator_Daily_v_Biweekly_28_Questions.qsf"
+ ],
+ "texts": {
+  "conditions_total": 2,
+  "conditions_sent": 2,
+  "outcomes": 1
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "All static wording in both conditions and the outcome could be checked against the instrument and matches, but the piped pay values and screen order could not be confirmed because the file shows no embedded-data values or survey flow.",
+  "findings": [
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 1 and 2, pay sentence",
+    "rendered_quote": "you get paid $1,400 every two weeks (Fridays).",
+    "instrument_says": "[Q2] reads \"you get  paid ${e://Field/d0} every ${e://Field/Wording} ${e://Field/Range}.\" The field values are not given, so \"two weeks (Fridays)\" and Condition 2's \"day (Monday - Friday)\" cannot be confirmed. The amounts agree with the $1400 in [Q42] and the $140 in [Q24]."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "medium",
+    "where": "Conditions 1 and 2, screens between January 31 and the rent question, and the balance beneath the question",
+    "rendered_quote": "Beneath the question below, the same screen showed:\n--------------------------\nCurrent Checking Account Balance: $ 875\n--------------------------",
+    "instrument_says": "The balance is piped as ${e://Field/Money}. The instrument also has a February 1 work screen [Q5] \"You worked a full day -- but it was tough.\" and income screens such as [Q24] \"You earned $140 today. Your checking account balance increased by $140.\" No flow is given to show whether any of these came before the rent question [Q198], so neither their absence nor the $875 balance can be verified."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 20194,
+  "output": 1361
+ },
+ "cost_usd": 0.027
+}

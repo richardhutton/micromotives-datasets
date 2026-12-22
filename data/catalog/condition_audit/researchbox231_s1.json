@@ -1,0 +1,31 @@
+{
+ "recipe": "researchbox231_s1",
+ "files": [
+  "data/raw/researchbox231/Materials/Supplemental_Study_1_-_Life_Simulator_Daily_vs_Weekly.qsf"
+ ],
+ "texts": {
+  "conditions_total": 2,
+  "conditions_sent": 2,
+  "outcomes": 1
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "All narrative, date, choice and option wording could be checked against the QSF text, but screen order, piped dollar values and which balance block appeared on which screen could not.",
+  "findings": [
+   {
+    "kind": "not_checkable",
+    "severity": "medium",
+    "where": "Condition 2 (weekly), Monday, September 2 and Tuesday, September 3 footers",
+    "rendered_quote": "Income: $ 0",
+    "instrument_says": "No literal \"Income: $ 0\" appears. Income blocks read \"Income: $ ${e://Field/MoneyP}\", and there are also balance-only blocks reading \"Current Checking Account Balance: $ ${e://Field/Money}\" (e.g. Q191, Q192). The file as provided does not show which block the weekly arm saw on non-paydays, so check that an Income line was actually displayed."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 18707,
+  "output": 1851
+ },
+ "cost_usd": 0.028
+}

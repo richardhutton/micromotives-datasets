@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox231_study2",
+ "files": [
+  "data/raw/researchbox231/Materials/Study_2_-_Life_Simulator_Daily_v_Weekly_w_Overdraft.qsf"
+ ],
+ "texts": {
+  "conditions_total": 2,
+  "conditions_sent": 2,
+  "outcomes": 1
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "All narrative text, the answer options and the starting balance and running-balance arithmetic could be checked against the instrument, but the piped field values and the pairing of balance, income or expense panels with each screen could not be fully verified.",
+  "findings": [
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Condition 2, Monday September 2 and Tuesday September 3 panels",
+    "rendered_quote": "Income: $ 0",
+    "instrument_says": "The templates give only \"Income: $ ${e://Field/MoneyP}\" and balance-only panels such as [Q193] \"Current Checking Account Balance: $ ${e://Field/Money}\". The supplied text does not show which panel the weekly arm saw on these days or that MoneyP displayed as 0."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 1 and 2, Friday August 30 panel",
+    "rendered_quote": "Expense: $ -650",
+    "instrument_says": "The template reads \"Expense: $ ${e://Field/MoneyP}\" and the narrative says \"Pay your landlord $650.\" The supplied text does not show whether the piped value carried a minus sign."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 23883,
+  "output": 1193
+ },
+ "cost_usd": 0.0298
+}

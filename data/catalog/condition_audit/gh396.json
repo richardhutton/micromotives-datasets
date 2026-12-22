@@ -1,0 +1,80 @@
+{
+ "recipe": "gh396",
+ "files": [
+  "data/raw/gh396/quex/tess41_knowles_final.doc"
+ ],
+ "texts": {
+  "conditions_total": 28,
+  "conditions_sent": 28,
+  "outcomes": 27
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "All survey wording, options and arm order in the 28 conditions and 27 outcomes could be checked against the instrument, but the pie charts' slice percentages and labels are embedded graphic objects whose data the text extraction does not show.",
+  "findings": [
+   {
+    "kind": "added_words",
+    "severity": "low",
+    "where": "Conditions 2-7, 11-13, 16-21, 25-27 (loneliness items)",
+    "rendered_quote": "You were then asked how often you feel that you lack companionship, how often you feel left out, and how often you feel isolated from others.",
+    "instrument_says": "Respondents saw: \"The next questions are about how you feel about different aspects of your life. For each one, report how often you feel that way.\" followed by \"How often do you feel that you lack companionship?\", \"How often do you feel left out?\", \"How often do you feel isolated from others?\" The rendering rewords these and drops the lead-in."
+   },
+   {
+    "kind": "added_words",
+    "severity": "low",
+    "where": "Conditions 3-7, 12-13, 17-21, 26-27 (friendship items)",
+    "rendered_quote": "You were then asked to what extent you are satisfied with your friendships and to what extent you think your friendships are strong.",
+    "instrument_says": "Respondents saw: \"The next items have to do with your friendships. For each item, please tell us how much you agree or disagree.\" followed by \"To what extent are you satisfied with your friendships?\" and \"To what extent do you think your friendships are strong?\""
+   },
+   {
+    "kind": "added_words",
+    "severity": "low",
+    "where": "Conditions 4-7, 13, 18-21, 27 (life satisfaction)",
+    "rendered_quote": "You were then asked how satisfied you are with your life as a whole these days.",
+    "instrument_says": "Q29 reads: \"All things considered, how satisfied are you with your life as a whole these days?\""
+   },
+   {
+    "kind": "omission",
+    "severity": "low",
+    "where": "Conditions 5-7, 9-14, 19-21, 23-28 (TV character items)",
+    "rendered_quote": "You were then asked to report the extent to which you agree or disagree with statements about your favorite TV character.",
+    "instrument_says": "Q6_19 reads \"For the next few items, you will need to report the extent to which you agree or disagree with statements about your favorite TV character that you listed in the previous item.\" and is followed by 14 statements (Q6-Q19, e.g. \"I think my favorite TV character is like an old friend.\"), none of which appear in these conditions."
+   },
+   {
+    "kind": "omission",
+    "severity": "low",
+    "where": "Conditions 6-7, 10-14, 20-21, 24-28 (group perception items)",
+    "rendered_quote": "You were then asked to what extent you think internet users, and residents of your state, form a group (rather than just a bunch of individuals).",
+    "instrument_says": "Q20_21 first showed \"People often perceive collections of individuals differently. For example, some people may see their fellow coworkers as a meaningful group (the group “employees of the Alpha Company”) ... we would like to know the extent to which you feel like they form groups.\" then asked Q20 and Q21 as separate questions; the rendering drops the explanation and merges the two."
+   },
+   {
+    "kind": "omission",
+    "severity": "low",
+    "where": "Conditions 6, 10-13, 20, 24-27 (group project items)",
+    "rendered_quote": "You were then asked to think about a time that you worked on a project or some type of task in a group, to what extent the group outcome was a success or a failure, and whether the outcome was due to your own individual efforts or due to teamwork.",
+    "instrument_says": "The display reads \"For the next couple of questions, we would like for you to think about a time that you worked on a project or some type of task in a group. Perhaps you had to complete a task within a group in your workplace, a sports team to which you belong, or a club in which you are a member. Now think about how the project or the final task turned out.\" The rendering paraphrases it and drops the examples."
+   },
+   {
+    "kind": "omission",
+    "severity": "low",
+    "where": "Outcome 2 (Q29, groups A and B, 1-10 scale)",
+    "rendered_quote": "where 1 means \"Totally dissatisfied\" and 10 means \"Totally satisfied\"",
+    "instrument_says": "The A/B version of Q29 also shows a middle label: \"Totally dissatisfied / Moderately satisfied / Totally satisfied\" over 1-10."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "All conditions, pie chart",
+    "rendered_quote": "Socially Isolated (0 close friends): 5%; Weakly Connected (1 close friend): 14%; Moderately Connected (2 close friends): 49%; Socially Embedded (3+ close friends): 32%",
+    "instrument_says": "The chart is an embedded MSGraph object; only its title \"A Sample of 1,250 Respondents (Johnson, 1999)\" is readable, so the percentages (also used with the 0-5 / 6-10 / 11-15 / 16+ labels) cannot be verified."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 28507,
+  "output": 3701
+ },
+ "cost_usd": 0.047
+}

@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox809_w5",
+ "files": [
+  "data/raw/researchbox809/Materials/W5. Another moderator.qsf"
+ ],
+ "texts": {
+  "conditions_total": 4,
+  "conditions_sent": 4,
+  "outcomes": 3
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "All fixed wording in the 4 conditions and 3 outcomes could be checked against the instrument, but the piped pledge amounts and dates (${e://Field/price}) and the display flow are not in the file.",
+  "findings": [
+   {
+    "kind": "contradiction",
+    "severity": "medium",
+    "where": "Conditions 1 and 3 (negative-information arms)",
+    "rendered_quote": "We pledge to donate $500,000 every month in 2024 to support wildlife and environmental conservation.\"\n\nImagine that YNA Corporation recently pledged to donate a portion of their earnings to support wildlife and environmental conservation.",
+    "instrument_says": "Q19 (pledge only) and Q31 (the same full pledge plus \"It is also true that ...\") are separate, self-contained items, apparently alternative arm versions. The render shows Q19 followed by Q31, so the pledge appears twice (Condition 3 does the same with the $6 million wording). The file has no survey flow to show that any respondent saw both."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "All conditions, pledge statement and reminder",
+    "rendered_quote": "donate $500,000 every month in 2024 / make a total donation of $6 million in 2024",
+    "instrument_says": "The instrument has only the placeholder \"${e://Field/price}\". The attention check mentions \"A one-time donation\" and \"A donation every month\", but gives no amounts or year."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 5118,
+  "output": 1349
+ },
+ "cost_usd": 0.0119
+}

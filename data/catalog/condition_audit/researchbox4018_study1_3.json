@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox4018_study1_3",
+ "files": [
+  "data/raw/researchbox4018/Materials/POP_13.qsf"
+ ],
+ "texts": {
+  "conditions_total": 4,
+  "conditions_sent": 4,
+  "outcomes": 5
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "Nearly all of the static wording could be checked against Q38, Q113/Q92, Q15, bid_A to bid_C and thomas_POP1 and matches, but the values of the piped fields (payment2, payment3, cond, cond3) and any face graphics are not in the instrument.",
+  "findings": [
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 1-4; Outcomes 4-5 (piped payment wording)",
+    "rendered_quote": "we will randomly select three participants to receive an additional $10 via debit card. They will use this $10 credit to pay for the items",
+    "instrument_says": "Only placeholders are given: \"$10 ${e://Field/payment3}\", \"$10 ${e://Field/payment2}\", \"with ${e://Field/cond}\" and \"spending ${e://Field/cond3}\". The values substituted in each arm (including \"in cash\", \"cash\", \"a debit card\", \"via debit card\" and \"credit\") are not defined in the text provided."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Outcomes 4 and 5",
+    "rendered_quote": "(answered on a row of five faces, from a frowning face at 1 to a smiling face at 5)",
+    "instrument_says": "thomas_POP1 lists only the options 1, 2, 3, 4, 5. It shows no face images or end labels, so the faces and which end is positive cannot be verified."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 20689,
+  "output": 1772
+ },
+ "cost_usd": 0.0295
+}

@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox3299_s4",
+ "files": [
+  "data/raw/researchbox3299/Materials/Qualtrics_Study_S4.qsf"
+ ],
+ "texts": {
+  "conditions_total": 8,
+  "conditions_sent": 8,
+  "outcomes": 1
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "The fixed scenario wording, the question and the 1–6 scale could be checked against the instrument, but the piped promotion texts and the pairing and order of scenarios could not, because the embedded-data values and survey flow are not provided.",
+  "findings": [
+   {
+    "kind": "not_checkable",
+    "severity": "medium",
+    "where": "Conditions 1–8, the Promotion A and Promotion B lines",
+    "rendered_quote": "Promotion A: $1.50 off of the price of the product\nPromotion B: A 10% chance to get the product for free",
+    "instrument_says": "The options are only placeholders: \"${e://Field/Context_First}\" / \"${e://Field/Context_Second}\" and \"${e://Field/Target_First}\" / \"${e://Field/Target_Second}\". The file does not give their values, so the $1.50, $1.10, $31.50 and \"10% chance\" wording and the A/B orders are not checkable."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "medium",
+    "where": "Conditions 2, 4, 6 and 8, the pairing of the first and second scenarios",
+    "rendered_quote": "You were then shown another scenario:\n\nImagine you are about to buy a product.\n\nThe original price of the product is $11.",
+    "instrument_says": "The file has target blocks at both $11 and $311 and context blocks at $15 and $315, but shows no survey flow. It is therefore not checkable that both the $15 and $315 arms were followed by $11, or that no arm saw the $311 block, which appears in no rendered condition."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 5609,
+  "output": 1463
+ },
+ "cost_usd": 0.0129
+}

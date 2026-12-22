@@ -1,0 +1,38 @@
+{
+ "recipe": "xk9ch_identity_threat",
+ "files": [
+  "data/raw/xk9ch/quex/8041_TESS014_Schnabel_v6clean.docx"
+ ],
+ "texts": {
+  "conditions_total": 4,
+  "conditions_sent": 4,
+  "outcomes": 3
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "All 4 condition texts and 3 outcome texts could be checked against the instrument's wording, except the line graphs on the score screen, whose content the instrument file does not show.",
+  "findings": [
+   {
+    "kind": "omission",
+    "severity": "medium",
+    "where": "Conditions 1-4, after the score line",
+    "rendered_quote": "Your Femininity Score: 16",
+    "instrument_says": "DISPLAY5 continues after the score: \"Below is a line graph of average scores for [men/women]. We have indicated your score with an “X” on the line.\" All four conditions (Femininity 16 and 39, Masculinity 16 and 39) stop at the score and leave out this comparison with the average for the respondent's gender."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 1-4, line graph on DISPLAY5",
+    "rendered_quote": "Your Masculinity Score: 16",
+    "instrument_says": "The headings THREATENED MALE, AFFIRMED MALE, THREATENED FEMALE and AFFIRMED FEMALE mark where the graphs were shown, but the file gives no graph content, so the plotted averages and the position of the \"X\" cannot be checked."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 14341,
+  "output": 867
+ },
+ "cost_usd": 0.0187
+}

@@ -1,0 +1,45 @@
+{
+ "recipe": "sd7cf",
+ "files": [
+  "data/raw/sd7cf/TESS2 114 Coronel Survey.txt"
+ ],
+ "texts": {
+  "conditions_total": 12,
+  "conditions_sent": 12,
+  "outcomes": 2
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "All 12 condition texts and both outcome texts could be checked against the instrument, and the quoted article wording, arm positions, question stems and scale end labels match apart from the issues below.",
+  "findings": [
+   {
+    "kind": "contradiction",
+    "severity": "medium",
+    "where": "Conditions 1, 5, 9 (single-article arms)",
+    "rendered_quote": "You were shown a series of short newspaper articles on screen, each for twenty seconds, and then asked for your view of the Patriot Act. One of the articles read:",
+    "instrument_says": "The single-article arms (xtess114 = 1-3) saw only one article: \"In this survey we will display a short newspaper article for 20 seconds.\" The rendered text itself later says \"It was the only news article you were shown.\""
+   },
+   {
+    "kind": "omission",
+    "severity": "medium",
+    "where": "Conditions 1, 5, 9 (single-article arms)",
+    "rendered_quote": "It was the only news article you were shown.",
+    "instrument_says": "After the article, these arms saw a fixation cross for 80 seconds before the questions: \"after 20 seconds, the cross image will be displayed for 80 seconds\". Their introduction also said \"It is critical that you look at the image while it is on the screen. Please do not look at anything else.\""
+   },
+   {
+    "kind": "omission",
+    "severity": "medium",
+    "where": "Conditions 2-4, 6-8, 10-12 (distractor arms)",
+    "rendered_quote": "You saw it first, followed by six unrelated news stories.",
+    "instrument_says": "Respondents read the full text of six distractor articles (D1-D6: red panda cubs, diabetes and dementia, Facebook and Yahoo, Virgin Galactic, \"Avatar\" sequels, \"parent trigger\" laws), each for 20 seconds. The rendered conditions give none of that text, only a count and, in conditions 10-12, brief topic labels."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 11873,
+  "output": 1636
+ },
+ "cost_usd": 0.0201
+}

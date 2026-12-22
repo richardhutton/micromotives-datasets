@@ -1,0 +1,39 @@
+{
+ "recipe": "osf_3gahc_study2",
+ "files": [
+  "data/raw/osf_3gahc/pilot2.qsf",
+  "data/raw/osf_3gahc/study3.qsf"
+ ],
+ "texts": {
+  "conditions_total": 8,
+  "conditions_sent": 8,
+  "outcomes": 3
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "Job descriptions, CV body text, question wording and the age and ethnicity options match the study3.qsf wording (no Study 2 file was provided, and pilot2.qsf has no CV text), but the duration and date values filled from embedded fields and the 0–100 hireability endpoint labels could not be verified.",
+  "findings": [
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 1, 3, 5 and 7 (the two job-duration lines in each CV)",
+    "rendered_quote": "6 years",
+    "instrument_says": "The CVs contain only the placeholders \"${e://Field/Dates1}\" and \"${e://Field/Dates2}\"; the values filled in (\"6 years\", \"4 years\") are not given."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 2, 4, 6 and 8 (the two job-date lines in each CV)",
+    "rendered_quote": "Jan 2015 - Present.",
+    "instrument_says": "The CVs contain only the placeholders \"${e://Field/Dates1}\" and \"${e://Field/Dates2}\"; the values filled in (\"Jan 2015 - Present.\", \"Jan 2011 - Jan 2015.\") are not given."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 67171,
+  "output": 1963
+ },
+ "cost_usd": 0.077
+}

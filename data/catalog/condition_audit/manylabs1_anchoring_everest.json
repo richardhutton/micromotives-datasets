@@ -1,0 +1,46 @@
+{
+ "recipe": "manylabs1_anchoring_everest",
+ "files": [
+  "data/raw/manylabs1/paper/ML.web.Supplement.pdf",
+  "data/raw/manylabs1/paper/ManyLabsManuscript.pdf"
+ ],
+ "texts": {
+  "conditions_total": 4,
+  "conditions_sent": 4,
+  "outcomes": 2
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "Essentially none of the rendered wording could be checked verbatim: the supplied paper and supplement describe the Everest anchoring task and metric conversion but do not reproduce the intro, anchor statements, question, answer-box labels or anchor values.",
+  "findings": [
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 1-4",
+    "rendered_quote": "We are interested in people's beliefs about the world around them. If you do not know the correct answer, just give your best guess.",
+    "instrument_says": "Not checkable: this introduction does not appear in either supplied document."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 1-4",
+    "rendered_quote": "Mount Everest is shorter than 45,500 feet.",
+    "instrument_says": "Not checkable: neither document gives the anchor sentences or values (45,500 feet, 2,000 feet, 13,900 meters, 600 meters). The manuscript says only that \"we converted anchors to metric units and rounded them\", which the rendered feet/meter pairs do not contradict."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Outcomes 1-2",
+    "rendered_quote": "How tall do you think Mount Everest is?",
+    "instrument_says": "Not checkable: the documents mention estimating \"the height of Mt. Everest\" but do not give the question wording or the answer-box labels."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 34318,
+  "output": 905
+ },
+ "cost_usd": 0.0388
+}

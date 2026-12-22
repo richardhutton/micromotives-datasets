@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox2146_donation",
+ "files": [
+  "data/raw/researchbox2146/ResearchBox 2146/ Materials/COVID messaging study - survey - qsf.qsf"
+ ],
+ "texts": {
+  "conditions_total": 20,
+  "conditions_sent": 20,
+  "outcomes": 21
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "The message leads, bonus paragraph, donation question, Yes/No options and all 19 rating statements could be checked, but the piped ${e://Field/control_msg} paragraph, the currency substitution and the 1–7 scale labels are not defined in the instrument file.",
+  "findings": [
+   {
+    "kind": "omission",
+    "severity": "medium",
+    "where": "Outcomes 1–19 (all rating items)",
+    "rendered_quote": "Please rate your agreement with the following statements.",
+    "instrument_says": "[Q43]/[Q67] show, before this line, \"Here is the message you were shown while making your decisions:\" followed by the message again (${e://Field/treat_msg} ${e://Field/control_msg} in Q43; ${e://Field/control_msg} in Q67), without the bonus paragraph. The outcomes drop this, so what \"This message\" refers to is not stated."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 1–20 (piped control_msg paragraph)",
+    "rendered_quote": "Against Malaria Foundation works to prevent malaria by distributing bed nets to families in poor countries to protect them from being bitten by infected mosquitoes.",
+    "instrument_says": "Only the placeholder ${e://Field/control_msg} appears; its wording, including the \"Specifically, malaria is\" opening in Conditions 1–18 and the \"Malaria is\" opening in Conditions 19–20, is not given."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 15555,
+  "output": 1344
+ },
+ "cost_usd": 0.0223
+}

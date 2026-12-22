@@ -1,0 +1,49 @@
+{
+ "recipe": "ora_stepup_adult",
+ "files": [
+  "data/raw/ora_stepup/extracted/STEPUP DCE deposit/STEP-UP public DCE/STEP-UP Adult DCE survey v11.pdf",
+  "data/raw/ora_stepup/extracted/STEPUP DCE deposit/STEP-UP GP DCE/STEP-UP GP DCE survey v9.pdf",
+  "data/raw/ora_stepup/extracted/STEPUP DCE deposit/STEP-UP public DCE/STEP-UP Parent DCE survey v13.pdf",
+  "data/raw/ora_stepup/adult_survey.txt",
+  "data/raw/ora_stepup/parent_survey.txt"
+ ],
+ "texts": {
+  "conditions_total": 24,
+  "conditions_sent": 24,
+  "outcomes": 1
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "All 24 condition texts and the one outcome were checked against the adult instrument (v11), and every situation value, arm wording (table-style and prose) and option order matched Questions 1–12; the likelihood diagrams were images and are not checkable.",
+  "findings": [
+   {
+    "kind": "omission",
+    "severity": "medium",
+    "where": "Conditions 1–24, 'How your GP would issue a back-up prescription' section",
+    "rendered_quote": "How your GP would issue a back-up prescription\nGP practices have different ways of giving back-up prescriptions",
+    "instrument_says": "Feature 7 begins, before this sentence: \"As described before, a back-up prescription means you wait and see if you need the antibiotics. You can start taking them if your symptoms get worse, or if you don’t feel better in a few days (the doctor will tell you how long, depending on your symptoms).\" It then ends with \"In each situation, if your GP decided to give you a back-up prescription, it would be in one of the following ways:\" and lists the three mechanisms."
+   },
+   {
+    "kind": "omission",
+    "severity": "medium",
+    "where": "Conditions 1–24, introductory material before the situation",
+    "rendered_quote": "Before the choice questions, you read what each feature of the situations means:",
+    "instrument_says": "Before the features, all respondents read under HOW TO COMPLETE THIS SURVEY: \"Even if you believe you are allergic to some antibiotics, you can still complete the survey. Please assume that the doctor knows your history, and will only prescribe antibiotics that you are able to take.\" This is repeated at the practice question. The BACKGROUND screen also explained antibiotics, respiratory tract infections, and standard versus back-up prescriptions."
+   },
+   {
+    "kind": "omission",
+    "severity": "low",
+    "where": "Conditions 1–24, feature descriptions",
+    "rendered_quote": "Your GP would be able to give you an idea of the likelihood that you will experience harm from not having antibiotics straight away.",
+    "instrument_says": "The feature screens go on to list the possible levels of each feature, e.g. \"In each situation, the likelihood will be one of three options\" (1, 10 or 20 in every 100 patients like you \"would get worse, or experience new symptoms\"). A SUMMARY TABLE of all seven features and their options followed."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 97276,
+  "output": 1950
+ },
+ "cost_usd": 0.107
+}

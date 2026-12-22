@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox809_w1",
+ "files": [
+  "data/raw/researchbox809/Materials/W1. Company eval stimulus sampling.qsf"
+ ],
+ "texts": {
+  "conditions_total": 18,
+  "conditions_sent": 18,
+  "outcomes": 27
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "The fixed company descriptions, pledge and reminder wording, and the three question stems could be checked and match the instrument, but the piped company, cause, amount and timing values and the 1–7 answers' assignment to arms rest on embedded data that the instrument file does not show.",
+  "findings": [
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 1–18, pledging statement and reminder",
+    "rendered_quote": "We pledge to donate $90,000 every month between January 2023 and December 2023 to non-profit organizations that support children's education and public schools.",
+    "instrument_says": "\"We pledge to donate ${e://Field/price} ${e://Field/price2} to non-profit organizations that support ${e://Field/cause}.\" The file gives no values for price, price2 or cause, so the amounts, timing phrases, causes and their pairing with companies cannot be verified in any arm."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "Conditions 15–16 and Outcomes 8, 17, 26",
+    "rendered_quote": "Imagine that YNA Corp recently pledged to donate",
+    "instrument_says": "The company description reads \"YNA Corporation is an American fashion retailer company\", while the pledge, reminder and questions use ${e://Field/company}, whose value is not shown. The short form \"YNA Corp\" therefore cannot be verified."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 9287,
+  "output": 1142
+ },
+ "cost_usd": 0.015
+}

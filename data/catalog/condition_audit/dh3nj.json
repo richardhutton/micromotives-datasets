@@ -1,0 +1,67 @@
+{
+ "recipe": "dh3nj",
+ "files": [
+  "data/raw/dh3nj/__MACOSX/CalarcoS38/._PAC_TESS_Project Description_2019.03.04.docx",
+  "data/raw/dh3nj/CalarcoS38/PAC_TESS_Project Description_2019.03.04.docx"
+ ],
+ "texts": {
+  "conditions_total": 12,
+  "conditions_sent": 12,
+  "outcomes": 2
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "All 12 condition texts and both outcome texts could be checked against the written vignettes and questions in the project description, which gives response endpoints and the number of options but not the numeric coding.",
+  "findings": [
+   {
+    "kind": "contradiction",
+    "severity": "high",
+    "where": "Outcome 1",
+    "rendered_quote": "Only return an integer from 1 to 5 where 1 means \"strongly agree\" and 5 means \"strongly disagree\"",
+    "instrument_says": "[7 responses ranging from “strongly agree” to “strongly disagree”]"
+   },
+   {
+    "kind": "contradiction",
+    "severity": "high",
+    "where": "Outcome 2",
+    "rendered_quote": "Only return an integer from 1 to 5 where 1 means \"strongly approve\" and 5 means \"strongly disapprove\"",
+    "instrument_says": "[7 responses ranging from “strongly approve” to “strongly disapprove”]"
+   },
+   {
+    "kind": "omission",
+    "severity": "high",
+    "where": "Outcome 1",
+    "rendered_quote": "Do you think that Megan's decision will cause harm to her baby?",
+    "instrument_says": "\"Do you think that Megan’s decision to [drink only water/sip one glass of wine/finish two glasses of wine] will cause harm to her baby?\" Respondents saw the phrase matching their vignette."
+   },
+   {
+    "kind": "omission",
+    "severity": "high",
+    "where": "Outcome 2",
+    "rendered_quote": "To what extent do you approve or disapprove of Megan's decision at the bar?",
+    "instrument_says": "\"To what extent do you approve or disapprove of Megan’s decision to [drink only water/sip one glass of wine/finish two glasses of wine] at the bar?\" Respondents saw the phrase matching their vignette."
+   },
+   {
+    "kind": "omission",
+    "severity": "medium",
+    "where": "Outcome 2",
+    "rendered_quote": "To what extent do you approve or disapprove of Megan's decision at the bar?",
+    "instrument_says": "The question begins: \"Some people think going to bars and drinking alcohol is okay for a pregnant woman. Others think it is a bad idea. In the particular case of Megan, what do you think?\""
+   },
+   {
+    "kind": "omission",
+    "severity": "low",
+    "where": "Condition 12 (high status, light drinking, warning)",
+    "rendered_quote": "While chatting, Megan sips one glass of wine.",
+    "instrument_says": "Vignette Version 4: \"While chatting with her co-workers, Megan sips one glass of wine.\""
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 8602,
+  "output": 1350
+ },
+ "cost_usd": 0.0154
+}

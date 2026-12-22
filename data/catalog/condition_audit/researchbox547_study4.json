@@ -1,0 +1,56 @@
+{
+ "recipe": "researchbox547_study4",
+ "files": [
+  "data/raw/researchbox547/ResearchBox 547/Materials/Study 1 #115216 Qualtrics Survey QSF_Follow Up Survey.qsf",
+  "data/raw/researchbox547/ResearchBox 547/Materials/Study 1 #115216 Qualtrics Survey QSF_Main Survey.qsf",
+  "data/raw/researchbox547/ResearchBox 547/Materials/Study 2 #80516 Qualtrics Survey QSF.qsf",
+  "data/raw/researchbox547/ResearchBox 547/Materials/Study 3 #102770 Qualtrics Survey QSF.qsf",
+  "data/raw/researchbox547/ResearchBox 547/Materials/Study 4 #73198 Qualtrics Survey QSF.qsf",
+  "data/raw/researchbox547/ResearchBox 547/Materials/Study 5 #78575 Qualtrics Survey QSF.qsf",
+  "data/raw/researchbox547/ResearchBox 547/Materials/Study 1 #115216 Qualtrics Survey PDF_Follow Up Survey.pdf",
+  "data/raw/researchbox547/ResearchBox 547/Materials/Study 1 #115216 Qualtrics Survey PDF_Main Survey.pdf",
+  "data/raw/researchbox547/ResearchBox 547/Materials/Study 2 #80516 Qualtrics Survey PDF.pdf",
+  "data/raw/researchbox547/ResearchBox 547/Materials/Study 3 #102770 Qualtrics Survey PDF.pdf",
+  "data/raw/researchbox547/ResearchBox 547/Materials/Study 4 #73198 Qualtrics Survey PDF.pdf",
+  "data/raw/researchbox547/ResearchBox 547/Materials/Study 5 #78575 Qualtrics Survey PDF.pdf"
+ ],
+ "texts": {
+  "conditions_total": 4,
+  "conditions_sent": 4,
+  "outcomes": 4
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "All wording in the 4 conditions and 4 outcomes could be checked against the Study 4 QSF text except the values piped into ${e://Field/shareText} and whatever appeared visually on the entree screen.",
+  "findings": [
+   {
+    "kind": "omission",
+    "severity": "high",
+    "where": "Conditions 3 and 4, between \"First, you go to the kids' menu to order lunch for ...\" and \"You were asked \"Which would you order for ...\"",
+    "rendered_quote": "First, you go to the kids' menu to order lunch for (here the screen showed what you had typed as your child's name).\n\nYou were asked \"Which would you order for (here the screen showed what you had typed as your child's name)?\", with the options \"Hamburger w/ fries\" and \"Chicken nuggets w/ tater tots\".",
+    "instrument_says": "The Study 4 QSF has, for this arm: \"The menu has many options, but two in particular stand out for you to get for ${e://Field/name} to eat: Hamburger w/ fries and Chicken nuggets w/ tater tots.\" Conditions 1 and 2 include the parallel sentence for the other arm, but Conditions 3 and 4 drop it."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "All conditions (\"You then order for yourself\") and all outcomes",
+    "rendered_quote": "knowing that you will NOT share your meal with",
+    "instrument_says": "The text reads \"knowing that you ${e://Field/shareText} share your meal with ${e://Field/name}\". The values \"will NOT\" and \"will\" substituted for shareText are not given in the instrument provided."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "low",
+    "where": "End of all conditions",
+    "rendered_quote": "The entrees screen has lots of options:",
+    "instrument_says": "Q22/Q40 read \"The entrees screen has lots of options:\" followed by content that the instrument text does not capture, apparently an image, so what respondents saw after the colon cannot be checked."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 57035,
+  "output": 1759
+ },
+ "cost_usd": 0.0658
+}

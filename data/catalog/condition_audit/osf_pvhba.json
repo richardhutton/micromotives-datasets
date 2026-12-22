@@ -1,0 +1,38 @@
+{
+ "recipe": "osf_pvhba",
+ "files": [
+  "data/raw/osf_pvhba/winton/uk2_questionnaire.pdf"
+ ],
+ "texts": {
+  "conditions_total": 10,
+  "conditions_sent": 10,
+  "outcomes": 9
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "None of the rendered text could be checked: the supplied questionnaire (osf_pvhba/winton/uk2_questionnaire.pdf) covers COVID-19 risk perception, a case fatality rate experiment and death-rate graphs, and contains none of the John swab-test scenario, its information sheets or its outcome questions (0 of 10 conditions and 0 of 9 outcomes).",
+  "findings": [
+   {
+    "kind": "not_checkable",
+    "severity": "high",
+    "where": "Conditions 1–10 (all, including the negative/positive vignette and the three appended information sheets)",
+    "rendered_quote": "John has been feeling ill. Based on his symptoms alone, a knowledgeable doctor believes that John has a 50-50 chance of having COVID-19.",
+    "instrument_says": "Not checkable: no such vignette or test-result information appears. The experimental blocks are 'Study 1 - QoE' (case fatality rate, e.g. 'Out of every 100 people in the UK who test positive for COVID-19, it is estimated that 8 will die.') and 'Study 2 - Uncertainty around time series'. This appears to be the wrong or an incomplete instrument for this recipe."
+   },
+   {
+    "kind": "not_checkable",
+    "severity": "high",
+    "where": "Outcomes 1–9 (all question wordings, scale ranges and end labels)",
+    "rendered_quote": "Given John's test result, how much do you agree or disagree with the statement that \"John should now isolate himself from other people\"?",
+    "instrument_says": "Not checkable: none of the nine questions about John's test appears. Some items use similar trust, accuracy or certainty formats, but they ask about the case fatality rate or graph trends, so they cannot verify these wordings or scales."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 39316,
+  "output": 802
+ },
+ "cost_usd": 0.0433
+}

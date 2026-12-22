@@ -1,0 +1,41 @@
+{
+ "recipe": "osf_xj8mu_s3_dynamic_norm",
+ "files": [
+  "data/raw/osf_xj8mu/s1_T0.qsf",
+  "data/raw/osf_xj8mu/s1_T10.qsf",
+  "data/raw/osf_xj8mu/s2_T0.qsf",
+  "data/raw/osf_xj8mu/s2_T10.qsf"
+ ],
+ "texts": {
+  "conditions_total": 2,
+  "conditions_sent": 2,
+  "outcomes": 1
+ },
+ "model": "claude-sonnet-5-6",
+ "batch": "msgbatch_012kD9vfzgysB1QZaGBJok2A",
+ "result": {
+  "coverage": "All three rendered texts (two conditions, one outcome) could be checked against the Qualtrics text exports for studies 1 and 2, which include no separate study 3 file and do not show page flow or how often the repeated trend sentence was displayed.",
+  "findings": [
+   {
+    "kind": "omission",
+    "severity": "high",
+    "where": "CONDITION 1 (control arm)",
+    "rendered_quote": "Climate change is an issue that needs to be urgently addressed.",
+    "instrument_says": "The control-arm items go beyond Con_intervent_text. [Con_DynN_percep] asks \"Do you perceive that more and more people in the country you live in have been changing their behavior to help stop climate change?\" (People have... \"changed to doing a lot less\" to \"changed to doing a lot more\"). The [Con_downward_liking], [Con_upward_liking] and [Con_noChange_liking] follow-ups then begin \"You reported perceiving that...\" and ask \"How do you feel about the ... that you have been perceiving?\" None of this is rendered, although the parallel liking question is included for the treatment arm."
+   },
+   {
+    "kind": "omission",
+    "severity": "low",
+    "where": "CONDITION 2, liking question",
+    "rendered_quote": "You were then asked: How do you feel about this growing trend?",
+    "instrument_says": "[Exp_liking] shows the question with the options \"dislike it a lot\", \"dislike it somewhat\", \"neither dislike nor like it\", \"like it somewhat\" and \"like it a lot\", which are not rendered."
+   }
+  ]
+ },
+ "stop_reason": "end_turn",
+ "usage": {
+  "input": 100033,
+  "output": 1806
+ },
+ "cost_usd": 0.1091
+}

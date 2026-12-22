@@ -187,7 +187,7 @@ def _instrument_like(p: Path) -> bool:
     return p.suffix.lower() in INSTRUMENT_EXT and not NOT_INSTRUMENT.search(p.name)
 
 
-def instrument_files(recipe: str, spec: dict[str, Any]) -> list[Path]:
+def instrument_files(recipe: str, spec: dict[str, Any], text: str | None = None) -> list[Path]:
     """The instrument files for a recipe, best first, as many as fit MAX_INSTRUMENT_CHARS.
 
     1. Files the recipe's own text cites (full data/raw paths, or bare file names found
@@ -197,7 +197,8 @@ def instrument_files(recipe: str, spec: dict[str, Any]) -> list[Path]:
     lists which were sent. Text inside a file is never cut."""
     study = str(spec.get("study_id"))
     folder = RAW / study
-    text = (ROOT / "recipes" / f"{recipe}.yaml").read_text()
+    if text is None:
+        text = (ROOT / "recipes" / f"{recipe}.yaml").read_text()
     cited: list[Path] = []
     for m in re.finditer(r"data/raw/([^\s'\"(),;]+?\.(?:qsf|pdf|docx|doc|txt|rtf|md))", text, re.I):
         p = ROOT / "data" / "raw" / m.group(1)
