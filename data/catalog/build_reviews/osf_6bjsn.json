@@ -1,0 +1,92 @@
+{
+ "recipe": "osf_6bjsn",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Nearly all the rendered prose, questions and scale labels could be checked against the QSF text and supplement, but the pie chart, petition card and sorting-task category boxes could not.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "Control-group conditions (both the version ending after Part 1 and the version with follow-up), before the sorting task",
+     "rendered_quote": "We maintain a large database of media statements about a variety of topics, including climate change. Some of these statements, which you might have seen, heard or read about in the media, may have been randomly selected for you to consider.",
+     "instrument_says": "Supplement S1: \"Participants in the control group are asked to complete a simple word sorting task. In all other groups (the intervention groups) a message is presented to help eliminate source attribution biases [3].\" Message [3] is this database text, so the control group did not see it."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "Human causation outcome, midpoint label",
+     "rendered_quote": "4 means \"Climate change is caused about equally by human activities and natural changes in the environment\"",
+     "instrument_says": "Supplement S3: \"4 (Climate change is caused equally by human activities and natural changes in the environment)\", without \"about\"."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "Last belief outcome (\"What do you think: ...\" variant), label for 1",
+     "rendered_quote": "1 means \"I strongly believe that climate change is NOT happening\"",
+     "instrument_says": "Supplement S3: \"1 (I strongly believe climate change is NOT happening)\", without \"that\". The other belief outcomes use this wording."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Control-group sorting task",
+     "rendered_quote": "Categories: Colours, Cookware, Sport.",
+     "instrument_says": "The ControlTask entry gives the instruction and the six items (Purple, Yellow, Pan, Pot, Football, Baseball) but no category names."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Consensus, balanced and inoculation conditions, pie chart",
+     "rendered_quote": "A pie chart: \"97% / of climate scientists have concluded that human-caused climate change is happening\" <image>",
+     "instrument_says": "The ConsensusText entry is blank apart from \"Please read carefully\", and the supplement's Consensus Message is an image not reproduced in the text."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Balanced and inoculation follow-up, misinformation petition card",
+     "rendered_quote": "A statement above a petition card: \"There is no scientific consensus on human-caused climate change / Some people claim that 97% of climate scientists have concluded that human-caused climate change is happening. But this is simply not true.",
+     "instrument_says": "The Misinfo entry shows only \"Please read carefully.\", and the supplement's Misinformation Message is an image not reproduced in the text, so none of the card's wording can be verified."
+    }
+   ]
+  },
+  "usage": {
+   "input": 31477,
+   "output": 2857
+  },
+  "cost_usd": 0.0915
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All five outcome questions and their scale direction, end labels and midpoints could be checked against the instrument and Supplement S3 (the QSF slider entries show no labels), but the slider settings and raw data-file coding are not shown.",
+   "findings": [
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "task 1 (HumanCausation), label for point 4",
+     "rendered_quote": "4 means \"Climate change is caused about equally by human activities and natural changes in the environment\"",
+     "instrument_says": "Supplement S3: \"4 (Climate change is caused equally by human activities and natural changes in the environment)\". The word \"about\" is not there."
+    },
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "task 2 (PSC), end labels",
+     "rendered_quote": "0 means \"0% of climate scientists think human-caused climate change is happening\" and 100 means \"100% of climate scientists think human-caused climate change is happening\"",
+     "instrument_says": "Supplement S3: \"ranging from 0% of climate scientists think that human-caused climate change is happening to 100%.\" The full wording of the 100 label is not given (it is extrapolated here), and the 0 label includes \"that\"."
+    },
+    {
+     "kind": "position_reference",
+     "severity": "low",
+     "where": "task 0 (Belief)",
+     "rendered_quote": "Please use the slider bar below to indicate your answer.",
+     "instrument_says": "BeliefInCC-1 has this sentence because a slider was displayed on screen. The rendered text has no slider and asks for an integer."
+    }
+   ]
+  },
+  "usage": {
+   "input": 28699,
+   "output": 1172
+  },
+  "cost_usd": 0.0691
+ }
+}
