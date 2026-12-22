@@ -218,13 +218,15 @@ notes: >
   code on any of the 13 items (checked each item's observed values and label
   set).
 
-  QW5 (expected salary) is a 5-band ordinal, handled the zrwjp way: codes 1-5
-  already match the band order, response_recode maps each to its band's lower
-  bound ($40,000 / $55,000 / $70,000 / $85,000 / $100,000); Scale carries the
-  bottom and top band's full range as min_label/max_label, matching all five
-  bands documented inline. No band-parsing ambiguity here (unlike zrwjp's
-  comma bug) — these are round-number bands with no internal commas to
-  mis-parse.
+  QW5 (expected salary) is a 5-band ordinal. FIXED 22 DEC 2026 (corpus audit):
+  earlier builds copied zrwjp's old approach, recoding each band to its lower
+  bound and asking for "an integer from 40000 to 100000", a range no respondent
+  was offered, while the stem's "as follows" pointed at bands the row never
+  listed. Now codes 1-5 are kept as the instrument's own band codes (identity
+  recode), all five band labels follow the stem word-for-word ("1 means ..."),
+  and the ends are the first and last bands, so it is typed ordinal_scale.
+  QW5's codes now coincide with SocSci210's for that item; (2) above describes
+  the earlier dollar coding and stays as history.
 
 
   PERSONA
@@ -634,24 +636,21 @@ outcomes:
     task_num: 3
     question: "How likely would you be to recommend this candidate for the promotion track upon hire?"
     scale: {min: 1, max: 7, min_label: "Not at all likely", max_label: "Extremely likely"}
+  # Kept as the instrument's five bands (audit 22 Dec 2026): identity codes, every
+  # band listed word-for-word after the stem, which says the range is "as follows".
   - var: QW5
     task_num: 4
     question: >-
       This company has a set salary range for this position, which is as
       follows, but the exact salary will be decided after reviewing the
       candidate's file. What more specific salary range would you expect for
-      this candidate?
+      this candidate? 1 means "$40,000-$54,999"; 2 means "$55,000-$69,999"; 3 means "$70,000-$84,999"; 4 means "$85,000-$99,999"; 5 means "$100,000-$114,999".
     scale:
-      min: 40000
-      max: 100000
+      min: 1
+      max: 5
       min_label: "$40,000-$54,999"
       max_label: "$100,000-$114,999"
-    response_recode:
-      1: 40000   # $40,000-$54,999
-      2: 55000   # $55,000-$69,999
-      3: 70000   # $70,000-$84,999
-      4: 85000   # $85,000-$99,999
-      5: 100000  # $100,000-$114,999
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5}
   - var: QC1
     task_num: 5
     question: "Please indicate how accurately you believe the following trait describes the candidate: Organized."
@@ -695,7 +694,7 @@ outcomes:
     question: "On a scale of 1 to 7, how feminine would you describe this job candidate?"
     scale: {min: 1, max: 7, min_label: "Not at all feminine", max_label: "Extremely feminine"}
 
-# 1-7 identity, used by QW1-4/QC1-4/QC5-8; QW5 overrides with its own band map.
+# 1-7 identity, used by QW1-4/QC1-4/QC5-8; QW5 overrides with its own 1-5 identity map.
 response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
 missing_codes: [-1]
 

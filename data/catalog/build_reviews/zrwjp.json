@@ -4,68 +4,46 @@
  "verdict": "FAIL",
  "instrument_fidelity": {
   "result": {
-   "coverage": "All four rendered texts (two conditions, two outcomes) could be checked against the questionnaire; the respondent-specific wage figure is computed at runtime and does not appear in any rendered text.",
+   "coverage": "All rendered text (2 conditions, 2 outcomes) could be checked against the instrument; the outcome questions and their 17 options match Q5 and Q6.",
    "findings": [
     {
-     "kind": "contradiction",
-     "severity": "high",
-     "where": "Outcome 1 answer instruction (Q5)",
-     "rendered_quote": "Only return an integer from 0 to 2500 where 0 means \"$0\" and 2500 means \"more than $2,500\", nothing else.",
-     "instrument_says": "Q5 is a single-choice list of 17 categories coded 1 to 17: \"$0 1\", \"$1 - $20 2\", ... \"$1,001-$2,500 16\", \"More than $2500 17\". It is not an open integer dollar amount from 0 to 2500."
-    },
-    {
-     "kind": "contradiction",
-     "severity": "high",
-     "where": "Outcome 2 answer instruction (Q6)",
-     "rendered_quote": "Only return an integer from 0 to 3000 where 0 means \"0 minutes\" and 3000 means \"50 hours or more\", nothing else.",
-     "instrument_says": "Q6 is a single-choice list of 17 categories coded 1 to 17: \"0 minutes 1\", \"1-4 minutes 2\", ... \"40-49 hours 16\", \"50 hours or more 17\". It is not an integer number of minutes from 0 to 3000."
+     "kind": "added_words",
+     "severity": "medium",
+     "where": "Conditions 1 and 2",
+     "rendered_quote": "You were asked how many hours you work each week, how many weeks you work each year, and how much you earn per year before taxes.",
+     "instrument_says": "This is a builder paraphrase, not the fielded wording. Q3a: \"Please think about how many hours you work on average each week, and enter this number in the space below.\" Q3b: \"How many weeks do you work on average each year?\" Q3c: \"How much do you earn per year before taxes and other deductions?  For example, if you earn $30,000 each year before taxes, please enter “30000” below.\" The paraphrase drops \"on average\", \"and other deductions\" and the $30,000 example."
     },
     {
      "kind": "omission",
      "severity": "medium",
-     "where": "Conditions 1 and 2, description of Q4",
-     "rendered_quote": "to name one task you dislike and would like to outsource",
-     "instrument_says": "Q4: \"If you could outsource one task that you dislike spending time doing that you are not already outsourcing to others, what task would this be? (E.g., household chores, shopping)?\" The rendering drops the restriction \"that you are not already outsourcing to others\" and the examples."
+     "where": "Conditions 1 and 2, task question (Q4)",
+     "rendered_quote": "name one task you dislike and would like to outsource",
+     "instrument_says": "Q4: \"If you could outsource one task that you dislike spending time doing that you are not already outsourcing to others, what task would this be? (E.g., household chores, shopping)?\" The rendering drops the restriction \"that you are not already outsourcing to others\" and the examples, and recasts the hypothetical \"If you could outsource\" as a task you \"would like to outsource\"."
     },
     {
      "kind": "added_words",
-     "severity": "medium",
-     "where": "Conditions 1 and 2, description of Q3a-Q4 and Q5-Q6",
-     "rendered_quote": "You were asked how many hours you work each week, how many weeks you work each year, and how much you earn per year before taxes.",
-     "instrument_says": "Respondents saw different wording: \"Please think about how many hours you work on average each week, and enter this number in the space below.\", \"How many weeks do you work on average each year?\" and \"How much do you earn per year before taxes and other deductions? For example, if you earn $30,000 each year before taxes, please enter “30000” below.\" The rendering is a paraphrase that drops \"on average\" and \"and other deductions\"."
+     "severity": "low",
+     "where": "Conditions 1 and 2, cost and time questions (Q5, Q6)",
+     "rendered_quote": "to estimate what outsourcing it would cost and save you",
+     "instrument_says": "This is a paraphrase of Q5, \"How much money per month do you think it would cost to outsource this task to others?\", and Q6, \"How much time per month would outsourcing this task to others save you?\" It drops \"per month\" and does not say that the saving asked about is time."
     }
    ]
   },
   "usage": {
-   "input": 4824,
-   "output": 1507
+   "input": 5249,
+   "output": 1338
   },
-  "cost_usd": 0.0247
+  "cost_usd": 0.0239
  },
  "response_coding": {
   "result": {
-   "coverage": "I checked both rendered questions, their scales, endpoint labels, recodes and code distributions against Q5 and Q6; the instrument shows response codes 1-17 but no non-answer codes, so the dropping of -1 is not checkable.",
-   "findings": [
-    {
-     "kind": "added_words",
-     "severity": "high",
-     "where": "task 0 (Q5): answer instruction, scale and response_recode",
-     "rendered_quote": "Only return an integer from 0 to 2500 where 0 means \"$0\" and 2500 means \"more than $2,500\"",
-     "instrument_says": "Q5 is a single-punch question with 17 ordered bands, not an open dollar amount: \"$0 1\", \"$1 - $20 2\", \"$21-$40 3\" ... \"$1,001-$2,500 16\", \"More than $2500 17\". The recode replaces each band with its lower bound (0, 1, 21 ... 1001) and the open top band with 2500, which is also the upper bound of band 16. The instrument offers no 0-2500 integer range or these point amounts."
-    },
-    {
-     "kind": "added_words",
-     "severity": "high",
-     "where": "task 1 (Q6): answer instruction, scale and response_recode",
-     "rendered_quote": "Only return an integer from 0 to 3000 where 0 means \"0 minutes\" and 3000 means \"50 hours or more\"",
-     "instrument_says": "Q6 is a single-punch question with 17 ordered bands, not an open number of minutes: \"0 minutes 1\", \"1-4 minutes 2\", \"5-9 minutes 3\" ... \"1-3 hours 7\", \"4-6 hours 8\" ... \"40-49 hours 16\", \"50 hours or more 17\". The recode converts each band to its lower bound in minutes (0, 1, 5 ... 60, 240 ... 3000). The instrument offers no 0-3000 integer range or these point values."
-    }
-   ]
+   "coverage": "Both rendered outcomes (Q5 and Q6) could be checked in full against the instrument: question wording, all 17 codes and band labels, code order, endpoint labels and the range of observed codes all match, though the respondents' data-file codebook was not supplied beyond the instrument.",
+   "findings": []
   },
   "usage": {
-   "input": 5291,
-   "output": 1494
+   "input": 6130,
+   "output": 533
   },
-  "cost_usd": 0.0255
+  "cost_usd": 0.0176
  }
 }

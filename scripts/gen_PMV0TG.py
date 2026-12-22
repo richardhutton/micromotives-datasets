@@ -45,7 +45,7 @@ the UK data's set of distinct strings for each of the 5 attributes equals
 EXACTLY `ATTR_LEVELS` below, so the numbering is total and uncontested.
 
     uv run python scripts/gen_PMV0TG.py --check   # agree with the recipe?
-    uv run python scripts/gen_PMV0TG.py --write   # regenerate wide CSV + arms/outcomes
+    uv run python scripts/gen_PMV0TG.py --write   # regenerate wide CSV + shared text/arms/outcomes
 """
 
 from __future__ import annotations
@@ -225,6 +225,46 @@ def build_arms(wide: pd.DataFrame) -> list[dict[str, Any]]:
     return arms
 
 
+# The text every round shares, word-for-word from uk_survey.txt (fixed by the corpus
+# audit, 22 Dec 2026; earlier builds composed a summary of it). Q4.1 (lines 219-244),
+# shown once before the eight rounds, then Q5.1 (lines 249-262), shown above the
+# Person A / Person B table on every round's screen. The only words left out are
+# Q4.1's two sentences of screen navigation, "In the next screens you will be shown
+# two individuals (Person A and Person B) who have different characteristics that
+# are related to COVID-19. When each screen comes up, you will be asked to choose the
+# person (Person A or Person B) who should get the COVID-19 vaccine immediately."
+# (CONVENTIONS, "Sequence signposting": survey mechanics are dropped). What they say
+# about the task is said again, in the instrument's words, by the sentences kept.
+SHARED_CONTEXT = "\n\n".join(
+    [
+        "Across the world, COVID-19 has infected tens of millions, killed more than one "
+        "million and resulted in loss of jobs, school closures and overall economic loss.",
+        "A vaccination would prevent people from getting affected by the virus. It is like "
+        "the flu vaccine: Some people who get the vaccine could still get COVID-19 because "
+        "it is not 100% effective; the protection could last a few months or for years; and "
+        "it could have side effects.",
+        "Once a reliable COVID-19 vaccine is available, health officials will give some "
+        "individuals priority over others. Some individuals will get the COVID-19 vaccine "
+        "immediately and other individuals will have lower priority. We are interested in "
+        "your opinion about these decisions. You will be provided with five characteristics "
+        "for each individual, Person A and Person B. These five characteristics are the "
+        "following: if infected, the person’s risk of COVID-19 related death compared "
+        "to an average person, the person's risk of catching and transmitting the COVID-19 "
+        "virus, the income level of the person, the occupation status of the individual, "
+        "and the age category of the person. We would like you to indicate which of the two "
+        "persons (Person A or Person B) should have priority and receive the vaccine "
+        "immediately.",
+        "There are no wrong or right answers.",
+        "As you can see each of the persons (Person A and Person B) differs on our five "
+        "characteristics: risk of COVID-19 related death, risk of catching and transmitting "
+        "the COVID-19 virus, income level, occupation status, and age category.",
+        "This vaccine could be given to one of these persons (Person A or Person B) "
+        "immediately. Please indicate the person you think should get the vaccine "
+        "immediately.",
+    ]
+)
+
+
 _CHOICE_Q = (
     "Which of the Persons do you think should get the vaccine immediately? Select one of them. "
     '1 means "Person A"; 2 means "Person B".'
@@ -268,6 +308,7 @@ def main() -> int:
         WIDE.parent.mkdir(parents=True, exist_ok=True)
         wide.to_csv(WIDE, index=False)
         print(f"wrote {WIDE.relative_to(REPO)} ({wide.shape[0]} x {wide.shape[1]})")
+        recipe["condition"]["shared_context"] = SHARED_CONTEXT
         recipe["condition"]["arms"] = generated_arms
         recipe["outcomes"] = generated_outcomes
         RECIPE.write_text(yaml.safe_dump(recipe, sort_keys=False, allow_unicode=True, width=100))
@@ -293,6 +334,9 @@ def main() -> int:
     if generated_outcomes != current_outcomes:
         ok = False
         print("OUTCOMES DIFFER")
+    if recipe.get("condition", {}).get("shared_context") != SHARED_CONTEXT:
+        ok = False
+        print("SHARED_CONTEXT DIFFERS")
     if ok:
         print("IDENTICAL — the recipe and wide CSV are exactly what this file derives")
         return 0

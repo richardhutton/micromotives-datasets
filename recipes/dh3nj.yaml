@@ -9,11 +9,19 @@ notes: "TESS 036 (Calarco). A 2 x 3 x 2 between-subjects vignette design (12 cel
   \ / heavy (two glasses)\n  doctor_warning - absent / present (she recalls her doctor's advice)\n\
   \nArm texts composed from the verbatim VIGNETTE VERSION blocks in\n'[8041.033.035.036] TESS Combined_v10clean.txt'\
   \ (lines 525-570). The source\nvignettes are themselves templated - one frame with three slots -\
-  \ so composing\nfrom the verified fragments mirrors how the instrument was built.\n\nQ7 and Q8 quote\
-  \ the drinking level inline ('Megan's decision to [drink only\nwater/sip one glass of wine/finish\
-  \ two glasses of wine]'). The condition text\nalready states what she drank, so the questions refer\
-  \ to 'Megan's decision'\nwithout the insert - unambiguous, and it avoids needing per-arm-per-outcome\n\
-  wording.\n\nJev flagged CALARCO_VIGNETTE as the assignment variable at confidence 0.80\nafter the\
+  \ so composing\nfrom the verified fragments mirrors how the instrument was built.\n\nFIXED 22 DEC 2026 (corpus audit). Q7 and Q8 now carry the fielded wording\
+  \ word-for-word: Q7 keeps its balancing preamble ('Some people think going to bars\
+  \ and drinking alcohol is okay for a pregnant woman. Others think it is a bad idea.\
+  \ In the particular case of Megan, what do you think?'), and both questions keep\
+  \ the piped phrase 'Megan's decision to [drink only water / sip one glass of wine /\
+  \ finish two glasses of wine]', set per arm by arm items following the\
+  \ questionnaire's IF P_CALARCO lists (1,2,7,8 / 3,4,9,10 / 5,6,11,12). Earlier\
+  \ builds dropped the preamble and replaced the phrase with a bare 'decision'. The\
+  \ scale stays 5 points: the fielded questionnaire (lines 576-591) and the .sav value\
+  \ labels both give five options, 1 Strongly approve/agree to 5 Strongly\
+  \ disapprove/disagree, with 77/98/99 as non-answers; the '7 responses' an audit\
+  \ quoted comes from the project description, which is not the fielded instrument.\
+  \ End labels now keep the instrument's capital letter.\n\nJev flagged CALARCO_VIGNETTE as the assignment variable at confidence 0.80\nafter the\
   \ option list was widened; an earlier keyword shortlist had excluded\nit and produced a confident\
   \ wrong answer (BLOCKORDER2 at 0.99).\n\nRuled 27 Nov 2026 (rich): HHSIZE code 6 is the AmeriSpeak top code, six or more (of the 287 respondents coded 6, 154 have more than six members by HH01..HH18OV), so it is rewritten to read \"6 or more\", never \"6\"."
 condition:
@@ -33,9 +41,16 @@ condition:
       doctor_warning: absent
     text: Megan is a 27-year-old lawyer. One Friday, after a long day at the office, a few of Megan's
       co-workers invite her to join them at a nearby bar for drinks. Megan is seven months pregnant
-      with her first child - but she agrees to tag along. At the bar, Megan and her colleagues swap
+      with her first child - but she agrees to tag along. At the bar, Meagan and her colleagues swap
       stories and talk about possible names for Megan's baby. While chatting, Megan drinks only water.
       After about an hour, Megan's husband comes to pick her up and drive her home.
+    items:
+      0:
+        outcome_question: >-
+          Some people think going to bars and drinking alcohol is okay for a pregnant woman. Others think it is a bad idea. In the particular case of Megan, what do you think? To what extent do you approve or disapprove of Megan's decision to drink only water at the bar?
+      1:
+        outcome_question: >-
+          Do you think that Megan's decision to drink only water will cause harm to her baby?
   - raw: 2
     condition_num: 1
     factors:
@@ -48,6 +63,13 @@ condition:
       - but she agrees to tag along. At the bar, Megan and her colleagues swap stories and talk about
       possible names for Megan's baby. While chatting, Megan drinks only water. After about an hour,
       Megan's husband comes to pick her up and drive her home.
+    items:
+      0:
+        outcome_question: >-
+          Some people think going to bars and drinking alcohol is okay for a pregnant woman. Others think it is a bad idea. In the particular case of Megan, what do you think? To what extent do you approve or disapprove of Megan's decision to drink only water at the bar?
+      1:
+        outcome_question: >-
+          Do you think that Megan's decision to drink only water will cause harm to her baby?
   - raw: 3
     condition_num: 2
     factors:
@@ -59,6 +81,13 @@ condition:
       with her first child - but she agrees to tag along. At the bar, Megan and her colleagues swap
       stories and talk about possible names for Megan's baby. While chatting, Megan sips one glass
       of wine. After about an hour, Megan's husband comes to pick her up and drive her home.
+    items:
+      0:
+        outcome_question: >-
+          Some people think going to bars and drinking alcohol is okay for a pregnant woman. Others think it is a bad idea. In the particular case of Megan, what do you think? To what extent do you approve or disapprove of Megan's decision to sip one glass of wine at the bar?
+      1:
+        outcome_question: >-
+          Do you think that Megan's decision to sip one glass of wine will cause harm to her baby?
   - raw: 4
     condition_num: 3
     factors:
@@ -71,6 +100,13 @@ condition:
       - but she agrees to tag along. At the bar, Megan and her colleagues swap stories and talk about
       possible names for Megan's baby. While chatting, Megan sips one glass of wine. After about an
       hour, Megan's husband comes to pick her up and drive her home.
+    items:
+      0:
+        outcome_question: >-
+          Some people think going to bars and drinking alcohol is okay for a pregnant woman. Others think it is a bad idea. In the particular case of Megan, what do you think? To what extent do you approve or disapprove of Megan's decision to sip one glass of wine at the bar?
+      1:
+        outcome_question: >-
+          Do you think that Megan's decision to sip one glass of wine will cause harm to her baby?
   - raw: 5
     condition_num: 4
     factors:
@@ -82,6 +118,13 @@ condition:
       with her first child - but she agrees to tag along. At the bar, Megan and her colleagues swap
       stories and talk about possible names for Megan's baby. While chatting, Megan finishes two glasses
       of wine. After about an hour, Megan's husband comes to pick her up and drive her home.
+    items:
+      0:
+        outcome_question: >-
+          Some people think going to bars and drinking alcohol is okay for a pregnant woman. Others think it is a bad idea. In the particular case of Megan, what do you think? To what extent do you approve or disapprove of Megan's decision to finish two glasses of wine at the bar?
+      1:
+        outcome_question: >-
+          Do you think that Megan's decision to finish two glasses of wine will cause harm to her baby?
   - raw: 6
     condition_num: 5
     factors:
@@ -94,6 +137,13 @@ condition:
       - but she agrees to tag along. At the bar, Megan and her colleagues swap stories and talk about
       possible names for Megan's baby. While chatting, Megan finishes two glasses of wine. After about
       an hour, Megan's husband comes to pick her up and drive her home.
+    items:
+      0:
+        outcome_question: >-
+          Some people think going to bars and drinking alcohol is okay for a pregnant woman. Others think it is a bad idea. In the particular case of Megan, what do you think? To what extent do you approve or disapprove of Megan's decision to finish two glasses of wine at the bar?
+      1:
+        outcome_question: >-
+          Do you think that Megan's decision to finish two glasses of wine will cause harm to her baby?
   - raw: 7
     condition_num: 6
     factors:
@@ -105,6 +155,13 @@ condition:
       months pregnant with her first child - but she agrees to tag along. At the bar, Megan and her
       co-workers swap stories and talk about possible names for Megan's baby. While chatting, Megan
       drinks only water. After about an hour, Megan's husband comes to pick her up and drive her home.
+    items:
+      0:
+        outcome_question: >-
+          Some people think going to bars and drinking alcohol is okay for a pregnant woman. Others think it is a bad idea. In the particular case of Megan, what do you think? To what extent do you approve or disapprove of Megan's decision to drink only water at the bar?
+      1:
+        outcome_question: >-
+          Do you think that Megan's decision to drink only water will cause harm to her baby?
   - raw: 8
     condition_num: 7
     factors:
@@ -117,6 +174,13 @@ condition:
       should avoid alcohol - but she agrees to tag along. At the bar, Megan and her co-workers swap
       stories and talk about possible names for Megan's baby. While chatting, Megan drinks only water.
       After about an hour, Megan's husband comes to pick her up and drive her home.
+    items:
+      0:
+        outcome_question: >-
+          Some people think going to bars and drinking alcohol is okay for a pregnant woman. Others think it is a bad idea. In the particular case of Megan, what do you think? To what extent do you approve or disapprove of Megan's decision to drink only water at the bar?
+      1:
+        outcome_question: >-
+          Do you think that Megan's decision to drink only water will cause harm to her baby?
   - raw: 9
     condition_num: 8
     factors:
@@ -129,6 +193,13 @@ condition:
       co-workers swap stories and talk about possible names for Megan's baby. While chatting, Megan
       sips one glass of wine. After about an hour, Megan's husband comes to pick her up and drive
       her home.
+    items:
+      0:
+        outcome_question: >-
+          Some people think going to bars and drinking alcohol is okay for a pregnant woman. Others think it is a bad idea. In the particular case of Megan, what do you think? To what extent do you approve or disapprove of Megan's decision to sip one glass of wine at the bar?
+      1:
+        outcome_question: >-
+          Do you think that Megan's decision to sip one glass of wine will cause harm to her baby?
   - raw: 10
     condition_num: 9
     factors:
@@ -141,6 +212,13 @@ condition:
       should avoid alcohol - but she agrees to tag along. At the bar, Megan and her co-workers swap
       stories and talk about possible names for Megan's baby. While chatting, Megan sips one glass
       of wine. After about an hour, Megan's husband comes to pick her up and drive her home.
+    items:
+      0:
+        outcome_question: >-
+          Some people think going to bars and drinking alcohol is okay for a pregnant woman. Others think it is a bad idea. In the particular case of Megan, what do you think? To what extent do you approve or disapprove of Megan's decision to sip one glass of wine at the bar?
+      1:
+        outcome_question: >-
+          Do you think that Megan's decision to sip one glass of wine will cause harm to her baby?
   - raw: 11
     condition_num: 10
     factors:
@@ -153,6 +231,13 @@ condition:
       co-workers swap stories and talk about possible names for Megan's baby. While chatting, Megan
       finishes two glasses of wine. After about an hour, Megan's husband comes to pick her up and
       drive her home.
+    items:
+      0:
+        outcome_question: >-
+          Some people think going to bars and drinking alcohol is okay for a pregnant woman. Others think it is a bad idea. In the particular case of Megan, what do you think? To what extent do you approve or disapprove of Megan's decision to finish two glasses of wine at the bar?
+      1:
+        outcome_question: >-
+          Do you think that Megan's decision to finish two glasses of wine will cause harm to her baby?
   - raw: 12
     condition_num: 11
     factors:
@@ -161,27 +246,37 @@ condition:
       doctor_warning: present
     text: Megan is a 27-year-old cashier at a supermarket. One Friday, after a long day at the store,
       a few of Megan's co-workers invite her to join them at a nearby bar for drinks. Megan is seven
-      months pregnant with her first child, and she recalls her doctor saying that pregnant women
+      months pregnant with her first child, and she recalls her doctor staying that pregnant women
       should avoid alcohol - but she agrees to tag along. At the bar, Megan and her co-workers swap
       stories and talk about possible names for Megan's baby. While chatting, Megan finishes two glasses
       of wine. After about an hour, Megan's husband comes to pick her up and drive her home.
+    items:
+      0:
+        outcome_question: >-
+          Some people think going to bars and drinking alcohol is okay for a pregnant woman. Others think it is a bad idea. In the particular case of Megan, what do you think? To what extent do you approve or disapprove of Megan's decision to finish two glasses of wine at the bar?
+      1:
+        outcome_question: >-
+          Do you think that Megan's decision to finish two glasses of wine will cause harm to her baby?
 outcomes:
+# Every arm overrides both questions (arm `items`) with the drinking phrase the
+# instrument piped in for its vignette; the text here is the water arms' wording.
 - var: Q7
   task_num: 0
-  question: To what extent do you approve or disapprove of Megan's decision at the bar?
+  question: >-
+    Some people think going to bars and drinking alcohol is okay for a pregnant woman. Others think it is a bad idea. In the particular case of Megan, what do you think? To what extent do you approve or disapprove of Megan's decision to drink only water at the bar?
   scale:
     min: 1
     max: 5
-    min_label: strongly approve
-    max_label: strongly disapprove
+    min_label: Strongly approve
+    max_label: Strongly disapprove
 - var: Q8
   task_num: 1
-  question: Do you think that Megan's decision will cause harm to her baby?
+  question: Do you think that Megan's decision to drink only water will cause harm to her baby?
   scale:
     min: 1
     max: 5
-    min_label: strongly agree
-    max_label: strongly disagree
+    min_label: Strongly agree
+    max_label: Strongly disagree
 response_recode:
   1: 1
   2: 2

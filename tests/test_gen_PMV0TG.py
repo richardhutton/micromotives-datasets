@@ -142,3 +142,28 @@ def test_no_per_respondent_attribute_order_column_exists() -> None:
         f"missing={expected - set(df.columns)} — re-read the attribute-order "
         "evidence in recipes/PMV0TG.yaml's notes before assuming it still holds"
     )
+
+
+def test_shared_text_is_the_instruments_own_words() -> None:
+    """The shared text is Q4.1 and Q5.1 word-for-word (corpus audit, 22 Dec 2026).
+
+    Earlier builds carried our own summary of them, which dropped Q4.1's opening on
+    infections and deaths and on the vaccine's efficacy, duration and side effects.
+    Only the two sentences of screen navigation may be left out.
+    """
+    gen = _generator()
+    shared = yaml.safe_load(RECIPE.read_text())["condition"]["shared_context"]
+    assert shared == gen.SHARED_CONTEXT
+    for kept in (
+        "Across the world, COVID-19 has infected tens of millions",
+        "it is not 100% effective; the protection could last a few months or for years; "
+        "and it could have side effects.",
+        "We are interested in your opinion about these decisions.",
+        "There are no wrong or right answers.",
+        "As you can see each of the persons (Person A and Person B) differs",
+    ):
+        assert kept in shared, kept
+    for dropped in ("In the next screens", "When each screen comes up"):
+        assert dropped not in shared
+    # The composed summary's own words, which the instrument never used.
+    assert "who differ on five characteristics" not in shared

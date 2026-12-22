@@ -5,9 +5,9 @@ data_file: TESS3_180_Whillans_Client.sav
 licence: >-
   none stated on the OSF deposit (checked via the OSF API, 2026-10-01: node_license null, no license relationship). TESS archived its post-2009 projects through the Roper Center and its own site states no reuse terms; TESS has since suspended operations. So there is no explicit grant of redistribution rights for this deposit, and none should be assumed.
 
-# Task 0 (cost in dollars) matches SocSci210 exactly. Task 1 (time saved) does
-# NOT, deliberately — see `notes`. Since one task diverges by design, a whole-study
-# numeric crosscheck would report a false failure.
+# Neither task is on SocSci210's scale: since 22 Dec 2026 both keep the instrument's
+# 17 band codes, where SocSci210 recoded to amounts (and erred, see `notes`). A
+# numeric crosscheck against it would report a false failure.
 comparable_to_socsci210: false
 
 notes: >
@@ -45,8 +45,15 @@ notes: >
          "monthly hours saved" — a 60x error on sub-hour bands, and the two groups
          become indistinguishable.
 
-     We express dollars as the band's lower bound, and ALL time in MINUTES, which is
-     monotonic and collision-free.
+  3. FIXED 22 DEC 2026 (corpus audit): both outcomes are now kept as the 17 bands the
+     instrument offered. Earlier builds recoded each band to its lower bound (dollars
+     0-2500, minutes 0-3000), which put a numeric range in the instruction that no
+     respondent was offered and made "$1,001-$2,500" read as exactly 1001. Now codes
+     1-17 are identity-coded, each band's label is listed word-for-word in the question
+     ("1 means ..."; the labels are the questionnaire's and the .sav's own, typography
+     included), and the ends are the first and last bands. A 17-point ordered scale is
+     typed wide_numeric by Scale.outcome_type (12 points or more); no recipe field can
+     override that.
 
 condition:
   source_var: XTESS180
@@ -72,62 +79,30 @@ condition:
         outsourcing it would cost and save you.
 
 outcomes:
-  # Banded dollars -> the lower bound of each band (matches SocSci210).
+  # Both answers are single choices from 17 bands (questionnaire Q5, Q6; the .sav codes
+  # them 1-17 with the same labels). Kept as bands: identity codes, every band label
+  # listed word-for-word in the question. Audit 22 Dec 2026 (see notes).
   - var: Q5
     task_num: 0
-    question: "How much money per month do you think it would cost to outsource this task to others?"
+    question: >-
+      How much money per month do you think it would cost to outsource this task to others? 1 means "$0"; 2 means "$1 - $20"; 3 means "$21-$40"; 4 means "$41-$60"; 5 means "$61-$80"; 6 means "$81-$100"; 7 means "$101-$200"; 8 means "$201-$300"; 9 means "$301-$400"; 10 means "$401-$500"; 11 means "$501-$600"; 12 means "$601-$700"; 13 means "$701-$800"; 14 means "$801-$900"; 15 means "$901-$1000"; 16 means "$1,001-$2,500"; 17 means "More than $2500".
     scale:
-      min: 0
-      max: 2500
+      min: 1
+      max: 17
       min_label: "$0"
-      max_label: "more than $2,500"
-    response_recode:
-      1: 0        # $0
-      2: 1        # $1-$20
-      3: 21       # $21-$40
-      4: 41       # $41-$60
-      5: 61       # $61-$80
-      6: 81       # $81-$100
-      7: 101      # $101-$200
-      8: 201      # $201-$300
-      9: 301      # $301-$400
-      10: 401     # $401-$500
-      11: 501     # $501-$600
-      12: 601     # $601-$700
-      13: 701     # $701-$800
-      14: 801     # $801-$900
-      15: 901     # $901-$1,000
-      16: 1001    # $1,001-$2,500
-      17: 2500    # more than $2,500
+      max_label: "More than $2500"
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17}
 
-  # Banded time -> the lower bound of each band, expressed consistently in MINUTES.
-  # This is where we deliberately differ from SocSci210 (see notes).
   - var: Q6
     task_num: 1
-    question: "How much time per month would outsourcing this task to others save you?"
+    question: >-
+      How much time per month would outsourcing this task to others save you? 1 means "0 minutes"; 2 means "1-4 minutes"; 3 means "5-9 minutes"; 4 means "10-19 minutes"; 5 means "20-39 minutes"; 6 means "40-59 minutes"; 7 means "1-3 hours"; 8 means "4-6 hours"; 9 means "7-9 hours"; 10 means "10-12 hours"; 11 means "13-15 hours"; 12 means "16-18 hours"; 13 means "19-21 hours"; 14 means "22-29 hours"; 15 means "30-39 hours"; 16 means "40-49 hours"; 17 means "50 hours or more".
     scale:
-      min: 0
-      max: 3000
+      min: 1
+      max: 17
       min_label: "0 minutes"
       max_label: "50 hours or more"
-    response_recode:
-      1: 0        # 0 minutes
-      2: 1        # 1-4 minutes
-      3: 5        # 5-9 minutes
-      4: 10       # 10-19 minutes
-      5: 20       # 20-39 minutes
-      6: 40       # 40-59 minutes
-      7: 60       # 1-3 hours
-      8: 240      # 4-6 hours
-      9: 420      # 7-9 hours
-      10: 600     # 10-12 hours
-      11: 780     # 13-15 hours
-      12: 960     # 16-18 hours
-      13: 1140    # 19-21 hours
-      14: 1320    # 22-29 hours
-      15: 1800    # 30-39 hours
-      16: 2400    # 40-49 hours
-      17: 3000    # 50 hours or more
+    response_recode: {1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7, 8: 8, 9: 9, 10: 10, 11: 11, 12: 12, 13: 13, 14: 14, 15: 15, 16: 16, 17: 17}
 
 # Study-level fallback; both outcomes override it.
 response_recode: {1: 1}

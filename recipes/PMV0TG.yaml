@@ -122,27 +122,28 @@ notes: "Duch, Fuentes Becerra, Gonzalez Magnolfi, Robinson, Higuera Ruiz, Roope,
   \ household size, region, employment,\nsocial grade or party id in this file  -  consistent with every\
   \ other\nCANDOUR-family deposit and most UK Dataverse deposits read so far.\n\n\nWORDS WE ADDED, AND\
   \ WHY  -  docs/CONVENTIONS.md \"Narrating what the respondent\ndid\" / EFXNLX precedent\n\n`shared_context`\
-  \ below is COMPOSED, not quoted verbatim, from `uk_survey.txt`\nlines 229-245 (Q4.1) and 249-256 (Q5.1)\
-  \  -  every fact in it is the\ninstrument's own, restated to remove survey MECHANICS (\"In the next\
-  \ screens\nyou will be shown...\", \"When each screen comes up...\") per\ndocs/CONVENTIONS.md's \"Sequence\
-  \ signposting\" ruling (the same ruling that\ndrops \"on the following pages you will see 8 different\
-  \ scenarios\"  -  a row\ncannot say where it sat in a sequence, and describing the instrument's\nstructure\
-  \ is not something the row format reproduces). What remains is true\nfor every respondent regardless\
-  \ of round, carries no number and no sequence\nposition: the scenario framing (vaccine priority is being\
-  \ decided), the five\ncharacteristics that will differ, and \"there are no wrong or right answers\"\n\
-  (verbatim, Q5.1's own closing line, confirmed identical wording at Q4.1 too).\n\nThe outcome `question`\
-  \ is Q5.3's own wording verbatim (\"Which of the Persons\ndo you think should get the vaccine immediately?\
-  \ Select one of them.\"), plus\none added sentence spelling out the two option labels inline, per `EFXNLX`'s\n\
-  identical treatment of its own binary forced choice (a `nominal` Scale must\nnot carry endpoint labels\
-  \  -  `recipe.py`'s own validator  -  so the options go in\nthe question text instead): '1 means \"\
-  Person A\"; 2 means \"Person B\".'  - \nusing the instrument's own option labels (Q5.3's radio buttons),\
-  \ not a\nparaphrase.\n\nThe condition text's row labels (\"Risk of COVID-19 related death\", etc.) are\n\
-  the instrument's own left-column table text verbatim (uk_survey.txt /\nthe PDF, both identical); the\
-  \ level text for each attribute (\"Moderate (Twice\nthe average risk of COVID-19 death)\", etc.) is\
-  \ `codebook.pdf`'s own text,\nword-for-word identical to the data file's own resolved strings (verified\
-  \ by\n`gen_PMV0TG.py` before numbering them)  -  so no attribute wording was\nretyped from a source\
-  \ that could silently drift from the data.\n\n\nANSWER KEY CHOSEN  -  UNWEIGHTED, NOT WEIGHTED, AND\
-  \ WHY\n\n`conjoint_combined_results_ols.tex` (weighted) and\n`conjoint_combined_results_UNWEIGHTED_ols.tex`\
+  \ below is set by scripts/gen_PMV0TG.py (SHARED_CONTEXT) and is\nthe instrument's own words: Q4.1 (uk_survey.txt\
+  \ lines 219-244, shown once before\nthe eight rounds) and Q5.1 (lines 249-262, shown above the table\
+  \ on every round).\nThe only words left out are Q4.1's two sentences of screen navigation (\"In the\n\
+  next screens you will be shown two individuals (Person A and Person B) who have\ndifferent characteristics\
+  \ that are related to COVID-19. When each screen comes\nup, you will be asked to choose the person (Person\
+  \ A or Person B) who should get\nthe COVID-19 vaccine immediately.\"), per docs/CONVENTIONS.md \"Sequence\n\
+  signposting\"; the sentences kept say the same about the task in the instrument's\nwords. FIXED 22 DEC\
+  \ 2026 (corpus audit): earlier builds carried a COMPOSED summary\nof Q4.1 and Q5.1 that restated it\
+  \ in our words and dropped Q4.1's opening\nparagraphs on infections, deaths and economic loss and on\
+  \ the vaccine's efficacy,\nduration and side effects. We add no words of our own to the shared text.\n\
+  \nThe outcome `question` is Q5.3's own wording verbatim (\"Which of the Persons\ndo you think should\
+  \ get the vaccine immediately? Select one of them.\"), plus\none added sentence spelling out the two\
+  \ option labels inline, per `EFXNLX`'s\nidentical treatment of its own binary forced choice (a `nominal`\
+  \ Scale must\nnot carry endpoint labels  -  `recipe.py`'s own validator  -  so the options go in\nthe\
+  \ question text instead): '1 means \"Person A\"; 2 means \"Person B\".'  - \nusing the instrument's\
+  \ own option labels (Q5.3's radio buttons), not a\nparaphrase.\n\nThe condition text's row labels (\"\
+  Risk of COVID-19 related death\", etc.) are\nthe instrument's own left-column table text verbatim (uk_survey.txt\
+  \ /\nthe PDF, both identical); the level text for each attribute (\"Moderate (Twice\nthe average risk\
+  \ of COVID-19 death)\", etc.) is `codebook.pdf`'s own text,\nword-for-word identical to the data file's\
+  \ own resolved strings (verified by\n`gen_PMV0TG.py` before numbering them)  -  so no attribute wording\
+  \ was\nretyped from a source that could silently drift from the data.\n\n\nANSWER KEY CHOSEN  -  UNWEIGHTED,\
+  \ NOT WEIGHTED, AND WHY\n\n`conjoint_combined_results_ols.tex` (weighted) and\n`conjoint_combined_results_UNWEIGHTED_ols.tex`\
   \ both report a per-country LPM\n(OLS on the forced-choice/`select` indicator) with a UK column, coefficients\n\
   to 2dp with significance stars. The weighted version's caption states\nmodel weights reflect national\
   \ populations (the deposit's own `weights`\ncolumn). `scripts/verify_PMV0TG.py` uses the UNWEIGHTED\
@@ -195,14 +196,36 @@ condition:
   - income_B
   - occupation_B
   - age_category_B
-  shared_context: 'Once a reliable COVID-19 vaccine is available, health officials will give some individuals
-    priority over others: some individuals will get the COVID-19 vaccine immediately and other individuals
-    will have lower priority. You will be shown two individuals, Person A and Person B, who differ on
-    five characteristics related to COVID-19: if infected, their risk of COVID-19 related death compared
-    to an average person; their risk of catching and transmitting the COVID-19 virus; their income level;
-    their occupation status; and their age category. We would like you to indicate which of the two persons,
-    Person A or Person B, should have priority and receive the vaccine immediately. There are no wrong
-    or right answers.'
+  shared_context: 'Across the world, COVID-19 has infected tens of millions, killed more than one million
+    and resulted in loss of jobs, school closures and overall economic loss.
+
+
+    A vaccination would prevent people from getting affected by the virus. It is like the flu vaccine:
+    Some people who get the vaccine could still get COVID-19 because it is not 100% effective; the protection
+    could last a few months or for years; and it could have side effects.
+
+
+    Once a reliable COVID-19 vaccine is available, health officials will give some individuals priority
+    over others. Some individuals will get the COVID-19 vaccine immediately and other individuals will
+    have lower priority. We are interested in your opinion about these decisions. You will be provided
+    with five characteristics for each individual, Person A and Person B. These five characteristics are
+    the following: if infected, the person’s risk of COVID-19 related death compared to an average person,
+    the person''s risk of catching and transmitting the COVID-19 virus, the income level of the person,
+    the occupation status of the individual, and the age category of the person. We would like you to
+    indicate which of the two persons (Person A or Person B) should have priority and receive the vaccine
+    immediately.
+
+
+    There are no wrong or right answers.
+
+
+    As you can see each of the persons (Person A and Person B) differs on our five characteristics: risk
+    of COVID-19 related death, risk of catching and transmitting the COVID-19 virus, income level, occupation
+    status, and age category.
+
+
+    This vaccine could be given to one of these persons (Person A or Person B) immediately. Please indicate
+    the person you think should get the vaccine immediately.'
   considered_and_rejected: {}
   arms:
   - raw_values:

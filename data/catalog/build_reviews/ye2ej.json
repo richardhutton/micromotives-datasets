@@ -1,0 +1,43 @@
+{
+ "recipe": "ye2ej",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The instrument text covers all 12 condition texts and all 15 outcome texts, so all could be checked for wording, though it cannot show which pronoun version of C5/C6 was paired with which condition in the build.",
+   "findings": [
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "Outcomes 12, 13 and 14 (C1-C3 trait items)",
+     "rendered_quote": "Please indicate how accurately you believe the following trait describes the candidate: Capable.",
+     "instrument_says": "The wording is \"For the following questions, please indicate how accurately you believe that each of these traits describes the candidate:\", followed by the grid stem \"This candidate is…\" and the items \"Organized\", \"Capable\", \"Competent\". The build rewrote \"that each of these traits describes\" as \"the following trait describes\" and dropped \"This candidate is…\" (same rewrite for Competent and Organized)."
+    }
+   ]
+  },
+  "usage": {
+   "input": 19055,
+   "output": 1317
+  },
+  "cost_usd": 0.0513
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All 13 rendered outcomes could be checked against the instrument for wording, code direction, endpoint labels and code range (W5's five salary bands match exactly), but only one pronoun version of C5 and C6 is shown, and the data file itself was not provided to verify individual code assignments.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "tasks 9 and 10 (QC5, QC6)",
+     "rendered_quote": "would rearrange her schedule",
+     "instrument_says": "\"[DOV_INSERT3] schedule\", where DOV_INSERT3=his for vignettes 1, 2, 5, 6, 9, 10 and her for vignettes 3, 4, 7, 8, 11, 12; the material shown does not establish whether rows for male candidates are rendered with \"his\"."
+    }
+   ]
+  },
+  "usage": {
+   "input": 12513,
+   "output": 937
+  },
+  "cost_usd": 0.0344
+ }
+}

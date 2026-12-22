@@ -1,0 +1,78 @@
+{
+ "recipe": "dh3nj",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 12 condition texts and 6 outcome texts could be checked against the instrument's 12 vignettes and first two questions, though it gives only the number of response options and their end labels, not the full labelled scale.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "Outcomes 4, 5, 6 (approval question)",
+     "rendered_quote": "Only return an integer from 1 to 5 where 1 means \"Strongly approve\" and 5 means \"Strongly disapprove\", nothing else.",
+     "instrument_says": "[7 responses ranging from “strongly approve” to “strongly disapprove”]"
+    },
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "Outcomes 1, 2, 3 (harm question)",
+     "rendered_quote": "Only return an integer from 1 to 5 where 1 means \"Strongly agree\" and 5 means \"Strongly disagree\", nothing else.",
+     "instrument_says": "[7 responses ranging from “strongly agree” to “strongly disagree”]"
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Condition 12 (high status, light drinking, warning; Vignette Version 4)",
+     "rendered_quote": "While chatting, Megan sips one glass of wine.",
+     "instrument_says": "Vignette Version 4: \"While chatting with her co-workers, Megan sips one glass of wine.\""
+    }
+   ]
+  },
+  "usage": {
+   "input": 9154,
+   "output": 967
+  },
+  "cost_usd": 0.028
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "Both rendered questions, their endpoint labels and direction could be checked against the project description, but it gives no numeric codes, intermediate labels or non-answer codes, so those and the fielded number of points are not checkable.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "task 0 (Q7), scale 1-5",
+     "rendered_quote": "Only return an integer from 1 to 5 where 1 means \"Strongly approve\" and 5 means \"Strongly disapprove\"",
+     "instrument_says": "\"[7 responses ranging from “strongly approve” to “strongly disapprove”]\". The data rows hold only codes 1-5 (2,002 rows, against a planned n=2,000), so the fielded scale may differ from this project description; confirm against the data file's value labels or the final questionnaire."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "task 1 (Q8), scale 1-5",
+     "rendered_quote": "Only return an integer from 1 to 5 where 1 means \"Strongly agree\" and 5 means \"Strongly disagree\"",
+     "instrument_says": "\"[7 responses ranging from “strongly agree” to “strongly disagree”]\". The data rows hold only codes 1-5 (1,999 rows, against a planned n=2,000), so the fielded scale may differ from this project description; confirm against the data file's value labels or the final questionnaire."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "task 0 (Q7), question wording",
+     "rendered_quote": "Megan's decision to drink only water at the bar?",
+     "instrument_says": "\"[drink only water/sip one glass of wine/finish two glasses of wine]\", matched to the vignette: only conditions 1, 2, 7 and 8 see \"drink only water\"; 3, 4, 9 and 10 see \"sip one glass of wine\"; 5, 6, 11 and 12 see \"finish two glasses of wine\". The single rendering covers all 2,002 rows."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "task 1 (Q8), question wording",
+     "rendered_quote": "Megan's decision to drink only water will cause harm to her baby?",
+     "instrument_says": "\"[drink only water/sip one glass of wine/finish two glasses of wine]\", matched to the respondent's vignette; only conditions 1, 2, 7 and 8 see \"drink only water\". The single rendering covers all 1,999 rows."
+    }
+   ]
+  },
+  "usage": {
+   "input": 6348,
+   "output": 1620
+  },
+  "cost_usd": 0.0289
+ }
+}

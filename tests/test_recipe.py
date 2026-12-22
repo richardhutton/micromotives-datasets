@@ -113,23 +113,92 @@ def test_recode_resolution_order_is_arm_then_outcome_then_study(fixture_recipe) 
     assert fixture_recipe.recode_for(arm, outcome) == {1: 200}
 
 
-def test_real_zrwjp_recipe_uses_per_outcome_scales() -> None:
+def test_real_zrwjp_recipe_keeps_the_answer_bands() -> None:
+    """Q5 and Q6 are single choices from 17 bands, kept as bands (audit 22 Dec 2026).
+
+    Earlier builds recoded each band to its lower bound (dollars 0-2500, minutes
+    0-3000), offering a numeric range no respondent saw. Codes must be the
+    instrument's own 1-17, and every band label must be listed in the question.
+    """
     rec = recipe_mod.load(REPO / "recipes" / "zrwjp.yaml")
     dollars, minutes = rec.outcomes[0], rec.outcomes[1]
     assert dollars.var == "Q5" and minutes.var == "Q6"
-    # Dollars: band lower bounds, including the band SocSci210 mis-parsed as 1.
-    assert dollars.response_recode is not None
-    assert dollars.response_recode[16] == 1001
-    # Time: everything in minutes, so sub-hour and hour bands cannot collide.
-    assert minutes.response_recode is not None
-    assert minutes.response_recode[2] == 1  # "1-4 minutes"
-    assert minutes.response_recode[7] == 60  # "1-3 hours"
-    assert minutes.response_recode[2] != minutes.response_recode[7]
-    # Monotonic: a higher band must never mean less time.
-    vals = [minutes.response_recode[b] for b in range(1, 18)]
-    assert vals == sorted(vals)
+    ends = {
+        "Q5": ("$0", "$1,001-$2,500", "More than $2500"),
+        "Q6": ("0 minutes", "40-49 hours", "50 hours or more"),
+    }
+    for out in (dollars, minutes):
+        assert out.scale is not None
+        assert (out.scale.min, out.scale.max) == (1, 17)
+        assert out.response_recode == {i: i for i in range(1, 18)}
+        first, band16, last = ends[out.var]
+        assert (out.scale.min_label, out.scale.max_label) == (first, last)
+        assert f'1 means "{first}"' in out.question
+        assert f'16 means "{band16}"' in out.question
+        assert f'17 means "{last}"' in out.question
+        assert out.scale.outcome_type != "decimal_amount"
     # We knowingly disagree with SocSci210 here.
     assert rec.comparable_to_socsci210 is False
+
+
+def test_real_ye2ej_salary_keeps_its_five_bands() -> None:
+    """QW5 offers five salary bands; they stay bands, all listed (audit 22 Dec 2026).
+
+    It once copied zrwjp's lower-bound recode and asked for "an integer from 40000
+    to 100000", while the stem's "as follows" pointed at bands never shown.
+    """
+    rec = recipe_mod.load(REPO / "recipes" / "ye2ej.yaml")
+    qw5 = next(o for o in rec.outcomes if o.var == "QW5")
+    assert qw5.scale is not None
+    assert (qw5.scale.min, qw5.scale.max) == (1, 5)
+    assert qw5.scale.outcome_type == "ordinal_scale"
+    assert qw5.response_recode == {i: i for i in range(1, 6)}
+    bands = ["$40,000-$54,999", "$55,000-$69,999", "$70,000-$84,999", "$85,000-$99,999"]
+    bands.append("$100,000-$114,999")
+    for i, band in enumerate(bands, 1):
+        assert f'{i} means "{band}"' in qw5.question
+    assert (qw5.scale.min_label, qw5.scale.max_label) == (bands[0], bands[-1])
+
+
+def test_real_dh3nj_questions_keep_the_fielded_wording() -> None:
+    """Q7 keeps its preamble and both questions their per-arm phrase (audit 22 Dec 2026).
+
+    The questionnaire pipes "decision to [drink only water / sip one glass of wine /
+    finish two glasses of wine]" by P_CALARCO (1,2,7,8 / 3,4,9,10 / 5,6,11,12); earlier
+    builds wrote a bare "decision" and dropped Q7's opening sentences. The scale is the
+    fielded five points, not the project description's seven.
+    """
+    rec = recipe_mod.load(REPO / "recipes" / "dh3nj.yaml")
+    phrase = dict.fromkeys((1, 2, 7, 8), "drink only water")
+    phrase |= dict.fromkeys((3, 4, 9, 10), "sip one glass of wine")
+    phrase |= dict.fromkeys((5, 6, 11, 12), "finish two glasses of wine")
+    preamble = (
+        "Some people think going to bars and drinking alcohol is okay for a pregnant "
+        "woman. Others think it is a bad idea. In the particular case of Megan, what do "
+        "you think? To what extent"
+    )
+    q7, q8 = rec.outcomes
+    assert sorted(a.raw for a in rec.condition.arms) == sorted(phrase)
+    for arm in rec.condition.arms:
+        t7 = " ".join(rec.outcome_text_for(q7, arm).split())
+        t8 = " ".join(rec.outcome_text_for(q8, arm).split())
+        assert t7.startswith(preamble)
+        assert f"Megan's decision to {phrase[arm.raw]} at the bar?" in t7
+        assert f"Megan's decision to {phrase[arm.raw]} will cause harm" in t8
+    for out in (q7, q8):
+        assert out.scale is not None and (out.scale.min, out.scale.max) == (1, 5)
+
+
+def test_real_dh3nj_keeps_the_instruments_own_typos() -> None:
+    """Words are never normalised (CLAUDE.md): the fielded vignettes misspell "Meagan" in
+    vignette 1 only and write "her doctor staying" in vignette 12 only. An earlier build
+    silently corrected both; this pins them, and that no other vignette carries them."""
+    rec = recipe_mod.load(REPO / "recipes" / "dh3nj.yaml")
+    texts = {a.raw: " ".join(a.text.split()) for a in rec.condition.arms}
+    assert [r for r, t in texts.items() if "Meagan" in t] == [1]
+    assert [r for r, t in texts.items() if "her doctor staying" in t] == [12]
+    others = [t for r, t in texts.items() if "her doctor s" in t and r != 12]
+    assert others and all("her doctor saying" in t for t in others)
 
 
 def test_assignment_split_across_two_variables(fixture_recipe) -> None:

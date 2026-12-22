@@ -1,0 +1,42 @@
+{
+ "recipe": "PMV0TG",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked the 60 shown of 9,272 condition texts and the single outcome: the introduction, task wording, row labels and response options can be checked against Q4.1–Q5.3, but the attribute levels cannot because the Q5.2 table cells are blank in the instrument.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "All shown conditions (1–60), introduction paragraph from Q4.1, between \"these decisions.\" and \"You will be provided\"",
+     "rendered_quote": "We are interested in your opinion about these decisions. You will be provided with five characteristics for each individual, Person A and Person B.",
+     "instrument_says": "Q4.1 has two more sentences between these: \"In the next screens you will be shown two individuals (Person A and Person B) who have different characteristics that are related to COVID-19. When each screen comes up, you will be asked to choose the person (Person A or Person B) who should get the COVID-19 vaccine immediately.\""
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Person A and Person B attribute values in all shown conditions (1–60)",
+     "rendered_quote": "Risk of COVID-19 related death: High (Five times the average risk of COVID-19 death)",
+     "instrument_says": "Q5.2 gives only the column headings and five row labels, with blank cells, so the wording of the risk, income, occupation and age levels is not checkable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 70248,
+   "output": 899
+  },
+  "cost_usd": 0.1495
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All 8 rendered outcomes were checked against Q5.3: the wording and the Person A, Person B option order match, though the instrument prints no numeric codes, so the data-file mapping of 1 and 2 rests on display order.",
+   "findings": []
+  },
+  "usage": {
+   "input": 27314,
+   "output": 360
+  },
+  "cost_usd": 0.0582
+ }
+}
