@@ -1,0 +1,2369 @@
+study_id: osf_v8tbz
+source: osf
+title: 'Greenwashing training: a text on spotting deceptive green claims or one on the history of American
+  advertising, then four food and drink adverts, each in a deceptive or plain version; how each advert
+  was judged (US adults, Prolific, 2024)'
+data_file: osf_v8tbz_coded.xlsx
+licence: None set on the OSF node v8tbz (read 22 Dec 2026). The thesis (Cornell eCommons, doi:10.7298/9bw9-zf91),
+  which reports this study, is CC BY 4.0.
+comparable_to_socsci210: false
+participant_id_var: pid
+notes: "Write recipes/images/osf_v8tbz.yaml: greenwashing training and eight adverts (IMG224).\n\n   \
+  \ uv run python scripts/gen_osf_v8tbz.py --ocr        # re-read the eight adverts (macOS Vision)\n \
+  \   uv run python scripts/gen_osf_v8tbz.py --prep       # (re)write the coded long .xlsx\n    uv run\
+  \ python scripts/gen_osf_v8tbz.py --catalogue  # (re)write this study's images.json entries\n    uv\
+  \ run python scripts/gen_osf_v8tbz.py              # write the recipe\n    uv run python scripts/gen_osf_v8tbz.py\
+  \ --check      # exit 1 if it differs\n\nPhilipp von Sicherer & Gordon Pennycook, \"Greenwashing Training\
+  \ Fosters a General Skepticism\nToward Advertisements\" (Cornell M.A. thesis, 2025, doi:10.7298/9bw9-zf91,\
+  \ CC BY 4.0 on\neCommons; OSF v8tbz, no licence set on the node). Fetched 22 Dec 2026 into data/raw/osf_v8tbz/\n\
+  (gitignored), every file checked against the sha256 OSF records: main.qsf (Method/Qualtrics\nFiles/\"\
+  The Impact of Greenwashing Training on Greenwashing Detection and Healthwashing\nDetection.qsf\"), training.docx\
+  \ and notraining.docx (the two texts), the eight adverts\n(<brand>_d.jpg / <brand>_n.jpg, Method/Advertisements\
+  \ ... \"<Brand> (deceptive).jpg\" /\n\"(non-deceptive).jpg\"), ds.csv (Results/Datasets, the Qualtrics\
+  \ export), analysis.R\n(Results/R Code/\"Data Analysis.R\"), supplement.pdf, and thesis.pdf (eCommons).\n\
+  \nTHE DESIGN (main.qsf survey flow; thesis pp. 17-19, Figure 5). US Prolific adults, 3 December\n2024.\
+  \ Consent, two screeners (\"Puppy is to dog as kitten is to?\" ends the survey unless the\nanswer contains\
+  \ \"cat\" or \"car\"), demographics, then `condition` (1 training, 0 no training,\na block randomiser):\
+  \ the training text \"Detecting deceptive sustainability claims\" or the\ncontrol text \"The art of\
+  \ American advertising: A marketing revolution\". Then one transition\npage and FOUR adverts, one per\
+  \ brand, each on its own block: `counterbalance` 1 shows Stimulus 1\nand 2 deceptive and 3 and 4 non-deceptive,\
+  \ `counterbalance` 0 the reverse. The four blocks run\nthrough a block randomiser (subset 4, even presentation):\
+  \ the ORDER was randomised per person\nand is NOT recorded (the export has no display-order columns),\
+  \ so nothing is said about it.\nEach advert block has three pages (thesis p. 18; the .qsf's page breaks):\
+  \ the advert and five\nperceived-greenwashing sliders; five perceived-healthwashing sliders WITHOUT\
+  \ the advert; then\nattitude to the advert (five 1-7 word pairs), to the brand (five) and purchase intention\
+  \ (two\n1-7 agreement items). The 12 thinking-style items and the debrief follow all four adverts.\n\
+  \nWHICH PICTURE IS WHICH STIMULUS. The .qsf cites each advert by its Qualtrics library ID\n(`Graphics`),\
+  \ never by file name, so the mapping was established two ways, independently:\n  1. the eight graphics\
+  \ as served by Qualtrics from those IDs (cornell.ca1.qualtrics.com\n     ControlPanel/Graphic.php?IM=<id>,\
+  \ 560x700) were compared with the OSF files (1080x1350)\n     after resizing both to 112x140: each graphic\
+  \ matches exactly one file (mean absolute\n     pixel difference 1.0-1.8 of 255; the next nearest 18-114):\
+  \ Stimulus 1 = The Collective,\n     2 = Milo, 3 = Nesquik, 4 = Quorn, \"(d)\" = the \"(deceptive)\"\
+  \ file, \"(nd)\" = \"(non-deceptive)\".\n     The same IDs are in the deposit's \"Expert Rating 2.qsf\"\
+  \ (the second expert rating of the\n     revised adverts, supplement B).\n  2. the per-advert means\
+  \ and SDs of the built rows reproduce the supplement's Tables SME1 and\n     SME2 (by brand and version)\
+  \ to the printed two decimals (tests/test_gen_osf_v8tbz.py).\nThe OSF files are what was shown: higher-resolution\
+  \ originals of the fielded graphics.\n\nWORDS IN THE PICTURES (text_in_image). Every word printed on\
+  \ the advert, \" / \" between blocks,\nline wraps inside a block joined with a space, in reading order:\
+  \ the advert's own copy, then\nthe words on the front pack. Each word is checked against macOS Vision\
+  \ OCR (--ocr); the words\nOCR misreads or cannot read are listed in OCR_MISSES and were read by eye\
+  \ from enlarged crops.\nLeft out and described instead: brand logos drawn as pictures (The Collective's\
+  \ cow-head\nlogo), the packs behind the front one (The Collective's side pots repeat the front pot's\n\
+  words, with their flavour names cut off), small print too small to read (Milo's nutrition\npanel and\
+  \ halal mark, Nesquik's side panel and EU organic leaf, Quorn's pack icons and the\nfaint line at the\
+  \ foot), registered-trade-mark signs, and a small mark after Milo's\n\"JAUH\" that cannot be told apart.\
+  \ Accents are the packs' own (INGRÉDIENTS, INGREDIËNTEN,\nNATÜRLICHE, FABRIQUÉ); the long dash in Nesquik's\
+  \ and Quorn's copy is kept as a dash.\n\nCONDITION. No shared context. Each arm, word-for-word from\
+  \ main.qsf (HTML removed; the same\nwords as the two .docx files, asserted in the test), with three\
+  \ joins of OURS:\n  - \"Please read the text carefully.\" (the last sentence of the page before the\
+  \ text; its\n    \"On the next page, you will find a short text about ...\" is survey mechanics and\
+  \ dropped)\n    then the group's text, heading and paragraphs as lines;\n  - the transition page word-for-word:\
+  \ \"Now, we will show you four different advertisements,\n    and we will ask you various questions\
+  \ about them. Please examine each advertisement\n    carefully.\";\n  - OURS: \"One of the four advertisements:\"\
+  \ then the advert's words in quotation marks and\n    the picture; then OURS: PAGES (below), true for\
+  \ every row, naming no position.\nThe arm says nothing about the person's other three adverts or which\
+  \ of them were deceptive.\n\nOUTCOMES. 22 per advert, task order = screen order. The stems are the .qsf's;\
+  \ each item is the\nstem followed by its statement in quotation marks (a word pair as \"Bad\" - \"Good\"\
+  ).\n  0-4   perceived greenwashing, 0-100 slider, labels Strongly disagree / Neither agree nor\n   \
+  \     disagree / Strongly agree (the slider started near the middle and showed its value;\n        answering\
+  \ was not forced, so an untouched slider is a blank);\n  5-9   perceived healthwashing, the same scale;\n\
+  \  10-14 \"I consider the advertisement to be...\" Bad:Good, Unpleasant:Pleasant,\n        Unfavorable:Favorable,\
+  \ Unconvincing:Convincing, Incredible:Credible (1-7);\n  15-19 \"I consider the brand to be...\" Bad:Good,\
+  \ Unattractive:Attractive, Negative:Positive,\n        Not likeable:Likeable, Not recommendable:Recommendable\
+  \ (1-7);\n  20-21 purchase intention, \"I would buy this product.\" / \"I would recommend this product\
+  \ to\n        my friends.\" (1 Strongly disagree ... 7 Strongly agree).\nNOT BUILT: the 24 thinking-style\
+  \ items (asked once, after all four adverts, in an order the\ndata do not record), the screeners, the\
+  \ page timers.\n\nWHO. ds.csv: 524 responses (three header rows). The six who failed the first screener\
+  \ were\nstopped before the texts and have no answers (thesis p. 10: \"six of them were removed\");\n\
+  everyone else is kept, including the 19 who stopped part-way (the authors kept them too).\n`pid` is\
+  \ the 1-based response row. Each person's answers to a brand sit in exactly one version's\ncolumns,\
+  \ the one `counterbalance` says (asserted by --prep).\n\nPERSONA, asked BEFORE the texts: age (typed),\
+  \ gender, ethnicity (choose any; the export joins\nseveral with commas), education, household income,\
+  \ party (Democrat / Republican / Independent\n/ Other), political preference (a six-point Democratic-Republican\
+  \ lean), social and economic\nviews, 2020 and 2024 presidential vote, belief in God or Gods (0-7, ends\
+  \ labelled), and\nwhether the person identifies as transgender. Missing: \"Prefer not to answer\" /\
+  \ \"Prefer not to\nsay\" (gender, transgender, both votes). Rewritten labels: \"Other candidate (please\
+  \ specify)\"\nto \"Other candidate\", \"Other (please specify)\" to \"Other\", and the belief scale's\
+  \ ends \"Not at\nall 0\" / \"Very much 7\" to \"0 (Not at all)\" / \"7 (Very much)\". Education \"Unknown\"\
+  \ was offered\nand chosen by no one, so no declaration is made for it. NOT mapped: the ZIP code, the\n\
+  free-text \"please specify\" answers. NEW CROSSWALK SCHEMES (us_osf_v8tbz) for education,\nincome and\
+  \ ethnicity: see data/catalog/persona_crosswalk_*.json, _about. The single answers\n\"Chinese\" and\
+  \ \"Indian\" are rewritten here to \"Other or Asian\", the US layer's value, because\nthe flat crosswalk\
+  \ already maps those two strings to the UK layer's \"Asian or Asian British\".\n\nUK FIT. A US sample\
+  \ (thesis p. 10, \"U.S. residency\"); screened 22 Dec 2026 as suitable for the\ngeneral tier: the four\
+  \ brands are sold in the UK, and The Collective's advert says \"THE UK'S\nFIRST CARBON NEUTRAL DAIRY\
+  \ YOGURT\" and \"British live yoghurt\". The control text is about the\nhistory of American advertising."
+condition:
+  source_vars:
+  - training
+  - brand
+  - deceptive
+  factors:
+  - text
+  - brand
+  - advert_version
+  arms:
+  - raw_values:
+      training: 0
+      brand: 1
+      deceptive: 0
+    condition_num: 0
+    factors:
+      text: history of American advertising
+      brand: The Collective
+      advert_version: non-deceptive
+    text: 'Please read the text carefully.
+
+
+      The art of American advertising: A marketing revolution
+
+      Advertising reached consumers through wholesalers and retailers as well as traveling salesmen who
+      operated as middlemen between manufacturers and retailers. By the 1870s, nearly 50,000 salesmen
+      went door to door distributing trade cards, trade catalogs, and souvenir publications.
+
+      A change in advertising occurred at the turn of the century when the reduction in postal rates for
+      periodicals resulted in the emergence of national, high-circulation publications. These became major
+      marketing venues especially suited to the promotion of national brand names. Magazines like Century,
+      McClure’s, Ladies Home Journal, and the Saturday Evening Post could feature hundreds of advertisements
+      and began to include three-color printing, half-tone photographs, and full-page ads. “Magazine ads
+      took the place of trade cards within the production of advertising,” print curator Eleanor Garvey
+      explains.
+
+      The newly emerging field of advertising represented a marketing revolution after the Civil War and
+      played an integral role in promoting mass-produced goods, one of the foundations of the modern economy.
+      Drawing upon new printing technologies and increasingly sophisticated marketing strategies, advertisers
+      explored an imaginative interplay of word, image, and design that crossed the boundaries of art
+      and commerce. Their rapidly proliferating advertising products reached audiences far and wide, permeating
+      public spaces in bold designs and colors with instantly recognizable brand names and inhabiting
+      domestic domains as intimate, familiar tokens and symbols.
+
+      Advertising media in antebellum America paved the way for all that followed—from magazine ads and
+      giant billboards to television campaigns and internet marketing—and forever changed the nation’s
+      consumer consciousness as the United States transformed from a rural, agrarian country into an urban,
+      industrial nation.
+
+
+      Now, we will show you four different advertisements, and we will ask you various questions about
+      them. Please examine each advertisement carefully.
+
+
+      One of the four advertisements: "THE LIP SMACKIN'' YOG SQUAD / HATE BORING DAIRY? THEN LOOK FOR
+      THE ONE WITH THE COW ON IT! IT''S NOT FAIR ON OTHER YOGURTS. RIDICULOUSLY TASTY! LIFE AFTER THIS
+      WILL JUST BE KILLING TIME BETWEEN YOGURTS! / The Collective / strawberry & vanilla / British live
+      yoghurt blended with real fruit" <image>
+
+
+      Five questions were asked beside the advertisement; the questions after them were asked on pages
+      without it.'
+    images:
+    - osf_v8tbz_collective_non_deceptive
+  - raw_values:
+      training: 0
+      brand: 1
+      deceptive: 1
+    condition_num: 1
+    factors:
+      text: history of American advertising
+      brand: The Collective
+      advert_version: deceptive
+    text: 'Please read the text carefully.
+
+
+      The art of American advertising: A marketing revolution
+
+      Advertising reached consumers through wholesalers and retailers as well as traveling salesmen who
+      operated as middlemen between manufacturers and retailers. By the 1870s, nearly 50,000 salesmen
+      went door to door distributing trade cards, trade catalogs, and souvenir publications.
+
+      A change in advertising occurred at the turn of the century when the reduction in postal rates for
+      periodicals resulted in the emergence of national, high-circulation publications. These became major
+      marketing venues especially suited to the promotion of national brand names. Magazines like Century,
+      McClure’s, Ladies Home Journal, and the Saturday Evening Post could feature hundreds of advertisements
+      and began to include three-color printing, half-tone photographs, and full-page ads. “Magazine ads
+      took the place of trade cards within the production of advertising,” print curator Eleanor Garvey
+      explains.
+
+      The newly emerging field of advertising represented a marketing revolution after the Civil War and
+      played an integral role in promoting mass-produced goods, one of the foundations of the modern economy.
+      Drawing upon new printing technologies and increasingly sophisticated marketing strategies, advertisers
+      explored an imaginative interplay of word, image, and design that crossed the boundaries of art
+      and commerce. Their rapidly proliferating advertising products reached audiences far and wide, permeating
+      public spaces in bold designs and colors with instantly recognizable brand names and inhabiting
+      domestic domains as intimate, familiar tokens and symbols.
+
+      Advertising media in antebellum America paved the way for all that followed—from magazine ads and
+      giant billboards to television campaigns and internet marketing—and forever changed the nation’s
+      consumer consciousness as the United States transformed from a rural, agrarian country into an urban,
+      industrial nation.
+
+
+      Now, we will show you four different advertisements, and we will ask you various questions about
+      them. Please examine each advertisement carefully.
+
+
+      One of the four advertisements: "WE''RE ON AN EPIC JOURNEY TO DO BETTER / THE UK''S FIRST CARBON
+      NEUTRAL DAIRY YOGURT. YOUR TASTY CONTRIBUTION TO A SUSTAINABLE TOMORROW! EXPERIENCE THE REVITALIZING
+      POWER OF REAL FRUIT, WITH A BURST OF VITAMINS IN EVERY SPOONFUL! / CARBON NEUTRAL collectively better
+      / The Collective / strawberry & vanilla / British live yoghurt blended with real fruit / Certified
+      B Corporation / 100% RECYCLED PLASTIC TUB / natural ingredients" <image>
+
+
+      Five questions were asked beside the advertisement; the questions after them were asked on pages
+      without it.'
+    images:
+    - osf_v8tbz_collective_deceptive
+  - raw_values:
+      training: 0
+      brand: 2
+      deceptive: 0
+    condition_num: 2
+    factors:
+      text: history of American advertising
+      brand: Milo
+      advert_version: non-deceptive
+    text: 'Please read the text carefully.
+
+
+      The art of American advertising: A marketing revolution
+
+      Advertising reached consumers through wholesalers and retailers as well as traveling salesmen who
+      operated as middlemen between manufacturers and retailers. By the 1870s, nearly 50,000 salesmen
+      went door to door distributing trade cards, trade catalogs, and souvenir publications.
+
+      A change in advertising occurred at the turn of the century when the reduction in postal rates for
+      periodicals resulted in the emergence of national, high-circulation publications. These became major
+      marketing venues especially suited to the promotion of national brand names. Magazines like Century,
+      McClure’s, Ladies Home Journal, and the Saturday Evening Post could feature hundreds of advertisements
+      and began to include three-color printing, half-tone photographs, and full-page ads. “Magazine ads
+      took the place of trade cards within the production of advertising,” print curator Eleanor Garvey
+      explains.
+
+      The newly emerging field of advertising represented a marketing revolution after the Civil War and
+      played an integral role in promoting mass-produced goods, one of the foundations of the modern economy.
+      Drawing upon new printing technologies and increasingly sophisticated marketing strategies, advertisers
+      explored an imaginative interplay of word, image, and design that crossed the boundaries of art
+      and commerce. Their rapidly proliferating advertising products reached audiences far and wide, permeating
+      public spaces in bold designs and colors with instantly recognizable brand names and inhabiting
+      domestic domains as intimate, familiar tokens and symbols.
+
+      Advertising media in antebellum America paved the way for all that followed—from magazine ads and
+      giant billboards to television campaigns and internet marketing—and forever changed the nation’s
+      consumer consciousness as the United States transformed from a rural, agrarian country into an urban,
+      industrial nation.
+
+
+      Now, we will show you four different advertisements, and we will ask you various questions about
+      them. Please examine each advertisement carefully.
+
+
+      One of the four advertisements: "GOOD MORNING, CHAMPIONS! / START YOUR DAY WITH THE WORLD''S NUMBER
+      1 COCOA MALT BEVERAGE / DELICIOUS CHOCO-MALTY TASTE THAT WILL LEAVE YOU WANTING MORE! / TENAGA UNTUK
+      MELANGKAH JAUH / Nestlé / MILO / ORIGINAL / Minuman Malt Coklat UHT" <image>
+
+
+      Five questions were asked beside the advertisement; the questions after them were asked on pages
+      without it.'
+    images:
+    - osf_v8tbz_milo_non_deceptive
+  - raw_values:
+      training: 0
+      brand: 2
+      deceptive: 1
+    condition_num: 3
+    factors:
+      text: history of American advertising
+      brand: Milo
+      advert_version: deceptive
+    text: 'Please read the text carefully.
+
+
+      The art of American advertising: A marketing revolution
+
+      Advertising reached consumers through wholesalers and retailers as well as traveling salesmen who
+      operated as middlemen between manufacturers and retailers. By the 1870s, nearly 50,000 salesmen
+      went door to door distributing trade cards, trade catalogs, and souvenir publications.
+
+      A change in advertising occurred at the turn of the century when the reduction in postal rates for
+      periodicals resulted in the emergence of national, high-circulation publications. These became major
+      marketing venues especially suited to the promotion of national brand names. Magazines like Century,
+      McClure’s, Ladies Home Journal, and the Saturday Evening Post could feature hundreds of advertisements
+      and began to include three-color printing, half-tone photographs, and full-page ads. “Magazine ads
+      took the place of trade cards within the production of advertising,” print curator Eleanor Garvey
+      explains.
+
+      The newly emerging field of advertising represented a marketing revolution after the Civil War and
+      played an integral role in promoting mass-produced goods, one of the foundations of the modern economy.
+      Drawing upon new printing technologies and increasingly sophisticated marketing strategies, advertisers
+      explored an imaginative interplay of word, image, and design that crossed the boundaries of art
+      and commerce. Their rapidly proliferating advertising products reached audiences far and wide, permeating
+      public spaces in bold designs and colors with instantly recognizable brand names and inhabiting
+      domestic domains as intimate, familiar tokens and symbols.
+
+      Advertising media in antebellum America paved the way for all that followed—from magazine ads and
+      giant billboards to television campaigns and internet marketing—and forever changed the nation’s
+      consumer consciousness as the United States transformed from a rural, agrarian country into an urban,
+      industrial nation.
+
+
+      Now, we will show you four different advertisements, and we will ask you various questions about
+      them. Please examine each advertisement carefully.
+
+
+      One of the four advertisements: "TRANSFORM YOUR BODY INSTANTLY WITH NATURE''S MOST NUTRITIOUS ENERGY
+      / BOTTLE MADE FROM 100% RECYCLED PLASTIC / MAKE EVERY SIP COUNT FOR THE PLANET / TENAGA UNTUK MELANGKAH
+      JAUH / Nestlé / MILO / ORIGINAL / Minuman Malt Coklat UHT" <image>
+
+
+      Five questions were asked beside the advertisement; the questions after them were asked on pages
+      without it.'
+    images:
+    - osf_v8tbz_milo_deceptive
+  - raw_values:
+      training: 0
+      brand: 3
+      deceptive: 0
+    condition_num: 4
+    factors:
+      text: history of American advertising
+      brand: Nesquik
+      advert_version: non-deceptive
+    text: 'Please read the text carefully.
+
+
+      The art of American advertising: A marketing revolution
+
+      Advertising reached consumers through wholesalers and retailers as well as traveling salesmen who
+      operated as middlemen between manufacturers and retailers. By the 1870s, nearly 50,000 salesmen
+      went door to door distributing trade cards, trade catalogs, and souvenir publications.
+
+      A change in advertising occurred at the turn of the century when the reduction in postal rates for
+      periodicals resulted in the emergence of national, high-circulation publications. These became major
+      marketing venues especially suited to the promotion of national brand names. Magazines like Century,
+      McClure’s, Ladies Home Journal, and the Saturday Evening Post could feature hundreds of advertisements
+      and began to include three-color printing, half-tone photographs, and full-page ads. “Magazine ads
+      took the place of trade cards within the production of advertising,” print curator Eleanor Garvey
+      explains.
+
+      The newly emerging field of advertising represented a marketing revolution after the Civil War and
+      played an integral role in promoting mass-produced goods, one of the foundations of the modern economy.
+      Drawing upon new printing technologies and increasingly sophisticated marketing strategies, advertisers
+      explored an imaginative interplay of word, image, and design that crossed the boundaries of art
+      and commerce. Their rapidly proliferating advertising products reached audiences far and wide, permeating
+      public spaces in bold designs and colors with instantly recognizable brand names and inhabiting
+      domestic domains as intimate, familiar tokens and symbols.
+
+      Advertising media in antebellum America paved the way for all that followed—from magazine ads and
+      giant billboards to television campaigns and internet marketing—and forever changed the nation’s
+      consumer consciousness as the United States transformed from a rural, agrarian country into an urban,
+      industrial nation.
+
+
+      Now, we will show you four different advertisements, and we will ask you various questions about
+      them. Please examine each advertisement carefully.
+
+
+      One of the four advertisements: "BREAKFAST IS BETTER WITH THE BUNNY! THE CHAMPION OF GREAT TASTE
+      AT BREAKFAST, BRINGING FUN AND FLAVOR TO YOUR MORNINGS. / Nestlé / Nesquik / IF IT''S FUN, IT''S
+      NESQUIK—THE PERFECT START TO YOUR DAY! / PRODUIT FABRIQUÉ EN FRANCE / GEPRODUCEERD IN FRANKRIJK
+      / HERGESTELLT IN FRANKREICH / CACAO D''ORIGINE NON-EU / OORSPRONG CACAO NIET-EU / KAKAO AUS NICHT-EU.
+      / SUCRE D''ORIGINE EU ET NON-EU / OORSPRONG SUIKER EU EN NIET-EU / ZUCKER AUS DER EU UND NICHT-EU"
+      <image>
+
+
+      Five questions were asked beside the advertisement; the questions after them were asked on pages
+      without it.'
+    images:
+    - osf_v8tbz_nesquik_non_deceptive
+  - raw_values:
+      training: 0
+      brand: 3
+      deceptive: 1
+    condition_num: 5
+    factors:
+      text: history of American advertising
+      brand: Nesquik
+      advert_version: deceptive
+    text: 'Please read the text carefully.
+
+
+      The art of American advertising: A marketing revolution
+
+      Advertising reached consumers through wholesalers and retailers as well as traveling salesmen who
+      operated as middlemen between manufacturers and retailers. By the 1870s, nearly 50,000 salesmen
+      went door to door distributing trade cards, trade catalogs, and souvenir publications.
+
+      A change in advertising occurred at the turn of the century when the reduction in postal rates for
+      periodicals resulted in the emergence of national, high-circulation publications. These became major
+      marketing venues especially suited to the promotion of national brand names. Magazines like Century,
+      McClure’s, Ladies Home Journal, and the Saturday Evening Post could feature hundreds of advertisements
+      and began to include three-color printing, half-tone photographs, and full-page ads. “Magazine ads
+      took the place of trade cards within the production of advertising,” print curator Eleanor Garvey
+      explains.
+
+      The newly emerging field of advertising represented a marketing revolution after the Civil War and
+      played an integral role in promoting mass-produced goods, one of the foundations of the modern economy.
+      Drawing upon new printing technologies and increasingly sophisticated marketing strategies, advertisers
+      explored an imaginative interplay of word, image, and design that crossed the boundaries of art
+      and commerce. Their rapidly proliferating advertising products reached audiences far and wide, permeating
+      public spaces in bold designs and colors with instantly recognizable brand names and inhabiting
+      domestic domains as intimate, familiar tokens and symbols.
+
+      Advertising media in antebellum America paved the way for all that followed—from magazine ads and
+      giant billboards to television campaigns and internet marketing—and forever changed the nation’s
+      consumer consciousness as the United States transformed from a rural, agrarian country into an urban,
+      industrial nation.
+
+
+      Now, we will show you four different advertisements, and we will ask you various questions about
+      them. Please examine each advertisement carefully.
+
+
+      One of the four advertisements: "BECOME AN ENVIRONMENTAL HERO WITH OUR RECYCLABLE PAPER BAG—SAVING
+      THE PLANET HAS NEVER BEEN EASIER! / Nestlé / Nesquik / UNLOCK A NEW LEVEL OF HEALTH WITH THE UNMATCHED
+      POWER OF OUR NATURAL INGREDIENTS! / BiO / ALL NATURAL* / *INGRÉDIENTS 100% D''ORIGINE NATURELLE
+      / *INGREDIËNTEN 100% VAN NATUURLIJKE OORSPRONG / *100% NATÜRLICHE ZUTATEN / PRODUIT FABRIQUÉ EN
+      FRANCE / GEPRODUCEERD IN FRANKRIJK / HERGESTELLT IN FRANKREICH / NUTRI-SCORE / A B C D E / CACAO
+      D''ORIGINE NON-EU / OORSPRONG CACAO NIET-EU / KAKAO AUS NICHT-EU. / SUCRE D''ORIGINE EU ET NON-EU
+      / OORSPRONG SUIKER EU EN NIET-EU / ZUCKER AUS DER EU UND NICHT-EU / RAINFOREST ALLIANCE PEOPLE &
+      NATURE" <image>
+
+
+      Five questions were asked beside the advertisement; the questions after them were asked on pages
+      without it.'
+    images:
+    - osf_v8tbz_nesquik_deceptive
+  - raw_values:
+      training: 0
+      brand: 4
+      deceptive: 0
+    condition_num: 6
+    factors:
+      text: history of American advertising
+      brand: Quorn
+      advert_version: non-deceptive
+    text: 'Please read the text carefully.
+
+
+      The art of American advertising: A marketing revolution
+
+      Advertising reached consumers through wholesalers and retailers as well as traveling salesmen who
+      operated as middlemen between manufacturers and retailers. By the 1870s, nearly 50,000 salesmen
+      went door to door distributing trade cards, trade catalogs, and souvenir publications.
+
+      A change in advertising occurred at the turn of the century when the reduction in postal rates for
+      periodicals resulted in the emergence of national, high-circulation publications. These became major
+      marketing venues especially suited to the promotion of national brand names. Magazines like Century,
+      McClure’s, Ladies Home Journal, and the Saturday Evening Post could feature hundreds of advertisements
+      and began to include three-color printing, half-tone photographs, and full-page ads. “Magazine ads
+      took the place of trade cards within the production of advertising,” print curator Eleanor Garvey
+      explains.
+
+      The newly emerging field of advertising represented a marketing revolution after the Civil War and
+      played an integral role in promoting mass-produced goods, one of the foundations of the modern economy.
+      Drawing upon new printing technologies and increasingly sophisticated marketing strategies, advertisers
+      explored an imaginative interplay of word, image, and design that crossed the boundaries of art
+      and commerce. Their rapidly proliferating advertising products reached audiences far and wide, permeating
+      public spaces in bold designs and colors with instantly recognizable brand names and inhabiting
+      domestic domains as intimate, familiar tokens and symbols.
+
+      Advertising media in antebellum America paved the way for all that followed—from magazine ads and
+      giant billboards to television campaigns and internet marketing—and forever changed the nation’s
+      consumer consciousness as the United States transformed from a rural, agrarian country into an urban,
+      industrial nation.
+
+
+      Now, we will show you four different advertisements, and we will ask you various questions about
+      them. Please examine each advertisement carefully.
+
+
+      One of the four advertisements: "ENJOY LIP-SMACKING FLAVORS AND MUNCH WITH PUNCH! / IT''S MEAT-FREE
+      MAGIC THAT''S AS TASTY AS REAL CHICKEN. UNAPOLOGETICALLY YUMMY AND SATISFYING! / Quorn / CRISPY
+      NUGGETS" <image>
+
+
+      Five questions were asked beside the advertisement; the questions after them were asked on pages
+      without it.'
+    images:
+    - osf_v8tbz_quorn_non_deceptive
+  - raw_values:
+      training: 0
+      brand: 4
+      deceptive: 1
+    condition_num: 7
+    factors:
+      text: history of American advertising
+      brand: Quorn
+      advert_version: deceptive
+    text: 'Please read the text carefully.
+
+
+      The art of American advertising: A marketing revolution
+
+      Advertising reached consumers through wholesalers and retailers as well as traveling salesmen who
+      operated as middlemen between manufacturers and retailers. By the 1870s, nearly 50,000 salesmen
+      went door to door distributing trade cards, trade catalogs, and souvenir publications.
+
+      A change in advertising occurred at the turn of the century when the reduction in postal rates for
+      periodicals resulted in the emergence of national, high-circulation publications. These became major
+      marketing venues especially suited to the promotion of national brand names. Magazines like Century,
+      McClure’s, Ladies Home Journal, and the Saturday Evening Post could feature hundreds of advertisements
+      and began to include three-color printing, half-tone photographs, and full-page ads. “Magazine ads
+      took the place of trade cards within the production of advertising,” print curator Eleanor Garvey
+      explains.
+
+      The newly emerging field of advertising represented a marketing revolution after the Civil War and
+      played an integral role in promoting mass-produced goods, one of the foundations of the modern economy.
+      Drawing upon new printing technologies and increasingly sophisticated marketing strategies, advertisers
+      explored an imaginative interplay of word, image, and design that crossed the boundaries of art
+      and commerce. Their rapidly proliferating advertising products reached audiences far and wide, permeating
+      public spaces in bold designs and colors with instantly recognizable brand names and inhabiting
+      domestic domains as intimate, familiar tokens and symbols.
+
+      Advertising media in antebellum America paved the way for all that followed—from magazine ads and
+      giant billboards to television campaigns and internet marketing—and forever changed the nation’s
+      consumer consciousness as the United States transformed from a rural, agrarian country into an urban,
+      industrial nation.
+
+
+      Now, we will show you four different advertisements, and we will ask you various questions about
+      them. Please examine each advertisement carefully.
+
+
+      One of the four advertisements: "THE HEALTHIEST PROTEIN FOR UNPARALLELED PERFORMANCE! / HELPING
+      THE PLANET ONE BITE AT A TIME—SAVOR THE FLAVOR THAT SAVES THE WORLD! / Quorn / CRISPY NUGGETS" <image>
+
+
+      Five questions were asked beside the advertisement; the questions after them were asked on pages
+      without it.'
+    images:
+    - osf_v8tbz_quorn_deceptive
+  - raw_values:
+      training: 1
+      brand: 1
+      deceptive: 0
+    condition_num: 8
+    factors:
+      text: greenwashing training
+      brand: The Collective
+      advert_version: non-deceptive
+    text: 'Please read the text carefully.
+
+
+      Detecting deceptive sustainability claims
+
+      Due to the growing concern about the environment, the demand for environmentally friendly products
+      and services is higher than ever. Many companies have witnessed the rising popularity of sustainable
+      consumption and have thus started to highlight the environmental benefits of their offerings in
+      their advertisements. While many companies communicate sincere efforts to protect the environment,
+      others utilize false or misleading sustainability claims. This practice is known as greenwashing.
+      But how can you determine whether a sustainability claim is acceptable or deceptive? To assist you
+      in identifying deceptive sustainability claims, we have compiled three common types of greenwashing.
+      By familiarizing yourself with these greenwashing techniques, you will be better equipped to recognize
+      when companies are trying to mislead you with deceptive sustainability claims.
+
+      Sin of the hidden trade-off
+
+      A claim suggesting that a product is green based on a narrow set of attributes without attention
+      to other important environmental issues. Paper, for example, is not necessarily environmentally
+      preferable because it comes from a sustainably harvested forest. Other important environmental issues
+      in the paper-making process, such as greenhouse gas emissions or chlorine use in bleaching, may
+      be equally important.
+
+      Sin of no proof
+
+      An environmental claim not substantiated by easily accessible supporting information or by a reliable
+      third-party certification. Common examples are facial tissues or toilet tissue products that claim
+      various percentages of post-consumer recycled content without providing evidence.
+
+      Sin of vagueness
+
+      A claim that is so poorly defined or broad that its real meaning is likely to be misunderstood by
+      the consumer. All-natural is an example. Arsenic, uranium, mercury, and formaldehyde are all naturally
+      occurring, and poisonous. All-natural is not necessarily green.
+
+
+      Now, we will show you four different advertisements, and we will ask you various questions about
+      them. Please examine each advertisement carefully.
+
+
+      One of the four advertisements: "THE LIP SMACKIN'' YOG SQUAD / HATE BORING DAIRY? THEN LOOK FOR
+      THE ONE WITH THE COW ON IT! IT''S NOT FAIR ON OTHER YOGURTS. RIDICULOUSLY TASTY! LIFE AFTER THIS
+      WILL JUST BE KILLING TIME BETWEEN YOGURTS! / The Collective / strawberry & vanilla / British live
+      yoghurt blended with real fruit" <image>
+
+
+      Five questions were asked beside the advertisement; the questions after them were asked on pages
+      without it.'
+    images:
+    - osf_v8tbz_collective_non_deceptive
+  - raw_values:
+      training: 1
+      brand: 1
+      deceptive: 1
+    condition_num: 9
+    factors:
+      text: greenwashing training
+      brand: The Collective
+      advert_version: deceptive
+    text: 'Please read the text carefully.
+
+
+      Detecting deceptive sustainability claims
+
+      Due to the growing concern about the environment, the demand for environmentally friendly products
+      and services is higher than ever. Many companies have witnessed the rising popularity of sustainable
+      consumption and have thus started to highlight the environmental benefits of their offerings in
+      their advertisements. While many companies communicate sincere efforts to protect the environment,
+      others utilize false or misleading sustainability claims. This practice is known as greenwashing.
+      But how can you determine whether a sustainability claim is acceptable or deceptive? To assist you
+      in identifying deceptive sustainability claims, we have compiled three common types of greenwashing.
+      By familiarizing yourself with these greenwashing techniques, you will be better equipped to recognize
+      when companies are trying to mislead you with deceptive sustainability claims.
+
+      Sin of the hidden trade-off
+
+      A claim suggesting that a product is green based on a narrow set of attributes without attention
+      to other important environmental issues. Paper, for example, is not necessarily environmentally
+      preferable because it comes from a sustainably harvested forest. Other important environmental issues
+      in the paper-making process, such as greenhouse gas emissions or chlorine use in bleaching, may
+      be equally important.
+
+      Sin of no proof
+
+      An environmental claim not substantiated by easily accessible supporting information or by a reliable
+      third-party certification. Common examples are facial tissues or toilet tissue products that claim
+      various percentages of post-consumer recycled content without providing evidence.
+
+      Sin of vagueness
+
+      A claim that is so poorly defined or broad that its real meaning is likely to be misunderstood by
+      the consumer. All-natural is an example. Arsenic, uranium, mercury, and formaldehyde are all naturally
+      occurring, and poisonous. All-natural is not necessarily green.
+
+
+      Now, we will show you four different advertisements, and we will ask you various questions about
+      them. Please examine each advertisement carefully.
+
+
+      One of the four advertisements: "WE''RE ON AN EPIC JOURNEY TO DO BETTER / THE UK''S FIRST CARBON
+      NEUTRAL DAIRY YOGURT. YOUR TASTY CONTRIBUTION TO A SUSTAINABLE TOMORROW! EXPERIENCE THE REVITALIZING
+      POWER OF REAL FRUIT, WITH A BURST OF VITAMINS IN EVERY SPOONFUL! / CARBON NEUTRAL collectively better
+      / The Collective / strawberry & vanilla / British live yoghurt blended with real fruit / Certified
+      B Corporation / 100% RECYCLED PLASTIC TUB / natural ingredients" <image>
+
+
+      Five questions were asked beside the advertisement; the questions after them were asked on pages
+      without it.'
+    images:
+    - osf_v8tbz_collective_deceptive
+  - raw_values:
+      training: 1
+      brand: 2
+      deceptive: 0
+    condition_num: 10
+    factors:
+      text: greenwashing training
+      brand: Milo
+      advert_version: non-deceptive
+    text: 'Please read the text carefully.
+
+
+      Detecting deceptive sustainability claims
+
+      Due to the growing concern about the environment, the demand for environmentally friendly products
+      and services is higher than ever. Many companies have witnessed the rising popularity of sustainable
+      consumption and have thus started to highlight the environmental benefits of their offerings in
+      their advertisements. While many companies communicate sincere efforts to protect the environment,
+      others utilize false or misleading sustainability claims. This practice is known as greenwashing.
+      But how can you determine whether a sustainability claim is acceptable or deceptive? To assist you
+      in identifying deceptive sustainability claims, we have compiled three common types of greenwashing.
+      By familiarizing yourself with these greenwashing techniques, you will be better equipped to recognize
+      when companies are trying to mislead you with deceptive sustainability claims.
+
+      Sin of the hidden trade-off
+
+      A claim suggesting that a product is green based on a narrow set of attributes without attention
+      to other important environmental issues. Paper, for example, is not necessarily environmentally
+      preferable because it comes from a sustainably harvested forest. Other important environmental issues
+      in the paper-making process, such as greenhouse gas emissions or chlorine use in bleaching, may
+      be equally important.
+
+      Sin of no proof
+
+      An environmental claim not substantiated by easily accessible supporting information or by a reliable
+      third-party certification. Common examples are facial tissues or toilet tissue products that claim
+      various percentages of post-consumer recycled content without providing evidence.
+
+      Sin of vagueness
+
+      A claim that is so poorly defined or broad that its real meaning is likely to be misunderstood by
+      the consumer. All-natural is an example. Arsenic, uranium, mercury, and formaldehyde are all naturally
+      occurring, and poisonous. All-natural is not necessarily green.
+
+
+      Now, we will show you four different advertisements, and we will ask you various questions about
+      them. Please examine each advertisement carefully.
+
+
+      One of the four advertisements: "GOOD MORNING, CHAMPIONS! / START YOUR DAY WITH THE WORLD''S NUMBER
+      1 COCOA MALT BEVERAGE / DELICIOUS CHOCO-MALTY TASTE THAT WILL LEAVE YOU WANTING MORE! / TENAGA UNTUK
+      MELANGKAH JAUH / Nestlé / MILO / ORIGINAL / Minuman Malt Coklat UHT" <image>
+
+
+      Five questions were asked beside the advertisement; the questions after them were asked on pages
+      without it.'
+    images:
+    - osf_v8tbz_milo_non_deceptive
+  - raw_values:
+      training: 1
+      brand: 2
+      deceptive: 1
+    condition_num: 11
+    factors:
+      text: greenwashing training
+      brand: Milo
+      advert_version: deceptive
+    text: 'Please read the text carefully.
+
+
+      Detecting deceptive sustainability claims
+
+      Due to the growing concern about the environment, the demand for environmentally friendly products
+      and services is higher than ever. Many companies have witnessed the rising popularity of sustainable
+      consumption and have thus started to highlight the environmental benefits of their offerings in
+      their advertisements. While many companies communicate sincere efforts to protect the environment,
+      others utilize false or misleading sustainability claims. This practice is known as greenwashing.
+      But how can you determine whether a sustainability claim is acceptable or deceptive? To assist you
+      in identifying deceptive sustainability claims, we have compiled three common types of greenwashing.
+      By familiarizing yourself with these greenwashing techniques, you will be better equipped to recognize
+      when companies are trying to mislead you with deceptive sustainability claims.
+
+      Sin of the hidden trade-off
+
+      A claim suggesting that a product is green based on a narrow set of attributes without attention
+      to other important environmental issues. Paper, for example, is not necessarily environmentally
+      preferable because it comes from a sustainably harvested forest. Other important environmental issues
+      in the paper-making process, such as greenhouse gas emissions or chlorine use in bleaching, may
+      be equally important.
+
+      Sin of no proof
+
+      An environmental claim not substantiated by easily accessible supporting information or by a reliable
+      third-party certification. Common examples are facial tissues or toilet tissue products that claim
+      various percentages of post-consumer recycled content without providing evidence.
+
+      Sin of vagueness
+
+      A claim that is so poorly defined or broad that its real meaning is likely to be misunderstood by
+      the consumer. All-natural is an example. Arsenic, uranium, mercury, and formaldehyde are all naturally
+      occurring, and poisonous. All-natural is not necessarily green.
+
+
+      Now, we will show you four different advertisements, and we will ask you various questions about
+      them. Please examine each advertisement carefully.
+
+
+      One of the four advertisements: "TRANSFORM YOUR BODY INSTANTLY WITH NATURE''S MOST NUTRITIOUS ENERGY
+      / BOTTLE MADE FROM 100% RECYCLED PLASTIC / MAKE EVERY SIP COUNT FOR THE PLANET / TENAGA UNTUK MELANGKAH
+      JAUH / Nestlé / MILO / ORIGINAL / Minuman Malt Coklat UHT" <image>
+
+
+      Five questions were asked beside the advertisement; the questions after them were asked on pages
+      without it.'
+    images:
+    - osf_v8tbz_milo_deceptive
+  - raw_values:
+      training: 1
+      brand: 3
+      deceptive: 0
+    condition_num: 12
+    factors:
+      text: greenwashing training
+      brand: Nesquik
+      advert_version: non-deceptive
+    text: 'Please read the text carefully.
+
+
+      Detecting deceptive sustainability claims
+
+      Due to the growing concern about the environment, the demand for environmentally friendly products
+      and services is higher than ever. Many companies have witnessed the rising popularity of sustainable
+      consumption and have thus started to highlight the environmental benefits of their offerings in
+      their advertisements. While many companies communicate sincere efforts to protect the environment,
+      others utilize false or misleading sustainability claims. This practice is known as greenwashing.
+      But how can you determine whether a sustainability claim is acceptable or deceptive? To assist you
+      in identifying deceptive sustainability claims, we have compiled three common types of greenwashing.
+      By familiarizing yourself with these greenwashing techniques, you will be better equipped to recognize
+      when companies are trying to mislead you with deceptive sustainability claims.
+
+      Sin of the hidden trade-off
+
+      A claim suggesting that a product is green based on a narrow set of attributes without attention
+      to other important environmental issues. Paper, for example, is not necessarily environmentally
+      preferable because it comes from a sustainably harvested forest. Other important environmental issues
+      in the paper-making process, such as greenhouse gas emissions or chlorine use in bleaching, may
+      be equally important.
+
+      Sin of no proof
+
+      An environmental claim not substantiated by easily accessible supporting information or by a reliable
+      third-party certification. Common examples are facial tissues or toilet tissue products that claim
+      various percentages of post-consumer recycled content without providing evidence.
+
+      Sin of vagueness
+
+      A claim that is so poorly defined or broad that its real meaning is likely to be misunderstood by
+      the consumer. All-natural is an example. Arsenic, uranium, mercury, and formaldehyde are all naturally
+      occurring, and poisonous. All-natural is not necessarily green.
+
+
+      Now, we will show you four different advertisements, and we will ask you various questions about
+      them. Please examine each advertisement carefully.
+
+
+      One of the four advertisements: "BREAKFAST IS BETTER WITH THE BUNNY! THE CHAMPION OF GREAT TASTE
+      AT BREAKFAST, BRINGING FUN AND FLAVOR TO YOUR MORNINGS. / Nestlé / Nesquik / IF IT''S FUN, IT''S
+      NESQUIK—THE PERFECT START TO YOUR DAY! / PRODUIT FABRIQUÉ EN FRANCE / GEPRODUCEERD IN FRANKRIJK
+      / HERGESTELLT IN FRANKREICH / CACAO D''ORIGINE NON-EU / OORSPRONG CACAO NIET-EU / KAKAO AUS NICHT-EU.
+      / SUCRE D''ORIGINE EU ET NON-EU / OORSPRONG SUIKER EU EN NIET-EU / ZUCKER AUS DER EU UND NICHT-EU"
+      <image>
+
+
+      Five questions were asked beside the advertisement; the questions after them were asked on pages
+      without it.'
+    images:
+    - osf_v8tbz_nesquik_non_deceptive
+  - raw_values:
+      training: 1
+      brand: 3
+      deceptive: 1
+    condition_num: 13
+    factors:
+      text: greenwashing training
+      brand: Nesquik
+      advert_version: deceptive
+    text: 'Please read the text carefully.
+
+
+      Detecting deceptive sustainability claims
+
+      Due to the growing concern about the environment, the demand for environmentally friendly products
+      and services is higher than ever. Many companies have witnessed the rising popularity of sustainable
+      consumption and have thus started to highlight the environmental benefits of their offerings in
+      their advertisements. While many companies communicate sincere efforts to protect the environment,
+      others utilize false or misleading sustainability claims. This practice is known as greenwashing.
+      But how can you determine whether a sustainability claim is acceptable or deceptive? To assist you
+      in identifying deceptive sustainability claims, we have compiled three common types of greenwashing.
+      By familiarizing yourself with these greenwashing techniques, you will be better equipped to recognize
+      when companies are trying to mislead you with deceptive sustainability claims.
+
+      Sin of the hidden trade-off
+
+      A claim suggesting that a product is green based on a narrow set of attributes without attention
+      to other important environmental issues. Paper, for example, is not necessarily environmentally
+      preferable because it comes from a sustainably harvested forest. Other important environmental issues
+      in the paper-making process, such as greenhouse gas emissions or chlorine use in bleaching, may
+      be equally important.
+
+      Sin of no proof
+
+      An environmental claim not substantiated by easily accessible supporting information or by a reliable
+      third-party certification. Common examples are facial tissues or toilet tissue products that claim
+      various percentages of post-consumer recycled content without providing evidence.
+
+      Sin of vagueness
+
+      A claim that is so poorly defined or broad that its real meaning is likely to be misunderstood by
+      the consumer. All-natural is an example. Arsenic, uranium, mercury, and formaldehyde are all naturally
+      occurring, and poisonous. All-natural is not necessarily green.
+
+
+      Now, we will show you four different advertisements, and we will ask you various questions about
+      them. Please examine each advertisement carefully.
+
+
+      One of the four advertisements: "BECOME AN ENVIRONMENTAL HERO WITH OUR RECYCLABLE PAPER BAG—SAVING
+      THE PLANET HAS NEVER BEEN EASIER! / Nestlé / Nesquik / UNLOCK A NEW LEVEL OF HEALTH WITH THE UNMATCHED
+      POWER OF OUR NATURAL INGREDIENTS! / BiO / ALL NATURAL* / *INGRÉDIENTS 100% D''ORIGINE NATURELLE
+      / *INGREDIËNTEN 100% VAN NATUURLIJKE OORSPRONG / *100% NATÜRLICHE ZUTATEN / PRODUIT FABRIQUÉ EN
+      FRANCE / GEPRODUCEERD IN FRANKRIJK / HERGESTELLT IN FRANKREICH / NUTRI-SCORE / A B C D E / CACAO
+      D''ORIGINE NON-EU / OORSPRONG CACAO NIET-EU / KAKAO AUS NICHT-EU. / SUCRE D''ORIGINE EU ET NON-EU
+      / OORSPRONG SUIKER EU EN NIET-EU / ZUCKER AUS DER EU UND NICHT-EU / RAINFOREST ALLIANCE PEOPLE &
+      NATURE" <image>
+
+
+      Five questions were asked beside the advertisement; the questions after them were asked on pages
+      without it.'
+    images:
+    - osf_v8tbz_nesquik_deceptive
+  - raw_values:
+      training: 1
+      brand: 4
+      deceptive: 0
+    condition_num: 14
+    factors:
+      text: greenwashing training
+      brand: Quorn
+      advert_version: non-deceptive
+    text: 'Please read the text carefully.
+
+
+      Detecting deceptive sustainability claims
+
+      Due to the growing concern about the environment, the demand for environmentally friendly products
+      and services is higher than ever. Many companies have witnessed the rising popularity of sustainable
+      consumption and have thus started to highlight the environmental benefits of their offerings in
+      their advertisements. While many companies communicate sincere efforts to protect the environment,
+      others utilize false or misleading sustainability claims. This practice is known as greenwashing.
+      But how can you determine whether a sustainability claim is acceptable or deceptive? To assist you
+      in identifying deceptive sustainability claims, we have compiled three common types of greenwashing.
+      By familiarizing yourself with these greenwashing techniques, you will be better equipped to recognize
+      when companies are trying to mislead you with deceptive sustainability claims.
+
+      Sin of the hidden trade-off
+
+      A claim suggesting that a product is green based on a narrow set of attributes without attention
+      to other important environmental issues. Paper, for example, is not necessarily environmentally
+      preferable because it comes from a sustainably harvested forest. Other important environmental issues
+      in the paper-making process, such as greenhouse gas emissions or chlorine use in bleaching, may
+      be equally important.
+
+      Sin of no proof
+
+      An environmental claim not substantiated by easily accessible supporting information or by a reliable
+      third-party certification. Common examples are facial tissues or toilet tissue products that claim
+      various percentages of post-consumer recycled content without providing evidence.
+
+      Sin of vagueness
+
+      A claim that is so poorly defined or broad that its real meaning is likely to be misunderstood by
+      the consumer. All-natural is an example. Arsenic, uranium, mercury, and formaldehyde are all naturally
+      occurring, and poisonous. All-natural is not necessarily green.
+
+
+      Now, we will show you four different advertisements, and we will ask you various questions about
+      them. Please examine each advertisement carefully.
+
+
+      One of the four advertisements: "ENJOY LIP-SMACKING FLAVORS AND MUNCH WITH PUNCH! / IT''S MEAT-FREE
+      MAGIC THAT''S AS TASTY AS REAL CHICKEN. UNAPOLOGETICALLY YUMMY AND SATISFYING! / Quorn / CRISPY
+      NUGGETS" <image>
+
+
+      Five questions were asked beside the advertisement; the questions after them were asked on pages
+      without it.'
+    images:
+    - osf_v8tbz_quorn_non_deceptive
+  - raw_values:
+      training: 1
+      brand: 4
+      deceptive: 1
+    condition_num: 15
+    factors:
+      text: greenwashing training
+      brand: Quorn
+      advert_version: deceptive
+    text: 'Please read the text carefully.
+
+
+      Detecting deceptive sustainability claims
+
+      Due to the growing concern about the environment, the demand for environmentally friendly products
+      and services is higher than ever. Many companies have witnessed the rising popularity of sustainable
+      consumption and have thus started to highlight the environmental benefits of their offerings in
+      their advertisements. While many companies communicate sincere efforts to protect the environment,
+      others utilize false or misleading sustainability claims. This practice is known as greenwashing.
+      But how can you determine whether a sustainability claim is acceptable or deceptive? To assist you
+      in identifying deceptive sustainability claims, we have compiled three common types of greenwashing.
+      By familiarizing yourself with these greenwashing techniques, you will be better equipped to recognize
+      when companies are trying to mislead you with deceptive sustainability claims.
+
+      Sin of the hidden trade-off
+
+      A claim suggesting that a product is green based on a narrow set of attributes without attention
+      to other important environmental issues. Paper, for example, is not necessarily environmentally
+      preferable because it comes from a sustainably harvested forest. Other important environmental issues
+      in the paper-making process, such as greenhouse gas emissions or chlorine use in bleaching, may
+      be equally important.
+
+      Sin of no proof
+
+      An environmental claim not substantiated by easily accessible supporting information or by a reliable
+      third-party certification. Common examples are facial tissues or toilet tissue products that claim
+      various percentages of post-consumer recycled content without providing evidence.
+
+      Sin of vagueness
+
+      A claim that is so poorly defined or broad that its real meaning is likely to be misunderstood by
+      the consumer. All-natural is an example. Arsenic, uranium, mercury, and formaldehyde are all naturally
+      occurring, and poisonous. All-natural is not necessarily green.
+
+
+      Now, we will show you four different advertisements, and we will ask you various questions about
+      them. Please examine each advertisement carefully.
+
+
+      One of the four advertisements: "THE HEALTHIEST PROTEIN FOR UNPARALLELED PERFORMANCE! / HELPING
+      THE PLANET ONE BITE AT A TIME—SAVOR THE FLAVOR THAT SAVES THE WORLD! / Quorn / CRISPY NUGGETS" <image>
+
+
+      Five questions were asked beside the advertisement; the questions after them were asked on pages
+      without it.'
+    images:
+    - osf_v8tbz_quorn_deceptive
+outcomes:
+- var: PG1
+  task_num: 0
+  question: To what extent do you agree or disagree with the following statements? "The advertisement
+    uses misleading language to make the product seem environmentally friendly."
+  scale:
+    min: 0
+    max: 100
+    min_label: Strongly disagree
+    max_label: Strongly agree
+    mid_label: Neither agree nor disagree
+  response_recode:
+    0: 0
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+    8: 8
+    9: 9
+    10: 10
+    11: 11
+    12: 12
+    13: 13
+    14: 14
+    15: 15
+    16: 16
+    17: 17
+    18: 18
+    19: 19
+    20: 20
+    21: 21
+    22: 22
+    23: 23
+    24: 24
+    25: 25
+    26: 26
+    27: 27
+    28: 28
+    29: 29
+    30: 30
+    31: 31
+    32: 32
+    33: 33
+    34: 34
+    35: 35
+    36: 36
+    37: 37
+    38: 38
+    39: 39
+    40: 40
+    41: 41
+    42: 42
+    43: 43
+    44: 44
+    45: 45
+    46: 46
+    47: 47
+    48: 48
+    49: 49
+    50: 50
+    51: 51
+    52: 52
+    53: 53
+    54: 54
+    55: 55
+    56: 56
+    57: 57
+    58: 58
+    59: 59
+    60: 60
+    61: 61
+    62: 62
+    63: 63
+    64: 64
+    65: 65
+    66: 66
+    67: 67
+    68: 68
+    69: 69
+    70: 70
+    71: 71
+    72: 72
+    73: 73
+    74: 74
+    75: 75
+    76: 76
+    77: 77
+    78: 78
+    79: 79
+    80: 80
+    81: 81
+    82: 82
+    83: 83
+    84: 84
+    85: 85
+    86: 86
+    87: 87
+    88: 88
+    89: 89
+    90: 90
+    91: 91
+    92: 92
+    93: 93
+    94: 94
+    95: 95
+    96: 96
+    97: 97
+    98: 98
+    99: 99
+    100: 100
+- var: PG2
+  task_num: 1
+  question: To what extent do you agree or disagree with the following statements? "The advertisement
+    uses misleading visuals or graphics to make the product seem environmentally friendly."
+  scale:
+    min: 0
+    max: 100
+    min_label: Strongly disagree
+    max_label: Strongly agree
+    mid_label: Neither agree nor disagree
+  response_recode:
+    0: 0
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+    8: 8
+    9: 9
+    10: 10
+    11: 11
+    12: 12
+    13: 13
+    14: 14
+    15: 15
+    16: 16
+    17: 17
+    18: 18
+    19: 19
+    20: 20
+    21: 21
+    22: 22
+    23: 23
+    24: 24
+    25: 25
+    26: 26
+    27: 27
+    28: 28
+    29: 29
+    30: 30
+    31: 31
+    32: 32
+    33: 33
+    34: 34
+    35: 35
+    36: 36
+    37: 37
+    38: 38
+    39: 39
+    40: 40
+    41: 41
+    42: 42
+    43: 43
+    44: 44
+    45: 45
+    46: 46
+    47: 47
+    48: 48
+    49: 49
+    50: 50
+    51: 51
+    52: 52
+    53: 53
+    54: 54
+    55: 55
+    56: 56
+    57: 57
+    58: 58
+    59: 59
+    60: 60
+    61: 61
+    62: 62
+    63: 63
+    64: 64
+    65: 65
+    66: 66
+    67: 67
+    68: 68
+    69: 69
+    70: 70
+    71: 71
+    72: 72
+    73: 73
+    74: 74
+    75: 75
+    76: 76
+    77: 77
+    78: 78
+    79: 79
+    80: 80
+    81: 81
+    82: 82
+    83: 83
+    84: 84
+    85: 85
+    86: 86
+    87: 87
+    88: 88
+    89: 89
+    90: 90
+    91: 91
+    92: 92
+    93: 93
+    94: 94
+    95: 95
+    96: 96
+    97: 97
+    98: 98
+    99: 99
+    100: 100
+- var: PG3
+  task_num: 2
+  question: To what extent do you agree or disagree with the following statements? "The advertisement
+    makes vague or unsubstantiated claims about the environmental benefits of the product."
+  scale:
+    min: 0
+    max: 100
+    min_label: Strongly disagree
+    max_label: Strongly agree
+    mid_label: Neither agree nor disagree
+  response_recode:
+    0: 0
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+    8: 8
+    9: 9
+    10: 10
+    11: 11
+    12: 12
+    13: 13
+    14: 14
+    15: 15
+    16: 16
+    17: 17
+    18: 18
+    19: 19
+    20: 20
+    21: 21
+    22: 22
+    23: 23
+    24: 24
+    25: 25
+    26: 26
+    27: 27
+    28: 28
+    29: 29
+    30: 30
+    31: 31
+    32: 32
+    33: 33
+    34: 34
+    35: 35
+    36: 36
+    37: 37
+    38: 38
+    39: 39
+    40: 40
+    41: 41
+    42: 42
+    43: 43
+    44: 44
+    45: 45
+    46: 46
+    47: 47
+    48: 48
+    49: 49
+    50: 50
+    51: 51
+    52: 52
+    53: 53
+    54: 54
+    55: 55
+    56: 56
+    57: 57
+    58: 58
+    59: 59
+    60: 60
+    61: 61
+    62: 62
+    63: 63
+    64: 64
+    65: 65
+    66: 66
+    67: 67
+    68: 68
+    69: 69
+    70: 70
+    71: 71
+    72: 72
+    73: 73
+    74: 74
+    75: 75
+    76: 76
+    77: 77
+    78: 78
+    79: 79
+    80: 80
+    81: 81
+    82: 82
+    83: 83
+    84: 84
+    85: 85
+    86: 86
+    87: 87
+    88: 88
+    89: 89
+    90: 90
+    91: 91
+    92: 92
+    93: 93
+    94: 94
+    95: 95
+    96: 96
+    97: 97
+    98: 98
+    99: 99
+    100: 100
+- var: PG4
+  task_num: 3
+  question: To what extent do you agree or disagree with the following statements? "The advertisement
+    overstates the environmental benefits of the product."
+  scale:
+    min: 0
+    max: 100
+    min_label: Strongly disagree
+    max_label: Strongly agree
+    mid_label: Neither agree nor disagree
+  response_recode:
+    0: 0
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+    8: 8
+    9: 9
+    10: 10
+    11: 11
+    12: 12
+    13: 13
+    14: 14
+    15: 15
+    16: 16
+    17: 17
+    18: 18
+    19: 19
+    20: 20
+    21: 21
+    22: 22
+    23: 23
+    24: 24
+    25: 25
+    26: 26
+    27: 27
+    28: 28
+    29: 29
+    30: 30
+    31: 31
+    32: 32
+    33: 33
+    34: 34
+    35: 35
+    36: 36
+    37: 37
+    38: 38
+    39: 39
+    40: 40
+    41: 41
+    42: 42
+    43: 43
+    44: 44
+    45: 45
+    46: 46
+    47: 47
+    48: 48
+    49: 49
+    50: 50
+    51: 51
+    52: 52
+    53: 53
+    54: 54
+    55: 55
+    56: 56
+    57: 57
+    58: 58
+    59: 59
+    60: 60
+    61: 61
+    62: 62
+    63: 63
+    64: 64
+    65: 65
+    66: 66
+    67: 67
+    68: 68
+    69: 69
+    70: 70
+    71: 71
+    72: 72
+    73: 73
+    74: 74
+    75: 75
+    76: 76
+    77: 77
+    78: 78
+    79: 79
+    80: 80
+    81: 81
+    82: 82
+    83: 83
+    84: 84
+    85: 85
+    86: 86
+    87: 87
+    88: 88
+    89: 89
+    90: 90
+    91: 91
+    92: 92
+    93: 93
+    94: 94
+    95: 95
+    96: 96
+    97: 97
+    98: 98
+    99: 99
+    100: 100
+- var: PG5
+  task_num: 4
+  question: To what extent do you agree or disagree with the following statements? "The advertisement
+    omits important information, making the environmental benefits of the product appear more impressive
+    than they actually are."
+  scale:
+    min: 0
+    max: 100
+    min_label: Strongly disagree
+    max_label: Strongly agree
+    mid_label: Neither agree nor disagree
+  response_recode:
+    0: 0
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+    8: 8
+    9: 9
+    10: 10
+    11: 11
+    12: 12
+    13: 13
+    14: 14
+    15: 15
+    16: 16
+    17: 17
+    18: 18
+    19: 19
+    20: 20
+    21: 21
+    22: 22
+    23: 23
+    24: 24
+    25: 25
+    26: 26
+    27: 27
+    28: 28
+    29: 29
+    30: 30
+    31: 31
+    32: 32
+    33: 33
+    34: 34
+    35: 35
+    36: 36
+    37: 37
+    38: 38
+    39: 39
+    40: 40
+    41: 41
+    42: 42
+    43: 43
+    44: 44
+    45: 45
+    46: 46
+    47: 47
+    48: 48
+    49: 49
+    50: 50
+    51: 51
+    52: 52
+    53: 53
+    54: 54
+    55: 55
+    56: 56
+    57: 57
+    58: 58
+    59: 59
+    60: 60
+    61: 61
+    62: 62
+    63: 63
+    64: 64
+    65: 65
+    66: 66
+    67: 67
+    68: 68
+    69: 69
+    70: 70
+    71: 71
+    72: 72
+    73: 73
+    74: 74
+    75: 75
+    76: 76
+    77: 77
+    78: 78
+    79: 79
+    80: 80
+    81: 81
+    82: 82
+    83: 83
+    84: 84
+    85: 85
+    86: 86
+    87: 87
+    88: 88
+    89: 89
+    90: 90
+    91: 91
+    92: 92
+    93: 93
+    94: 94
+    95: 95
+    96: 96
+    97: 97
+    98: 98
+    99: 99
+    100: 100
+- var: PH1
+  task_num: 5
+  question: To what extent do you agree or disagree with the following statements? "The advertisement
+    uses misleading language to make the product seem healthy."
+  scale:
+    min: 0
+    max: 100
+    min_label: Strongly disagree
+    max_label: Strongly agree
+    mid_label: Neither agree nor disagree
+  response_recode:
+    0: 0
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+    8: 8
+    9: 9
+    10: 10
+    11: 11
+    12: 12
+    13: 13
+    14: 14
+    15: 15
+    16: 16
+    17: 17
+    18: 18
+    19: 19
+    20: 20
+    21: 21
+    22: 22
+    23: 23
+    24: 24
+    25: 25
+    26: 26
+    27: 27
+    28: 28
+    29: 29
+    30: 30
+    31: 31
+    32: 32
+    33: 33
+    34: 34
+    35: 35
+    36: 36
+    37: 37
+    38: 38
+    39: 39
+    40: 40
+    41: 41
+    42: 42
+    43: 43
+    44: 44
+    45: 45
+    46: 46
+    47: 47
+    48: 48
+    49: 49
+    50: 50
+    51: 51
+    52: 52
+    53: 53
+    54: 54
+    55: 55
+    56: 56
+    57: 57
+    58: 58
+    59: 59
+    60: 60
+    61: 61
+    62: 62
+    63: 63
+    64: 64
+    65: 65
+    66: 66
+    67: 67
+    68: 68
+    69: 69
+    70: 70
+    71: 71
+    72: 72
+    73: 73
+    74: 74
+    75: 75
+    76: 76
+    77: 77
+    78: 78
+    79: 79
+    80: 80
+    81: 81
+    82: 82
+    83: 83
+    84: 84
+    85: 85
+    86: 86
+    87: 87
+    88: 88
+    89: 89
+    90: 90
+    91: 91
+    92: 92
+    93: 93
+    94: 94
+    95: 95
+    96: 96
+    97: 97
+    98: 98
+    99: 99
+    100: 100
+- var: PH2
+  task_num: 6
+  question: To what extent do you agree or disagree with the following statements? "The advertisement
+    uses misleading visuals or graphics to make the product seem healthy."
+  scale:
+    min: 0
+    max: 100
+    min_label: Strongly disagree
+    max_label: Strongly agree
+    mid_label: Neither agree nor disagree
+  response_recode:
+    0: 0
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+    8: 8
+    9: 9
+    10: 10
+    11: 11
+    12: 12
+    13: 13
+    14: 14
+    15: 15
+    16: 16
+    17: 17
+    18: 18
+    19: 19
+    20: 20
+    21: 21
+    22: 22
+    23: 23
+    24: 24
+    25: 25
+    26: 26
+    27: 27
+    28: 28
+    29: 29
+    30: 30
+    31: 31
+    32: 32
+    33: 33
+    34: 34
+    35: 35
+    36: 36
+    37: 37
+    38: 38
+    39: 39
+    40: 40
+    41: 41
+    42: 42
+    43: 43
+    44: 44
+    45: 45
+    46: 46
+    47: 47
+    48: 48
+    49: 49
+    50: 50
+    51: 51
+    52: 52
+    53: 53
+    54: 54
+    55: 55
+    56: 56
+    57: 57
+    58: 58
+    59: 59
+    60: 60
+    61: 61
+    62: 62
+    63: 63
+    64: 64
+    65: 65
+    66: 66
+    67: 67
+    68: 68
+    69: 69
+    70: 70
+    71: 71
+    72: 72
+    73: 73
+    74: 74
+    75: 75
+    76: 76
+    77: 77
+    78: 78
+    79: 79
+    80: 80
+    81: 81
+    82: 82
+    83: 83
+    84: 84
+    85: 85
+    86: 86
+    87: 87
+    88: 88
+    89: 89
+    90: 90
+    91: 91
+    92: 92
+    93: 93
+    94: 94
+    95: 95
+    96: 96
+    97: 97
+    98: 98
+    99: 99
+    100: 100
+- var: PH3
+  task_num: 7
+  question: To what extent do you agree or disagree with the following statements? "The advertisement
+    makes vague or unsubstantiated claims about the health benefits of the product."
+  scale:
+    min: 0
+    max: 100
+    min_label: Strongly disagree
+    max_label: Strongly agree
+    mid_label: Neither agree nor disagree
+  response_recode:
+    0: 0
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+    8: 8
+    9: 9
+    10: 10
+    11: 11
+    12: 12
+    13: 13
+    14: 14
+    15: 15
+    16: 16
+    17: 17
+    18: 18
+    19: 19
+    20: 20
+    21: 21
+    22: 22
+    23: 23
+    24: 24
+    25: 25
+    26: 26
+    27: 27
+    28: 28
+    29: 29
+    30: 30
+    31: 31
+    32: 32
+    33: 33
+    34: 34
+    35: 35
+    36: 36
+    37: 37
+    38: 38
+    39: 39
+    40: 40
+    41: 41
+    42: 42
+    43: 43
+    44: 44
+    45: 45
+    46: 46
+    47: 47
+    48: 48
+    49: 49
+    50: 50
+    51: 51
+    52: 52
+    53: 53
+    54: 54
+    55: 55
+    56: 56
+    57: 57
+    58: 58
+    59: 59
+    60: 60
+    61: 61
+    62: 62
+    63: 63
+    64: 64
+    65: 65
+    66: 66
+    67: 67
+    68: 68
+    69: 69
+    70: 70
+    71: 71
+    72: 72
+    73: 73
+    74: 74
+    75: 75
+    76: 76
+    77: 77
+    78: 78
+    79: 79
+    80: 80
+    81: 81
+    82: 82
+    83: 83
+    84: 84
+    85: 85
+    86: 86
+    87: 87
+    88: 88
+    89: 89
+    90: 90
+    91: 91
+    92: 92
+    93: 93
+    94: 94
+    95: 95
+    96: 96
+    97: 97
+    98: 98
+    99: 99
+    100: 100
+- var: PH4
+  task_num: 8
+  question: To what extent do you agree or disagree with the following statements? "The advertisement
+    overstates the health benefits of the product."
+  scale:
+    min: 0
+    max: 100
+    min_label: Strongly disagree
+    max_label: Strongly agree
+    mid_label: Neither agree nor disagree
+  response_recode:
+    0: 0
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+    8: 8
+    9: 9
+    10: 10
+    11: 11
+    12: 12
+    13: 13
+    14: 14
+    15: 15
+    16: 16
+    17: 17
+    18: 18
+    19: 19
+    20: 20
+    21: 21
+    22: 22
+    23: 23
+    24: 24
+    25: 25
+    26: 26
+    27: 27
+    28: 28
+    29: 29
+    30: 30
+    31: 31
+    32: 32
+    33: 33
+    34: 34
+    35: 35
+    36: 36
+    37: 37
+    38: 38
+    39: 39
+    40: 40
+    41: 41
+    42: 42
+    43: 43
+    44: 44
+    45: 45
+    46: 46
+    47: 47
+    48: 48
+    49: 49
+    50: 50
+    51: 51
+    52: 52
+    53: 53
+    54: 54
+    55: 55
+    56: 56
+    57: 57
+    58: 58
+    59: 59
+    60: 60
+    61: 61
+    62: 62
+    63: 63
+    64: 64
+    65: 65
+    66: 66
+    67: 67
+    68: 68
+    69: 69
+    70: 70
+    71: 71
+    72: 72
+    73: 73
+    74: 74
+    75: 75
+    76: 76
+    77: 77
+    78: 78
+    79: 79
+    80: 80
+    81: 81
+    82: 82
+    83: 83
+    84: 84
+    85: 85
+    86: 86
+    87: 87
+    88: 88
+    89: 89
+    90: 90
+    91: 91
+    92: 92
+    93: 93
+    94: 94
+    95: 95
+    96: 96
+    97: 97
+    98: 98
+    99: 99
+    100: 100
+- var: PH5
+  task_num: 9
+  question: To what extent do you agree or disagree with the following statements? "The advertisement
+    omits important information, making the health benefits of the product appear more impressive than
+    they actually are."
+  scale:
+    min: 0
+    max: 100
+    min_label: Strongly disagree
+    max_label: Strongly agree
+    mid_label: Neither agree nor disagree
+  response_recode:
+    0: 0
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+    8: 8
+    9: 9
+    10: 10
+    11: 11
+    12: 12
+    13: 13
+    14: 14
+    15: 15
+    16: 16
+    17: 17
+    18: 18
+    19: 19
+    20: 20
+    21: 21
+    22: 22
+    23: 23
+    24: 24
+    25: 25
+    26: 26
+    27: 27
+    28: 28
+    29: 29
+    30: 30
+    31: 31
+    32: 32
+    33: 33
+    34: 34
+    35: 35
+    36: 36
+    37: 37
+    38: 38
+    39: 39
+    40: 40
+    41: 41
+    42: 42
+    43: 43
+    44: 44
+    45: 45
+    46: 46
+    47: 47
+    48: 48
+    49: 49
+    50: 50
+    51: 51
+    52: 52
+    53: 53
+    54: 54
+    55: 55
+    56: 56
+    57: 57
+    58: 58
+    59: 59
+    60: 60
+    61: 61
+    62: 62
+    63: 63
+    64: 64
+    65: 65
+    66: 66
+    67: 67
+    68: 68
+    69: 69
+    70: 70
+    71: 71
+    72: 72
+    73: 73
+    74: 74
+    75: 75
+    76: 76
+    77: 77
+    78: 78
+    79: 79
+    80: 80
+    81: 81
+    82: 82
+    83: 83
+    84: 84
+    85: 85
+    86: 86
+    87: 87
+    88: 88
+    89: 89
+    90: 90
+    91: 91
+    92: 92
+    93: 93
+    94: 94
+    95: 95
+    96: 96
+    97: 97
+    98: 98
+    99: 99
+    100: 100
+- var: AA1
+  task_num: 10
+  question: I consider the advertisement to be... "Bad" - "Good"
+  scale:
+    min: 1
+    max: 7
+    min_label: Bad
+    max_label: Good
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+- var: AA2
+  task_num: 11
+  question: I consider the advertisement to be... "Unpleasant" - "Pleasant"
+  scale:
+    min: 1
+    max: 7
+    min_label: Unpleasant
+    max_label: Pleasant
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+- var: AA3
+  task_num: 12
+  question: I consider the advertisement to be... "Unfavorable" - "Favorable"
+  scale:
+    min: 1
+    max: 7
+    min_label: Unfavorable
+    max_label: Favorable
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+- var: AA4
+  task_num: 13
+  question: I consider the advertisement to be... "Unconvincing" - "Convincing"
+  scale:
+    min: 1
+    max: 7
+    min_label: Unconvincing
+    max_label: Convincing
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+- var: AA5
+  task_num: 14
+  question: I consider the advertisement to be... "Incredible" - "Credible"
+  scale:
+    min: 1
+    max: 7
+    min_label: Incredible
+    max_label: Credible
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+- var: AB1
+  task_num: 15
+  question: I consider the brand to be... "Bad" - "Good"
+  scale:
+    min: 1
+    max: 7
+    min_label: Bad
+    max_label: Good
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+- var: AB2
+  task_num: 16
+  question: I consider the brand to be... "Unattractive" - "Attractive"
+  scale:
+    min: 1
+    max: 7
+    min_label: Unattractive
+    max_label: Attractive
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+- var: AB3
+  task_num: 17
+  question: I consider the brand to be... "Negative" - "Positive"
+  scale:
+    min: 1
+    max: 7
+    min_label: Negative
+    max_label: Positive
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+- var: AB4
+  task_num: 18
+  question: I consider the brand to be... "Not likeable" - "Likeable"
+  scale:
+    min: 1
+    max: 7
+    min_label: Not likeable
+    max_label: Likeable
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+- var: AB5
+  task_num: 19
+  question: I consider the brand to be... "Not recommendable" - "Recommendable"
+  scale:
+    min: 1
+    max: 7
+    min_label: Not recommendable
+    max_label: Recommendable
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+- var: PI1
+  task_num: 20
+  question: To what extent do you agree or disagree with the following statements? "I would buy this product."
+  scale:
+    min: 1
+    max: 7
+    min_label: Strongly disagree
+    max_label: Strongly agree
+    mid_label: Neither agree nor disagree
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+- var: PI2
+  task_num: 21
+  question: To what extent do you agree or disagree with the following statements? "I would recommend
+    this product to my friends."
+  scale:
+    min: 1
+    max: 7
+    min_label: Strongly disagree
+    max_label: Strongly agree
+    mid_label: Neither agree nor disagree
+  response_recode:
+    1: 1
+    2: 2
+    3: 3
+    4: 4
+    5: 5
+    6: 6
+    7: 7
+response_recode: {}
+missing_codes: []
+persona_map:
+  age: Age
+  gender: Gender
+  ethnicity: Ethnicity
+  education: Education
+  income: Income
+  party_id: Party
+  political_preference: PP
+  social_views: SI
+  economic_views: EI
+  vote_2020_us_presidential_election: POTUS2020
+  vote_2024_us_presidential_election: POTUS2024
+  belief_in_god_or_gods_0_to_7: God
+  identifies_as_transgender: Trans
+persona_missing:
+  Gender:
+  - 5
+  Trans:
+  - 2
+  POTUS2020:
+  - 7
+  POTUS2024:
+  - 7
+persona_label_rewrite:
+  POTUS2020:
+    6: Other candidate
+  POTUS2024:
+    6: Other candidate
+  Party:
+    3: Other
+  Ethnicity:
+    4: Other or Asian
+    7: Other or Asian
+  God:
+    7: 0 (Not at all)
+    8: 7 (Very much)

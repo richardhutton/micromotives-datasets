@@ -288,6 +288,30 @@
    "White": "White",
    "Not White (not further distinguished)": "Not White (not further distinguished)",
    "White and another group (not further distinguished)": "White and another group (not further distinguished)"
+  },
+  "us_osf_v8tbz": {
+   "Black or African American": "Black",
+   "Black or African American,Hispanic/Latino": "Hispanic",
+   "Black or African American,Native American or Alaska Native": "Two or more races",
+   "Hispanic/Latino": "Hispanic",
+   "Hispanic/Latino,Other, please describe": "Hispanic",
+   "Middle Eastern": "Other or Asian",
+   "Native American or Alaska Native,Hispanic/Latino": "Hispanic",
+   "Native Hawaiian or other Pacific Islander": "Other or Asian",
+   "Native Hawaiian or other Pacific Islander,Other, please describe": "Other or Asian",
+   "Other, please describe": "Other or Asian",
+   "White/Caucasian": "White",
+   "White/Caucasian,Black or African American": "Two or more races",
+   "White/Caucasian,Black or African American,Native American or Alaska Native,Hispanic/Latino": "Hispanic",
+   "White/Caucasian,Black or African American,Native American or Alaska Native,Native Hawaiian or other Pacific Islander,Hispanic/Latino,Indian,Middle Eastern": "Hispanic",
+   "White/Caucasian,Black or African American,Other, please describe": "Two or more races",
+   "White/Caucasian,Chinese": "Two or more races",
+   "White/Caucasian,Hispanic/Latino": "Hispanic",
+   "White/Caucasian,Middle Eastern": "Two or more races",
+   "White/Caucasian,Native American or Alaska Native": "Two or more races",
+   "White/Caucasian,Native American or Alaska Native,Hispanic/Latino": "Hispanic",
+   "White/Caucasian,Native Hawaiian or other Pacific Islander": "Two or more races",
+   "White/Caucasian,Other, please describe": "Two or more races"
   }
  },
  "_about": [
@@ -394,6 +418,22 @@
   "'White' (White only), 'Not White (not further distinguished)' (non-White only) and 'White and another group (not",
   "further distinguished)' (both). Neither of the last two fits an existing canonical value without splitting it",
   "('Two or more races' would claim a second race where the other box may be Hispanic or Latino), so both are added",
-  "as their own canonical values. No other scheme changed."
+  "as their own canonical values. No other scheme changed.",
+  "",
+  "us_osf_v8tbz (22 Dec 2026, osf_v8tbz, IMG224, Prolific US; 'Please select the ethnicity or ethnicities you identify with",
+  "(you may choose more than one option).', main.qsf QID79, nine boxes; the export joins several with commas). Read, not",
+  "asked of Jev; the rule is applied in code to each of the 24 strings that occur. One box: White/Caucasian to White, Black",
+  "or African American to Black, Hispanic/Latino to Hispanic, and the other six (Native American or Alaska Native, Native",
+  "Hawaiian or other Pacific Islander, Indian, Middle Eastern, Chinese, 'Other, please describe') to Other or Asian, the US",
+  "layer's residual, as 'Other, non-Hispanic' and 'Asian, non-Hispanic' are. Several boxes: any that includes",
+  "Hispanic/Latino goes to Hispanic, the US layer's Hispanic being of any race as in the TESS schemes; otherwise boxes that",
+  "all fall in one canonical group keep it (one string, Native Hawaiian or other Pacific Islander with Other) and the rest",
+  "go to Two or more races. Middle Eastern is not counted as White, since the person did not choose White. No canonical",
+  "value added; no other scheme changed.",
+  "",
+  "us_osf_v8tbz, continued: the single answers 'Chinese' and 'Indian' are NOT in this scheme, because the flat crosswalk",
+  "already maps those strings to the UK layer's 'Asian or Asian British' (uk_ons_detailed_2011 and others) and one string",
+  "cannot map two ways. The recipe (persona_label_rewrite, from scripts/gen_osf_v8tbz.py) writes them as 'Other or Asian',",
+  "the US layer's value, before the crosswalk is applied; the other 22 strings are mapped here."
  ]
 }
