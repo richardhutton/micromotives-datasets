@@ -1012,3 +1012,18 @@ def test_rule4_still_fails_a_code_no_recode_declares(fixture_sav, fixture_recipe
     rows[0].response_num = 9
     rep = check(rows, fixture_recipe)
     assert _fails(rep, "responses outside declared scale: [9]"), rep.failures
+
+
+def test_a_factor_expressed_only_in_the_question_passes_rule_5() -> None:
+    """A wording experiment shows one condition and words the QUESTION per arm (a2nbf,
+    audit 22 Dec 2026). Rule 5 must accept a factor expressed there, and still fail the
+    same factor when the question does not vary either (test above)."""
+    from micromotives_datasets.recipe import ItemOverride
+
+    recipe = _two_factor_recipe(with_phantom=True)
+    task = recipe.outcomes[0].task_num
+    for arm in recipe.condition.arms:
+        wording = f"Phantom wording {arm.factors['phantom']}?"
+        arm.items = {task: ItemOverride(outcome_question=wording)}
+    rep = check(_rows_for(recipe), recipe)
+    assert not any("'phantom'" in f and "does not change" in f for f in rep.failures), rep.failures

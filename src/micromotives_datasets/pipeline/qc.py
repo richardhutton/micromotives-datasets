@@ -349,14 +349,27 @@ def check(rows: list[Row], recipe: Recipe) -> QCReport:
                 "so its effect on the text could not be tested"
             )
             continue
+
         # split() so reflowing a YAML block does not read as a difference. A
         # factor may be expressed by the picture rather than the words: `k7tw5`'s
         # `photo` is three photographs under one wording, so a pair counts as the
         # same only when its words AND its images match.
+        # Or by the QUESTION: a wording experiment shows every version the same
+        # condition and words the outcome differently per arm (a2nbf: "before a
+        # baby is born" / "in the fetus during pregnancy"). Before 22 Dec 2026 this
+        # rule read the arm text only, so such a build passed only by adding a
+        # sentence of ours that described the version, which the corpus audit
+        # caught. A pair is the same only when its words, its images AND every
+        # outcome's rendered question match.
+        def _questions(arm: Any) -> list[list[str]]:
+            return [recipe.outcome_text_for(o, arm).split() for o in recipe.outcomes]
+
         same = [
             (a.label, b.label)
             for a, b in pairs
-            if a.text.split() == b.text.split() and a.images == b.images
+            if a.text.split() == b.text.split()
+            and a.images == b.images
+            and _questions(a) == _questions(b)
         ]
         if same:
             rep.failures.append(
