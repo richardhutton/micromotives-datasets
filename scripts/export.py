@@ -606,6 +606,7 @@ def main() -> None:
     rows = without_sources(
         rows,
         ({"innovation_panel", "ukds_reshare"} if args.without_ukds else set())
+        | ({"ukds"} if args.without_ukds else set())  # UKDS main catalogue (ukds_7886)
         | ({"researchbox"} if args.without_researchbox else set()),
     )
     persona = has_persona(rows)
@@ -704,7 +705,7 @@ def main() -> None:
         "quotes": quotes_manifest,
         "options": options,
         "includes_ukds": bool(
-            rows.loc[~excluded, "source"].isin(["innovation_panel", "ukds_reshare"]).any()
+            rows.loc[~excluded, "source"].isin(["innovation_panel", "ukds_reshare", "ukds"]).any()
         ),
         "includes_researchbox": bool((rows.loc[~excluded, "source"] == "researchbox").any()),
         "eval_without_socsci210_held_out": args.without_socsci210_eval,

@@ -1,0 +1,43 @@
+{
+ "recipe": "ukds_7886_wtp",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All of the single condition text and single outcome text could be checked word for word against the questionnaire (Section 2 introduction and Q14a).",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "Outcome 1, answer instruction",
+     "rendered_quote": "Only return a number from 0 to 100, with up to two decimals, nothing else.",
+     "instrument_says": "Q14a sets no upper limit of 100: the top option is \"More than £40.00\" with \"please write in below the maximum amount you would be prepared to pay:\" followed by an open £ box."
+    }
+   ]
+  },
+  "usage": {
+   "input": 33564,
+   "output": 730
+  },
+  "cost_usd": 0.0744
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The single rendered outcome (wtp) was fully checked against Question 14a: the eight printed amounts and the open 'More than £40.00' write-in agree with the observed codes, though the data file's handling of blanks or write-ins is not shown.",
+   "findings": [
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "task 0 (wtp), answer instruction and scale 0-100",
+     "rendered_quote": "Only return a number from 0 to 100, with up to two decimals, nothing else.",
+     "instrument_says": "Question 14a is a tick-box payment card (£0, £1.75, £3.00, £5.00, £8.50, £14.00, £25.00, £40.00) plus 'More than £40.00 please write in below the maximum amount you would be prepared to pay'; it offers no continuous 0–100 range and states no upper limit of £100, so the instruction allows unoffered amounts at or below £40 and caps the write-in."
+    }
+   ]
+  },
+  "usage": {
+   "input": 33709,
+   "output": 910
+  },
+  "cost_usd": 0.0765
+ }
+}

@@ -93,6 +93,9 @@ STRATUM = {
     "osf": "zenodo",
     "researchbox": "zenodo",
     "ukds_reshare": "reshare",
+    # UK Data Service main catalogue, End User Licence (ukds_7886, 27 Dec 2026): drawn with the
+    # safeguarded ReShare records rather than alone, where one study could never be held out.
+    "ukds": "reshare",
 }
 # ReShare (16 Dec 2026): open and safeguarded records drawn together in their own stratum, so
 # adding them moves no other source's draw.

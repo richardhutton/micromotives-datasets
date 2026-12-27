@@ -2816,6 +2816,30 @@
       "description": "UK adults read what net zero by 2050 requires, then a populist attack on it (an elite culture-war project, or too costly) or none, with or without a counter-argument about subsidies and cheap loans, and give their position on net zero, a referendum vote, whether they would sign a petition to abandon it, whether they would vote for a net-zero party, and their view of four policies.",
       "design": "3 (anti-climate frame: none, socio-cultural, economic) x 2 (subsidies counter-frame: no, yes) between people; 8 outcomes (net zero position 1-5, referendum, petition and party vote 0/1, four policies 1-5), shown in random order; n = 3,999 who answered at least one",
       "verified_against": "Bolet, Gomm & Green, Environmental Politics (2026), appendix: A.9 balance table (per-arm Ns, net zero position, referendum, petition and party-vote shares; age, income and political-interest means and SDs, education and urbanity shares) and A.2 OLS treatment coefficients with controls, all reproduced to the printed decimals; the built rows shown equal to the coded file (tests/test_gen_5VJI8X.py)"
+    },
+    "ukds_7886_dce": {
+      "category": "economics/behavioural",
+      "description": "UK adults imagine flu-like symptoms with no doctor's appointment for 7 days and, in eight choices, say which of two community pharmacies they would visit or whether they would do nothing; the pharmacies vary location, parking, waiting time, who serves them, whether staff are friendly, whether they ask about symptoms, whether you come away understanding your symptoms, and the cost (£2.50 to £25).",
+      "design": "discrete choice experiment: 48 choice sets (two pharmacies of 8 attributes and a do-nothing option) in 6 blocks of 8, block allocated by quota; nominal choice of 3; n = 1,049, 8,392 choices",
+      "verified_against": "Porteous et al., PLoS ONE 2016;11(3):e0152257: Table 4 sample counts (sex, age bands, health, income, region) from the coded file; Table 5 error components logit from the built rows, every attribute coefficient within 0.0015, constant 2.297 (2.288), its SD 3.79 (3.89, simulated there), cost -0.060 as the table's own WTP column implies (it prints -0.081), the WTPs, and the log-likelihood its AIC implies (tests/test_gen_ukds_7886.py)"
+    },
+    "ukds_7886_wtp": {
+      "category": "economics/behavioural",
+      "description": "UK adults imagine flu-like symptoms and say on a payment card (£0 to more than £40) the most they would be willing to pay, travel and treatment included, to deal with them at a pharmacy.",
+      "design": "no manipulation: one question asked of everyone before the choice experiment; money amount (payment card with a write-in above £40); n = 1,043",
+      "verified_against": "the built rows equal the deposit's iq14a for every respondent (tests/test_gen_ukds_7886.py); the paper reports no payment-card results"
+    },
+    "researchbox1523_study2": {
+      "category": "economics/behavioural",
+      "description": "UK adults list up to five things that happened during their day, or up to five things they feel grateful for, then rate ten statements about money (how important it is to them, and whether prices have risen) and twelve mood adjectives.",
+      "design": "2 arms between people (control list, gratitude list); 22 outcomes rated 1-7; n = 323 after the authors' exclusions (Prolific, UK, July 2022)",
+      "verified_against": "the box's jamovi results (S2.omv): per-arm N, mean and SD of money importance, economic value of money, positive and negative affect, all four to four decimals from the built rows; every built answer equals the .sav (tests/test_gen_researchbox1523.py)"
+    },
+    "researchbox1523_study3": {
+      "category": "economics/behavioural",
+      "description": "US adults list five nice things from their day, five things they feel grateful to other people for, or five abstract things they feel grateful for, then decide how much of a 0.50 GBP donation to UNICEF to take for themselves (real money).",
+      "design": "3 arms between people (control, social gratitude, abstract gratitude); one outcome, the amount kept, 0 to 50 pence; n = 868 after the authors' exclusions (Prolific, US, August 2022)",
+      "verified_against": "the box's jamovi and Mplus results (S3.omv, S3.out): arm Ns 293/288/287 and the keep-amount's mean and SD (24.8710, 21.4878 pence) from the built rows; every built answer equals the .sav (tests/test_gen_researchbox1523.py)"
     }
   }
 }

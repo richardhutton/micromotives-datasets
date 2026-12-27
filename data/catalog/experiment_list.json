@@ -4422,6 +4422,30 @@
   },
   {
    "source": "ResearchBox",
+   "id": "researchbox1523_study2",
+   "title": "Gratitude and money (Study 2)",
+   "description": "UK adults list up to five things that happened during their day, or up to five things they feel grateful for, then rate ten statements about money (how important it is to them, and whether prices have risen) and twelve mood adjectives.",
+   "details": "ResearchBox 1523, CC BY 4.0",
+   "category": "economics/behavioural",
+   "status": "Built",
+   "reason": "7,106 rows, 323 people (the authors' exclusions). Prolific, UK, July 2022 (the first author's email).",
+   "novelty": null,
+   "recipe": "researchbox1523_study2"
+  },
+  {
+   "source": "ResearchBox",
+   "id": "researchbox1523_study3",
+   "title": "Gratitude and money (Study 3)",
+   "description": "US adults list five nice things from their day, five things they feel grateful to other people for, or five abstract things they feel grateful for, then decide how much of a 0.50 GBP donation to UNICEF to take for themselves (real money).",
+   "details": "ResearchBox 1523, CC BY 4.0",
+   "category": "economics/behavioural",
+   "status": "Built",
+   "reason": "868 rows and people (the authors' exclusions). Prolific, US, August 2022 (the first author's email); paid in GBP, her account currency.",
+   "novelty": null,
+   "recipe": "researchbox1523_study3"
+  },
+  {
+   "source": "ResearchBox",
    "id": "researchbox2146_donation",
    "title": "Fundraising for malaria during the coronavirus crisis",
    "description": "Would people give their £1 or $1 study bonus to Against Malaria Foundation when the appeal links malaria to the coronavirus pandemic, and does citing the World Health Organization help? Britain and the US, April 2020.",
@@ -6440,8 +6464,22 @@
    "description": "About 1,000 UK adults (Ipsos MORI, face to face, nationally representative) choose between two pharmacies or doing nothing, with the charge set at £0, £2.50, £7.50, £15 or £25, plus a payment-card question.",
    "details": "UKDS SN 7886 (10.5255/UKDA-SN-7886-1); Watson, Ryan & Porteous, Aberdeen",
    "category": "economics/behavioural",
-   "status": "Buildable",
-   "reason": "Found 27 Dec 2026 (UK pricing search: household bills, staying or leaving after a price rise, health prices). DCE, 6 blocks of 8 choice sets; the block each person saw is the variable `block`; every choice set printed word-for-word in 7886_questionnaire.pdf. Persona: birth year, sex, qualifications, health, work status, income bands. UKDS End User Licence: rich to download. Payment card is a money-amount outcome (training only)."
+   "status": "Built",
+   "reason": "Choice experiment (recipe ukds_7886_dce): 48 choice sets in 6 blocks of 8, one arm per set, each row the set's two pharmacies and the do-nothing column word-for-word from the questionnaire's tables; 8,392 rows. The paper's Table 5 error components logit reproduced from the built rows (every attribute coefficient within 0.0015; cost matches the table's own WTP column, which implies -0.060 where it prints -0.081) and Table 4's sample counts exactly. The worked example question is left out. Built 27 Dec 2026 from the fielded questionnaire (7886_questionnaire.pdf) and the UKDS .sav. 1,049 UK adults (Ipsos MORI, face to face, 4-24 March 2013). Persona: sex, year of birth, education where the tick-all qualifications fix a level, general health, limiting health problem, chronic illness, employment (one box ticked), every work box ticked, household income bands, region, internet access. Reviewers PASS (27 Dec 2026).",
+   "recipe": "ukds_7886_dce",
+   "novelty": null
+  },
+  {
+   "source": "Other open archives",
+   "id": "ukds_7886_wtp",
+   "title": "The most UK adults would pay to deal with flu-like symptoms at a pharmacy: a payment card (UK, 2013)",
+   "description": "The same 1,000 or so UK adults, before the choice experiment, imagine flu-like symptoms and tick the most they would pay, travel and treatment included, on a card from £0 to more than £40.",
+   "details": "UKDS SN 7886 (10.5255/UKDA-SN-7886-1); Watson, Ryan & Porteous, Aberdeen",
+   "category": "economics/behavioural",
+   "status": "Built",
+   "reason": "Payment card (recipe ukds_7886_wtp): question 14a, asked of everyone, no manipulation; condition the scenario, outcome the question and its card word-for-word; a money amount (decimal_amount, training only); 1,043 rows (6 unlabelled -2 codes dropped); the built rows equal iq14a. The paper reports no payment-card results. Built 27 Dec 2026 from the fielded questionnaire (7886_questionnaire.pdf) and the UKDS .sav. 1,049 UK adults (Ipsos MORI, face to face, 4-24 March 2013). Persona: sex, year of birth, education where the tick-all qualifications fix a level, general health, limiting health problem, chronic illness, employment (one box ticked), every work box ticked, household income bands, region, internet access. Reviewers PASS (27 Dec 2026).",
+   "novelty": null,
+   "recipe": "ukds_7886_wtp"
   },
   {
    "source": "Other open archives",
@@ -6491,7 +6529,7 @@
    "details": "OSF p8ux4 (registration d634a); Canfield, Missouri S&T",
    "category": "economics/behavioural",
    "status": "Buildable",
-   "reason": "Found 27 Dec 2026 (UK pricing search: household bills, staying or leaving after a price rise, health prices). Sawtooth printout of the fielded survey (Study_2.pdf), design files per version and each person's CBC version in the data. Persona: income, education, ideology, party, birth year, gender, home ownership. No licence stated on the node. US sample."
+   "reason": "Found 27 Dec 2026 (UK pricing search: household bills, staying or leaving after a price rise, health prices). Sawtooth printout of the fielded survey (Study_2.pdf), design files per version and each person's CBC version in the data. Persona: income, education, ideology, party, birth year, gender, home ownership. No licence stated on the node. US sample. UK-fit Jev screen (27 Dec 2026, on the fielded scenario and choice tasks): stimulus US-specific 0.73 ('state-level requirements', 'federal and state' scenarios), outcome needs US knowledge 0.11; UK relevance 3.59/4 ('clearly relevant', conf 0.68), evergreen 3.01, domain environment_and_energy. Read: the choice (renewable share, cost rise, effort, default) transfers to UK green tariffs; the second arm's default is a community choice aggregator, a US arrangement, so check that arm's wording at build."
   },
   {
    "source": "Other open archives",
@@ -6532,6 +6570,286 @@
    "category": "economics/behavioural",
    "status": "Needs checking",
    "reason": "Found 27 Dec 2026 (UK pricing search: household bills, staying or leaving after a price rise, health prices). Arms and promotions printed; the comparison screens only as images (may be an image study). No data statement: ask the FCA."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_pa54z",
+   "title": "Money talks? Five classic economic games under three payment schemes (Prolific, GBP)",
+   "description": "About 2,250 Prolific participants play the dictator, ultimatum (both roles), trust (both roles), public goods and prisoner's dilemma games, randomly paid for all tasks, one task or none; stakes £1 (Exp 1) and £10 (Exp 2).",
+   "details": "OSF pa54z; Koppel, Lindkvist & Tinghög, Experimental Economics 2026",
+   "category": "economics/behavioural",
+   "status": "Buildable",
+   "reason": "Found 27 Dec 2026 (economic games search; Park et al. 2025 show AI simulations stay hyper-rational in games). Qualtrics .qsf and survey PDFs for both experiments, £ endowments stated. Persona: gender, age, income, education, experience. CC BY 4.0. No nationality field (UK inferred from GBP and Prolific). Scheduled before v21 (rich, 27 Dec)."
+  },
+  {
+   "source": "Other open archives",
+   "id": "abeler_truthtelling",
+   "title": "Preferences for truth-telling: reporting a private draw that sets your pay (UK labs)",
+   "description": "1,610 UK students (Nottingham CeDEx, Oxford) privately draw a chip and report its number, which sets their pay, across 11 treatments varying the prior chance of a high draw, observability and expectations.",
+   "details": "Abeler, Nosenzo & Raymond, Econometrica 2019 (10.3982/ECTA14673), supplementary data and programs",
+   "category": "economics/behavioural",
+   "status": "Buildable",
+   "reason": "Found 27 Dec 2026 (economic games search; Park et al. 2025 show AI simulations stay hyper-rational in games). Instructions word-for-word in online appendix G for the F, G, OBSERVABLE and UNOBSERVABLE arms (F10 and robust arms not found). Persona: age, sex, ethnicity, nationality, religion, marital status, study area. Licence not stated. Scheduled before v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_scu2f",
+   "title": "Intuitive cooperation: a one-shot public goods game under time pressure or forced delay (21 labs)",
+   "description": "About 3,600 people in 21 labs (incl. London and Nottingham) decide how much of $4 to put in a 4-person public pot, forced to decide in under 10 seconds or to wait at least 10.",
+   "details": "OSF scu2f; Registered Replication Report of Rand, Greene & Nowak 2012 (Bouwmeester et al., PoPS 2017)",
+   "category": "economics/behavioural",
+   "status": "Buildable",
+   "reason": "Found 27 Dec 2026 (economic games search; Park et al. 2025 show AI simulations stay hyper-rational in games). Full game text in Rand_RRR_Qualtrics_150907.qsf, protocol and payoff sheet. Persona: birth year, gender, where grew up, trust items. UK labs' localised currency wording not found. Licence not stated. Scheduled before v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_r8kwt",
+   "title": "Parochial trust across 17 societies: trusting your own country, another country or a stranger",
+   "description": "3,236 adults (Nielsen online panels, 17 societies incl. UK, US, NZ, South Africa) play a one-shot trust game with a partner from their own country, a named other country or a stranger, who does or does not know their nationality.",
+   "details": "OSF r8kwt; Romano, Balliet, Yamagishi & Liu, PNAS 2017",
+   "category": "economics/behavioural",
+   "status": "Buildable",
+   "reason": "Found 27 Dec 2026 (economic games search; Park et al. 2025 show AI simulations stay hyper-rational in games). English materials template (Materials_english.docx, with currency placeholders); UK value of one MU reported in the paper. UK only: paid vs hypothetical arm. Persona: gender, age, SVO. Licence not stated. Scheduled before v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_r6anc",
+   "title": "#ManyDesigns: does competition change generosity? 45 independent designs (Prolific)",
+   "description": "18,123 English-speaking Prolific participants (about a third UK) are randomised to one of 45 teams' designs, each comparing competition with a control; 9 are dictator-type giving and 9 charity-donation designs.",
+   "details": "OSF r6anc; Huber, Dreber et al., PNAS 2023",
+   "category": "economics/behavioural",
+   "status": "Needs checking",
+   "reason": "Found 27 Dec 2026 (economic games search; Park et al. 2025 show AI simulations stay hyper-rational in games). Per-design materials (qsf/pdf/docx, some screenshots only), per-team data and codebook; Prolific demographics. Up to 18 giving designs, one recipe each. Check per-design stakes and which materials are screenshots. After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_euw9d",
+   "title": "Give or take: framing a one-shot public goods game, with time pressure (UK Prolific)",
+   "description": "3,653 UK Prolific participants play a 4-person public goods game framed as providing or as maintaining the pot, under time pressure, delay or neither.",
+   "details": "OSF euw9d; Isler, Gächter, Starmer & Maule, Scientific Reports 2021",
+   "category": "economics/behavioural",
+   "status": "Needs checking",
+   "reason": "Found 27 Dec 2026 (economic games search; Park et al. 2025 show AI simulations stay hyper-rational in games). Qualtrics printouts of both experiments' materials and raw xlsx. Persona thin (gender, age). Licence not found. After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_c84n5",
+   "title": "Conforming with peers in honesty and cooperation (UK and US)",
+   "description": "815 people (184 UK Prolific, 630 US MTurk) report private claims and play a one-shot prisoner's dilemma after information about what peers did.",
+   "details": "OSF c84n5; Isler & Gächter, JEBO 2022",
+   "category": "economics/behavioural",
+   "status": "Needs checking",
+   "reason": "Found 27 Dec 2026 (economic games search; Park et al. 2025 show AI simulations stay hyper-rational in games). Data and do-file; fielded instructions not in the deposit (journal appendix). Persona: age, gender, residence. After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_4qu8n",
+   "title": "Who discriminates? Trust decisions by the partner's identity (Nottingham campuses)",
+   "description": "542 students at Nottingham's UK, Malaysia and China campuses make trust-game sender decisions conditional on the partner's gender, age, nationality, religion, ethnicity and more, and can pay to learn the partner's identity.",
+   "details": "OSF 4qu8n; Chuah, Gächter, Hoffmann & Tan 2023; ReShare 852806 for the 2016 paper",
+   "category": "economics/behavioural",
+   "status": "Needs checking",
+   "reason": "Found 27 Dec 2026 (economic games search; Park et al. 2025 show AI simulations stay hyper-rational in games). Rich persona. Instructions in the EER 2016 online appendix (Malaysian RM version seen; UK GBP rate not found). After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_mprsc",
+   "title": "Payoffs in the one-shot prisoner's dilemma (Nottingham students)",
+   "description": "Nottingham students make cooperate or defect decisions in many one-shot prisoner's dilemmas whose payoffs vary.",
+   "details": "OSF mprsc; Gächter, Lee, Sefton & Weber, EER 2024",
+   "category": "economics/behavioural",
+   "status": "Needs checking",
+   "reason": "Found 27 Dec 2026 (economic games search; Park et al. 2025 show AI simulations stay hyper-rational in games). Persona: age, female, nationality, econ major, politics. Instructions and exchange rate not in the deposit. After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_m3u7v",
+   "title": "Voluntary cooperation in the US, UK, Morocco and Turkey",
+   "description": "Students in four countries (UK 88, US 106) give unconditional and conditional contributions in a one-shot public goods game.",
+   "details": "OSF m3u7v; Weber, Schulz, Beranek, Lambarraa-Lehnhardt & Gächter, JEBO 2023",
+   "category": "economics/behavioural",
+   "status": "Needs checking",
+   "reason": "Found 27 Dec 2026 (economic games search; Park et al. 2025 show AI simulations stay hyper-rational in games). Instructions and stakes not in the deposit. After v21."
+  },
+  {
+   "source": "Zenodo",
+   "id": "zenodo4962118",
+   "title": "Intrinsic honesty: die-roll reports in 23 countries",
+   "description": "Students in 23 countries (Nottingham UK 197, Cape Town 92) report a private die roll that sets their pay.",
+   "details": "Zenodo 4962118 (Dryad 10.5061/dryad.9k358); Gächter & Schulz, Nature 2016",
+   "category": "economics/behavioural",
+   "status": "Needs checking",
+   "reason": "Found 27 Dec 2026 (economic games search; Park et al. 2025 show AI simulations stay hyper-rational in games). No randomised treatment (baseline). CC0. Instructions not in the deposit (Nature SI). After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_4bxg6",
+   "title": "Prosocial lies: when deception breeds trust (US)",
+   "description": "US participants decide whether to trust a partner after learning the partner told a prosocial lie, a selfish lie or the truth.",
+   "details": "OSF 4bxg6; Levine & Schweitzer, OBHDP 2015",
+   "category": "economics/behavioural",
+   "status": "Needs checking",
+   "reason": "Found 27 Dec 2026 (economic games search; Park et al. 2025 show AI simulations stay hyper-rational in games). Per-study materials PDFs and qsf. Persona: gender, age (some studies education, work). Needs UK-fit screen. After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_ju9rq",
+   "title": "Sacred values as signals of a trustworthy partner (Prolific)",
+   "description": "About 1,200 Prolific participants decide how much to trust a partner after learning what the partner holds sacred.",
+   "details": "OSF ju9rq",
+   "category": "economics/behavioural",
+   "status": "Needs checking",
+   "reason": "Found 27 Dec 2026 (economic games search; Park et al. 2025 show AI simulations stay hyper-rational in games). QSF files and oTree code; persona incl. politics and religiosity; stakes to confirm. Needs UK-fit screen. After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_z39sf",
+   "title": "AI or human advice in a trust game (Prolific)",
+   "description": "About 317 Prolific participants, as trustees, decide how much to return after generous or selfish advice from an AI or a human.",
+   "details": "OSF z39sf",
+   "category": "economics/behavioural",
+   "status": "Needs checking",
+   "reason": "Found 27 Dec 2026 (economic games search; Park et al. 2025 show AI simulations stay hyper-rational in games). QSF and raw csv; persona columns unlabelled. Needs UK-fit screen. After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "reshare_852882",
+   "title": "A social norms approach to healthier eating (Birmingham, four randomised studies)",
+   "description": "About 1,430 UK students and adults see a descriptive or liking norm ('80% of people in Britain try to eat at least 5 portions of vegetables a day'), a health message or a control; outcomes include grams taken from a buffet and eating intentions.",
+   "details": "UKDS ReShare 852882; Higgs, Aveyard, Jebb, Robinson & Herman",
+   "category": "health communication",
+   "status": "Needs checking",
+   "reason": "Found 27 Dec 2026 (social norms search). Messages word-for-word in the study documents (shown as posters; artwork not deposited). Data UKDS End User Licence: rich to download. Check whether more than one poster was shown in S6. After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "silva_john_ucl",
+   "title": "'Over 90% of UCL students have already paid': a social norm in fee reminders",
+   "description": "4,298 late-paying UCL students receive the usual fees reminder or the same email with a descriptive norm; outcome is paying within 14 days.",
+   "details": "Silva & John, PLOS ONE 2017 (10.1371/journal.pone.0177354); data on a Figshare private link",
+   "category": "economics/behavioural",
+   "status": "Needs checking",
+   "reason": "Found 27 Dec 2026 (social norms search). Both emails printed in the paper's appendix; real payment outcome; persona gender, age, debt. Check the Figshare CSV can be downloaded and its licence. After v21."
+  },
+  {
+   "source": "Harvard Dataverse",
+   "id": "dvn_trfwbi",
+   "title": "'81% of Brits say people should get vaccinated': an injunctive norm and vaccine intentions (YouGov GB)",
+   "description": "YouGov GB panel (Feb 2021) plus Canada and New Hampshire: an injunctive norm, a contentiousness message or a control, then COVID-19 vaccination intention.",
+   "details": "Harvard Dataverse 10.7910/DVN/TRFWBI; Carey, Nyhan, Reifler, Loewen et al., PNAS Nexus 2022",
+   "category": "health communication",
+   "status": "Needs checking",
+   "reason": "Found 27 Dec 2026 (social norms search). Wording seen only in the article; the fielded questionnaire and file list not checked (Dataverse down). After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_w48dr",
+   "title": "Shifting the meat norm: a dynamic norm about UK meat eating (Prolific UK)",
+   "description": "730 UK adults read that meat consumption in the UK is falling and about 50% of meat eaters are cutting down, or a placebo text, then report intentions to eat less meat.",
+   "details": "OSF w48dr (Utrecht MSc thesis, 2026)",
+   "category": "health communication",
+   "status": "Buildable",
+   "reason": "Found 27 Dec 2026 (social norms search). Both arms word-for-word in Survey_DSNImanuscript.pdf; rich persona (age band, gender, education, income, household). Licence not stated; strip Prolific IDs. After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_vb2s8",
+   "title": "Dynamic vs static meat norms, as text or graph (Sussex, Registered Report)",
+   "description": "1,294 UK adults see a dynamic ('a number increasing every year') or static meat norm as text or as a graph, then report interest, intention and, a week later, meat eaten.",
+   "details": "OSF vb2s8 (data on GitHub aaldoh/norms_rr); Aldoh, Sparks & Harris, RSOS 2024",
+   "category": "health communication",
+   "status": "Buildable",
+   "reason": "Found 27 Dec 2026 (social norms search). Survey PDFs for both waves. Text arms buildable; graph arms are pictures (image list). Persona: age, gender, ideology, diet, UK nation. After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_6bdfz",
+   "title": "Dynamic norms and food choice: a UK replication (Sussex)",
+   "description": "1,146 UK adults read a dynamic or static norm about limiting meat, with a short writing task, then report interest and intentions.",
+   "details": "OSF 6bdfz (data on GitHub aaldoh/dynorms); Aldoh et al.",
+   "category": "health communication",
+   "status": "Needs checking",
+   "reason": "Found 27 Dec 2026 (social norms search). Survey PDF present; arm only inferable from which writing box was answered (470 rows unassigned). After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_gq6s3",
+   "title": "Dynamic norms as a percentage increase (Sussex)",
+   "description": "711 UK adults read '48% of British people - an increase from 37% in 2019', the static '48%' or no norm, then report interest in eating less meat.",
+   "details": "OSF gq6s3 (data likely GitHub aaldoh/num_norm)",
+   "category": "health communication",
+   "status": "Needs checking",
+   "reason": "Found 27 Dec 2026 (social norms search). Survey PDF present; confirm the GitHub data matches. After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_wd4bf",
+   "title": "Words or numbers for a screening norm: '43%', 'nearly half' or 'a large number' (UCL)",
+   "description": "1,240 UK adults read about NHS bowel scope screening with no norm or a norm as a percentage, 'nearly half' or 'a large number', then state intention to be screened.",
+   "details": "OSF wd4bf; Stoffel et al., BMC Public Health 2019",
+   "category": "health communication",
+   "status": "Buildable",
+   "reason": "Found 27 Dec 2026 (social norms search). Script word-for-word (script_quantifiers2-edited.pdf); .dta with labelled condition; persona age band, gender, education, work, ethnicity. Licence not stated. After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_96awf",
+   "title": "Which side are you on? Correcting misperceived norms about joining a union (UK)",
+   "description": "444 UK workers aged 21-30 see a correction of how many peers would join a union, or a control, then rate joining and may click the TUC union finder.",
+   "details": "OSF 96awf",
+   "category": "work/family/gender",
+   "status": "Needs checking",
+   "reason": "Found 27 Dec 2026 (social norms search). Treatment text present; control text not found. Real click outcome; rich persona. After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_82fh7",
+   "title": "When a descriptive norm backfires: masks and honesty (US)",
+   "description": "US Prolific participants read that 9 of 10 Americans, Biden or Trump supporters never wear masks indoors (or a control), plus honesty norms in a coin-flip task.",
+   "details": "OSF 82fh7; Rand & Yoeli",
+   "category": "health communication",
+   "status": "Needs checking",
+   "reason": "Found 27 Dec 2026 (social norms search). QSF for each study; rich persona. Needs UK-fit screen (US partisan groups). After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_wqab7",
+   "title": "Correcting misperceived norms to raise support for biodiversity policy (US)",
+   "description": "About 13,700 US Prolific adults see one of 10 misperception corrections or none (Study 3), and 5,090 AmeriSpeak adults a scientific-consensus correction (Study 2), then support and petitions.",
+   "details": "OSF wqab7; Geiger et al.",
+   "category": "political preferences/policy",
+   "status": "Needs checking",
+   "reason": "Found 27 Dec 2026 (social norms search). QSF and PDFs; CC BY 4.0; check Study 2 against the TESS lists. Needs UK-fit screen. After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_wv7c3",
+   "title": "A dynamic anger norm in the climate advocacy megastudy (US)",
+   "description": "31,324 US adults: the 'more and more Americans feel angry about climate change' arm against a neutral control, then real petition signing, donations and commitments.",
+   "details": "OSF wv7c3, Climate Advocacy Megastudy",
+   "category": "political preferences/policy",
+   "status": "Needs checking",
+   "reason": "Found 27 Dec 2026 (social norms search). Dynamic_Anger_Norm.qsf and codebook; rich persona. Needs UK-fit screen. After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "ggl_2008_social_pressure",
+   "title": "Social pressure and voter turnout: the 'your neighbours will know' mailers (US)",
+   "description": "344,084 Michigan voters receive a civic duty, Hawthorne, self or neighbours mailer or nothing; outcome is actual turnout.",
+   "details": "Yale ISPS Dataverse 10.60600/YU/CGMWNW; Gerber, Green & Larimer, APSR 2008",
+   "category": "political preferences/policy",
+   "status": "Needs checking",
+   "reason": "Found 27 Dec 2026 (social norms search). Mailers as scans (transcribable); self and neighbours mailers carry personalised vote-history charts. Needs UK-fit screen. After v21."
+  },
+  {
+   "source": "Other open archives",
+   "id": "osf_zb7s3",
+   "title": "Social nudges for vaccination: '8 in 10 people in the UK have taken the vaccine'",
+   "description": "543 UK adults see a herd-immunity explanation with an 80%, 20% or no descriptive norm, then state vaccination intention.",
+   "details": "OSF zb7s3; Lazić et al., BJHP 2021",
+   "category": "health communication",
+   "status": "Unlikely",
+   "reason": "Found 27 Dec 2026 (social norms search). Declined 27 Dec 2026: every norm arm follows an animated herd-immunity video (Animated_infographic.mp4); the static infographic was only a fallback for technical problems. Video stimuli are out of scope (rich, 16 Dec)."
   }
  ],
  "built": {

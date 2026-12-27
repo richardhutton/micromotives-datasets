@@ -64,6 +64,8 @@ SOURCE_LABEL = {
     # safeguarded ones (End User Licence) with the UK Data Service layer.
     "reshare": "UKDS ReShare",
     "ukds_reshare": "UK Data Service (ReShare)",
+    # UK Data Service main catalogue under its End User Licence (ukds_7886, 27 Dec 2026).
+    "ukds": "UK Data Service",
     # Text recipes from an OSF node outside TESS (osf_ct8ae the first). Filed by
     # their own licence: an openly licensed node sits with Zenodo and Figshare, a
     # node stating none in its own "no licence stated" layer.
@@ -106,7 +108,7 @@ class Experiment:
     @property
     def is_ukds(self) -> bool:
         """The UK Data Service layer — the Innovation Panel, under its End User Licence."""
-        return self.source in ("innovation_panel", "ukds_reshare")
+        return self.source in ("innovation_panel", "ukds_reshare") or self.source == "ukds"
 
     @property
     def publishable(self) -> bool:
@@ -247,6 +249,8 @@ def collect() -> list[Experiment]:
             reference = f"doi:{doi}" if doi else None
         elif source == "innovation_panel":
             reference = "UKDS SN 6849"
+        elif source == "ukds":
+            reference = f"doi:10.5255/UKDA-SN-{study_id.removeprefix('ukds_')}"
         elif source in ("reshare", "ukds_reshare"):
             reference = f"doi:10.5255/UKDA-SN-{study_id.removeprefix('reshare_')}"
         elif source == "zenodo":

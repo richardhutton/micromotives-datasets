@@ -5,6 +5,7 @@
   "employed_unspecified": "Employed (hours not distinguished)",
   "self_employed": "Self employed",
   "student_full_time": "Full time student",
+  "student_unspecified": "Student (hours not distinguished)",
   "retired": "Retired",
   "unemployed_looking": "Unemployed looking",
   "unemployed_not_looking": "Unemployed not looking",
@@ -142,6 +143,20 @@
    "Unemployed": "Unemployed looking",
    "Retired": "Retired",
    "Unable to work": "Other"
+  },
+  "uk_ukds_7886": {
+   "Working as an employee": "Employed (hours not distinguished)",
+   "Self-employed or freelance": "Self employed",
+   "On a Government sponsored training scheme": "Other",
+   "Working paid or unpaid for your own or your family’s business": "Employed (hours not distinguished)",
+   "Away from work ill, maternity leave, on holiday or temporarily laid off": "Employed (hours not distinguished)",
+   "Doing any other kind of paid work": "Employed (hours not distinguished)",
+   "Actively looking for a job": "Unemployed looking",
+   "Retired (whether receiving a pension or not)": "Retired",
+   "A student": "Student (hours not distinguished)",
+   "Looking after home or family": "Other",
+   "Long-term sick or disabled": "Disabled",
+   "Other": "Other"
   }
  },
  "_about": [
@@ -201,6 +216,18 @@
   "hours for it; 'Student', 'Self-employed', 'Unemployed' and 'Retired' as the same strings already map; 'Homemaker' to",
   "Other, as 'Stay at home parent' and 'Looking after family or home' are; 'Unable to work' to Other, not Disabled, since",
   "the option names no reason. The 16 people who chose more than one option are left blank by the recipe, not reduced",
-  "to one. No canonical value added; no other scheme changed."
+  "to one. No canonical value added; no other scheme changed.",
+  "",
+  "uk_ukds_7886 (27 Dec 2026, UKDS SN 7886; q23 'Last week, were you:', tick all that apply). No model. The recipe",
+  "uses a box only when it is the one box ticked; a lone 'Unemployed' is left blank (beside 'Actively looking for a",
+  "job' it does not say whether the person was looking). Employee, family business (paid or unpaid), other paid work",
+  "and temporarily away from work are all in employment by the Labour Force Survey's definition: Employed (hours not",
+  "distinguished). 'A student' does not say full time, so it goes to a NEW canonical value, 'Student (hours not",
+  "distinguished)', the student counterpart of 'Employed (hours not distinguished)' (a merge of full- and part-time",
+  "study; mapping it to 'Full time student' would split it). uk_k369t_osf's plain 'Student' -> Full time student",
+  "carries the same issue and is left unchanged here. A Government sponsored training scheme is neither study nor a",
+  "stated job: Other (uk_ukhls_innovation_panel's mapping of it to Full time student is not followed). Looking after",
+  "home or family and Other go to Other; long-term sick or disabled to Disabled. One canonical value added; no other",
+  "scheme changed."
  ]
 }
