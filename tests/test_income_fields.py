@@ -31,6 +31,9 @@ from micromotives_datasets.schema import Persona
 RECIPES = Path(__file__).resolve().parents[1] / "recipes"
 
 PERSONAL = {"income_grosspersonal", "gross_personal_income", "profile_gross_personal"}
+# leeds_1421 (28 Dec 2026): the covariates file's `Income`, "What is your personal annual
+# income?", coded by scripts/gen_leeds_1421.py as `personal_income`.
+PERSONAL.add("personal_income")
 HOUSEHOLD = {"gross_household", "profile_gross_household", "income", "ppincimp"}
 FIELD_FOR = {
     **dict.fromkeys(PERSONAL, "income_personal"),

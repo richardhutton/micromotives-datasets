@@ -1,0 +1,57 @@
+{
+ "recipe": "osf_r8kwt_us_return",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Nearly all rendered wording could be checked against the English instrument and matches it (including the instructions, role and knowledge labels, and return ranges), but the picture thought bubbles on the RETURN PERSON screens and the respondents' payment arm could not be verified.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 1-6, welcome screen",
+     "rendered_quote": "The study involves participants from 17 countries around the world.",
+     "instrument_says": "Item 24 continues: \"The countries are listed below.\" A list or graphic of the countries appears to have followed, but its contents are not in the text provided. The rendered conditions drop both the sentence and any note about the list."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Conditions 1-5, picture description (condition 6 has none)",
+     "rendered_quote": "The picture on the screen showed the TRUST PERSON thinking: \"I know he/she is from (here the screen named your own country)\"",
+     "instrument_says": "The thought texts appear only on TRUST PERSON screens (item 52 \"I know he/she is from Italy\", item 58 \"I don’t know where he/she is from\"). The RETURN PERSON screens show no picture text, so neither these bubbles (including \"I don't know where he/she is from\" in conditions 1 and 4) nor the absence of one in condition 6 can be verified."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-6, opening paragraph and \"possibility to earn\" line",
+     "rendered_quote": "These Monetary Units are meaningful in the context of the experiment, but have no value in the real world.",
+     "instrument_says": "Item 16 matches this wording for the no-payment arm, but items 14-15 and 32-33 give a payment arm (\"The MU will be converted to real money at the end of the study\"). The instrument does not say which arm these respondents were in."
+    }
+   ]
+  },
+  "usage": {
+   "input": 9794,
+   "output": 2436
+  },
+  "cost_usd": 0.0439
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All five rendered questions, their ranges (0 to three times the amount sent, items 36, 38 and 62-63) and code counts could be checked; the response boxes themselves are not reproduced in the instrument text, and no coding problem was found.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Outcomes task 0-4 (all five rendered questions)",
+     "rendered_quote": "How much would you send back IF: the TRUST PERSON sends you 1 MU",
+     "instrument_says": "The question is asked within a stated partner scenario, e.g. \"You are: RETURN PERSON TRUST PERSON: from United States TRUST PERSON knows where are you from\". The same question is repeated for other partners (Italy, one of the other 16 countries, unknown, China), so the rendered text does not say which scenario these answers belong to. The recipe name (\"us_return\") suggests the United States one."
+    }
+   ]
+  },
+  "usage": {
+   "input": 6031,
+   "output": 990
+  },
+  "cost_usd": 0.022
+ }
+}

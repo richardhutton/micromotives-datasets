@@ -1,0 +1,42 @@
+{
+ "recipe": "silva_john_ucl",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I could check only the 60 shown condition texts (of 1,469 distinct) and the single outcome against the appendix's sample treatment and control emails (dated 11/Nov/2013), and found no wording contradictions in the fixed email text; the other 1,409 conditions were not shown.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Balance sentence in the shown conditions, e.g. Condition 1",
+     "rendered_quote": "The balance now due is £1,311.80.",
+     "instrument_says": "The appendix gives only one sample balance (\"The balance now due is £2,375.00.\"). Table 1 reports mean initial debt but no individual amounts, so the per-respondent figures cannot be verified from the instrument."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions with a masked session, e.g. Condition 2",
+     "rendered_quote": "If you enrolled for the (here the email named the academic session) session on a Time Limited basis, this is the second email reminder that has been sent to your UCL account.",
+     "instrument_says": "The appendix shows only the November 2013 emails (\"If you enrolled for the 2013/14 session on a Time Limited basis, this is the second email reminder\"). It does not show how this sentence read in the 2014/15 or February mailings."
+    }
+   ]
+  },
+  "usage": {
+   "input": 62459,
+   "output": 1319
+  },
+  "cost_usd": 0.1381
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I could check the whole rendered outcome (1 = paid within 14 days matches the paper's definition, the 4298 rows match the sample, and 1842/4298 ≈ 0.43 matches the reported baseline probability), though the data file's own coding is not shown and Table 2's univariate constant (0.274, about 57% if it models payment) does not sit easily with that 0.43.",
+   "findings": []
+  },
+  "usage": {
+   "input": 12792,
+   "output": 936
+  },
+  "cost_usd": 0.0349
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "recipe": "osf_vb2s8_t2",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 2 condition texts and 21 outcome texts could be checked against the T1 and T2 printouts and match in wording, arm assignment and option order; the serving-size image's contents and the sliders' 0–100 numeric range are not shown in the instrument text.",
+   "findings": []
+  },
+  "usage": {
+   "input": 12309,
+   "output": 1217
+  },
+  "cost_usd": 0.0368
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All 21 rendered outcomes could be checked for wording, labels and option order against the T2 printout with no mismatch found, but the printout shows no numeric codes, so the slider range and the stored code values could not be verified.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "tasks 0-3 (interest, attitude, intention, change)",
+     "rendered_quote": "Only return an integer from 0 to 100",
+     "instrument_says": "The printout shows slider labels but no numeric minimum, maximum or midpoint value, so the 0-100 range and 50 as the midpoint are not checkable. The observed codes all fall within 0-100."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "tasks 4-20 (food frequency items, reduced, trying)",
+     "rendered_quote": "(1) Never ... (11) 4 or more times per day; (1) Yes (2) No",
+     "instrument_says": "The printout shows the options in this order (\"Never\" through \"4 or more times per day\"; \"Yes\", \"No\") but no export code values, so the numeric coding is not checkable beyond display order."
+    }
+   ]
+  },
+  "usage": {
+   "input": 21791,
+   "output": 1531
+  },
+  "cost_usd": 0.0589
+ }
+}

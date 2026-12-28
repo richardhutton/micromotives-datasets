@@ -72,6 +72,16 @@ SOURCE_LABEL = {
     "osf": "OSF",
     # ResearchBox boxes (researchbox3299 the first text one), CC BY 4.0 site-wide.
     "researchbox": "ResearchBox",
+    # A journal's own supplementary material (abeler_truthtelling, 28 Dec 2026: the
+    # Econometric Society's data-and-programs zip for doi:10.3982/ECTA14673). States no
+    # licence, so it sits in the no-licence layer with OSF.
+    "econometrica": "Econometrica supplement",
+    # University of Liverpool DataCat (liverpool_arcoes_294, 28 Dec 2026), CC BY 4.0 on the
+    # record, so it sits in the open-archive layer with Zenodo and Figshare.
+    "liverpool": "Liverpool DataCat",
+    # Research Data Leeds (leeds_1421, 28 Dec 2026), CC BY 4.0 on the record, so it sits in
+    # the open-archive layer with Zenodo, Figshare and Liverpool.
+    "leeds": "Research Data Leeds",
 }
 
 
@@ -269,6 +279,15 @@ def collect() -> list[Experiment]:
             reference = f"osf.io/{node}"
         elif source == "researchbox":
             reference = f"researchbox.org/{study_id.removeprefix('researchbox')}"
+        elif source == "econometrica":
+            m = re.search(r"doi:(10\.3982/[^\s),;]+)", head.get("licence") or "")
+            reference = f"doi:{m.group(1)}" if m else None
+        elif source == "liverpool":
+            m = re.search(r"doi:(10\.17638/[^\s),;]+)", head.get("licence") or "")
+            reference = f"doi:{m.group(1)}" if m else None
+        elif source == "leeds":
+            m = re.search(r"doi:(10\.5518/[^\s),;]+)", head.get("licence") or "")
+            reference = f"doi:{m.group(1)}" if m else None
         elif tess_row is not None and isinstance(tess_row.get("osf_code"), str):
             reference = f"osf.io/{tess_row['osf_code']}"
         else:
@@ -317,11 +336,16 @@ def render(experiments: list[Experiment]) -> str:
     zenodo = [
         e
         for e in experiments
-        if e.source in ("zenodo", "figshare", "researchbox", "reshare", "ora") or _open_osf(e)
+        if e.source in ("zenodo", "figshare", "researchbox", "reshare", "ora", "liverpool", "leeds")
+        or _open_osf(e)
     ]
     # OSF nodes that state no licence are used on an approval their recipe records,
     # and none is redistributable, so they are kept apart.
-    osf = [e for e in experiments if e.source == "osf" and not _open_osf(e)]
+    osf = [
+        e
+        for e in experiments
+        if (e.source == "osf" and not _open_osf(e)) or e.source == "econometrica"
+    ]
     unknown = sorted({e.source for e in experiments} - set(SOURCE_LABEL))
     if unknown:
         raise ValueError(f"no layer for source(s) {unknown}; add them to SOURCE_LABEL and render()")
@@ -378,7 +402,7 @@ def render(experiments: list[Experiment]) -> str:
             else ""
         )
         + (
-            f", {len(osf)} OSF (no licence stated, used on an approval its recipe records, "
+            f", {len(osf)} OSF or journal supplement (no licence stated, used on an approval its recipe records, "
             "**not** redistributable)"
             if osf
             else ""
@@ -420,7 +444,7 @@ def render(experiments: list[Experiment]) -> str:
         )
     if osf:
         add(
-            f"| OSF (no licence stated) | {studies(osf)} | {len(osf)} | {osf_rows:,} | "
+            f"| OSF and journal supplements (no licence stated) | {studies(osf)} | {len(osf)} | {osf_rows:,} | "
             "**no** — no licence stated |"
         )
     add(
@@ -454,7 +478,7 @@ def render(experiments: list[Experiment]) -> str:
         flag = (
             ""
             if e.publishable
-            or e.source in ("zenodo", "figshare", "researchbox", "reshare")
+            or e.source in ("zenodo", "figshare", "liverpool", "leeds", "researchbox", "reshare")
             or _open_osf(e)
             else " ⚠"
         )

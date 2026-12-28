@@ -1,0 +1,78 @@
+{
+ "recipe": "osf_r8kwt_uk_return",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Nearly all instruction text, arm labels and outcome wording could be checked against the English materials and match, but image content (country list, most thought bubbles) and the payment arm fielded to this sample could not be verified.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 2, 3, 4, 6 (thought bubble)",
+     "rendered_quote": "The picture on the screen showed the TRUST PERSON thinking: \"I know he/she is from (here the screen named your own country)\"",
+     "instrument_says": "The only transcribed bubble of this kind is on a TRUST PERSON role screen (\"52. I know he/she is from Italy\"). The RETURN PERSON screens give only \"TRUST PERSON knows where are you from\", so the picture's content there is not checkable."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1 and 5 (thought bubble)",
+     "rendered_quote": "The picture on the screen showed the TRUST PERSON thinking: \"I don't know where he/she is from\"",
+     "instrument_says": "The only transcribed bubble of this kind is on a TRUST PERSON role screen (\"58. I don’t know where he/she is from\"). The RETURN PERSON screens give only \"TRUST PERSON does not know where are you from\", so the picture's content there is not checkable."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "All conditions, welcome screen",
+     "rendered_quote": "The study involves participants from 17 countries around the world.",
+     "instrument_says": "\"The study involves participants from  17 countries around the world. The countries are listed below.\" The rendered text drops the second sentence and the list; the list's contents are not in the instrument text, so they are not checkable."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All conditions, opening paragraph",
+     "rendered_quote": "These Monetary Units are meaningful in the context of the experiment, but have no value in the real world.",
+     "instrument_says": "The instrument has both a [payment condition] (\"The MU will be converted to real money at the end of the study\") and a [no payment condition]. It does not say which one this sample saw."
+    }
+   ]
+  },
+  "usage": {
+   "input": 10574,
+   "output": 2095
+  },
+  "cost_usd": 0.0421
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The scale ranges (0 to three times the amount sent) and code direction for all five outcomes can be checked against the instrument's tripling and return rules, but the per-case drop-down boxes and the 1-5 MU case wording are not in the text (it shows only \"## MU\").",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "high",
+     "where": "tasks 0-4",
+     "rendered_quote": "How much would you send back IF: the TRUST PERSON sends you 1 MU",
+     "instrument_says": "The return decision is asked separately for several partner situations, e.g. \"You are: RETURN PERSON TRUST PERSON: from United States TRUST PERSON knows where are you from\", and likewise for Italy, one of the other 16 countries, unknown and China, with knows/does-not-know variants. Neither the rendered question nor the recipe says which situation these rows come from."
+    },
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "tasks 0-4",
+     "rendered_quote": "How much would you send back IF: the TRUST PERSON sends you 1 MU Only return an integer from 0 to 3, nothing else.",
+     "instrument_says": "The respondent is told \"You are: RETURN PERSON\", that \"Each MU that the TRUST PERSON sends to the RETURN person will be tripled\", and that \"The RETURN PERSON can keep any money he or she does not return\". The rendered question gives none of this, so the upper limit of 3, 6, 9, 12 or 15 is unexplained."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "tasks 0-4",
+     "rendered_quote": "the TRUST PERSON sends you 1 MU ... 5 MU",
+     "instrument_says": "\"the TRUST PERSON sends you ## MU How much would you send back IF (choose one from the drawn box for each case)\". The box options and the mapping of task_num to amount sent are not shown."
+    }
+   ]
+  },
+  "usage": {
+   "input": 6032,
+   "output": 1342
+  },
+  "cost_usd": 0.0255
+ }
+}

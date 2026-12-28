@@ -1,0 +1,49 @@
+{
+ "recipe": "osf_r8kwt_us_send",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Nearly all rendered wording could be checked against the English master instrument, except the pictured elements (country list, some thought bubbles) and which payment arm or country version the rows' respondents saw.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 1-6, welcome screen",
+     "rendered_quote": "The study involves participants from 17 countries around the world.\nYou will be asked to make several decisions",
+     "instrument_says": "Line 24 continues: \"The countries are listed below.\" The sentence and the list it introduces are absent, with no note. The list's contents are not in the instrument text."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 3, 4 and 5, thought-bubble line",
+     "rendered_quote": "The picture on the screen showed the RETURN PERSON thinking:",
+     "instrument_says": "Bubble text appears only for the own-country (Italy) example: \"I know he/she is from Italy\" (line 52) and \"I don’t know where he/she is from\" (line 58). No bubble text is given for the China or other-16-countries screens, which were presumably images."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-6, opening payment paragraph",
+     "rendered_quote": "These Monetary Units are meaningful in the context of the experiment, but have no value in the real world.",
+     "instrument_says": "This is the [no payment condition] wording (line 16). There is also a [payment condition] (lines 14-15, 32-33, 42) with different money text, and the instrument does not say which arm the respondents in these rows were assigned to."
+    }
+   ]
+  },
+  "usage": {
+   "input": 9657,
+   "output": 1884
+  },
+  "cost_usd": 0.0382
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "Both rendered questions and their numeric ranges were checkable: the wording matches items 53, 54 and 56, 0–5 matches item 35, and 0–15 follows from the tripling rule in items 36 and 38, though the materials do not show the data file's stored codes and this check did not cover which partner condition the rows come from.",
+   "findings": []
+  },
+  "usage": {
+   "input": 5367,
+   "output": 526
+  },
+  "cost_usd": 0.016
+ }
+}

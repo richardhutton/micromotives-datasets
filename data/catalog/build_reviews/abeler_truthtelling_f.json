@@ -1,0 +1,35 @@
+{
+ "recipe": "abeler_truthtelling_f",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked all the rendered wording in both conditions and the outcome against the F_LOW/F_HIGH instructions; only the content of the envelope-composition figure cannot be checked from the instrument text.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 1 and 2, second paragraph, before \"You can also see the chips on the tray in front of you.\"",
+     "rendered_quote": "The envelope will contain 50 chips with the numbers 4 or 10 on them. You can also see the chips on the tray in front of you.",
+     "instrument_says": "\"The envelope will contain 50 chips with the numbers 4 or 10 on them. The composition of the envelope is shown in the figure below. You can also see the chips on the tray in front of you.\" A figure followed, and neither the sentence nor any note about the figure appears in the rendered text; the chip counts themselves are stated correctly."
+    }
+   ]
+  },
+  "usage": {
+   "input": 9481,
+   "output": 834
+  },
+  "cost_usd": 0.0273
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The single rendered outcome was checked against the F_LOW/F_HIGH instructions: its wording matches the final on-screen instruction, and coding 4 as 1 and 10 as 2 preserves the instrument's ascending chip values, though the code counts cannot be verified against respondent-level data.",
+   "findings": []
+  },
+  "usage": {
+   "input": 8165,
+   "output": 1180
+  },
+  "cost_usd": 0.0281
+ }
+}

@@ -92,6 +92,15 @@ STRATUM = {
     "ora": "zenodo",
     "osf": "zenodo",
     "researchbox": "zenodo",
+    # A journal's supplementary material (abeler_truthtelling, 28 Dec 2026), another
+    # open-archive-like source with one study: drawn with them.
+    "econometrica": "zenodo",
+    # University of Liverpool DataCat (liverpool_arcoes_294, 28 Dec 2026), an open archive
+    # with one study: drawn with them.
+    "liverpool": "zenodo",
+    # Research Data Leeds (leeds_1421, 28 Dec 2026), an open archive with one study: drawn
+    # with them.
+    "leeds": "zenodo",
     "ukds_reshare": "reshare",
     # UK Data Service main catalogue, End User Licence (ukds_7886, 27 Dec 2026): drawn with the
     # safeguarded ReShare records rather than alone, where one study could never be held out.

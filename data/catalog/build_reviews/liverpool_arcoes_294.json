@@ -1,0 +1,57 @@
+{
+ "recipe": "liverpool_arcoes_294",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The shared preamble and the outcome question could be checked and match the Block 1 and Block 2 questionnaires (apart from the builders' answer instruction), but the Option 1/Option 2 attribute tables in all 15 conditions could not, because the scenario cards do not appear in the instrument text.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Conditions 1-15, Option 1 and Option 2 tables",
+     "rendered_quote": "Option 1\nSeason: Summer\nDuration: 1 hour\nDay of the Week: Weekend\nTime of Day: Peak\nPayment, once off: £5",
+     "instrument_says": "Both questionnaires show only the headings \"Power cut scenario 1\" to \"Power cut scenario 8\", with no card contents, so the attribute labels, levels, prices, option order and pairings cannot be verified."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Conditions 1-15, \"Season\" line",
+     "rendered_quote": "Season: Summer",
+     "instrument_says": "The preamble describes \"the season as either 'winter' or 'not winter'\" and a later page lists \"Winter or Not winter\"; the cards are not supplied, so check against the card images whether they printed \"Summer\" or \"Not winter\"."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Condition 12 (price lines without £); Conditions 4 and 15 (\"Pay\" instead of \"Payment\")",
+     "rendered_quote": "Payment, once off: 10",
+     "instrument_says": "The card wording is not in the instrument text; other conditions render \"Payment, once off: £10\" while Conditions 4 and 15 render \"Pay, once off:\", so check these variants against the card images."
+    }
+   ]
+  },
+  "usage": {
+   "input": 42453,
+   "output": 1463
+  },
+  "cost_usd": 0.0995
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All eight rendered questions, option labels and code order could be checked against Q12–Q19 of both survey blocks and match; the scenario attribute images are not in the instrument text, so their content was not checked.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "task 1 (answer_2), rows per code",
+     "rendered_quote": "rows per code: {1.0: 30, 2.0: 114}",
+     "instrument_says": "Q13 is mandatory in both Block 1 and Block 2 (\"* 13. If these were the only two options available to you...\"), yet this outcome has 144 answers against 283–284 for each of the other seven scenarios. Real answers may have been lost or dropped for this item (for example one block's responses), but the instrument cannot show the cause, so check the data file."
+    }
+   ]
+  },
+  "usage": {
+   "input": 38201,
+   "output": 818
+  },
+  "cost_usd": 0.0846
+ }
+}

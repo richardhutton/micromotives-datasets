@@ -1,0 +1,77 @@
+{
+ "recipe": "osf_euw9d_study1",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 6 condition texts and all 38 outcome texts could be checked against the text of the instrument (including arm wording, order variants, numbers and scale end labels), and I found no discrepancies that meet the reporting criteria.",
+   "findings": []
+  },
+  "usage": {
+   "input": 46968,
+   "output": 1727
+  },
+  "cost_usd": 0.1112
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I could check the wording, item mapping and endpoint direction of all 17 outcomes against the instrument, deposit key and article excerpt, but not the raw appropriateness codes (-3 to 3) behind the recode or which wording each row was actually given.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "task 0 (Cooperation), Maintenance rows",
+     "rendered_quote": "How many tokens do you wish to withdraw from the group project? Only return an integer from 0 to 10, nothing else.",
+     "instrument_says": "The screen does ask for tokens withdrawn, but the deposit key says the stored Cooperation value is the \"Amount contributed to the public good in Provision or not withdrawn from it in Maintenance\". The article says \"We recode all withdrawal-based decisions in the M condition as tokens kept\". For Maintenance rows the code is therefore 10 minus the answer to this question, so the direction is reversed."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "task 1 (Expectation), Maintenance rows",
+     "rendered_quote": "What is the average number of tokens withdrawn by the other people in your group? Only return an integer from 0 to 10, nothing else.",
+     "instrument_says": "The deposit key defines Expectation as \"Average cooperation expected from other group members\", and Maintenance decisions are recoded as tokens kept. The stored code is therefore 10 minus the expected withdrawal, the reverse of what is asked."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "tasks 2-12 (Attitude_0 to Attitude_10), answer direction, Maintenance rows",
+     "rendered_quote": "indicating how many tokens you want to withdraw from the project for each possible average withdrawal level",
+     "instrument_says": "The deposit key says each Attitude_k is the \"Preferred contribution to the public good in Provision or not withdrawn from it in Maintenance\". The Maintenance codes are tokens kept (10 minus the slider entry for withdrawal), so the requested answer runs opposite to the codes."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "tasks 2-12 (Attitude_0 to Attitude_10), scenario line, Maintenance rows",
+     "rendered_quote": "Report only your entry on the line \"0 tokens\".",
+     "instrument_says": "The deposit key defines Attitude_0 as the case where \"average cooperation by the other group members is known to be 0\". In Maintenance that is the instrument's line \"10 tokens\" withdrawn. In general, Attitude_k belongs to withdrawal line 10-k, so tasks 2-12 point to mirrored lines (only Attitude_5 matches)."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "task 13 (appropriateness_0N), Maintenance rows",
+     "rendered_quote": "Report only your rating for \"Most people would agree that withdrawing 0 tokens is...\"",
+     "instrument_says": "The deposit key says appropriateness_0N is the rating of \"0 contribution to the public good in Provision or full withdrawal from it in Maintenance\". These codes belong to the line \"withdrawing 10 tokens is...\"."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "task 15 (appropriateness_10N), Maintenance rows",
+     "rendered_quote": "Report only your rating for \"Most people would agree that withdrawing 10 tokens is...\"",
+     "instrument_says": "The deposit key says appropriateness_10N is the rating of \"full contribution to the public good in Provision or 0 withdrawal from it in Maintenance\". These codes belong to the line \"withdrawing 0 tokens is...\"."
+    },
+    {
+     "kind": "position_reference",
+     "severity": "low",
+     "where": "tasks 2-12",
+     "rendered_quote": "Each possible average level of withdrawal by the other people in your group is stated on the left side of the sliders",
+     "instrument_says": "The wording is the instrument's, but it refers to an on-screen slider layout (left and right sides, \"the bottom of the screen\", a \"SUBMIT\" button) that the text rendering does not have."
+    }
+   ]
+  },
+  "usage": {
+   "input": 45196,
+   "output": 4540
+  },
+  "cost_usd": 0.1358
+ }
+}

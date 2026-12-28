@@ -1,0 +1,50 @@
+{
+ "recipe": "osf_4bxg6_study3a",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All condition and outcome wording could be checked against the instrument except the payoff-table contents, which came from an image not reproduced in the instrument text; no wording, number or scale mismatches were found in the checkable text.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1 and 2, payoff table",
+     "rendered_quote": "The actual number is 1,\nthe RECEIVER picks 1\nThe SENDER receives: $1.75\nThe RECEIVER receives: $1",
+     "instrument_says": "Only \"the payouts are given according to Option A\" and \"Option B\" appear; the table itself is not in the text, so its labels, example and amounts (A: $1.75/$1; B: $2/$0) cannot be verified."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 3 and 4, payoff table",
+     "rendered_quote": "The actual number is 1,\nthe RECEIVER picks 1\nThe SENDER receives: $2\nThe RECEIVER receives: $0",
+     "instrument_says": "Only \"the payouts are given according to Option A\" and \"Option B\" appear; the table itself is not in the text, so its labels, example and amounts (A: $2/$0; B: $1.75/$1) cannot be verified."
+    }
+   ]
+  },
+  "usage": {
+   "input": 18961,
+   "output": 2041
+  },
+  "cost_usd": 0.0583
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All six rendered outcomes could be checked against the instrument for wording, option order and the labels at points 1, 4 and 7, which match, but the print preview shows no numeric data-file codes, so the code-to-answer mapping is verified only against display order.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "task 0 (trust_choice)",
+     "rendered_quote": "1 means \"PASS $2\"; 2 means \"KEEP $2\".",
+     "instrument_says": "Lists \"PASS $2\" then \"KEEP $2\" under \"What would you like to do?\" but shows no numeric codes; the rendered order matches the display order, but the data-file coding is not checkable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 14720,
+   "output": 1033
+  },
+  "cost_usd": 0.0398
+ }
+}

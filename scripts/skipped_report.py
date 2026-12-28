@@ -143,7 +143,7 @@ def main() -> int:
         zenodo = sorted(
             c
             for c in elsewhere
-            if c.startswith(("zenodo", "figshare", "researchbox"))
+            if c.startswith(("zenodo", "figshare", "researchbox", "liverpool", "leeds"))
             or _open_osf(c)
             or _reshare_source(c) == "reshare"
         )

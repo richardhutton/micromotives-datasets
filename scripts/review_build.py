@@ -52,7 +52,11 @@ not asked are dropped by rule, never kept inside a scale).
 You get the fielded instrument, the recipe's outcome and scale definitions, and for each \
 outcome the rendered question (ending in the builders' answer instruction, e.g. "Only return \
 an integer from 1 to 7 where 1 means ... nothing else."), its type, its scale, its option \
-labels where unordered, and how many rows hold each code. Find every place where:
+labels where unordered, and how many rows hold each code. Each outcome also comes with the \
+CONDITIONS shown alongside it (what the respondent read first) and any per-arm item overrides \
+(an arm may read a different column or recode it). Context, partner details and option \
+details given in a condition are part of the row: do not report them as missing from the \
+outcome. Find every place where:
 ORDERED outcomes (ordinal_scale, binary_ordered, wide_numeric):
 - the code order runs opposite to the instrument's (1 should be the instrument's first/lowest);
 - an end or midpoint label in the instruction is not the instrument's label for that point;
@@ -68,6 +72,38 @@ Quote exactly; say what the instrument says. If the instrument does not show the
 say "not checkable" rather than guess. Report nothing when it is right; do not pad."""
 
 
+CONDITION_CHARS = 2500  # per condition shown to the coding reviewer
+MAX_CONDITIONS = 6  # distinct conditions shown per outcome wording
+_OVERRIDE_KEYS = ("outcome_var", "response_recode", "missing_codes", "scale")
+
+
+def arm_item_overrides(spec: dict[str, Any]) -> list[dict[str, Any]]:
+    """Each arm's per-item coding overrides, which change how its answers are read.
+
+    The coding reviewer was shown only top-level outcomes and recodes, so an arm that reads
+    a mirrored column (osf_euw9d's Maintenance frame) looked miscoded (28 Dec 2026).
+    """
+    out = []
+    arms = (spec.get("condition") or {}).get("arms") or []
+    for arm in arms if isinstance(arms, list) else []:
+        raw = arm.get("items") or {}
+        pairs = raw.items() if isinstance(raw, dict) else enumerate(raw)
+        items = [
+            {k: it[k] for k in _OVERRIDE_KEYS if k in it} | {"task_num": task}
+            for task, it in pairs
+            if isinstance(it, dict) and any(k in it for k in _OVERRIDE_KEYS)
+        ]
+        if items:
+            out.append(
+                {
+                    "condition_num": arm.get("condition_num"),
+                    "factors": arm.get("factors"),
+                    "items": items,
+                }
+            )
+    return out
+
+
 def coding_request(recipe: str, image: bool) -> dict[str, Any] | None:
     folder = ROOT / "recipes" / ("images" if image else "")
     spec_text = (folder / f"{recipe}.yaml").read_text()
@@ -79,20 +115,32 @@ def coding_request(recipe: str, image: bool) -> dict[str, Any] | None:
     processed = ROOT / "data" / "processed" / ("images" if image else "")
     cols = ["task_num", "outcome", "outcome_type", "scale_min", "scale_max", "response_num"]
     frame = pd.read_parquet(processed / f"{recipe}.parquet")
-    keep = [c for c in [*cols, "options"] if c in frame.columns]
+    keep = [c for c in [*cols, "options", "condition"] if c in frame.columns]
     frame = frame[keep]
     blocks = []
     for task, rows in frame.groupby("task_num", sort=True):
-        first = rows.iloc[0]
-        counts = rows["response_num"].value_counts().sort_index().to_dict()
-        opts = first.get("options") if "options" in rows else None
-        blocks.append(
-            f"--- OUTCOME task {task} ({first['outcome_type']}, scale "
-            f"{first['scale_min']}-{first['scale_max']}) ---\n{first['outcome']}\n"
-            + (f"options (code order): {list(opts)}\n" if opts is not None else "")
-            + f"rows per code: {counts}"
-        )
+        # One block per distinct wording of this outcome: arms can word it differently.
+        for _, variant in rows.groupby("outcome", sort=False):
+            first = variant.iloc[0]
+            counts = variant["response_num"].value_counts().sort_index().to_dict()
+            opts = first.get("options") if "options" in variant else None
+            conds = list(dict.fromkeys(variant["condition"])) if "condition" in variant else []
+            shown = "\n".join(
+                f"[condition {i + 1} of {len(conds)}]\n{c[:CONDITION_CHARS]}"
+                + (" [...]" if len(c) > CONDITION_CHARS else "")
+                for i, c in enumerate(conds[:MAX_CONDITIONS])
+            )
+            blocks.append(
+                f"--- OUTCOME task {task} ({first['outcome_type']}, scale "
+                f"{first['scale_min']}-{first['scale_max']}) ---\n{first['outcome']}\n"
+                + (f"options (code order): {list(opts)}\n" if opts is not None else "")
+                + f"rows per code: {counts}\n"
+                + (f"CONDITIONS shown with it ({len(conds)} distinct):\n{shown}" if conds else "")
+            )
     recipe_part = {k: spec.get(k) for k in ("outcomes", "response_recode", "missing_codes")}
+    overrides = arm_item_overrides(spec)
+    if overrides:
+        recipe_part["per_arm_item_overrides"] = overrides
     content = (
         f"INSTRUMENT\n\n{instrument}\n\nRECIPE OUTCOME DEFINITIONS (recipe {recipe})\n\n"
         f"{yaml.safe_dump(recipe_part, sort_keys=False, allow_unicode=True)}\n\n"

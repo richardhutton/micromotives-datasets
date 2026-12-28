@@ -1,0 +1,64 @@
+{
+ "recipe": "osf_p8ux4",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I could check the scenario and solar-advertisement text for both arms, the closing task instructions, the column labels, the default column's non-renewable attributes and the outcome questions, but not the factor-description pages (blank in the file), the renewable-content graphics or the choice sets beyond the one set of 16 shown (60 of 7296 conditions were provided).",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Factor descriptions in the Option 1/Option 2 (30% default) arm, e.g. conditions 8, 9 and 12",
+     "rendered_quote": "PV Installation – This factor is labelled ‘Yes’ if solar panels will be installed on your rooftop and ‘No’ otherwise.\n\nPV Installation – This factor is labelled ‘Yes’ if solar panels will be installed on your rooftop and ‘No’ otherwise.",
+     "instrument_says": "Not checkable: these description pages are blank in the file. The paragraph appears twice and no \"Annual Electricity Cost – ...\" definition appears, unlike in the 15% default arm, so verify against the fielded images whether this is a build error."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Factor-description block in all conditions",
+     "rendered_quote": "In this survey, we’d like you to choose among 3 electricity supply options. Out of these, please select the best option for your household.",
+     "instrument_says": "Not checkable: the pages between the solar advertisement and the factor comprehension question show only Back/Next, so this introduction and the factor definitions cannot be verified."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Choice tables in all conditions",
+     "rendered_quote": "Renewable Content | 100% | 30% / 70% | 15% / 85%",
+     "instrument_says": "Not checkable: the Renewable Content cells are blank in the file (apparently graphics). The file also shows only one set of 16 choice tasks, so attribute combinations outside that set, such as condition 1's, cannot be verified."
+    }
+   ]
+  },
+  "usage": {
+   "input": 74316,
+   "output": 2187
+  },
+  "cost_usd": 0.1705
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I checked the stem, option labels and left-to-right order of all 15 rendered outcomes against both instrument versions, but the PDF shows no data-file numeric codes or version assignment, so the code-to-option mapping and counts could not be verified beyond display order.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "medium",
+     "where": "tasks 0-14, option labels for codes 1 and 2 (all rows)",
+     "rendered_quote": "1 means \"Option 1\"; 2 means \"Option 2\"; 3 means \"Default Option\"",
+     "instrument_says": "The instrument has two versions: one (default 15% renewable) heads the columns \"Option A\", \"Option B\", \"Default Option\", and the other (default 30% renewable) heads them \"Option 1\", \"Option 2\", \"Default Option\". The recipe's outcome definitions say \"Option A\" and \"Option B\", yet every rendered outcome uses \"Option 1\" and \"Option 2\", with no variation by version, so respondents in the A/B version are shown labels they did not see."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "tasks 0-14, response codes 1-3",
+     "rendered_quote": "options (code order): ['Option 1', 'Option 2', 'Default Option']",
+     "instrument_says": "Each choice screen shows three \"Select\" buttons in the column order first option, second option, \"Default Option\", but prints no numeric codes, so whether the data file stores them as 1, 2, 3 is not checkable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 17547,
+   "output": 1280
+  },
+  "cost_usd": 0.0479
+ }
+}

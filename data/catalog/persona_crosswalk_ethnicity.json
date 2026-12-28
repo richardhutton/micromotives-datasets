@@ -312,6 +312,26 @@
    "White/Caucasian,Native American or Alaska Native,Hispanic/Latino": "Hispanic",
    "White/Caucasian,Native Hawaiian or other Pacific Islander": "Two or more races",
    "White/Caucasian,Other, please describe": "Two or more races"
+  },
+  "uk_osf_96awf": {
+   "White": "White",
+   "Black or Black British": "Black, Black British, Caribbean or African",
+   "Asian or Asian British": "Asian or Asian British",
+   "Chinese": "Asian or Asian British",
+   "Mixed": "Mixed or Multiple ethnic groups",
+   "Other": "Other ethnic group"
+  },
+  "us_osf_z39sf": {
+   "White/Caucasian": "White",
+   "Black or African American": "Black",
+   "Latin or Hispanic": "Hispanic",
+   "White/Caucasian,Asian": "Two or more races",
+   "White/Caucasian,Latin or Hispanic": "Hispanic",
+   "White/Caucasian,Black or African American": "Two or more races",
+   "Black or African American,Latin or Hispanic": "Hispanic",
+   "White/Caucasian,American Indian or Alaska Native": "Two or more races",
+   "White/Caucasian,Black or African American,Latin or Hispanic": "Hispanic",
+   "White/Caucasian,Black or African American,American Indian or Alaska Native": "Two or more races"
   }
  },
  "_about": [
@@ -434,6 +454,10 @@
   "us_osf_v8tbz, continued: the single answers 'Chinese' and 'Indian' are NOT in this scheme, because the flat crosswalk",
   "already maps those strings to the UK layer's 'Asian or Asian British' (uk_ons_detailed_2011 and others) and one string",
   "cannot map two ways. The recipe (persona_label_rewrite, from scripts/gen_osf_v8tbz.py) writes them as 'Other or Asian',",
-  "the US layer's value, before the crosswalk is applied; the other 22 strings are mapped here."
+  "the US layer's value, before the crosswalk is applied; the other 22 strings are mapped here.",
+  "",
+  "uk_osf_96awf (28 Dec 2026, osf_96awf, union-norm correction experiment, Prolific UK, June-July 2022; 'What ethnic group do you belong to?'): six options. Read, no model: as the ONS groups and the schemes already carrying these labels map them; 'Chinese' (a separate option here) merges into 'Asian or Asian British', as ONS and uk_ons_detailed_2011 place it; 'Black or Black British' to 'Black, Black British, Caribbean or African'; 'Mixed' and 'Other' as uk_ons_five_group_short. Merges only; no canonical value added; no other scheme changed.",
+  "",
+  "us_osf_z39sf (28 Dec 2026, osf_z39sf, Lin 2026 trust game with AI or human advice, Prolific US; 'What is your race/ethnicity?', seven boxes, check all that apply, the export joining several with commas). Read, not asked of Jev; the us_osf_v8tbz rule applied to the 10 strings that occur and are not single 'Asian' or 'Other': White/Caucasian to White, Black or African American to Black, Latin or Hispanic to Hispanic; any several including Latin or Hispanic to Hispanic; other several (White with Asian, Black, or American Indian or Alaska Native) to Two or more races. The single answers 'Asian' and 'Other' are NOT in this scheme: the flat crosswalk already maps those strings to the UK layer, so the recipe (persona_label_rewrite, from scripts/gen_osf_z39sf.py) writes both as 'Other or Asian', the US layer's value, before the crosswalk applies. No canonical value added; no other scheme changed."
  ]
 }

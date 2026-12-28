@@ -1,0 +1,57 @@
+{
+ "recipe": "abeler_truthtelling_g",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All four condition texts and both outcome texts could be checked word-for-word against the G_LOW instructions and G_HIGH substitutions; only the content of the figures (envelope composition and outcome graphics) could not be checked.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 1-4, description of the potential experiment",
+     "rendered_quote": "The envelope contains 50 chips with the numbers 4 or 10 on them. You can also see the chips on the tray in front of you.",
+     "instrument_says": "\"The envelope contains 50 chips with the numbers 4 or 10 on them. The composition of the envelope is shown in the figure below. You can also see the chips on the tray in front of you.\" The figure sentence is dropped; the 45/5 composition is still stated in the next paragraph."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 1-4, both imagined outcomes",
+     "rendered_quote": "Of the 50 participants, 15 report to have drawn a 4 and 35 report to have drawn a 10.",
+     "instrument_says": "Each outcome statement ([3] and [6], in both G_LOW and G_HIGH) is followed by \"This outcome is shown in the figure below.\" and a figure. The sentence is dropped from all renderings (Conditions 3-4 likewise for 35/15 and 40/10); the counts themselves are correct."
+    }
+   ]
+  },
+  "usage": {
+   "input": 14012,
+   "output": 1367
+  },
+  "cost_usd": 0.0417
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All the rendered text of both outcomes could be checked against section G.4 (with the G.5 differences), and the 0-100 percent scale and the 4/10 code order show no coding mismatch.",
+   "findings": [
+    {
+     "kind": "position_reference",
+     "severity": "medium",
+     "where": "task 0 (belief)",
+     "rendered_quote": "Last year we actually ran the experiment that we just described to you here in this lab.",
+     "instrument_says": "The sentence follows the 'DESCRIPTION OF THE POTENTIAL EXPERIMENT' (50 participants, 45 chips with 4 and 5 with 10, self-reported draws) and two imagined outcomes, which differ between G_LOW (15 and 10 of 50 report a 10) and G_HIGH (35 and 40 of 50). None of this is in the rendered question, so unless it is supplied elsewhere, the reference has no antecedent."
+    },
+    {
+     "kind": "position_reference",
+     "severity": "low",
+     "where": "task 1 (report)",
+     "rendered_quote": "On top of the money that you may earn if you have answered the question above correctly, we will pay you an additional sum of money",
+     "instrument_says": "'The question above' is the incentivised estimate of the fraction who reported a 10 (the task 0 outcome), and the same passage refers to 'the experiment that we described before'. Neither is included in the task 1 rendered text."
+    }
+   ]
+  },
+  "usage": {
+   "input": 10192,
+   "output": 1990
+  },
+  "cost_usd": 0.0403
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "recipe": "osf_euw9d_study2",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 4 condition texts and all 32 outcome texts could be checked against the instrument text (with the article's Methods supporting the random ordering notes), and no added words, contradictions, meaning-changing omissions or position references were found.",
+   "findings": []
+  },
+  "usage": {
+   "input": 39872,
+   "output": 978
+  },
+  "cost_usd": 0.0895
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All 15 rendered outcomes could be checked for the variant shown (withdrawal wording, mostly Maintenance screens) against the instrument, variable key and Methods, but the Provision and other time-limit variants of each row's text were not shown and are not checkable; no scale or label errors were found in the two manipulation-check items (tasks 2 and 3).",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "task 0 (Cooperation), Maintenance rows; identity response_recode",
+     "rendered_quote": "How many tokens do you wish to withdraw from the group project? Only return an integer from 0 to 10, nothing else.",
+     "instrument_says": "The key defines Cooperation as \"Amount contributed to the public good in Provision or not withdrawn from it in Maintenance\", and the Methods say \"We recode all withdrawal-based decisions in the M condition as tokens kept in the public good game\". A Maintenance code is therefore tokens NOT withdrawn (10 minus the answer to this question), so the scale runs backwards. Recode Maintenance rows as 10 − code, or ask about tokens left in the project."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "task 1 (Expectation), Maintenance rows",
+     "rendered_quote": "What is the average number of tokens withdrawn by the other people in your group?",
+     "instrument_says": "The key defines Expectation as \"Average cooperation expected from other group members\", and cooperation in Maintenance means tokens not withdrawn. The stored code is 10 minus the expected withdrawal that this question asks for."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "tasks 4–14 (Attitude_0 to Attitude_10), answer value, Maintenance rows",
+     "rendered_quote": "In Part C, you must decide how many tokens, up to a maximum of 10, to withdraw from the group project",
+     "instrument_says": "The key defines each Attitude_k as \"Preferred contribution to the public good in Provision or not withdrawn from it in Maintenance\". The Maintenance code is 10 minus the slider entry for withdrawal, so all eleven outcomes are reversed relative to the question asked."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "tasks 4–14 (Attitude_0 to Attitude_10), table line selected, Maintenance rows",
+     "rendered_quote": "Report only your entry on the line \"0 tokens\".",
+     "instrument_says": "Attitude_0 applies when \"average cooperation by the other group members is known to be 0\", which on the withdrawal table is the line \"10 tokens\" withdrawn, not \"0 tokens\". In general, Attitude_k belongs to withdrawal line 10−k, and its code is 10 minus that entry. The quoted task 4 wording pairs it with the wrong line, and the same applies to tasks 5–14 except that line 5 maps to itself (its value is still reversed)."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "task 0 (Cooperation)",
+     "rendered_quote": "How many tokens do you wish to withdraw from the group project?",
+     "instrument_says": "The decision screen also carries the time-limit treatment, either \"Please be quick. You must submit your decision in less than 5 seconds!\" or \"Please carefully consider your decision. You must think for more than 10 seconds before submitting your decision.\" The task 0 text has neither, although task 1 includes it; this matters only if it is not supplied elsewhere in the context."
+    }
+   ]
+  },
+  "usage": {
+   "input": 39332,
+   "output": 3735
+  },
+  "cost_usd": 0.116
+ }
+}

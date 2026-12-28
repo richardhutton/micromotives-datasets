@@ -1,0 +1,50 @@
+{
+ "recipe": "abeler_truthtelling_obs",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 11 condition texts and both outcome texts could be checked against the G.6 and G.7 wording, except the figures and the realised chip numbers in the OBSERVABLE conditions, which the instrument text does not give.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-10, final bracketed sentence (number varies from 1 to 10)",
+     "rendered_quote": "(Here the chip that fell out of the envelope showed the number 1.)",
+     "instrument_says": "G.7 says only \"Click the START button to shake the envelope. One of the chips will fall out of the envelope. Your payment in £ is equal to the number on the chip that falls out of the envelope.\" It is followed by a figure that is not reproduced in the text, so how the drawn number was displayed cannot be checked."
+    }
+   ]
+  },
+  "usage": {
+   "input": 16074,
+   "output": 1093
+  },
+  "cost_usd": 0.0431
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The single rendered outcome could be checked against the appendix screens and the recipe for wording and the 1-10 range, but the instrument does not show the data file's coding or which treatments the rows come from.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "task 0, rendered question text vs recipe question and appendix G.6/G.7",
+     "rendered_quote": "Please now open the brown envelope that you can find on your desk. The envelope contains 10 coins of £1 each. Take as many coins as the number of the chip you have drawn.",
+     "instrument_says": "This is the OBSERVABLE (G.7) final screen, where the computer shakes the envelope and no number is reported. The recipe's question is the self-report screen (as in G.6 UNOBSERVABLE): \"Please now turn off your computer using the power button and write down the number of your chip on your payment sheet.\" The row distribution (72 of 288 at 10, 11 at 1) is far from the \"exactly 5 chips of each number\" draw and suggests self-reports, though the instrument does not show which treatment the rows come from."
+    },
+    {
+     "kind": "omission",
+     "severity": "high",
+     "where": "task 0, rendered question and answer instruction",
+     "rendered_quote": "Only return an integer from 1 to 10, nothing else.",
+     "instrument_says": "The outcome variable is `report`, and the recipe's question asks to \"write down the number of your chip on your payment sheet\". The rendered text never asks for the chip number to be reported or says what the integer stands for."
+    }
+   ]
+  },
+  "usage": {
+   "input": 8301,
+   "output": 1418
+  },
+  "cost_usd": 0.0308
+ }
+}

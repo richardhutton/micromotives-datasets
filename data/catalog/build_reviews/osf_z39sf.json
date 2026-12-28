@@ -1,0 +1,42 @@
+{
+ "recipe": "osf_z39sf",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All four conditions and three outcomes were checked against the instrument text and no reportable discrepancies were found, though the confidence and ethicality scale ranges and end labels could not be verified because the instrument file does not show them.",
+   "findings": []
+  },
+  "usage": {
+   "input": 7687,
+   "output": 628
+  },
+  "cost_usd": 0.0217
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The return amount (0-15) wording and range could be checked in full, but for confidence and ethicality only the question and item text could be checked, because the instrument excerpt shows no slider minimum, maximum or end labels.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "task 1 (confidence), scale and end labels",
+     "rendered_quote": "Only return an integer from 0 to 100 where 0 means \"Not at all confident\" and 100 means \"Completely confident\", nothing else.",
+     "instrument_says": "Not checkable. It shows only \"[Confidence] How confident are you that you made the right decision?\" and \"Your confidence rating\", with no range or end labels."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "task 2 (ethicality), scale and end labels",
+     "rendered_quote": "Only return an integer from 0 to 7 where 0 means \"Not at all ethical\" and 7 means \"Completely ethical\", nothing else.",
+     "instrument_says": "Not checkable. It shows only \"[Ethicality] How ethical do you feel your decision was?\" and \"Your ethciality rating\", with no range or end labels."
+    }
+   ]
+  },
+  "usage": {
+   "input": 6475,
+   "output": 744
+  },
+  "cost_usd": 0.0204
+ }
+}

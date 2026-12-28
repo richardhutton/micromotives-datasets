@@ -1,0 +1,57 @@
+{
+ "recipe": "reshare_851498",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The instructions and the tariff numbers (including structures, ceilings and table-order listing) could be checked against Appendix D and Table E2 and no mismatches were found, but the task-screen wording, buttons and outcome question do not appear in the instrument provided and could not be verified.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-48, task screens after \"After reading these instructions, you did the tasks.\"",
+     "rendered_quote": "Your default tariff is in bold.",
+     "instrument_says": "Not checkable: Appendix D and Table E2 contain no task-screen wording, including the default-tariff headings, counting-exercise prompt (\"How many 1s are in this table?\"), button labels and follow-up-screen notice. The tariff values shown on those screens do match Table E2."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Outcome 1",
+     "rendered_quote": "Select your preferred tariff and click OK when you are satisfied.",
+     "instrument_says": "Not checkable: this question wording does not appear in Appendix D or Table E2."
+    }
+   ]
+  },
+  "usage": {
+   "input": 183900,
+   "output": 2737
+  },
+  "cost_usd": 0.3952
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "Only limited checking was possible: the instrument confirms 4-tariff tasks and lists tariff prices (Table E2), but shows neither the choice-screen wording, the \"Option 1\"–\"Option 4\" labels, nor which tariffs appeared in each task or position, so the 12 outcomes' codings cannot be verified (nominal typing and code counts within 1–4 show no conflict).",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "tasks 0–11 (answer_7–12, 19, 21, 22, 32–34)",
+     "rendered_quote": "Select your preferred tariff and click OK when you are satisfied. 1 means \"Option 1\"; 2 means \"Option 2\"; 3 means \"Option 3\"; 4 means \"Option 4\".",
+     "instrument_says": "Not checkable: it says only \"In each task you will be given a choice of 4 or 24 tariffs\" and does not show this prompt, the option labels, their on-screen order, or how the data file codes them."
+    },
+    {
+     "kind": "omission",
+     "severity": "high",
+     "where": "tasks 0–11, rendered question and options",
+     "rendered_quote": "options (code order): ['Option 1', 'Option 2', 'Option 3', 'Option 4']",
+     "instrument_says": "Tariffs differ in \"a Tier 1 price, a Tier 2 price, a Ceiling and a Standing Charge\" and may cover one or two goods. The rendered question shows none of these attributes, so unless they are supplied elsewhere the four options cannot be told apart. The task-to-tariff mapping is not given."
+    }
+   ]
+  },
+  "usage": {
+   "input": 12658,
+   "output": 1163
+  },
+  "cost_usd": 0.0369
+ }
+}
