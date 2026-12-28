@@ -75,6 +75,10 @@ th{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
 .jev{font-size:12.5px}
 .jev .no{color:var(--check);font-weight:600}
 .jev .ok,.jev .held{color:var(--muted)}
+.fam tbody tr{cursor:pointer}
+.fam tbody tr:hover,.fam tbody tr.on{background:var(--soft)}
+.fam tbody tr:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.fam tr.total td{font-weight:700;border-bottom:none}
 </style>
 
 <div class="wrap">
@@ -122,6 +126,12 @@ th{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
   </section>
 
   <section class="panel">
+    <h2>By mechanism family</h2>
+    <div class="scroll"><table class="cross fam" id="ftab"></table></div>
+    <p class="note" id="fnote"></p>
+  </section>
+
+  <section class="panel">
     <h2>Category by set</h2>
     <div class="scroll"><table class="cross" id="cross"></table></div>
   </section>
@@ -134,13 +144,14 @@ th{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
       <select id="fcat" aria-label="Category"><option value="">All categories</option></select>
       <select id="fkind" aria-label="Built or candidate"><option value="">Built and candidates</option><option value="built">Built only</option><option value="candidate">Candidates only</option></select>
       <select id="fetype" aria-label="Kind"><option value="">All kinds</option></select>
+      <select id="ffam" aria-label="Mechanism family"><option value="">All families</option></select>
       <select id="fjev" aria-label="Jev check"><option value="">Any Jev answer</option><option value="no">Jev suggests another category</option></select>
       <span class="count" id="count"></span>
     </div>
     <div class="scroll">
       <table class="list">
-        <colgroup><col style="width:70px"><col style="width:190px"><col><col style="width:130px"><col style="width:180px"><col style="width:200px"><col style="width:190px"><col style="width:140px"><col style="width:90px"></colgroup>
-        <thead><tr><th>Set</th><th>ID</th><th>Experiment</th><th>Source</th><th>Category</th><th>Jev check</th><th>Kind</th><th>Status</th><th>Rows</th></tr></thead>
+        <colgroup><col style="width:70px"><col style="width:190px"><col><col style="width:130px"><col style="width:180px"><col style="width:200px"><col style="width:190px"><col style="width:170px"><col style="width:140px"><col style="width:90px"></colgroup>
+        <thead><tr><th>Set</th><th>ID</th><th>Experiment</th><th>Source</th><th>Category</th><th>Jev check</th><th>Kind</th><th>Family</th><th>Status</th><th>Rows</th></tr></thead>
         <tbody id="tb"></tbody>
       </table>
     </div>
@@ -157,7 +168,9 @@ const items = DATA.items.filter(i => i.kind !== "out");
 const cats = DATA.categories;
 const kinds = DATA.kinds;
 const kindLabel = Object.fromEntries(kinds.map(k => [k.id, k.label]));
-let measure = "exp", catFilter = "", etypeFilter = "";
+const families = DATA.families;
+const famLabel = Object.fromEntries(families.map(f => [f.id, f.label]));
+let measure = "exp", catFilter = "", etypeFilter = "", famFilter = "";
 
 function tally(set, cat, kind) {
   return items.filter(i => (!set || i.set === set) && (!cat || i.category === cat) && i.kind === kind);
@@ -253,6 +266,28 @@ function jevCell(i) {
 }
 
 
+function drawFamilies() {
+  const pct = (a, b) => b ? Math.round(a / b * 100) + "%" : "";
+  const line = (f, label) => {
+    const b = items.filter(i => i.family === f && i.kind === "built");
+    const c = items.filter(i => i.family === f && i.kind === "candidate");
+    return { f, label, b: b.length, c: c.length, rows: rowsOf(b), uk: b.filter(i => i.population === "UK").length };
+  };
+  const data = families.map(f => line(f.id, f.label)).filter(d => d.b + d.c);
+  const allB = items.filter(i => i.kind === "built");
+  const tot = { b: allB.length, c: items.filter(i => i.kind === "candidate").length, rows: rowsOf(allB), uk: allB.filter(i => i.population === "UK").length };
+  const cell = v => `<td class="num${v ? "" : " zero"}">${fmt(v) || "0"}</td>`;
+  $("ftab").innerHTML = `<thead><tr><th>Family</th><th>Built</th><th>Candidates</th><th>Built rows</th><th>UK share of built</th></tr></thead><tbody>` +
+    data.map(d => `<tr class="${famFilter === d.f ? "on" : ""}" tabindex="0" role="button" data-fam="${esc(d.f)}"><td class="cat">${esc(d.label)}</td>${cell(d.b)}${cell(d.c)}${cell(d.rows)}<td class="num">${pct(d.uk, d.b)}</td></tr>`).join("") +
+    `<tr class="total"><td class="cat">All</td>${cell(tot.b)}${cell(tot.c)}${cell(tot.rows)}<td class="num">${pct(tot.uk, tot.b)}</td></tr></tbody>`;
+  const read = items.filter(i => i.family_basis === "read").length;
+  $("fnote").textContent = `A further reading of each experiment, beside its category and kind: which behavioural mechanism it mainly studies, one family each. Recorded in data/catalog/experiment_families.json. Jev proposed every family, and ${read} of the experiments shown were read and decided by hand (every close call, and a sample of the rest). UK share counts built experiments whose respondents lived in the UK. Select a family to filter the list.`;
+}
+
+function famCell(i) {
+  return i.family ? esc(famLabel[i.family] || i.family) : "";
+}
+
 function kindCell(i) {
   if (!i.etype) return "";
   const short = id => esc((kindLabel[id] || id).replace(/^\d+ · /, "").replace(/ \(.*\)$/, ""));
@@ -268,13 +303,13 @@ function statusPill(s) {
 }
 
 function drawList() {
-  const q = $("q").value.trim().toLowerCase(), set = $("fset").value, cat = $("fcat").value, kind = $("fkind").value, fj = $("fjev").value, et = $("fetype").value;
+  const q = $("q").value.trim().toLowerCase(), set = $("fset").value, cat = $("fcat").value, kind = $("fkind").value, fj = $("fjev").value, et = $("fetype").value, ff = $("ffam").value;
   const rows = items.filter(i => (!set || i.set === set) && (!cat || i.category === cat) && (!kind || i.kind === kind) &&
-    (!et || i.etype === et) &&
+    (!et || i.etype === et) && (!ff || i.family === ff) &&
     (!fj || jevDiffers(i)) &&
     (!q || (i.title + " " + i.id).toLowerCase().includes(q)))
     .sort((a, b) => cats.indexOf(a.category) - cats.indexOf(b.category) || (a.kind === b.kind ? 0 : a.kind === "built" ? -1 : 1) || a.set.localeCompare(b.set) || (b.rows || 0) - (a.rows || 0));
-  $("tb").innerHTML = rows.map(i => `<tr><td>${i.set}</td><td class="id">${esc(i.id)}</td><td class="t">${esc(i.title)}</td><td>${esc(i.source)}</td><td>${esc(i.category)}</td><td class="jev">${jevCell(i)}</td><td class="jev">${kindCell(i)}</td><td>${statusPill(i.status)}</td><td class="num">${fmt(i.rows)}</td></tr>`).join("");
+  $("tb").innerHTML = rows.map(i => `<tr><td>${i.set}</td><td class="id">${esc(i.id)}</td><td class="t">${esc(i.title)}</td><td>${esc(i.source)}</td><td>${esc(i.category)}</td><td class="jev">${jevCell(i)}</td><td class="jev">${kindCell(i)}</td><td class="jev">${famCell(i)}</td><td>${statusPill(i.status)}</td><td class="num">${fmt(i.rows)}</td></tr>`).join("");
   $("count").textContent = `${rows.length} shown`;
 }
 
@@ -289,6 +324,15 @@ function pickKind(k) {
 }
 $("kbars").addEventListener("click", e => { const r = e.target.closest(".row"); if (r) pickKind(r.dataset.etype); });
 $("kbars").addEventListener("keydown", e => { const r = e.target.closest(".row"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pickKind(r.dataset.etype); } });
+$("ffam").insertAdjacentHTML("beforeend", families.map(f => `<option value="${esc(f.id)}">${esc(f.label)}</option>`).join(""));
+$("ffam").addEventListener("input", () => { famFilter = $("ffam").value; drawFamilies(); drawList(); });
+function pickFam(f) {
+  famFilter = famFilter === f ? "" : f;
+  $("ffam").value = famFilter;
+  drawFamilies(); drawList();
+}
+$("ftab").addEventListener("click", e => { const r = e.target.closest("tr[data-fam]"); if (r) pickFam(r.dataset.fam); });
+$("ftab").addEventListener("keydown", e => { const r = e.target.closest("tr[data-fam]"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pickFam(r.dataset.fam); } });
 $("fcat").addEventListener("input", () => { catFilter = $("fcat").value; drawBars(); drawList(); });
 
 function pickCat(c) {
@@ -328,5 +372,5 @@ function setMeasure(m) {
 $("m-exp").addEventListener("click", () => setMeasure("exp"));
 $("m-rows").addEventListener("click", () => setMeasure("rows"));
 
-drawBars(); drawKindBars(); drawCross(); drawList();
+drawBars(); drawKindBars(); drawFamilies(); drawCross(); drawList();
 </script>

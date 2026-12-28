@@ -1169,6 +1169,49 @@ def kind_of_experiment(
     return _verdict(r.answers["kind"])
 
 
+MECHANISM_OTHER = "other"
+"""Offered beside the seven mechanism families; not itself a family."""
+
+
+def mechanism_family(
+    cli: Any,
+    title: str,
+    description: str,
+    families: tuple[str, ...],
+    meanings: tuple[str, ...],
+) -> Verdict:
+    """Pick the one behavioural mechanism family an experiment mainly studies, or `other`.
+
+    `families` and `meanings` come from `data/catalog/mechanism_families.json` (rich's
+    seven families, 28 Dec 2026), paired by position. The question is about MECHANISM,
+    not topic or design: a pricing study about food is about prices, a trust game about
+    immigrants is about trust. `other` is offered so an experiment none of the seven
+    describes says so instead of taking the nearest (CLAUDE.md: include `other` when
+    coverage is uncertain).
+
+    `description` may carry the experiment's design notes and its condition and outcome
+    wording, which is instrument text; never persona or response values.
+    """
+    from typesafe_sdk import Choice
+
+    criteria = dict(zip(families, meanings, strict=True))
+    criteria[MECHANISM_OTHER] = "none of these behavioural mechanisms fits"
+    r = cli.system_one(
+        state=f'Experiment: "{title}"\n\n{description}',
+        questions={
+            "family": Choice(
+                criteria=criteria,
+                instructions=(
+                    "Which behavioural mechanism does this experiment mainly study: what "
+                    "drives the choice or answer that its manipulation is meant to move? "
+                    "Judge by the mechanism, not by the topic. Pick the one primary family."
+                ),
+            )
+        },
+    )
+    return _verdict(r.answers["family"])
+
+
 def plain_meaning_check(
     cli: Any, conversation: str, said: str, plain: str, written: bool = False
 ) -> tuple[float, float]:

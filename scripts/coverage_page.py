@@ -33,6 +33,9 @@ IMAGE = ROOT / "data" / "catalog" / "image_experiment_list.json"
 MANIFEST = ROOT / "data" / "catalog" / "experiment_manifest.json"
 KINDS = ROOT / "data" / "catalog" / "design_kinds.json"
 RECORDED_KINDS = ROOT / "data" / "catalog" / "experiment_kinds.json"
+FAMILIES = ROOT / "data" / "catalog" / "mechanism_families.json"
+RECORDED_FAMILIES = ROOT / "data" / "catalog" / "experiment_families.json"
+POPULATIONS = ROOT / "data" / "catalog" / "experiment_populations.json"
 HTML = ROOT / "docs" / "trackers" / "coverage.html"
 TEMPLATE = ROOT / "scripts" / "coverage_template.html"
 
@@ -136,6 +139,17 @@ def main() -> None:
         if jk and i.get("etype") and jk["choice"] != i["etype"]:
             choice = "unclear" if jk["choice"] == "NONE_OF_THESE" else jk["choice"]
             i["etype_jev"] = {"choice": choice, "confidence": jk["confidence"]}
+    # Mechanism family (rich, 28 Dec 2026): an additional classification beside category
+    # and kind, recorded once in experiment_families.json. Population (UK, US, General)
+    # comes from experiment_populations.json, for the family table's UK share.
+    families = json.loads(RECORDED_FAMILIES.read_text())["families"]
+    populations = json.loads(POPULATIONS.read_text())["experiments"]
+    for i in items:
+        key = f"{'text' if i['set'] == 'ResearchBox' else i['set'].lower()}:{i['id']}"
+        if key in families:
+            i["family"] = families[key]["family"]
+            i["family_basis"] = families[key]["basis"]
+        i["population"] = (populations.get(key) or {}).get("population")
     stray = sorted({str(i["category"]) for i in items} - set(vocab))
     if stray:
         raise SystemExit(f"categories outside the manifest vocabulary: {stray}")
@@ -147,12 +161,20 @@ def main() -> None:
             raise SystemExit(f"{i['set']} {i['id']}: built but no row count")
         if i["kind"] == "built" and not i.get("etype"):
             raise SystemExit(f"{i['set']} {i['id']}: built but no kind in {RECORDED_KINDS.name}")
+        if i["kind"] == "built" and not i.get("family"):
+            raise SystemExit(
+                f"{i['set']} {i['id']}: built but no family in {RECORDED_FAMILIES.name}"
+            )
     kinds = [
         {"id": k["id"], "label": f"{k['type']} · {k['name']} ({k['also_called']})"}
         for k in json.loads(KINDS.read_text())["kinds"]
     ] + [{"id": "unclear", "label": "None of the eleven"}]
+    family_list = [
+        {"id": f["id"], "label": f["name"]} for f in json.loads(FAMILIES.read_text())["families"]
+    ] + [{"id": "other", "label": "None of the seven"}]
     payload = json.dumps(
-        {"categories": vocab, "kinds": kinds, "items": items}, ensure_ascii=False
+        {"categories": vocab, "kinds": kinds, "families": family_list, "items": items},
+        ensure_ascii=False,
     ).replace("</", "<\\/")
     HTML.write_text(TEMPLATE.read_text().replace("__DATA__", payload))
     built = [i for i in items if i["kind"] == "built"]
