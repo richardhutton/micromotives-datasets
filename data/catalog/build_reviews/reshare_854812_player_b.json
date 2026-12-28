@@ -1,0 +1,50 @@
+{
+ "recipe": "reshare_854812_player_b",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The instruction text in all 24 conditions could be checked against the three instruction files and matches its arm (1–8 random selection, 9–16 highest label, 17–24 no list), but the files do not include the decision screen, so the paired-label screen text and the outcome wording and option order could not be verified.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1–24, closing screen text (label varies from A1 to A8)",
+     "rendered_quote": "In this round you are paired with the Player A whose label is A1.\nPlayer A has chosen Enter.",
+     "instrument_says": "No decision-screen wording is given. The instructions say only \"Player B is told the label of the Player A he or she is paired with in that round.\""
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Outcome 1",
+     "rendered_quote": "Please make your decision and press OK.\nYour decision\n(1) Keep\n(2) Send",
+     "instrument_says": "No decision screen is shown, so the prompt, numbering and option order cannot be verified. The instructions name the choices only as \"Send or Keep\"."
+    }
+   ]
+  },
+  "usage": {
+   "input": 24024,
+   "output": 1050
+  },
+  "cost_usd": 0.0585
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The instrument confirms the two options (Send, Keep) and the instruction text in the 6 preorder-arm conditions shown (of 24), but not the decision screen's wording, its option numbering or the data file's 0/1 coding.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "task 0 decision: option codes and response_recode {0: 1, 1: 2}",
+     "rendered_quote": "(1) Keep\n(2) Send",
+     "instrument_says": "Not checkable: the instructions say \"Player B must make a decision: Send or Keep\" but show no decision screen, numbering or data codes, so it cannot be confirmed that raw 0 is Keep and raw 1 is Send."
+    }
+   ]
+  },
+  "usage": {
+   "input": 11144,
+   "output": 842
+  },
+  "cost_usd": 0.0307
+ }
+}

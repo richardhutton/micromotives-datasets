@@ -311,6 +311,13 @@ would need. Rules for updating:
   or `data/catalog/`. (2026-10-01; split 2026-11-19, rich: "i not spending half an hour
   waiting"; per-study scope 2026-12-21; full suite only before a push, rich, 28 Dec 2026:
   "only when we push to git".)
+- **One whole-corpus load at a time.** Loading every built row takes about 4 GB on a 16 GB
+  Mac; three at once froze it repeatedly in December (three corpus tests in
+  `tests/test_splits.py` on separate workers, builders rerunning `make_splits.py` together).
+  `make_splits.corpus_lock()` (a lock file, `data/.corpus.lock`) now makes every
+  whole-corpus loader wait for the last to exit, and `--dist loadgroup` puts the corpus
+  tests on one worker. Any new code that reads every parquet calls it first.
+  (2026-12-28, rich: "a massive BUG".)
 - One YAML per sub-experiment in `recipes/`, named `<study_id>[_<experiment>]`.
   The recipe holds every judgement; the melt stays pure and deterministic, so a
   build can be re-derived from the recipe alone and reviewed as a text file.

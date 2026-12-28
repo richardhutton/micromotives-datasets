@@ -1,0 +1,78 @@
+{
+ "recipe": "zenodo19740275",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 13 condition texts and 45 outcome texts could be checked against the reformatted instructions in the manuscript appendix, except dynamically piped values such as dates and the original screen layout, and no contradictions or invented stimulus content were found in the wording, numbers or response ranges.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 1-13, 'What is a Transcription Task?'",
+     "rendered_quote": "(here the screen showed an example task, which is not in the deposit)",
+     "instrument_says": "The deposit does print an example after 'Please transcribe the symbols on the left into the blank field on the right.': 'Left side: a7Bx9mK2' / 'Right side: [blank input field]'."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 5-7, Day 1 introduction",
+     "rendered_quote": "Participation tomorrow and on the day after tomorrow will take at least 5 minutes. It can take longer if you decide to work for additional money.",
+     "instrument_says": "The same Day 1 introduction also told respondents: 'Please participate only if you can attend on all three study days!', 'You will need to complete the study between 7 am and 7 pm' and 'You must use a computer (not a tablet or mobile phone)'."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 8-13, Day 2 welcome",
+     "rendered_quote": "Participation can take up to 45 minutes (if you decide to complete many tasks).",
+     "instrument_says": "Before this, Day 2 showed: 'Here is an overview of today's study session: 1. Choose tasks to be completed today and tomorrow. 2. Perform the tasks for this week. 3. Predict the decisions that you will make tomorrow.'"
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 1-4, Day 3 welcome",
+     "rendered_quote": "Participation can take up to 45 minutes (if you decide to complete many tasks).",
+     "instrument_says": "Before this, Day 3 showed: 'Here is an overview of today's study session: 1. Choose tasks to be completed today 2. Perform the tasks for today. 3. Provide some feedback on how the survey could be improved.'"
+    }
+   ]
+  },
+  "usage": {
+   "input": 73598,
+   "output": 3560
+  },
+  "cost_usd": 0.1828
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I checked all 45 question stems, wage labels and 3-13 scales against the instrument and found no coding-direction, range or wage-mapping error, but the conditions are cut off with [...], so their later text (including prediction-bonus and Day 2/3 reminder wording) could not be checked.",
+   "findings": [
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "Conditions for tasks 25-39 (Day 2) and 40-44 (Day 3)",
+     "rendered_quote": "Yesterday, on the first day of this study, you read the instructions below, completed 10 practice transcription tasks, decided how many jobs to complete on each of the three study days",
+     "instrument_says": "This recap sentence, and its Day 3 counterpart beginning \"On the first day of this study, two days ago\", is not fielded text. The Day 2 and Day 3 screens open with \"Welcome back\", an overview of the session, consent and \"Reminder of the payment details\"."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "Visible conditions for tasks 25-44, under \"What is a Transcription Task? Here is an example:\"",
+     "rendered_quote": "(here the screen showed an example task, which is not in the deposit)",
+     "instrument_says": "The deposited Day 1 instructions do show an example: \"Left side: a7Bx9mK2 / Right side: [blank input field]\"."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions for prediction tasks 15-24 and 35-39 (truncated)",
+     "rendered_quote": "4. Additional bonus payments: We will explain this later.",
+     "instrument_says": "Before predicting, respondents were told of a 20 pence accuracy bonus (Day 1: \"within 2 jobs of your actual decision\"; Day 2: \"If this prediction is accurate, you will get 20 pence\"). The visible condition text is cut off, so whether this is included cannot be verified."
+    }
+   ]
+  },
+  "usage": {
+   "input": 160797,
+   "output": 3145
+  },
+  "cost_usd": 0.353
+ }
+}

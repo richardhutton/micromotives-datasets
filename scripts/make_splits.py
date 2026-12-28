@@ -57,8 +57,10 @@ The study split reads only recipe headers; the condition mapping reads the built
 from __future__ import annotations
 
 import argparse
+import fcntl
 import hashlib
 import json
+import os
 import random
 import re
 import sys
@@ -78,6 +80,30 @@ ROW_ORDER = ["participant_id", "condition_num", "task_num"]
 TEXTS = ["condition", "outcome"]
 PROCESSED = ROOT / "data" / "processed"
 SEED = 20261012
+# One process at a time may hold the whole corpus in memory. A load takes about 4 GB
+# (545 recipes, 4.8M rows, measured 28 Dec 2026) on a 16 GB Mac; three at once (the
+# three corpus tests on separate pytest workers, or builders rerunning this script
+# together) froze the machine repeatedly in December. The lock is taken at the first
+# load and held until the process exits (the OS releases it then, even after a crash),
+# because the rows stay in memory as long as the caller uses them.
+CORPUS_LOCK = ROOT / "data" / ".corpus.lock"
+_corpus_lock_fd: int | None = None
+
+
+def corpus_lock() -> None:
+    """Wait until no other process holds the corpus, then hold it until this one exits."""
+    global _corpus_lock_fd
+    if _corpus_lock_fd is not None:
+        return
+    fd = os.open(CORPUS_LOCK, os.O_CREAT | os.O_RDWR, 0o644)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print(f"waiting: another process holds the corpus ({CORPUS_LOCK.name})", file=sys.stderr)
+        fcntl.flock(fd, fcntl.LOCK_EX)
+    _corpus_lock_fd = fd
+
+
 # Sources drawn together for the unseen share. A source with one study can hold back
 # none of it at 20% (round(0.2) is 0), and the test that every source reaches the test
 # set then fails. Figshare and OSF arrived with one MaxDiff study each (Nov 2026), so
@@ -488,6 +514,7 @@ def numbered_rows(df: pd.DataFrame) -> pd.DataFrame:
 
 def rows_by_experiment() -> dict[str, pd.DataFrame]:
     """recipe -> its built rows (the columns the splits need)."""
+    corpus_lock()
     recipe_of = {}
     for path in RECIPES.glob("*.yaml"):
         h = recipe_header(path)

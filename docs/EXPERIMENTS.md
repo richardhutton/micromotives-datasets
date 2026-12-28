@@ -2,17 +2,17 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**282 studies (510 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 49 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 48 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 168 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 41 OSF or journal supplement (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**296 studies (545 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 49 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 49 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 180 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 63 OSF or journal supplement (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
 | UK — Harvard Dataverse (CC0) | 26 | 49 | 598,885 | **yes, CC0 1.0** |
 | UK — Harvard Dataverse (licence-restricted) | 3 | 4 | 52,729 | **no** — see each experiment's own licence note |
-| UK — UK Data Service (End User Licence) | 28 | 48 | 537,126 | **no** — UKDS End User Licence |
-| Zenodo, Figshare, ResearchBox and open OSF | 45 | 168 | 675,626 | per record — see each experiment's licence |
-| OSF and journal supplements (no licence stated) | 19 | 41 | 301,444 | **no** — no licence stated |
+| UK — UK Data Service (End User Licence) | 29 | 49 | 539,046 | **no** — UKDS End User Licence |
+| Zenodo, Figshare, ResearchBox and open OSF | 51 | 180 | 759,090 | per record — see each experiment's licence |
+| OSF and journal supplements (no licence stated) | 26 | 63 | 468,424 | **no** — no licence stated |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **282** | **510** | **4,580,519** | |
+| **Total** | **296** | **545** | **4,832,883** | |
 
 ---
 
@@ -20,6 +20,7 @@
 
 | ID | Title | Source | Reference | Rows |
 |---|---|---|---|---|
+| `psacr003_psa_us` ⚠ | Motivating social distancing: a controlling message ('you must'), a… | OSF | `osf.io/psacr003` | 76,851 |
 | `reshare_858409` ⚠ | Polarising punchlines: whether eight jokes about lefties or Tories,… | UK Data Service (ReShare) | `doi:10.5255/UKDA-SN-858409` | 74,561 |
 | `ukds_6849_timerisk_w6` ⚠ | Understanding Society Innovation Panel, experiment 9.13: time and r… | UK Data Service | `UKDS SN 6849` | 63,487 |
 | `EBSUNP_conjoint` | Countering Authoritarian Behavior in Democracies (candidate controv… | Harvard Dataverse | `doi:10.7910/DVN/EBSUNP.` | 60,180 |
@@ -31,6 +32,7 @@
 | `osf_z637m` ⚠ | An AI program or a public servant to decide Universal Credit claims… | OSF | `osf.io/z637m` | 44,200 |
 | `ukds_6849_ghq_w14` ⚠ | Understanding Society Innovation Panel, experiment 9.31: GHQ-12, as… | UK Data Service | `UKDS SN 6849` | 36,447 |
 | `reshare_858260_w2` ⚠ | SIPHER-7 equivalent income: which of two imaginary years of their o… | UK Data Service (ReShare) | `doi:10.5255/UKDA-SN-858260` | 35,570 |
+| `osf_euw9d_study1` | A one-shot four-person public goods game framed as contributing tok… | OSF | `osf.io/euw9d` | 34,952 |
 | `reshare_858260_w1` ⚠ | SIPHER-7 equivalent income: which of two imaginary years of their o… | UK Data Service (ReShare) | `doi:10.5255/UKDA-SN-858260` | 33,730 |
 | `osf_g65qu_share` ⚠ | Accuracy prompt or digital-literacy tips before COVID-19 headlines:… | OSF | `osf.io/g65qu` | 31,471 |
 | `5VJI8X` | Populist anti-climate rhetoric (a socio-cultural or an economic att… | Harvard Dataverse | `doi:10.7910/DVN/5VJI8X` | 29,226 |
@@ -39,10 +41,12 @@
 | `UDFLIA_scenarios` | Is it acceptable to study how MPs answer constituents? Seven design… | Harvard Dataverse | `doi:10.7910/DVN/UDFLIA` | 26,787 |
 | `reshare_854092` | Fact-checking Brexit claims: belief in nine claims before and after… | UKDS ReShare | `doi:10.5255/UKDA-SN-854092` | 24,386 |
 | `del_panel_w4_cost_of_living` | Development Engagement Lab, Panel Great Britain wave 4 (2022): cost… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 24,024 |
+| `osf_euw9d_study2` | A one-shot four-person public goods game framed as contributing tok… | OSF | `osf.io/euw9d` | 23,955 |
 | `osf_huz4q_replication_before` ⚠ | COVID-19 myth-busting: agreement with eleven COVID-19 myths before … | OSF | `osf.io/huz4q` | 22,906 |
 | `osf_huz4q_main_before` ⚠ | COVID-19 myth-busting: agreement with eleven COVID-19 myths before … | OSF | `osf.io/huz4q` | 22,232 |
 | `manylabs1_imagined_contact` | Imagined contact: imagine meeting a Muslim stranger, or a walk outd… | OSF | `osf.io/wx7ck` | 22,167 |
 | `ora_stepup_adult` ⚠ | STEP-UP: whether UK adults would rather their GP gave them a standa… | Oxford ORA | `doi:10.5287/ora-kqbdzmxg6` | 19,296 |
+| `psacr003_psa_uk` ⚠ | Motivating social distancing: a controlling message ('you must'), a… | OSF | `osf.io/psacr003` | 18,986 |
 | `manylabs2_bauer` | A shared water supply in a drought, you and three others called 'co… | OSF | `osf.io/8cd4r` | 18,963 |
 | `0EIQXL_conjoint` ⚠ | A Choice-Based Measure of Issue Importance in the Electorate (candi… | Harvard Dataverse | `doi:10.7910/DVN/0EIQXL` | 18,209 |
 | `osf_k39th_s3_context` ⚠ | Placebos for an infection, depression or back pain: how acceptable … | OSF | `osf.io/k39th` | 17,670 |
@@ -61,6 +65,7 @@
 | `IU11FD_protest` | Another party bans protests by your party's supporters: should your… | Harvard Dataverse | `doi:10.7910/DVN/IU11FD` | 14,329 |
 | `IU11FD_press` | Another party bars critical news outlets from its press meetings: s… | Harvard Dataverse | `doi:10.7910/DVN/IU11FD` | 14,296 |
 | `ukds_6849_caring_activity_w17` ⚠ | Understanding Society Innovation Panel, experiment 9.47: informal c… | UK Data Service | `UKDS SN 6849` | 13,875 |
+| `psacr003_psa_au` ⚠ | Motivating social distancing: a controlling message ('you must'), a… | OSF | `osf.io/psacr003` | 13,452 |
 | `POMIFD` ⚠ | Replication Data for: The Variable Persuasiveness of Political Rhet… | Harvard Dataverse | `doi:10.7910/DVN/POMIFD` | 13,268 |
 | `ukds_6849_eq5d5l_w11` ⚠ | Understanding Society Innovation Panel, experiment 9.24: the EQ-5D-… | UK Data Service | `UKDS SN 6849` | 13,203 |
 | `ukds_6849_itemcount_w8` ⚠ | Understanding Society Innovation Panel, experiment 9.17: measuring … | UK Data Service | `UKDS SN 6849` | 12,672 |
@@ -84,6 +89,7 @@
 | `figshare_32935409_maxdiff` | Student perceptions of academic integrity in the age of Gen-AI: whi… | Figshare | `doi:10.48420/32935409` | 9,340 |
 | `reshare_856886` | Policy discounting across and beyond the lifespan: which of two lif… | UKDS ReShare | `doi:10.5255/UKDA-SN-856886` | 9,326 |
 | `PMV0TG` | Citizens from 13 countries share similar preferences for COVID-19 v… | Harvard Dataverse | `doi:10.7910/DVN/PMV0TG` | 9,320 |
+| `osf_p8ux4` ⚠ | Greener electricity defaults: US adults choose between two electric… | OSF | `osf.io/p8ux4` | 9,074 |
 | `osf_hqnkr` ⚠ | A new COVID-19 vaccine's blood-clot risk, with or without a 'very l… | OSF | `osf.io/hqnkr` | 8,992 |
 | `ukds_6849_eq5d3l_w11` ⚠ | Understanding Society Innovation Panel, experiment 9.24: the EQ-5D-… | UK Data Service | `UKDS SN 6849` | 8,698 |
 | `researchbox348_study1` | A person opening a checking account: the overdraft fee ($25 or $35)… | ResearchBox | `researchbox.org/348` | 8,690 |
@@ -104,6 +110,8 @@
 | `del_panel_w4_extreme_weather` | Development Engagement Lab, Panel Great Britain wave 4 (2022): extr… | Harvard Dataverse | `doi:10.7910/DVN/WZPNNU` | 7,276 |
 | `researchbox2170_study3_followup` | T-shirt: pay $24 now, in 30 days or in 3 instalments of $8; how cle… | ResearchBox | `researchbox.org/2170` | 7,176 |
 | `researchbox2170_ss2` | Four coffee mugs: pay $27 in 21 days or in 3 instalments of $9; fin… | ResearchBox | `researchbox.org/2170` | 7,164 |
+| `zenodo19740275` | Present bias over effort and money: how many real-effort transcript… | Zenodo | `doi:10.5281/zenodo.19740275` | 7,155 |
+| `osf_g7ce2_other` ⚠ | The Allais paradox, first problem: a certain $1,000,000 or a gamble… | OSF | `osf.io/g7ce2` | 7,130 |
 | `osf_tnzsa_e2_politicians_after` ⚠ | Voting intention, warmth and perceived inaccuracy for six UK politi… | OSF | `osf.io/tnzsa` | 7,110 |
 | `osf_tnzsa_e2_politicians_before` ⚠ | Voting intention, warmth and perceived inaccuracy for six UK politi… | OSF | `osf.io/tnzsa` | 7,110 |
 | `researchbox1523_study2` | List things that happened today, or things you feel grateful for, t… | ResearchBox | `researchbox.org/1523` | 7,106 |
@@ -113,10 +121,12 @@
 | `9OOKLP_study1` | Partygate and trust in politicians at Westminster and Holyrood: whe… | Harvard Dataverse | `doi:10.7910/DVN/9OOKLP` | 6,959 |
 | `researchbox809_w4` | A fashion retailer pledges $720,000 in 2024 or $60,000 every month … | ResearchBox | `researchbox.org/809` | 6,864 |
 | `ukds_6849_vig_ageing_w17` ⚠ | Understanding Society Innovation Panel, experiment 9.18: what do th… | UK Data Service | `UKDS SN 6849` | 6,600 |
+| `leeds_1421` | Valence framing on the train: UK adults choose between two Leeds-Lo… | Research Data Leeds | `doi:10.5518/1709` | 6,560 |
 | `6MRVOM_brexit_scenario` | Pricing Immigration | Harvard Dataverse | `doi:10.7910/DVN/6MRVOM` | 6,526 |
 | `researchbox4018_study1_3` | Bid up to $10 each for three Starbucks cards, to be paid for in cas… | ResearchBox | `researchbox.org/4018` | 6,424 |
 | `QQM5MC` | A Tale of Two Peoples: Motivated Reasoning in the Aftermath of the … | Harvard Dataverse | `doi:10.7910/DVN/QQM5MC` | 6,345 |
 | `osf_r8kwt_nz_return` ⚠ | Parochial trust: how much to send back to a trust person from your … | OSF | `osf.io/r8kwt` | 6,300 |
+| `psacr003_psa_ca` ⚠ | Motivating social distancing: a controlling message ('you must'), a… | OSF | `osf.io/psacr003` | 6,289 |
 | `RJTVG8` | Support for digitising the ballot box: a systematic review of i-vot… | Harvard Dataverse | `doi:10.7910/DVN/RJTVG8` | 6,000 |
 | `researchbox196_study10` | A subpar restaurant rated Overall alone or beside Food, Service, Am… | ResearchBox | `researchbox.org/196` | 5,973 |
 | `ukds_6849_vig_ageing_w9` ⚠ | Understanding Society Innovation Panel, experiment 9.18: what do th… | UK Data Service | `UKDS SN 6849` | 5,967 |
@@ -160,19 +170,26 @@
 | `ukds_6849_vig_housework_w5` ⚠ | Understanding Society Innovation Panel, experiment 9.10: measuring … | UK Data Service | `UKDS SN 6849` | 4,550 |
 | `researchbox482_study8_satisfaction` | Twenty past drives, short (about 45 minutes) or long (about 2 hours… | ResearchBox | `researchbox.org/482` | 4,440 |
 | `osf_nwxtq_warning_label` ⚠ | Gambling product messages: an online casino game's 90% return-to-pl… | OSF | `osf.io/nwxtq` | 4,406 |
+| `osf_esxc4_uk` ⚠ | Prospect theory replicated: the classic Kahneman-Tversky risky choi… | OSF | `osf.io/esxc4` | 4,350 |
+| `silva_john_ucl` | A descriptive norm in a university fees reminder: late-paying UCL s… | Figshare | `—` | 4,298 |
 | `researchbox1265_study5` | A ride-hailing company lets airport riders wait 5 minutes more to s… | ResearchBox | `researchbox.org/1265` | 4,296 |
+| `osf_esxc4_au` ⚠ | Prospect theory replicated: the classic Kahneman-Tversky risky choi… | OSF | `osf.io/esxc4` | 4,230 |
 | `ukds_6849_alcohol_w15` ⚠ | Understanding Society Innovation Panel, experiment 9.36: alcohol co… | UK Data Service | `UKDS SN 6849` | 4,208 |
+| `osf_esxc4_us` ⚠ | Prospect theory replicated: the classic Kahneman-Tversky risky choi… | OSF | `osf.io/esxc4` | 4,131 |
 | `researchbox1032_study4` | A detergent maker, facing higher production costs, raises the price… | ResearchBox | `researchbox.org/1032` | 4,010 |
 | `researchbox2562_study2b` | An orange juice maker, facing higher costs, raises the price, shrin… | ResearchBox | `researchbox.org/2562` | 4,007 |
 | `researchbox1032_s2` | A potato chips maker whose costs have increased, or whose raw-mater… | ResearchBox | `researchbox.org/1032` | 4,005 |
 | `researchbox2562_study4` | An orange juice maker whose costs rose 10%, 5% or 15% raises the pr… | ResearchBox | `researchbox.org/2562` | 4,005 |
 | `researchbox482_study6_satisfaction` | Twenty past food deliveries, all estimated at 35, 45 or 55 minutes … | ResearchBox | `researchbox.org/482` | 4,005 |
 | `researchbox1032_study3` | A facial tissues maker, facing higher production costs, raises the … | ResearchBox | `researchbox.org/1032` | 4,000 |
+| `osf_esxc4_ie` ⚠ | Prospect theory replicated: the classic Kahneman-Tversky risky choi… | OSF | `osf.io/esxc4` | 3,840 |
 | `manylabs2_rottenstreich` | Meet and kiss your favourite film star or receive cash, as a sure t… | OSF | `osf.io/8cd4r` | 3,796 |
 | `manylabs2_hauser` | Trolley dilemmas: turn a runaway train onto a side track or shove a… | OSF | `osf.io/8cd4r` | 3,788 |
+| `psacr003_psa_nz` ⚠ | Motivating social distancing: a controlling message ('you must'), a… | OSF | `osf.io/psacr003` | 3,765 |
 | `osf_vb2s8_t1` | Dynamic or static meat norm as text ('33% of British people - a num… | OSF | `osf.io/vb2s8` | 3,633 |
 | `8LXNQK_validation` ⚠ | Tax summary validation: the current UK tax and spending levels for … | Harvard Dataverse | `doi:10.7910/DVN/8LXNQK` | 3,587 |
 | `researchbox482_study1_satisfaction` | Twenty past food deliveries, all estimated at 45 minutes, 40-50 min… | ResearchBox | `researchbox.org/482` | 3,490 |
+| `reshare_aberdeen_prp_set` | Ten minutes of mental arithmetic paid 20p per correct answer or a f… | UKDS ReShare | `doi:10.5255/UKDA-SN-aberdeen_prp` | 3,333 |
 | `del_sandbox_feb2023_gender_progress` | Development Engagement Lab, Sandbox Great Britain February 2023: ge… | Harvard Dataverse | `doi:10.7910/DVN/XZ1XUZ` | 3,274 |
 | `researchbox4018_study1_1` | Bid for an upscale steak house dinner certificate (up to $175), to … | ResearchBox | `researchbox.org/4018` | 3,212 |
 | `researchbox231_study4` | A simulated month, paid daily or weekly and spending daily or weekl… | ResearchBox | `researchbox.org/231` | 3,168 |
@@ -224,10 +241,14 @@
 | `VXJPN5_ccbe` | Approval of cutting emissions at a cost of £15 or £60 a month per h… | Harvard Dataverse | `doi:10.7910/DVN/VXJPN5` | 2,000 |
 | `VXJPN5_q2` | Would you approve of the UK joining a climate agreement costing eac… | Harvard Dataverse | `doi:10.7910/DVN/VXJPN5` | 2,000 |
 | `researchbox3299_s4` | A $15 or $315 product, then an $11 one: a sure discount or a 10% ch… | ResearchBox | `researchbox.org/3299` | 1,968 |
+| `osf_4bxg6_study3b` ⚠ | Prosocial lies: whether to pass $1 in a trust game to a partner who… | OSF | `osf.io/4bxg6` | 1,950 |
+| `reshare_851498` ⚠ | Inattentive consumers: choosing among four electricity-and-gas-styl… | UK Data Service (ReShare) | `doi:10.5255/UKDA-SN-851498` | 1,920 |
 | `ukds_6849_immig_vignette_w11` ⚠ | Understanding Society Innovation Panel, experiment 9.26: right to r… | UK Data Service | `UKDS SN 6849` | 1,917 |
+| `osf_4bxg6_study3a` ⚠ | Prosocial lies: whether to pass $2 in a trust game to a partner who… | OSF | `osf.io/4bxg6` | 1,866 |
 | `del_sandbox_feb2023_abortion` | Development Engagement Lab, Sandbox Great Britain February 2023: ab… | Harvard Dataverse | `doi:10.7910/DVN/XZ1XUZ` | 1,798 |
 | `researchbox482_study2_accuracy` | Twenty past food deliveries, all estimated at 45 minutes, 35-55 min… | ResearchBox | `researchbox.org/482` | 1,797 |
 | `del_sandbox_feb2023_wordfeminist` | Development Engagement Lab, Sandbox Great Britain February 2023: na… | Harvard Dataverse | `doi:10.7910/DVN/XZ1XUZ` | 1,788 |
+| `osf_4bxg6_study2` ⚠ | Prosocial lies: whether to pass lottery tickets in a trust game to … | OSF | `osf.io/4bxg6` | 1,758 |
 | `osf_64x73` | Legitimation by cybercriminals: which of two statements a hacker gr… | OSF | `osf.io/64x73` | 1,750 |
 | `ukds_6849_identity_w2` ⚠ | Understanding Society Innovation Panel, experiment 9.4: measuring i… | UK Data Service | `UKDS SN 6849` | 1,746 |
 | `del_sandbox_feb2023_aid_priorities` | Development Engagement Lab, Sandbox Great Britain February 2023: ai… | Harvard Dataverse | `doi:10.7910/DVN/XZ1XUZ` | 1,706 |
@@ -237,6 +258,8 @@
 | `researchbox3251_wa_b3` | A gas station at $3.50/gallon, with a $2.50 cash price you cannot u… | ResearchBox | `researchbox.org/3251` | 1,600 |
 | `researchbox755_study4_election` | Jordan votes for a District Attorney candidate from 2 or 6, choosin… | ResearchBox | `researchbox.org/755` | 1,578 |
 | `researchbox755_study4_food` | Taylor orders a side dish from 2 or 6, choosing or first ranking th… | ResearchBox | `researchbox.org/755` | 1,578 |
+| `osf_4bxg6_study4` ⚠ | Prosocial lies: whether to pass $1 in a trust game to a partner who… | OSF | `osf.io/4bxg6` | 1,572 |
+| `osf_4bxg6_study1b` ⚠ | Prosocial lies: whether to pass $2 in a trust game to a partner see… | OSF | `osf.io/4bxg6` | 1,542 |
 | `researchbox809_study2` | A fashion retailer with a store near you pledges to one of six caus… | ResearchBox | `researchbox.org/809` | 1,540 |
 | `researchbox196_s4` | Your most recent call to a customer service centre, rated Overall a… | ResearchBox | `researchbox.org/196` | 1,537 |
 | `researchbox196_s3` | Your most recent food delivery, rated Overall alone or beside five … | ResearchBox | `researchbox.org/196` | 1,514 |
@@ -249,11 +272,14 @@
 | `osf_53ph7` ⚠ | A job applicant's motivation letter with or without a note that gen… | OSF | `osf.io/53ph7` | 1,440 |
 | `researchbox482_study3_accuracy` | Twenty past food deliveries, each estimated as a point (36 to 55 mi… | ResearchBox | `researchbox.org/482` | 1,437 |
 | `researchbox3251_study3` | Two $90 printers, the first $45 instore under a conditional promoti… | ResearchBox | `researchbox.org/3251` | 1,388 |
+| `psacr003_psa_ie` ⚠ | Motivating social distancing: a controlling message ('you must'), a… | OSF | `osf.io/psacr003` | 1,351 |
+| `osf_96awf` ⚠ | Correcting a misperceived norm about unions: young UK workers told,… | OSF | `osf.io/96awf` | 1,332 |
 | `ukds_6849_hmrc_consent_w11` ⚠ | Understanding Society Innovation Panel, experiment 9.25: consent to… | UK Data Service | `UKDS SN 6849` | 1,326 |
 | `osf_xj8mu_s2_dynamic_norm` ⚠ | Dynamic norms and climate action: told that more and more people in… | OSF | `osf.io/xj8mu` | 1,294 |
 | `ukds_6849_hmrc_consent_w11_web` ⚠ | Understanding Society Innovation Panel, experiment 9.25: consent to… | UK Data Service | `UKDS SN 6849` | 1,281 |
 | `ukds_6849_mpc_direct_w15` ⚠ | Understanding Society Innovation Panel, experiment 9.34: marginal p… | UK Data Service | `UKDS SN 6849` | 1,278 |
 | `ukds_6849_mpc_twopart_w15` ⚠ | Understanding Society Innovation Panel, experiment 9.34: marginal p… | UK Data Service | `UKDS SN 6849` | 1,259 |
+| `reshare_aberdeen_prp_crossover` | Ten minutes of mental arithmetic paid 20p per correct answer or a f… | UKDS ReShare | `doi:10.5255/UKDA-SN-aberdeen_prp` | 1,246 |
 | `researchbox2057_study1b` | Camera, laptop, Bluetooth speaker, restaurant: an all-average or a … | ResearchBox | `researchbox.org/2057` | 1,228 |
 | `researchbox809_w2` | A fashion retailer pledges $6 million in 2024, $500,000 every month… | ResearchBox | `researchbox.org/809` | 1,203 |
 | `osf_drvsa` | Ukrainian refugees' rights and how many visas the UK should grant: … | OSF | `osf.io/drvsa` | 1,202 |
@@ -269,6 +295,8 @@
 | `researchbox196_study9` | A flight, a dentist visit or sneakers gone partly wrong, rated Over… | ResearchBox | `researchbox.org/196` | 1,089 |
 | `researchbox1265_study1` | A company offers customers the option to spend time to save money, … | ResearchBox | `researchbox.org/1265` | 1,053 |
 | `ukds_7886_wtp` ⚠ | Managing minor ailments: the most UK adults would pay to deal with … | UK Data Service | `doi:10.5255/UKDA-SN-7886` | 1,043 |
+| `osf_g7ce2_us` ⚠ | The Allais paradox, first problem: a certain $1,000,000 or a gamble… | OSF | `osf.io/g7ce2` | 1,017 |
+| `osf_g7ce2_uk` ⚠ | The Allais paradox, first problem: a certain $1,000,000 or a gamble… | OSF | `osf.io/g7ce2` | 1,012 |
 | `osf_r8kwt_uk_send` ⚠ | Parochial trust: how much of 5 MU to send a partner from your own c… | OSF | `osf.io/r8kwt` | 1,008 |
 | `researchbox1032_study1` | A chocolate maker and an orange juice maker, facing higher producti… | ResearchBox | `researchbox.org/1032` | 1,002 |
 | `researchbox1265_wa3` | A company offers customers the option to spend time to save money, … | ResearchBox | `researchbox.org/1265` | 981 |
@@ -285,13 +313,17 @@
 | `osf_stbeq_e1_bleak` ⚠ | Climate change or climate breakdown: how people judge someone who s… | OSF | `osf.io/stbeq` | 800 |
 | `researchbox3251_wa_b2` | Phone X, regular price $1000, for $300 or $900 if you add a phone l… | ResearchBox | `researchbox.org/3251` | 800 |
 | `researchbox1265_wa5` | A shoe company lets customers pay $20 less to wait a month longer o… | ResearchBox | `researchbox.org/1265` | 799 |
+| `reshare_aberdeen_prp_stakes` | Ten minutes of mental arithmetic paid a fixed £5 for reaching ten c… | UKDS ReShare | `doi:10.5255/UKDA-SN-aberdeen_prp` | 796 |
 | `researchbox547_study2` | A meal-planning service will send a parent and child trial meals to… | ResearchBox | `researchbox.org/547` | 791 |
 | `researchbox1265_study6` | A theatre lets customers wait longer in line to pay half, or pay do… | ResearchBox | `researchbox.org/1265` | 787 |
 | `researchbox755_study3` | Avery (and Blake) chose a side dish from 2 or from 6, seen alone or… | ResearchBox | `researchbox.org/755` | 785 |
 | `researchbox1265_study2` | Lyft or Uber lets airport riders wait 5 minutes more to save $5, or… | ResearchBox | `researchbox.org/1265` | 780 |
+| `reshare_aberdeen_prp_penalty` | Ten minutes of mental arithmetic paid a fixed £5 for reaching ten c… | UKDS ReShare | `doi:10.5255/UKDA-SN-aberdeen_prp` | 770 |
 | `researchbox1265_study4` | An amusement park lets customers wait longer to pay $10 less, or pa… | ResearchBox | `researchbox.org/1265` | 769 |
 | `researchbox1265_wa8` | A tax preparation company lets clients wait a month to pay $50 less… | ResearchBox | `researchbox.org/1265` | 764 |
+| `osf_z39sf` ⚠ | Trust game, second mover: how much of $15 to return to a partner wh… | OSF | `osf.io/z39sf` | 756 |
 | `researchbox3938_ss1b` | Two medical charities, one with a working capital ratio of 0.8 and … | ResearchBox | `researchbox.org/3938` | 750 |
+| `osf_4bxg6_study1a` ⚠ | Prosocial lies: whether to pass $1 in a trust game to a partner who… | OSF | `osf.io/4bxg6` | 726 |
 | `ZWR6EZ_diabetes` | Should the NHS pay for a drug that prevents type 2 diabetes? Asked … | Harvard Dataverse | `doi:10.7910/DVN/ZWR6EZ` | 723 |
 | `abeler_truthtelling_g` ⚠ | Imagine that few or many people in an earlier session reported draw… | Econometrica supplement | `doi:10.3982/ECTA14673` | 679 |
 | `researchbox231_study3` | A simulated month paid $100 daily or $700 weekly: how wealthy it fe… | ResearchBox | `researchbox.org/231` | 672 |
@@ -322,7 +354,10 @@
 | `researchbox783_study3` | Buy a water bottle ranked 2nd of 8 on one website or one ranked 4th… | ResearchBox | `researchbox.org/783` | 231 |
 | `researchbox1265_wa7` | Preordering $180 sneakers that can arrive a month later for $20 les… | ResearchBox | `researchbox.org/1265` | 200 |
 | `researchbox1265_wa2` | Customers wait and pay different amounts for a product, or a servic… | ResearchBox | `researchbox.org/1265` | 152 |
+| `reshare_aberdeen_prp_selection` | Choosing to be paid 20p per correct answer or a fixed £5 for reachi… | UKDS ReShare | `doi:10.5255/UKDA-SN-aberdeen_prp` | 152 |
 | `researchbox231_s1` | Life simulator: drinks with a friend after being paid daily or week… | ResearchBox | `researchbox.org/231` | 146 |
+| `reshare_854812_player_a` | Enforcing contracts: Player A chooses Stay (1 ECU each) or Enter, t… | UKDS ReShare | `doi:10.5255/UKDA-SN-854812` | 144 |
+| `reshare_854812_player_b` | Enforcing contracts: Player B, told Player A has chosen Enter, choo… | UKDS ReShare | `doi:10.5255/UKDA-SN-854812` | 103 |
 | `researchbox108_study1_us` | A new tablet that doubles as a laptop: 85% of consumers in the U.S.… | ResearchBox | `researchbox.org/108` | 101 |
 | `researchbox809_w3` | A business owner donates $100 this year or $2 every week to disaste… | ResearchBox | `researchbox.org/809` | 100 |
 | `researchbox108_study1_india` | A new tablet that doubles as a laptop: 85% of consumers in the Indi… | ResearchBox | `researchbox.org/108` | 99 |
@@ -1240,6 +1275,19 @@ UK adults see one fixed proposal raising spending on all 15 categories and total
 
 **None of this is redistributable, and none of it may leave the machine.** The UKDS End User Licence covers the documentation as well as the microdata; `jev.py` refuses `source="ukds"` outright. Usable for research here only.
 
+### `reshare_851498`
+
+**Inattentive consumers: choosing among four electricity-and-gas-style tariffs (real UK tariffs from Which?, 2011, and derived ones, for one or two goods) when a default that is never the best is pre-selected, with no distraction, an unpaid web browser or counting task on a second computer, or the counting task on the first screen beside the default (UEA lab, real money; four-tariff tasks only)**
+
+People in a UEA lab, paid for real, choose among four electricity-and-gas-style tariffs (real UK tariffs from Which?, 2011, and derived ones, for one good or two) when a default that is never the best is pre-selected; they work undistracted, beside an unpaid web browser or counting task on a second computer, or with the counting task on the first screen beside the default.
+
+- **Source** — UK Data Service (ReShare), `doi:10.5255/UKDA-SN-851498`
+- **Type** — four between-subject treatments (Baseline 30, Web 30, Grid 50, Salient 50) x 12 four-tariff tasks within subject; nominal choice of 4 (the tariff ended on; tariffs listed in the experimenters' table order, screen order not recorded); n = 160, 1,920 choices. Partial: 24-tariff tasks and six four-tariff tasks holding a tariff whose recorded spending contradicts its printed price are not built
+- **Category** — economics/behavioural
+- **Rows** — 1,920 from 160 respondents
+- **Licence** — UK Data Service End User Licence; full terms in the recipe
+- **Verified against** — Sitzia, Zheng & Zizzo, Theory and Decision 2015, Table 2: the '4 Tariffs' and 'Overall' default and suboptimal-outcome rates per treatment reproduced exactly from the raw data (Baseline 0.146/0.331, Web 0.274/0.428, Grid 0.274/0.392, Salient 0.438/0.538), and the built rows reproduce the raw rates over the 12 built tasks (tests/test_gen_reshare_851498.py)
+
 ### `reshare_856403_name`
 
 **The same offer, its technology called distributed ledger technology, blockchain, or blockchain as used to run Bitcoin: more or less likely to take part? (UK adults, Populus online omnibus, November 2018)**
@@ -1883,6 +1931,19 @@ Best-worst scaling (MaxDiff): from four of 25 policies and interventions on each
 - **Licence** — CC BY 4.0 (cc-by-4.0)
 - **Verified against** — the paper's Appendix 3 overall ranking of all 25 items (McBey et al., Food Quality and Preference 135, 2026): best-minus-worst from the built rows ranks them at Spearman 0.996, and no other pairing of pick columns with item slots exceeds 0.964 (tests/test_gen_zenodo18547379.py). No published counts or coefficients in a table to match numerically
 
+### `osf_euw9d_study1`
+
+**A one-shot four-person public goods game framed as contributing tokens to a group project or withdrawing them from it, decided in under 10 seconds, after at least 10, or with no limit; with beliefs, a conditional-contribution table and appropriateness ratings (Study 1, UK Prolific, 2017)**
+
+UK Prolific participants play a one-shot four-person public goods game framed as contributing tokens to a group project or withdrawing them from it, under a 10-second time limit, a 10-second forced delay or no limit, then give their belief about the others, a conditional-contribution table and three appropriateness ratings.
+
+- **Source** — OSF, `osf.io/euw9d`
+- **Type** — 6 arms between people (provision or maintenance frame x pressure, delay or no limit); 17 outcomes: the decision and the belief (0-10 tokens), eleven strategy-method table lines, three appropriateness ratings (1-6), an intuitive-deliberative self-report (1-4); n = 2,056 (Prolific, UK residents, September-October 2017)
+- **Category** — economics/behavioural
+- **Rows** — 34,952 from 2,056 respondents
+- **Licence** — CC BY 4.0: the OSF node euw9d's licence ('CC-By Attribution 4.0 International'
+- **Verified against** — the Supplementary Information's per-condition mean contributions and expectations, appropriateness means for 0, 5 and 10 tokens by frame, and conditional-cooperator shares; the article's free-rider share, manipulation-check means, N, female share, mean age and share without prior public goods experience, all to the printed precision from the built rows; every built answer and arm equals the deposit xlsx under its Readme (tests/test_gen_osf_euw9d.py)
+
 ### `researchbox2146_donation`
 
 **Would you donate your bonus to Against Malaria Foundation? Appeals that link malaria to the coronavirus pandemic, with or without the World Health Organization as source (Britain and the US, April 2020)**
@@ -1908,6 +1969,19 @@ UK adults (818) rate nine Brexit claims, read a fact-check of each whose conclus
 - **Rows** — 24,386 from 818 respondents
 - **Licence** — UK Data Service ReShare record 854092: access category open
 - **Verified against** — Authors' processed file, 513 wave-2 people linked: S, C and E codes person by person (two coding slips in their file, declared) and their mean belief shift by conclusion and source level to 1e-12; their wave 1 is a different sample and their file has no wave-2 trust
+
+### `osf_euw9d_study2`
+
+**A one-shot four-person public goods game framed as contributing tokens to a group project or withdrawing them from it, decided in under 5 seconds or after at least 10; with beliefs, a manipulation check and a conditional-contribution table (Study 2, UK Prolific, 2018)**
+
+New UK Prolific participants play the same give-or-take public goods game under a 5-second time limit or a 10-second forced delay, then give their belief about the others, two manipulation-check ratings and a conditional-contribution table.
+
+- **Source** — OSF, `osf.io/euw9d`
+- **Type** — 4 arms between people (provision or maintenance frame x 5-second pressure or 10-second delay); 15 outcomes: the decision and the belief (0-10 tokens), two manipulation-check statements (1-5), eleven strategy-method table lines; n = 1,597 (Prolific, UK residents, September 2018)
+- **Category** — economics/behavioural
+- **Rows** — 23,955 from 1,597 respondents
+- **Licence** — CC BY 4.0: the OSF node euw9d's licence ('CC-By Attribution 4.0 International'
+- **Verified against** — the Supplementary Information's per-cell mean contributions, expectations and conditional-cooperator shares; the article's free-rider share, manipulation-check means, N, female share, mean age and share without prior public goods experience, all to the printed precision from the built rows; every built answer and arm equals the deposit xlsx under its Readme (tests/test_gen_osf_euw9d.py)
 
 ### `manylabs1_imagined_contact`
 
@@ -2182,6 +2256,19 @@ People imagine buying four coffee mugs for $27, paid in 21 days or in 3 instalme
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' jamovi outputs recomputed from the BUILT rows (tests/test_gen_researchbox2170.py): N by arm (297 / 300), the three t tests (1.98, -3.69, -3.12) with their means and SDs, and Cronbach's alpha with each item dropped for all twelve items
 
+### `zenodo19740275`
+
+**Present bias over effort and money: how many real-effort transcription jobs UK adults choose to do today, tomorrow and the day after at 1p to 9p a job, and how many they predict they will choose (three days, Prolific, 2021-22)**
+
+UK adults on Prolific, over three consecutive days, choose how many real-effort transcription jobs (3 to 13, each extra job more tasks than the last) to do today, tomorrow and the day after at 1, 3, 5, 7 and 9 pence a job, and predict the choices they will make tomorrow; one decision a day is drawn and worked, and everything is paid on the third day.
+
+- **Source** — Zenodo, `doi:10.5281/zenodo.19740275`
+- **Type** — within-subject, no randomised arms: 9 screens of 5 wage sliders (day 1: for day 3, day 2 and today, then predictions of day 2's choices; day 2: for day 3 and today, then a prediction of day 3's choice; day 3: for today); 13 arms by stage and by whether that day's drawn work was set; 45 outcomes, 3-13; n = 159, 7,155 answers
+- **Category** — economics/behavioural
+- **Rows** — 7,155 from 159 respondents
+- **Licence** — CC BY 4.0
+- **Verified against** — the accepted manuscript's Table 2 (fixed effects, Jobs column, 80 people, 3,600 answers) reproduced to its two printed decimals from the authors' long file, then rerun on the built answers (present bias over effort and partial sophistication remain); every built answer re-derived from the raw Qualtrics sliders; the built answers equal the authors' file wherever the slider and the survey script's embedded copy agree, and the 493 disagreements and 388 missing copies are counted (tests/test_gen_zenodo19740275.py)
+
 ### `researchbox1523_study2`
 
 **List things that happened today, or things you feel grateful for, then rate how important money is to you and how you feel (Study 2)**
@@ -2220,6 +2307,19 @@ People read that a fashion retailer has pledged to help end world hunger with ei
 - **Rows** — 6,864 from 429 respondents
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' R code (W4. Addressing alternatives.rmd: exclusions, the six composites, t.test/aov(~ condition)): all six models, recomputed from the BUILT rows, equal the deposit's to 1e-9 (positivity periodic vs total +0.414), and the five mediator a-paths equal the authors' SPSS PROCESS output (commitment +0.9276, impact +0.5350, skepticism -0.3169, sacrifice +0.2961, future +9.7899), N 429 (tests/test_gen_researchbox809.py)
+
+### `leeds_1421`
+
+**Valence framing on the train: UK adults choose between two Leeds-London trains (fares £30 to £50, 2 hours to 2 hours 40 mins) whose seat availability, service quality and CO2 difference are described as gains or losses, four of eight randomised framing versions per person, 16 choices each (SurveyEngine, November 2024)**
+
+UK adults choose, sixteen times, between two Leeds to London trains that differ in fare (£30 to £50), journey time, seat availability (one train's seats certain, the other's a chance), service quality and CO2; each person meets four of eight framing versions, in which seats are described as taken or free, service as the share of customers dissatisfied or satisfied, and the CO2 difference as emissions saved or missed out on being saved.
+
+- **Source** — Research Data Leeds, `doi:10.5518/1709`
+- **Type** — discrete choice experiment (Ngene, SurveyEngine): one 60-task design in 15 blocks of 4 under eight 2x2x2 valence-framing versions (risky-choice, attribute, goal framing); within-subject, each person four random versions with one random block each, 16 tasks in recorded order; tree icon pictures not deposited (their captions kept); unordered choice of 2; n = 410, 6,560 choices
+- **Category** — economics/behavioural
+- **Rows** — 6,560 from 410 respondents
+- **Licence** — CC BY 4.0 (Research Data Leeds record 1421
+- **Verified against** — no reference exists (paper in preparation; the deposit holds no model output or shares); every row's table and answer re-derived from the eight version files and the covariates file without the generator, and a conditional logit on the built rows gives the expected signs for fare and time (tests/test_gen_leeds_1421.py)
 
 ### `researchbox4018_study1_3`
 
@@ -2559,6 +2659,19 @@ People see twenty past drives with a navigation app, short or long, all with the
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' Stata code (Study 8.do exclusions and its 2.2 main models, satisfaction index on Length and the conservative-point and range dummies): every coefficient, recomputed from the BUILT rows, equals the deposit's to 1e-9, N 888 people as the do file and Supplement 1 state, 4,440 answers (tests/test_gen_researchbox482.py); the paper itself was not read
 
+### `silva_john_ucl`
+
+**A descriptive norm in a university fees reminder: late-paying UCL students get the usual Student Fees Office email or the same email with 'OVER 90% OF UCL STUDENTS HAVE ALREADY PAID.' added; did they pay within 14 days?**
+
+Late-paying UCL students are sent the Student Fees Office's usual reminder email or the same email with 'OVER 90% OF UCL STUDENTS HAVE ALREADY PAID.' added near the top; the outcome is whether they paid their fees within 14 days (a real behaviour).
+
+- **Source** — Figshare, `—`
+- **Type** — 2 arms between people (usual email, email with the norm line), randomised by the Fees Office and blocked by age and gender; field experiment in four rounds (Nov 2013, Feb 2014, Nov 2014, Feb 2015), each student once; 1 outcome (paid within 14 days, 0/1); n = 4,298 (2,135 control, 2,163 treatment)
+- **Category** — economics/behavioural
+- **Rows** — 4,298 from 4,298 respondents
+- **Licence** — Data CC BY 4.0
+- **Verified against** — Silva & John, PLoS ONE 2017: Table 1's arm, year and round counts and the four round sizes, the 0.43 baseline and Model 1's logit coefficients (treatment -0.027, constant 0.274 in absolute value) reproduced from the built rows; every built arm and answer equals the Figshare CSV, and every printed balance equals the student's initial_debt (tests/test_gen_silva_john_ucl.py)
+
 ### `researchbox1265_study5`
 
 **A ride-hailing company lets airport riders wait 5 minutes more to save $5, or pay $5 more to save 5 minutes: how fair, and what its customers and owners are like (Study 5)**
@@ -2701,6 +2814,19 @@ People see twenty past food delivery orders, the app's estimate (45 minutes, 40-
 - **Rows** — 3,490 from 698 respondents
 - **Licence** — CC BY 4.0
 - **Verified against** — the authors' Stata code (Study 1.do exclusions and its 2.2 main models, satisfaction index on the two range dummies): every coefficient, recomputed from the BUILT rows, equals the deposit's to 1e-9, N 698 people as the do file and Supplement 1 state, 3,490 answers (tests/test_gen_researchbox482.py); the paper itself was not read
+
+### `reshare_aberdeen_prp_set`
+
+**Ten minutes of mental arithmetic paid 20p per correct answer or a fixed £5 for reaching ten, with and without a leaderboard and monitoring staff, a week apart: stress, effort and output (University of Aberdeen students, 2021-2022)**
+
+Aberdeen students (218) do 10 minutes of mental arithmetic paid 20p per correct answer or a fixed £5 for reaching ten, once with a leaderboard and staff monitoring and once without, a week apart; stress, strain, fear of being judged, self-rated skill and the number of correct answers.
+
+- **Source** — UKDS ReShare, `doi:10.5255/UKDA-SN-aberdeen_prp`
+- **Type** — Contract x which session had the threat (4 arms, the second session the other threat arm); seven post-task ratings and output (0-50 correct) per session
+- **Category** — work/family/gender
+- **Rows** — 3,333 from 218 respondents
+- **Licence** — UK Data Service ReShare record 856878
+- **Verified against** — The paper's Table 2 self-report means by contract and threat within the allowance its nine dropped cortisol outliers leave (tests/test_gen_reshare_aberdeen_prp.py)
 
 ### `researchbox4018_study1_1`
 
@@ -3274,6 +3400,19 @@ People choose between two $90 printers, buying online or driving to a store 0, 3
 - **Licence** — CC BY 4.0
 - **Verified against** — the paper's Table 4, all 40 choice counts (2 arms x 4 distances x 5 options), recomputed from the BUILT rows exactly, N 347 (tests/test_gen_researchbox3251.py)
 
+### `reshare_aberdeen_prp_crossover`
+
+**Ten minutes of mental arithmetic paid 20p per correct answer or a fixed £5 for reaching ten, each person under both contracts a week apart: stress, effort and output (University of Aberdeen students, 2019)**
+
+Aberdeen students (155) do 10 minutes of mental arithmetic paid 20p per correct answer or a fixed £5 for reaching ten, then the other contract a week later; stress, exhaustion, effort, strain and the number of correct answers.
+
+- **Source** — UKDS ReShare, `doi:10.5255/UKDA-SN-aberdeen_prp`
+- **Type** — Crossover, two contracts a week apart (arm = the first contract; each session's own screens); four post-task ratings (1-5) and output (0-50 correct)
+- **Category** — work/family/gender
+- **Rows** — 1,246 from 154 respondents
+- **Licence** — UK Data Service ReShare record 856870
+- **Verified against** — The paper's Table 1 (first sample of 155: sex, year, age band, discipline, first contract) from the coded file of 155 people, whose persona and arm the built rows carry (154 are built: one has no buildable day); its output and Table 2 stress means within the allowance its seven dropped cortisol outliers leave (tests/test_gen_reshare_aberdeen_prp.py)
+
 ### `researchbox2057_study1b`
 
 **Camera, laptop, Bluetooth speaker, restaurant: an all-average or a mixed option, made to choose or free not to buy (Study 1b)**
@@ -3586,6 +3725,19 @@ Paying more or less for time versus for quality, for sneakers: how fair.
 - **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 15039115
 - **Verified against** — authors' SPSS re-run on the raw deposit; Trupia & Shaddy 2024, J Consum Psychol, doi:10.1002/jcpy.1444; recomputed from the built rows (tests/test_gen_researchbox1265.py)
 
+### `reshare_aberdeen_prp_stakes`
+
+**Ten minutes of mental arithmetic paid a fixed £5 for reaching ten correct answers, 20p or 60p per correct answer: stress, effort and output (University of Aberdeen students)**
+
+Aberdeen students (161) do 10 minutes of mental arithmetic paid a fixed £5 for reaching ten correct answers, 20p or 60p per correct answer; stress, exhaustion, effort, strain and the number of correct answers.
+
+- **Source** — UKDS ReShare, `doi:10.5255/UKDA-SN-aberdeen_prp`
+- **Type** — Three arms (fixed £5, 20p, 60p per correct answer); four post-task ratings (1-4) and output (0-50 correct)
+- **Category** — work/family/gender
+- **Rows** — 796 from 161 respondents
+- **Licence** — UK Data Service ReShare record 856876
+- **Verified against** — Each person's arm against the lab's cortisol file, a second record of the assignment; no published table was available
+
 ### `researchbox547_study2`
 
 **A meal-planning service will send a parent and child trial meals to eat together: after choosing the child's meal, the parent is told they can or cannot share theirs, and picks one of eight grown-up's meals (Study 2)**
@@ -3637,6 +3789,19 @@ A Lyft or Uber airport policy to wait or pay: how fair, plus a real choice of a 
 - **Rows** — 780 from 390 respondents
 - **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 15039115
 - **Verified against** — paper: demographics, means and SDs, choice counts and odds ratio; Trupia & Shaddy 2024, J Consum Psychol, doi:10.1002/jcpy.1444; recomputed from the built rows (tests/test_gen_researchbox1265.py)
+
+### `reshare_aberdeen_prp_penalty`
+
+**Ten minutes of mental arithmetic paid a fixed £5 for reaching ten correct answers, 20p per correct answer, or 20p less 10p per wrong answer: stress, effort and output (University of Aberdeen students)**
+
+Aberdeen students (158) do 10 minutes of mental arithmetic paid a fixed £5 for reaching ten correct answers, 20p per correct answer, or 20p less 10p per wrong answer; stress, exhaustion, effort, strain and the number of correct answers.
+
+- **Source** — UKDS ReShare, `doi:10.5255/UKDA-SN-aberdeen_prp`
+- **Type** — Three arms (fixed £5, 20p, 20p less 10p per wrong answer); four post-task ratings (1-4) and output (0-50 correct)
+- **Category** — work/family/gender
+- **Rows** — 770 from 158 respondents
+- **Licence** — UK Data Service ReShare record 856877
+- **Verified against** — Each person's arm against the lab's cortisol file, a second record of the assignment; no published table was available
 
 ### `researchbox1265_study4`
 
@@ -3950,6 +4115,19 @@ A product or a service: is it fairer to let customers spend time or money (pilot
 - **Licence** — CC BY 4.0: the Zenodo mirror's licence (record 15039115
 - **Verified against** — authors' Stata re-run on the raw deposit; Trupia & Shaddy 2024, J Consum Psychol, doi:10.1002/jcpy.1444; recomputed from the built rows (tests/test_gen_researchbox1265.py)
 
+### `reshare_aberdeen_prp_selection`
+
+**Choosing to be paid 20p per correct answer or a fixed £5 for reaching ten, after practising under both in a random order (University of Aberdeen students)**
+
+Aberdeen students (156) practise 10 minutes of mental arithmetic under hypothetical piece-rate and fixed pay in a random order, then choose to be paid £5 for ten correct answers or 20p per correct answer.
+
+- **Source** — UKDS ReShare, `doi:10.5255/UKDA-SN-aberdeen_prp`
+- **Type** — Two arms (which contract was practised first); outcome the contract chosen (two options)
+- **Category** — work/family/gender
+- **Rows** — 152 from 152 respondents
+- **Licence** — UK Data Service ReShare record 856873
+- **Verified against** — Practice order and choice against the lab's cortisol file, a second record of both (three choices that disagree left blank); no published table was available
+
 ### `researchbox231_s1`
 
 **Life simulator: drinks with a friend after being paid daily or weekly (Supplemental Study 1)**
@@ -3962,6 +4140,32 @@ In a five-week life simulator where a negative balance is borrowing to be paid b
 - **Rows** — 146 from 146 respondents
 - **Licence** — CC BY 4.0
 - **Verified against** — no published reference for this supplemental study; N follows the pre-registered exclusion (146), and every built answer and the share by arm equal the deposit's (tests/test_gen_researchbox231.py)
+
+### `reshare_854812_player_a`
+
+**Enforcing contracts: Player A chooses Stay (1 ECU each) or Enter, trusting Player B to Send (2 ECU each) rather than Keep (0 and 4), when a Keep is never enforced, enforced for one pair drawn at random, or enforced for the pair with the highest Player A label (Exeter lab, first paid round)**
+
+144 Exeter undergraduates, as Player A in a paid binary trust game, choose Stay (1 ECU each) or Enter (trusting Player B to Send, 2 ECU each, rather than Keep, 0 and 4) when a Keep is never enforced, enforced for one breaching pair drawn at random, or enforced for the breaching pair whose Player A has the highest label.
+
+- **Source** — UKDS ReShare, `doi:10.5255/UKDA-SN-854812`
+- **Type** — 3 treatments by economy (session; 6 economies of 16 each), x Player A label A1-A8 shown on the screen; first paid round only (later rounds followed feedback, and every round followed two unrecorded practice rounds); 1 binary outcome; n = 144 (Exeter FEELE lab, Oct-Nov 2016)
+- **Category** — economics/behavioural
+- **Rows** — 144 from 144 respondents
+- **Licence** — Creative Commons: Attribution 4.0 International (CC BY 4.0); open access (UK Data Service ReShare 854812
+- **Verified against** — data.xlsx: every built answer re-derived per person, the treatment and Player A label read back from the row's text (tests/test_gen_reshare_854812.py); the paper's round-1 caseload (Player Bs choosing Keep per economy: SeqServe 3.33, PreOrder 2.17, s.4.3.1) reproduced exactly from the built Player B rows, and its all-round caseload ('just over 57' SeqServe, 'just over 32' PreOrder) from the raw data with the same coding. The paper's first-round compliance and investment by treatment are in figures without printed values
+
+### `reshare_854812_player_b`
+
+**Enforcing contracts: Player B, told Player A has chosen Enter, chooses Send (2 ECU each) or Keep (0 and 4), when a Keep is never enforced, enforced for one pair drawn at random, or enforced for the pair with the highest Player A label (Exeter lab, first paid round)**
+
+103 Exeter undergraduates, as Player B in a paid binary trust game, told their Player A (and that player's label) has chosen Enter, choose Send (2 ECU each) or Keep (0 for A, 4 for B) when a Keep is never enforced, enforced for one breaching pair drawn at random (B then gets 1.8), or enforced for the breaching pair whose Player A has the highest label.
+
+- **Source** — UKDS ReShare, `doi:10.5255/UKDA-SN-854812`
+- **Type** — 3 treatments by economy (session; 6 economies of 16 each), x Player A label A1-A8 shown on the screen; first paid round only (later rounds followed feedback, and every round followed two unrecorded practice rounds); 1 binary outcome; n = 103 (Exeter FEELE lab, Oct-Nov 2016)
+- **Category** — economics/behavioural
+- **Rows** — 103 from 103 respondents
+- **Licence** — Creative Commons: Attribution 4.0 International (CC BY 4.0); open access (UK Data Service ReShare 854812
+- **Verified against** — data.xlsx: every built answer re-derived per person, the treatment and Player A label read back from the row's text (tests/test_gen_reshare_854812.py); the paper's round-1 caseload (Player Bs choosing Keep per economy: SeqServe 3.33, PreOrder 2.17, s.4.3.1) reproduced exactly from the built Player B rows, and its all-round caseload ('just over 57' SeqServe, 'just over 32' PreOrder) from the raw data with the same coding. The paper's first-round compliance and investment by treatment are in figures without printed values
 
 ### `researchbox108_study1_us`
 
@@ -4060,6 +4264,19 @@ People read that a chocolate maker, facing higher costs, cut the cocoa in its pr
 
 **None of this is redistributable.** OSF nodes outside the TESS catalogue that state no licence, each used on an approval its recipe's `licence` field records (who approved it, when, and whether the authors were contacted).
 
+### `psacr003_psa_us`
+
+**Motivating social distancing: a controlling message ('you must'), an autonomy-supportive message or none, then motivation, defiance and intentions to keep distancing (the United States, English-language sample of the PSA's global COVID-19 experiment, 2020)**
+
+US adults read a controlling message about social distancing ('you must follow'), an autonomy-supportive one, or none, then rate their motivation, defiance and intention to keep distancing over the next week and the next six months.
+
+- **Source** — OSF, `osf.io/psacr003`
+- **Type** — 3 arms (no message, autonomy-supportive, controlling; drawn by formr, one third each); 27 outcomes (motivation 8, defiance 4, next-week intentions 4, weeks of the next 24 they intend to keep distancing 8, perceptions of the recommendations 3); baseline items not built; n = 2,861 (US, English formr survey, April-September 2020)
+- **Category** — health communication
+- **Rows** — 76,851 from 2,861 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Legate et al. 2022 (OSF fc9y7, gvw56): the authors' PSA sample for US (2,892, supplement Table S1) reproduced from their analysis file and exclusion rules; every built arm and answer equals the formr item data (gvw56) and, through the authors' reversal of most 7-point items, their analysis file; each answer's recorded label matches the code the instruction gives it (tests/test_gen_psacr003.py). The paper reports pooled models only, so no per-country means could be checked.
+
 ### `osf_z637m`
 
 **An AI program or a public servant to decide Universal Credit claims, from a claimant's or a taxpayer's side, with or without an appeal to a public servant: preference and trust in the government over 20 speed-accuracy trade-offs (Prolific, UK, September 2022)**
@@ -4111,6 +4328,19 @@ Agreement with eleven COVID-19 myths before any correction poster (UK adults, Ch
 - **Rows** — 22,232 from 2,022 respondents
 - **Licence** — none stated; used on the approval the recipe records
 - **Verified against** — the preprint's RQ1 bounds and RQ2 format-by-baseline contrasts (main and replication), reproduced from the built rows with the image recipes (tests/test_gen_osf_huz4q.py); every answer traced to the deposit
+
+### `psacr003_psa_uk`
+
+**Motivating social distancing: a controlling message ('you must'), an autonomy-supportive message or none, then motivation, defiance and intentions to keep distancing (the United Kingdom, English-language sample of the PSA's global COVID-19 experiment, 2020)**
+
+UK adults read a controlling message about social distancing ('you must follow'), an autonomy-supportive one, or none, then rate their motivation, defiance and intention to keep distancing over the next week and the next six months.
+
+- **Source** — OSF, `osf.io/psacr003`
+- **Type** — 3 arms (no message, autonomy-supportive, controlling; drawn by formr, one third each); 27 outcomes (motivation 8, defiance 4, next-week intentions 4, weeks of the next 24 they intend to keep distancing 8, perceptions of the recommendations 3); baseline items not built; n = 709 (UK, English formr survey, April-August 2020)
+- **Category** — health communication
+- **Rows** — 18,986 from 709 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Legate et al. 2022 (OSF fc9y7, gvw56): the authors' PSA sample for UK (737, supplement Table S1) reproduced from their analysis file and exclusion rules; every built arm and answer equals the formr item data (gvw56) and, through the authors' reversal of most 7-point items, their analysis file; each answer's recorded label matches the code the instruction gives it (tests/test_gen_psacr003.py). The paper reports pooled models only, so no per-country means could be checked.
 
 ### `osf_k39th_s3_context`
 
@@ -4164,6 +4394,19 @@ UK adults (980) read that Ben, who wants antibiotics for what is probably a vira
 - **Licence** — none stated; used on the approval the recipe records
 - **Verified against** — Additional File 1 Table 4 (every mean and SD by option and frame), reproduced from the built rows
 
+### `psacr003_psa_au`
+
+**Motivating social distancing: a controlling message ('you must'), an autonomy-supportive message or none, then motivation, defiance and intentions to keep distancing (Australia, English-language sample of the PSA's global COVID-19 experiment, 2020)**
+
+Adults in Australia read a controlling message about social distancing ('you must follow'), an autonomy-supportive one, or none, then rate their motivation, defiance and intention to keep distancing over the next week and the next six months.
+
+- **Source** — OSF, `osf.io/psacr003`
+- **Type** — 3 arms (no message, autonomy-supportive, controlling; drawn by formr, one third each); 27 outcomes (motivation 8, defiance 4, next-week intentions 4, weeks of the next 24 they intend to keep distancing 8, perceptions of the recommendations 3); baseline items not built; n = 503 (Australia, English formr survey, April-August 2020)
+- **Category** — health communication
+- **Rows** — 13,452 from 503 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Legate et al. 2022 (OSF fc9y7, gvw56): the authors' PSA sample for Australia (539, supplement Table S1) reproduced from their analysis file and exclusion rules; every built arm and answer equals the formr item data (gvw56) and, through the authors' reversal of most 7-point items, their analysis file; each answer's recorded label matches the code the instruction gives it (tests/test_gen_psacr003.py). The paper reports pooled models only, so no per-country means could be checked.
+
 ### `osf_g65qu_accuracy`
 
 **How accurate people judge each of 20 true and false COVID-19 headlines (UK adults, Lucid, February-March 2021; the accuracy-rating arm of a sharing experiment)**
@@ -4177,6 +4420,19 @@ UK adults (521) in the study's accuracy-rating arm say how accurate they think e
 - **Licence** — none stated; used on the approval the recipe records
 - **Verified against** — SI Tables S2, S4 and S5 (UK) and the authors' pre-registered model, reproduced from the built rows
 
+### `osf_p8ux4`
+
+**Greener electricity defaults: US adults choose between two electricity supply options and a default (15% or 30% renewable, randomised) varying renewable content, rooftop solar, annual cost (no change to +60%), effort and set-up time (Prolific, 2022)**
+
+US adults setting up electricity in a new home choose, fifteen times, between two supply options and the utility's default; the options vary the renewable share (15% to 100%), rooftop solar, the annual cost (no change, or 20%, 40% or 60% more), the effort and the time to set up, and the default itself is 15% or 30% renewable by random assignment.
+
+- **Source** — OSF, `osf.io/p8ux4`
+- **Type** — discrete choice experiment (Sawtooth CBC): two versions randomised by quota, 15% or 30% renewable default; each person a design version of 15 tasks, two drawn options plus a fixed Default Option; guided practice task not built; unordered choice of 3; n = 605, 9,074 choices
+- **Category** — economics/behavioural
+- **Rows** — 9,074 from 605 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — the authors' Sawtooth latent class workbooks (LCAStudy2basic15.xlsx, LCAStudy2CCA30.xlsx), one-group solution: a conditional logit refitted from the built rows reproduces each version's log-likelihood (to Sawtooth's 0.001 convergence limit) and all seven raw utilities (to 2e-6); every row's table and answer re-derived from the deposit and the design files (tests/test_gen_osf_p8ux4.py)
+
 ### `osf_hqnkr`
 
 **A new COVID-19 vaccine's blood-clot risk, with or without a 'very low risk' label and with no comparison or a comparison with UK road deaths or COVID-19 deaths, absolute or relative: would you take it, and how safe is it (Prolific, UK, July-October 2021)**
@@ -4189,6 +4445,19 @@ UK adults read that the MHRA has approved a new COVID-19 vaccine with a 1 in 100
 - **Rows** — 8,992 from 4,496 respondents
 - **Licence** — none stated; used on the approval the recipe records
 - **Verified against** — Sudharsanan et al., eLife 2022;11:e78765: Figure 2 (marginal effects on 'Yes' and safety coefficients), Appendix 1 table 1, Table 5 and Tables 2-4 reproduced from the deposit on the full sample, as printed; Figure 3's UK-vs-US interactions (the only UK-specific effects printed) reproduced; Table 1's UK counts from the built rows (tests/test_gen_osf_hqnkr.py)
+
+### `osf_g7ce2_other`
+
+**The Allais paradox, first problem: a certain $1,000,000 or a gamble on $5,000,000, $1,000,000 or nothing (14 other countries, English-language Prolific sample of a 17-country replication)**
+
+Prolific adults in 14 countries (Canada, Australia, Spain, Italy, Germany and others) choose, in English, between $1,000,000 for certain and a gamble with a 10% chance of $5,000,000, 89% of $1,000,000 and 1% of nothing: the first problem of the Allais paradox.
+
+- **Source** — OSF, `osf.io/g7ce2`
+- **Type** — Single choice per person, no manipulation: Allais Problem 1 (Prospect A, $1,000,000 for certain, or Prospect B, 0.10 of $5,000,000, 0.89 of $1,000,000, 0.01 of $0); Problem 2 (C vs D) not built, its English buttons read 'Prospect A / Prospect B' under a stem naming C and D; n = 7,130 (Australia, Canada, France, Germany, India, Italy, Malaysia, Netherlands, Nigeria, Philippines, Singapore, South Africa, Spain, Sweden; English questionnaire; country is a persona extra)
+- **Category** — economics/behavioural
+- **Rows** — 7,130 from 7,130 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Multinational Allais replication (OSF g7ce2), Supplementary Information Extended Table 1: the number choosing Prospect A in Problem 1 and the total, for each of the 14 countries, reproduced exactly from the built rows; every built answer equals the deposited Allais_paradox_data.csv, and the condition's lines and the outcome's buttons are found in order in the English section of questionnaire.docx (tests/test_gen_osf_g7ce2.py)
 
 ### `osf_tnzsa_e2_politicians_after`
 
@@ -4254,6 +4523,19 @@ UK adults (394) rate six politicians (vote likelihood, warmth, share of inaccura
 - **Rows** — 6,300 from 180 respondents
 - **Licence** — none stated; used on the approval the recipe records
 - **Verified against** — the .sav: every built answer re-derived per person and partner, the partner read back from the row's text; the deposit's own Contrast1 (Ingroup) and knowledge (Common) coding and its per-decision trustworthiness score sumT (Trustworthiness = sumT/45x100) reproduced from the built rows; the paper's within-person trust effects (b = 0.19 in-group, 0.18 common knowledge, all 17 countries) approximated as 0.192 and 0.167 by the partner coding used (tests/test_gen_osf_r8kwt.py). The paper reports no per-country means
+
+### `psacr003_psa_ca`
+
+**Motivating social distancing: a controlling message ('you must'), an autonomy-supportive message or none, then motivation, defiance and intentions to keep distancing (Canada, English-language sample of the PSA's global COVID-19 experiment, 2020)**
+
+Adults in Canada read a controlling message about social distancing ('you must follow'), an autonomy-supportive one, or none, then rate their motivation, defiance and intention to keep distancing over the next week and the next six months.
+
+- **Source** — OSF, `osf.io/psacr003`
+- **Type** — 3 arms (no message, autonomy-supportive, controlling; drawn by formr, one third each); 27 outcomes (motivation 8, defiance 4, next-week intentions 4, weeks of the next 24 they intend to keep distancing 8, perceptions of the recommendations 3); baseline items not built; n = 234 (Canada, English formr survey, May-July 2020)
+- **Category** — health communication
+- **Rows** — 6,289 from 234 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Legate et al. 2022 (OSF fc9y7, gvw56): the authors' PSA sample for Canada (258, supplement Table S1) reproduced from their analysis file and exclusion rules; every built arm and answer equals the formr item data (gvw56) and, through the authors' reversal of most 7-point items, their analysis file; each answer's recorded label matches the code the instruction gives it (tests/test_gen_psacr003.py). The paper reports pooled models only, so no per-country means could be checked.
 
 ### `osf_tnzsa_e1_belief_after`
 
@@ -4332,6 +4614,71 @@ UK online casino gamblers read a game's warning message as a payout percentage o
 - **Rows** — 4,406 from 2,203 respondents
 - **Licence** — none stated; used on the approval the recipe records
 - **Verified against** — Table 1 Ns and shares, logistic and ordered-logit models reproduced
+
+### `osf_esxc4_uk`
+
+**Prospect theory replicated: the classic Kahneman-Tversky risky choices between gambles and sure amounts, gains and losses, in local currency (the United Kingdom, English-language sample of a 19-country replication, 2019)**
+
+Adults in the United Kingdom choose between the classic Kahneman-Tversky gambles and sure amounts in £ (e.g. an 80% chance of a larger gain or a certain smaller one), across gains, losses, a two-stage game and money already given.
+
+- **Source** — OSF, `osf.io/esxc4`
+- **Type** — Within-subject: 15 two-option risky choices per person, each its own outcome, order randomised per person (recorded); items 14 and 15 not built (an incorrect alternative was shown to some early respondents, who cannot be identified); n = 290 (UK, English instrument, July-August 2019)
+- **Category** — economics/behavioural
+- **Rows** — 4,350 from 290 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Ruggeri et al. 2020 (OSF esxc4): the authors' per-item share choosing Option A and sample sizes for UK (Analysis/output/proportions_by_country.csv) reproduced exactly from the built rows; every built answer equals the deposited cleaned data, and every row's options are found in order in the country's section of the instrument PDF (tests/test_gen_osf_esxc4.py)
+
+### `osf_esxc4_au`
+
+**Prospect theory replicated: the classic Kahneman-Tversky risky choices between gambles and sure amounts, gains and losses, in local currency (Australia, English-language sample of a 19-country replication, 2019)**
+
+Adults in Australia choose between the classic Kahneman-Tversky gambles and sure amounts in Australian $ (e.g. an 80% chance of a larger gain or a certain smaller one), across gains, losses, a two-stage game and money already given.
+
+- **Source** — OSF, `osf.io/esxc4`
+- **Type** — Within-subject: 15 two-option risky choices per person, each its own outcome, order randomised per person (recorded); items 14 and 15 not built (an incorrect alternative was shown to some early respondents, who cannot be identified); n = 282 (Australia, English instrument, July-August 2019)
+- **Category** — economics/behavioural
+- **Rows** — 4,230 from 282 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Ruggeri et al. 2020 (OSF esxc4): the authors' per-item share choosing Option A and sample sizes for Australia (Analysis/output/proportions_by_country.csv) reproduced exactly from the built rows; every built answer equals the deposited cleaned data, and every row's options are found in order in the country's section of the instrument PDF (tests/test_gen_osf_esxc4.py)
+
+### `osf_esxc4_us`
+
+**Prospect theory replicated: the classic Kahneman-Tversky risky choices between gambles and sure amounts, gains and losses, in local currency (the United States, English-language sample of a 19-country replication, 2019)**
+
+Adults in the United States choose between the classic Kahneman-Tversky gambles and sure amounts in US $ (e.g. an 80% chance of a larger gain or a certain smaller one), across gains, losses, a two-stage game and money already given.
+
+- **Source** — OSF, `osf.io/esxc4`
+- **Type** — Within-subject: 17 two-option risky choices per person, each its own outcome, order randomised per person (recorded); n = 243 (US, English instrument, July-August 2019)
+- **Category** — economics/behavioural
+- **Rows** — 4,131 from 243 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Ruggeri et al. 2020 (OSF esxc4): the authors' per-item share choosing Option A and sample sizes for US (Analysis/output/proportions_by_country.csv) reproduced exactly from the built rows; every built answer equals the deposited cleaned data, and every row's options are found in order in the country's section of the instrument PDF (tests/test_gen_osf_esxc4.py)
+
+### `osf_esxc4_ie`
+
+**Prospect theory replicated: the classic Kahneman-Tversky risky choices between gambles and sure amounts, gains and losses, in local currency (Ireland, English-language sample of a 19-country replication, 2019)**
+
+Adults in Ireland choose between the classic Kahneman-Tversky gambles and sure amounts in € (e.g. an 80% chance of a larger gain or a certain smaller one), across gains, losses, a two-stage game and money already given.
+
+- **Source** — OSF, `osf.io/esxc4`
+- **Type** — Within-subject: 15 two-option risky choices per person, each its own outcome, order randomised per person (recorded); items 14 and 15 not built (an incorrect alternative was shown to some early respondents, who cannot be identified); n = 256 (Ireland, English instrument, July-August 2019)
+- **Category** — economics/behavioural
+- **Rows** — 3,840 from 256 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Ruggeri et al. 2020 (OSF esxc4): the authors' per-item share choosing Option A and sample sizes for Ireland (Analysis/output/proportions_by_country.csv) reproduced exactly from the built rows; every built answer equals the deposited cleaned data, and every row's options are found in order in the country's section of the instrument PDF (tests/test_gen_osf_esxc4.py)
+
+### `psacr003_psa_nz`
+
+**Motivating social distancing: a controlling message ('you must'), an autonomy-supportive message or none, then motivation, defiance and intentions to keep distancing (New Zealand, English-language sample of the PSA's global COVID-19 experiment, 2020)**
+
+Adults in New Zealand read a controlling message about social distancing ('you must follow'), an autonomy-supportive one, or none, then rate their motivation, defiance and intention to keep distancing over the next week and the next six months.
+
+- **Source** — OSF, `osf.io/psacr003`
+- **Type** — 3 arms (no message, autonomy-supportive, controlling; drawn by formr, one third each); 27 outcomes (motivation 8, defiance 4, next-week intentions 4, weeks of the next 24 they intend to keep distancing 8, perceptions of the recommendations 3); baseline items not built; n = 140 (New Zealand, English formr survey, May-June 2020)
+- **Category** — health communication
+- **Rows** — 3,765 from 140 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Legate et al. 2022 (OSF fc9y7, gvw56): the authors' PSA sample for New Zealand (140, supplement Table S1) reproduced from their analysis file and exclusion rules; every built arm and answer equals the formr item data (gvw56) and, through the authors' reversal of most 7-point items, their analysis file; each answer's recorded label matches the code the instruction gives it (tests/test_gen_psacr003.py). The paper reports pooled models only, so no per-country means could be checked.
 
 ### `osf_stbeq_e2_accusatory`
 
@@ -4437,6 +4784,71 @@ After one of six inoculation messages against climate disinformation, or none, f
 - **Licence** — none stated; used on the approval the recipe records
 - **Verified against** — the authors' preprocessed file (Data/Preprocessed/Showdown.csv, Country UK, 568 people): per person the Threat mean, and the per-condition means and each inoculation's difference from the disinformation control, reproduced exactly from the built rows (tests/test_gen_osf_m58zx.py)
 
+### `osf_4bxg6_study3b`
+
+**Prosocial lies: whether to pass $1 in a trust game to a partner who told an altruistic lie or a selfish truth in a coin-flip game (MTurk)**
+
+325 MTurk workers learn that their partner, as sender in a coin-flip game, lied so the receiver earned $1 and the sender $1.75, or told the truth so the sender earned $2 and the receiver nothing; they then decide whether to pass $1 (grows to $2.50) to that partner.
+
+- **Source** — OSF, `osf.io/4bxg6`
+- **Type** — 2 arms between people (altruistic lie, selfish truth), the two decided arms of one payment structure; 6 outcomes, the trust decision (PASS or KEEP $1) and 5 ratings (1-7); n = 325 of 974 (MTurk). Not built: the other payment structure's two arms and both controls, whose screens are not in the deposited printout
+- **Category** — economics/behavioural
+- **Rows** — 1,950 from 325 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — the deposited spreadsheet (All Data Final_PLIES.xlsx): every built answer and arm re-derived per person, the arm read back from the row's text; the article's per-arm pass rates and N reproduced from the built rows (71% lie vs 28% truth) (tests/test_gen_osf_4bxg6.py)
+
+### `osf_4bxg6_study3a`
+
+**Prosocial lies: whether to pass $2 in a trust game to a partner who lied or told the truth in a number game where lying was altruistic or selfish (US laboratory)**
+
+311 people in a US university laboratory learn that their partner, as sender in a number game, lied or told the truth, where the lie (or the truth) helped the receiver at the sender's cost; they then decide whether to pass $2 (grows to $5) to that partner.
+
+- **Source** — OSF, `osf.io/4bxg6`
+- **Type** — 2 x 2 between people (payment structure: altruistic lie or selfish truth, selfish lie or altruistic truth; lie or truth); 6 outcomes, the trust decision (PASS or KEEP $2) and 5 ratings (trust, confidence, good intentions, would not hurt others, benevolent; 1-7); n = 311 of 312, one left out whose condition columns disagree (laboratory, a city in the northeastern United States)
+- **Category** — economics/behavioural
+- **Rows** — 1,866 from 311 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — the deposited spreadsheet (All Data Final_PLIES.xlsx): every built answer and arm re-derived per person, the arm read back from the row's text; the article's per-arm pass rates and N reproduced from the built rows (48% / 47% altruistic lie / truth, 24% / 26% selfish lie / truth) (tests/test_gen_osf_4bxg6.py)
+
+### `osf_4bxg6_study2`
+
+**Prosocial lies: whether to pass lottery tickets in a trust game to a partner who told a prosocial or mutually beneficial lie, or the truth, in a coin-flip game (MTurk)**
+
+293 MTurk workers learn that their partner, as sender in a coin-flip game, lied or told the truth, where the lie helped only the receiver or helped both; they then decide whether to pass lottery tickets for a $25 draw to that partner.
+
+- **Source** — OSF, `osf.io/4bxg6`
+- **Type** — 2 x 2 between people (prosocial or mutually beneficial lie on offer; lie or truth); 6 outcomes, the trust decision (PASS or KEEP 4 lottery tickets) and 5 ratings (trust, confidence, good intentions, benevolent, would not hurt others; 1-7); n = 293 (MTurk)
+- **Category** — economics/behavioural
+- **Rows** — 1,758 from 293 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — the deposited spreadsheet (All Data Final_PLIES.xlsx): every built answer and arm re-derived per person, the arm read back from the row's text; the article's per-arm pass rates and N reproduced from the built rows (69% / 37% prosocial lie / truth, 59% / 36% mutually beneficial lie / truth, N 293) (tests/test_gen_osf_4bxg6.py)
+
+### `osf_4bxg6_study4`
+
+**Prosocial lies: whether to pass $1 in a trust game to a partner who told prosocial lies in four rounds of a coin-flip game, or was honest in all four (MTurk)**
+
+262 MTurk workers read four rounds of a partner's choices as sender in a coin-flip game, always lying to help the receiver or always telling the truth, writing their opinion after each; they then decide whether to pass $1 (grows to $2.50) to that partner.
+
+- **Source** — OSF, `osf.io/4bxg6`
+- **Type** — 2 arms between people (prosocial lies every round, honest every round); 6 outcomes, the trust decision (PASS or KEEP $1) and 5 ratings (confidence, willing to be vulnerable, trust, would not hurt others, benevolent; 1-7); n = 262 of 457, the trust-game half (MTurk). Not built: the Rely-or-Verify half, whose message per person is not recorded
+- **Category** — economics/behavioural
+- **Rows** — 1,572 from 262 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — the deposited spreadsheet (All Data Final_PLIES.xlsx): every built answer and arm re-derived per person, the arm read back from the row's text; the article's per-arm pass rates and N reproduced from the built rows (57% lie vs 40% honesty, N 262) (tests/test_gen_osf_4bxg6.py)
+
+### `osf_4bxg6_study1b`
+
+**Prosocial lies: whether to pass $2 in a trust game to a partner seen telling someone else an altruistic lie or a selfish truth in a coin-flip game (US laboratory)**
+
+257 people in a US university laboratory learn that their partner, as sender in a coin-flip game with someone else, lied to give the receiver $1 at a cost to themselves, or told the truth and kept $2; they then decide whether to pass $2 (grows to $5) to that partner.
+
+- **Source** — OSF, `osf.io/4bxg6`
+- **Type** — 2 arms between people (altruistic lie, selfish truth); 6 outcomes, the trust decision (PASS or KEEP $2) and 5 ratings (trust, confidence, selfish, kind, benevolent; 1-7); n = 257 (laboratory, a city in the northeastern United States)
+- **Category** — economics/behavioural
+- **Rows** — 1,542 from 257 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — the deposited spreadsheet (All Data Final_PLIES.xlsx): every built answer and arm re-derived per person, the arm read back from the row's text; the article's per-arm pass rates and N reproduced from the built rows (39% lie vs 21% truth, N 257) (tests/test_gen_osf_4bxg6.py)
+
 ### `osf_xj8mu_s1_dynamic_norm`
 
 **Dynamic norms and climate action: told that more and more people in your country are acting on climate change, or not (UK adults, Study 1 of the misinformation resilience studies, July-August 2023)**
@@ -4462,6 +4874,32 @@ US adults play a restaurant manager hiring a server and read an applicant's moti
 - **Rows** — 1,440 from 360 respondents
 - **Licence** — none stated; used on the approval the recipe records
 - **Verified against** — the authors' Stata log on OSF 53ph7 (main.log): trust index by cell (4.402, 4.307, 3.139, 3.159) and by disclosure (4.346, 3.149), disclosure F 99.64, standardised alpha 0.7979, and the log's sex, education and income counts; reproduced from the deposit and from the built rows (tests/test_gen_osf_53ph7.py)
+
+### `psacr003_psa_ie`
+
+**Motivating social distancing: a controlling message ('you must'), an autonomy-supportive message or none, then motivation, defiance and intentions to keep distancing (Ireland, English-language sample of the PSA's global COVID-19 experiment, 2020)**
+
+Adults in Ireland read a controlling message about social distancing ('you must follow'), an autonomy-supportive one, or none, then rate their motivation, defiance and intention to keep distancing over the next week and the next six months.
+
+- **Source** — OSF, `osf.io/psacr003`
+- **Type** — 3 arms (no message, autonomy-supportive, controlling; drawn by formr, one third each); 27 outcomes (motivation 8, defiance 4, next-week intentions 4, weeks of the next 24 they intend to keep distancing 8, perceptions of the recommendations 3); baseline items not built; n = 51 (Ireland, English formr survey, May-June 2020)
+- **Category** — health communication
+- **Rows** — 1,351 from 51 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Legate et al. 2022 (OSF fc9y7, gvw56): the authors' PSA sample for Ireland (55, supplement Table S1) reproduced from their analysis file and exclusion rules; every built arm and answer equals the formr item data (gvw56) and, through the authors' reversal of most 7-point items, their analysis file; each answer's recorded label matches the code the instruction gives it (tests/test_gen_psacr003.py). The paper reports pooled models only, so no per-country means could be checked.
+
+### `osf_96awf`
+
+**Correcting a misperceived norm about unions: young UK workers told, or not told, that 82 of 100 peers agreed unions benefit a working person (the average guess was 67), then rate their likelihood of joining and may click the TUC union finder**
+
+UK workers aged 21-30, none in a union, are told that 82 of 100 earlier participants agreed union membership benefits a working person while the average guess was 67, or are told nothing, then rate their likelihood of joining a union, guess most others' answer, and may click the TUC union finder link (a real behaviour).
+
+- **Source** — OSF, `osf.io/96awf`
+- **Type** — 2 arms between people (correction message, no message), randomised in Qualtrics; 3 outcomes (likelihood of joining 1-7, perceived peer likelihood 1-7, clicked the TUC link 0/1); n = 444 (222 per arm), Prolific UK, June-July 2022
+- **Category** — work/family/gender
+- **Rows** — 1,332 from 444 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — the authors' replication_code.R models A.1 and B.1, transcribed to base R and run on the deposit: n, mean intention, perception and click rate per arm (and both coefficients) reproduced from the built rows; every built arm and answer equals the export; the message's 82 and 67 reproduced from Study 1's deposit (tests/test_gen_osf_96awf.py)
 
 ### `osf_xj8mu_s2_dynamic_norm`
 
@@ -4502,6 +4940,32 @@ UK adults read three climate statements, accusatory or neutral, and say how like
 - **Licence** — none stated; used on the approval the recipe records
 - **Verified against** — the .sav: every built answer re-derived per person and partner, the partner read back from the row's text; the deposit's own Contrast1 (Ingroup) and knowledge (Common) coding and its per-decision trustworthiness score sumT (Trustworthiness = sumT/45x100) reproduced from the built rows; the paper's within-person trust effects (b = 0.19 in-group, 0.18 common knowledge, all 17 countries) approximated as 0.192 and 0.167 by the partner coding used (tests/test_gen_osf_r8kwt.py). The paper reports no per-country means
 
+### `osf_g7ce2_us`
+
+**The Allais paradox, first problem: a certain $1,000,000 or a gamble on $5,000,000, $1,000,000 or nothing (United States, English-language Prolific sample of a 17-country replication)**
+
+Prolific adults in the United States choose between $1,000,000 for certain and a gamble with a 10% chance of $5,000,000, 89% of $1,000,000 and 1% of nothing: the first problem of the Allais paradox.
+
+- **Source** — OSF, `osf.io/g7ce2`
+- **Type** — Single choice per person, no manipulation: Allais Problem 1 (Prospect A, $1,000,000 for certain, or Prospect B, 0.10 of $5,000,000, 0.89 of $1,000,000, 0.01 of $0); Problem 2 (C vs D) not built, its English buttons read 'Prospect A / Prospect B' under a stem naming C and D; n = 1,017 (US, English questionnaire, Prolific, during the COVID-19 pandemic)
+- **Category** — economics/behavioural
+- **Rows** — 1,017 from 1,017 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Multinational Allais replication (OSF g7ce2), Supplementary Information Extended Table 1: the number choosing Prospect A in Problem 1 and the total, for the US (491 of 1,017), reproduced exactly from the built rows; every built answer equals the deposited Allais_paradox_data.csv, and the condition's lines and the outcome's buttons are found in order in the English section of questionnaire.docx (tests/test_gen_osf_g7ce2.py)
+
+### `osf_g7ce2_uk`
+
+**The Allais paradox, first problem: a certain $1,000,000 or a gamble on $5,000,000, $1,000,000 or nothing (United Kingdom, English-language Prolific sample of a 17-country replication)**
+
+Prolific adults in the United Kingdom choose between $1,000,000 for certain and a gamble with a 10% chance of $5,000,000, 89% of $1,000,000 and 1% of nothing: the first problem of the Allais paradox.
+
+- **Source** — OSF, `osf.io/g7ce2`
+- **Type** — Single choice per person, no manipulation: Allais Problem 1 (Prospect A, $1,000,000 for certain, or Prospect B, 0.10 of $5,000,000, 0.89 of $1,000,000, 0.01 of $0); Problem 2 (C vs D) not built, its English buttons read 'Prospect A / Prospect B' under a stem naming C and D; n = 1,012 (UK, English questionnaire, Prolific, during the COVID-19 pandemic)
+- **Category** — economics/behavioural
+- **Rows** — 1,012 from 1,012 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Multinational Allais replication (OSF g7ce2), Supplementary Information Extended Table 1: the number choosing Prospect A in Problem 1 and the total, for the UK (597 of 1,012), reproduced exactly from the built rows; every built answer equals the deposited Allais_paradox_data.csv, and the condition's lines and the outcome's buttons are found in order in the English section of questionnaire.docx (tests/test_gen_osf_g7ce2.py)
+
 ### `osf_r8kwt_uk_send`
 
 **Parochial trust: how much of 5 MU to send a partner from your own country, another country, an unknown country, the United States or China, who does or does not know where you are from, and how much you expect back (one-shot trust game, UK, hypothetical stakes)**
@@ -4540,6 +5004,32 @@ UK adults read a statement someone shared about climate change, neutral or bleak
 - **Rows** — 800 from 200 respondents
 - **Licence** — none stated; used on the approval the recipe records
 - **Verified against** — Preprint's E1 UK means, SDs and t-tests reproduced from the built rows
+
+### `osf_z39sf`
+
+**Trust game, second mover: how much of $15 to return to a partner who sent $5, after advice to return half or nothing from an AI system or a human expert, and how confident and how ethical the decision felt (Prolific, United States)**
+
+Prolific participants, each the trust game's second mover holding $15 after their partner sent $5, read advice to return $5 so both end with $10 or to return $0 and keep everything, attributed to a trained AI system or to a human expert with a PhD in game theory; they choose how much to return and rate how confident and how ethical the decision felt.
+
+- **Source** — OSF, `osf.io/z39sf`
+- **Type** — 2 x 2 between people (advice source AI or human expert x advice to return $5 or $0); 3 outcomes (amount returned 0-15 dollars, confidence 0-100, ethicality 0-7); n = 252 (61, 64, 63, 64; Prolific, US, February-March 2026)
+- **Category** — economics/behavioural
+- **Rows** — 756 from 252 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — Lin 2026 (UC Berkeley honors thesis, OSF z39sf): the per-arm means and SDs of the amount returned, confidence and ethicality, and Table 1's return model (intercept 4.714, source -0.075, content -0.699, interaction -0.034), all to the printed precision from the built rows; every built arm and answer equals the raw Qualtrics export under the authors' own filter (tests/test_gen_osf_z39sf.py)
+
+### `osf_4bxg6_study1a`
+
+**Prosocial lies: whether to pass $1 in a trust game to a partner who had just told you an altruistic lie or a selfish truth in a coin-flip game (MTurk)**
+
+121 MTurk workers receive a coin-flip message from a partner, then learn the partner lied to give them $1 at a cost of $0.25 to themselves, or told the truth and kept $2; they then decide whether to pass $1 (tripled) to that partner in a trust game.
+
+- **Source** — OSF, `osf.io/4bxg6`
+- **Type** — 2 arms between people (altruistic lie, selfish truth); 6 outcomes, the trust decision (PASS or KEEP $1) and 5 ratings (trust, confidence, benevolent, kind, selfish; 1-7); n = 121 (MTurk)
+- **Category** — economics/behavioural
+- **Rows** — 726 from 121 respondents
+- **Licence** — none stated; used on the approval the recipe records
+- **Verified against** — the deposited spreadsheet (All Data Final_PLIES.xlsx): every built answer and arm re-derived per person, the arm read back from the row's text; the article's per-arm pass rates and N reproduced from the built rows (56% lie vs 32% truth, N 121) (tests/test_gen_osf_4bxg6.py)
 
 ### `abeler_truthtelling_g`
 
@@ -4811,11 +5301,11 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 | Category | UK | US (TESS) | Rows |
 |---|---|---|---|
 | cross-national | 0 | 1 | 3,053 |
-| economics/behavioural | 155 | 22 | 872,827 |
-| health communication | 21 | 20 | 532,535 |
+| economics/behavioural | 178 | 22 | 996,868 |
+| health communication | 27 | 20 | 653,229 |
 | moral/social/cognition | 43 | 31 | 790,177 |
 | political identity/polarisation | 10 | 33 | 598,659 |
 | political preferences/policy | 44 | 44 | 1,009,325 |
 | survey methodology | 22 | 20 | 379,109 |
-| work/family/gender | 15 | 29 | 394,834 |
+| work/family/gender | 21 | 29 | 402,463 |
 

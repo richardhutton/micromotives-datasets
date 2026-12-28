@@ -7,6 +7,8 @@ import json
 import subprocess
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
 SPLITS = ROOT / "data" / "catalog" / "splits"
 
@@ -14,6 +16,11 @@ _spec = importlib.util.spec_from_file_location("make_splits", ROOT / "scripts" /
 assert _spec and _spec.loader
 make_splits = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(make_splits)
+
+# Three tests here load the whole corpus (about 4 GB each). One worker runs them all, one
+# after another, under `--dist loadgroup` (pyproject.toml); make_splits.corpus_lock()
+# keeps any other process (a builder, an export) from loading it at the same time.
+pytestmark = pytest.mark.xdist_group("corpus")
 
 MAPPING = json.loads((SPLITS / "studies_mapping.json").read_text())
 STUDY_OF = json.loads((SPLITS / "study_of_recipe.json").read_text())

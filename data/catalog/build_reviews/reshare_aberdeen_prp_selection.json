@@ -1,0 +1,35 @@
+{
+ "recipe": "reshare_aberdeen_prp_selection",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All rendered text in both conditions and the outcome could be checked against the z-Tree screen text (including the payment table and radio options), and no discrepancies that count as findings were found.",
+   "findings": []
+  },
+  "usage": {
+   "input": 6158,
+   "output": 604
+  },
+  "cost_usd": 0.0184
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The question, option labels and option order of the single outcome match the z-Tree screens, but the data file's 1/2 coding is not shown, and both conditions are truncated in the input before the end of the payment-choice screens.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "task 0, code-to-option mapping (1/2)",
+     "rendered_quote": "(1) £5 for having correctly solved at least 10 mathematical problems (2) 20p for each correctly solved mathematical problem",
+     "instrument_says": "The z-Tree radio is coded \"0='£5 for having correctly solved at least 10 mathematical problems'; 1='20p for each correctly solved mathematical problem'\". The order agrees, but the recipe recodes 1→1 and 2→2, and the instrument does not show how the data column's 1 and 2 derive from the screen's 0 and 1."
+    }
+   ]
+  },
+  "usage": {
+   "input": 5954,
+   "output": 707
+  },
+  "cost_usd": 0.019
+ }
+}

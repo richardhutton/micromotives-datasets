@@ -1,0 +1,35 @@
+{
+ "recipe": "psacr003_psa_ca",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 3 condition texts and all 53 outcome texts could be checked against the English instrument, and the message wording, arm-specific question wording, items and scale end and midpoint labels match it.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "Condition 1, when paired with the no-article outcomes (e.g. Outcomes 8-14, 16, 20-22, 31-38, 44-50)",
+     "rendered_quote": "No stimulus was shown; the question was asked of everyone.",
+     "instrument_says": "The no-article wordings were not asked of everyone: they carry {showif: tail(C3_group,1) == 3}, and the other arms got the \"_article\" versions (tail(C3_group,1) != 3). Only some items, such as C3_socdistm and the C3_motiv and C3_defy response items themselves, were shown to all arms."
+    }
+   ]
+  },
+  "usage": {
+   "input": 17037,
+   "output": 1366
+  },
+  "cost_usd": 0.0477
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I checked the wording, code direction, endpoint and midpoint labels, ranges and code counts for all 27 outcomes (tasks 0–26) in both article and no-article renderings against the instrument; only the tail of the second condition text, cut off at \"[...]\", could not be checked.",
+   "findings": []
+  },
+  "usage": {
+   "input": 66697,
+   "output": 817
+  },
+  "cost_usd": 0.1416
+ }
+}

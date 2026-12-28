@@ -1,0 +1,57 @@
+{
+ "recipe": "reshare_854812_player_a",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The instruction text in all 24 conditions (three treatments) was checked against the three instruction PDFs and its wording matches, but the label screen and the decision screen do not appear in the instrument and could not be checked word-for-word.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "Conditions 1-24, closing framing line",
+     "rendered_quote": "After reading these instructions, you played the practice rounds. Then the paid rounds began, and the screen showed:",
+     "instrument_says": "\"Player As will be informed about their label once the experiment starts and retain it for the entire experiment.\" The instrument does not place the label display after the practice rounds."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-24, label screen",
+     "rendered_quote": "Your label is A1.",
+     "instrument_says": "The instrument says Player As are informed of a label from A1 to A8 but does not give the on-screen wording (the same applies to the A2-A8 variants)."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Outcome 1",
+     "rendered_quote": "Please make your decision and press OK.\nYour decision\n(1) Stay\n(2) Enter",
+     "instrument_says": "The instrument says \"Player A must then make a decision: Stay or Enter\" but does not show the decision screen's wording or option numbering."
+    }
+   ]
+  },
+  "usage": {
+   "input": 23449,
+   "output": 1316
+  },
+  "cost_usd": 0.0601
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The instructions confirm the Player A options and their order (Stay, then Enter), but not the decision screen wording, the option numbers or the data file's 0/1 codes, and only 6 of the 24 conditions (the start of them, all preorder) were available to check.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "decision (task 0): response_recode and options",
+     "rendered_quote": "(1) Stay\n(2) Enter",
+     "instrument_says": "\"Player A must then make a decision: Stay or Enter.\" The order matches, but no numeric data coding is shown, so the recipe's recode of 0 to 1 and 1 to 2 (and so which of the 41 and 103 rows are Stay or Enter) is not checkable. The screen text \"Please make your decision and press OK.\" does not appear in the instrument either."
+    }
+   ]
+  },
+  "usage": {
+   "input": 11003,
+   "output": 802
+  },
+  "cost_usd": 0.03
+ }
+}

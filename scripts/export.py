@@ -158,6 +158,7 @@ def experiment_populations(
 def all_rows() -> pd.DataFrame:
     """Every built row, with the study the split uses, its experiment's area, kind and domain, in a
     fixed order."""
+    make_splits.corpus_lock()
     study_of = json.loads((SPLITS / "study_of_recipe.json").read_text())
     recipe_of = {}
     for path in make_splits.RECIPES.glob("*.yaml"):

@@ -75,6 +75,9 @@ lines such as "You are shown the following:", "You were then asked:", "You then 
 "(the statements were shown in a random order)". Do not report a scale, widget or flow \
 detail merely because the instrument file does not show it; report it only if the \
 instrument contradicts it.
+A condition may carry an "arm:" line, the builders' factors for the group of respondents \
+who saw it (e.g. "day1_work: no tasks recorded"). A step the factors say that group did \
+not go through is correctly absent from its text; it is not an omission.
 Quote exactly. Say where the instrument says otherwise. If the instrument provided does \
 not cover a text (e.g. the stimulus was an image), say "not checkable" rather than guess. \
 Report nothing when everything matches; do not pad."""
@@ -248,6 +251,26 @@ def rendered_texts(recipe: str) -> tuple[list[str], list[str], int]:
     return conds, outs, total
 
 
+def arm_labels(recipe: str) -> dict[str, str]:
+    """Condition text -> "arm: k: v; ..." from the rows' factors, where one text has exactly
+    one non-empty factor set. Lets the reviewer see why two arms' texts differ (a group that
+    skipped a step), which the texts alone cannot show."""
+    frame = pd.read_parquet(PROCESSED / f"{recipe}.parquet", columns=["condition", "factors"])
+    # Parquet stores a missing factor as None under the shared key set: drop those.
+    keys = frame["factors"].map(
+        lambda f: json.dumps(
+            {k: v for k, v in (f or {}).items() if v is not None}, sort_keys=True, default=str
+        )
+    )
+    sets = pd.DataFrame({"condition": frame["condition"], "f": keys}).drop_duplicates()
+    out = {}
+    for text, g in sets.groupby("condition"):
+        if len(g) == 1 and g["f"].iloc[0] != "{}":
+            f = json.loads(g["f"].iloc[0])
+            out[str(text)] = "arm: " + "; ".join(f"{k}: {v}" for k, v in f.items())
+    return out
+
+
 def build_request(recipe: str) -> dict[str, Any] | None:
     spec = yaml.safe_load((ROOT / "recipes" / f"{recipe}.yaml").read_text())
     files = instrument_files(recipe, spec)
@@ -257,9 +280,13 @@ def build_request(recipe: str) -> dict[str, Any] | None:
     if len(instrument) > MAX_INSTRUMENT_CHARS:
         return {"recipe": recipe, "skip": f"instrument too long ({len(instrument):,} chars)"}
     conds, outs, total = rendered_texts(recipe)
+    labels = arm_labels(recipe)
     rendered = (
         f"Distinct condition texts: {total} (shown: {len(conds)})\n\n"
-        + "\n\n".join(f"--- CONDITION {i + 1} ---\n{c}" for i, c in enumerate(conds))
+        + "\n\n".join(
+            f"--- CONDITION {i + 1} ---\n" + (f"{labels[c]}\n" if c in labels else "") + c
+            for i, c in enumerate(conds)
+        )
         + f"\n\nDistinct outcome texts: {len(outs)}\n\n"
         + "\n\n".join(f"--- OUTCOME {i + 1} ---\n{o}" for i, o in enumerate(outs[:MAX_TEXTS]))
     )

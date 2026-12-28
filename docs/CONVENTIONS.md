@@ -310,6 +310,22 @@ the items in the data file's order and adds instead *"(the options are listed in
 the data file's order; the order on screen was not recorded)"*. That clause is true
 whichever was the case, and training shuffles the order regardless.
 
+## Repeated games: a round is built only if its history can be stated
+
+Ruled 28 Dec 2026, on `reshare_854812` (a 20-round lab game with feedback after every
+round). A decision in round t of a repeated game was made after everything the person had
+seen in rounds 1 to t-1: partners' choices, outcomes, session totals. A row for that round
+must state that history as the screens showed it, or it teaches the model a decision taken
+cold that was in fact taken with the history in view. So a round is built only when every
+earlier screen the person saw can be reconstructed from the deposit and the screenshots.
+
+Practice rounds count. If the deposit does not hold them, no round's history is complete,
+and only the FIRST PAID ROUND is built: its unrecorded history is the practice rounds and
+nothing else, and one clause of ours can say they happened without stating what happened in
+them ("After reading these instructions, you played the practice rounds."). Rounds after it
+are left out and the round variable goes in `considered_and_rejected`. The round's own header
+("Round 1 of 20") is a sequence position and is dropped like any other.
+
 ## A per-respondent fill the deposit does not hold
 
 Ruled by rich, 10 Oct 2026, on IP 9.26's own-place vignette. The screen named the
@@ -443,6 +459,21 @@ word-for-word, add one clause saying what the screen actually showed, and state 
 `notes` that the arm is not a clean contrast. If the error reached only some
 respondents and the rows cannot tell which, those rows' condition is unverifiable;
 exclude them with a declared count (ledger 150).
+
+## Real-effort output is a response (28 Dec 2026)
+
+Decided while building `reshare_aberdeen_prp`, where students did ten minutes of mental
+arithmetic under piece rate or fixed pay. What a person produces in a paid task is something
+they did, under the condition, in answer to an instruction, and it is the outcome incentive pay
+exists to move, so it is a row. The outcome is the instruction that started the task, word for
+word, and where the task screen labelled its own counter ("Number of correct answers:"), that
+label after it, so the row says what is counted without words of ours. The scale runs from 0 to
+the most the task allowed; a count outside it stops the build. The abeler_truthtelling outcome
+(the instruction, then what the person did) is the precedent. Not rows: by-products of the same
+work counted another way (wrong answers), and anything measured on the body (cortisol, heart
+rate), which nobody answered. Feedback the task showed during or after the work (a running
+score, a rank, "you have reached the target", the payoff) depends on the person's own output and
+stays out of the condition, under the rule against narrating a person's own answers.
 
 ## Attention and recall checks are not outcomes
 
