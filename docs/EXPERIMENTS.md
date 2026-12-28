@@ -2,17 +2,17 @@
 
 **This file is generated.** Run `uv run python scripts/experiments_table.py --write` after adding a recipe; `--check` fails if it is stale. Do not edit it by hand — see the module docstring for why.
 
-**296 studies (545 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 49 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 49 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 180 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 63 OSF or journal supplement (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
+**297 studies (546 experiments).** A study is the unit the seen/unseen split holds out whole, and SocSci210's unit (its 210 are studies): a TESS or Dataverse deposit, one DEL survey, or one Innovation Panel experiment number across its waves. An experiment is one randomised design within a study, one recipe here. By experiment: 49 UK (CC0, redistributable), 4 UK licence-restricted (usable for research under each one's own recorded basis, **not** redistributable), 49 UK Data Service (End User Licence, **not** redistributable, never sent to any external service), 181 Zenodo, Figshare, ResearchBox or openly licensed OSF (each under its record's own licence), 63 OSF or journal supplement (no licence stated, used on an approval its recipe records, **not** redistributable) and 200 US transfer layer (TESS, no licence stated — usable for research, **not** redistributable).
 
 | Layer | Studies | Experiments | Rows | Redistributable |
 |---|---|---|---|---|
 | UK — Harvard Dataverse (CC0) | 26 | 49 | 598,885 | **yes, CC0 1.0** |
 | UK — Harvard Dataverse (licence-restricted) | 3 | 4 | 52,729 | **no** — see each experiment's own licence note |
 | UK — UK Data Service (End User Licence) | 29 | 49 | 539,046 | **no** — UKDS End User Licence |
-| Zenodo, Figshare, ResearchBox and open OSF | 51 | 180 | 759,090 | per record — see each experiment's licence |
+| Zenodo, Figshare, ResearchBox and open OSF | 52 | 181 | 761,538 | per record — see each experiment's licence |
 | OSF and journal supplements (no licence stated) | 26 | 63 | 468,424 | **no** — no licence stated |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **296** | **545** | **4,832,883** | |
+| **Total** | **297** | **546** | **4,835,331** | |
 
 ---
 
@@ -211,6 +211,7 @@
 | `osf_r8kwt_uk_return` ⚠ | Parochial trust: how much to send back to a trust person from your … | OSF | `osf.io/r8kwt` | 2,520 |
 | `researchbox402_study1b` | A TV whose price falls or rises, once or day by day, from $1200: bu… | ResearchBox | `researchbox.org/402` | 2,487 |
 | `ukds_6849_national_identity_w15` ⚠ | Understanding Society Innovation Panel, experiment 9.38: importance… | UK Data Service | `UKDS SN 6849` | 2,472 |
+| `zenodo24458941` | Present bias and the planning fallacy at work: a voluntary 5-hour A… | Zenodo | `doi:10.5281/zenodo.24458941` | 2,448 |
 | `researchbox402_study2` | A Bluetooth speaker whose price fell or rose, once or week by week,… | ResearchBox | `researchbox.org/402` | 2,406 |
 | `researchbox482_study6_accuracy` | Twenty past food deliveries, all estimated at 35, 45 or 55 minutes … | ResearchBox | `researchbox.org/482` | 2,403 |
 | `6MRVOM_eu_share` | Pricing Immigration | Harvard Dataverse | `doi:10.7910/DVN/6MRVOM` | 2,397 |
@@ -2984,6 +2985,19 @@ People shopping for a TV at $1200 decide day by day whether to buy now or wait, 
 - **Licence** — CC BY 4.0
 - **Verified against** — no analysis script or published table in the deposit, so the reference is the deposit read column by column: each person's number of deferrals (the pre-registered DV, 0-4) from the BUILT rows equals the deposit's for all 800, so the cell means and the saturated OLS interaction agree to 1e-12 (tests/test_gen_researchbox402.py)
 
+### `zenodo24458941`
+
+**Present bias and the planning fallacy at work: a voluntary 5-hour AI course described neutrally, as evenings given up now for benefits later, or as easy to fit around work, then intention to enrol, registering, when to start and how long to finish (working adults on Prolific, 33 countries, October 2026)**
+
+Working adults on Prolific in 33 countries read one of three descriptions of a voluntary 5-hour course, 'Working Effectively with AI Tools' (neutral; the hours as evenings given up this month for benefits that show up later; or short modules easy to fit around work), then say whether they intend to enrol, would register, when they would start and how long they would take to finish.
+
+- **Source** — Zenodo, `doi:10.5281/zenodo.24458941`
+- **Type** — 3 arms (control, present bias, planning fallacy; Qualtrics block randomiser, evenly); 8 outcomes (three intention statements, general learning intention, Register, planned start 1-6, expected completion 1-6, time and effort the course would take); attention check and MC2 (open hours) not built; n = 306 (human sample only; the deposit's LLM-generated respondents are not read), October 2026
+- **Category** — work/family/gender
+- **Rows** — 2,448 from 306 respondents
+- **Licence** — CC BY 4.0
+- **Verified against** — the authors' effects.csv (Human rows): n and mean per arm for enrolment intention (mean of the three statements), registration, general learning intention, planned start and expected completion, and each treatment-minus-control estimate, reproduced from the built rows to its four decimals; every built answer equals the authors' own numeric code in SDL_human_clean.csv; every condition and outcome string found in the fielded Qualtrics print (tests/test_gen_zenodo24458941.py)
+
 ### `researchbox402_study2`
 
 **A Bluetooth speaker whose price fell or rose, once or week by week, to $60 now: buy now or later, what will it cost in a week, and will the price keep moving? (Study 2)**
@@ -5307,5 +5321,5 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 | political identity/polarisation | 10 | 33 | 598,659 |
 | political preferences/policy | 44 | 44 | 1,009,325 |
 | survey methodology | 22 | 20 | 379,109 |
-| work/family/gender | 21 | 29 | 402,463 |
+| work/family/gender | 22 | 29 | 404,911 |
 
