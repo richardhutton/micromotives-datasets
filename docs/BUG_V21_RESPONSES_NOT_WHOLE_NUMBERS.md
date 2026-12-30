@@ -41,3 +41,22 @@ scores.
 ## Until then
 
 The training configs stay on v20 (`v20/core_20pct@v20-core-20pct`).
+
+## Resolution (micromotives-datasets, 30 December 2026)
+
+Fixed in v22: `hf://richhutton/micromotives-exports/v22/core_20pct@v22-core-20pct` (HF commit
+d06c6f6e, sha256 of every file verified; built from 0ddbee3). Its `NOTES.md` gives what was
+found and what changed per study; in short:
+
+- Every non-whole response was an answer to a `decimal_amount` outcome (an amount with up to
+  two decimals), a type declared here on 14 Dec 2026 and never checked against training's
+  input. Real answers, not corrupt values. The 83 "Innovation Panel" rows are ukds_7886_wtp.
+- Each such outcome is now left out of the export whole (never rounded, never only its
+  fractional rows), listed in the manifest's `left_out_decimal_amount`: osf_pa54z_study2 and
+  ukds_7886_wtp in train; researchbox4018_study1_1 (1 outcome) and _study1_3 (3) in eval,
+  6,424 rows that were in eval since v18, v20 included (240 fractional, 18 in eval_small,
+  none in eval_cap50).
+- The export stops before writing if any train or eval response is not a whole number
+  (`whole_numbers_only`, mutation-tested). CONVENTIONS records the rule.
+- v22 counts every file's `response` column in full: 0 not whole in train (453,968), eval
+  (410,877), eval_small (197,569) and eval_cap50 (123,058).
