@@ -218,13 +218,20 @@ def training_modules(src: Path = TRAINING_SRC) -> tuple[Any, Any]:
     eval_cap50 must keep exactly the groups training's eval scores, so it uses training's
     code for them rather than a second version here (CLAUDE.md: two resolvers answering the
     same question must agree). Both modules need only pandas and numpy."""
-    if not (src / "micromotives_training" / "metrics.py").exists():
-        sys.exit(f"eval_cap50 needs micromotives-training's metrics.py under {src}")
+    if not training_available(src):
+        sys.exit(f"eval_cap50 needs micromotives-training's grouping code under {src}")
     if str(src) not in sys.path:
         sys.path.insert(0, str(src))
-    from micromotives_training import metrics, outcomes
+    # Training arranged its code by model on 29 Dec 2026 (dbb9558): metrics.py became the
+    # package behaviour/metrics, outcomes.py moved to behaviour/. The names used are the same.
+    from micromotives_training.behaviour import metrics, outcomes
 
     return metrics, outcomes
+
+
+def training_available(src: Path = TRAINING_SRC) -> bool:
+    """Whether training's grouping code (behaviour/metrics/grouping.py) is under `src`."""
+    return (src / "micromotives_training" / "behaviour" / "metrics" / "grouping.py").exists()
 
 
 def eval_cap_sample(
@@ -355,6 +362,43 @@ def _git_commit() -> str:
 def without_sources(rows: pd.DataFrame, sources: set[str]) -> pd.DataFrame:
     """Rows from every source except those named; a source left out is left out whole."""
     return rows[~rows["source"].isin(sources)]
+
+
+# micromotives-training reads one in-range whole number per row (its `prepare` stops on
+# anything else). A `decimal_amount` outcome (CONVENTIONS, "Outcome types"; a price or
+# amount with pence) legitimately holds answers such as 2.5, so it cannot go to training
+# as it is. Rounding is forbidden ("never rounded") and dropping only the fractional rows
+# would leave out exactly the people who answered with pence, so each such OUTCOME is
+# left out whole and listed in the manifest. The rows stay built in data/processed.
+# Found by training on v21 (docs/BUG_V21_RESPONSES_NOT_WHOLE_NUMBERS.md, 30 Dec 2026).
+WHOLE_NUMBER = r"-?\d+"
+
+
+def without_decimal_amounts(rows: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """Rows of every outcome except `decimal_amount` ones, and what was left out, per
+    recipe: the outcomes (task_num), their rows, and how many held a fractional answer."""
+    drop = rows["outcome_type"] == "decimal_amount"
+    left = rows[drop]
+    fractional = ~left["response"].astype(str).str.fullmatch(WHOLE_NUMBER)
+    by_recipe = {
+        str(recipe): {
+            "outcomes": sorted(int(t) for t in g["task_num"].unique()),
+            "rows": len(g),
+            "fractional_answers": int(fractional[g.index].sum()),
+        }
+        for recipe, g in left.groupby("recipe", sort=True)
+    }
+    return rows[~drop], {"rows": int(drop.sum()), "by_recipe": by_recipe}
+
+
+def whole_numbers_only(frame: pd.DataFrame, name: str) -> None:
+    """Stop the export if any response is not a whole number (the text, and the number)."""
+    text_ok = frame["response"].astype(str).str.fullmatch(WHOLE_NUMBER)
+    num = pd.to_numeric(frame["response_num"], errors="coerce")
+    bad = ~text_ok | num.isna() | (num % 1 != 0)
+    if bad.any():
+        counts = frame.loc[bad, "recipe"].value_counts().sort_index().to_dict()
+        sys.exit(f"{name}: {int(bad.sum())} responses are not whole numbers: {counts}")
 
 
 SOCSCI210_EVAL_SET = ROOT / "data" / "catalog" / "base_set.json"
@@ -610,6 +654,7 @@ def main() -> None:
         | ({"ukds"} if args.without_ukds else set())  # UKDS main catalogue (ukds_7886)
         | ({"researchbox"} if args.without_researchbox else set()),
     )
+    rows, decimal_amounts = without_decimal_amounts(rows)
     persona = has_persona(rows)
     no_persona = rows.loc[~persona, "recipe"].value_counts().sort_index().to_dict()
     rows = rows[persona].copy()
@@ -645,6 +690,9 @@ def main() -> None:
     # not a leak of the held-out study; it is counted so it is known, not hidden.
     shared_people = set(held["participant_id"]) & set(train["participant_id"])
 
+    # Before anything is written: eval_small and eval_cap50 are drawn from `held`.
+    whole_numbers_only(train, "train")
+    whole_numbers_only(held, "eval")
     out.mkdir(parents=True)
     # A quarter of each eval study's participants with all their rows, for quicker
     # comparisons; the full eval stays the reference (training's request, 9 Dec 2026).
@@ -683,6 +731,7 @@ def main() -> None:
         "excluded_studies": sorted(make_splits.EXCLUDED),
         "excluded_rows": int(excluded.sum()),
         "no_persona_rows": {"rows": sum(no_persona.values()), "by_recipe": no_persona},
+        "left_out_decimal_amount": decimal_amounts,
         "background": background,
         "dates": dates,
         "dataset": dataset,

@@ -398,6 +398,16 @@ unordered ones included, because the eval reads them to know which codes exist. 
 `outcome_type` says whether the codes are ordered. A decimal amount keeps them too,
 since every such recipe states a range.
 
+**A `decimal_amount` outcome is not exported for training (30 Dec 2026).** Training reads
+one in-range whole number per row, and an amount with pence ("2.5") is neither. The export
+leaves each such outcome out WHOLE, whole-number answers included, because dropping only the
+fractional ones would leave out exactly the people who answered with pence; it never rounds.
+Every such outcome is listed in the manifest's `left_out_decimal_amount` (recipe, task_num,
+rows, fractional answers), and the export stops if any response it would write is not a
+whole number. The rows stay built, so the outcomes can return when training reads
+amounts. Found on v21 by micromotives-training (docs/BUG_V21_RESPONSES_NOT_WHOLE_NUMBERS.md):
+osf_pa54z_study2 and ukds_7886_wtp in train, researchbox4018 in eval since v18.
+
 A don't-know or prefer-not answer is removed before labelling. The melt drops it as a
 declared missing code, as it always has. An option that a source keeps as one of the
 answers to an unordered choice ("I am not sure" beside two candidates, in 0EIQXL) is

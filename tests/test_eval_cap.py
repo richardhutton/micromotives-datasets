@@ -22,7 +22,7 @@ assert spec and spec.loader
 export = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(export)
 
-if not (export.TRAINING_SRC / "micromotives_training" / "metrics.py").exists():
+if not export.training_available():
     pytest.skip("micromotives-training is not beside this repo", allow_module_level=True)
 
 METRICS, OUTCOMES = export.training_modules()
