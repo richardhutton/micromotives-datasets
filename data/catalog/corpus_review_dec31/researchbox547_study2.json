@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox547_study2",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All wording and option orders in the 2 conditions and 4 outcomes could be checked against the Study 2 instrument text, except any images shown at the website-interface and menu screens and the exact capitalisation of the piped shareText value (\"CAN\"/\"CANNOT\"), which the instrument does not show.",
+   "findings": []
+  },
+  "usage": {
+   "input": 57343,
+   "output": 1316
+  },
+  "cost_usd": 0.0639,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The instrument let me check the question wording, all eight option labels and their displayed order in both menu-order versions and both share versions (all match Study 2), but not the data file's numeric codes behind those labels.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "task 0, unhealthyFirst arms (share yes and no), per-arm response_recode {5:1, 6:2, 7:3, 8:4, 1:5, 2:6, 3:7, 4:8}",
+     "rendered_quote": "1 means \"Cheeseburger w/ fries\"; 2 means \"Cheesesteak sandwich w/ tater tots\"; 3 means \"Crispy chicken wrap w/ onion rings\"; 4 means \"Fish & chips w/ tartar sauce\"; 5 means \"Grilled chicken sandwich w/ roasted baby carrots\"",
+     "instrument_says": "CFS_5-8u_ufirst lists Cheeseburger, Cheesesteak, Crispy chicken wrap and Fish & chips first, then the four healthy items, which matches the rendered order. It shows no numeric choice codes, so it is not checkable that raw codes 5-8 in this column are the four unhealthy items and 1-4 the healthy ones, as the recode assumes."
+    }
+   ]
+  },
+  "usage": {
+   "input": 60521,
+   "output": 1934
+  },
+  "cost_usd": 0.0702,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

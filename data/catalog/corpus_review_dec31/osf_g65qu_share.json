@@ -1,0 +1,57 @@
+{
+ "recipe": "osf_g65qu_share",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "For the 60 of 135 conditions shown and the one outcome, I could check the framing instructions, tips, accuracy question, share question, scale and the true headlines listed in the debrief, but not the false headlines or the four pretest headlines.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "SharingType intro in all 60 shown conditions (all three arms)",
+     "rendered_quote": "For this study, you will be presented with a set of news headlines about COVID-19.",
+     "instrument_says": "[SMInst] \"For this study, you will be presented with a set of news headlines about COVID-19 (20 in total).\" The rendered text drops \"(20 in total)\", which told respondents how many headlines they would see."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "accuracy_prompt arm conditions (e.g. 1, 3, 9)",
+     "rendered_quote": "Scientists discover the 'most massive neutron star ever detected'\n- Woman who had ovary frozen in childhood gives birth\n- Woman charged after slowly \"eating husband alive\" over three years\n- Flight attendant slaps crying baby during flight",
+     "instrument_says": "[NR] shows only the piped field \"${e://Field/msg2}\"; the instrument provided does not contain these four headlines."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "false-headline conditions (h02–h30 shown, e.g. conditions 1–4, 6–11)",
+     "rendered_quote": "Drinking alcoholic beverages can prevent or cure COVID-19",
+     "instrument_says": "[headlineS] shows only the piped field \"${lm://Field/1}\", and the debrief lists only the TRUE headlines, so the wording of the false headlines is not checkable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 21831,
+   "output": 1375
+  },
+  "cost_usd": 0.0574
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I could check the share question, its six-point order and end labels, the framing screens, and the 15 true headlines (tasks 30–44, against the debrief list), but not the headline wording for tasks 0–29, the four pretest headlines (none appear in the supplied instrument) or any explicit numeric recode values beyond the listed option order.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions for all outcomes (tasks 0–44), sharing instruction screen [SMInst]",
+     "rendered_quote": "For this study, you will be presented with a set of news headlines about COVID-19.",
+     "instrument_says": "For this study, you will be presented with a set of news headlines about COVID-19 (20 in total)."
+    }
+   ]
+  },
+  "usage": {
+   "input": 47068,
+   "output": 922
+  },
+  "cost_usd": 0.1034
+ }
+}

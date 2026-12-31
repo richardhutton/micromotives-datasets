@@ -1,0 +1,60 @@
+{
+ "recipe": "reshare_851498",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "Only the treatment instructions, the 4-tariff task format and the master tariff table could be checked; the instrument does not show the choice-screen wording, the tariffs behind Option 1–4 in any of tasks 0–11, or the data-file coding, and the condition texts shown are truncated.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "tasks 0–11 (answer_7–12, 19, 21, 22, 32–34)",
+     "rendered_quote": "1 means \"Option 1\"; 2 means \"Option 2\"; 3 means \"Option 3\"; 4 means \"Option 4\".",
+     "instrument_says": "\"In each task you will be given a choice of 4 or 24 tariffs.\" It does not show the on-screen option labels, their order, which tariffs from Table E2 appeared in each task, or how the choice was coded."
+    }
+   ]
+  },
+  "usage": {
+   "input": 52911,
+   "output": 943
+  },
+  "cost_usd": 0.0576,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The instructions preamble and every tariff price, ceiling and option set in the 48 conditions match Appendix D and Table E2, but the task screens and the outcome question wording are not in the instrument supplied and could not be checked.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-12 (Salient), first screen",
+     "rendered_quote": "How many 1s are in this table?\n(a grid of 0s and 1s)\nAnswer\nButton: \"Submit the answer and move to the next table\"",
+     "instrument_says": "Not checkable: Appendix D describes a counting exercise for DEA treatments but does not give the on-screen wording or button text."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All 48 conditions, task screens",
+     "rendered_quote": "You will be asked to select how many units to buy in a follow up screen",
+     "instrument_says": "Not checkable: the supplied files do not show the task screens, including this line, the button labels (\"Keep your tariff\", \"See all 4 tariffs\", \"Keep default tariff and go ahead\", \"Choose among 4 tariffs task\", \"Use search engine\") or \"Your default tariff is in bold.\""
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Outcome 1",
+     "rendered_quote": "Select your preferred tariff and click OK when you are satisfied.",
+     "instrument_says": "Not checkable: this question wording does not appear in Appendix D or Table E2."
+    }
+   ]
+  },
+  "usage": {
+   "input": 188153,
+   "output": 2572
+  },
+  "cost_usd": 0.201,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

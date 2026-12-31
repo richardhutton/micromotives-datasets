@@ -1,0 +1,38 @@
+{
+ "recipe": "osf_tnzsa_e2_politicians_after",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "All 18 outcome questions were checked for wording, direction, labels and code ranges; the five vote labels and the slider ticks are visible only in the Experiment 1 PDF (assumed to carry over to Experiment 2), numeric export codes are not printed, and the conditions were not audited line by line because most are truncated or partly hidden.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "tasks 6-17 (feelings_after_* and claims_after_*)",
+     "rendered_quote": "Only return an integer from 0 to 100, nothing else.",
+     "instrument_says": "The Experiment 1 PDF shows sliders with ticks '0 10 20 30 40 50 60 70 80 90 100', and the thermometer text refers to '50 and 100 degrees'. Every observed code in all 12 outcomes is a multiple of 10, which suggests the slider may have snapped to 11 points, so the instruction would offer intermediate values respondents could not pick. The instrument text does not show the step or snap setting, so this cannot be confirmed."
+    }
+   ]
+  },
+  "usage": {
+   "input": 202338,
+   "output": 1954
+  },
+  "cost_usd": 0.2121,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked the 60 condition texts shown (8 of the 68 were not provided) and all 18 outcome texts, mainly against the Experiment 2 instrument, with the 1–5 voting labels checked against the Experiment 1 survey PDF, and found no reportable discrepancies.",
+   "findings": []
+  },
+  "usage": {
+   "input": 365145,
+   "output": 3587
+  },
+  "cost_usd": 0.3831,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ }
+}

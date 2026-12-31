@@ -1,0 +1,43 @@
+{
+ "recipe": "d4zua",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 32 condition texts and 8 outcome texts could be checked against the instrument's cover screen, email exchange and four rating items; only presentation such as the email's visual layout is not verifiable from the document.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "high",
+     "where": "All 32 conditions (both genders, both hours arms, all performance levels), between the performance sentence and \"Let me know...\"",
+     "rendered_quote": "of employees in similar positions. Let me know if you have any additional questions.",
+     "instrument_says": "\"...consistently performed in the top [1, 5, 10, 20, 30, 40, 50, 60]% of employees in similar positions. [She/He] is organized and works comfortably under pressure. Let me know if you have any additional questions.\" The sentence \"He/She is organized and works comfortably under pressure.\" is missing from every rendered email."
+    }
+   ]
+  },
+  "usage": {
+   "input": 24259,
+   "output": 747
+  },
+  "cost_usd": 0.056
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The instrument (a proposal-stage description) let me check all four question wordings, their 1-7 direction and endpoint labels, and the 6 of 16 conditions displayed per rendered outcome, but not the other 10 conditions or the data file's own value labels.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Reference email in every displayed condition, tasks 0-3, both Ms. and Mr. Morgan (between the performance sentence and the closing sentence)",
+     "rendered_quote": "Ms. Morgan consistently performed in the top 40% of employees in similar positions. Let me know if you have any additional questions.",
+     "instrument_says": "\"In looking at the data, [Ms./Mr.] Morgan consistently performed in the top [1, 5, 10, 20, 30, 40, 50, 60]% of employees in similar positions. [She/He] is organized and works comfortably under pressure. Let me know if you have any additional questions.\""
+    }
+   ]
+  },
+  "usage": {
+   "input": 33281,
+   "output": 747
+  },
+  "cost_usd": 0.074
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "recipe": "researchbox809_study3",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 2 condition and 9 outcome texts were checked against the instrument, except the piped ${e://Field/price} wording in both arms, whose values the instrument text does not define; the commitment and impact items also show no scale labels, and nothing contradicts those used.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Condition 1 (schedule: periodic), pledging statement and reminder",
+     "rendered_quote": "donate $500,000 every month in 2024",
+     "instrument_says": "Only the placeholder \"We pledge to ${e://Field/price} to support wildlife and environmental conservation.\" appears; the arm's value for price is not given."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Condition 2 (schedule: aggregate), pledging statement and reminder",
+     "rendered_quote": "make a total donation of $6 million in 2024",
+     "instrument_says": "Only the placeholder \"We pledge to ${e://Field/price} to support wildlife and environmental conservation.\" appears; the arm's value for price is not given."
+    }
+   ]
+  },
+  "usage": {
+   "input": 3701,
+   "output": 757
+  },
+  "cost_usd": 0.0075,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The wording and 1-7 end labels of admire, favor and positive could be checked and match the instrument (tasks 0-2), while the six commitment and impact outcomes (tasks 3-8) could be checked for stem and item wording only, because no response options or scale labels are shown for them.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "tasks 3-5 (commit_1, commit_2, commit_3)",
+     "rendered_quote": "Only return an integer from 1 to 7 where 1 means \"Not at all\" and 7 means \"Very much\", nothing else.",
+     "instrument_says": "[commit] shows only the stem \"how much would ${e://Field/brand}'s actions show genuine _________?\" and the items \"commitment\", \"dedication\", \"devotion\"; it shows no scale points, end labels or code direction, so the coding is not checkable."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "tasks 6-8 (impact_1, impact_2, impact_3)",
+     "rendered_quote": "Only return an integer from 1 to 7 where 1 means \"Not at all\" and 7 means \"Very much\", nothing else.",
+     "instrument_says": "[impact] shows only the stem \"${e://Field/brand}'s donation would _________.\" and the items \"make a positive difference\", \"make a meaningful difference\", \"have great impact\"; it shows no scale points, end labels or code direction, so the coding is not checkable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 8542,
+   "output": 875
+  },
+  "cost_usd": 0.0129,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "recipe": "7tzpe",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The intro, both case-study instruction screens, all 16 patient vignettes and all 15 outcome texts could be checked against the instrument and match it; only the two disease-description blocks could not be checked.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Conditions 9-16, disease-description block",
+     "rendered_quote": "Condition/Disease: Type II Diabetes Mellitus\nDiagnosis: Fasting plasma glucose level ≥7.0 mmol/l (126 mg/dl); Plasma ≥ 11.1 mmol/l (200 mg/dL) 2 hours after a glucose tolerance test\nSymptoms: Frequent urination; increased thirst and hunger; blurred vision\nPrecondition: Impaired glucose tolerance or impaired fasting glucose\nComplications: Diabetes is a risk factor for stroke, cardiovascular disease, neuropathy, and kidney failure",
+     "instrument_says": "Not checkable: the programming note says \"please display description of disease and instructions on separate screens\", but the provided instrument does not include the text of the diabetes description."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Conditions 1-8, disease-description block",
+     "rendered_quote": "Condition/Disease: Non-Hodgkin Lymphoma\nClassification of a variety of blood cancers\nDescription: Overproduction of abnormal lymphocytes (white blood cells)\nSymptoms: Swollen lymph nodes; abdominal pain or swelling; fatigue; fever/night sweats; chest pains\nDiagnosis: Examination of lymph nodes; Imaging tests: x-ray, CT scan, MRI scan, or ultrasound; Biopsy of lymph node tissue or bone marrow",
+     "instrument_says": "Not checkable: the programming note says \"please display description of disease and instructions on separate screens\", but the provided instrument does not include the text of the lymphoma description."
+    }
+   ]
+  },
+  "usage": {
+   "input": 24577,
+   "output": 1214
+  },
+  "cost_usd": 0.0613
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All 15 outcomes' wording, code direction, labels and ranges could be checked against the instrument and no coding errors were found, but the disease-description blocks shown in the conditions are not printed in the instrument, and only 6 of the 16 conditions were shown per outcome.",
+   "findings": []
+  },
+  "usage": {
+   "input": 73366,
+   "output": 993
+  },
+  "cost_usd": 0.1567
+ }
+}

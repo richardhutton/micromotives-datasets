@@ -1,0 +1,57 @@
+{
+ "recipe": "35M5CV_sky",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Only the Leaver/Remainer question in Conditions 3 and 4 could be checked (against rl3); the party-identity question and all 20 outcome items with their 1–5 scale do not appear in the supplied BBC and lodger scripts.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "medium",
+     "where": "Conditions 3 and 4",
+     "rendered_quote": "do you think of yourself as a Leaver, a Remainer, or neither a Leaver or Remainer?",
+     "instrument_says": "rl3 reads \"do you think of yourself as:\" followed by the options \"A Leaver\", \"A Remainer\", \"Neither a Leaver nor a Remainer\", \"Don’t know\". The rendered text has \"or\" in place of \"nor a\", adds a joining \"or\", and leaves out the \"Don’t know\" option."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1 and 2",
+     "rendered_quote": "Generally speaking, do you think of yourself as Labour, Conservative, Liberal Democrat or what?",
+     "instrument_says": "Not checkable: both scripts only call the stored variable partyid_2017 without giving its wording. rl2 is a different follow-up question, asked of those answering DK or None."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Outcomes 1–20",
+     "rendered_quote": "I have a lot in common with other supporters of the Conservative side",
+     "instrument_says": "Not checkable: neither script contains this item or the other identity items (feeling connected, saying \"we\", criticism as insult, praise feeling good), or a 1–5 agree–disagree scale."
+    }
+   ]
+  },
+  "usage": {
+   "input": 34780,
+   "output": 1259
+  },
+  "cost_usd": 0.0822
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "None of the 20 rendered outcomes' item wording, 1-5 direction, labels or missing codes could be checked, because neither supplied script (BBC Correspondent, Lodger) contains these identity items.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "All 20 outcomes (tasks 0-4 for Remainer, Leaver, Conservative and Labour; columns EArefR1-5, EArefL1-5, EApidC1-5, EApidLa1-5)",
+     "rendered_quote": "Only return an integer from 1 to 5 where 1 means \"Strongly disagree\", 3 means \"Neither agree nor disagree\", and 5 means \"Strongly agree\", nothing else.",
+     "instrument_says": "Not checkable: the supplied scripts show partyid_2017 (by name only), rl2, rl3, rl4, the conjoint attribute lists and QPAIR1-QPAIR5, but no EAref or EApid items, no agree-disagree scale and no code 99. The data file's coding direction and labels need the questionnaire that fielded these items."
+    }
+   ]
+  },
+  "usage": {
+   "input": 38707,
+   "output": 995
+  },
+  "cost_usd": 0.0874
+ }
+}

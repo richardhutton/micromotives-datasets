@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox108_study1_india",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Both condition texts and the outcome's question wording and \"Rupee\" label could be checked word-for-word and match the instrument, but the slider widget and the 0 to 50000 range are not shown in the instrument as provided (and nothing there contradicts them).",
+   "findings": []
+  },
+  "usage": {
+   "input": 2340,
+   "output": 374
+  },
+  "cost_usd": 0.0042,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The question stem, the \"Rupee\" label and both condition texts match the instrument, but the export does not show the response control or its numeric limits, so the slider and the 0-50000 range could not be checked.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "task 0 (wtp), answer instruction and scale bounds",
+     "rendered_quote": "Answer on the slider labelled \"Rupee\". Only return an integer from 0 to 50000, nothing else.",
+     "instrument_says": "\"[Q5] How much would be willing to pay for a Laplet?\" followed only by \"- Rupee\"; no slider type, minimum or maximum is shown."
+    }
+   ]
+  },
+  "usage": {
+   "input": 401108,
+   "output": 499
+  },
+  "cost_usd": 0.4036,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ }
+}

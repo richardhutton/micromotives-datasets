@@ -1,0 +1,53 @@
+{
+ "recipe": "researchbox547_study3",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "Option labels, their listed order in both menu-order versions and the question wording could be checked against the Study 3 instrument (no option or order mismatch found), but the numeric export codes behind the per-arm recode and the piped share text could not.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Study 3 outcome cfs, all four renderings; per_arm_item_overrides for menu_order unhealthyFirst (5→1 … 4→8)",
+     "rendered_quote": "1 means \"Cheeseburger w/ fries\"; 2 means \"Cheesesteak sandwich w/ tater tots\"; 3 means \"Crispy chicken wrap w/ onion rings\"; 4 means \"Fish & chips w/ tartar sauce\"; 5 means \"Grilled chicken sandwich w/ roasted baby carrots\"",
+     "instrument_says": "[CFS_5-8u_ufirst] lists the labels in this order but shows no numeric values. The recode is right only if the data file codes the healthy items 1-4 and the unhealthy items 5-8 in both versions. The variable names (CFS_1-4H_hfirst, CFS_5-8u_ufirst) suggest this but do not establish it."
+    }
+   ]
+  },
+  "usage": {
+   "input": 64137,
+   "output": 1838
+  },
+  "cost_usd": 0.0733,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All static wording in the 8 conditions and 4 outcomes, including option order, could be checked against the Study 3 QSF and PDF, but piped values, arm-to-screen routing, page flow and image content could not be verified.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All conditions (\"You then order for yourself\" line) and all four outcomes",
+     "rendered_quote": "knowing that you WILL share your meal with / knowing that you will NOT share your meal with",
+     "instrument_says": "The instrument has only the placeholder \"knowing that you ${e://Field/shareText} share your meal with ${e://Field/name}\" and does not give the values of shareText, so the fills \"WILL\" and \"will NOT\" are not checkable."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1, 3, 5, 7 (\"entree screen\") and 2, 4, 6, 8 (\"entrees screen\")",
+     "rendered_quote": "The entree screen has lots of options:",
+     "instrument_says": "The instrument contains both \"[Q40] The entree screen has lots of options:\" and \"[Q22] The entrees screen has lots of options:\" but does not show which menu-order arm saw which, so the assignment is not checkable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 63894,
+   "output": 2540
+  },
+  "cost_usd": 0.0766,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

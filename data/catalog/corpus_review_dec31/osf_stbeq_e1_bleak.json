@@ -1,0 +1,64 @@
+{
+ "recipe": "osf_stbeq_e1_bleak",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 2 condition texts and 4 outcome texts could be checked against the instrument text (CB_Stat, CC_Stat and the CB_/CC_ rating items); page layout and whether a lead-in was shared across items are not shown.",
+   "findings": [
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "Outcome 1",
+     "rendered_quote": "Would you think that:",
+     "instrument_says": "[CC_ProE] and [CB_ProE] read only \"This individual is committed to pro-environmental causes\". The lead-in \"Would you think that:\" appears on the judgmental items ([CC_Judg], [CB_Judg]), not on this one."
+    },
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "Outcome 2",
+     "rendered_quote": "Would you think that:",
+     "instrument_says": "[CC_Frdl] and [CB_Frdl] read only \"This individual is friendly\". The lead-in \"Would you think that:\" appears on the judgmental items ([CC_Judg], [CB_Judg]), not on this one."
+    },
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "Outcome 4",
+     "rendered_quote": "Would you think that:",
+     "instrument_says": "[CC_Lkbl] and [CB_Lkbl] read only \"This individual is likeable\". The lead-in \"Would you think that:\" appears on the judgmental items ([CC_Judg], [CB_Judg]), not on this one."
+    }
+   ]
+  },
+  "usage": {
+   "input": 128856,
+   "output": 1042
+  },
+  "cost_usd": 0.2681
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The stems, endpoint labels, code order as listed and both condition texts could be checked against the CC_/CB_ items, but the instrument text shows no numeric export values, so the underlying data-file coding is not checkable beyond the listed choice order.",
+   "findings": [
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "tasks 1-3 (likeable, friendly, committed)",
+     "rendered_quote": "Would you think that:",
+     "instrument_says": "CC_Lkbl/CB_Lkbl, CC_Frdl/CB_Frdl and CC_ProE/CB_ProE show only \"This individual is likeable\", \"This individual is friendly\" and \"This individual is committed to pro-environmental causes\"; \"Would you think that:\" appears on CC_Judg/CB_Judg."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "tasks 0-3, intermediate points 2-5",
+     "rendered_quote": "1 means \"Not at all\" and 6 means \"Extremely judgmental\"",
+     "instrument_says": "All six points are labelled, in this listed order: \"Not at all\", \"Quite judgmental\", \"Slightly judgmental\", \"Somewhat judgmental\", \"Very judgmental\", \"Extremely judgmental\" (same pattern for likeable, friendly and committed). Code 2 is therefore \"Quite ...\", placed below \"Slightly ...\", which the endpoint-only rendering does not show."
+    }
+   ]
+  },
+  "usage": {
+   "input": 130201,
+   "output": 1392
+  },
+  "cost_usd": 0.2743
+ }
+}

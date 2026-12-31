@@ -1,0 +1,64 @@
+{
+ "recipe": "manylabs1_category_scales",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Only the two end labels of each scale could be checked, against the paper's prose description; the supplement and manuscript do not reproduce the fielded question or the intermediate options.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "Condition 1 (scale: low), first option; also the end label in Outcome 1",
+     "rendered_quote": "Up to a half hour",
+     "instrument_says": "The manuscript quotes the low-frequency scale as ranging from \"up to half an hour\" to \"more than two and a half hours\". This is its description of the original demonstration, not a copy of the replication screen."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Condition 1 (scale: low), intermediate options",
+     "rendered_quote": "\"Half an hour to an hour\"; \"One to one and a half hours\"; \"One and a half to two hours\"; \"Two to two and a half hours\"",
+     "instrument_says": "Not checkable: only the end points of the low-frequency scale are given, so the intermediate labels, their order and the number of options cannot be verified."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Condition 2 (scale: high), intermediate options",
+     "rendered_quote": "\"Two and a half to three hours\"; \"Three to three and a half hours\"; \"Three and a half to four hours\"; \"Four to four and a half hours\"",
+     "instrument_says": "Not checkable: only the end points \"up to two and a half hours\" and \"more than four and a half hours\" are given, so the intermediate labels, their order and the number of options cannot be verified."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Outcomes 1 and 2, question stem",
+     "rendered_quote": "How much television do you watch per day?",
+     "instrument_says": "Not checkable: the manuscript only paraphrases it (\"participants were asked how much TV they watch daily\") and does not give the exact fielded wording."
+    }
+   ]
+  },
+  "usage": {
+   "input": 34348,
+   "output": 1081
+  },
+  "cost_usd": 0.0795
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "Only the question's topic and the two end categories of each arm could be checked (against the manuscript's description of the low and high scales); the supplied materials do not print the fielded item, its four middle options or the data-file value codes.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "task 0, both arms (codes 2-5 and the 1-to-6 value coding)",
+     "rendered_quote": "\"Half an hour to an hour\"; \"One to one and a half hours\"; \"One and a half to two hours\"; \"Two to two and a half hours\" / \"Two and a half to three hours\"; \"Three to three and a half hours\"; \"Three and a half to four hours\"; \"Four to four and a half hours\"",
+     "instrument_says": "Only the ranges are given: a low-frequency scale from \"up to half an hour\" to \"more than two and a half hours\" and a high-frequency scale from \"up to two and a half hours\" to \"more than four and a half hours\"; the middle categories and numeric codes are not shown."
+    }
+   ]
+  },
+  "usage": {
+   "input": 34769,
+   "output": 917
+  },
+  "cost_usd": 0.0787
+ }
+}

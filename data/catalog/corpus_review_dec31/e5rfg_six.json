@@ -1,0 +1,43 @@
+{
+ "recipe": "e5rfg_six",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 4 condition texts (Modules 7–10) and all 19 outcome texts could be compared with the instrument; only the option letters and bullet marks could not be verified from the extracted file.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Certainty-equivalent blocks in Conditions 1–4 and Outcomes 9–16 and 19",
+     "rendered_quote": "E. You have a 50% chance of winning $500 and a 50% chance of winning $1500\nF. You will be given some unknown amount of money",
+     "instrument_says": "The extracted text shows these two lines without letter labels (\"You have a 50% chance of winning $500...\" / \"You will be given some unknown amount of money\"), although the question and rules refer to \"option E\" and \"option F\"; the same applies to the other G–N labels. The labels are consistent with those references and may be Word auto-numbering lost in extraction, so whether they were displayed (and whether the choice options, rendered without letters, also had them) cannot be confirmed."
+    }
+   ]
+  },
+  "usage": {
+   "input": 24917,
+   "output": 1584
+  },
+  "cost_usd": 0.0657
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All 20 rendered outcomes could be checked for wording, option order, numeric ranges and whether observed codes fall within range (no discrepancies found in the text shown, though the condition blocks are truncated), but the instrument prints no numeric codes for the single-punch items.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "M7D1, M7D2, M7D3, M8D1, M8D2, M8D6, M9D1, M9D2, M10D1, M10D2, M10D6",
+     "rendered_quote": "1 means \"not winning or losing any money\"; 2 means \"a 50% chance of losing $500 and a 50% chance of winning $600\".",
+     "instrument_says": "Options are listed unnumbered under \"SINGLE PUNCH ANSWER\", in the same order as rendered. No data-file code values are printed, so the code-to-option mapping is not checkable from the instrument, including for items where display order was randomized."
+    }
+   ]
+  },
+  "usage": {
+   "input": 119153,
+   "output": 1501
+  },
+  "cost_usd": 0.2533
+ }
+}

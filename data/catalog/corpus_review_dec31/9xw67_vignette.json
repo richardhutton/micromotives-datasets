@@ -1,0 +1,56 @@
+{
+ "recipe": "9xw67_vignette",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Only the probation-officer-plus-algorithm, judge-accepts vignette (Condition 3) and the four questions could be checked, against a proposal document's example; the other six vignette wordings are not shown in it.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "Condition 3; the same phrase also appears in Conditions 1, 2, 4, 5, 6 and 7",
+     "rendered_quote": "Based on the defendant's otherwise clean criminal history",
+     "instrument_says": "\"Based on the defendant's past criminal history\". The words \"otherwise clean\" are not in the instrument. The example is from a proposal, so the fielded wording should be confirmed."
+    },
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Condition 3; \"a probation officer\" also appears in Conditions 4, 6 and 7",
+     "rendered_quote": "a probation officer along with a computer algorithm",
+     "instrument_says": "\"a County Probation Officer along with a computer algorithm\""
+    },
+    {
+     "kind": "added_words",
+     "severity": "medium",
+     "where": "Condition 3, judge's decision sentence",
+     "rendered_quote": "A judge accepted the recommendation of the probation officer and the computer algorithm designed by computer scientists and criminal justice experts, and granted the defendant the recommended period of probation.",
+     "instrument_says": "\"A judge accepted the recommendation and granted the defendant the recommended period of probation.\""
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1, 2, 4, 5, 6 and 7",
+     "rendered_quote": "A judge disagreed with the recommendation of the probation officer and granted the defendant a period of probation.",
+     "instrument_says": "Not checkable: the instrument describes the seven scenarios in summary but gives verbatim text only for the probation-officer-plus-algorithm, judge-accepts example. The control, single-adviser and judge-disagrees wordings, including \"Despite\" and \"recommended imprisonment\", are not shown."
+    }
+   ]
+  },
+  "usage": {
+   "input": 13670,
+   "output": 1577
+  },
+  "cost_usd": 0.0431
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All four outcomes' question stems, 1-10 direction, end labels and code ranges could be checked against the instrument's example vignette items and found consistent; the instrument is a proposal showing only one example vignette and not the data file, so the other arms' wording and the stored data coding could not be independently verified.",
+   "findings": []
+  },
+  "usage": {
+   "input": 17501,
+   "output": 922
+  },
+  "cost_usd": 0.0442
+ }
+}

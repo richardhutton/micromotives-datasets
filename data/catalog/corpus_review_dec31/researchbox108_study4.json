@@ -1,0 +1,45 @@
+{
+ "recipe": "researchbox108_study4",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All four rendered texts (2 conditions, 2 outcomes) were checked against the headphone items (impt and relv) and match the version listing \"Top Rated\" first, including wording, scale range and end labels; the instrument also has a reversed-order version that none of these texts renders.",
+   "findings": []
+  },
+  "usage": {
+   "input": 73825,
+   "output": 458
+  },
+  "cost_usd": 0.0761,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "Both rendered questions, their 6-point scales and end labels could be checked against the instrument's Top Rated-first versions, but not which fielded version each row came from or how the data file codes the reversed versions.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "task 0 (impt), code direction and condition",
+     "rendered_quote": "1 means \"Definitely \"Top Rated\"\" and 6 means \"Definitely \"Best Seller\"\"",
+     "instrument_says": "There are two [impt] versions. One runs from Definitely \"Top Rated\" to Definitely \"Best Seller\", as rendered. The other says \"labeled \"Best Seller\" and some that are labeled \"Top Rated.\"\" and runs from Definitely \"Best Seller\" (first) to Definitely \"Top Rated\" (last). All rows are shown only the Top Rated-first wording with an identity recode. It is not checkable whether rows from the reversed version are included, or were reverse-coded in the data file."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "task 1 (relv), code direction",
+     "rendered_quote": "1 means \"Definitely that they are \"Top Rated\"\" and 6 means \"Definitely that they are \"Best Seller\"\"",
+     "instrument_says": "There are two [relv] versions. One runs from Definitely that they are \"Best Seller\" (first) to Definitely that they are \"Top Rated\" (last), and the other runs the opposite way, as rendered. The instrument does not show how the data file codes or combines them, so it is not checkable whether every row's code 1 means \"Top Rated\"."
+    }
+   ]
+  },
+  "usage": {
+   "input": 74216,
+   "output": 1272
+  },
+  "cost_usd": 0.0806,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ }
+}

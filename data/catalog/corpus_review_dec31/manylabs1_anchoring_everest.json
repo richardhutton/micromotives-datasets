@@ -1,0 +1,64 @@
+{
+ "recipe": "manylabs1_anchoring_everest",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Almost none of the rendered wording could be checked: the two papers describe the Everest anchoring task and metric conversion but do not reproduce the fielded preamble, anchor sentences, anchor values, question or answer-box labels.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-4, preamble",
+     "rendered_quote": "We are interested in people's beliefs about the world around them. If you do not know the correct answer, just give your best guess.",
+     "instrument_says": "Not checkable: the provided files do not reproduce any preamble for the anchoring task."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1 and 2 (high anchor)",
+     "rendered_quote": "Mount Everest is shorter than 13,900 meters. / Mount Everest is shorter than 45,500 feet.",
+     "instrument_says": "Not checkable: the files give neither the sentence wording nor the anchor values. They say only that for countries using the metric system \"we converted anchors to metric units and rounded them.\""
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 3 and 4 (low anchor)",
+     "rendered_quote": "Mount Everest is taller than 2,000 feet. / Mount Everest is taller than 600 meters.",
+     "instrument_says": "Not checkable: the files give neither the sentence wording nor the anchor values."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Outcomes 1 and 2",
+     "rendered_quote": "How tall do you think Mount Everest is? (The answer box was labelled \"feet\".) / (The answer box was labelled \"meters\".)",
+     "instrument_says": "Not checkable: the files mention estimating \"height of Mt. Everest\" and metric conversion, but give no question wording or answer-box labels."
+    }
+   ]
+  },
+  "usage": {
+   "input": 34455,
+   "output": 996
+  },
+  "cost_usd": 0.0789
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "Only partly checkable: the materials support open numeric estimates of Mt. Everest's height, collected in feet or metric units after a low or high anchor, but do not reproduce the item wording, answer-box labels, anchor figures or any permitted range; no code-order, label or recode error was found.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Both Everest outcomes (feet, 0-100000; meters, 0-30000): question text and answer instruction",
+     "rendered_quote": "Only return an integer from 0 to 100000, nothing else. / Only return an integer from 0 to 30000, nothing else.",
+     "instrument_says": "No item wording or entry limits are shown. It describes \"open response data\" for \"the height of Mt. Everest\", with out-of-anchor responses set to missing only at analysis (\"all responses outside of the anchor end points will be converted to missing data\"), so whether the fielded answer box had these bounds is not checkable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 47129,
+   "output": 1083
+  },
+  "cost_usd": 0.1051
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox482_study2_accuracy",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "All three outcomes' wording, endpoint labels, direction and code ranges could be checked against the instrument's option lists and are consistent, though the displayed conditions are truncated (so their later text was not checked) and the instrument excerpt does not show the data file's underlying numeric coding.",
+   "findings": []
+  },
+  "usage": {
+   "input": 19393,
+   "output": 578
+  },
+  "cost_usd": 0.0223,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked the fixed wording, estimate arms, pre-outcome questions and all three outcomes in the 60 shown conditions (of 599) and found no mismatches, but the per-order delivery times come from loop fields not included in the instrument and the other 539 conditions were not shown.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All shown conditions, per-order lines (time_01 to time_20)",
+     "rendered_quote": "The delivery took 49 minutes.",
+     "instrument_says": "The instrument gives only the piped template \"The delivery took ${lm://Field/1} minutes.\" and not the loop-and-merge values, so the delivery times are not checkable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 86626,
+   "output": 1165
+  },
+  "cost_usd": 0.0925,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

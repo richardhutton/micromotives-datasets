@@ -1,0 +1,74 @@
+{
+ "recipe": "sd7cf",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "Both rendered outcomes (Q1, Q2) could be checked for direction, range and labels against the instrument, but only 6 of the 12 listed conditions were visible for each, and the data file was not available to confirm the stored codes.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "task 0 (Q1), answer instruction",
+     "rendered_quote": "Only return an integer from 1 to 7 where 1 means \"oppose very strongly\" and 7 means \"support very strongly\", nothing else.",
+     "instrument_says": "Q1 labels three points: \"Oppose very strongly\" (1), \"Not sure\" (4, the midpoint) and \"Support very strongly\" (7). The midpoint label \"Not sure\" is not rendered, although 569 rows hold code 4."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "medium",
+     "where": "tasks 0 and 1, condition 2 of 12 (T1 alone)",
+     "rendered_quote": "You were shown a series of short newspaper articles on screen, each for twenty seconds, and then asked for your view of the Patriot Act. [...] That article said nothing further, and it was the only news article you were shown.",
+     "instrument_says": "For XTESS114=1-3: \"we will display a short newspaper article for 20 seconds\", followed by a \"+\" cross image for 80 seconds, then Q1 to Q7. A single article was shown, not a series."
+    }
+   ]
+  },
+  "usage": {
+   "input": 12313,
+   "output": 1265
+  },
+  "cost_usd": 0.0186,
+  "batch": "msgbatch_015LLXXdgANXAqYM8qLH8XD2"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 12 condition texts and both outcome texts could be checked against the instrument's article wording, arm design and Q1–Q2 scales; actual screen layout can be judged only from the questionnaire's description.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "Conditions 1, 5 and 9 (position: alone)",
+     "rendered_quote": "You were shown a series of short newspaper articles on screen, each for twenty seconds",
+     "instrument_says": "XTESS114 = 1–3 saw only one article: \"In this survey we will display a short newspaper article for 20 seconds.\" The \"7 short newspaper articles\" introduction applies only to XTESS114 = 4–12. The same conditions go on to say \"It was the only news article you were shown\"."
+    },
+    {
+     "kind": "omission",
+     "severity": "high",
+     "where": "Conditions 1, 5 and 9 (position: alone)",
+     "rendered_quote": "It was the only news article you were shown.",
+     "instrument_says": "In XTESS114 = 1–3, the article was followed by a \"+\" image for 80 seconds before Q1: \"after 20 seconds, the cross image will be displayed for 80 seconds\". Respondents were told: \"It is critical that you look at the image while it is on the screen. Please do not look at anything else.\""
+    },
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Conditions 2–4, 6–8 and 10–12",
+     "rendered_quote": "followed by six unrelated news stories",
+     "instrument_says": "Respondents read six full articles (D1–D6: red panda cubs, diabetes and dementia, Facebook/Yahoo, Virgin Galactic, Avatar sequels, \"parent trigger\" laws), each for 20 seconds. None of their text is rendered; conditions 10–12 give only topic summaries, and conditions 2–4 and 6–8 give no topics."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Outcome 1",
+     "rendered_quote": "1 means \"oppose very strongly\" and 7 means \"support very strongly\"",
+     "instrument_says": "Q1 also labels the midpoint, 4, as \"Not sure\"."
+    }
+   ]
+  },
+  "usage": {
+   "input": 12152,
+   "output": 1689
+  },
+  "cost_usd": 0.0206,
+  "batch": "msgbatch_015LLXXdgANXAqYM8qLH8XD2"
+ }
+}

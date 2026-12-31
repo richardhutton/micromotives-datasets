@@ -1,0 +1,46 @@
+{
+ "recipe": "reshare_856403_operator",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked the wording of all 36 condition texts and the one outcome against the questionnaire, including every share, seller-location and operator combination; only the scenario images could not be checked.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-36, offer description",
+     "rendered_quote": "If you participate:",
+     "instrument_says": "The offer screen also showed images by scenario ('[SHOW IMAGE FOR SCENARIO 1,2 AND 3]' through '[SHOW IMAGE FOR SCENARIO 3,6 AND 9]'). The rendered texts do not include or mention them. Apart from the 25%, 50% and 75% labels, the image content is not in the instrument, so it is not checkable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 34178,
+   "output": 1045
+  },
+  "cost_usd": 0.0394,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The question wording and the three option labels of the single outcome (q3) match the instrument, but the numeric coding behind the 1-3 codes is not shown, and only 6 of the 36 conditions were displayed.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "high",
+     "where": "task 0 (q3), code mapping and identity response_recode",
+     "rendered_quote": "1 means \"Less likely\", 2 means \"No difference\", and 3 means \"More likely\"",
+     "instrument_says": "Q3 lists \"More likely\", \"Less likely\", \"No difference\" in that order and prints no numeric codes. If the data file follows this listing order (1 = More likely, 2 = Less likely, 3 = No difference), the identity recode (1:1, 2:2, 3:3) mislabels all three codes. Verify against the data file's value labels."
+    }
+   ]
+  },
+  "usage": {
+   "input": 25745,
+   "output": 1004
+  },
+  "cost_usd": 0.0308,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

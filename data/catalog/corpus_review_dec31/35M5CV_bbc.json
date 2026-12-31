@@ -1,0 +1,35 @@
+{
+ "recipe": "35M5CV_bbc",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I could check the 60 condition texts shown (of 8,175 distinct) and the single outcome text against the instrument's intro wording, attribute lists and table layout, and found no reportable discrepancies; the other 8,115 conditions were not shown and are unchecked.",
+   "findings": []
+  },
+  "usage": {
+   "input": 43927,
+   "output": 1001
+  },
+  "cost_usd": 0.0979
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The question stem could be checked word for word for all five tasks, but the meaning of the stored codes 1 and 2 (and so the option labels and code distributions) could not be verified, because the instrument codes these questions by applicant name.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "high",
+     "where": "QPAIR1–QPAIR5 (tasks 0–4): option labels and response_recode 1→1, 2→2",
+     "rendered_quote": "1 means the applicant listed first above; 2 means the applicant listed second above.",
+     "instrument_says": "The answer options are applicant names with codes 1–11, shown only for the two names in the pair (e.g. \"<1 if name_seen1_t1==1 or name_seen2_t1==1> James\" through \"<11 if name_seen1_t1==11 or name_seen2_t1==11> Jenny\"). It shows no 1/2 coding by position, so it does not say whether a data-file 1 means the first table column (name_seen1), the first answer option in name-list order, or something else. Check this against the data file's value labels or the chosen-name variable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 25741,
+   "output": 1212
+  },
+  "cost_usd": 0.0636
+ }
+}

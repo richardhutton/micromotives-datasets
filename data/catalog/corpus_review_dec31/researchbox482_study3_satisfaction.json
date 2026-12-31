@@ -1,0 +1,45 @@
+{
+ "recipe": "researchbox482_study3_satisfaction",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The instructions, per-order sentence templates, transition text and all five outcome questions match the instrument in the 60 of 479 conditions shown, but the piped estimates, delivery times and their pairing could not be checked, and the other 419 conditions were not shown.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All shown conditions, estimate sentence in every order line (range and point arms)",
+     "rendered_quote": "\"Your food will arrive in 26-46 minutes.\"",
+     "instrument_says": "The instrument has only piped fields, \"Your food will arrive in ${e://Field/PredictionText45}.\" (likewise PredictionText36 to PredictionText55). It gives no values, so neither the range estimates (26-46 to 45-65) nor the point estimates (36 to 55) can be checked."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All shown conditions, delivery times and their pairing with estimates",
+     "rendered_quote": "\"Your food will arrive in 26-46 minutes.\" The delivery took 28 minutes.",
+     "instrument_says": "The instrument shows \"The delivery took ${lm://Field/1} minutes.\" with no loop values and no record here of which delivery time followed which estimate, so neither the times nor the pairing can be checked."
+    }
+   ]
+  },
+  "usage": {
+   "input": 79814,
+   "output": 1233
+  },
+  "cost_usd": 0.086,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All five outcome questions, their 1-7 codes, end labels and row counts (479 each) were checkable against the instrument, but only 6 of the 479 conditions were shown, each truncated partway through the order list, so the remaining condition text was not checked.",
+   "findings": []
+  },
+  "usage": {
+   "input": 32557,
+   "output": 431
+  },
+  "cost_usd": 0.0347,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

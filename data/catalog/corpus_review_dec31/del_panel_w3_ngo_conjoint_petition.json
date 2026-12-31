@@ -1,0 +1,35 @@
+{
+ "recipe": "del_panel_w3_ngo_conjoint_petition",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked the 60 shown condition texts (of 7,032 distinct) and the one outcome text: the wording, attribute levels and option labels match the Wave 3 petition block, including its own \"sign a petition\" versus \"donate to\" wording, but the fielded table layout and row labels ($screen4_table and the like) are not in the instrument and could not be checked.",
+   "findings": []
+  },
+  "usage": {
+   "input": 177664,
+   "output": 840
+  },
+  "cost_usd": 0.3637
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I checked all three rendered questions, their option labels, coding, type and code counts against the Wave 3 petition module, but only the 6 sample conditions shown per task out of more than 3,000 distinct ones.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "ngo_petition, ngo_petition2, ngo_petition3 (tasks 0-2): rendered question vs. condition text",
+     "rendered_quote": "Which of the following NGOs/charities are you more likely to donate to?",
+     "instrument_says": "The rendering copies the instrument faithfully, but the instrument itself conflicts: each petition page first asks \"which if the following NGOs/charities you would you be more likely to sign a petition for if asked\" and then ends \"Which of the following NGOs/charities are you more likely to donate to?\". This is a source wording error to flag, not a coding error: A=1 and B=2 are correct."
+    }
+   ]
+  },
+  "usage": {
+   "input": 165848,
+   "output": 930
+  },
+  "cost_usd": 0.341
+ }
+}

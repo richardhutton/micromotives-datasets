@@ -1,0 +1,46 @@
+{
+ "recipe": "researchbox783_study7",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 2 condition texts and 3 outcome texts could be checked against the one presented order in the instrument, and their wording, numbers, scale ranges and end labels match; the other counterbalanced orders are not shown.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1 and 2 (table), Outcomes 2 and 3 (option and scale order)",
+     "rendered_quote": "Dave | 8 | 2\nJames | 16 | 4",
+     "instrument_says": "\"Employee names and rank information order counterbalanced; for simplicity, we present just one of the orders below.\" The rendered order may not be what every respondent saw, and the wording of the other orders is not provided."
+    }
+   ]
+  },
+  "usage": {
+   "input": 2849,
+   "output": 621
+  },
+  "cost_usd": 0.006,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All three outcome questions, their options and endpoint labels could be checked against the instrument and match; it prints codes for both 1-6 items but none for the Dave/James choice, and shows only one of the counterbalanced orders.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "tasks 0-2 (choice, eval_employee, eval_department); both conditions",
+     "rendered_quote": "1 means \"Dave\"; 2 means \"James\". / Dave | 8 | 2 James | 16 | 4",
+     "instrument_says": "\"Employee names and rank information order counterbalanced; for simplicity, we present just one of the orders below.\" It does not show whether the data codes are by name, position or team size, so it cannot be confirmed that every row's respondent saw Dave in the 8-person team, or that code 1 on the choice and employee-quality items means Dave for every row."
+    }
+   ]
+  },
+  "usage": {
+   "input": 4406,
+   "output": 847
+  },
+  "cost_usd": 0.0086,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

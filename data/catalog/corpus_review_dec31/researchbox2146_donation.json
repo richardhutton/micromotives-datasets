@@ -1,0 +1,53 @@
+{
+ "recipe": "researchbox2146_donation",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "The instrument confirms the wording and Yes/No order of the donation question (both currency versions) and the wording of all 19 rating statements, but it prints no response options for the ratings, so their codes, direction and labels could not be checked; only some of the stated conditions were displayed.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "tasks 1-19 (all r_* rating outcomes)",
+     "rendered_quote": "Only return an integer from 1 to 7 where 1 means \"Strongly Disagree\", 4 means \"Neither Disagree nor Agree\", and 7 means \"Strongly Agree\", nothing else.",
+     "instrument_says": "[Q67] and [Q43] say \"Please rate your agreement with the following statements.\" and list the statements, but show no scale points, labels or codes. The 7-point range, direction, endpoint labels and midpoint label are not checkable from this instrument."
+    }
+   ]
+  },
+  "usage": {
+   "input": 44339,
+   "output": 978
+  },
+  "cost_usd": 0.0492,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I could check the arm-specific treatment sentences, bonus and donation wording, rating statements and Yes/No order, but not the control_msg paragraph in any condition (piped field with no value supplied) or the 1–7 rating labels (not shown).",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Outcomes 1–19 (all rating items)",
+     "rendered_quote": "Please rate your agreement with the following statements. This message was convincing.",
+     "instrument_says": "The rating page ([Q43]/[Q67]) first says \"Here is the message you were shown while making your decisions:\" and re-displays only the message fields (${e://Field/treat_msg} and ${e://Field/control_msg}; control_msg alone in [Q67]), without the bonus paragraph. The outcomes drop this, so what \"This message\" refers to is not identified."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1–20, malaria/Against Malaria Foundation paragraph",
+     "rendered_quote": "Against Malaria Foundation works to prevent malaria by distributing bed nets to families in poor countries to protect them from being bitten by infected mosquitoes.",
+     "instrument_says": "The instrument shows only the placeholder ${e://Field/control_msg}, so the wording of this paragraph, including the opening \"Specifically, malaria is\" versus \"Malaria is\" in the control arm, is not checkable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 15892,
+   "output": 1240
+  },
+  "cost_usd": 0.0221,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "recipe": "researchbox4018_study1_3",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "The three bid questions and the POP question stem could be checked against the instrument, but the direction and appearance of the POP response options could not, because the instrument export lists them only as 1 to 5.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "task 3 (pop), both the debit card and cash renderings",
+     "rendered_quote": "(answered on a row of five faces, from a frowning face at 1 to a smiling face at 5)",
+     "instrument_says": "[thomas_POP1] \"How did you feel about spending ${e://Field/cond3}?\" lists only the options \"1\", \"2\", \"3\", \"4\", \"5\". It shows no faces or end labels, so it cannot confirm that 1 is the frowning face and 5 the smiling face."
+    }
+   ]
+  },
+  "usage": {
+   "input": 25605,
+   "output": 867
+  },
+  "cost_usd": 0.0299,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Nearly all rendered wording could be checked against Q38, Q113, Q15, bid_A to bid_C and thomas_POP1 and matched, but the values piped in by payment arm are not defined in the instrument file.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-4 and Outcomes 4-5: piped payment wording",
+     "rendered_quote": "(in cash) / $10 cash / with cash / spending cash; (via debit card) / $10 credit / with a debit card / spending via debit card",
+     "instrument_says": "Only placeholders are given: ${e://Field/payment3}, ${e://Field/payment2}, ${e://Field/cond} and ${e://Field/cond3}; the file does not show the value assigned to each arm."
+    }
+   ]
+  },
+  "usage": {
+   "input": 20810,
+   "output": 1272
+  },
+  "cost_usd": 0.0272,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "recipe": "zrwjp",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "Both rendered outcomes (Q5 and Q6) could be checked in full against the instrument: question wording, all 17 band labels, code order, endpoints and code ranges match, and no discrepancies were found.",
+   "findings": []
+  },
+  "usage": {
+   "input": 6729,
+   "output": 394
+  },
+  "cost_usd": 0.0087,
+  "batch": "msgbatch_015LLXXdgANXAqYM8qLH8XD2"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All four rendered texts (two conditions, two outcomes) could be checked against the questionnaire; both outcomes' wording, option order and labels match Q5 and Q6.",
+   "findings": [
+    {
+     "kind": "added_words",
+     "severity": "medium",
+     "where": "Conditions 1 and 2",
+     "rendered_quote": "You were asked how many hours you work each week, how many weeks you work each year, and how much you earn per year before taxes.",
+     "instrument_says": "This is a builders' paraphrase, not the fielded wording. Q3a: \"Please think about how many hours you work on average each week, and enter this number in the space below.\" Q3b: \"How many weeks do you work on average each year?\" Q3c: \"How much do you earn per year before taxes and other deductions? For example, if you earn $30,000 each year before taxes, please enter “30000” below.\""
+    },
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Conditions 1 and 2",
+     "rendered_quote": "name one task you dislike and would like to outsource",
+     "instrument_says": "Q4: \"If you could outsource one task that you dislike spending time doing that you are not already outsourcing to others, what task would this be? (E.g., household chores, shopping)?\" The rendering replaces this wording and drops the restriction \"that you are not already outsourcing to others\" and the examples."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 1 and 2",
+     "rendered_quote": "You were asked how many hours you work each week",
+     "instrument_says": "Before Q3a, respondents in both arms answered Q1, \"Taking all things together, how happy would you say you are?\", and Q2, the ladder question about \"the best possible life for you\". Neither appears in the condition texts."
+    }
+   ]
+  },
+  "usage": {
+   "input": 5353,
+   "output": 1232
+  },
+  "cost_usd": 0.0115,
+  "batch": "msgbatch_015LLXXdgANXAqYM8qLH8XD2"
+ }
+}

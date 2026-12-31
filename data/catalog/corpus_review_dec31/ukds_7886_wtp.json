@@ -1,0 +1,46 @@
+{
+ "recipe": "ukds_7886_wtp",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "The whole rendered question, its answer instruction and the shown scenario could be compared with the printed Section 2 and Q14a, though the data file's storage of write-in amounts and any cap on them are not checkable from the instrument.",
+   "findings": [
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "task 0 (wtp), answer instruction and scale 0-100",
+     "rendered_quote": "Only return a number from 0 to 100, with up to two decimals, nothing else.",
+     "instrument_says": "Q14a is a tick list (£0, £1.75, £3.00, £5.00, £8.50, £14.00, £25.00, £40.00, 'More than £40.00 please write in below the maximum amount you would be prepared to pay'). Only the last option takes a free amount, which must exceed £40, and no upper limit of 100 is stated. The instruction instead allows any value from 0 to 100, including amounts between the listed points."
+    }
+   ]
+  },
+  "usage": {
+   "input": 34042,
+   "output": 741
+  },
+  "cost_usd": 0.0377,
+  "batch": "msgbatch_015LLXXdgANXAqYM8qLH8XD2"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All of the single condition text and single outcome text could be checked against the printed questionnaire (Section 2 introduction and Question 14a).",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "Outcome 1, closing answer instruction",
+     "rendered_quote": "Only return a number from 0 to 100, with up to two decimals, nothing else.",
+     "instrument_says": "Question 14a sets no upper limit: \"More than £40.00 please write in below the maximum amount you would be prepared to pay: £\". A ceiling of 100 does not appear in the instrument."
+    }
+   ]
+  },
+  "usage": {
+   "input": 33645,
+   "output": 829
+  },
+  "cost_usd": 0.0378,
+  "batch": "msgbatch_015LLXXdgANXAqYM8qLH8XD2"
+ }
+}

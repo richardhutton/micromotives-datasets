@@ -1,0 +1,99 @@
+{
+ "recipe": "RJTVG8",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked the 60 shown of 6000 condition texts and the one outcome; attribute values could be compared with Table A.3, but the on-screen task (Figure 1) is an image not supplied, so the introduction, labels, row order and question wording could not be verified verbatim.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "medium",
+     "where": "Online voting platform value, e.g. conditions 1, 2, 4, 10, 13",
+     "rendered_quote": "Central government & private sector IT form",
+     "instrument_says": "Table A.3 reads \"Central government & private sector IT firm\"."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "medium",
+     "where": "Voting method value, e.g. conditions 4, 5, 7, 8, 9, 10",
+     "rendered_quote": "Vote via smarphone app",
+     "instrument_says": "Table A.3 reads \"Vote via smartphone app\"."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "Trials value, e.g. conditions 1, 4, 10, 13, 15",
+     "rendered_quote": "Successful trials completed in: US",
+     "instrument_says": "Table A.3 lists \"UK\" and no US value among the trial locations, while the results text and Table A.4 call this level \"USA\"; neither source shows \"US\"."
+    },
+    {
+     "kind": "added_words",
+     "severity": "medium",
+     "where": "Opening paragraph of every shown condition",
+     "rendered_quote": "You will be shown two hypothetical policies for introducing internet voting (i-voting) in UK elections, Policy A and Policy B. The two policies differ on ten characteristics:",
+     "instrument_says": "The supplied paper contains no such respondent-facing introduction; it only describes the design (\"an individual respondent was shown two i-voting proposals\"), so this long paragraph is unsupported as fielded wording."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Attribute row labels in every condition",
+     "rendered_quote": "Successful trials completed in:",
+     "instrument_says": "The on-screen labels are in the Figure 1 image, which is not supplied; Table A.3 uses \"Successful, rigorous trials of security and integrity completed in\", and also \"Method\", \"Online platform controlled by\" and \"Change in public cost (per vote) to government\", which differ from the rendered labels."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Outcome 1",
+     "rendered_quote": "Which of these two i-voting policies do you prefer?",
+     "instrument_says": "The paper says only that respondents were asked to identify \"which they prefer\" between two proposals; the exact question wording is not given in text."
+    }
+   ]
+  },
+  "usage": {
+   "input": 85280,
+   "output": 2523
+  },
+  "cost_usd": 0.1958
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The instrument is the paper, not the questionnaire: Table A.3 let me check the attribute values in the sampled conditions (only 6 of 1200 per task were shown), but the question wording, intro text, answer labels and 1/2 coding cannot be checked beyond the description of a dichotomous forced choice between two proposals.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "choice_t1 to choice_t5 (tasks 0-4)",
+     "rendered_quote": "1 means \"Policy A\"; 2 means \"Policy B\".",
+     "instrument_says": "Respondents were asked to identify \"which they prefer\" of two proposals, and \"The first outcome is dichotomous and results from a forced selection.\" The text gives no numeric coding or response labels, and the content of Figure 1 (example task) is not reproduced."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "Conditions, Voting method (sampled in several tasks)",
+     "rendered_quote": "Vote via smarphone app",
+     "instrument_says": "Table A.3: \"Vote via smartphone app\"."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "Conditions, Online voting platform controlled by (sampled in several tasks)",
+     "rendered_quote": "Central government & private sector IT form",
+     "instrument_says": "Table A.3: \"Central government & private sector IT firm\"."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "Conditions, Successful trials completed in (sampled in several tasks)",
+     "rendered_quote": "Successful trials completed in: US",
+     "instrument_says": "Table A.3 lists \"UK\" among the trial values and no US or USA, while the results text and Table A.4 report \"USA\" and no UK. The paper is internally inconsistent, so check this level against the data file or original questionnaire."
+    }
+   ]
+  },
+  "usage": {
+   "input": 53156,
+   "output": 1494
+  },
+  "cost_usd": 0.1213
+ }
+}

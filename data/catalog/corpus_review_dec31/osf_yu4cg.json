@@ -1,0 +1,52 @@
+{
+ "recipe": "osf_yu4cg",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "I checked the question wording, option labels, option order, nominal typing, code range and row counts for all five choice outcomes against F1–F5 and found no coding discrepancy, though the instrument lists Group A then Group B without explicit numeric codes and its table attributes are unfilled embedded fields, so the per-row values could not be verified.",
+   "findings": []
+  },
+  "usage": {
+   "input": 21392,
+   "output": 804
+  },
+  "cost_usd": 0.0254,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked the fixed intro, task wording and outcome against the instrument for the 60 condition texts shown (of 5115) and the single outcome, but the attribute names and levels are piped fields whose values the instrument does not contain.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "All 60 shown conditions, intro paragraph (Q2)",
+     "rendered_quote": "In each comparison, you will see characteristics of these organizations and descriptions of their climate work.",
+     "instrument_says": "Q2 continues: \"In total, we will show you five tables with different organizational traits. For each pair, compare the two options, and tell us which organization you would be willing to donate £25 to.\" The first of these sentences, which tells respondents there are five comparisons, is missing; the second appears only in the task text that follows."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "All 60 shown conditions, task instructions",
+     "rendered_quote": "tell us which organization you would be willing to donate £25 to. Please read the descriptions of the two groups carefully.",
+     "instrument_says": "Between these two sentences every task screen (F1–F5) says \"You will complete this task 5 times in total.\", under a \"Task N of 5\" heading."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All 60 shown conditions, comparison table",
+     "rendered_quote": "Primary Advocacy Tactic | Litigation to stop fossil fuel projects | Research and Education of the Public",
+     "instrument_says": "The table cells are only piped fields (e.g. ${e://Field/F-1-1}, ${e://Field/F-1-1-1}), so the row labels and attribute levels are not checkable against this file."
+    }
+   ]
+  },
+  "usage": {
+   "input": 44584,
+   "output": 1075
+  },
+  "cost_usd": 0.05,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ }
+}

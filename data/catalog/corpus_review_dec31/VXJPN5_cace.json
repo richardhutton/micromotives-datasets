@@ -1,0 +1,50 @@
+{
+ "recipe": "VXJPN5_cace",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 6 condition texts and the question and item wording of all 15 outcomes could be checked against the CACE pages; the 1–10 grid's end labels are not shown in the instrument, and nor is which question-stem variant each respondent received.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Outcomes 2–15",
+     "rendered_quote": "If these policies are implemented by the United Kingdom",
+     "instrument_says": "CACE_sub also has variants beginning \"In addition, if these policies are implemented by the United Kingdom, ...\" and \"In addition, if these policies are implemented by the United Kingdom and other major economies, ...\", and CACE2_page is listed after CACE1_page. No outcome uses these variants. Respondents who saw the yes/no grid after the approval question may have seen \"In addition\"; the instrument does not say how CACE_block assigns the variants, so this needs checking against the data."
+    }
+   ]
+  },
+  "usage": {
+   "input": 87993,
+   "output": 1210
+  },
+  "cost_usd": 0.1881
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The instrument allowed checking the CACE1 1-10 code range (but no endpoint labels or direction), the Yes=1/No=2 coding and item texts of all seven CACE2 items, and the stem and vignette wording, but not which CACE2 stem variant each arm saw.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "task 0 (CACE1), answer instruction and recipe min_label/max_label",
+     "rendered_quote": "1 means \"Strongly approve\" and 10 means \"Strongly disapprove\"",
+     "instrument_says": "CACE1_grid asks \"Generally speaking, do you approve or disapprove of $country_sub implementing such policies?\" with columns numbered only 1 to 10. It shows no endpoint labels, so neither the labels nor which end means approval can be confirmed from this document."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "tasks 1-7 (CACE2_1 to CACE2_7), stem in arms whose condition includes a \"Most experts think...\" sentence",
+     "rendered_quote": "If these policies are implemented by the United Kingdom",
+     "instrument_says": "CACE2_grid's stem is the piped $CACE_sub, which has variants both with and without the opening \"In addition, \" (e.g. \"In addition, if these policies are implemented by the United Kingdom, ...\" and \"If these policies are implemented by the United Kingdom, ...\"). The instrument does not state the assignment rule, but the \"In addition\" variants appear intended for arms shown the expert sentence, while the rendered stems never include it."
+    }
+   ]
+  },
+  "usage": {
+   "input": 92864,
+   "output": 1506
+  },
+  "cost_usd": 0.2008
+ }
+}

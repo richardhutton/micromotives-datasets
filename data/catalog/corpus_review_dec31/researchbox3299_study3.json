@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox3299_study3",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "I could check the question wording, both end labels and the 6-point order and code range against Q10 in full, but not the piped ${e://Field/...} promotion text (its values are not in the instrument) or conditions 7 and 8 of 8, which were not shown.",
+   "findings": []
+  },
+  "usage": {
+   "input": 7547,
+   "output": 651
+  },
+  "cost_usd": 0.0108,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The scenario wording, price-promotion lead-in, wealth question, outcome question and 6-point scale could be checked and match, but the promotion descriptions are piped from embedded fields whose values are not in the instrument, and the file does not show arm routing or page flow.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-8, Promotion A and Promotion B lines",
+     "rendered_quote": "Promotion A: $4 off of the monthly gym membership & $5 off of the personal training sessions\nPromotion B: $4 off of the monthly gym membership & a 10% chance to get the personal training sessions for free",
+     "instrument_says": "[Q86]/[Q8] show only \"${e://Field/Context} & ${e://Field/Target_First}\" and \"${e://Field/Context} & ${e://Field/Target_Second}\"; the field values, including the $48/yearly versions, \"$5 off\" and \"10% chance\", are not given, so their wording and order by arm are not checkable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 8173,
+   "output": 1019
+  },
+  "cost_usd": 0.0133,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

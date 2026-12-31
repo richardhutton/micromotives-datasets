@@ -1,0 +1,74 @@
+{
+ "recipe": "osf_z637m",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "All three rendered questions, their endpoint and midpoint labels, code direction and row totals (29,240 per outcome, matching 1,462 × 20) could be checked against the UK study instrument and agree; only the response step size is not stated.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All three rendered outcomes (preference YOUR, preference THE PERSON'S, trust): answer instruction and code counts",
+     "rendered_quote": "Only return an integer from 0 to 100",
+     "instrument_says": "The sliders are shown with marks \"0 10 20 30 40 50 60 70 80 90 100\" and no step size is stated. The data hold only these 11 values, so the slider may have been restricted to steps of 10, but this is not checkable from the instrument."
+    }
+   ]
+  },
+  "usage": {
+   "input": 25223,
+   "output": 952
+  },
+  "cost_usd": 0.03,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Of the 60 conditions shown (of 80), I could check the introduction, perspective paragraphs and 5% accuracy/redress cards word for word, plus all 3 outcomes; the perspective and waiting-time cards and the non-5% accuracy cards have no card text in the instrument.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "All conditions shown (instructions before the 20 official trials, A.2.5)",
+     "rendered_quote": "You then read three cards:",
+     "instrument_says": "Before the official trials, respondents read (claimant example): \"Your answer to each question will be compared with that of the group who are currently applying for or receiving Universal Credit. Each answer will be considered correct when it falls within ±5 points (on the 100-point scale) of their group average and redeem £0.03 bonus pay.\" They were also told to evaluate each description independently and could not change answers. None of this appears in the rendered conditions, and the bonus rule can change how respondents answer."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "All conditions shown, introduction",
+     "rendered_quote": "(The European Commision, 2018). Please put yourself in the shoes of",
+     "instrument_says": "Between these, A.2.3 has: \"You will be asked to put yourself in a particular social role, and then evaluate 20 different descriptions of welfare AI systems that operate at different speeds (efficiency) and with different error rates (accuracy).\""
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All conditions shown, first and second cards (claimant and taxpayer versions, all waiting times)",
+     "rendered_quote": "In the meantime, the UK government has developed an AI program to automatically process Universal Credit applications.",
+     "instrument_says": "Not checkable: A.2.4 and A.2.5 refer to \"three cards\" but give no text for the perspective or speed cards. The 4-week public-servant time agrees with the comprehension check."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions with 0% more false rejections, third card",
+     "rendered_quote": "Moreover, the AI program features a 0% higher chance of false rejection.",
+     "instrument_says": "Not checkable: the supplied card file covers only the 05% cards, which read \"However, the AI program features a 05% higher chance of false rejection.\" No 0% card wording, including \"Moreover\" or the number format, is given."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions with 10%, 15% or 20% more false rejections, third card",
+     "rendered_quote": "However, the AI program features a 20% higher chance of false rejection.",
+     "instrument_says": "Not checkable: only the 05% accuracy cards are supplied. The surrounding wording matches that template."
+    }
+   ]
+  },
+  "usage": {
+   "input": 49269,
+   "output": 2024
+  },
+  "cost_usd": 0.0594,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "recipe": "osf_96awf",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 2 condition texts and 3 outcome texts could be checked against the instrument's wording; the instrument does not show how link clicks were recorded or how the screens were laid out.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 1 and 2, opening recap before the three statements",
+     "rendered_quote": "You were then asked, for each of three statements, whether you personally agree with it and to guess how many out of 100 other participants agreed with it.",
+     "instrument_says": "The belief-elicitation introduction, seen by respondents, also says: \"The participant who guesses most accurately across all the statements will receive a £20 gift card. In case you are selected as the winner, we will message the reward code to your Prolific account after the survey concludes.\" Neither condition text mentions this incentive for accurate guessing."
+    }
+   ]
+  },
+  "usage": {
+   "input": 5995,
+   "output": 884
+  },
+  "cost_usd": 0.0208
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I could check the wording and all seven scale labels of the two Likert outcomes against the instrument, but it shows no numeric codes for them and nothing about how link clicks were recorded.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "task 0 (intention), scale direction",
+     "rendered_quote": "1 means \"Extremely unlikely\", 4 means \"Neither likely nor unlikely\", and 7 means \"Extremely likely\"",
+     "instrument_says": "The options run from \"Extremely likely\" (first) to \"Extremely unlikely\" (last), so listing-order coding would make 1 = Extremely likely and 7 = Extremely unlikely. The recipe's identity recode (1:1 to 7:7) does not reverse the codes. Numeric codes are not printed, so check the data file's value labels. The counts (232 of 444 at codes 5-7) would mean 232 unlikely to join if the file follows listing order."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "task 1 (perception), scale direction",
+     "rendered_quote": "1 means \"Extremely unlikely\", 4 means \"Neither likely nor unlikely\", and 7 means \"Extremely likely\"",
+     "instrument_says": "The options run from \"Extremely likely\" (first) to \"Extremely unlikely\" (last), so listing-order coding would make 1 = Extremely likely and 7 = Extremely unlikely. The recipe's identity recode does not reverse the codes. Numeric codes are not printed, so check the data file's value labels. The counts (304 of 444 at codes 5-7) would mean most guessed that others are unlikely to join if the file follows listing order."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "task 2 (clicked), 0/1 coding",
+     "rendered_quote": "0 means \"Did not click the link\" and 1 means \"Clicked the link\"",
+     "instrument_says": "The instrument shows the TUC link screen but no click-tracking variable or its coding."
+    }
+   ]
+  },
+  "usage": {
+   "input": 8078,
+   "output": 1401
+  },
+  "cost_usd": 0.0302
+ }
+}

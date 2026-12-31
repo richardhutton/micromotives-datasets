@@ -1,0 +1,43 @@
+{
+ "recipe": "35M5CV_lodger",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I could check all the fixed wording, attribute levels and the outcome against the scripted instrument, but only for the 60 of 8,345 distinct condition texts that were shown.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "OUTCOME 1 (all rows)",
+     "rendered_quote": "1 means the lodger listed first above; 2 means the lodger listed second above.",
+     "instrument_says": "The [QPAIR1]–[QPAIR5] response options are the two lodgers' names, not \"first\" and \"second\", and they are listed in name_list order (e.g. \"<2 ...> Tom\" comes before \"<5 ...> Chris\"), which need not match the table's left-to-right order. For example, CONDITION 1 lists Chris first, but the on-screen options would show Tom first."
+    }
+   ]
+  },
+  "usage": {
+   "input": 43259,
+   "output": 1168
+  },
+  "cost_usd": 0.0982
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I could check the question stem, binary unordered typing, table contents' general structure and code counts for all five tasks, but not the 1/2 answer coding, which the instrument does not show.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "high",
+     "where": "Tasks 0–4 (QPAIR1–QPAIR5): option labels, codes 1/2 and response_recode 1:1, 2:2",
+     "rendered_quote": "1 means the lodger listed first above; 2 means the lodger listed second above.",
+     "instrument_says": "QPAIR options are coded by name, not position: \"<1 if name_seen1_t1==1 or name_seen2_t1==1> James\" through \"<11 if name_seen1_t1==11 or name_seen2_t1==11> Jenny\" (likewise t2–t5). The two options shown therefore appear in name-list order, which need not match the table order (name_seen1, name_seen2). The instrument does not show how the data file turns these into 1/2, so it is not checkable whether 1 means the first-listed lodger, the lower-numbered name or something else. Verify against name_seen1/name_seen2 in the data file."
+    }
+   ]
+  },
+  "usage": {
+   "input": 26041,
+   "output": 1280
+  },
+  "cost_usd": 0.0649
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox1265_wa4",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "All three rendered outcomes were checked against the instrument: both 1-7 fairness scales and their end labels match, as do the gift-card option labels, but the gift-card 1/2 row coding cannot be verified from the instrument.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "task 2 (choice), all four arms",
+     "rendered_quote": "1 means \"Lyft gift card\"; 2 means \"Uber gift card\".",
+     "instrument_says": "The codes are 0/1 and reverse by arm: list1_choice and list3_choice have \"Lyft gift card (1)\", \"Uber gift card (0)\"; list2_choice and list4_choice have \"Lyft gift card (0)\", \"Uber gift card (1)\". No 1=Lyft, 2=Uber coding is shown, so the data column behind the identity recode (1→1, 2→2) and its row counts (79/116) need to be confirmed against the data file."
+    }
+   ]
+  },
+  "usage": {
+   "input": 10215,
+   "output": 1109
+  },
+  "cost_usd": 0.0158,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 4 condition texts and all 3 outcome texts could be checked word-for-word against the instrument, including arm order, question wording, scale end labels and gift card option order, and no discrepancies were found.",
+   "findings": []
+  },
+  "usage": {
+   "input": 7082,
+   "output": 281
+  },
+  "cost_usd": 0.0085,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

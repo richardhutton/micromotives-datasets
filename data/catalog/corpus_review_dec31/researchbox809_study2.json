@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox809_study2",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "The single outcome's stem, 1–7 code order and endpoint labels could be checked in full against the instrument and match; the condition templates also match, though the values of the piped price and cause fields are not listed in the instrument, and only 6 of the 72 conditions were shown.",
+   "findings": []
+  },
+  "usage": {
+   "input": 4184,
+   "output": 345
+  },
+  "cost_usd": 0.0059,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked the fixed wording in the 60 shown conditions (of 72; the other 12 were not seen) and the one outcome against the instrument, but the values piped into the cause, price and price2 fields could only be checked for consistency with the arm labels.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-60, pledging statement and reminder (example from Condition 1)",
+     "rendered_quote": "We pledge to donate $6 million in 2024 to non-profit organizations that support animal welfare.",
+     "instrument_says": "The instrument has only the placeholders \"${e://Field/price}\", \"${e://Field/price2}\" and \"${e://Field/cause}\" and does not list their values, so the exact wording of the amounts, timing phrases and cause descriptions is not checkable. The rendered amounts and causes agree with the arm labels, and each monthly amount times 12 equals the labelled total."
+    }
+   ]
+  },
+  "usage": {
+   "input": 20702,
+   "output": 855
+  },
+  "cost_usd": 0.025,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

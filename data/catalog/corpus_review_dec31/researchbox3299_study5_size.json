@@ -1,0 +1,45 @@
+{
+ "recipe": "researchbox3299_study5_size",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The fixed wording of the choice screen, the reminder screen and the outcome question could be checked, but the piped values (LowFirst, LowSecond, SureDiscountLow) and their assignment by arm are not defined in the instrument text provided.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-4 (promotion lines on both screens) and Outcomes 1-2",
+     "rendered_quote": "Promotion A: $1.10 off of the price of the product",
+     "instrument_says": "The instrument shows only ${e://Field/LowFirst}, ${e://Field/LowSecond} and ${e://Field/SureDiscountLow}. It does not give their dollar or percent wording or how they are ordered by arm. Q8 and Q9 do refer to a \"10% chance to get the product for free\"."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 1-4, after the choice question",
+     "rendered_quote": "You were asked \"Which price promotion would you like to receive?\"",
+     "instrument_says": "Q74 shows this question with a 7-point response scale anchored \"Definitely Promotion A\" and \"Definitely Promotion B\". The rendered text leaves out both anchors, so it does not show that respondents rated a strength of preference."
+    }
+   ]
+  },
+  "usage": {
+   "input": 5006,
+   "output": 1097
+  },
+  "cost_usd": 0.0105,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "Both rendered wordings were checked against Q7 (stem, endpoint labels, seven points in listed order) with no discrepancies found; the piped discount and promotion values are not defined in the instrument text shown, and explicit Qualtrics numeric recodes are not shown, so code direction rests on the listed option order.",
+   "findings": []
+  },
+  "usage": {
+   "input": 5222,
+   "output": 439
+  },
+  "cost_usd": 0.0074,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "recipe": "researchbox809_w1",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The fixed wording (company descriptions, pledge and reminder templates, the three rating questions and their 1–7 end labels) could be checked and matches, but the piped company, cause, price and price2 values could not, because the instrument file does not include them.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1–18 (pledge statement and reminder)",
+     "rendered_quote": "We pledge to donate a one-time donation of $1.2 million in 2023 to non-profit organizations that support children's education and public schools.",
+     "instrument_says": "Only the template appears: \"We pledge to donate ${e://Field/price} ${e://Field/price2} to non-profit organizations that support ${e://Field/cause}.\" The amounts, the schedule wording (including the variation between \"a one-time donation of\", \"a total donation of\" and a bare amount) and the causes are not given."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 15–16; outcomes 8, 17, 26",
+     "rendered_quote": "Imagine that YNA Corp recently pledged to donate",
+     "instrument_says": "The name here is piped as ${e://Field/company}, whose value is not given; the static description (Q1073) says \"YNA Corporation\"."
+    }
+   ]
+  },
+  "usage": {
+   "input": 9667,
+   "output": 1200
+  },
+  "cost_usd": 0.0157,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All 27 rendered outcomes could be checked against the instrument for stem wording, 1-7 direction, endpoint labels and possible codes (no discrepancies found), but the piped company, cause and donation values appear in the instrument only as placeholders and could not be fully verified.",
+   "findings": []
+  },
+  "usage": {
+   "input": 21049,
+   "output": 589
+  },
+  "cost_usd": 0.024,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

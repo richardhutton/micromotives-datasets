@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox482_study8_accuracy",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked the 3 outcomes and the 60 conditions shown (of 888): the instructions, trip-page wording, transition line and rating questions can be compared with the QSF, but the per-trip durations and the piped estimate come from fields whose values the instrument does not list.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All shown conditions, trip list (and the piped estimate in the instructions)",
+     "rendered_quote": "The trip took the driver 2 hours and 12 minutes.",
+     "instrument_says": "The page reads \"The trip took the driver ${lm://Field/1}.\" and the estimate is \"${e://Field/PredictionText}\"; the loop-and-merge values and embedded-data assignments are not provided, so the durations and their format cannot be verified (the chk2 options are consistent with the estimate values shown)."
+    }
+   ]
+  },
+  "usage": {
+   "input": 104909,
+   "output": 1205
+  },
+  "cost_usd": 0.1109,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I checked all three rendered questions, their scale ranges, end labels, code order and row totals (888 each) against the instrument, but only the displayed condition excerpts (6 of 888, some truncated), and the export lists option labels without numeric codes, so raw data-file coding was judged from label order and the recipe's recodes.",
+   "findings": []
+  },
+  "usage": {
+   "input": 19555,
+   "output": 688
+  },
+  "cost_usd": 0.023,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

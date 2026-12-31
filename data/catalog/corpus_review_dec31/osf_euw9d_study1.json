@@ -1,0 +1,49 @@
+{
+ "recipe": "osf_euw9d_study1",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 6 condition texts and 38 outcome texts could be checked against the instrument's wording, arm variants, order variants and scale end labels, and no reportable discrepancies were found.",
+   "findings": []
+  },
+  "usage": {
+   "input": 47181,
+   "output": 1984
+  },
+  "cost_usd": 0.1142
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I checked all rendered outcomes, their code counts and the maintenance-arm remapping against the printed instrument and deposit key, but the raw data values were not available, so numeric coding rests on the deposit key and the counts.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "task 3 and task 4, withdrawal (maintenance) version, lines \"1 token\" and \"2 tokens\"",
+     "rendered_quote": "Report only your entry on the line \"1 token\". ... rows per code: {0.0: 188, 1.0: 96, 2.0: 336, 3.0: 59, 4.0: 41, 5.0: 92, 6.0: 20, 7.0: 23, 8.0: 87, 9.0: 13, 10.0: 75}",
+     "instrument_says": "The Withdrawal Table has a separate slider for \"1 token\" and for \"2 tokens\", but the counts for task 4 (\"2 tokens\") are identical to these for all 11 codes. The mode of 2 matches the pattern of the other lines only for \"2 tokens\", so task 3 appears to carry the \"2 tokens\" data (Attitude_8) instead of Attitude_9. Check the source column and the deposit values."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "tasks 13-15, both dilemma versions",
+     "rendered_quote": "1 means \"very socially inappropriate\" and 6 means \"very socially appropriate\"",
+     "instrument_says": "All six points are labelled, shown from appropriate to inappropriate: \"very socially appropriate\", \"socially appropriate\", \"somewhat socially appropriate\", \"somewhat socially inappropriate\", \"socially inappropriate\", \"very socially inappropriate\". The four middle labels are not rendered. The article's scoring ranks \"somewhat\" as stronger than the unqualified label, unlike the printed column order, so the labels attached to codes 2, 3, 4 and 5 should be confirmed against the data file."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "task 16, both dilemma versions",
+     "rendered_quote": "1 means \"Very intuitively\" and 4 means \"Very deliberatively\"",
+     "instrument_says": "All four points are labelled: \"Very intuitively\", \"Somewhat intuitively\", \"Somewhat deliberatively\", \"Very deliberatively\". The labels for codes 2 and 3 are not rendered."
+    }
+   ]
+  },
+  "usage": {
+   "input": 127101,
+   "output": 4374
+  },
+  "cost_usd": 0.2979
+ }
+}

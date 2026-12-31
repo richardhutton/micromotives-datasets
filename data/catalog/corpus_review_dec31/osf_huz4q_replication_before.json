@@ -1,0 +1,42 @@
+{
+ "recipe": "osf_huz4q_replication_before",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 11 outcome statements match the agreement items in Table SI.M.1 and the six-point range matches the preprint, and the no-stimulus condition is consistent with the baseline procedure, though the instrument does not show the fielded response-scale labels or screen wording.",
+   "findings": []
+  },
+  "usage": {
+   "input": 40934,
+   "output": 499
+  },
+  "cost_usd": 0.0869
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All 11 item wordings could be checked against SI Table SI.M.1 and match (apart from apostrophe style), but the instrument files show no response options or numeric coding for the main study's six-point scale, so the endpoint labels and exact code assignment could not be verified.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "tasks 0-10, scale instruction",
+     "rendered_quote": "1 means \"Strongly disagree\"",
+     "instrument_says": "Not checkable: the preprint says only \"Participants used a six-point Likert scale\" and gives no main-study point labels or codes; \"strongly disagree (0) to strongly agree (100)\" describes the pilot's visual analogue scale. Higher codes meaning more agreement is consistent with the Figure 2 note on \"high (>3)\" baseline myth agreement."
+    },
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "tasks 0-10, scale instruction and recipe scale (no max_label)",
+     "rendered_quote": "and 6 is the other end",
+     "instrument_says": "The outcome is agreement (\"Participants rated their agreement with myths\"), but the rendered instruction never says that 6 is the agreement end. The main-study wording of that label is not shown; only the pilot's upper anchor, \"strongly agree (100)\", is given."
+    }
+   ]
+  },
+  "usage": {
+   "input": 43495,
+   "output": 1268
+  },
+  "cost_usd": 0.0997
+ }
+}

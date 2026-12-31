@@ -1,0 +1,35 @@
+{
+ "recipe": "manylabs2_hauser",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All four rendered texts (both conditions and both outcomes) could be checked word for word against haus1.1 and haus2.1 in the instrument files, including the Yes/No option order, and no discrepancies were found.",
+   "findings": []
+  },
+  "usage": {
+   "input": 147997,
+   "output": 214
+  },
+  "cost_usd": 0.2981
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "Both rendered outcomes (Frank and Denise) could be checked for question wording, scenario text, option labels and option order against the fielded instrument, but the instrument prints no numeric codes for Yes/No.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "task 0, both arms (haus1.1 Denise, haus2.1 Frank)",
+     "rendered_quote": "1 means \"Yes\" and 2 means \"No\"",
+     "instrument_says": "Options are listed as \"Yes\" then \"No\" with no numeric values, so the order matches but the data-file codes 1 and 2 are not checkable from the instrument."
+    }
+   ]
+  },
+  "usage": {
+   "input": 148127,
+   "output": 738
+  },
+  "cost_usd": 0.3036
+ }
+}

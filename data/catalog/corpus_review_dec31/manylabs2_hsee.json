@@ -1,0 +1,35 @@
+{
+ "recipe": "manylabs2_hsee",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Only the two dollar conditions (1 and 8) and the outcome could be checked, and they match the instrument's words, numbers and 0–6 end labels; the other 12 currency conditions have no fielded hsee text in the files provided.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 2–7 and 9–14 (rand, naira, shilingi, ringgit, rupees, euros; coat and scarf)",
+     "rendered_quote": "The worst costs 1 100 rand and the best costs 11 000 rand. The one your friend bought you costs 1 200 rand.",
+     "instrument_says": "Not checkable: [hsee2.1] and [hsee1.1] appear only in dollars ($100/$1,000/$110 coat; $10/$100/$90 scarf), so the localised amounts and currency formats in these conditions cannot be verified."
+    }
+   ]
+  },
+  "usage": {
+   "input": 149259,
+   "output": 646
+  },
+  "cost_usd": 0.305
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The whole rendered question, both end labels and the 0-6 coding match hsee1.1 and hsee2.1 in the Slate 2 file, and the two dollar-amount conditions shown match too; the Rs. and RM versions are not in the supplied instrument, and only 6 of the 14 conditions were shown.",
+   "findings": []
+  },
+  "usage": {
+   "input": 148283,
+   "output": 428
+  },
+  "cost_usd": 0.3008
+ }
+}

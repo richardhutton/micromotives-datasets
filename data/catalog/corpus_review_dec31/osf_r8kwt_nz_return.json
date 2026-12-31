@@ -1,0 +1,56 @@
+{
+ "recipe": "osf_r8kwt_nz_return",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The shared instructions, role and partner labels, knowledge lines and response ranges could be checked against the English instrument, but not the picture content on most return-person screens, the specific amounts behind '##', or which payment version these rows saw.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Conditions 1-6, final picture line",
+     "rendered_quote": "The picture on the screen showed the TRUST PERSON thinking: \"I know he/she is from (here the screen named your own country)\"",
+     "instrument_says": "Not checkable. Thought texts appear only on trust-person screens (\"52. I know he/she is from Italy\", \"58. I don’t know where he/she is from\"). The return-person screens (61 onward) show only lines such as \"TRUST PERSON knows where are you from\", with no picture text. This also covers the \"I don't know where he/she is from\" version in conditions 1 and 5."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Outcomes 1-5",
+     "rendered_quote": "the TRUST PERSON sends you 1 MU",
+     "instrument_says": "Not checkable for the specific amounts 1-5. The instrument has only the placeholder \"62. the TRUST PERSON sends you ## MU\", although the values fit the 0-5 sending range and the tripling rule."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All conditions, opening payment paragraph and 'possibility to earn' line",
+     "rendered_quote": "These Monetary Units are meaningful in the context of the experiment, but have no value in the real world.",
+     "instrument_says": "There are two versions: \"[payment condition]\" (MU converted to real money, with extra lines 32-33 and 42) and \"[no payment condition]\". The arm lines and instrument do not show which one these rows saw."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "All conditions, between 'Then, you will be randomly matched with a partner.' and 'What would you do?'",
+     "rendered_quote": "Then, you will be randomly matched with a partner. What would you do?",
+     "instrument_says": "\"43. To make sure you have understood the instructions, please answer the following questions:\" followed by two comprehension questions (44-47) with worked payoff scenarios and answer options, which are absent from the rendered text."
+    }
+   ]
+  },
+  "usage": {
+   "input": 10795,
+   "output": 2386
+  },
+  "cost_usd": 0.0454
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I checked all five outcomes' question wording, 0 to 3×sent ranges and code counts against the instrument's text and its rule that the return can be any amount from 0 to the tripled amount; the drawn response boxes are not reproduced in the text, and only six of the seven distinct conditions were shown for each outcome.",
+   "findings": []
+  },
+  "usage": {
+   "input": 29551,
+   "output": 811
+  },
+  "cost_usd": 0.0672
+ }
+}

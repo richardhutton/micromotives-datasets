@@ -1,0 +1,42 @@
+{
+ "recipe": "manylabs2_bauer",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Four of the six conditions (gallons and litres, Consumer and Individual) and all five outcomes could be checked against the instrument, but the two uae_purchasers conditions could not, because no supplied file contains that version.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Condition 4 (label: individual; version: uae_purchasers)",
+     "rendered_quote": "That is, you use about 600 liters of water per day. Individual B uses about 530 liters a day",
+     "instrument_says": "Not checkable: no UAE version is supplied. The metric Individual versions provided (Canada, Spain, UK bau2.1) spell it \"litres\", e.g. \"you use about 600 litres of water per day. Individual B uses about 530 litres a day\"."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Condition 6 (label: consumer; version: uae_purchasers)",
+     "rendered_quote": "You are Purchaser A. You and three other purchasers live in and share a water supply for a particular area.",
+     "instrument_says": "Not checkable: no supplied file contains a \"Purchaser\" wording or a UAE version. The bau1.1 texts provided read \"You are Consumer A. You and three other consumers live in and share a water supply for a particular area.\""
+    }
+   ]
+  },
+  "usage": {
+   "input": 150869,
+   "output": 831
+  },
+  "cost_usd": 0.31
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All five rendered outcomes (question wording, 1-7 direction, both end labels and code counts) could be checked against the [baudv.2]-[baudv.6] items in the Slate 1 instrument files shown, and no coding problems were found.",
+   "findings": []
+  },
+  "usage": {
+   "input": 163551,
+   "output": 510
+  },
+  "cost_usd": 0.3322
+ }
+}

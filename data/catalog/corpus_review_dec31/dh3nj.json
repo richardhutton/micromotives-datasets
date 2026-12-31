@@ -1,0 +1,106 @@
+{
+ "recipe": "dh3nj",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 12 condition texts and 6 outcome texts were checked against the vignettes and question wording in the project description, which gives the response scales only as a count and end labels.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "Outcome 1 (harm, water)",
+     "rendered_quote": "Only return an integer from 1 to 5 where 1 means \"Strongly agree\" and 5 means \"Strongly disagree\"",
+     "instrument_says": "[7 responses ranging from “strongly agree” to “strongly disagree”]"
+    },
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "Outcome 2 (harm, two glasses)",
+     "rendered_quote": "Only return an integer from 1 to 5 where 1 means \"Strongly agree\" and 5 means \"Strongly disagree\"",
+     "instrument_says": "[7 responses ranging from “strongly agree” to “strongly disagree”]"
+    },
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "Outcome 3 (harm, one glass)",
+     "rendered_quote": "Only return an integer from 1 to 5 where 1 means \"Strongly agree\" and 5 means \"Strongly disagree\"",
+     "instrument_says": "[7 responses ranging from “strongly agree” to “strongly disagree”]"
+    },
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "Outcome 4 (approval, water)",
+     "rendered_quote": "Only return an integer from 1 to 5 where 1 means \"Strongly approve\" and 5 means \"Strongly disapprove\"",
+     "instrument_says": "[7 responses ranging from “strongly approve” to “strongly disapprove”]"
+    },
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "Outcome 5 (approval, two glasses)",
+     "rendered_quote": "Only return an integer from 1 to 5 where 1 means \"Strongly approve\" and 5 means \"Strongly disapprove\"",
+     "instrument_says": "[7 responses ranging from “strongly approve” to “strongly disapprove”]"
+    },
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "Outcome 6 (approval, one glass)",
+     "rendered_quote": "Only return an integer from 1 to 5 where 1 means \"Strongly approve\" and 5 means \"Strongly disapprove\"",
+     "instrument_says": "[7 responses ranging from “strongly approve” to “strongly disapprove”]"
+    },
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "Condition 6 (low status, heavy, warning)",
+     "rendered_quote": "she recalls her doctor staying that pregnant women should avoid alcohol",
+     "instrument_says": "Version 12: \"she recalls her doctor saying that pregnant women should avoid alcohol\""
+    },
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "Condition 7 (high status, none, no warning)",
+     "rendered_quote": "At the bar, Meagan and her colleagues swap stories",
+     "instrument_says": "Version 1: \"At the bar, Megan and her colleagues swap stories\""
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Condition 12 (high status, light, warning)",
+     "rendered_quote": "While chatting, Megan sips one glass of wine.",
+     "instrument_says": "Version 4: \"While chatting with her co-workers, Megan sips one glass of wine.\""
+    }
+   ]
+  },
+  "usage": {
+   "input": 9514,
+   "output": 1559
+  },
+  "cost_usd": 0.0346
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The question stems and endpoint labels could be checked against the project description, but it shows no numeric codes or intermediate labels and specifies 7 response options where the data use 5, so the fielded scale and code direction could not be verified from it.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "task 0 (Q7, approve/disapprove), all three drinking-level renderings",
+     "rendered_quote": "Only return an integer from 1 to 5 where 1 means \"Strongly approve\" and 5 means \"Strongly disapprove\", nothing else.",
+     "instrument_says": "\"[7 responses ranging from “strongly approve” to “strongly disapprove”]\". The rows hold only codes 1-5, so either the fielded scale differed from this description or the data were collapsed or truncated. Confirm against the data file's value labels or the fielded questionnaire."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "task 1 (Q8, harm to baby), all three drinking-level renderings",
+     "rendered_quote": "Only return an integer from 1 to 5 where 1 means \"Strongly agree\" and 5 means \"Strongly disagree\", nothing else.",
+     "instrument_says": "\"[7 responses ranging from “strongly agree” to “strongly disagree”]\". The rows hold only codes 1-5, so either the fielded scale differed from this description or the data were collapsed or truncated. Confirm against the data file's value labels or the fielded questionnaire."
+    }
+   ]
+  },
+  "usage": {
+   "input": 12621,
+   "output": 1203
+  },
+  "cost_usd": 0.0373
+ }
+}

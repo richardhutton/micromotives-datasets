@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox231_s1",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Nearly all narrative, pay and choice wording in both conditions and the outcome could be checked against the instrument, but the export does not show screen flow, piped balance values or signs, or which balance template each arm saw.",
+   "findings": [
+    {
+     "kind": "added_words",
+     "severity": "medium",
+     "where": "Condition 2 (weekly), Monday, September 2 and Tuesday, September 3 balance blocks",
+     "rendered_quote": "Income: $ 0",
+     "instrument_says": "No text shows \"Income: $ 0\". The Income template is \"Income: $ ${e://Field/MoneyP} Current Checking Account Balance: $ ${e://Field/Money}\", and there are separate balance-only screens ([Q191]–[Q207]: \"Current Checking Account Balance: $ ${e://Field/Money}\") that appear to fit weekly-arm workdays without pay. The export does not show the flow, so confirm which template these days used; if balance-only, the \"Income: $ 0\" line was not shown."
+    }
+   ]
+  },
+  "usage": {
+   "input": 18815,
+   "output": 1970
+  },
+  "cost_usd": 0.0287,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The instrument let me check the single outcome's question text, its two option labels and their order (Q8), and the main condition text; it shows no explicit numeric recode values or piped balance, expense and income amounts, and no discrepancy was found in what could be checked.",
+   "findings": []
+  },
+  "usage": {
+   "input": 19044,
+   "output": 709
+  },
+  "cost_usd": 0.0226,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

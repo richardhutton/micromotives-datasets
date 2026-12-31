@@ -1,0 +1,67 @@
+{
+ "recipe": "researchbox809_w4",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All fixed wording in both conditions and the 16 outcome questions and items could be checked, but the piped donation amount and schedule (${e://Field/price} ${e://Field/price2}) have no values in the instrument, and no scale anchors are shown for the commitment, impact and skepticism items.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Condition 1 (schedule: periodic), pledge statement and reminder",
+     "rendered_quote": "$60,000 every month between January 2024 and December 2024",
+     "instrument_says": "Only the placeholders \"${e://Field/price}   ${e://Field/price2}\" appear; the embedded-data values for this arm are not provided."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Condition 2 (schedule: aggregate), pledge statement and reminder",
+     "rendered_quote": "a one-time donation of $720,000 in 2024",
+     "instrument_says": "Only the placeholders \"${e://Field/price}   ${e://Field/price2}\" appear; the embedded-data values for this arm are not provided."
+    }
+   ]
+  },
+  "usage": {
+   "input": 5127,
+   "output": 825
+  },
+  "cost_usd": 0.0093,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "Question wording and 1-7 codes with end labels could be checked for admire, favor, positive and sac1-sac3 (tasks 0-5) with no discrepancy found, and the future slider (task 9) is consistent with its percent label, but the instrument shows no answer scale for commit, skept or impact (tasks 6-8 and 10-15).",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "tasks 6-8 (commit_1, commit_2, commit_3)",
+     "rendered_quote": "1 means \"Not at all\" and 7 means \"Very much\"",
+     "instrument_says": "[commit] lists only the items \"commitment\", \"dedication\", \"devotion\"; no scale points, end labels or code direction are shown."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "tasks 10-12 (skept_1, skept_2, skept_3)",
+     "rendered_quote": "1 means \"Strongly disagree\" and 7 means \"Strongly agree\"",
+     "instrument_says": "[skept] shows the stem \"To what extent would you agree or disagree with the following statements?\" and the three statements; no scale points, end labels or code direction are shown."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "tasks 13-15 (impact_1, impact_2, impact_3)",
+     "rendered_quote": "1 means \"Not at all\" and 7 means \"Very much\"",
+     "instrument_says": "[impact] lists only the items \"make a positive difference\", \"make a meaningful difference\", \"have great impact\"; no scale points, end labels or code direction are shown."
+    }
+   ]
+  },
+  "usage": {
+   "input": 17338,
+   "output": 995
+  },
+  "cost_usd": 0.0223,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

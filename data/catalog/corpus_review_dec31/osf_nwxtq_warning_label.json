@@ -1,0 +1,43 @@
+{
+ "recipe": "osf_nwxtq_warning_label",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 12 condition texts and both outcome texts could be checked against the question text in the QSF export, which does not document display randomisation.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "medium",
+     "where": "Conditions 2, 5, 8, 11 (perception_first arms)",
+     "rendered_quote": "with options from \"Very high chance of coming out ahead\" to \"Very low chance of coming out ahead\"",
+     "instrument_says": "Every perception item, including the flip versions, lists the options from \"Very low chance of coming out ahead\" (first) to \"Very high chance of coming out ahead\" (last), the reverse of the rendered order. This also matches the outcome coding, where 1 is Very low and 7 is Very high."
+    }
+   ]
+  },
+  "usage": {
+   "input": 11732,
+   "output": 1016
+  },
+  "cost_usd": 0.0336
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I checked both outcome wordings, all scale and option labels, code order against the listed order, count totals (2,203 each) and the 12 condition texts shown (6 of 8 per outcome); the export shows no numeric codes or randomisation settings, and the other 4 conditions were not visible.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "medium",
+     "where": "task 1 (understanding), conditions 2, 3, 4 and 6: description of the earlier perception question",
+     "rendered_quote": "with options from \"Very high chance of coming out ahead\" to \"Very low chance of coming out ahead\".",
+     "instrument_says": "Every perception item, including the flip variants, lists the options from \"Very low chance of coming out ahead\" (first) to \"Very high chance of coming out ahead\" (last). The export shows no reversed display order. The task 0 instruction also codes 1 as \"Very low\" and 7 as \"Very high\". If the data file or survey settings show that Very high was displayed or coded first, check the direction of the task 0 codes as well; the numeric coding is not checkable from this instrument."
+    }
+   ]
+  },
+  "usage": {
+   "input": 11807,
+   "output": 1274
+  },
+  "cost_usd": 0.0364
+ }
+}

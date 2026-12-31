@@ -1,0 +1,35 @@
+{
+ "recipe": "6MRVOM_eu_share",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The instrument covers all rendered text (both condition texts and the outcome question with its slider end labels), so everything could be checked.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Outcome 1 (both arms)",
+     "rendered_quote": "What percentage of all immigrants to the UK would you like to see coming from the EU?",
+     "instrument_says": "Both [Q5T] and [Q5] also carry the slider prompt \"How much net migration should there be from the EU?\" after this question. The rendered text leaves it out, although it asks about net migration rather than a percentage."
+    }
+   ]
+  },
+  "usage": {
+   "input": 4874,
+   "output": 552
+  },
+  "cost_usd": 0.0153
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I checked the single rendered outcome in full (question wording, both arm conditions, 0–100 range, end labels and code counts) against items Q5 and Q5T and found no discrepancies, though the instrument does not show the data file's non-answer codes (997–999).",
+   "findings": []
+  },
+  "usage": {
+   "input": 7005,
+   "output": 431
+  },
+  "cost_usd": 0.0183
+ }
+}

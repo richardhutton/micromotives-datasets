@@ -1,0 +1,45 @@
+{
+ "recipe": "researchbox1749_study2a",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 11 condition texts and 11 outcome texts could be checked against the instrument, with no wording, number or display-order mismatches found; the 0/1 response coding is not shown in the instrument and nothing there contradicts it.",
+   "findings": []
+  },
+  "usage": {
+   "input": 5271,
+   "output": 548
+  },
+  "cost_usd": 0.008,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I could check the question wording, option labels, on-screen order and 0-1 code counts for all 11 outcomes, but the printed instrument shows no numeric codes or export values, so the digit/word-to-code mapping could not be verified.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "All 11 outcomes (tasks 0-10), especially tasks 4, 6, 8 and 9",
+     "rendered_quote": "0 means \"10\" and 1 means \"Ten\"",
+     "instrument_says": "No codes are shown. The two formats appear side by side, digit first for 2, 4, 5, 8, 12, 15 and 47, but word first for 10, 13, 20 and 31 (\"Ten … 10\", \"Thirteen … 13\", \"Twenty … 20\", \"Thirty-one … 31\"). A uniform 0 = digit, 1 = word coding therefore needs checking against the data file's value labels or export values."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "All 11 outcomes: type binary_ordered",
+     "rendered_quote": "(binary_ordered, scale 0-1)",
+     "instrument_says": "The respondent chooses between two presentation formats of the same number (e.g. \"2\" and \"Two\"): \"Which of the formats would feel like the intuitively correct way to present numerical information in an ad?\" No order or magnitude between the formats is given, and their left-right placement changes across items, so these are unordered binary choices."
+    }
+   ]
+  },
+  "usage": {
+   "input": 6835,
+   "output": 1127
+  },
+  "cost_usd": 0.0125,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

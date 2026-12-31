@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox231_study5",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "The single outcome's question text and both option labels were checked against Q198 and match in wording and order; the listing shows no explicit numeric recode values, so the 1/2 coding was compared only with the displayed choice order.",
+   "findings": []
+  },
+  "usage": {
+   "input": 20528,
+   "output": 309
+  },
+  "cost_usd": 0.0221,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Nearly all rendered text could be checked word for word against the instrument and matches, including the rent question and its option order; only the piped pay amounts and schedules could not be fully verified, and screen order and running balances are not shown in the file.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1 and 2, pay sentence",
+     "rendered_quote": "you get paid $1,400 every two weeks (Fridays). / you get paid $140 every day (Monday - Friday).",
+     "instrument_says": "[Q2] has only piped fields: \"you get paid ${e://Field/d0} every ${e://Field/Wording} ${e://Field/Range}.\" The amounts agree with \"You earned $1400 for the last two weeks\" and \"You earned $140 today\", but the field values for the wording and day ranges are not given."
+    }
+   ]
+  },
+  "usage": {
+   "input": 20303,
+   "output": 1116
+  },
+  "cost_usd": 0.0259,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

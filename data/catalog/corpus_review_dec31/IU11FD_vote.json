@@ -1,0 +1,42 @@
+{
+ "recipe": "IU11FD_vote",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The England questionnaire covers the text of all 18 conditions and 46 outcomes, with party names checked as piped fields; the randomisation logic behind which parties are piped in is not shown.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Outcomes 1-8 (RecipVote)",
+     "rendered_quote": "Only return one of 1 or 2, nothing else.",
+     "instrument_says": "RecipVote shows three options: the 'should take action' option, the 'should not take action' option, and \"Don't know\". The rendered outcomes list only the first two."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Condition 18 (no priming, no transgression)",
+     "rendered_quote": "No stimulus was shown; the question was asked of everyone.",
+     "instrument_says": "The CVote control screen showed: \"You are almost halfway through the survey. In the next part of the survey, you are presented with a political scenario. Please read carefully and answer the remaining questions.\""
+    }
+   ]
+  },
+  "usage": {
+   "input": 40732,
+   "output": 1272
+  },
+  "cost_usd": 0.0942
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I checked the question wording, option order, scale points and end/midpoint labels of all rendered outcomes (tasks 0–10) against the England questionnaire; it prints no export codes, so code assignment was checked only against on-screen order and the code counts (the Mech grid's last label is cut off in print as \"Strong agre\"), and I found no coding errors.",
+   "findings": []
+  },
+  "usage": {
+   "input": 62166,
+   "output": 1173
+  },
+  "cost_usd": 0.1361
+ }
+}

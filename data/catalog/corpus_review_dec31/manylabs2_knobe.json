@@ -1,0 +1,50 @@
+{
+ "recipe": "manylabs2_knobe",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All four outcomes and both standard-version conditions could be checked against the Slate 2 instrument and match it; the two UAE-version conditions could be checked only against that standard wording, because no UAE instrument file was provided.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Condition 1 (side_effect: help; version: uae)",
+     "rendered_quote": "And as it happened, the environment was helped.",
+     "instrument_says": "The only wording provided (knob1.2) is \"Sure enough, the environment was helped.\" No UAE version is included, so \"And as it happened\" cannot be verified as fielded wording."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Condition 3 (side_effect: harm; version: uae)",
+     "rendered_quote": "And as it happened, the environment was harmed.",
+     "instrument_says": "The only wording provided (knob2.2) is \"Sure enough, the environment was harmed.\" No UAE version is included, so \"And as it happened\" cannot be verified as fielded wording."
+    }
+   ]
+  },
+  "usage": {
+   "input": 148466,
+   "output": 821
+  },
+  "cost_usd": 0.3051
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All four rendered questions, their scales and labels, and the \"Sure enough\" vignettes could be checked against knob1.2–knob1.4 and knob2.2–knob2.4 (Slate 2); only the \"And as it happened\" variant sentence could not be checked.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Condition 2 of 2 for both outcomes (tasks 0 and 1), help and harm arms",
+     "rendered_quote": "They started the new program. And as it happened, the environment was helped. / They started the new program. And as it happened, the environment was harmed.",
+     "instrument_says": "The supplied instrument has only \"They started the new program. Sure enough, the environment was helped.\" (knob1.2) and \"Sure enough, the environment was harmed.\" (knob2.2). The recipe's \"version: uae\" wording does not appear in the files provided."
+    }
+   ]
+  },
+  "usage": {
+   "input": 149751,
+   "output": 850
+  },
+  "cost_usd": 0.308
+ }
+}

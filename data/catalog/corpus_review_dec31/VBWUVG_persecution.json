@@ -1,0 +1,85 @@
+{
+ "recipe": "VBWUVG_persecution",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The five outcome statements, stem and scale labels could be checked against the English questionnaire, but the four treatment reports and their lead-in are not reproduced in the instrument, so none of the condition wording could be verified.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Conditions 1-4 (all arms): lead-in, heading and report body",
+     "rendered_quote": "And now, we are interested in your views on religious persecution in China. Please read the following report carefully.\n\nReport on religious persecution in China",
+     "instrument_says": "Not checkable: the Survey Questionnaire goes from the pre-treatment measures to the post-treatment statements without printing the report. The preregistration only says participants \"read a report about religious persecution in China\" against Muslims, Taoists, Buddhists or Christians. The arm-specific details (shrines, churches, mosques, sacred texts, Li Keqiang, 2019) therefore cannot be verified."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Outcome 1",
+     "rendered_quote": "Chinese government should immediately stop religious persecution.",
+     "instrument_says": "\"The Chinese government should immediately stop religious persecution.\" The rendered text drops \"The\"."
+    },
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "Outcome 2",
+     "rendered_quote": "I am worried about the religious persecution in China.",
+     "instrument_says": "\"I am worried about religious persecution in China.\" There is no \"the\" before \"religious\"."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "medium",
+     "where": "Outcome 4",
+     "rendered_quote": "United Kingdom's government should put pressure on the Chinese government to stop religious persecution.",
+     "instrument_says": "\"COUNTRY’S government should put pressure on the Chinese government to stop religious persecution.\" COUNTRY is a placeholder and the study sampled 13 countries, so \"United Kingdom's\" is wrong for respondents in the other 12."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Outcome 5",
+     "rendered_quote": "United Nations should put pressure on the Chinese government to stop religious persecution.",
+     "instrument_says": "\"The United Nations should put pressure on the Chinese government to stop religious persecution.\" The rendered text drops \"The\"."
+    }
+   ]
+  },
+  "usage": {
+   "input": 80748,
+   "output": 1420
+  },
+  "cost_usd": 0.1757
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All five rendered items, their 1-7 endpoint and midpoint labels, code direction and code counts could be checked against the questionnaire and preregistration, but the treatment report texts do not appear in the supplied instrument and were not checked; no coding errors were found, only minor wording differences.",
+   "findings": [
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "task 0 (persecution_stop)",
+     "rendered_quote": "I am worried about the religious persecution in China.",
+     "instrument_says": "I am worried about religious persecution in China."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "task 1 (ch_govt_stop)",
+     "rendered_quote": "Chinese government should immediately stop religious persecution.",
+     "instrument_says": "The Chinese government should immediately stop religious persecution."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "task 3 (un_pressure)",
+     "rendered_quote": "United Nations should put pressure on the Chinese government to stop religious persecution.",
+     "instrument_says": "The United Nations should put pressure on the Chinese government to stop religious persecution."
+    }
+   ]
+  },
+  "usage": {
+   "input": 85189,
+   "output": 1204
+  },
+  "cost_usd": 0.1824
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "recipe": "researchbox231_study3",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "I could check the wording of all six questions against the instrument, but not their 0-100 range, end labels or code direction, because the export shows each slider only as a blank entry.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Outcomes task 0-5 (sw1-sw6): scale 0-100 and end labels",
+     "rendered_quote": "Only return an integer from 0 to 100 where 0 means \"Not at all\" and 100 means \"Very much\", nothing else.",
+     "instrument_says": "[alot_money], [excess_money], [moreenough_money], [notenough_money], [lack_money] and [runout_money] each list only \"- &nbsp;\", with no range or anchors. The \"Not at all\" 1 to \"Very much\" 7 labels appear on a separate unnamed item, not on these six."
+    }
+   ]
+  },
+  "usage": {
+   "input": 29407,
+   "output": 734
+  },
+  "cost_usd": 0.0331,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The fixed wording of the introduction, daily screen template and six questions could be checked and matches, but the piped and loop-and-merge values (pay amounts, frequencies, starting balances, daily expenses and balances) are not in the instrument file, and the 0–100 slider range is not shown there.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1 and 2: introduction fields and all 28 daily screens",
+     "rendered_quote": "You worked today and $100 is deposited in your account. You also spent $-76.",
+     "instrument_says": "Only placeholders are given: \"You worked today and $${lm://Field/2} is deposited in your account. You also spent $${lm://Field/3}.\" The introduction likewise uses ${e://Field/Amount}, ${e://Field/Duration}, ${e://Field/Number}, ${e://Field/Exp} and ${e://Field/d0}, so these values, including the \"$-\" form of expenses, are not checkable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 20894,
+   "output": 1305
+  },
+  "cost_usd": 0.0274,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

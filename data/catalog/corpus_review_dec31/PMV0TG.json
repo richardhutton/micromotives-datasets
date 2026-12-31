@@ -1,0 +1,42 @@
+{
+ "recipe": "PMV0TG",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked the fixed wording of the 60 shown conditions (of 9,272 distinct) and the single outcome against Q4.1, Q5.1–Q5.3, but the attribute level values could not be checked because the Q5.2 table cells are blank; the other conditions were not shown.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "All 60 shown conditions, introductory passage after 'We are interested in your opinion about these decisions.'",
+     "rendered_quote": "We are interested in your opinion about these decisions. You will be provided with five characteristics for each individual, Person A and Person B.",
+     "instrument_says": "Q4.1 has two sentences between these: \"In the next screens you will be shown two individuals (Person A and Person B) who have different characteristics that are related to COVID-19. When each screen comes up, you will be asked to choose the person (Person A or Person B) who should get the COVID-19 vaccine immediately.\" They tell respondents that the choice task spans several screens."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Person A and Person B attribute values in all shown conditions",
+     "rendered_quote": "Risk of COVID-19 related death: High (Five times the average risk of COVID-19 death)",
+     "instrument_says": "Not checkable: the Q5.2 table gives the five row labels and the Person A and Person B columns, but its cells are blank. None of the level wordings for death risk, transmission risk, income, occupation or age can be verified."
+    }
+   ]
+  },
+  "usage": {
+   "input": 82633,
+   "output": 1083
+  },
+  "cost_usd": 0.1761
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I checked all eight outcomes' question wording, A/B option order and code counts against Q5.3 and found no coding discrepancy, but the Qualtrics export shows no data-file values or filled-in attribute table (and only 6 of 1165 conditions per task were displayed), so the numeric coding rests on the listed option order and the profile values could not be verified.",
+   "findings": []
+  },
+  "usage": {
+   "input": 64093,
+   "output": 692
+  },
+  "cost_usd": 0.1351
+ }
+}

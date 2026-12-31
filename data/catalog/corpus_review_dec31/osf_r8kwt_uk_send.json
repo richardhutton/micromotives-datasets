@@ -1,0 +1,49 @@
+{
+ "recipe": "osf_r8kwt_uk_send",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The instrument's text let me check essentially all of the instructions, partner labels and both outcome questions for all seven arms (with Italy as the own-country example), but not the pictures or how the thought captions were displayed.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 1-7, instructions before the decision",
+     "rendered_quote": "In these tasks, you and other participants will be asked to make decisions either as the TRUST PERSON or the RETURN PERSON.\nThen, you will be randomly matched with a partner. Please make a decision in the following situation",
+     "instrument_says": "Between these, items 43-47 show two comprehension questions with worked payoff scenarios: \"To make sure you have understood the instructions, please answer the following questions:\" (e.g. \"You are the TRUST PERSON. You send 4 MU. The RETURN PERSON sends 3 MU back to you.\"), each with four answer options."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 1-7, welcome screen",
+     "rendered_quote": "The study involves participants from 17 countries around the world.",
+     "instrument_says": "\"The study involves participants from  17 countries around the world. The countries are listed below.\" A list of countries followed on screen; its contents are not in the instrument text."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-6, final line",
+     "rendered_quote": "The picture on the screen showed the RETURN PERSON thinking:",
+     "instrument_says": "The file gives caption lines such as \"I know he/she is from Italy\" and \"I don’t know where he/she is from\", but the picture, and who is shown thinking the caption, is not checkable from the text."
+    }
+   ]
+  },
+  "usage": {
+   "input": 10664,
+   "output": 1483
+  },
+  "cost_usd": 0.0362
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "Both outcomes' wording and scales match the instrument (send 0–5 is stated; expected return 0–15 follows from tripling up to 5 MU, though the slider's own range is not printed), but only 6 of the 7 stated conditions were shown for each outcome, so the seventh could not be checked.",
+   "findings": []
+  },
+  "usage": {
+   "input": 14901,
+   "output": 915
+  },
+  "cost_usd": 0.039
+ }
+}

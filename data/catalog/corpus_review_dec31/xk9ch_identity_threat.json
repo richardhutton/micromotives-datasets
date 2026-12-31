@@ -1,0 +1,53 @@
+{
+ "recipe": "xk9ch_identity_threat",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All four condition texts and three outcome texts could be checked against the instrument's wording; only the line graphs on the feedback screen (images not reproduced in the file) could not be checked.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Conditions 1-4, after the score line",
+     "rendered_quote": "Your Femininity Score: 16",
+     "instrument_says": "DISPLAY5 continues after the score (16 or 39, femininity or masculinity): \"Below is a line graph of average scores for [IF GENDER=1, INSERT: men; IF GENDER=2, INSERT: women]. We have indicated your score with an “X” on the line.\" All four conditions leave out these sentences, which told respondents their score was being shown against the average for their gender."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-4, line graph on DISPLAY5",
+     "rendered_quote": "Your Masculinity Score: 39",
+     "instrument_says": "The instrument names four graphs (THREATENED MALE, AFFIRMED MALE, THREATENED FEMALE, AFFIRMED FEMALE), but their content is not reproduced in the file, so what respondents saw in them is not checkable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 14468,
+   "output": 955
+  },
+  "cost_usd": 0.0192,
+  "batch": "msgbatch_015LLXXdgANXAqYM8qLH8XD2"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All three rendered outcomes (Q24, Q25, Q26) could be checked against the instrument, and their wording, option order, endpoint labels, scale ranges and recode match; the graph images in the score display are not reproduced in the supplied instrument text.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 1-4, shown with tasks 0-2 (score display, DISPLAY5)",
+     "rendered_quote": "Those higher on the scale have more feminine gender identities. Your Femininity Score: 16",
+     "instrument_says": "After the score, the display continues: \"Below is a line graph of average scores for [IF GENDER=1, INSERT: men; IF GENDER=2, INSERT: women]. We have indicated your score with an “X” on the line.\" The rendered conditions leave this out in both the femininity and masculinity versions."
+    }
+   ]
+  },
+  "usage": {
+   "input": 16543,
+   "output": 822
+  },
+  "cost_usd": 0.0207,
+  "batch": "msgbatch_015LLXXdgANXAqYM8qLH8XD2"
+ }
+}

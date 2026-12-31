@@ -1,0 +1,35 @@
+{
+ "recipe": "6MRVOM_brexit_scenario",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 2 condition texts and 2 outcome texts could be checked word for word against the questionnaire's Q6_1/Q7_1 and Q6_2/Q7_2 items.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Outcome 2 (party support)",
+     "rendered_quote": "11 means \"Would not vote\". Only return one of 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 or 11, nothing else.",
+     "instrument_says": "Q6_1 and Q6_2 offer a twelfth option after \"<11> Would not vote\": \"<12> Don't know\"."
+    }
+   ]
+  },
+  "usage": {
+   "input": 5094,
+   "output": 515
+  },
+  "cost_usd": 0.0153
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "Both rendered outcomes (Q6 party choice and Q7 satisfaction, both arms) could be checked in full against the instrument for wording, option labels, code order, endpoints and Don't know handling, though the data-file variables q71l and q72l are not named in the instrument, so their raw storage coding was not directly checkable.",
+   "findings": []
+  },
+  "usage": {
+   "input": 6290,
+   "output": 578
+  },
+  "cost_usd": 0.0184
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "recipe": "researchbox547_study4",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 4 condition texts and 4 outcome texts could be checked against the Study 4 QSF and PDF text, except that the fielded values of the share-text field (\"will\"/\"will NOT\") and any images after the screen lead-ins are not shown.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "high",
+     "where": "Conditions 3 and 4 (unhealthy kids' options), between the kids' menu line and the kids' choice question",
+     "rendered_quote": "First, you go to the kids' menu to order lunch for (here the screen showed what you had typed as your child's name).\n\nYou were asked \"Which would you order for (here the screen showed what you had typed as your child's name)?\", with the options \"Hamburger w/ fries\" and \"Chicken nuggets w/ tater tots\".",
+     "instrument_says": "Between these, the unhealthy arm saw: \"The menu has many options, but two in particular stand out for you to get for ${e://Field/name} to eat: Hamburger w/ fries and Chicken nuggets w/ tater tots.\" The matching sentence is included in Conditions 1 and 2."
+    }
+   ]
+  },
+  "usage": {
+   "input": 57116,
+   "output": 1649
+  },
+  "cost_usd": 0.0654,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All four rendered outcome variants and their conditions could be checked against the Study 4 QSF text (option labels and on-screen order), but the Study 4 PDF is garbled and the QSF excerpt shows no export code numbers, so the numeric code-to-option mapping could not be verified.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Conditions for the unhealthy child-meal arms (all four outcome variants)",
+     "rendered_quote": "First, you go to the kids' menu to order lunch for (here the screen showed what you had typed as your child's name).\n\nYou were asked \"Which would you order for (here the screen showed what you had typed as your child's name)?\", with the options \"Hamburger w/ fries\" and \"Chicken nuggets w/ tater tots\".",
+     "instrument_says": "The QSF has this text before the unhealthy child choice, parallel to the healthy arm: \"The menu has many options, but two in particular stand out for you to get for ${e://Field/name} to eat: Hamburger w/ fries and Chicken nuggets w/ tater tots.\""
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "cfs code mapping, healthyFirst and unhealthyFirst arms (response_recode 5→1 ... 4→8)",
+     "rendered_quote": "1 means \"Cheeseburger w/ fries\"; ... 5 means \"Grilled chicken sandwich w/ roasted baby carrots\"",
+     "instrument_says": "CFS_5-8u_ufirst lists Cheeseburger first and Grilled chicken sandwich fifth, and CFS_1-4H_hfirst lists the reverse blocks, but neither shows export values. The rendering is right only if the raw ufirst column codes Cheeseburger as 5 and Grilled chicken as 1, so that the recode yields screen order."
+    }
+   ]
+  },
+  "usage": {
+   "input": 60695,
+   "output": 3250
+  },
+  "cost_usd": 0.0769,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

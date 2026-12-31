@@ -1,0 +1,60 @@
+{
+ "recipe": "reshare_856403_technology",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked 60 of the 144 distinct condition texts and the single outcome against the questionnaire wording; the other 84 conditions were not shown, and the offer images cannot be checked from the instrument's placeholders.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "All shown conditions, between the operator question and the technology paragraph",
+     "rendered_quote": "You were asked: \"Does knowing this about the offer make you more or less likely to want to participate?\"\n\nThis sort of offer is made possible by a technology",
+     "instrument_says": "An [ASK ALL] question comes between these: \"4. Thinking only about the description of the offer that you saw earlier, please indicate whether you think the following statements correspond with the description you have read.\" Its rows include \"You could meet around three-quarters (75%) of your household’s electricity needs through the offer.\", \"On the offer you would buy electricity directly from homes and businesses across the whole country.\" and \"The energy offer is being operated by your local council.\", with Yes/No columns."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "Outcome 1 answer instruction",
+     "rendered_quote": "1 means \"Less likely\", 2 means \"No difference\", and 3 means \"More likely\"",
+     "instrument_says": "Question 5 lists the options in the order \"More likely\", \"Less likely\", \"No difference\". The labels match, but the rendered numbering reorders them."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All shown conditions, offer description",
+     "rendered_quote": "You would buy electricity directly from homes and businesses located",
+     "instrument_says": "The offer also showed images by seller location and share (\"[SHOW IMAGE FOR SCENARIO 1,2 AND 3]\", \"[SHOW IMAGE FOR SCENARIO 1,4 AND 7] 25%\", etc.). Apart from the percentage labels, their content is not given, so any text in them is not checkable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 48579,
+   "output": 1542
+  },
+  "cost_usd": 0.0563,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The question wording, the three option labels and the 6 displayed conditions (of 144) could be compared with the instrument, but the numeric code-to-label mapping could not, because the instrument prints no codes.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "task 0 (q5), scale 1-3 with identity response_recode",
+     "rendered_quote": "1 means \"Less likely\", 2 means \"No difference\", and 3 means \"More likely\"",
+     "instrument_says": "Q5 lists \"More likely\", \"Less likely\", \"No difference\" in that order, with no numeric codes. The recipe keeps data codes unchanged (1: 1, 2: 2, 3: 3), so the rendered mapping holds only if the data file already codes 1=Less likely, 2=No difference, 3=More likely. If the file follows the listed order, the labels are wrong. Check the data file's value labels."
+    }
+   ]
+  },
+  "usage": {
+   "input": 26478,
+   "output": 963
+  },
+  "cost_usd": 0.0313,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

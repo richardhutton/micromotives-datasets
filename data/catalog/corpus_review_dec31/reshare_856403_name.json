@@ -1,0 +1,53 @@
+{
+ "recipe": "reshare_856403_name",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "The question wording and all three option labels of the single outcome (q6) could be checked against the instrument, but the mapping of data-file codes to those labels could not, since the instrument prints no numeric codes.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "q6, task 0: scale coding (recipe response_recode 1:1, 2:2, 3:3)",
+     "rendered_quote": "1 means \"Less likely\", 2 means \"No difference\", and 3 means \"More likely\"",
+     "instrument_says": "Q6 lists, without numeric codes, \"More likely\", \"Less likely\", \"No difference\". The rendered low-to-high order is logically coherent, but the instrument does not show which data-file code stands for which answer, so the identity recode needs checking against the data file's value labels."
+    }
+   ]
+  },
+  "usage": {
+   "input": 26837,
+   "output": 816
+  },
+  "cost_usd": 0.0309,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked the 60 condition texts shown (of 426) and the single outcome text against the questionnaire; the other 366 conditions and the content of the scenario images could not be checked.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "All shown conditions, between the operator question (Q3) and the technology description",
+     "rendered_quote": "You were asked: \"Does knowing this about the offer make you more or less likely to want to participate?\"\n\nThis sort of offer is made possible by a technology",
+     "instrument_says": "Between these, all respondents saw Q4 [ASK ALL]: \"Thinking only about the description of the offer that you saw earlier, please indicate whether you think the following statements correspond with the description you have read.\" Its rows were \"You could meet around three-quarters (75%) of your household’s electricity needs through the offer.\", \"On the offer you would buy electricity directly from homes and businesses across the whole country.\" and \"The energy offer is being operated by your local council.\", with Yes/No columns."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All shown conditions, offer description",
+     "rendered_quote": "You would buy electricity directly from homes and businesses",
+     "instrument_says": "The offer screen also had images, marked \"[SHOW IMAGE FOR SCENARIO 1,2 AND 3]\" and similar for the other seller locations and shares (25%, 50%, 75%). Apart from the percentage labels, their content is not in the instrument text, so it is not checkable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 53044,
+   "output": 1270
+  },
+  "cost_usd": 0.0594,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

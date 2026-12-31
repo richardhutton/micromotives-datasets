@@ -1,0 +1,60 @@
+{
+ "recipe": "reshare_854812_player_b",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "The instrument confirms only the two actions (Send, Keep) and the rule text in the preorder conditions shown; it has no decision screen or data codebook, and only the first 6 of 24 conditions were visible.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "task 0: question, options and recode (0→1 Keep, 1→2 Send)",
+     "rendered_quote": "Your decision\n(1) Keep\n(2) Send",
+     "instrument_says": "Not checkable: the instructions say \"Player B must make a decision: Send or Keep\" but show no decision screen, option numbering or data-file coding, so it cannot be confirmed that raw 0 is Keep and raw 1 is Send."
+    }
+   ]
+  },
+  "usage": {
+   "input": 11144,
+   "output": 872
+  },
+  "cost_usd": 0.0155,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The instruction text in all 24 conditions could be checked against the three treatment PDFs and matches their rules prose (flowchart and quiz not reproduced), but the in-round decision screen and the outcome screen text are not in the instrument.",
+   "findings": [
+    {
+     "kind": "position_reference",
+     "severity": "low",
+     "where": "Conditions 1-24, framing line before the round screen",
+     "rendered_quote": "Then the paid rounds began, and the screen showed:",
+     "instrument_says": "\"There are 22 rounds, 2 for practice and 20 for compensation.\" The line presents the screen as the one that followed the start of the paid rounds, which cannot hold for rows drawn from later paid rounds."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-24, round screen",
+     "rendered_quote": "In this round you are paired with the Player A whose label is A1.\nPlayer A has chosen Enter.",
+     "instrument_says": "Not checkable: the screen wording is not provided. The instructions only say \"Player B is told the label of the Player A he or she is paired with in that round\" and that Player B decides if Player A chooses Enter, which is consistent."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Outcome 1",
+     "rendered_quote": "Please make your decision and press OK.\nYour decision\n(1) Keep\n(2) Send",
+     "instrument_says": "Not checkable: the decision screen's wording, option order and numbering are not provided. The instructions only name the choices: \"Send or Keep.\""
+    }
+   ]
+  },
+  "usage": {
+   "input": 24601,
+   "output": 1400
+  },
+  "cost_usd": 0.0316,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

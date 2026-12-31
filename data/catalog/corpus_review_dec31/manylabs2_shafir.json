@@ -1,0 +1,71 @@
+{
+ "recipe": "manylabs2_shafir",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The standard-version condition and Outcomes 2 and 4 could be checked in full against shaf1.1 and shaf2.1 and match, but the UAE-version wording (Condition 1 and Outcomes 1 and 3) is not checkable because no UAE instrument was provided.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Condition 1 (version: uae)",
+     "rendered_quote": "In other words, the parents got divorced and now there is a dispute: who will have full custody (care and responsibility) of the child. You are serving on a jury panel to determine who will receive custody. The facts of the case are complicated by unclear economic, social, and emotional considerations",
+     "instrument_says": "Not checkable: no UAE file is provided. The supplied shaf1.1/shaf2.1 text has no such explanatory sentences and reads \"complicated by ambiguous economic, social, and emotional considerations\"."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Condition 1 (version: uae), Parent A",
+     "rendered_quote": "reasonable connection with the child",
+     "instrument_says": "Not checkable for the UAE version: the supplied shaf1.1/shaf2.1 text reads \"reasonable rapport with the child\"."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Outcome 1",
+     "rendered_quote": "(They SHOULD receive full custody).",
+     "instrument_says": "Not checkable: this parenthetical is not in the supplied shaf1.1, which reads \"To which parent would you award sole custody of the child?\", and no UAE file is provided."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Outcome 3",
+     "rendered_quote": "(They should NOT receive full custody).",
+     "instrument_says": "Not checkable: this parenthetical is not in the supplied shaf2.1, which reads \"Which parent would you deny sole custody of the child?\", and no UAE file is provided."
+    }
+   ]
+  },
+  "usage": {
+   "input": 148137,
+   "output": 908
+  },
+  "cost_usd": 0.3054
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "Both questions (shaf1.1, shaf2.1) and their option labels and order (Parent A, Parent B) match the English instrument, but it prints no numeric codes, so the 1/2 assignment rests on list order, and the plain-language variant's wording does not appear in the files shown.",
+   "findings": [
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "task 0, plain-language variant (82 rows)",
+     "rendered_quote": "To which parent would you award sole custody of the child? (They SHOULD receive full custody).",
+     "instrument_says": "[shaf1.1] \"To which parent would you award sole custody of the child?\" The files shown have no \"(They SHOULD receive full custody)\"."
+    },
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "task 1, plain-language variant (96 rows)",
+     "rendered_quote": "Which parent would you deny sole custody of the child? (They should NOT receive full custody).",
+     "instrument_says": "[shaf2.1] \"Which parent would you deny sole custody of the child?\" The files shown have no \"(They should NOT receive full custody)\"."
+    }
+   ]
+  },
+  "usage": {
+   "input": 148948,
+   "output": 1131
+  },
+  "cost_usd": 0.3092
+ }
+}

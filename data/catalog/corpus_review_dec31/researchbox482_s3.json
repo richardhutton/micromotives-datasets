@@ -1,0 +1,46 @@
+{
+ "recipe": "researchbox482_s3",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "I checked the stem, the 11 time bands (all match, in order) and the estimate piping into the conditions for all rendered outcomes, but the export lists no answer columns or numeric codes, so the 1/2 coding itself could not be verified.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All outcomes, tasks 0-10, both the \"43 minutes\" and \"33-53 minutes\" versions",
+     "rendered_quote": "1 means \"Yes, consistent\" and 2 means \"No, inconsistent\"",
+     "instrument_says": "Not checkable: [binary] lists only the time rows, with no answer columns or codes. [Q111]/[Q112] give the labels \"Yes, consistent\" and \"No, inconsistent\" but not which is coded 1 or 2."
+    }
+   ]
+  },
+  "usage": {
+   "input": 21479,
+   "output": 732
+  },
+  "cost_usd": 0.0251,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 4 condition texts and 22 outcome texts were checked against the instrument wording and time bins, except the piped estimate values and the response option coding, which the instrument extract does not show.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-4 and Outcomes 1-22 (piped estimate)",
+     "rendered_quote": "The app estimates that it will take 33-53 minutes",
+     "instrument_says": "The instrument has only the placeholder \"${e://Field/estimate}\" and does not define its values, so \"33-53 minutes\" and \"43 minutes\" (including the unit wording) cannot be verified."
+    }
+   ]
+  },
+  "usage": {
+   "input": 6656,
+   "output": 522
+  },
+  "cost_usd": 0.0093,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

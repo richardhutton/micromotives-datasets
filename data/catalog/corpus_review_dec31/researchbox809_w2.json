@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox809_w2",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All fixed wording in the three conditions and the outcome matches the instrument (including the 1–11 scale and its end labels), but the arm-specific text piped into ${e://Field/price} could not be checked because the instrument does not give its values.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1–3, pledge statement and reminder",
+     "rendered_quote": "donate $500,000 every month in 2024 (totaling $6 million) | donate $500,000 every month in 2024 | make a total donation of $6 million in 2024",
+     "instrument_says": "Only the placeholder \"${e://Field/price}\" appears in both the pledge statement and the reminder; the arm values, amounts and year are not defined in the provided instrument."
+    }
+   ]
+  },
+  "usage": {
+   "input": 3134,
+   "output": 615
+  },
+  "cost_usd": 0.0062,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The single outcome (purchase) was fully checkable for wording, order, 1-11 scale and end labels against the instrument; the values piped into ${e://Field/price} in the conditions are not shown in the instrument, so they were not verified.",
+   "findings": []
+  },
+  "usage": {
+   "input": 3371,
+   "output": 374
+  },
+  "cost_usd": 0.0052,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

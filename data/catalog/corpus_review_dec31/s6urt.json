@@ -1,0 +1,46 @@
+{
+ "recipe": "s6urt",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "I checked the wording, scale direction, anchors and code counts for all 17 outcomes against the fielded instrument, but only 6 of the 8 stated condition texts were shown, so the renderings for P_EXP=2 and P_EXP=4 could not be checked.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "task 15 (Q4, red meat plans)",
+     "rendered_quote": "Only return an integer from 1 to 7 where 1 means \"I will eat a lot less red meat\", 4 means \"I will not change how much red meat I eat\", and 7 means \"I will eat a lot more red meat\", nothing else.",
+     "instrument_says": "Q4 offers an eighth substantive option, \"I don’t eat red meat now and will not eat red meat in the future\". The recipe's 1-7 scale and recode drop it, although it is a real answer and not a don't know or refusal. The task's code counts total 979 rows, compared with 1026 for Q1A."
+    }
+   ]
+  },
+  "usage": {
+   "input": 91075,
+   "output": 1291
+  },
+  "cost_usd": 0.0975,
+  "batch": "msgbatch_015LLXXdgANXAqYM8qLH8XD2"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 8 condition texts and all 17 outcome texts could be checked word for word against the questionnaire's stimulus and question wording.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Outcome 1 (Q4, red meat plans)",
+     "rendered_quote": "Only return an integer from 1 to 7 where 1 means \"I will eat a lot less red meat\", 4 means \"I will not change how much red meat I eat\", and 7 means \"I will eat a lot more red meat\", nothing else.",
+     "instrument_says": "Q4 has eight response options; after \"I will eat a lot more red meat\" respondents also saw \"I don’t eat red meat now and will not eat red meat in the future\", which the rendered outcome leaves out."
+    }
+   ]
+  },
+  "usage": {
+   "input": 49329,
+   "output": 710
+  },
+  "cost_usd": 0.0529,
+  "batch": "msgbatch_015LLXXdgANXAqYM8qLH8XD2"
+ }
+}

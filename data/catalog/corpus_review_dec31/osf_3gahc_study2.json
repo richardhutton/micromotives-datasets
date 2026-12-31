@@ -1,0 +1,50 @@
+{
+ "recipe": "osf_3gahc_study2",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Nearly all the rendered wording (job descriptions, CV bodies, question stems and the age and ethnicity options) could be checked against the study3.qsf text and matches, but the piped date/duration values cannot be checked, names are supported only by question labels, and the 0–100 slider end labels are not shown.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1–8, the two Work Experience date lines",
+     "rendered_quote": "6 years / 4 years; Jan 2015 - Present. / Jan 2011 - Jan 2015.",
+     "instrument_says": "The CVs show only the piped fields ${e://Field/Dates1} and ${e://Field/Dates2}; the values assigned to them are not given in the instrument text."
+    }
+   ]
+  },
+  "usage": {
+   "input": 67472,
+   "output": 1335
+  },
+  "cost_usd": 0.1483
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The question wording for all three outcomes and the option order for age and ethnicity could be checked against the instrument, but the export shows no slider range or anchors for the hiring item and no numeric data codes for any of the three.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "task 0 (hire), scale and end labels",
+     "rendered_quote": "Only return an integer from 0 to 100 where 0 means \"Definitely not\" and 100 means \"Definitely yes\", nothing else.",
+     "instrument_says": "[hireability_HR] \"How likely are you to advance this candidate to the next stage in the process?\" lists only \"- &nbsp;\" (the same for the Software, Admin and Warehous versions). No 0-100 range, direction or \"Definitely not\"/\"Definitely yes\" anchors are shown."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "task 2 (app_race), recode of raw codes 4-8 to 1-5",
+     "rendered_quote": "(1) Asian (2) Black (3) Mixed (4) White (5) Other",
+     "instrument_says": "[applicant_ethnicity] lists \"Asian, Black, Mixed, White, Other\" in that order, which matches the rendered order, but shows no numeric codes, so the raw values 4-8 that the recipe maps to 1-5 cannot be confirmed."
+    }
+   ]
+  },
+  "usage": {
+   "input": 74345,
+   "output": 1232
+  },
+  "cost_usd": 0.161
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "recipe": "POMIFD",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Very little was checkable word-for-word: the instrument is the paper only (the survey screenshot in Figure 1 and the appendix listing the arguments are not included), so only policy-issue names, the paired For/Against design and the general question could be compared, across the 60 of 5579 conditions shown and the single outcome.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "Condition 60 (Building a third runway at Heathrow, Metaphor / Metaphor)",
+     "rendered_quote": "Argument One (For): Heathrow does not need expanding, as it is already the beating heart of the UK aviation network.\nArgument Two (Against): Heathrow is the clogged artery of the UK aviation network, and expansion is the best possible treatment.",
+     "instrument_says": "The paper says each issue and element has \"one argu-ing in favor of the policy, and one arguing against\". Here the \"For\" text argues against expansion and the \"Against\" text argues for it, so the side labels or texts appear swapped. The paper does not print the arguments, so check the appendix or source file to see whether the error originates there."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All conditions: issue background, lead-in sentences and argument texts",
+     "rendered_quote": "Please read the following arguments for and against",
+     "instrument_says": "Not checkable: the wording shown to respondents is not reproduced. The paper refers to the appendix (pp. 20–34) for the arguments, and that appendix is not provided."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Outcome 1",
+     "rendered_quote": "Which of these arguments do you find more persuasive?",
+     "instrument_says": "Not checkable word-for-word: Figure 1's prompt is an image with no text. The paper only says respondents were asked \"which of the two arguments they found more persuasive\". The displayed option labels and order also cannot be verified, since Equation (1) gives the analysis coding rather than the screen layout."
+    }
+   ]
+  },
+  "usage": {
+   "input": 70636,
+   "output": 1961
+  },
+  "cost_usd": 0.1609
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "Partial: the Figure 1 prompt is not reproduced in the instrument text, so the question stem, on-screen option labels and data-file codes could not be checked verbatim; only the paper's three response categories and its 28% \"about the same\" share could be compared.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "medium",
+     "where": "All 12 outcomes (tasks 0-11, sc_p1 to sc_p12): type and code order",
+     "rendered_quote": "options (code order): ['Argument one is more persuasive', 'Argument two is more persuasive', 'They are about the same']",
+     "instrument_says": "The outcome is ordered, with \"About the same\" in the middle: \"Our experiment results in an ordered response variable with three categories\": \"1 = Argument 2 is more persuasive; 2 = About the same; 3 = Argument 1 is more persuasive.\" The rendering types it as nominal_choice and puts the middle category last. This is the paper's model coding; the raw data-file coding is not shown."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All 12 outcomes: question wording, option labels and raw codes 1 and 2",
+     "rendered_quote": "1 means \"Argument one is more persuasive\"; 2 means \"Argument two is more persuasive\"; 3 means \"They are about the same\"",
+     "instrument_says": "Only the caption \"FIGURE 1 Survey Prompt for Experiment 1\" appears, without the prompt's text. The data-file coding of Argument One and Argument Two is not checkable. Code 3 as \"about the same\" fits the reported \"in 28% of comparisons respondents indicated that the two arguments presented were 'about the same'\"."
+    }
+   ]
+  },
+  "usage": {
+   "input": 73439,
+   "output": 1358
+  },
+  "cost_usd": 0.1605
+ }
+}

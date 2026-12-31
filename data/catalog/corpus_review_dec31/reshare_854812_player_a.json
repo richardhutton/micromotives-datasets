@@ -1,0 +1,60 @@
+{
+ "recipe": "reshare_854812_player_a",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The instruction text for all three treatments could be checked against the 24 conditions, but the on-screen label message and the decision screen wording do not appear in the instrument.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 1-24, after the instructions",
+     "rendered_quote": "This is the end of the round. Your payments do not carry over to the next round.\n\nAfter reading these instructions, you played the practice rounds.",
+     "instrument_says": "All three instruction files continue with a flowchart of the round and a four-question \"Quiz\" on payoffs (in PreOrder and SeqServe, also on whether the pair is put on the list and its chance of selection). Neither appears in the conditions."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-24, final line",
+     "rendered_quote": "Your label is A1.",
+     "instrument_says": "Not checkable: the instructions say only \"Player As will be informed about their label once the experiment starts\" and do not give the screen wording (the same applies to labels A2-A8)."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Outcome 1",
+     "rendered_quote": "Please make your decision and press OK.\nYour decision\n(1) Stay\n(2) Enter",
+     "instrument_says": "Not checkable: the decision screen is not in the instrument. It confirms only the choice \"Stay or Enter\"."
+    }
+   ]
+  },
+  "usage": {
+   "input": 24026,
+   "output": 1101
+  },
+  "cost_usd": 0.0295,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The option labels and their order (Stay, Enter) could be checked against the instructions, but the instrument shows neither the decision screen nor the data-file coding, and only the start of the 24 conditions (6 shown) was available.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "task 0, decision: response_recode {0: 1, 1: 2} and option codes",
+     "rendered_quote": "(1) Stay\n(2) Enter",
+     "instrument_says": "\"Player A must then make a decision: Stay or Enter.\" The order matches, but no numeric coding is shown, so it is not checkable that raw 0 means Stay and raw 1 means Enter (rows per code after recoding: Stay 41, Enter 103)."
+    }
+   ]
+  },
+  "usage": {
+   "input": 11003,
+   "output": 800
+  },
+  "cost_usd": 0.015,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

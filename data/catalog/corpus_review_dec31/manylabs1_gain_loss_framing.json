@@ -1,0 +1,42 @@
+{
+ "recipe": "manylabs1_gain_loss_framing",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Only the scenario's gist, numbers, probabilities, program labels, country substitution and omission of \"Asian\" could be checked (all consistent), because the provided documents paraphrase the study and do not reproduce the fielded screen text or question.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-8 (verbatim scenario and program wording)",
+     "rendered_quote": "Two alternative programs to fight the disease have been proposed. Assume that the exact scientific estimate of the consequences of the program are as follows:",
+     "instrument_says": "Not checkable word for word: the manuscript only summarises the task and says \"Exact wording for each study, including a link to the study, can be found in the supplementary materials\", but the supplement provided does not contain it. The manuscript's gain-frame summary adds glosses, \"(400 people will die)\", \"(nobody will die)\" and \"(600 people will die)\", and it cannot be determined from this whether respondents saw them."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Outcomes 1 and 2 (question wording)",
+     "rendered_quote": "Which program would you choose?",
+     "instrument_says": "Not checkable: the manuscript says only that participants \"were then asked to select a course of action to combat the disease\" and does not give the question as shown."
+    }
+   ]
+  },
+  "usage": {
+   "input": 35494,
+   "output": 1157
+  },
+  "cost_usd": 0.0826
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The supplied documents let me check the option labels, their order (A/B, C/D), the country substitution and omission of \"Asian\", and the code-to-option mapping against the reported percentages (rows: A 63.0%, B 37.0%, C 34.2%, D 65.8%; paper: 62.2%, 37.8%, 33.5%, 66.5%), but they do not include the verbatim fielded screen or the data file's value labels, so exact wording and numeric coding could not be checked directly.",
+   "findings": []
+  },
+  "usage": {
+   "input": 35580,
+   "output": 1077
+  },
+  "cost_usd": 0.0819
+ }
+}

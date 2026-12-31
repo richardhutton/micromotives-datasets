@@ -1,0 +1,50 @@
+{
+ "recipe": "osf_m58zx_posttest",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked the 60 shown conditions (of 501) and all 30 outcomes: the instructions, inoculation messages, affect question, task texts and survey items match the instrument, but the 20 tweets could not be checked because the instrument's information blocks contain no text.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All shown conditions (1-60), the tweet list after \"You were then shown these tweets\"",
+     "rendered_quote": "\"Top NASA Climate Modeler Admits Predictions Are \"Mathematically Impossible\"\"",
+     "instrument_says": "Not checkable: the [Sci_1_info] to [Sci_10_info] and [Act_1_info] to [Act_10_info] blocks are empty (possibly image stimuli), so the wording of this and the other tweets cannot be verified."
+    }
+   ]
+  },
+  "usage": {
+   "input": 152333,
+   "output": 2046
+  },
+  "cost_usd": 0.3251
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The instrument confirms the statement wording for all 29 CCB and MIST items and the eight yes/no page choices behind the 0-8 WEPT count, but it shows no response options or codes for CCB or MIST, so their labels and code direction cannot be verified.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "tasks 0-8 (ccb_1 to ccb_9)",
+     "rendered_quote": "1 means \"Strongly disagree\", 3 means \"Neither agree nor disagree\", and 5 means \"Strongly agree\"",
+     "instrument_says": "[CCB] gives only \"Please rate how much you agree with the following statements:\" and the nine items; no scale points, labels or codes are shown."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "tasks 10-29 (truth_1 to truth_20)",
+     "rendered_quote": "1 means \"Real\" and 2 means \"False\"",
+     "instrument_says": "[MIST] says \"Please categorize the following statements as either “False Statement” or “Real Statement”\" but shows no answer columns or numeric codes, so which of the two is coded 1 cannot be determined."
+    }
+   ]
+  },
+  "usage": {
+   "input": 149375,
+   "output": 1981
+  },
+  "cost_usd": 0.3186
+ }
+}

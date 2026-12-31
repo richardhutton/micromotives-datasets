@@ -1,0 +1,45 @@
+{
+ "recipe": "researchbox1265_wa7",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "Both rendered questions, their Yes/No labels and the condition texts match the instrument's wording, but the mapping from the data file's codes 1/2 to Yes/No cannot be verified because the instrument uses 0/1 values.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "task 0, $180 sneakers (wait two months, pay $20 less)",
+     "rendered_quote": "1 means \"Yes\" and 2 means \"No\"",
+     "instrument_says": "\"Yes (1)\", \"No (0)\". Yes is listed first but has the higher value. The instrument does not show how these 0/1 values became the data file's 1/2, so whether code 1 (61 rows) is Yes is not checkable."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "task 0, $160 sneakers (pay $20 more, receive in one month)",
+     "rendered_quote": "1 means \"Yes\" and 2 means \"No\"",
+     "instrument_says": "\"Yes (0)\", \"No (1)\". These values run opposite to the $180 item's \"Yes (1)\", \"No (0)\". The instrument does not show how they became the data file's 1/2, so whether code 1 (28 rows) is Yes is not checkable. Check that the shared 'choice' column was not harmonised to mean waiting versus not waiting, or shifted from the raw values differently from this rendering."
+    }
+   ]
+  },
+  "usage": {
+   "input": 3368,
+   "output": 1677
+  },
+  "cost_usd": 0.0118,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 2 condition texts and 2 outcome texts could be checked in full against the Qualtrics instrument text; wording, prices, delivery times, arm assignment and Yes/No option order match.",
+   "findings": []
+  },
+  "usage": {
+   "input": 3196,
+   "output": 288
+  },
+  "cost_usd": 0.0046,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "recipe": "researchbox809_w5",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The fixed wording of all four conditions and three outcomes could be checked against the instrument, but not the piped donation amounts and schedules or the survey flow that assigns screens to arms.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "medium",
+     "where": "Conditions 1 and 3 (reputation: low)",
+     "rendered_quote": "We pledge to donate $500,000 every month in 2024 to support wildlife and environmental conservation.\"\n\nImagine that YNA Corporation recently pledged to donate a portion of their earnings",
+     "instrument_says": "Q31 already contains the whole pledge screen of Q19 followed by \"It is also true that YNA Corporation...\". The parallel neutral and negative reminders (Q127/Q26 and so on) indicate that Q19 and Q31 are alternative arm versions, so the low-reputation arm should show the pledge once, from Q31. Condition 1 and Condition 3 (with its $6 million wording) show Q19 and then Q31. The file does not show the survey flow itself."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All four conditions, pledge statement and reminder",
+     "rendered_quote": "donate $500,000 every month in 2024",
+     "instrument_says": "The instrument has only the piped field ${e://Field/price}. It does not give its values, so neither this wording nor \"make a total donation of $6 million in 2024\" can be verified."
+    }
+   ]
+  },
+  "usage": {
+   "input": 5273,
+   "output": 1488
+  },
+  "cost_usd": 0.0127,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All three outcomes' wording, 1-7 direction, end labels and code ranges could be checked against the instrument and match, as could the condition text, but the export shows no survey flow or price values, so arm assignment, display order and the $500,000/$6 million fills are not checkable.",
+   "findings": [
+    {
+     "kind": "added_words",
+     "severity": "medium",
+     "where": "Conditions 2 and 4 (negative-information arms), shown with all three outcomes: admire, favor, positive",
+     "rendered_quote": "Imagine that YNA Corporation recently pledged to donate a portion of their earnings to support wildlife and environmental conservation. This was their pledging statement: [full statement, then the same introduction and statement repeated before \"It is also true that...\"]",
+     "instrument_says": "Q31 is a self-contained block that gives the introduction and pledging statement once, followed by \"It is also true that YNA Corporation is widely known for their intentional overproduction...\"; Q19 is the same statement without that sentence. The rendering appears to stack Q19 and Q31, although the export shows no flow to confirm which blocks each arm saw."
+    }
+   ]
+  },
+  "usage": {
+   "input": 8322,
+   "output": 909
+  },
+  "cost_usd": 0.0129,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

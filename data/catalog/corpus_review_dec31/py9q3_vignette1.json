@@ -1,0 +1,81 @@
+{
+ "recipe": "py9q3_vignette1",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "All four question stems, option labels and listed order match Vignette 1 (Q3–Q6) in Table 2, but the document is a proposal that shows no numeric codes or final fielded screens, so the code-to-option mapping could not be verified.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "tasks 0-3, option set and codes 1-3",
+     "rendered_quote": "options (code order): ['Stays at her job', 'Cuts back to part-time', 'Stays home']",
+     "instrument_says": "No numeric coding is given. The revised Table 2 offers \"stays at her job, cuts back to part-time, or stays home\". The earlier Table 2 also has a note that unhappy-with-job or unhappy-with-child-care arms \"will allow for the option of\" \"looks for another full-time job\" or \"looks for other child care arrangements\"; the revised Table 2 omits this note. Whether those extra options were fielded cannot be determined from the document."
+    }
+   ]
+  },
+  "usage": {
+   "input": 23476,
+   "output": 896
+  },
+  "cost_usd": 0.028,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 8 conditions and 4 outcomes could be compared with the proposal's Table 2 (mainly the revised version, pp. 27-28), but this is proposed wording rather than a fielded screen capture, so any later changes to the wording or response options cannot be verified.",
+   "findings": [
+    {
+     "kind": "added_words",
+     "severity": "high",
+     "where": "Conditions 1-8, introduction",
+     "rendered_quote": "On the following screens we briefly describe several different family and work situations. Please answer a short set of questions about each of them.",
+     "instrument_says": "Table 2: \"Now we’d like to describe three different family situations and then ask you a short set of questions about each of them:\""
+    },
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "Conditions 2, 4, 6, 8 (financial_need: does_not_depend)",
+     "rendered_quote": "and her family does not depend on her income.",
+     "instrument_says": "Table 2, Vignette 1, bracketed alternative: \"[has a husband who earns enough to support the family]\". \"Does not depend on income\" appears only in the design description of the factor, not in the vignette wording."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "medium",
+     "where": "Conditions 1, 3, 5, 7 (financial_need: depends)",
+     "rendered_quote": "and her family depends on her income.",
+     "instrument_says": "Table 2, Vignette 1: \"She is: ... brings in income the family depends on\""
+    },
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "Conditions 1-8, vignette opening",
+     "rendered_quote": "The family consists of a married mother with a preschool child. She is: employed full-time;",
+     "instrument_says": "Table 2: \"The first family consists of a married mother with a preschool child who is employed full-time. She is:\""
+    },
+    {
+     "kind": "contradiction",
+     "severity": "medium",
+     "where": "Outcomes 1-4, as paired with conditions where job or child care is not satisfied (1-6)",
+     "rendered_quote": "Only return one of 1, 2 or 3, nothing else.",
+     "instrument_says": "The first version of Table 2 adds the option \"looks for another full-time job\" when she is not happy with her job, and \"looks for other child care arrangements\" when she is not happy with child care, giving more than three options in those arms. The revised Table 2 omits this note, so the fielded option set is uncertain."
+    },
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "Outcome 3",
+     "rendered_quote": "All things considered, is it better for the marriage",
+     "instrument_says": "Table 2, question 5: \"All things considered, it better for the marriage\" (no \"is\"; apparently a typo in the proposal)."
+    }
+   ]
+  },
+  "usage": {
+   "input": 21323,
+   "output": 1877
+  },
+  "cost_usd": 0.0307,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ }
+}

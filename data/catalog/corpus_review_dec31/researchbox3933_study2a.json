@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox3933_study2a",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All four condition texts and the outcome question and end labels match instrument wording; the 0 to 10 scale range and the screen order are not shown in the instrument, so they could not be verified.",
+   "findings": []
+  },
+  "usage": {
+   "input": 16839,
+   "output": 305
+  },
+  "cost_usd": 0.0184,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The single outcome's question wording and both end labels could be checked against the [Likelihood] item and match, but the instrument text does not show its numeric point values.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "likelihood, task 0: scale 0-10",
+     "rendered_quote": "Only return an integer from 0 to 10 where 0 means \"not likely at all\" and 10 means \"very likely\"",
+     "instrument_says": "[Likelihood] shows only the anchors \"not likely at all : very likely\"; no number of points or numeric codes are shown. The observed codes 0-10 are consistent with the recipe but cannot be confirmed from this text."
+    }
+   ]
+  },
+  "usage": {
+   "input": 17028,
+   "output": 465
+  },
+  "cost_usd": 0.0194,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "recipe": "z358z",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "All rendered question wording, scale directions, end labels, code ranges and per-arm consent alternatives could be checked against the instrument and no coding errors were found, but the condition texts are truncated, so the consent-option descriptions and usual-care reminders shown with them could not be checked.",
+   "findings": []
+  },
+  "usage": {
+   "input": 38843,
+   "output": 829
+  },
+  "cost_usd": 0.043,
+  "batch": "msgbatch_015LLXXdgANXAqYM8qLH8XD2"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 4 condition texts and all 11 outcome texts could be checked against the XTESS 175 section of the instrument, including wording, arm assignment and scale direction.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "medium",
+     "where": "Conditions 1-4, closing usual-care reminder, as paired with consent Outcomes 1-4",
+     "rendered_quote": "We would also like to ask some questions about your opinions on how this proposed research study compares to usual care. As a reminder:",
+     "instrument_says": "The consent questions (Q1a-d, Q2a-d) are shown on the same screen as \"Recruiting Participants\" (e.g. \"[put display, q1a, q2a on the same screen]\"). This usual-care reminder comes afterwards, with the rating statements (Q3-Q7), so respondents had not seen it when answering Outcomes 1-4. It is correct only for the rating outcomes (5-11)."
+    }
+   ]
+  },
+  "usage": {
+   "input": 21882,
+   "output": 1192
+  },
+  "cost_usd": 0.0278,
+  "batch": "msgbatch_015LLXXdgANXAqYM8qLH8XD2"
+ }
+}

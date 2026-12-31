@@ -1,0 +1,38 @@
+{
+ "recipe": "osf_vb2s8_t1",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 2 condition texts and all 7 outcome texts could be checked word for word against the T1 instrument, and no discrepancies were found (the 0 to 100 slider numbers are not shown in the printout, but nothing there contradicts them).",
+   "findings": []
+  },
+  "usage": {
+   "input": 8431,
+   "output": 868
+  },
+  "cost_usd": 0.0128,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All seven rendered outcomes could be checked for wording, label text and label order against the T1 printout, but the printout does not show the numeric coding or range of any slider or percentage-entry field.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "tasks 0-6 (numeric range and coding)",
+     "rendered_quote": "Only return an integer from 0 to 100",
+     "instrument_says": "The printout shows the slider labels (for tasks 0-3) and \"Percentage of people (%)\" entry fields (for tasks 4-6), but prints no numeric minimum, maximum or midpoint value; the observed codes all fall within 0-100."
+    }
+   ]
+  },
+  "usage": {
+   "input": 16697,
+   "output": 907
+  },
+  "cost_usd": 0.0212,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ }
+}

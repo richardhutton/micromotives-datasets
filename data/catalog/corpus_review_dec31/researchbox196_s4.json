@@ -1,0 +1,60 @@
+{
+ "recipe": "researchbox196_s4",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The intro, the company-name question, the rating question and the row labels could be checked against the QSF text; the star widget, the 1 to 5 range, the arm assignment and the page flow are not shown in it.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "Condition 1",
+     "rendered_quote": "rows labelled \"Ease of getting help\", \"Wait time\", \"Friendliness of customer representative\" and \"Usefulness of call in resolving your issue\"",
+     "instrument_says": "Q7.4 lists the rows as Overall, Ease of getting help, Friendliness of customer representative, Usefulness of call in resolving your issue, Wait time. \"Wait time\" is last, not second after \"Ease of getting help\"."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 1 and 2",
+     "rendered_quote": "In this survey, you'll answer some questions about a customer service call center experience in the past three weeks.",
+     "instrument_says": "Q60 continues with the participation requirement and the screener, including \"If you've called a customer service center more than once in the past three weeks, please tell us about your most recent call experience.\", which defines which call the rating refers to."
+    }
+   ]
+  },
+  "usage": {
+   "input": 3149,
+   "output": 923
+  },
+  "cost_usd": 0.0078,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The question wording and the \"Overall\" row label could be checked against Q7.3/Q7.4, but the instrument text shows no rating points, so the 1-5 coding and its direction could not be verified.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "task 0, overall (scale 1-5)",
+     "rendered_quote": "Only return an integer from 1 to 5, nothing else.",
+     "instrument_says": "Q7.3 and Q7.4 show the question and row labels (\"Overall\", etc.) but no star count, scale points or endpoint labels."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "task 0, condition 2 of 2",
+     "rendered_quote": "rows labelled \"Ease of getting help\", \"Wait time\", \"Friendliness of customer representative\" and \"Usefulness of call in resolving your issue\"",
+     "instrument_says": "Q7.4 lists the rows as \"Overall\", \"Ease of getting help\", \"Friendliness of customer representative\", \"Usefulness of call in resolving your issue\", \"Wait time\"."
+    }
+   ]
+  },
+  "usage": {
+   "input": 3288,
+   "output": 817
+  },
+  "cost_usd": 0.0074,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

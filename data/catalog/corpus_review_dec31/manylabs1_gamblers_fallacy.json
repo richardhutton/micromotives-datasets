@@ -1,0 +1,57 @@
+{
+ "recipe": "manylabs1_gamblers_fallacy",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The instrument files give only the paper's paraphrase of this task, not the fielded wording, so I could check the arm content (dice results and what is estimated) and the response format, but none of the text word for word.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "medium",
+     "where": "Outcome 1, answer instruction",
+     "rendered_quote": "Only return an integer from 0 to 1000, nothing else.",
+     "instrument_says": "Participants \"estimated, in an open-ended format, how many times the man had rolled the dice\", with no stated upper limit. The supplement reports a three-6's mean of 1.85*10^13, so responses far above 1000 were accepted."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1 and 2",
+     "rendered_quote": "Imagine that you are in a casino and you happen to pass a man rolling dice. You observe him roll three dice",
+     "instrument_says": "Verbatim wording is not checkable. The manuscript only paraphrases: \"Participants imagined that they saw a man rolling dice in a casino\", with three 6's in one arm and two 6's and a 3 in the other. The rendered arms agree with this."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Outcome 1, question",
+     "rendered_quote": "Based on your imagined scenario, how many times do you think the man had rolled the dice before you walked by?",
+     "instrument_says": "Verbatim wording is not checkable. The manuscript only paraphrases: participants estimated \"how many times the man had rolled the dice before they entered the room to watch him\". The fielded question is not reproduced, so \"walked by\" cannot be confirmed or ruled out."
+    }
+   ]
+  },
+  "usage": {
+   "input": 34223,
+   "output": 934
+  },
+  "cost_usd": 0.0778
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The documents give only a paraphrase of the question and say it was open-ended, so the response format and counts could be checked but the verbatim wording and data-file coding could not.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "task 0: scale 0-1000, response_recode and answer instruction",
+     "rendered_quote": "Only return an integer from 0 to 1000, nothing else.",
+     "instrument_says": "The manuscript says participants \"estimated, in an open-ended format, how many times the man had rolled the dice\", with no 0-1000 limit. The supplement reports 5979 valid responses and a mean of 1.85*10^13 (SD=9.6*10^14) in the three-6's condition, so real answers exceeded 1000. The recipe's recode lists no value above 1000, and the rendered code counts total about 5,234 rows. The documents do not show how much of that gap is due to the cap."
+    }
+   ]
+  },
+  "usage": {
+   "input": 35856,
+   "output": 1329
+  },
+  "cost_usd": 0.085
+ }
+}

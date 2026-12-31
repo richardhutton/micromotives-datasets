@@ -1,0 +1,43 @@
+{
+ "recipe": "a2nbf",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All of the condition text and all 10 outcome texts could be checked word for word against the instrument's programmed wording, including the gender inserts and the Version 1 and Version 2 wordings.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "medium",
+     "where": "OUTCOME 2",
+     "rendered_quote": "do you think genetic testing will do more good than harm or more harm than good? Only return an integer from 1 to 2 where 1 means \"More good than harm\" and 2 means \"More harm than good\"",
+     "instrument_says": "\"[RANDOMIZE “MORE GOOD THAN HARM OR MORE HARM THAN GOOD” AND “MORE HARM THAN GOOD OR MORE GOOD THAN HARM” IN THE QUESTION TEXT AS WELL AS MATCH IT WITH THE RESPONSE OPTIONS]\". Some respondents saw \"more harm than good or more good than harm\" with the options in the matching order. Only one order is rendered, with no note that it was rotated."
+    }
+   ]
+  },
+  "usage": {
+   "input": 20726,
+   "output": 856
+  },
+  "cost_usd": 0.05
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All ten rendered outcomes (wording, pronoun fills, Yes/No and scale labels, code direction) could be checked against the fielded questionnaire's printed codes; the data file's own coding, including how rotated answers were stored for GENEGOOD, is not shown.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "task 1 (Q2_1/Q2_2, GENEGOOD)",
+     "rendered_quote": "do you think genetic testing will do more good than harm or more harm than good? Only return an integer from 1 to 2 where 1 means \"More good than harm\" and 2 means \"More harm than good\"",
+     "instrument_says": "\"[RANDOMIZE “MORE GOOD THAN HARM OR MORE HARM THAN GOOD” AND “MORE HARM THAN GOOD OR MORE GOOD THAN HARM” IN THE QUESTION TEXT AS WELL AS MATCH IT WITH THE RESPONSE OPTIONS]\". Only one of the two fielded orders is rendered. The printed codes are 1 = More good than harm and 2 = More harm than good, which the rendering follows."
+    }
+   ]
+  },
+  "usage": {
+   "input": 22612,
+   "output": 1279
+  },
+  "cost_usd": 0.058
+ }
+}

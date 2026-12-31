@@ -1,0 +1,56 @@
+{
+ "recipe": "osf_r8kwt_nz_send",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The instrument text let me check almost all of the rendered wording and both outcomes, but not the image-only content (country list and most partner thought bubbles) or which payment version this sample saw.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 1-7, welcome page",
+     "rendered_quote": "The study involves participants from 17 countries around the world.\nYou will be asked to make several decisions",
+     "instrument_says": "Item 24 continues \"The countries are listed below.\" That sentence and the list it introduces are absent; the list's contents do not appear in the instrument text."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 1-7, between the instructions and the decision screen",
+     "rendered_quote": "Then, you will be randomly matched with a partner. Please make a decision in the following situation",
+     "instrument_says": "Between these, items 43-47 show \"To make sure you have understood the instructions, please answer the following questions:\" followed by two worked trust-game comprehension questions with their options."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Conditions 1-7, opening paragraph and 'Please read the instructions' line",
+     "rendered_quote": "These Monetary Units are meaningful in the context of the experiment, but have no value in the real world.",
+     "instrument_says": "Items 14-16 define two payment arms (\"[payment condition]\" and \"[no payment condition]\"), with extra text in items 32-33 and 42 for payment. The instrument does not say which this sample saw, and the arm lines record no payment factor."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 3-6, picture thought bubble",
+     "rendered_quote": "The picture on the screen showed the RETURN PERSON thinking:",
+     "instrument_says": "The thought-bubble wording is written out only for the own-country partner (items 52 and 58). For the China, United States and other-country screens the pictures are not in the instrument text."
+    }
+   ]
+  },
+  "usage": {
+   "input": 10664,
+   "output": 1589
+  },
+  "cost_usd": 0.0372
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "Both outcome questions, their numeric ranges (0-5 sent; 0-15 expected back, from 5 MU tripled) and the code counts could be checked against the instrument text with no coding errors found, though only six of the seven stated conditions were shown and the on-screen response controls are not in the text.",
+   "findings": []
+  },
+  "usage": {
+   "input": 14901,
+   "output": 580
+  },
+  "cost_usd": 0.0356
+ }
+}

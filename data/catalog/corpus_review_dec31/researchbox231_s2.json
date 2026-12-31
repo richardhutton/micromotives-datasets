@@ -1,0 +1,52 @@
+{
+ "recipe": "researchbox231_s2",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All static text in both conditions and the outcome could be checked and matches; the piped fields (pay wording, paycheck line, income, expense and balance values) could not be verified because the instrument shows only placeholders.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1 and 2, introduction",
+     "rendered_quote": "You have a job where you get paid $140 once a day, every weekday (Monday - Friday).",
+     "instrument_says": "Shows only \"You have a job where you get paid ${e://Field/Wording0}\"; the fill text for either arm (including \"$700 once a week, every Friday\") is not given, though the amounts and frequencies agree with the options in Q193 and Q236."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Condition 1, June 1 work screen",
+     "rendered_quote": "You received a $140 paycheck today.",
+     "instrument_says": "Paycheck screens show only the placeholder \"${e://Field/Wording1}\"; its value is not given."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1 and 2, account blocks",
+     "rendered_quote": "Current Checking Account Balance: $ 300",
+     "instrument_says": "Shows only \"${e://Field/Money}\" and \"${e://Field/MoneyP}\"; the income, expense and balance values are not given, although those rendered agree arithmetically with the $950 start, $650 rent and $140 pay."
+    }
+   ]
+  },
+  "usage": {
+   "input": 18112,
+   "output": 1064
+  },
+  "cost_usd": 0.0234,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The outcome's question text, its two option labels and their listed order could all be checked against the fielded Monday, June 1 concert item and match (the underlying numeric choice values are not printed, and embedded-field amounts in the condition screens were not verified).",
+   "findings": []
+  },
+  "usage": {
+   "input": 18303,
+   "output": 348
+  },
+  "cost_usd": 0.02,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

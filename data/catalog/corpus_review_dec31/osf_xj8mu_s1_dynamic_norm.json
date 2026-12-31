@@ -1,0 +1,46 @@
+{
+ "recipe": "osf_xj8mu_s1_dynamic_norm",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All rendered text (both conditions and the one outcome) could be checked against the instrument's wording; arm order and flow are inferred from the question names (Con_/Exp_), since the dump does not show the survey flow.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "high",
+     "where": "Condition 1 (norm: none)",
+     "rendered_quote": "Climate change is an issue that needs to be urgently addressed.",
+     "instrument_says": "After this sentence (Con_intervent_text), the control items include [Con_DynN_percep] \"Do you perceive that more and more people in the country you live in have been changing their behavior to help stop climate change? People have...\" (changed to doing a lot less / somewhat less / not changed / somewhat more / a lot more), followed by a matching Con_*_liking item, e.g. \"You reported perceiving that more and more people in the country you live in have [selected answer] to help stop climate change. How do you feel about the upward trend that you have been perceiving?\" (with downward and no-change variants). None of this appears in the control text, and the arm line does not say these steps were skipped."
+    }
+   ]
+  },
+  "usage": {
+   "input": 100136,
+   "output": 1370
+  },
+  "cost_usd": 0.107,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The question stem, the five option labels and the 1/3/5 label wording could be checked against Act, Exp_Act and Con_Act, but the instrument export shows no numeric codes, so the direction of the data-file coding could not be verified.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "task 0 (act), scale direction with identity response_recode",
+     "rendered_quote": "1 means \"Not at all\", 3 means \"A moderate amount\", and 5 means \"A great deal\"",
+     "instrument_says": "The options are listed in the opposite order, \"A great deal\", \"A lot\", \"A moderate amount\", \"A little\", \"Not at all\", with no recode values shown. If the data file codes follow this listed order (1 = \"A great deal\"), the identity recode leaves the scale reversed; confirm against the data file's value labels or the QSF RecodeValues."
+    }
+   ]
+  },
+  "usage": {
+   "input": 100271,
+   "output": 1070
+  },
+  "cost_usd": 0.1056,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ }
+}

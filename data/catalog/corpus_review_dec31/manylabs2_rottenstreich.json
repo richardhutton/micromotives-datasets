@@ -1,0 +1,71 @@
+{
+ "recipe": "manylabs2_rottenstreich",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The standard ($50) and euro (€40) texts (4 of 10 conditions and 4 of 10 outcomes) could be checked and match the instrument, while the dirham, rupee and rand texts (6 conditions and 6 outcomes) have no corresponding instrument file here.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1 and 6; outcomes 1 and 6 (version: dirhams)",
+     "rendered_quote": "meet and greet your favorite movie star or receive 200AED in cash",
+     "instrument_says": "Not checkable: no dirham version is provided. The supplied versions read \"meet and kiss\" with $50 or €40, so neither \"greet\" nor \"200AED\" can be verified."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 3 and 8; outcomes 3 and 8 (version: rupees)",
+     "rendered_quote": "receive 3,000 rupees",
+     "instrument_says": "Not checkable: no rupee version is provided, so neither the amount nor the absence of \"in cash\" (present in the supplied $50 and €40 versions) can be verified."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 4 and 9; outcomes 4 and 9 (version: rand)",
+     "rendered_quote": "receive R 550 in cash",
+     "instrument_says": "Not checkable: no rand version is provided, so the amount and wording cannot be verified."
+    }
+   ]
+  },
+  "usage": {
+   "input": 149104,
+   "output": 1038
+  },
+  "cost_usd": 0.3086
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "4 of the 10 rendered outcomes (the $50 and €40 versions) match the instrument's option labels and listed order (no numeric codes are printed there); the other 6 (rupee, rand and AED versions) do not appear in the supplied instrument.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "task 0, direct choice and lottery, rupee version",
+     "rendered_quote": "2 means \"Receive 3,000 rupees.\" / 2 means \"1% chance to receive 3,000 rupees.\"",
+     "instrument_says": "Not checkable: no rupee version of rott1.1 or rott2.1 is supplied; the fielded files shown offer only \"$50\" or \"€40\" as the cash option."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "task 0, direct choice and lottery, rand version",
+     "rendered_quote": "2 means \"Receive R 550 in cash.\" / 2 means \"1% chance to receive R 550 in cash.\"",
+     "instrument_says": "Not checkable: no rand version of rott1.1 or rott2.1 is supplied; the fielded files shown offer only \"$50\" or \"€40\" as the cash option."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "task 0, direct choice and lottery, AED version",
+     "rendered_quote": "1 means \"Meet and greet my favorite movie star.\"; 2 means \"Receive 200AED in cash.\" / 1 means \"1% chance to meet and greet my favorite movie star.\"; 2 means \"1% chance to receive 200AED in cash.\"",
+     "instrument_says": "Not checkable: no AED version is supplied; the fielded files shown read \"Meet and kiss my favorite movie star.\" and \"1% chance to meet and kiss my favorite movie star.\", with \"$50\" or \"€40\" as the cash option."
+    }
+   ]
+  },
+  "usage": {
+   "input": 149955,
+   "output": 1259
+  },
+  "cost_usd": 0.3125
+ }
+}

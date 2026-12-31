@@ -1,0 +1,53 @@
+{
+ "recipe": "researchbox809_study5b",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All fixed wording in the 6 conditions and 9 outcomes could be checked against the question text, but the values piped into ${e://Field/price} and ${e://Field/frequency}, and the survey flow, are not in the instrument provided.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-6 and Outcomes 4-9 (piped amount and frequency)",
+     "rendered_quote": "A donation of $10,000 every week this year can make a difference to someone's life.",
+     "instrument_says": "Only the placeholders ${e://Field/price} and ${e://Field/frequency} appear, so the amounts ($2, $50, $10,000 every week; $100, $2,500, $500,000), their assignment to arms and the \"every week\" insertions cannot be verified. The attention-check option \"Donating every week\" is consistent with a weekly arm."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-6, after the Reminder line",
+     "rendered_quote": "Reminder: Alpha Manufacturing made the donation of $100 this year to a charity focused on international disaster relief.",
+     "instrument_says": "Q155 (the reminder) is followed in the file by Q157, which repeats \"The letter said: ... Alex visits the website of the charity and makes the donation. The donation amount will automatically get deducted from Alpha Manufacturing business bank account.\" (with no frequency field). The rendered conditions do not repeat it, and the file does not show whether Q157 was displayed to respondents."
+    }
+   ]
+  },
+  "usage": {
+   "input": 4681,
+   "output": 1180
+  },
+  "cost_usd": 0.0106,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All four outcomes (question wording, 1-7 direction, endpoint labels, scale range and code totals of 2,418 each) could be checked against the instrument, but the export shows no survey flow, randomization or embedded-data values, so the arm amounts, frequency wording and page placement could not be fully verified.",
+   "findings": [
+    {
+     "kind": "position_reference",
+     "severity": "low",
+     "where": "Conditions for task 0 (admire), task 1 (favor) and task 2 (positive), all arms",
+     "rendered_quote": "Reminder: Alpha Manufacturing made the donation of $2 every week this year to a charity focused on international disaster relief.",
+     "instrument_says": "The export lists [Q155] \"Reminder: Alpha Manufacturing made the donation of ${e://Field/price} this year...\" after [admire], [favor] and [positive] and before [engage] (with [Q157] and [consent] between), so it does not appear to have been read before the first three ratings. The export has no survey flow to confirm this."
+    }
+   ]
+  },
+  "usage": {
+   "input": 9168,
+   "output": 1209
+  },
+  "cost_usd": 0.0152,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

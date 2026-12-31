@@ -1,0 +1,50 @@
+{
+ "recipe": "VXJPN5_ccbe",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 24 condition texts could be checked against the CCBE_page template and its cost, degree and year options (with \"the United Kingdom\" filled in for $country_sub) and match, but the outcome's question wording could not be checked.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Outcome 1",
+     "rendered_quote": "Do you approve or disapprove of the United Kingdom implementing those policies?",
+     "instrument_says": "The CCBE_grid question text is only the placeholder \"$CCBE_txt2\", and its wording is not given. The instrument shows 1–10 columns but no end labels, so \"Strongly approve\" and \"Strongly disapprove\" cannot be verified either."
+    }
+   ]
+  },
+  "usage": {
+   "input": 89626,
+   "output": 570
+  },
+  "cost_usd": 0.185
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "Only partly checkable: the 1-10 range and the condition text's fills (cost, degree, year) agree with the instrument, but the question wording and endpoint labels are not shown in it.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "task 0 (CCBE), endpoint labels and code direction",
+     "rendered_quote": "1 means \"Strongly approve\" and 10 means \"Strongly disapprove\"",
+     "instrument_says": "CCBE_grid columns are labelled only with the numbers \"1\" to \"10\". No wording is given for either end, so neither the labels nor the direction (whether 1 is approve or disapprove) can be confirmed."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "task 0 (CCBE), question wording",
+     "rendered_quote": "Do you approve or disapprove of the United Kingdom implementing those policies?",
+     "instrument_says": "The CCBE_grid question text is only the placeholder \"$CCBE_txt2\", and its fill is not shown."
+    }
+   ]
+  },
+  "usage": {
+   "input": 86876,
+   "output": 902
+  },
+  "cost_usd": 0.1828
+ }
+}

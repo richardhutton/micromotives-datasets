@@ -1,0 +1,53 @@
+{
+ "recipe": "researchbox3299_s4",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "Both outcomes' question wording, 1-6 range, direction and end labels were checked against the instrument and match; the export does not show the survey flow, piped promotion values or recode values, so arm assignment and stored numeric coding could not be independently verified.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "task 1, all 4 conditions (second scenario price)",
+     "rendered_quote": "The original price of the product is $11.",
+     "instrument_says": "The instrument has two target-style questions using ${e://Field/Target_First} and ${e://Field/Target_Second}: Q11 (\"The original price of the product is $11\") and Q6 (\"The original price of the product is $311\"). No rendered condition shows $311, and the export has no survey flow to show whether Q6 was fielded. Check the data file for Q6 responses and confirm which arms saw $11 and which, if any, saw $311."
+    }
+   ]
+  },
+  "usage": {
+   "input": 6082,
+   "output": 1526
+  },
+  "cost_usd": 0.0137,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The fixed wording, the four product prices in the instrument, the question and the 6-point scale could be checked and match, but the piped promotion texts and the flow (scenario order and price pairing) are not in the instrument provided.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Conditions 6 and 8 (second scenario after the $315 scenario)",
+     "rendered_quote": "The original price of the product is $11.",
+     "instrument_says": "The instrument has target scenarios at both $11 (Q11) and $311 (Q6) but shows no flow or randomiser, so it cannot confirm that respondents who saw $315 then saw $11 rather than $311. No rendered text uses the $311 scenario, so the pairing should be verified against the survey flow."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All conditions (promotion lines)",
+     "rendered_quote": "Promotion A: $1.50 off of the price of the product",
+     "instrument_says": "The options appear only as ${e://Field/Context_First}, ${e://Field/Context_Second}, ${e://Field/Target_First} and ${e://Field/Target_Second}, with no values given. The $1.10, $1.50 and $31.50 discounts, the 10% chance wording and the order arms are therefore not checkable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 5826,
+   "output": 1479
+  },
+  "cost_usd": 0.0132,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

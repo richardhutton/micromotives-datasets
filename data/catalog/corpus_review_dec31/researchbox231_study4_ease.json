@@ -1,0 +1,46 @@
+{
+ "recipe": "researchbox231_study4_ease",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The fixed wording of the simulation intro, daily screen template, post-simulation questions and four outcome statements could be checked and matches, but the piped values (pay amounts, frequencies, paycheck counts, starting balance, daily expenses and balances) and the outcome scale's 0-100 range and end labels are not shown in the instrument.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-4, piped values in the intro and all 28 daily screens",
+     "rendered_quote": "You worked today and $100 is deposited in your account. You also spent $-76.",
+     "instrument_says": "Only placeholders are given: \"You worked today and $${lm://Field/2} is deposited in your account. You also spent $${lm://Field/3}.\" The intro likewise uses ${e://Field/Amount}, ${e://Field/Duration}, ${e://Field/Number}, ${e://Field/Exp} and ${e://Field/d0}, so these values are not checkable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 26971,
+   "output": 1345
+  },
+  "cost_usd": 0.0337,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The instrument let me check the wording of all four statements (they match Q416–Q419), but not their slider range, endpoint labels or code direction, and the conditions shown are truncated, so I checked only their visible text.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "tasks 0–3 (pu1–pu4), scale and answer instruction",
+     "rendered_quote": "Only return an integer from 0 to 100 where 0 means \"Disagree\" and 100 means \"Agree\", nothing else.",
+     "instrument_says": "Q416–Q419 show only \"Indicate your level of agreement with the following statement.\", the statement, and a single blank item \"- &nbsp;\". No minimum, maximum, endpoint labels or coding direction is shown."
+    }
+   ]
+  },
+  "usage": {
+   "input": 32596,
+   "output": 726
+  },
+  "cost_usd": 0.0362,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "recipe": "zenodo10641548",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "The single outcome's question wording, seven-point order, endpoint and midpoint labels, exclusion of \"I don’t know\" and the six conditions shown (of 12) match the instrument; the data file's numeric coding is not printed there, so the code-to-label link was checked only against the listed option order.",
+   "findings": []
+  },
+  "usage": {
+   "input": 18986,
+   "output": 704
+  },
+  "cost_usd": 0.0225,
+  "batch": "msgbatch_015LLXXdgANXAqYM8qLH8XD2"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 12 condition texts and the single outcome text could be checked against the S3 vignettes and the S4 instrument, although the item question is printed only in its elephant version.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Outcome 1 (all 12 conditions)",
+     "rendered_quote": "After you read the passage, please indicate how acceptable or unacceptable you think it would be for the specific hunt described in the passage to take place. Only return an integer from 1 to 7",
+     "instrument_says": "The response item shown with the vignette asks: \"In your opinion, how acceptable would it be for this elephant hunt to take place?\" (elephant example). This question is missing from the rendered outcome and conditions; the zebra wording is not shown in the instrument."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Outcome 1, after the instruction sentence",
+     "rendered_quote": "for the specific hunt described in the passage to take place. Only return an integer from 1 to 7",
+     "instrument_says": "The instruction continues: \"If you are indifferent, please select \"neither acceptable nor unacceptable\". If you do not know whether you think it would be acceptable or unacceptable, please select \"I don't know\".\" The response options also include \"I don’t know\"."
+    }
+   ]
+  },
+  "usage": {
+   "input": 20605,
+   "output": 897
+  },
+  "cost_usd": 0.0251,
+  "batch": "msgbatch_015LLXXdgANXAqYM8qLH8XD2"
+ }
+}

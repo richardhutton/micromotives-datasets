@@ -1,0 +1,42 @@
+{
+ "recipe": "leeds_1421",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked the 60 shown conditions (of 446 distinct) and the one outcome against the V1–V8 data dictionaries, and found no mismatches in attribute labels or level wording; the tree images, screen layout and any verbatim introductory text are not in the instrument and could not be checked.",
+   "findings": []
+  },
+  "usage": {
+   "input": 48983,
+   "output": 2062
+  },
+  "cost_usd": 0.1186
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I checked all 16 outcomes' question, options, coding (1 = opt1, 2 = opt2) and code totals, which are correct, but saw only 6 of the 104–113 conditions per task, and the dictionaries give attribute values rather than the full screen layout.",
+   "findings": [
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "Conditions for tasks 0–15, after the CO2 Emissions line when a tree value is shown",
+     "rendered_quote": "(here the screen showed a tree icon diagram, which is not in the deposit)",
+     "instrument_says": "The a1_x7/a2_x7 values show only an image (3kg1.5.png or 6kg3.png) followed by \"worth 1.5 trees a month\" or \"worth 3 trees a month\". The note about the deposit is builders' text that respondents did not read."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Tasks 0–15, the shown conditions and question",
+     "rendered_quote": "Which would you choose? 1 means \"Train 1\"; 2 means \"Train 2\".",
+     "instrument_says": "README, Choice Task Context: \"Participants chose between two unlabelled one-way, advance train journeys for leisure purposes, with the ticket valid only for the selected journey.\" This framing does not appear in the rendered examples; the exact on-screen wording is not checkable from the deposit."
+    }
+   ]
+  },
+  "usage": {
+   "input": 48175,
+   "output": 1743
+  },
+  "cost_usd": 0.1138
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "recipe": "IU11FD_press",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 18 condition texts and 46 outcome texts could be compared with the England questionnaire's press-arm wording and scales, with piped party names checked only for consistency because the piping and display logic are not shown.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Outcomes 1-8 (RecipPress choice questions)",
+     "rendered_quote": "Only return one of 1 or 2, nothing else.",
+     "instrument_says": "RecipPress offers three options: \"should take action ...\", \"should not take action ...\" and \"Don't know\". The rendered list drops \"Don't know\", turning the question into a forced choice."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Condition 18 (democracy_information: none; transgression: none)",
+     "rendered_quote": "No stimulus was shown; the question was asked of everyone.",
+     "instrument_says": "The press control screen (CPress) showed: \"You are almost halfway through the survey. In the next part of the survey, you are presented with a political scenario. Please read carefully and answer the remaining questions.\" No scenario followed, but this text was shown."
+    }
+   ]
+  },
+  "usage": {
+   "input": 40584,
+   "output": 2132
+  },
+  "cost_usd": 0.1025
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I checked all rendered outcomes (tasks 0–10) against the England instrument's wording, option order, labels, scale ranges and code counts and found no discrepancies; the printout shows no numeric export codes for the labelled items, so their 1–2 and 1–5 coding could only be checked against display order, and only 6 of the 18 conditions for tasks 5–10 were shown.",
+   "findings": []
+  },
+  "usage": {
+   "input": 63166,
+   "output": 1078
+  },
+  "cost_usd": 0.1371
+ }
+}

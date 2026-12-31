@@ -1,0 +1,57 @@
+{
+ "recipe": "gh396",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All survey wording, arm cut-offs, question order and outcome scales could be checked against the instrument, but the pie chart percentages could not, because the charts are embedded graphic objects whose values do not appear in the text.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Conditions 1-28 (pie chart description, both connection arms)",
+     "rendered_quote": "5%; Weakly Connected",
+     "instrument_says": "Not checkable: the chart appears only as \"EMBED MSGraph.Chart.8\" with the title \"A Sample of 1,250 Respondents (Johnson, 1999)\". No slice percentages (5%, 14%, 49%, 32%) are given for either the isolated or the embedded version."
+    },
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "Conditions 2-7, 10-13, 16-21 and 24-28 (summaries of earlier questions; the same pattern recurs in other conditions for the TV items)",
+     "rendered_quote": "You were then asked to what extent you are satisfied with your friendships and to what extent you think your friendships are strong.",
+     "instrument_says": "Respondents saw \"The next items have to do with your friendships. For each item, please tell us how much you agree or disagree.\", then \"To what extent are you satisfied with your friendships?\" and \"To what extent do you think your friendships are strong?\". The build turns earlier questions into reworded indirect speech and drops their stems (also for Q24-26, Q20-21 and Q22-23) rather than quoting them."
+    }
+   ]
+  },
+  "usage": {
+   "input": 29148,
+   "output": 2464
+  },
+  "cost_usd": 0.0829
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All 26 outcomes' wording, scale direction and labels could be checked against the instrument, but it does not show the data-file coding for Q29 (especially the Group A/B arm) beyond the printed scale numbers.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "task 23 (Q29), 1-10 arm (Groups A and B): response_recode 2→1 … 11→10",
+     "rendered_quote": "Only return an integer from 1 to 10 where 1 means \"Totally dissatisfied\" and 10 means \"Totally satisfied\", nothing else.",
+     "instrument_says": "Groups A/B are shown Q29 as \"12345678910\" (1–10), while Groups C/D are shown \"012345678910\" (0–10). The instrument does not show data-file codes. The recipe implies A/B file codes run up to 11 (25 rows at recoded 10) with none at recoded 1, which a 1–10 item coded 1–10 could not produce. Whether the file offsets this arm's codes, or the arm was actually fielded as 0–10, cannot be confirmed; check the data file's value labels."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "task 23 (Q29), 1-10 arm (Groups A and B)",
+     "rendered_quote": "where 1 means \"Totally dissatisfied\" and 10 means \"Totally satisfied\"",
+     "instrument_says": "The A/B version of Q29 also carries a middle label: \"Totally dissatisfied / Moderately satisfied / Totally satisfied\". The 1–10 rendering drops \"Moderately satisfied\", although the 0–10 rendering keeps it (at 5). The printed text does not show which number it sits at on the 1–10 version."
+    }
+   ]
+  },
+  "usage": {
+   "input": 76176,
+   "output": 3319
+  },
+  "cost_usd": 0.1855
+ }
+}

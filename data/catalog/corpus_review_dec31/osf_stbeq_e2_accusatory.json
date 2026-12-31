@@ -1,0 +1,42 @@
+{
+ "recipe": "osf_stbeq_e2_accusatory",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 6 condition texts and all 5 outcome texts could be checked against the instrument's perception-arm stimuli and rating items (wording and scale end labels), and no mismatches were found.",
+   "findings": []
+  },
+  "usage": {
+   "input": 129232,
+   "output": 649
+  },
+  "cost_usd": 0.265
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I checked all 15 rendered outcomes and their conditions against the Perc item wordings, option lists and statement stimuli; endpoint labels, code range and statement texts match, but the instrument excerpt shows option order without numeric codes, so the code-to-label mapping of the interior points cannot be confirmed.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "tasks 0-14 (all five items in the rich, agriculture and government arms)",
+     "rendered_quote": "Only return an integer from 1 to 6 where 1 means \"Not at all\" and 6 means \"Extremely judgmental\", nothing else.",
+     "instrument_says": "All six points are labelled, and the interior order is not a plain increase in intensity: \"Not at all / Quite judgmental / Slightly judgmental / Somewhat judgmental / Very judgmental / Extremely judgmental\" (likewise for likeable, friendly, critical and committed). If the data codes follow this order, 2 = \"Quite\", 3 = \"Slightly\" and 4 = \"Somewhat\". The rendering hides this and implies a monotonic 1-6 scale. The excerpt shows no numeric codes, so the actual mapping of codes 2-4 is not checkable."
+    },
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "likeable, friendly, critical and committed items (tasks 1-4, 6-9, 11-14)",
+     "rendered_quote": "Would you think that:\nThis individual is likeable",
+     "instrument_says": "The stem \"Would you think that:\" appears only on the judgmental items (e.g. Rich_Judg_Perc_Jdgm). The other items read just \"This individual is likeable\", \"This individual is friendly\", \"This individual is critical of you\" or \"This individual is committed to pro-environmental causes\". The excerpt does not show whether they shared a page with that stem."
+    }
+   ]
+  },
+  "usage": {
+   "input": 134430,
+   "output": 1937
+  },
+  "cost_usd": 0.2882
+ }
+}

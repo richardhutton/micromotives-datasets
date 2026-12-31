@@ -1,0 +1,49 @@
+{
+ "recipe": "osf_r8kwt_uk_return",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The instrument's text covers almost all of the condition and outcome wording (using Italy as the example own country), except image-based content such as the country list and any thought bubbles on the return-person screens.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 1-7, welcome screen",
+     "rendered_quote": "The study involves participants from 17 countries around the world.\nYou will be asked to make several decisions",
+     "instrument_says": "\"The study involves participants from  17 countries around the world. The countries are listed below.\" The sentence introducing the list, and the list itself (not reproduced in the instrument text), are absent from the rendering."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 1-7, between the matching sentence and the decision screen",
+     "rendered_quote": "Then, you will be randomly matched with a partner. What would you do?",
+     "instrument_says": "Between these, respondents saw \"To make sure you have understood the instructions, please answer the following questions:\" followed by two worked trust-game questions with four options each (items 43-47d)."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-6, last line",
+     "rendered_quote": "The picture on the screen showed the TRUST PERSON thinking:",
+     "instrument_says": "The return-person screens give only \"TRUST PERSON knows / does not know where are you from\", with no thought-bubble text. \"I know he/she is from Italy\" and \"I don’t know where he/she is from\" appear only on trust-person screens, so a TRUST PERSON thought picture on return screens is not checkable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 10795,
+   "output": 1838
+  },
+  "cost_usd": 0.04
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All five rendered questions, their 0 to 3×MU ranges, code counts and the six displayed conditions were checked against the instrument's text (the seventh condition was not shown, and the drawn answer boxes are supported only by the stated rule that any amount from 0 to the tripled amount can be returned), with no coding errors found.",
+   "findings": []
+  },
+  "usage": {
+   "input": 29551,
+   "output": 630
+  },
+  "cost_usd": 0.0654
+ }
+}

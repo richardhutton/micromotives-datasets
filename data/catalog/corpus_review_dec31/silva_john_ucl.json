@@ -1,0 +1,53 @@
+{
+ "recipe": "silva_john_ucl",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked the 60 shown condition texts (of 1,469 distinct) and the single outcome against the two email templates in the paper's appendix; the fixed wording and both arms' norm line match, but the per-recipient values cannot be verified and the other 1,409 texts were not seen.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "all shown conditions except those with £2,375.00 (e.g. conditions 1–15)",
+     "rendered_quote": "The balance now due is £1,311.80.",
+     "instrument_says": "The appendix shows only one sample balance, \"The balance now due is £2,375.00.\", in both emails. The other amounts are presumably per-student data that the instrument cannot confirm."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "session sentence, both arms (e.g. conditions 1 and 2)",
+     "rendered_quote": "If you enrolled for the (here the email named the academic session) session on a Time Limited basis",
+     "instrument_says": "The sample emails, dated 11/Nov/2013, read \"If you enrolled for the 2013/14 session on a Time Limited basis\". The paper does not show the wording used in other rounds or years, so it cannot confirm which rows should show 2013/14 and which the placeholder."
+    }
+   ]
+  },
+  "usage": {
+   "input": 63356,
+   "output": 1186
+  },
+  "cost_usd": 0.0693,
+  "batch": "msgbatch_015LLXXdgANXAqYM8qLH8XD2"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The single outcome's 0/1 direction, labels and 14-day window match the paper's definition of Pi, but the PDF shows no data-file codebook or per-code counts, so the mapping of the 2456/1842 rows to codes cannot be directly verified.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "task 0 paid_14days, code distribution (0: 2456, 1: 1842) against Table 2",
+     "rendered_quote": "0 means \"Did not pay within 14 days\" and 1 means \"Paid within 14 days\"",
+     "instrument_says": "Pi is \"set to 1 if a student pays the tuition fees debt 14 days after the reminder email is sent\", and \"Baseline probability: 0.43\" agrees with 1842/4298 coded 1. However, the Table 2 univariate \"Constant 0.274\" implies about 57% coded 1 in the control group under a logistic model, which would instead match the 2456 share. The paper is internally inconsistent here, so check the data file's coding of the payment variable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 17855,
+   "output": 1550
+  },
+  "cost_usd": 0.0256,
+  "batch": "msgbatch_015LLXXdgANXAqYM8qLH8XD2"
+ }
+}

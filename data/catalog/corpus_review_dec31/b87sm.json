@@ -1,0 +1,78 @@
+{
+ "recipe": "b87sm",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The intro, common scenario frame, question stems and scale end labels in 60 of 72 conditions and all 3 outcomes could be checked against the fielded questionnaire, but the inserted vignette bullets and two-week sentence could be compared only with the proposal's wording, because the fielded Excel lookup table (P_S1 to P_S8) is not provided.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "All conditions: inserted vignette block after \"such as work, childcare, and leisure.\"",
+     "rendered_quote": "• You would receive a letter with login details and a link to the app store where you could install the app.",
+     "instrument_says": "The fielded questionnaire shows only \"[INSERT P_S1]\" and refers to an \"excel table for look up\" that is not provided. The inserted text can be compared only with the proposal (TESS-1387 description), which is not necessarily the final fielded wording."
+    },
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "All conditions: two-week sentence",
+     "rendered_quote": "The study would last for two weeks and you would be asked to leave the research app installed on your smartphone until the end of the study.",
+     "instrument_says": "The proposal reads \"The study would last for two weeks and you should leave the research app installed on your smartphone until the end of the study.\" The fielded lookup table that could confirm \"would be asked to\" is not provided."
+    },
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "Conditions with technical_support: letter plus interviewer phone call",
+     "rendered_quote": "You would receive a letter and a phone call from an interviewer to walk you through all steps to install the app.",
+     "instrument_says": "The proposal reads \"You would receive a letter and a phone call from an interviewer would walk you through all steps to install the app.\" The fielded lookup table that could confirm \"to walk\" is not provided."
+    },
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "All conditions: scenario frame and intro, for respondents without a smartphone",
+     "rendered_quote": "Imagine that researchers from a public university invite you to participate in a research study that includes downloading a research app to your smartphone.\n\nThe data collected from the app",
+     "instrument_says": "For SMARTPHONE = 2, the scenario continues \"If you do not own a smartphone, you would be loaned a device for the study.\" and the intro includes \"Participants without a smartphone would be loaned a device for the study.\" Neither appears, and the arm factors do not restrict rows to smartphone owners."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "All conditions: start of the intro screen",
+     "rendered_quote": "The research app, when downloaded to a smartphone, would send short surveys about how people spend their time and collect the following data:",
+     "instrument_says": "DISPLAY_EXP first says \"On the following pages, you will see 8 different scenarios which vary in a number of features. All scenarios will contain study invitations that ask participants to download a research app to a smartphone.\""
+    }
+   ]
+  },
+  "usage": {
+   "input": 72190,
+   "output": 2149
+  },
+  "cost_usd": 0.1659
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "Question stems, 0-10 scales, endpoint labels and the common intro and scenario framing could be checked against the fielded instrument (only 6 of 72 conditions per outcome were shown), but the fielded P_S1–P_S8 insert wording is in an Excel lookup table that was not provided.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Conditions for all outcomes (tasks 0-9), rows from respondents with SMARTPHONE = 2",
+     "rendered_quote": "Imagine that researchers from a public university invite you to participate in a research study that includes downloading a research app to your smartphone.\n\nThe data collected from the app would help researchers to learn more",
+     "instrument_says": "After that first sentence: \"[SHOW IF SMARTPHONE = 2: If you do not own a smartphone, you would be loaned a device for the study.]\" DISPLAY_EXP also has \"[SHOW IF SMARTPHONE = 2; Participants without a smartphone would be loaned a device for the study.]\" Neither sentence appears in the conditions shown."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Vignette inserts in the conditions for all outcomes",
+     "rendered_quote": "The study would last for two weeks and you would be asked to leave the research app installed on your smartphone until the end of the study.",
+     "instrument_says": "The fielded instrument gives only \"[INSERT P_S1]\" through \"[INSERT P_S8]\" (\"See excel table for look up\"). The pre-field project description words this \"you should leave the research app installed\", but it is not evidence of the final fielded text."
+    }
+   ]
+  },
+  "usage": {
+   "input": 70920,
+   "output": 1304
+  },
+  "cost_usd": 0.1549
+ }
+}

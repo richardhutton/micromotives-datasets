@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox231_study2",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "The single outcome's stem and both option labels match Q8 and follow its listed order (Get drinks with Alex, then Stay home), but the excerpt prints no numeric export codes, so the data file's 1/2 values and the row counts are not checkable beyond that order.",
+   "findings": []
+  },
+  "usage": {
+   "input": 24220,
+   "output": 688
+  },
+  "cost_usd": 0.0277,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Nearly all narrative, pay and option wording could be checked against the instrument text, but piped money values, the signed expense value and which footer appeared on which screen depend on flow and embedded data that the dump does not show.",
+   "findings": [
+    {
+     "kind": "added_words",
+     "severity": "medium",
+     "where": "Condition 2 (weekly), Monday, September 2 and Tuesday, September 3 footers",
+     "rendered_quote": "Income: $ 0\nCurrent Checking Account Balance: $ 200",
+     "instrument_says": "No \"Income: $ 0\" appears; there are balance-only footers (\"Current Checking Account Balance: $ ${e://Field/Money}\"), and the 25 \"Income:\" footer templates match in number the 25 daily-arm \"You earned $140 today\" screens. This suggests weekly-arm non-payday screens showed only the balance, though the dump does not show the screen flow."
+    }
+   ]
+  },
+  "usage": {
+   "input": 23991,
+   "output": 1357
+  },
+  "cost_usd": 0.0308,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

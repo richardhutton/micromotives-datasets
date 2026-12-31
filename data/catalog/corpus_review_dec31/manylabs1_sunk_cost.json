@@ -1,0 +1,49 @@
+{
+ "recipe": "manylabs1_sunk_cost",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Only the scenario gist, the paid/free arm contrast and the 1 to 9 scale with its end labels could be checked (all consistent), because the supplied files are the paper and supplement, which describe the sunk cost item but do not reproduce its fielded wording.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "CONDITION 1 (ticket: paid)",
+     "rendered_quote": "Imagine that your favorite football team is playing an important game. You have a ticket to the game that you have paid handsomely for. However, on the day of the game, it happens to be freezing cold.",
+     "instrument_says": "Only a paraphrase is given: participants imagine having tickets to see their favorite football team play an important game in freezing cold, with a paid-ticket and a free-ticket condition. The exact wording, including \"paid handsomely for\", cannot be verified."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "CONDITION 2 (ticket: free)",
+     "rendered_quote": "Imagine that your favorite football team is playing an important game. You have a ticket to the game that you have received for free from a friend. However, on the day of the game, it happens to be freezing cold.",
+     "instrument_says": "The paper says only that the ticket \"had been free\". The exact wording, including \"received for free from a friend\", cannot be verified."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "OUTCOME 1",
+     "rendered_quote": "What do you do?",
+     "instrument_says": "The paper says \"Participants rated their likelihood of attending the game on a 9-point scale (1 = definitely stay at home, 9 = definitely go to the game)\" but does not give the fielded question text."
+    }
+   ]
+  },
+  "usage": {
+   "input": 34232,
+   "output": 868
+  },
+  "cost_usd": 0.0771
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The 9-point scale, its direction and both end labels could be checked and match the instrument (1 = definitely stay at home, 9 = definitely go to the game), but the verbatim fielded wording of the question and scenarios is not reproduced in the supplied documents, so it was not checkable.",
+   "findings": []
+  },
+  "usage": {
+   "input": 34430,
+   "output": 518
+  },
+  "cost_usd": 0.074
+ }
+}

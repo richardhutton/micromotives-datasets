@@ -1,0 +1,53 @@
+{
+ "recipe": "researchbox124_study6e",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked 60 of the 316 distinct condition texts and both outcome texts against the instrument; the other 256 conditions were not shown and are unverified.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "All 60 shown conditions, between the end of the instructions and the options",
+     "rendered_quote": "You will make the same number of decisions, regardless of what you choose.\n\n(the options were shown in a random order) Option 1:",
+     "instrument_says": "[Q550] \"You are now ready to start making decisions. On each of the following pages, click on the option that you prefer and then click the arrow at the bottom of the screen to move on to the next decision. You will be making roughly 40 choices.\" The rendered text leaves this out, including the approximate number of choices."
+    }
+   ]
+  },
+  "usage": {
+   "input": 116252,
+   "output": 1898
+  },
+  "cost_usd": 0.1257,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I could check option counts, code ranges and the visible instruction text, which match the instrument across all 344 outcomes (two options for pairs, three for triples), but not the per-decision option content or code-to-option mapping, because each condition is cut off at \"[...]\" and the export shows no numeric choice codes.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "all outcomes, tasks 0-343",
+     "rendered_quote": "1 means \"Option 1\"; 2 means \"Option 2\"",
+     "instrument_says": "Each decision lists its choices as amount-and-event text (e.g. Q1a_X_Y: \"$5 Flipping heads on one coin\" / \"$5 Flipping tails on one coin\") with no numeric codes or \"Option N\" labels shown, so it is not checkable from this export whether code 1 is the first listed choice or whether display order was randomized."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "condition text for all outcomes",
+     "rendered_quote": "So, if you choose option 4, then you get to choose between A and B to try to win $20. You don't g [...]",
+     "instrument_says": "Each question has its own amounts and events; the rendered condition is truncated before any decision-specific text, so whether each row shows the matching choices (including A/B sub-options and arm order) cannot be verified."
+    }
+   ]
+  },
+  "usage": {
+   "input": 424919,
+   "output": 1520
+  },
+  "cost_usd": 0.4325,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ }
+}

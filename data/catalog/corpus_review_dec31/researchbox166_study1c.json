@@ -1,0 +1,46 @@
+{
+ "recipe": "researchbox166_study1c",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "All 15 rendered outcomes were checked against the instrument's wording, end and midpoint labels and displayed option order, which match apart from the pet-sitting purchase item; the PDF prints no numeric export codes for the purchase options.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "task 0 (buy), pet-sitting/payment arm; 1.0: 67, 2.0: 144",
+     "rendered_quote": "1 means \"Yes, I would buy the shirt.\" and 2 means \"No, I would not buy the shirt.\"",
+     "instrument_says": "The payment item lists \"No, I would not buy the shirt.\" first and \"Yes, I would buy the shirt.\" second, the reverse of the refund and prize-money items. No export codes are shown, so 1 = Yes cannot be confirmed for this arm; check the data file's value labels, since code 1 could mean No if coding follows displayed order."
+    }
+   ]
+  },
+  "usage": {
+   "input": 7733,
+   "output": 1063
+  },
+  "cost_usd": 0.013,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 3 condition texts and 15 outcome texts were checkable against the Study 1c survey PDF, including question wording, response options and scale labels.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "medium",
+     "where": "Outcome 1 (purchase question, payment arm)",
+     "rendered_quote": "1 means \"Yes, I would buy the shirt.\" and 2 means \"No, I would not buy the shirt.\"",
+     "instrument_says": "For the payment (pet-sitting) version the options are listed in the reverse order: \"No, I would not buy the shirt.\" first, then \"Yes, I would buy the shirt.\" (the refund and lottery versions list Yes first)."
+    }
+   ]
+  },
+  "usage": {
+   "input": 4925,
+   "output": 476
+  },
+  "cost_usd": 0.0073,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

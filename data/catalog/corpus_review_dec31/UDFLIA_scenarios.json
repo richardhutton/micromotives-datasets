@@ -1,0 +1,50 @@
+{
+ "recipe": "UDFLIA_scenarios",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All seven condition texts could be checked in full against Appendix C and match it, and the six outcome question stems and scale labels could be checked against Appendices D to F, although the instrument gives no definitive final-survey wording for the MP-inclusion question.",
+   "findings": [
+    {
+     "kind": "added_words",
+     "severity": "medium",
+     "where": "Outcome 1",
+     "rendered_quote": "Suppose you learned that a study like the one described before had been carried out in your community with your MP.",
+     "instrument_says": "Appendix D (round 2 cognitive interviews) gives: \"Suppose you learned that a study like the one described above had been conducted in your community with your MP.\" The instrument nowhere has \"described before had been carried out\". The Appendix F codebook gives only the short form \"How would you feel about the MP being included in the study (Scenario A-D)?\", so the final fielded lead-in cannot be confirmed."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "medium",
+     "where": "Outcome 1, for rows in the d_journalist_poses_as_voter arm",
+     "rendered_quote": "Which of the following best describes how you would feel about the MP being included in the study?",
+     "instrument_says": "Appendix E: \"the wording of the final survey questions was changed to use ‘investigation’ instead of ‘study’ for all evaluative questions seen by those treated with the journalist scenario (D).\" The codebook shows this question was asked for Scenarios A-D, but the build has no \"investigation\" version of it (nor of its \"(1)\" and \"(2)\" options, which say \"in the study\")."
+    }
+   ]
+  },
+  "usage": {
+   "input": 37689,
+   "output": 1701
+  },
+  "cost_usd": 0.0924
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All four outcomes (PJ3_1, PJ4, PJ5_1, PJ9_1) could be checked against the Appendix F codebook, and their scale directions, end labels, PJ4 option order and dropped don't-knows match it; the appendices do not reproduce the fielded questionnaire screens.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "task 1 (PJ4) and task 2 (PJ5_1): no Scenario D condition or wording variant",
+     "rendered_quote": "CONDITIONS shown with it (6 distinct)",
+     "instrument_says": "Appendix F defines PJ4 and PJ5_1 for \"Scenario A-D\" / the study shown, and Table O1 models \"Support for Placing MPs in the Journalist Scenario\", so journalist-arm respondents answered at least PJ4; only the six researcher scenarios are rendered for these two outcomes."
+    }
+   ]
+  },
+  "usage": {
+   "input": 43542,
+   "output": 1625
+  },
+  "cost_usd": 0.1033
+ }
+}

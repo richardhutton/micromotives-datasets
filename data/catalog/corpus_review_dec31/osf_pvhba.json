@@ -1,0 +1,134 @@
+{
+ "recipe": "osf_pvhba",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "None of the 10 condition texts or 9 outcome texts could be verified, because the supplied instrument (winton/uk2_questionnaire.pdf, on the case fatality rate and death-rate graphs) contains no John swab-test vignette, explanation arms or related questions, so it appears to be the wrong or an incomplete file for this build.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "high",
+     "where": "Conditions 1-10, shared vignette (positive and negative result)",
+     "rendered_quote": "John has been feeling ill. Based on his symptoms alone, a knowledgeable doctor believes that John has a 50-50 chance of having COVID-19.",
+     "instrument_says": "Not checkable: no such vignette appears; the experimental blocks are 'Study 1 - QoE' (case fatality rate) and 'Study 2 - Uncertainty around time series'."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "high",
+     "where": "Conditions 2 and 7 (explanation: cdc)",
+     "rendered_quote": "COVID-19 Testing Overview",
+     "instrument_says": "Not checkable: the instrument contains no CDC testing explanation."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "high",
+     "where": "Conditions 3 and 8 (explanation: nz_ministry_of_health)",
+     "rendered_quote": "COVID-19 test results and their accuracy",
+     "instrument_says": "Not checkable: the instrument contains no New Zealand Ministry of Health explanation."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "high",
+     "where": "Conditions 4 and 9 (explanation: nhs); Conditions 5 and 10 (explanation: nhs_experimental)",
+     "rendered_quote": "Your coronavirus test result",
+     "instrument_says": "Not checkable: the instrument contains neither NHS test-result explanation."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "high",
+     "where": "Outcomes 1, 2, 4-7 and 9",
+     "rendered_quote": "Given John's test result, how much do you agree or disagree with the statement that \"John should now isolate himself from other people\"?",
+     "instrument_says": "Not checkable: no questions about John's test result appear, so neither their wording nor their scales can be verified."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "high",
+     "where": "Outcomes 3 and 8",
+     "rendered_quote": "To what extent do you think the people who are responsible for communicating the results of the COVID-19 swab tests are trustworthy?",
+     "instrument_says": "Not checkable: there is no swab-test question; the similar item QoE_DV_trustwpeople asks about people 'responsible for calculating the COVID-19 case fatality rate mentioned' and belongs to a different study."
+    }
+   ]
+  },
+  "usage": {
+   "input": 39575,
+   "output": 1229
+  },
+  "cost_usd": 0.0914
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "None of the nine outcomes could be verified against a fielded instrument: the supplied uk2_questionnaire.pdf has no John swab-test vignette or matching items, so wording, labels and code direction are all unchecked (the rendered text agrees with the recipe and observed codes fall within the stated ranges, but neither confirms the fielded coding).",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "high",
+     "where": "task 0 (chance)",
+     "rendered_quote": "What is your best guess as to the percent chance that John actually had COVID-19 at the time of his test, given his test result?",
+     "instrument_says": "Not checkable: this item and its 0-100 endpoint labels are not in the supplied instrument, which appears to be for a different study; the correct questionnaire is needed."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "high",
+     "where": "task 1 (quality)",
+     "rendered_quote": "0 means \"very low\" and 100 means \"very high\"",
+     "instrument_says": "Not checkable: no item on the quality of evidence behind John's test result, or its 0-100 scale, is shown."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "high",
+     "where": "task 2 (certainty)",
+     "rendered_quote": "0 means \"very uncertain\" and 100 means \"very certain\"",
+     "instrument_says": "Not checkable: the item about John's test result is not shown. The graph items such as TS_C_Uncert1 run \"Very certain (1)\" to \"Very uncertain (7)\", but they are different questions and do not establish this item's direction."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "high",
+     "where": "task 3 (accurate)",
+     "rendered_quote": "To what extent do you think that John's test result was… Accurate? Only return an integer from 1 to 7 where 1 means \"Not at all\" and 7 means \"Very much\"",
+     "instrument_says": "Not checkable: the item is not shown. TS_C_Trust has \"Accurate...\" from \"Not at all (1)\" to \"Very (7)\", but it asks about trends in a graph."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "high",
+     "where": "task 4 (reliable)",
+     "rendered_quote": "To what extent do you think that John's test result was… Reliable?",
+     "instrument_says": "Not checkable: no reliability item about John's test result, or its labels and codes, is shown."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "high",
+     "where": "task 5 (trustworthy)",
+     "rendered_quote": "To what extent do you think that John's test result was… Trustworthy?",
+     "instrument_says": "Not checkable: no trustworthiness item about John's test result, or its labels and codes, is shown."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "high",
+     "where": "task 6 (isolate)",
+     "rendered_quote": "0 means \"completely disagree\" and 100 means \"completely agree\"",
+     "instrument_says": "Not checkable: the statement \"John should now isolate himself from other people\" and its 0-100 scale are not shown."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "high",
+     "where": "task 7 (communicators)",
+     "rendered_quote": "To what extent do you think the people who are responsible for communicating the results of the COVID-19 swab tests are trustworthy?",
+     "instrument_says": "Not checkable: the item is not shown. The similar items about people calculating a fatality rate or producing graph trends are different questions."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "high",
+     "where": "task 8 (policy)",
+     "rendered_quote": "To what extent do you think policies and restrictions, such as rules for being allowed to enter a country, should be based on the results of a swab test?",
+     "instrument_says": "Not checkable: the item is not shown. QoE_DV_policy1 asks about basing government decisions on a case fatality rate, which is a different question."
+    }
+   ]
+  },
+  "usage": {
+   "input": 71211,
+   "output": 1820
+  },
+  "cost_usd": 0.1606
+ }
+}

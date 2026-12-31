@@ -1,0 +1,57 @@
+{
+ "recipe": "9xw67_conjoint",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked the attribute names and levels in the 60 shown conditions (of 11,960) against Table 1 and found them matching, but the fielded conjoint screen (Figure 1) is not readable here, so the outcome question wording, scale labels and on-screen layout could not be verified.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "All shown conditions, read with Outcomes 1 and 2",
+     "rendered_quote": "how would you rate Choice 1?",
+     "instrument_says": "Respondents \"are asked to select one of two algorithms for use by their county and to rate how likely they are to support each algorithm's use.\" Each shown condition has only one nine-attribute profile, with no \"Choice 1\" or \"Choice 2\" label and no second profile, so the side-by-side comparison respondents saw is missing."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "Outcomes 1 and 2",
+     "rendered_quote": "would definitely not support the use of the tool in your state",
+     "instrument_says": "The design description says the algorithms are \"for use by their county\". The fielded question itself is not readable here, so confirm \"state\" against the Figure 1 screen."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Outcomes 1 and 2",
+     "rendered_quote": "On a scale from 1 to 7, where 1 indicates that you would definitely not support the use of the tool in your state and 7 indicates that you would definitely support the use of the tool",
+     "instrument_says": "Not checkable: the example conjoint question is an image (\"Figure 1: Example of conjoint question\"), and the text gives neither this question wording nor a 1 to 7 scale."
+    }
+   ]
+  },
+  "usage": {
+   "input": 35336,
+   "output": 1541
+  },
+  "cost_usd": 0.0861
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The attribute names and levels in the conditions could be checked against Table 1, but the 1-7 rating item for all ten outcomes could not, because the instrument is a proposal whose example conjoint figure has no readable question, scale or codes.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "all outcomes, tasks 0-9 (ALG_V1_2 through ALG_V5_3): question wording, 1-7 scale, direction and end labels",
+     "rendered_quote": "Only return an integer from 1 to 7 where 1 means \"Definitely WOULD NOT SUPPORT\" and 7 means \"Definitely WOULD SUPPORT\", nothing else.",
+     "instrument_says": "Not checkable: the text says only that respondents are asked \"to rate how likely they are to support each algorithm’s use\"; it gives no number of points, end labels or numeric coding, and \"Figure 1: Example of conjoint question\" has no readable content."
+    }
+   ]
+  },
+  "usage": {
+   "input": 34161,
+   "output": 803
+  },
+  "cost_usd": 0.0764
+ }
+}

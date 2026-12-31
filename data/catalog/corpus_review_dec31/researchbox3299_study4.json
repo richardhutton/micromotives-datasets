@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox3299_study4",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All fixed stimulus text, the question and the 6-point scale with its end labels could be checked for both prices, but the promotion descriptions piped in through ${e://Field/First} and ${e://Field/Second} could not.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-8, the Promotion A and Promotion B lines",
+     "rendered_quote": "$1.10 off of the price of the product / $31.10 off of the price of the product / 10% off of the price of the product / A 10% chance to get the product for free",
+     "instrument_says": "Q11 and Q6 show only \"${e://Field/First}\" and \"${e://Field/Second}\"; the instrument text provided does not give the embedded-data values, so the wording and its assignment to arms cannot be verified."
+    }
+   ]
+  },
+  "usage": {
+   "input": 4465,
+   "output": 655
+  },
+  "cost_usd": 0.0077,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I could check the question wording, the 6-point scale, both end labels, code order and code range against the instrument, but not the promotion texts piped in through ${e://Field/First} and ${e://Field/Second}, the two of the 8 conditions not shown, or the data file's numeric recode values.",
+   "findings": []
+  },
+  "usage": {
+   "input": 4176,
+   "output": 394
+  },
+  "cost_usd": 0.0061,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

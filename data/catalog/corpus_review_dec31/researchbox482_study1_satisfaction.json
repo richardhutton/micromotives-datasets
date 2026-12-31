@@ -1,0 +1,45 @@
+{
+ "recipe": "researchbox482_study1_satisfaction",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked the 60 shown of 698 condition texts and all 5 outcome texts: fixed wording and scale end labels match the instrument, but piped estimates and delivery times, the random order of the orders and the question flow cannot be verified from it, and the other 638 conditions were not shown.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All shown conditions: estimate statement and the 20 order lines",
+     "rendered_quote": "the app provided the same estimated delivery time of 35-55 minutes.",
+     "instrument_says": "The instrument has only the placeholders \"${e://Field/PredictionText}\" and \"${lm://Field/1}\", so the estimate values (35-55 minutes, 40-50 minutes, 45 minutes) and the individual delivery times are not checkable against it."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "accuracy_first conditions, \"You were asked:\" block",
+     "rendered_quote": "\"What percentage of the app's time estimates are very ACCURATE?\" \"What percentage of the app's time estimates are very INACCURATE?\"",
+     "instrument_says": "The wording matches, but the file lists [ob_inaccurate] before [ob_accurate] and shows no flow or randomisation settings, so the presentation order of these two questions is not checkable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 85139,
+   "output": 1462
+  },
+  "cost_usd": 0.0924,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All five rendered outcome questions, their 1–7 endpoint labels and code directions matched the instrument, and each outcome's code counts sum to 698 within the scale; the condition text was only partly checkable because the displayed examples are truncated.",
+   "findings": []
+  },
+  "usage": {
+   "input": 28793,
+   "output": 524
+  },
+  "cost_usd": 0.0314,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

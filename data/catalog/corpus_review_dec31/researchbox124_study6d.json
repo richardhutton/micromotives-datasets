@@ -1,0 +1,53 @@
+{
+ "recipe": "researchbox124_study6d",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked the 60 shown conditions (of 213) and the single outcome against the QSF text; the other 153 conditions were not shown, and the file does not show flow or randomisation logic.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "All shown conditions, between the end of the instructions and the options",
+     "rendered_quote": "You will make the same number of decisions, regardless of what you choose.\n\n(the options were shown in a random order) Option 1:",
+     "instrument_says": "[Q489] comes before the decisions and is not rendered: \"Thank you for answering the questions correctly. You are now ready to start making decisions. On each of the following pages, click on the option that you prefer and then click the arrow at the bottom of the screen to move on to the next decision. You will be making roughly 40 choices.\""
+    }
+   ]
+  },
+  "usage": {
+   "input": 96951,
+   "output": 1757
+  },
+  "cost_usd": 0.1057,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I checked the generic question, the two-code scale, the labels and the code counts, but each condition is cut off at \"So, if [...]\", so I could not see which lottery any row presented as Option 1 or Option 2.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "All outcome tasks 0-264 (option labels and condition text)",
+     "rendered_quote": "Choose whichever option you prefer. 1 means \"Option 1\"; 2 means \"Option 2\".",
+     "instrument_says": "Each decision item offers two specific lotteries (e.g. Q1aXYZ: \"$5 Flipping heads on one coin\", then \"$5 A) Rolling a 1 B) Flipping tails on one coin\"), not \"Option 1\"/\"Option 2\"; the visible rendered text never says which is which, so the per-item mapping is not checkable."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All outcome tasks 0-264 (code-to-option mapping)",
+     "rendered_quote": "options (code order): ['Option 1', 'Option 2']",
+     "instrument_says": "The export lists two choices per decision but shows no numeric recode values or on-screen order setting; code counts on items where one lottery is clearly better (e.g. Q419, Q437, Q443) fit 1 = first listed and 2 = second listed, but the export alone does not confirm it."
+    }
+   ]
+  },
+  "usage": {
+   "input": 315269,
+   "output": 2339
+  },
+  "cost_usd": 0.327,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ }
+}

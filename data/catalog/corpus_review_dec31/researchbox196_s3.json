@@ -1,0 +1,53 @@
+{
+ "recipe": "researchbox196_s3",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The quoted intro, question wordings and rating row labels could all be checked against the instrument, but the star widget, the 1 to 5 range, arm assignment and survey flow could not be verified from it.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Conditions 1 and 2, after the opening sentence",
+     "rendered_quote": "In this survey, you'll answer some questions about a food delivery experience (e.g., perhaps through Grubhub, Postmates, Seamless, etc.) in the past two weeks.",
+     "instrument_says": "Q60 continues: \"In order to participate, you must have ordered food delivery from a restaurant in the past two weeks. Have you ordered food delivery from a restaurant in the past two weeks? If you've ordered food more than once in the past two weeks, please tell us about your most recent food delivery experience.\" The instruction to report on the most recent delivery defines which experience is being rated."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "Conditions 1 and 2, list of earlier questions",
+     "rendered_quote": "You were asked \"What was the name of the restaurant you ordered food from?\", \"How many people did you order food for?\" and \"What meal was the food for?\". The rating question below",
+     "instrument_says": "The file lists Q62 (how many people) before the rating questions Q7.3/Q7.4, but lists Q63 (what meal) and Q61 (restaurant name) after them, following age and gender. This suggests those two were not asked before the rating, although the file does not show the survey flow explicitly."
+    }
+   ]
+  },
+  "usage": {
+   "input": 3142,
+   "output": 1488
+  },
+  "cost_usd": 0.0106,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I could check the question wording and row labels (Q7.3 and Q7.4), but the instrument text does not show the rating widget, its number of points or its coding, so the 1-5 scale and its direction could not be verified.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "outcome task 0 (overall), scale 1-5; both conditions",
+     "rendered_quote": "Only return an integer from 1 to 5, nothing else.",
+     "instrument_says": "Q7.3 and Q7.4 show only \"Overall, how would you rate the entirety of your food delivery experience?\" with row labels (\"Overall\", and in Q7.4 also \"Quality of the food\", \"Delivery time\", \"Value\", \"Order accuracy\", \"Ease of ordering\"). No stars, point count, scale labels or codes are shown."
+    }
+   ]
+  },
+  "usage": {
+   "input": 3280,
+   "output": 522
+  },
+  "cost_usd": 0.0059,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

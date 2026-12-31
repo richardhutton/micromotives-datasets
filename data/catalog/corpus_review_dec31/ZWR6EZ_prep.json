@@ -1,0 +1,35 @@
+{
+ "recipe": "ZWR6EZ_prep",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 14 condition texts and the wording of all 8 outcome texts could be checked against the instrument, except the response-scale direction and labels for the Q4 matrix items (Outcomes 3–8), which the file does not show.",
+   "findings": []
+  },
+  "usage": {
+   "input": 8131,
+   "output": 726
+  },
+  "cost_usd": 0.0235
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The PrEP approval item (task 0, all seven arms) could be checked fully against its listed options, but for the six Q4 items (tasks 1-6) only the stem and row labels could be checked, because the instrument export lists no response columns.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "tasks 1-6 (Q4_1 to Q4_6), scale direction and end/midpoint labels",
+     "rendered_quote": "1 means \"Strongly approve\", 3 means \"Neither approve nor disapprove\", and 5 means \"Strongly disapprove\"",
+     "instrument_says": "[Q4] lists only the rows (\"Gay men\", \"Non-UK born people\", \"Pregnant women\", \"Sexually active adolescents\", \"Drug addicts\", \"Sex workers\") and no answer columns, so neither their labels nor their code order is shown. The direction is the reverse of the order listed for the separate PrEP items (\"Strongly disapprove\" first), so it should be confirmed against the data file or full QSF."
+    }
+   ]
+  },
+  "usage": {
+   "input": 13484,
+   "output": 915
+  },
+  "cost_usd": 0.0361
+ }
+}

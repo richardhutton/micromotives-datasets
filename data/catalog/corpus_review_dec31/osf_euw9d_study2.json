@@ -1,0 +1,35 @@
+{
+ "recipe": "osf_euw9d_study2",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 4 condition texts and 32 outcome texts could be checked against the instrument's wording, arm variants and scale labels, and no reportable discrepancies were found; randomisation of the two rating statements is supported by the article's Methods excerpt.",
+   "findings": []
+  },
+  "usage": {
+   "input": 40047,
+   "output": 1074
+  },
+  "cost_usd": 0.0908
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "All rendered outcomes (tasks 0–14, both dilemmas) could be checked against the instrument's wording and sliders, and the maintenance-arm reverse coding against the deposit's variable key, though code counts alone cannot verify row-level column mapping.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "task 5, withdrawal (maintenance) version, line \"1 token\" (conditions 2 and 3, override Attitude_9)",
+     "rendered_quote": "Report only your entry on the line \"1 token\". Only return an integer from 0 to 10, nothing else.",
+     "instrument_says": "\"1 token\" and \"2 tokens\" are separate sliders in the Withdrawal Table, and the key makes the \"1 token withdrawn\" line Attitude_9 (reversed). The task 5 counts {0:144, 1:71, 2:285, 3:42, 4:28, 5:64, 6:20, 7:15, 8:67, 9:13, 10:51} are identical at every code to task 6 (\"2 tokens\", Attitude_8) and peak at 2, whereas the other withdrawal lines peak at their own line value. This indicates that task 5 carries the Attitude_8 column, or a copy of task 6, instead of Attitude_9; check the column actually read."
+    }
+   ]
+  },
+  "usage": {
+   "input": 93791,
+   "output": 2281
+  },
+  "cost_usd": 0.2104
+ }
+}

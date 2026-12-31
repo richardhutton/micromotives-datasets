@@ -1,0 +1,46 @@
+{
+ "recipe": "researchbox231_study3_ease",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "The wording of all four statements could be checked against Q416–Q419 and matches, but the instrument export does not show the slider's range or end labels, so the 0–100 coding, its direction and the anchors could not be verified.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Outcomes task 0–3 (pu1–pu4; Q416, Q417, Q418, Q419)",
+     "rendered_quote": "Only return an integer from 0 to 100 where 0 means \"Disagree\" and 100 means \"Agree\", nothing else.",
+     "instrument_says": "Each item reads \"Indicate your level of agreement with the following statement.\" followed by the statement and a single blank slider row \"- &nbsp;\"; no minimum, maximum or end labels are shown."
+    }
+   ]
+  },
+  "usage": {
+   "input": 25098,
+   "output": 616
+  },
+  "cost_usd": 0.0282,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The fixed wording of the simulation intro, daily screen template, follow-up questions and four outcome items could be checked and matches, but the piped values (embedded data and loop-and-merge numbers) are not in the instrument file.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1 and 2: intro and all 28 daily screens",
+     "rendered_quote": "You also spent $-76.",
+     "instrument_says": "The template is \"You also spent $${lm://Field/3}.\" and the file does not give the loop-and-merge or embedded-data values (expenses and their sign, dates, income, balances, starting amount, pay and expense frequency), so these cannot be verified."
+    }
+   ]
+  },
+  "usage": {
+   "input": 21207,
+   "output": 1061
+  },
+  "cost_usd": 0.0265,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "recipe": "liverpool_arcoes_294",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The introductory text and outcome question could be checked word for word against both survey blocks, but the Option 1 and Option 2 scenario cards in all 15 conditions could not, because the instrument file does not show their contents.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "medium",
+     "where": "Conditions 1–15, the 'Season:' line of the Summer option",
+     "rendered_quote": "Season: Summer",
+     "instrument_says": "The scenario introduction defines this attribute as \"the season as either 'winter' or 'not winter'\", and the later recap lists \"Winter or Not winter\". Neither uses 'Summer' as a scenario level. The card images are not shown, so their exact label cannot be confirmed."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "medium",
+     "where": "Condition 12, both options",
+     "rendered_quote": "Payment, once off: 10 ... Payment, once off: 5",
+     "instrument_says": "The instrument describes a \"one-off price to pay\" and \"the one-off amount you would pay\". The card itself is not shown, but these two amounts lack the £ sign that every other condition has, so no currency is stated."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1–15, Option 1 and Option 2 cards (including 'Pay, once off' in Conditions 4 and 15 versus 'Payment, once off' elsewhere)",
+     "rendered_quote": "Payment, once off: £5",
+     "instrument_says": "Not checkable: each 'Power cut scenario' page shows only the heading and question, so the card labels, durations, days, times, prices and pairings are not in the text provided."
+    }
+   ]
+  },
+  "usage": {
+   "input": 44094,
+   "output": 1448
+  },
+  "cost_usd": 0.1027
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The question wording, the two option labels and the scenario preamble could be checked against both survey blocks, but the scenario card attributes (season, duration, day, time, price) and the data file's numeric coding are not shown in the instrument.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "task 1 (answer_2), conditions and row counts",
+     "rendered_quote": "CONDITIONS shown with it (1 distinct) ... rows per code: {1.0: 30, 2.0: 114}",
+     "instrument_says": "Both Block 1 and Block 2 field a required \"Choice Experiment Scenario 2\" (question 13). The other tasks show 2 distinct conditions and 283-284 rows, but task 1 shows one condition and 144 rows, so one block's scenario 2 answers appear to be missing. The instrument does not show which block."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "all tasks, scenario cards in the conditions (task 5, condition 1 prints prices without £)",
+     "rendered_quote": "Season: Summer ... Payment, once off: 10",
+     "instrument_says": "The scenario cards are not reproduced in the instrument text, so their attribute values cannot be verified. The preamble describes \"the season as either 'winter' or 'not winter'\" and \"the one-off amount you would pay to avoid the power cut\"."
+    }
+   ]
+  },
+  "usage": {
+   "input": 44622,
+   "output": 1231
+  },
+  "cost_usd": 0.1016
+ }
+}

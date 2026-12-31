@@ -1,0 +1,53 @@
+{
+ "recipe": "researchbox1265_study2",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "I checked all four rendered outcomes (Uber and Lyft fairness and gift-card choice) against the instrument's wording, options, scale labels and shown scenarios; only the data-file code for the Amazon option could not be confirmed.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "task 1 gift-card choice, both Uber and Lyft versions (code 2: 158 Uber rows, 166 Lyft rows)",
+     "rendered_quote": "2 means \"I would prefer to receive a $20 Amazon gift card\"",
+     "instrument_says": "\"I would prefer to receive a $20 Amazon gift card (0)\", with the $50 ride-hailing card coded (1). The instrument does not show a code 2, so it cannot confirm that 2 in the data file means Amazon (the option order does match)."
+    }
+   ]
+  },
+  "usage": {
+   "input": 7572,
+   "output": 1049
+  },
+  "cost_usd": 0.0128,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 4 condition texts and all 4 outcome texts could be checked against the Qualtrics survey PDF, and the stimulus and question wording match it apart from the answer-code point below.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "Outcome 3 (Lyft gift card choice), answer instruction",
+     "rendered_quote": "2 means \"I would prefer to receive a $20 Amazon gift card\". Only return one of 1 or 2, nothing else.",
+     "instrument_says": "\"I would prefer to receive a $20 Amazon gift card (0)\": the Amazon option is coded 0, not 2 (Lyft is 1). Option order and labels match, so this matters only if the response data keep the instrument's 1/0 coding."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "Outcome 4 (Uber gift card choice), answer instruction",
+     "rendered_quote": "2 means \"I would prefer to receive a $20 Amazon gift card\". Only return one of 1 or 2, nothing else.",
+     "instrument_says": "\"I would prefer to receive a $20 Amazon gift card (0)\": the Amazon option is coded 0, not 2 (Uber is 1). Option order and labels match, so this matters only if the response data keep the instrument's 1/0 coding."
+    }
+   ]
+  },
+  "usage": {
+   "input": 5995,
+   "output": 853
+  },
+  "cost_usd": 0.0103,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ }
+}

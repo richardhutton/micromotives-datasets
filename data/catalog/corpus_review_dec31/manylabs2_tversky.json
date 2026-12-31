@@ -1,0 +1,70 @@
+{
+ "recipe": "manylabs2_tversky",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The instrument covers only the two US-dollar conditions (1 and 2) and the outcome question with its two options, all of which match; the other 12 conditions (dirhams, rand, naira, shilingi, ringgit, euros) could not be checked.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 3 and 10 (dirhams)",
+     "rendered_quote": "a ceramic vase for 110 dirhams, and a wall hanging for 920 dirhams",
+     "instrument_says": "Not checkable: the provided tver1.1 and tver2.1 give only dollar amounts, and no dirham version is included."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 4 and 5 (rand)",
+     "rendered_quote": "a ceramic vase for 2 700 rand, and a wall hanging for 330 rand",
+     "instrument_says": "Not checkable: no rand version of the vase and wall hanging item is included."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 6 and 9 (naira)",
+     "rendered_quote": "a ceramic vase for 42,000 naira, and a wall hanging for 5000 naira",
+     "instrument_says": "Not checkable: no naira version of the vase and wall hanging item is included."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 7 and 8 (shilingi)",
+     "rendered_quote": "a ceramic vase for 430 000 shilingi, and a wall hanging for 50 000 shilingi",
+     "instrument_says": "Not checkable: no shilingi version of the vase and wall hanging item is included."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 11 and 12 (ringgit)",
+     "rendered_quote": "a ceramic vase for RM100, and a wall hanging for RM800",
+     "instrument_says": "Not checkable: no ringgit version of the vase and wall hanging item is included."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 13 and 14 (euros)",
+     "rendered_quote": "a ceramic vase for €200, and a wall hanging for €25",
+     "instrument_says": "Not checkable: no euro version of this item is included; the Spain file provided is a Slate 1 file without it."
+    }
+   ]
+  },
+  "usage": {
+   "input": 149266,
+   "output": 1189
+  },
+  "cost_usd": 0.3104
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I checked the whole outcome question, both option labels and their order against tver1.1 and tver2.1 (which list Yes then No without printing numeric codes); the dirham and RM versions among the conditions are not in the instrument, and only 6 of the 14 conditions were shown.",
+   "findings": []
+  },
+  "usage": {
+   "input": 148210,
+   "output": 441
+  },
+  "cost_usd": 0.3008
+ }
+}

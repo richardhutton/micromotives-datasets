@@ -1,0 +1,45 @@
+{
+ "recipe": "osf_vb2s8_t2",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Both condition texts and all 21 outcome texts could be checked against the T1 and T2 instrument text and matched it; only the serving-size image (which the texts say is not shown) and the numeric slider ranges are not visible in the instrument, and nothing there contradicts them.",
+   "findings": []
+  },
+  "usage": {
+   "input": 12409,
+   "output": 872
+  },
+  "cost_usd": 0.0168,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I checked all 21 outcomes' wording, labels and option order against the T2 printout and found no mismatches, but the printout shows no numeric export codes or slider range, and the serving-size image is not visible.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "tasks 0-3 (interest, attitude, intention, change)",
+     "rendered_quote": "Only return an integer from 0 to 100",
+     "instrument_says": "The sliders show only verbal labels; no numeric minimum, maximum or midpoint value is printed. The label wording and left-to-right order match."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "tasks 4-20 (ffq_1 to ffq_15, reduced, trying)",
+     "rendered_quote": "Only return an integer from 1 to 11 where 1 means \"Never\" and 11 means \"4 or more times per day\"",
+     "instrument_says": "The printout shows the options in the same order (Never to 4 or more times per day; Yes then No) but no export code numbers."
+    }
+   ]
+  },
+  "usage": {
+   "input": 32527,
+   "output": 1387
+  },
+  "cost_usd": 0.0395,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ }
+}

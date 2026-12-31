@@ -1,0 +1,38 @@
+{
+ "recipe": "researchbox108_study1_us",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "The wording, the \"USD\" label and both condition texts match the instrument, but its text export does not show the response widget or numeric range, so the slider and 0-1000 bounds could not be checked.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "task 0 (wtp), response instruction and scale",
+     "rendered_quote": "Answer on the slider labelled \"USD\". Only return an integer from 0 to 1000, nothing else.",
+     "instrument_says": "\"[Q5] How much would be willing to pay for a Laplet?\n  - USD\" (no slider type, minimum, maximum or integer restriction is shown; the observed codes, 0 to 732, all fall within 0-1000)."
+    }
+   ]
+  },
+  "usage": {
+   "input": 9000,
+   "output": 512
+  },
+  "cost_usd": 0.0116,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Both condition texts and the outcome question could be checked word for word against the instrument and match; the slider widget and its 0 to 1000 range are not shown in the instrument file, which does not contradict them.",
+   "findings": []
+  },
+  "usage": {
+   "input": 2348,
+   "output": 307
+  },
+  "cost_usd": 0.0039,
+  "batch": "msgbatch_014eDjDo11ZbrnGBsZ2QHXtz"
+ }
+}

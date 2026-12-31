@@ -1,0 +1,52 @@
+{
+ "recipe": "researchbox3251_wa_b3",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All wording in the 2 condition texts and 8 outcome texts could be checked against the instrument and matches it, but the instrument does not show the 1–7 scale labels or the 0–20 gallon range, and nothing in it contradicts them.",
+   "findings": []
+  },
+  "usage": {
+   "input": 3819,
+   "output": 403
+  },
+  "cost_usd": 0.0058,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I could check the question and item wording for all eight outcomes, but the instrument excerpt shows no response options, anchor labels, code values or slider limits, so scale coding and direction could not be verified.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "tasks 0-1 (purch, tu)",
+     "rendered_quote": "Only return an integer from 1 to 7 where 1 means \"not at all\" and 7 means \"extremely\", nothing else.",
+     "instrument_says": "\"Please indicate how much you agree to the following statements:\" lists the two items but shows no scale points, anchor labels or coding, so the 1-7 range, both end labels and the direction are not checkable."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "tasks 3-7 (react1, react2, react3, fair, regret)",
+     "rendered_quote": "Only return an integer from 1 to 7 where 1 means \"not at all\" and 7 means \"extremely\", nothing else.",
+     "instrument_says": "\"Please rate each of the following statements:\" lists the five items but shows no scale points, anchor labels or coding, so the 1-7 range, both end labels and the direction are not checkable."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "task 2 (extent)",
+     "rendered_quote": "Only return an integer from 0 to 20, nothing else.",
+     "instrument_says": "\"How many gallons will you fill at this gas station at $3.50/gallon? If you don't intend to get gas at this gas station, click 0.\" followed by \"gallons\"; no minimum or maximum is shown, so the upper limit of 20 is not checkable."
+    }
+   ]
+  },
+  "usage": {
+   "input": 6920,
+   "output": 943
+  },
+  "cost_usd": 0.0116,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

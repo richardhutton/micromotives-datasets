@@ -1,0 +1,46 @@
+{
+ "recipe": "researchbox783_supp2",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "I could check the question, both endpoint labels, the 1–7 range and the two rendered conditions against the instrument, but not which restaurant-order arm each row came from or how the data file stores that arm's codes.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "preference (task 0): both rendered conditions and the endpoint instruction, as they apply to the restA = 4of16 arm",
+     "rendered_quote": "*Restaurant A is ranked number 2 (i.e., 2nd best) out of 8 restaurants in neighborhood A. *Restaurant B is ranked number 4 (i.e., 4th best) out of 16 restaurants in neighborhood B. [...] 1 means \"Definitely Restaurant A\" and 7 means \"Definitely Restaurant B\"",
+     "instrument_says": "A second arm (restA = 4of16) reads \"Restaurant A is ranked number 4 (i.e., 4th best) out of 16\" and \"Restaurant B is ranked number 2 (i.e., 2nd best) out of 8\", with reversed codes: \"Definitely Restaurant A - 1 (7)\" ... \"Definitely Restaurant B - 7 (1)\". Neither rendered condition shows this arm. If its rows are included with the data-file codes, those respondents are shown the wrong restaurant assignment, and for what they actually read, 1 means Definitely Restaurant B and 7 means Definitely Restaurant A. The rendered material does not show whether these rows were included or dropped."
+    }
+   ]
+  },
+  "usage": {
+   "input": 3516,
+   "output": 1189
+  },
+  "cost_usd": 0.0095,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All words in both condition texts and the outcome could be checked against the instrument, but the texts cover only the restA = 2of8 display and do not show which counterbalance arm each data row came from.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "high",
+     "where": "Conditions 1 and 2, restaurant list (and the end labels of Outcome 1)",
+     "rendered_quote": "*Restaurant A is ranked number 2 (i.e., 2nd best) out of 8 restaurants in neighborhood A.\n*Restaurant B is ranked number 4 (i.e., 4th best) out of 16 restaurants in neighborhood B.",
+     "instrument_says": "This is only the \"restA = 2of8\" display. Under \"restA = 4of16\", respondents saw \"Restaurant A is ranked number 4 (i.e., 4th best) out of 16 restaurants in neighborhood A.\" and \"Restaurant B is ranked number 2 (i.e., 2nd best) out of 8 restaurants in neighborhood B.\", with reversed scale coding (\"Definitely Restaurant A - 1 (7)\" ... \"Definitely Restaurant B - 7 (1)\"). No rendered condition shows this arm. If its rows are in the dataset, they carry the wrong restaurant assignment. If responses are stored as coded values, 7 means the 4th-of-16 restaurant in both arms, which is Restaurant A in this arm."
+    }
+   ]
+  },
+  "usage": {
+   "input": 3324,
+   "output": 1020
+  },
+  "cost_usd": 0.0084,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

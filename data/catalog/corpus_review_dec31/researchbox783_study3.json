@@ -1,0 +1,53 @@
+{
+ "recipe": "researchbox783_study3",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "batch": true,
+ "response_coding": {
+  "result": {
+   "coverage": "The question text and both option labels could be checked against the instrument, but the mapping of data codes 1 and 2 to the two bottles could not.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "high",
+     "where": "task 0, options and code mapping",
+     "rendered_quote": "1 means \"The water bottle ranked 2nd out of 8\"; 2 means \"The water bottle ranked 4th out of 20\".",
+     "instrument_says": "No 1/2 coding is shown. One order codes \"The water bottle ranked 2nd out of 8 (1)\" and \"The water bottle ranked 4th out of 20 (0)\"; the other codes \"The water bottle ranked 4th out of 20 (1)\" and \"The water bottle ranked 2nd out of 8 (0)\". The printed values follow list position and flip between orders, so the instrument does not show what 1 and 2 mean in the data file, or whether that meaning is the same across orders."
+    },
+    {
+     "kind": "contradiction",
+     "severity": "low",
+     "where": "task 0, condition text and option order",
+     "rendered_quote": "On one website, the water bottle is ranked number 2 (i.e., 2nd best) out of 8 water bottles.\n\nOn the other website, the water bottle is ranked number 4 (i.e., 4th best) out of 20 water bottles.",
+     "instrument_says": "\"Participants saw one of two counterbalanced orders of the ranked sets\": the other order presents 4th out of 20 first, in both the scenario and the answer options. Only one order is rendered (1 distinct condition)."
+    }
+   ]
+  },
+  "usage": {
+   "input": 2417,
+   "output": 962
+  },
+  "cost_usd": 0.0072,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All of the rendered condition and outcome text could be checked against the instrument's scenario, question and both counterbalanced option orders.",
+   "findings": [
+    {
+     "kind": "contradiction",
+     "severity": "medium",
+     "where": "CONDITION 1 and OUTCOME 1",
+     "rendered_quote": "On one website, the water bottle is ranked number 2 (i.e., 2nd best) out of 8 water bottles. On the other website, the water bottle is ranked number 4 (i.e., 4th best) out of 20 water bottles.",
+     "instrument_says": "\"Participants saw one of two counterbalanced orders of the ranked sets\". The other order shows \"ranked number 4 (i.e., 4th best) out of 20 water bottles\" first and \"ranked number 2 (i.e., 2nd best) out of 8 water bottles\" second, with the options also reversed (\"The water bottle ranked 4th out of 20\", then \"The water bottle ranked 2nd out of 8\"). The build has only one condition and one outcome text, so any rows from the second order show the wrong sentence and option order."
+    }
+   ]
+  },
+  "usage": {
+   "input": 2207,
+   "output": 684
+  },
+  "cost_usd": 0.0056,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

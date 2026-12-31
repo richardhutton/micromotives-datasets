@@ -1,0 +1,71 @@
+{
+ "recipe": "ora_stepup_parent",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 12 condition texts and the single outcome were checked in full against the parent survey (v13), with matching attribute levels, option wording and option order; only the diagram images could not be checked.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Conditions 1–12, back-up prescription feature description",
+     "rendered_quote": "How your GP would issue a back-up prescription\nGP practices have different ways of giving back-up prescriptions",
+     "instrument_says": "Between the heading and this sentence, Feature 7 reads: \"As described before, a back-up prescription means you wait and see if your child needs the antibiotics. Your child can start taking them if their symptoms get worse, or if they don’t feel better in a few days (the doctor will tell you how long, depending on your child’s symptoms).\""
+    },
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Conditions 1–12, before the feature descriptions",
+     "rendered_quote": "Before the choice questions, you read what each feature of the situations means:",
+     "instrument_says": "Respondents first read the BACKGROUND page, which explains antibiotics, respiratory tract infections and the two options, including for back-up: \"tell you to wait and see if their condition gets better by itself ... If you don’t feel your child needs the antibiotics, or their condition starts to get better by itself, then you don’t need to use the prescription.\""
+    },
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Conditions 1–12, before the feature descriptions",
+     "rendered_quote": "Before the choice questions, you read what each feature of the situations means:",
+     "instrument_says": "The HOW TO COMPLETE THIS SURVEY page also said: \"However old your child or children are now, please imagine you have a child aged two years.\" and \"Even if you believe your child is allergic to some antibiotics, you can still complete the survey. Please assume that the doctor knows your child’s history, and will only prescribe antibiotics that your child is able to take.\" The age is restated in each situation, but the allergy assumption is missing."
+    },
+    {
+     "kind": "omission",
+     "severity": "low",
+     "where": "Conditions 1–12, feature descriptions",
+     "rendered_quote": "This feature describes the symptoms your child is experiencing when you see the GP.",
+     "instrument_says": "Each feature screen went on to list its possible levels (for example \"In each situation, the symptoms will be one of the following four options:\"), with diagrams for the harm and adverse-effect levels, and a SUMMARY TABLE of all seven features followed."
+    }
+   ]
+  },
+  "usage": {
+   "input": 85992,
+   "output": 2189
+  },
+  "cost_usd": 0.1939
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I could check the question stem, the option labels and order (standard, then back-up, matching every printed choice task, though no numeric data codes are printed), the two-code distributions (801 rows each) and the visible feature definitions, but not the per-task scenario text, which is cut off after its opening words in all 12 outcomes.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "task 0 (var q1)",
+     "rendered_quote": "Please imagine your child is 2 years old, and has a respiratory tract infection. You think your child might n [...]",
+     "instrument_says": "The parent instrument has an unnumbered PRACTICE QUESTION (chesty cough, fever and pain on breathing; 5 days) and a separate QUESTION 1 (sore throat and swollen glands; 5 days), printed after QUESTION 2. The recipe gives q1 no condition_vars, unlike q2–q12, and the visible text does not show which scenario task 0 uses, so check q1 against the data file."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "tasks 1–11 (vars q2–q12)",
+     "rendered_quote": "Please imagine your child is 2 years old, and has a respiratory tract infection. You think your child might n [...]",
+     "instrument_says": "QUESTIONS 2–12 each specify seven attribute levels (symptoms, duration, appointment length, disruption, harm risk, adverse-effect risk, back-up method). The rendered scenarios are truncated before these, so their match to the printed questions cannot be checked."
+    }
+   ]
+  },
+  "usage": {
+   "input": 83810,
+   "output": 2113
+  },
+  "cost_usd": 0.1888
+ }
+}

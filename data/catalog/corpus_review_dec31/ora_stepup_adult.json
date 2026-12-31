@@ -1,0 +1,64 @@
+{
+ "recipe": "ora_stepup_adult",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All 24 condition texts and the one outcome were checked against the adult survey text (both table and prose versions of Questions 1–12), and no added words, wrong levels, arm mix-ups or scale errors were found; the graphical content of the likelihood diagrams is not checkable.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Conditions 1-24, back-up prescription feature",
+     "rendered_quote": "How your GP would issue a back-up prescription\nGP practices have different ways of giving back-up prescriptions",
+     "instrument_says": "Between the heading and this sentence, Feature 7 reads: \"As described before, a back-up prescription means you wait and see if you need the antibiotics. You can start taking them if your symptoms get worse, or if you don’t feel better in a few days (the doctor will tell you how long, depending on your symptoms).\""
+    },
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Conditions 1-24, feature explanations",
+     "rendered_quote": "Before the choice questions, you read what each feature of the situations means:",
+     "instrument_says": "Each feature screen also listed its possible levels, e.g. \"the symptoms will be one of the following four options\", \"3 days / 7 days / 10 days\", \"2 days / 5 days / 10 days / 14 days\" and the three back-up issuing methods; the harm and adverse-effect screens defined Unlikely, Somewhat likely and Likely as 1, 10 and 20 per 100 (harm: \"would get worse, or experience new symptoms\"). A summary table repeated all of these. The rendered explanations drop them, so respondents' knowledge of the attribute ranges is missing."
+    },
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Conditions 1-24, introduction before the situation",
+     "rendered_quote": "Before the choice questions, you read what each feature of the situations means:",
+     "instrument_says": "Respondents also read \"Even if you believe you are allergic to some antibiotics, you can still complete the survey. Please assume that the doctor knows your history, and will only prescribe antibiotics that you are able to take.\" This assumption bears on the choice and is absent."
+    },
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Conditions 1-24, introduction before the situation",
+     "rendered_quote": "Before the choice questions, you read what each feature of the situations means:",
+     "instrument_says": "Before the feature screens, a BACKGROUND page explained antibiotics and RTIs, stated \"Some respiratory tract infections can be treated effectively with antibiotics, while others are not helped by antibiotics\", and defined the standard and back-up prescriptions, including \"If you don’t feel you need the antibiotics, or your condition starts to get better by itself, then you don’t need to use the prescription.\" None of this is rendered."
+    }
+   ]
+  },
+  "usage": {
+   "input": 99477,
+   "output": 2408
+  },
+  "cost_usd": 0.223
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I could check the question stem, option wording and order, type and code counts for all 12 outcomes (each totals 1,608 rows), but the conditions are cut off at \"[...]\", so the situation attributes, any arm differences and the rest of each rendered condition could not be checked.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "all outcomes, tasks 0-11 (q1-q12)",
+     "rendered_quote": "1 means \"A standard prescription\"; 2 means \"A back-up prescription\".",
+     "instrument_says": "The adult instrument lists \"A standard prescription\" then \"A back-up prescription\" as unnumbered choices, so the labels and order match, but it does not show the data file's numeric coding."
+    }
+   ]
+  },
+  "usage": {
+   "input": 93119,
+   "output": 1042
+  },
+  "cost_usd": 0.1967
+ }
+}

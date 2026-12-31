@@ -1,0 +1,46 @@
+{
+ "recipe": "researchbox231_study4",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "The fixed wording of the intro screen, daily screen template and six questions could be checked and matches, but the piped values (amounts, frequencies, paycheck counts, starting balance, daily dates, expenses and balances) and the slider range and labels are not in the instrument provided.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-4: intro fill-ins and Feb 1-28 daily screens",
+     "rendered_quote": "To start, you have $500 in your checking account",
+     "instrument_says": "Not checkable: the instrument gives only placeholders (${e://Field/Amount}, ${e://Field/Duration}, ${e://Field/Number}, ${e://Field/Exp}, ${e://Field/d0}, ${lm://Field/1} to ${lm://Field/4}) and not their values, including the negative expense figures such as \"$-76\"."
+    }
+   ]
+  },
+  "usage": {
+   "input": 26270,
+   "output": 1349
+  },
+  "cost_usd": 0.033,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The six question stems could be checked against the instrument and match it, but the export shows no range or end labels for these items, so the 0-100 coding and its anchors could not be verified.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All six outcomes (tasks 0-5: sw1-sw6), scale and end labels",
+     "rendered_quote": "Only return an integer from 0 to 100 where 0 means \"Not at all\" and 100 means \"Very much\", nothing else.",
+     "instrument_says": "[notenough_money], [alot_money], [excess_money], [moreenough_money], [lack_money] and [runout_money] each list only a blank statement (\"- &nbsp;\"), with no minimum, maximum or anchor labels. The \"Not at all 1 ... Very much 7\" labels elsewhere in the export belong to an unnamed block not tied to these items. The observed codes (0-100) are consistent with a 0-100 slider but do not confirm the anchors."
+    }
+   ]
+  },
+  "usage": {
+   "input": 40743,
+   "output": 967
+  },
+  "cost_usd": 0.0456,
+  "batch": "msgbatch_01NM3g5oJZ7nZ8T8m2vJMwVC"
+ }
+}

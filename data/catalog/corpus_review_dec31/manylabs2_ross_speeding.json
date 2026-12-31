@@ -1,0 +1,99 @@
+{
+ "recipe": "manylabs2_ross_speeding",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "Only the standard US version (Conditions 3–4, Outcomes 1 and 9) could be checked against ross.s2.1/ross.s2.2 and it matches; the other 16 condition texts and 14 outcome texts, covering eight localised versions, are not in the supplied instrument.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1–2; Outcomes 5 and 12 (uae)",
+     "rendered_quote": "What % would try to argue the finer? (Total % should be 100%)",
+     "instrument_says": "Not checkable: no UAE version of ross.s2 is supplied, so neither the scenario and questions nor the apparent typo \"finer\" can be verified against the fielded wording."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Conditions 5–6; Outcomes 4 and 15 (india)",
+     "rendered_quote": "Would you pay the Rs. 1,500 fine by mail or appear in court?",
+     "instrument_says": "Not checkable: no India version of ross.s2 is supplied. The build writes this amount as \"1500 rupee\" in Conditions 5–6 and Outcome 4 but \"Rs. 1,500\" in Outcome 15, so check both against the India instrument."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 7–8 (australia_canada_new_zealand)",
+     "rendered_quote": "clocked (with radar) at 61 kilometres per hour in a 40-kph zone",
+     "instrument_says": "Not checkable: the supplied ross.s2.1 has only \"38 miles per hour in a 25-mph zone\"; no Slate 2 file for Australia, Canada or New Zealand is supplied."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 9–10; Outcomes 2 and 10 (nigeria)",
+     "rendered_quote": "you may either pay a 13,000 naira fine by mail",
+     "instrument_says": "Not checkable: no Nigeria version of ross.s2 is supplied."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 11–12; Outcomes 3 and 11 (tanzania)",
+     "rendered_quote": "you may either pay a 130 000 shilingi fine by mail",
+     "instrument_says": "Not checkable: no Tanzania version of ross.s2 is supplied."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 13–14; Outcomes 6 and 13 (south_africa)",
+     "rendered_quote": "you may either pay a 800 rand fine by mail",
+     "instrument_says": "Not checkable: no South Africa version of ross.s2 is supplied."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 15–16; Outcomes 7 and 14 (malaysia)",
+     "rendered_quote": "you may either pay a RM250 fine by mail",
+     "instrument_says": "Not checkable: no Malaysia version of ross.s2 is supplied."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 17–18; Outcomes 8 and 16 (the_netherlands)",
+     "rendered_quote": "you may either pay a €60 fine by mail",
+     "instrument_says": "Not checkable: no Netherlands version of ross.s2 is supplied."
+    }
+   ]
+  },
+  "usage": {
+   "input": 152610,
+   "output": 2092
+  },
+  "cost_usd": 0.3261
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "Only the US English wording of the two outcomes could be checked, against ross.s2.1 and ross.s2.2 (wording, option order and 0-100 percentage format agree, though no numeric option codes are printed), while the 61 kph and local-currency versions are not in the supplied instrument.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "UAE version, tasks 0 and 1",
+     "rendered_quote": "Would you pay the 600aed fine or argue against it? 1 means \"Pay the 600aed fine\"; 2 means \"Argue against the fine\".",
+     "instrument_says": "No UAE version is supplied, so the wording (including \"as expected\" in task 0), option labels and coding are not checkable; the US item ross.s2.2 reads \"Pay the $80 fine by mail\" / \"Appear in court\"."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "India, Malaysia, euro, naira, rand and shilingi versions, tasks 0 and 1",
+     "rendered_quote": "Would you pay the Rs. 1,500 fine by mail or appear in court?",
+     "instrument_says": "No localized version with these amounts is supplied, so their wording and coding are not checkable (including India's \"Rs. 1,500\" in task 1 against \"1500 rupee\" in task 0); only the $80 US item is shown."
+    }
+   ]
+  },
+  "usage": {
+   "input": 156073,
+   "output": 1368
+  },
+  "cost_usd": 0.3258
+ }
+}

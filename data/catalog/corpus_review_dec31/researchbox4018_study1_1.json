@@ -1,0 +1,53 @@
+{
+ "recipe": "researchbox4018_study1_1",
+ "model": "claude-sonnet-5-6",
+ "verdict": "PASS",
+ "batch": true,
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "All static wording in the 4 condition and 3 outcome texts was checked against the instrument and matches; only the values of the piped fields (and so the arm-specific insertions) could not be verified.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Conditions 1-4 (piped payment wording); Outcomes 2-3",
+     "rendered_quote": "(in cash) / (with your credit card); payment in cash / payment in a credit card; your cash payment / your credit card payment; spending cash / spending via your credit card",
+     "instrument_says": "Only the placeholders ${e://Field/cond2}, ${e://Field/cond}, ${e://Field/cond3} and ${e://Field/cond4} appear; the values assigned to each arm are not given."
+    }
+   ]
+  },
+  "usage": {
+   "input": 17274,
+   "output": 944
+  },
+  "cost_usd": 0.022,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "The instrument confirms the wording of both outcomes and the five codes of the feeling item, but shows no face graphics or anchors for that item and no numeric limits for the bid.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "task 1 (pop), both the credit card and cash versions",
+     "rendered_quote": "(answered on a row of five faces, from a frowning face at 1 to a smiling face at 5)",
+     "instrument_says": "[thomas_POP1] lists only the choices \"1\", \"2\", \"3\", \"4\", \"5\", with no faces or endpoint labels, so the direction of the coding is not checkable from this text."
+    },
+    {
+     "kind": "added_words",
+     "severity": "low",
+     "where": "task 0 (bid_A), answer instruction",
+     "rendered_quote": "Only return a number from 0 to 300, with up to two decimals, nothing else.",
+     "instrument_says": "[bid_A] is an open entry, \"I bid ($):\", and states no 0 to 300 range or decimal limit. The scenario says the certificate \"is good for up to $175\"."
+    }
+   ]
+  },
+  "usage": {
+   "input": 18439,
+   "output": 844
+  },
+  "cost_usd": 0.0227,
+  "batch": "msgbatch_01Dcty5dFun7X72wp4UmJpWK"
+ }
+}

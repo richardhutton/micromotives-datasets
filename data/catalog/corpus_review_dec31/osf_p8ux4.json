@@ -1,0 +1,78 @@
+{
+ "recipe": "osf_p8ux4",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I could check the scenario, option descriptions, solar advertisement, closing survey-guide sentences, table headers and labels, default-column text values and outcome question in the shown texts (60 of 7,296 conditions), but not the factor-definition block, the graphical renewable-content cells or whether each A/B (1/2) attribute combination was actually fielded.",
+   "findings": [
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "default_30_percent conditions (e.g. 8, 9, 12-16), factor definitions",
+     "rendered_quote": "PV Installation – This factor is labelled ‘Yes’ if solar panels will be installed on your rooftop and ‘No’ otherwise.\n\nPV Installation – This factor is labelled ‘Yes’ if solar panels will be installed on your rooftop and ‘No’ otherwise.",
+     "instrument_says": "Not checkable: the pages after the rooftop-solar screen have no extracted text (only Back/Next). The repeated PV paragraph, with no Annual Electricity Cost definition (which the default_15_percent texts have), may be a build error or a fielded error and should be verified against the original screens."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "all conditions, from the task introduction through the factor definitions",
+     "rendered_quote": "In this survey, we’d like you to choose among 3 electricity supply options. Out of these, please select the best option for your household.",
+     "instrument_says": "Not checkable: this introduction, the five-factor list and the definitions do not appear in the extracted instrument, where the corresponding pages are blank apart from navigation."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "all conditions, choice table",
+     "rendered_quote": "Renewable Content | 100% | 30% / 70% | 15% / 85%",
+     "instrument_says": "The Renewable Content cells have no extracted text (apparently graphics), so their displayed wording or numbers cannot be verified."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "all conditions, Option A/B or 1/2 attribute values (e.g. condition 1)",
+     "rendered_quote": "Annual Electricity Cost | 60% Increase | 20% Increase | No Change\nEngagement Level | High | Low | Low\nProcurement Duration | 60 days | 10 days | 3 days",
+     "instrument_says": "The PDF's 16 example choice sets do not include this combination; with 7,296 distinct conditions the attributes appear to vary beyond the printed sets, so individual combinations cannot be verified from it."
+    }
+   ]
+  },
+  "usage": {
+   "input": 80659,
+   "output": 2751
+  },
+  "cost_usd": 0.1888
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "I could check the question stem, option labels and left-to-right code order for all 16 tasks in both arms, but not the per-task attribute values (cut off from the shown conditions, and Renewable Content is not in the instrument text), the blank factor-description pages or any export coding.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Conditions for the Option 1 / Option 2 arm (30% default), factor descriptions, all tasks shown",
+     "rendered_quote": "PV Installation – This factor is labelled ‘Yes’ if solar panels will be installed on your rooftop and ‘No’ otherwise.\n\nPV Installation – This factor is labelled ‘Yes’ if solar panels will be installed on your rooftop and ‘No’ otherwise.\n\nEngagement Level",
+     "instrument_says": "Not checkable against the PDF, because the factor-description pages extract as blank. The text lists 5 factors including \"Annual Electricity Costs\", but this arm repeats PV Installation where the other arm has the \"Annual Electricity Cost – This accounts for both costs...\" definition. Verify whether this was fielded that way or is a rendering error."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "medium",
+     "where": "Task 0 (1 of 16), both arms",
+     "rendered_quote": "rows per code: {1.0: 79, 2.0: 90, 3.0: 132}",
+     "instrument_says": "The first task is a guided example: \"If you're reading this please select option A in the next page\" (\"option 1\" in the other arm). Only 79 of 301 rows hold code 1 here, and 50 of 304 in the Option 1 arm. The PDF cannot show whether this reflects inattentive answers, the data column not matching this page, or a different coding. Check task 0 against the data file."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "All choice outcomes, numeric codes",
+     "rendered_quote": "1 means \"Option A\"; 2 means \"Option B\"; 3 means \"Default Option\"",
+     "instrument_says": "The columns appear in this order (Option A or Option 1, then Option B or Option 2, then Default Option), but the PDF shows no export values, so the data file's numeric coding cannot be confirmed."
+    }
+   ]
+  },
+  "usage": {
+   "input": 159941,
+   "output": 2386
+  },
+  "cost_usd": 0.3437
+ }
+}
