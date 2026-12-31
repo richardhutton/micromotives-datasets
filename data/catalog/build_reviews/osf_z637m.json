@@ -1,0 +1,71 @@
+{
+ "recipe": "osf_z637m",
+ "model": "claude-sonnet-5-6",
+ "verdict": "FAIL",
+ "instrument_fidelity": {
+  "result": {
+   "coverage": "I checked the 60 shown conditions (of 80) and all 3 outcomes: the role introductions, outcomes, 5% fraud/false-rejection card and redress paragraph are checkable and match, but the first two cards and the non-5% versions of the third card have no supplied source text.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "All shown conditions, between the role introduction and the cards (conditions 1-60)",
+     "rendered_quote": "You then read three cards:",
+     "instrument_says": "Section A.2.5 shows this before the official trials (claimant example): \"Please remember to put yourself in the shoes of a CLAIMANT of Universal Credit, read the descriptions carefully, and evaluate each of them independently. Your answer to each question will be compared with that of the group who are currently applying for or receiving Universal Credit. Each answer will be considered correct when it falls within ±5 points (on the 100-point scale) of their group average and redeem £0.03 bonus pay.\" The rendered text omits this incentive to match claimants' average answers."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "First two cards in all shown conditions",
+     "rendered_quote": "In the meantime, the UK government has developed an AI program to automatically process Universal Credit applications.",
+     "instrument_says": "Not checkable: the instrument gives only \"[three cards: perspective + ... weeks faster + ...% more false rejections]\" and supplies no text for the perspective or speed cards (including the waiting-time figures)."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Third card in the 10%, 15% and 20% arms (e.g. conditions 1-4)",
+     "rendered_quote": "However, the AI program features a 20% higher chance of false rejection.",
+     "instrument_says": "Not checkable: the author-supplied card files cover only the 05% versions; the rendered 10%, 15% and 20% wording follows that template, but those cards are not provided."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Third card in the 0% arms (e.g. conditions 7, 15, 17)",
+     "rendered_quote": "Moreover, the AI program features a 0% higher chance of false rejection.",
+     "instrument_says": "Not checkable: no 0% card is provided. The supplied 05% cards read \"However, the AI program features a 05% higher chance of false rejection\", so neither \"Moreover\" nor the \"0%\" formatting can be verified."
+    }
+   ]
+  },
+  "usage": {
+   "input": 49269,
+   "output": 1969
+  },
+  "cost_usd": 0.1182
+ },
+ "response_coding": {
+  "result": {
+   "coverage": "Both outcomes' wording, direction and 0/50/100 labels could be checked against the UK instrument (the taxpayer wording of the preference item only by analogy with the US example), but only the 6 displayed conditions per outcome were visible and the supplied card files cover only the 05% accuracy cards.",
+   "findings": [
+    {
+     "kind": "omission",
+     "severity": "medium",
+     "where": "Conditions for task 0 and task 1 (claimant arm shown in A.2.5)",
+     "rendered_quote": "You then read three cards:",
+     "instrument_says": "Before the official trials, claimants also read: \"Your answer to each question will be compared with that of the group who are currently applying for or receiving Universal Credit. Each answer will be considered correct when it falls within ±5 points (on the 100-point scale) of their group average and redeem £0.03 bonus pay.\" The displayed conditions do not include this incentive."
+    },
+    {
+     "kind": "not_checkable",
+     "severity": "low",
+     "where": "Task 0 and task 1 response granularity",
+     "rendered_quote": "Only return an integer from 0 to 100",
+     "instrument_says": "The slider is printed from 0 to 100 with ticks every 10, and no step size is stated. All coded rows are multiples of 10, so it is not checkable whether respondents could choose intermediate integers."
+    }
+   ]
+  },
+  "usage": {
+   "input": 25223,
+   "output": 1892
+  },
+  "cost_usd": 0.0694
+ }
+}

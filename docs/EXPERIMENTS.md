@@ -10,9 +10,9 @@
 | UK — Harvard Dataverse (licence-restricted) | 3 | 4 | 52,729 | **no** — see each experiment's own licence note |
 | UK — UK Data Service (End User Licence) | 29 | 49 | 539,046 | **no** — UKDS End User Licence |
 | Zenodo, Figshare, ResearchBox and open OSF | 52 | 181 | 761,538 | per record — see each experiment's licence |
-| OSF and journal supplements (no licence stated) | 26 | 63 | 468,424 | **no** — no licence stated |
+| OSF and journal supplements (no licence stated) | 26 | 63 | 482,704 | **no** — no licence stated |
 | US transfer — TESS | 161 | 200 | 2,414,709 | **no** — no licence stated |
-| **Total** | **297** | **546** | **4,835,331** | |
+| **Total** | **297** | **546** | **4,849,611** | |
 
 ---
 
@@ -24,12 +24,12 @@
 | `reshare_858409` ⚠ | Polarising punchlines: whether eight jokes about lefties or Tories,… | UK Data Service (ReShare) | `doi:10.5255/UKDA-SN-858409` | 74,561 |
 | `ukds_6849_timerisk_w6` ⚠ | Understanding Society Innovation Panel, experiment 9.13: time and r… | UK Data Service | `UKDS SN 6849` | 63,487 |
 | `EBSUNP_conjoint` | Countering Authoritarian Behavior in Democracies (candidate controv… | Harvard Dataverse | `doi:10.7910/DVN/EBSUNP.` | 60,180 |
+| `osf_z637m` ⚠ | An AI program or a public servant to decide Universal Credit claims… | OSF | `osf.io/z637m` | 58,480 |
 | `1V3H2N` | Covid-19 and taxing the rich: the pandemic's unequal toll, with or … | Harvard Dataverse | `doi:10.7910/DVN/1V3H2N` | 57,898 |
 | `EFXNLX` | Policy Preferences and Policy Legitimacy After Referendums: Evidenc… | Harvard Dataverse | `doi:10.7910/DVN/EFXNLX` | 49,395 |
 | `ukds_6849_reqol_w14` ⚠ | Understanding Society Innovation Panel, experiment 9.31: ReQoL-10 a… | UK Data Service | `UKDS SN 6849` | 48,548 |
 | `ukds_6849_timerisk_w7` ⚠ | Understanding Society Innovation Panel, experiment 9.13: time and r… | UK Data Service | `UKDS SN 6849` | 46,283 |
 | `zenodo18547379_maxdiff` | Scottish meat consumption survey (Feb-Jul 2023): which policies wou… | Zenodo | `doi:10.5281/zenodo.18547379` | 45,270 |
-| `osf_z637m` ⚠ | An AI program or a public servant to decide Universal Credit claims… | OSF | `osf.io/z637m` | 44,200 |
 | `ukds_6849_ghq_w14` ⚠ | Understanding Society Innovation Panel, experiment 9.31: GHQ-12, as… | UK Data Service | `UKDS SN 6849` | 36,447 |
 | `reshare_858260_w2` ⚠ | SIPHER-7 equivalent income: which of two imaginary years of their o… | UK Data Service (ReShare) | `doi:10.5255/UKDA-SN-858260` | 35,570 |
 | `osf_euw9d_study1` | A one-shot four-person public goods game framed as contributing tok… | OSF | `osf.io/euw9d` | 34,952 |
@@ -4298,11 +4298,11 @@ US adults read a controlling message about social distancing ('you must follow')
 UK adults take a Universal Credit claimant's or a taxpayer's perspective, with or without an appeal to a public servant, and for each of 20 speed-accuracy trade-offs between an AI program and a public servant say which they prefer to handle the claim and whether their trust in the government would fall or rise.
 
 - **Source** — OSF, `osf.io/z637m`
-- **Type** — perspective x redress between people (3 of 4 groups built; claimants with redress left out) x speed (4) x false rejection (5) within people, random order not recorded; 2 outcomes per trial, 0-100; n = 1,105
+- **Type** — perspective x redress between people x speed (4) x false rejection (5) within people, random order not recorded; 2 outcomes per trial, 0-100; n = 1,462
 - **Category** — political preferences/policy
-- **Rows** — 44,200 from 1,105 respondents
+- **Rows** — 58,480 from 1,462 respondents
 - **Licence** — none stated; used on the approval the recipe records
-- **Verified against** — Dong, Bonnefon & Rahwan, Nature Communications 16: 6973 (2025): preference at 0 weeks/0% from own perspective (M 45.4, SD 28.7), claimants' mean aversion 5.7 (max 8.7), preference-trust r 0.77/0.84, SI Table 4 averages and SI B.2 manipulation-check means; computed over all four groups from the generator's frame, and the built rows shown equal to it (tests/test_gen_osf_z637m.py)
+- **Verified against** — Dong, Bonnefon & Rahwan, Nature Communications 16: 6973 (2025): preference at 0 weeks/0% from own perspective (M 45.4, SD 28.7), claimants' mean aversion 5.7 (max 8.7), preference-trust r 0.77/0.84, SI Table 4 averages and SI B.2 manipulation-check means, computed over all four groups from the generator's frame, and all 58,480 built rows shown equal to it; the accuracy-card texts of all four groups at 5% checked word-for-word against the cards the author sent on 31 Dec 2026 (tests/test_gen_osf_z637m.py)
 
 ### `osf_g65qu_share`
 
@@ -5319,7 +5319,7 @@ Categories are TESS's own six, reused verbatim so the two layers can be compared
 | health communication | 27 | 20 | 653,229 |
 | moral/social/cognition | 43 | 31 | 790,177 |
 | political identity/polarisation | 10 | 33 | 598,659 |
-| political preferences/policy | 44 | 44 | 1,009,325 |
+| political preferences/policy | 44 | 44 | 1,023,605 |
 | survey methodology | 22 | 20 | 379,109 |
 | work/family/gender | 22 | 29 | 404,911 |
 

@@ -21,6 +21,11 @@ FILES (data/raw/osf_z637m/, gitignored)
                   profile columns, and 160 answer columns {self,other}_{M,H}_{s}W_{r}_{P,T}_1.
                   No participant id column; a person is their file row.
   codebook.xlsx   sheet StudyB_UK: every column's label and codes.
+  cards_from_author/  the four accuracy cards of the 5% trial (3A claimant, no redress; 3B
+                  taxpayer, no redress; 3C claimant, redress; 3D taxpayer, redress), SENT BY
+                  MENGCHEN DONG on 31 Dec 2026 as the cards participants saw (3B is an .ai file,
+                  which is a PDF). accuracy_cards_5pct.txt is their pdftotext extraction, the
+                  form the reviewers read.
   Supplementary_Information_WelfareAI.docx  the paper's Supplementary Information, SENT BY THE
                   FIRST AUTHOR, Mengchen Dong, on 19 Dec 2026, who wrote that it "includes main
                   survey materials as participants read". Her Qualtrics account closed when she
@@ -51,13 +56,15 @@ order was not recorded. After each trial two 0-100 sliders: preference and trust
   the taxpayer perspective) is N = 739, 369 of them without redress: the file gives 739 and 369
   (claimant_status 1 = Yes, 2 = No), which also fixes the perspective codes.
 
-WHO IS BUILT: THREE OF THE FOUR GROUPS (rich, 22 Dec 2026)
-  claimant, no redress (code 1, 362 people); taxpayer, no redress (code 2, 370); taxpayer,
-  with redress (code 4, 373). 1,105 people, 22,100 trials, 44,200 rows.
-  LEFT OUT: claimants with redress (code 3, 357 people, 7,140 trials, 14,280 rows). Their
-  accuracy card carried the appeal paragraph in a claimant's wording, and the SI shows only
-  the taxpayer's ("The person may appeal ..."); writing a "You may appeal ..." version would
-  invent stimulus text. Asked of the author 21 Dec 2026; no reply expected.
+WHO IS BUILT: ALL FOUR GROUPS (31 Dec 2026)
+  claimant, no redress (code 1, 362 people); taxpayer, no redress (code 2, 370); claimant,
+  with redress (code 3, 357); taxpayer, with redress (code 4, 373). 1,462 people, 29,240
+  trials, 58,480 rows.
+  Built 22 Dec 2026 with three groups: code 3 was left out because the SI shows the appeal
+  paragraph only in the taxpayer's words. The author's card 3C (31 Dec 2026) gives the
+  claimant's paragraph word-for-word, so code 3 is now built from it. Code 3 is appended
+  after code 4 in condition numbering (conditions 60-79), so the 60 conditions built on
+  22 Dec keep their numbers.
 
 WHAT EACH ROW SAYS (the condition)
   shared_context: the study introduction's first two sentences (SI A.2.3), word-for-word
@@ -79,15 +86,22 @@ WHAT EACH ROW SAYS (the condition)
       False rejection means that <you are actually eligible for Universal Credit payment but
       are declined | the person is actually eligible for Universal Credit payment but is
       declined> because of imperfect calculations or predictions of the AI program." The
-      perspective wording is the figure's (claimant row, taxpayer row). Rates print as the
-      figure prints 0% and 20%, without padding ("5%").
-      The redress arm adds the figure's paragraph: "The person may appeal the welfare decision
-      made by the AI program. If so, a public servant will look into the case and provide a
-      response within the next 28 days."
-  THE CONNECTIVE IS AN INFERENCE (rich, 22 Dec 2026): "Moreover" at 0% and "However" at 5-20%,
-    for both perspectives. Evidence: Fig. 2 shows "Moreover" only on a 0% card (claimant) and
-    "However" only on a 20% card (taxpayer); the US study's cards (Fig. 1) use "However" at
-    every non-zero rate. No card at 5-15% and no taxpayer card at 0% is shown anywhere.
+      perspective wording is the figure's and the author's cards' (claimant, taxpayer). Rates
+      print as the cards print them: "0%" and "20%" (Fig. 2), "05%" (the author's four 5%
+      cards, two digits like "04 weeks"), "10%" and "15%".
+      A redress arm adds the appeal paragraph, each perspective's from its own card:
+      taxpayer (Fig. 2 and card 3D) "The person may appeal the welfare decision made by the AI
+      program. If so, a public servant will look into the case and provide a response within
+      the next 28 days."; claimant (card 3C) "You may appeal the welfare decision made by the
+      AI program. If so, a public servant will look into your case and provide a response
+      within the next 28 days." The cards' "28 days" graphic caption under the paragraph
+      repeats the paragraph's own words and is not rendered, like the illustrations.
+  THE CONNECTIVE: "Moreover" at 0% and "However" at 5-20%, for both perspectives. Built on
+    22 Dec 2026 as an inference (rich) from Fig. 2 ("Moreover" on a claimant card at 0%,
+    "However" on a taxpayer card at 20%). CONFIRMED for non-zero rates by the author: all
+    four of her 5% cards (3A-3D) read "However", and she replied on 31 Dec 2026, "You are
+    right for both points ('You may appeal' and 'However')". "Moreover" at 0% stays as
+    Fig. 2 shows it; no taxpayer card at 0% is shown anywhere.
   NOT in the row, for every arm alike:
     - the two exercise trials and their comprehension checks (SI A.2.4);
     - the official-trial instructions (SI A.2.5). Only the claimant version is printed, and it
@@ -143,9 +157,9 @@ Its four questions are answered from the files: the assignment is `condition` (a
 against the SI's means and the paper's counts); the persona is above; the file has no
 non-answer codes on any built column; the texts hold no questionnaire directives.
 
-REFERENCE (tests/test_gen_osf_z637m.py). The paper's numbers need the excluded group, so they
-are reproduced from this script's long frame over all four groups, and the built rows are then
-shown to equal that frame for the three built groups, cell for cell:
+REFERENCE (tests/test_gen_osf_z637m.py). The paper's numbers are reproduced from this
+script's long frame over all four groups, and the built rows are then shown to equal that
+frame, cell for cell:
   - preference at 0 weeks / 0% from own perspective (N = 739): M = 45.4, SD = 28.7;
   - claimants' mean aversion over the 20 trade-offs, own perspective: 5.7 points, the largest
     8.7 (the paper's smallest, 0.1, is -0.05 in the file, not asserted);
@@ -187,14 +201,15 @@ PAPER = (
 )
 
 # --- design ----------------------------------------------------------------------------------
-# condition code -> (perspective, redress, column block). Code 3 is not built (docstring).
+# condition code -> (perspective, redress, column block).
 GROUPS: dict[int, tuple[str, str, str]] = {
     1: ("claimant", "no", "self_M"),
     2: ("taxpayer", "no", "other_M"),
     3: ("claimant", "yes", "self_H"),
     4: ("taxpayer", "yes", "other_H"),
 }
-BUILT_GROUPS = (1, 2, 4)
+# Code 3 last: built on 31 Dec 2026, after the other three, so their condition numbers stay.
+BUILT_GROUPS = (1, 2, 4, 3)
 SPEEDS = (0, 1, 2, 3)
 RATES = (0, 5, 10, 15, 20)
 RATE_COL = {0: "0", 5: "05", 10: "10", 15: "15", 20: "20"}
@@ -263,28 +278,38 @@ FALSE_REJECTION = {
     "claimant": "you are actually eligible for Universal Credit payment but are declined",
     "taxpayer": "the person is actually eligible for Universal Credit payment but is declined",
 }
-REDRESS = (
-    "The person may appeal the welfare decision made by the AI program. If so, a public servant "
-    "will look into the case and provide a response within the next 28 days."
-)
+# The appeal paragraph: taxpayer from Fig. 2 and card 3D, claimant from card 3C.
+REDRESS = {
+    "claimant": (
+        "You may appeal the welfare decision made by the AI program. If so, a public servant "
+        "will look into your case and provide a response within the next 28 days."
+    ),
+    "taxpayer": (
+        "The person may appeal the welfare decision made by the AI program. If so, a public "
+        "servant will look into the case and provide a response within the next 28 days."
+    ),
+}
 
 
 def connective(rate: int) -> str:
-    """INFERENCE (rich, 22 Dec 2026): Fig. 2 shows "Moreover" at 0% and "However" at 20%."""
+    """Fig. 2: "Moreover" at 0%; the author's 5% cards and reply (31 Dec 2026): "However"."""
     return "Moreover" if rate == 0 else "However"
+
+
+def rate_text(rate: int) -> str:
+    """As the cards print it: "0%" and "20%" (Fig. 2), "05%" (the author's 5% cards)."""
+    return "0%" if rate == 0 else f"{rate:02d}%"
 
 
 def accuracy_card(perspective: str, rate: int, redress: str) -> str:
     text = (
         "The AI program also helps improve the detection of welfare fraud. "
-        f"{connective(rate)}, the AI program features a {rate}% higher chance of false "
-        f"rejection. False rejection means that {FALSE_REJECTION[perspective]} because of "
-        "imperfect calculations or predictions of the AI program."
+        f"{connective(rate)}, the AI program features a {rate_text(rate)} higher chance of "
+        f"false rejection. False rejection means that {FALSE_REJECTION[perspective]} because "
+        "of imperfect calculations or predictions of the AI program."
     )
     if redress == "yes":
-        if perspective != "taxpayer":
-            raise ValueError("the claimant's appeal paragraph is not in the instrument")
-        text += "\n\n" + REDRESS
+        text += "\n\n" + REDRESS[perspective]
     return text
 
 
@@ -496,9 +521,6 @@ def recipe() -> dict[str, Any]:
                     arm["items"] = {0: {"outcome_question": PREFERENCE["taxpayer"]}}
                 arms.append(arm)
     rejected = {
-        "condition_3": "claimants with human redress (357 people, 7,140 trials, 14,280 rows): "
-        "their accuracy card's appeal paragraph is not shown in the instrument for a claimant, "
-        "only for a taxpayer; writing it would invent stimulus text (rich, 22 Dec 2026)",
         "human_belief_self_other": "manipulation check, asked once at the end about whether one "
         "can appeal: not an outcome of a trial",
         "exercise_trials": "two practice trials with comprehension checks (SI A.2.4); their "
@@ -523,8 +545,11 @@ account closed when she left MPIB). Mengchen Dong sent the paper's Supplementary
 19 Dec 2026, writing that it "includes main survey materials as participants read"; it is
 treated as the instrument. Texts: SI A.2.3 and A.2.5, word-for-word after typography ("Commision"
 kept). The three cards of each trial were pictures; their words are transcribed from
-Supplementary Fig. 2 (the illustrations are not described). The figure's two-digit week numbers
-(04, 00) are kept. OURS: "You then read three cards:".
+Supplementary Fig. 2 (the illustrations are not described). On 31 Dec 2026 she also sent the
+four accuracy cards of the 5% trial, one per group (3A-3D), the only source for the claimant's
+appeal paragraph. Files: data/raw/osf_z637m/Supplementary_Information_WelfareAI.docx and
+data/raw/osf_z637m/cards_from_author/accuracy_cards_5pct.txt (the cards' text, pdftotext). The cards' two-digit numbers (04 weeks, 00 weeks, 05%) are kept. OURS: "You
+then read three cards:".
 
 THE EXPERIMENT. Perspective (a Universal Credit claimant, or a UK taxpayer whose fellow citizen
 is applying) and human redress (no mention, or the accuracy card adds that the decision may be
@@ -533,17 +558,19 @@ all 20 trade-offs of speed (0-3 weeks faster than a public servant's 4) and accu
 false rejections), in a random order that was not recorded. Each row is one trial: the
 introduction, the perspective page, and that trial's three cards.
 
-BUILT: THREE OF FOUR GROUPS (rich, 22 Dec 2026). Claimant without redress (362 people), taxpayer
-without redress (370), taxpayer with redress (373): 1,105 people, 60 conditions, 44,200 rows.
-NOT BUILT: claimants with redress (357 people, 14,280 rows). The SI shows the appeal paragraph
-only in the taxpayer's words ("The person may appeal ..."); the claimant's version is not shown
-anywhere, and writing it would invent stimulus text.
+BUILT: ALL FOUR GROUPS. Claimant without redress (362 people), taxpayer without redress (370),
+taxpayer with redress (373), claimant with redress (357): 1,462 people, 80 conditions, 58,480
+rows. The first build (22 Dec 2026) left out claimants with redress because the SI shows the
+appeal paragraph only in the taxpayer's words; the author's card 3C gives the claimant's ("You
+may appeal ... look into your case ..."), and that group was added on 31 Dec 2026 as
+conditions 60-79.
 
-INFERENCE ON THE ACCURACY CARD (rich, 22 Dec 2026). Its second sentence opens "Moreover" at 0%
-and "However" at 5-20%, for both perspectives. Evidence: Fig. 2 shows "Moreover" on a claimant
-card at 0% and "However" on a taxpayer card at 20%; the US study's cards (Fig. 1) use "However"
-at every non-zero rate. No UK card at 5-15%, and no taxpayer card at 0%, is shown. Rates print
-as "5%" (the figure prints "0%" and "20%", unpadded).
+THE ACCURACY CARD'S CONNECTIVE. Its second sentence opens "Moreover" at 0% (Fig. 2, a claimant
+card) and "However" at 5-20%, for both perspectives. First built as an inference from Fig. 2
+(rich, 22 Dec 2026); confirmed for non-zero rates by the author, whose four 5% cards all read
+"However" and who replied on 31 Dec 2026, "You are right for both points ('You may appeal' and
+'However')". No taxpayer card at 0% is shown. Rates print as the cards print them: "0%", "05%",
+"10%", "15%", "20%".
 
 LEFT OUT OF EVERY ROW ALIKE: the introduction's third sentence (survey mechanics: "... evaluate
 20 different descriptions ..."); the perspective page's comprehension check; the two exercise
@@ -573,9 +600,8 @@ applying (0-100).
 Checked against the paper (tests/test_gen_osf_z637m.py): preference at 0 weeks/0% from own
 perspective M = 45.4, SD = 28.7; claimants' mean aversion 5.7 points (largest 8.7);
 preference-trust r = 0.77 and 0.84; SI Table 4's own-perspective age, income and share of
-claimants. These need the excluded group, so they are computed over all four groups from the
-generator's long frame, and the built rows are shown to equal that frame for the three built
-groups, answer for answer."""
+claimants. They are computed over all four groups from the generator's long frame, and the
+built rows are shown to equal that frame, answer for answer."""
     outcomes = []
     for i, (name, question) in enumerate(
         (("preference", PREFERENCE["claimant"]), ("trust", TRUST))

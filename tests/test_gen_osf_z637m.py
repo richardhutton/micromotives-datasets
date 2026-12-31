@@ -3,11 +3,11 @@ a public servant to decide Universal Credit claims, claimant or taxpayer perspec
 without human redress, 20 speed-accuracy trials per person.
 
 The generator reads each person's group from the deposit's `condition` and the texts from the
-Supplementary Information and its Fig. 2. These tests stop a hand edit drifting from it, pin the
-card texts and the two rulings (three groups only; the connective), and check the paper's
-numbers. Those numbers need the group that is NOT built (claimants with redress), so they are
-computed from the generator's long frame over all four groups, and the built rows are then
-shown to equal that frame for the three built groups, answer for answer.
+Supplementary Information, its Fig. 2 and the four 5% accuracy cards the author sent on
+31 Dec 2026. These tests stop a hand edit drifting from it, pin the card texts (the claimant's
+appeal paragraph from card 3C, "05%", the connective), and check the paper's numbers, computed
+from the generator's long frame over all four groups; the built rows are then shown to equal
+that frame, answer for answer.
 
 The paper's numbers are transcribed here, not imported from the generator. Tests needing the
 gitignored deposit or build skip on a fresh clone.
@@ -16,6 +16,7 @@ gitignored deposit or build skip on a fresh clone.
 from __future__ import annotations
 
 import importlib.util
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -54,15 +55,54 @@ def test_recipe_is_generated() -> None:
     assert gen.RECIPE.read_text() == gen.render()
 
 
-def test_three_groups_only() -> None:
+def test_all_four_groups() -> None:
     arms = _arms()
-    assert len(arms) == 60
+    assert len(arms) == 80
     groups = {(p, r) for p, r, _, _ in arms}
-    assert groups == {("claimant", "no"), ("taxpayer", "no"), ("taxpayer", "yes")}
-    # The claimant's appeal paragraph is not in the instrument, so it cannot be rendered.
-    with pytest.raises(ValueError):
-        gen.accuracy_card("claimant", 5, "yes")
-    assert sorted(a["condition_num"] for a in arms.values()) == list(range(60))
+    assert groups == {("claimant", "no"), ("taxpayer", "no"), ("taxpayer", "yes"),
+                      ("claimant", "yes")}  # fmt: skip
+    assert sorted(a["condition_num"] for a in arms.values()) == list(range(80))
+    # The three groups built on 22 Dec keep their numbers; claimants with redress are 60-79.
+    first = {(p, r): min(a["condition_num"] for k, a in arms.items() if k[:2] == (p, r))
+             for p, r in groups}  # fmt: skip
+    assert first == {("claimant", "no"): 0, ("taxpayer", "no"): 20, ("taxpayer", "yes"): 40,
+                     ("claimant", "yes"): 60}  # fmt: skip
+
+
+def test_cards_from_author() -> None:
+    """The four 5% cards (3A-3D), sent by Mengchen Dong on 31 Dec 2026, word for word."""
+    arms = _arms()
+    body = (
+        "The AI program also helps improve the detection of welfare fraud. However, the AI "
+        "program features a 05% higher chance of false rejection. False rejection means that "
+    )
+    you = (
+        "you are actually eligible for Universal Credit payment but are declined because of "
+        "imperfect calculations or predictions of the AI program."
+    )
+    person = (
+        "the person is actually eligible for Universal Credit payment but is declined because "
+        "of imperfect calculations or predictions of the AI program."
+    )
+    claimant_appeal = (
+        "You may appeal the welfare decision made by the AI program. If so, a public servant "
+        "will look into your case and provide a response within the next 28 days."
+    )
+    taxpayer_appeal = (
+        "The person may appeal the welfare decision made by the AI program. If so, a public "
+        "servant will look into the case and provide a response within the next 28 days."
+    )
+    want = {
+        ("claimant", "no"): body + you,  # 3A
+        ("taxpayer", "no"): body + person,  # 3B
+        ("claimant", "yes"): body + you + "\n\n" + claimant_appeal,  # 3C
+        ("taxpayer", "yes"): body + person + "\n\n" + taxpayer_appeal,  # 3D
+    }
+    for (p, r), card in want.items():
+        for weeks in "0123":
+            assert arms[(p, r, weeks, "5%")]["text"].endswith("\n\n" + card)
+    # No arm prints an unpadded 5% (15% is fine).
+    assert not any(re.search(r"(?<!\d)5% higher", a["text"]) for a in arms.values())
 
 
 def test_card_texts_from_fig2() -> None:
@@ -102,9 +142,12 @@ def test_connective_and_redress_vary_as_ruled() -> None:
         text = arm["text"]
         word = "Moreover" if rate == "0%" else "However"
         other = "However" if word == "Moreover" else "Moreover"
-        assert f"{word}, the AI program features a {rate} higher" in text
+        printed = "05%" if rate == "5%" else rate
+        assert f"{word}, the AI program features a {printed} higher" in text
         assert other not in text
-        assert ("The person may appeal" in text) == (redress == "yes")
+        appeal = "You may appeal" if persp == "claimant" else "The person may appeal"
+        assert (appeal in text) == (redress == "yes")
+        assert text.count("may appeal") == (redress == "yes")
         assert f"{int(weeks):02d} weeks faster" in text
         assert ("you are actually eligible" in text) == (persp == "claimant")
         assert ("the person is actually eligible" in text) == (persp == "taxpayer")
@@ -187,9 +230,10 @@ def built() -> pd.DataFrame:
 
 
 def test_built_rows_equal_the_frame(built: pd.DataFrame, frame: pd.DataFrame) -> None:
-    assert len(built) == 1105 * 20 * 2
-    assert built["participant_id"].nunique() == 1105
-    group = {("claimant", "no"): 1, ("taxpayer", "no"): 2, ("taxpayer", "yes"): 4}
+    assert len(built) == 1462 * 20 * 2
+    assert built["participant_id"].nunique() == 1462
+    group = {("claimant", "no"): 1, ("taxpayer", "no"): 2, ("claimant", "yes"): 3,
+             ("taxpayer", "yes"): 4}  # fmt: skip
     b = built.assign(
         group=[group[(p, r)] for p, r in zip(built["perspective"], built["redress"], strict=True)],
         pid=built["participant_id"].str.split(":").str[-1],
@@ -197,12 +241,11 @@ def test_built_rows_equal_the_frame(built: pd.DataFrame, frame: pd.DataFrame) ->
     w = b.pivot_table(
         index=["pid", "group", "speed", "rate"], columns="task_num", values="response_num"
     ).rename(columns={0: "preference", 1: "trust"})
-    want = frame[frame["group"].isin([1, 2, 4])].set_index(["pid", "group", "speed", "rate"])
+    want = frame.set_index(["pid", "group", "speed", "rate"])
     w = w.reindex(want.index)
     assert w.notna().all().all()
     assert (w["preference"] == want["preference"]).all()
     assert (w["trust"] == want["trust"]).all()
-    # Group sizes: the excluded code 3 held 357 people.
+    # Group sizes (the file; the SI's redress/no-redress n are transposed, see the generator).
     sizes = want.reset_index().groupby("group")["pid"].nunique().to_dict()
-    assert sizes == {1: 362, 2: 370, 4: 373}
-    assert frame[frame["group"] == 3]["pid"].nunique() == 357
+    assert sizes == {1: 362, 2: 370, 3: 357, 4: 373}
